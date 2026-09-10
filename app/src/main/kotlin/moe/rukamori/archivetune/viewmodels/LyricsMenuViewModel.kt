@@ -35,6 +35,7 @@ import moe.rukamori.archivetune.constants.AiApiValidationStatus
 import moe.rukamori.archivetune.constants.AiApiValidationStatusKey
 import moe.rukamori.archivetune.constants.AiCustomEndpointKey
 import moe.rukamori.archivetune.constants.AiCustomModelKey
+import moe.rukamori.archivetune.constants.AiCustomPromptKey
 import moe.rukamori.archivetune.constants.AiProvider
 import moe.rukamori.archivetune.constants.AiProviderKey
 import moe.rukamori.archivetune.constants.AiSelectedModelKey
@@ -47,6 +48,8 @@ import moe.rukamori.archivetune.lyrics.LyricsUtils
 import moe.rukamori.archivetune.lyrics.LyricsUtils.displayLyricsText
 import moe.rukamori.archivetune.lyrics.LyricsUtils.isLineSyncedLrc
 import moe.rukamori.archivetune.lyrics.LyricsUtils.isTtml
+import moe.rukamori.archivetune.lyrics.translation.TranslateLyricsResult
+import moe.rukamori.archivetune.lyrics.translation.TranslateLyricsUseCase
 import moe.rukamori.archivetune.models.MediaMetadata
 import moe.rukamori.archivetune.utils.NetworkConnectivityObserver
 import moe.rukamori.archivetune.utils.dataStore
@@ -82,6 +85,28 @@ data class LyricsSearchResultUiModel(
     val isWordSynced: Boolean,
 )
 
+@Immutable
+sealed interface LyricsTranslationError {
+    data object Failed : LyricsTranslationError
+
+    data class UnsupportedLanguage(
+        val languageName: String,
+    ) : LyricsTranslationError
+}
+
+@Immutable
+sealed interface LyricsTranslationScreenState {
+    data object Loading : LyricsTranslationScreenState
+
+    data object Success : LyricsTranslationScreenState
+
+    data object Empty : LyricsTranslationScreenState
+
+    data class Error(
+        val error: LyricsTranslationError,
+    ) : LyricsTranslationScreenState
+}
+
 @HiltViewModel
 class LyricsMenuViewModel
     @Inject
@@ -90,8 +115,10 @@ class LyricsMenuViewModel
         private val lyricsHelper: LyricsHelper,
         val database: MusicDatabase,
         private val networkConnectivity: NetworkConnectivityObserver,
+        private val translateLyricsUseCase: TranslateLyricsUseCase,
     ) : ViewModel() {
         private var job: Job? = null
+        private var translationJob: Job? = null
         private var aiTranslationJob: Job? = null
         private val searchGeneration = AtomicLong(0L)
         private val _lyricsSearchState = MutableStateFlow<LyricsSearchScreenState>(LyricsSearchScreenState.Empty)
@@ -101,6 +128,10 @@ class LyricsMenuViewModel
         private val _refetchCompletionEvents = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
         val refetchCompletionEvents: SharedFlow<Unit> = _refetchCompletionEvents.asSharedFlow()
         val isAiTranslating = MutableStateFlow(false)
+
+        private val _lyricsTranslationState =
+            MutableStateFlow<LyricsTranslationScreenState>(LyricsTranslationScreenState.Empty)
+        val lyricsTranslationState: StateFlow<LyricsTranslationScreenState> = _lyricsTranslationState.asStateFlow()
 
         private val _aiTranslationEvents = MutableSharedFlow<String>()
         val aiTranslationEvents: SharedFlow<String> = _aiTranslationEvents.asSharedFlow()
@@ -143,7 +174,6 @@ class LyricsMenuViewModel
                             songArtists = artist,
                             songAlbum = album,
                             duration = duration,
-                            forceRefresh = true,
                         ) { result ->
                             if (generation != searchGeneration.get()) return@getAllLyrics
                             val model = result.toUiModel(resultModels.size)
@@ -226,6 +256,7 @@ class LyricsMenuViewModel
                         LyricsEntity.Source.USER_EDIT,
                         -> lyrics
 
+                        LyricsEntity.Source.TRANSLATION,
                         LyricsEntity.Source.AI_TRANSLATION ->
                             usableTranslatedLyrics(lyrics) ?: return@launch
                     }
@@ -236,6 +267,65 @@ class LyricsMenuViewModel
                         source = source.value,
                     )
                 }
+            }
+        }
+
+        fun translateLyrics(
+            mediaMetadata: MediaMetadata,
+            lyrics: String,
+            targetLanguage: String,
+            targetLanguageName: String,
+        ) {
+            if (translationJob?.isActive == true) return
+            if (lyrics.isBlank()) {
+                _lyricsTranslationState.value =
+                    LyricsTranslationScreenState.Error(LyricsTranslationError.Failed)
+                return
+            }
+
+            _lyricsTranslationState.value = LyricsTranslationScreenState.Loading
+            translationJob =
+                viewModelScope.launch {
+                    val runningJob = coroutineContext[Job]
+                    try {
+                        _lyricsTranslationState.value =
+                            when (
+                                translateLyricsUseCase(
+                                    mediaId = mediaMetadata.id,
+                                    lyrics = lyrics,
+                                    targetLanguage = targetLanguage,
+                                )
+                            ) {
+                                TranslateLyricsResult.Success -> LyricsTranslationScreenState.Success
+                                TranslateLyricsResult.Empty ->
+                                    LyricsTranslationScreenState.Error(LyricsTranslationError.Failed)
+                                TranslateLyricsResult.UnsupportedLanguage ->
+                                    LyricsTranslationScreenState.Error(
+                                        LyricsTranslationError.UnsupportedLanguage(targetLanguageName),
+                                    )
+                            }
+                    } catch (exception: CancellationException) {
+                        throw exception
+                    } catch (_: Exception) {
+                        _lyricsTranslationState.value =
+                            LyricsTranslationScreenState.Error(LyricsTranslationError.Failed)
+                    } finally {
+                        if (translationJob === runningJob) {
+                            translationJob = null
+                        }
+                    }
+                }
+        }
+
+        fun cancelLyricsTranslation() {
+            translationJob?.cancel()
+            translationJob = null
+            _lyricsTranslationState.value = LyricsTranslationScreenState.Empty
+        }
+
+        fun clearLyricsTranslationResult() {
+            if (_lyricsTranslationState.value !is LyricsTranslationScreenState.Loading) {
+                _lyricsTranslationState.value = LyricsTranslationScreenState.Empty
             }
         }
 
@@ -266,6 +356,7 @@ class LyricsMenuViewModel
                                     ),
                                 lyrics = lyrics,
                                 targetLanguage = targetLanguage.ifBlank { "ENGLISH" },
+                                customPrompt = prefs[AiCustomPromptKey].orEmpty(),
                             )
                         val usableLyrics = usableTranslatedLyrics(translatedLyrics)
                         if (usableLyrics == null) {
@@ -314,7 +405,7 @@ class LyricsMenuViewModel
                 } else {
                     emptyList()
                 }
-            val isWordSynced = ttmlEntries.any { !it.words.isNullOrEmpty() }
+            val isWordSynced = LyricsUtils.hasWordSyncedLyrics(lyrics)
 
             return LyricsSearchResultUiModel(
                 id = "${providerName}_${lyrics.hashCode()}_$index",
@@ -324,10 +415,10 @@ class LyricsMenuViewModel
                 lineCount = lineCount,
                 characterCount = preview.length,
                 isLineSynced =
-                    if (isTtmlLyrics) {
-                        ttmlEntries.isNotEmpty() && !isWordSynced
-                    } else {
-                        isLineSyncedLrc(lyrics)
+                    when {
+                        isWordSynced -> false
+                        isTtmlLyrics -> ttmlEntries.isNotEmpty()
+                        else -> isLineSyncedLrc(lyrics)
                     },
                 isWordSynced = isWordSynced,
             )

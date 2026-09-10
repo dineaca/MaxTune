@@ -36,7 +36,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
 import moe.rukamori.archivetune.R
-import moe.rukamori.archivetune.innertube.utils.hasYouTubeLoginCookie
+import moe.rukamori.archivetune.innertube.utils.hasCompleteYouTubeLoginCookies
 import moe.rukamori.archivetune.ui.component.IconButton
 import moe.rukamori.archivetune.ui.utils.backToMain
 import moe.rukamori.archivetune.utils.resetAuthWebViewSession
@@ -52,11 +52,12 @@ fun buildLoginRoute(startUrl: String? = null): String {
 }
 
 private const val DEFAULT_LOGIN_URL = "https://accounts.google.com/ServiceLogin?continue=https%3A%2F%2Fmusic.youtube.com"
+private const val YOUTUBE_MUSIC_PACKAGE_NAME = "com.google.android.apps.youtube.music"
 private const val LOGIN_CONTEXT_RETRY_DELAY_MS = 1_000L
 private const val LOGIN_CONTEXT_EXTRACTION_ATTEMPTS = 10
 
 private const val LOGIN_CONTEXT_SCRIPT =
-    "(function(){try{var c=window.ytcfg;var y=window.yt&&window.yt.config_;var s=document.querySelectorAll('script');var v=c&&c.get&&c.get('VISITOR_DATA')||y&&y.VISITOR_DATA;var d=c&&c.get&&c.get('DATASYNC_ID')||y&&y.DATASYNC_ID;var g=c&&c.get&&c.get('GVS_PO_TOKEN')||c&&c.get&&c.get('PO_TOKEN_GVS')||y&&y.GVS_PO_TOKEN||y&&y.PO_TOKEN_GVS;for(var i=0;i<s.length&&(!v||!d||!g);i++){var x=s[i].textContent;if(!v){var vm=x.match(/[\"']VISITOR_DATA[\"']\\s*:\\s*[\"']([^\"']+)[\"']/);if(vm)v=vm[1]}if(!d){var dm=x.match(/[\"'](?:DATASYNC_ID|dataSyncId)[\"']\\s*:\\s*[\"']([^\"']+)[\"']/);if(dm)d=dm[1]}if(!g){var gm=x.match(/[\"'](?:GVS_PO_TOKEN|PO_TOKEN_GVS)[\"']\\s*:\\s*[\"']([^\"']+)[\"']/);if(gm)g=gm[1]}}if(v)Android.onRetrieveVisitorData(v);if(d)Android.onRetrieveDataSyncId(d);if(g)Android.onRetrieveGvsPoToken(g)}catch(e){}})();"
+    "(function(){try{var c=window.ytcfg;var y=window.yt&&window.yt.config_;var s=document.querySelectorAll('script');var v=c&&c.get&&c.get('VISITOR_DATA')||y&&y.VISITOR_DATA;var d=c&&c.get&&c.get('DATASYNC_ID')||y&&y.DATASYNC_ID;for(var i=0;i<s.length&&(!v||!d);i++){var x=s[i].textContent;if(!v){var vm=x.match(/[\"']VISITOR_DATA[\"']\\s*:\\s*[\"']([^\"']+)[\"']/);if(vm)v=vm[1]}if(!d){var dm=x.match(/[\"'](?:DATASYNC_ID|dataSyncId)[\"']\\s*:\\s*[\"']([^\"']+)[\"']/);if(dm)d=dm[1]}}if(v)Android.onRetrieveVisitorData(v);if(d)Android.onRetrieveDataSyncId(d)}catch(e){}})();"
 
 private val YOUTUBE_COOKIE_URLS =
     listOf(
@@ -128,12 +129,6 @@ fun LoginScreen(
                             }
                         }
 
-                        @JavascriptInterface
-                        fun onRetrieveGvsPoToken(newGvsPoToken: String?) {
-                            loginWebView.post {
-                                viewModel.onGvsPoTokenExtracted(newGvsPoToken)
-                            }
-                        }
                     },
                     "Android",
                 )
@@ -264,7 +259,7 @@ private class YouTubeLoginWebViewClient(
 
     private fun captureCookies(currentUrl: String?) {
         val mergedCookie = mergeYouTubeCookies(cookieManager, currentUrl) ?: return
-        if (!hasYouTubeLoginCookie(mergedCookie) || mergedCookie == lastCapturedCookie) return
+        if (!hasCompleteYouTubeLoginCookies(mergedCookie) || mergedCookie == lastCapturedCookie) return
 
         lastCapturedCookie = mergedCookie
         onCookiesCaptured(mergedCookie)
@@ -275,6 +270,7 @@ private class YouTubeLoginWebViewClient(
         url: String?,
     ): Boolean {
         val targetUrl = url?.takeIf(String::isNotBlank) ?: return false
+        if (targetUrl.isYouTubeMusicStoreListingUrl()) return true
         if (targetUrl.isWebViewLoadableUrl()) return false
 
         targetUrl.intentWebViewUrl()?.let(view::loadUrl)
@@ -295,9 +291,11 @@ private fun String.intentWebViewUrl(): String? {
     val parsedIntent =
         runCatching { Intent.parseUri(this, Intent.URI_INTENT_SCHEME) }.getOrNull()
     return sequenceOf(
-        parsedIntent?.getStringExtra("browser_fallback_url"),
         parsedIntent?.dataString,
         intentUriAsHttpsUrl(),
+        parsedIntent
+            ?.getStringExtra("browser_fallback_url")
+            ?.takeUnless(String::isYouTubeMusicStoreListingUrl),
     ).firstOrNull { it?.isHttpUrl() == true }
 }
 
@@ -314,6 +312,13 @@ private fun String.intentUriAsHttpsUrl(): String? {
 private fun String.isHttpUrl(): Boolean {
     val scheme = runCatching { Uri.parse(this).scheme?.lowercase() }.getOrNull()
     return scheme == "http" || scheme == "https"
+}
+
+private fun String.isYouTubeMusicStoreListingUrl(): Boolean {
+    val uri = runCatching { Uri.parse(this) }.getOrNull() ?: return false
+    return uri.host.equals("play.google.com", ignoreCase = true) &&
+        uri.path.equals("/store/apps/details", ignoreCase = true) &&
+        uri.getQueryParameter("id") == YOUTUBE_MUSIC_PACKAGE_NAME
 }
 
 private fun String?.isYouTubeUrl(): Boolean {
@@ -345,8 +350,8 @@ private fun mergeYouTubeCookies(
 
                 val key = part.substring(0, separatorIndex).trim()
                 val value = part.substring(separatorIndex + 1).trim()
-                if (key.isNotEmpty()) {
-                    cookieParts[key] = value
+                if (key.isNotEmpty() && value.isNotEmpty()) {
+                    cookieParts.putIfAbsent(key, value)
                 }
             }
     }
