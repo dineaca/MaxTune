@@ -117,3 +117,6 @@ core.*
 /string_cleaner.py
 /.codexignore
 /android_resource_cleaner.py
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/

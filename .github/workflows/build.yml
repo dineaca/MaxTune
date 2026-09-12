@@ -1,16 +1,13 @@
+# Copyright (C) 2026 dineaca
+# Modified 2026-08-25 by dineaca.
+# This file is part of a modified version of ArchiveTune
+# (https://github.com/rukamori/ArchiveTune).
+# SPDX-License-Identifier: GPL-3.0-only
+
 name: Build APKs
 
 on:
   workflow_dispatch:
-  push:
-    branches: [ 'main', 'dev' ]
-    paths-ignore:
-      - 'README.md'
-      - 'fastlane/**'
-      - 'assets/**'
-      - '.github/**/*.md'
-      - '.github/FUNDING.yml'
-      - '.github/ISSUE_TEMPLATE/**'
 
 permissions:
   contents: write
