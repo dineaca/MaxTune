@@ -171,6 +171,9 @@ import moe.rukamori.archivetune.constants.MediaSessionConstants.CommandToggleShu
 import moe.rukamori.archivetune.constants.MediaSessionConstants.CommandToggleStartRadio
 import moe.rukamori.archivetune.constants.PauseListenHistoryKey
 import moe.rukamori.archivetune.constants.PauseOnDeviceMuteKey
+import moe.rukamori.archivetune.constants.AUDIO_FOCUS_BEHAVIOR_DEFAULT
+import moe.rukamori.archivetune.constants.AudioFocusBehaviorKey
+import moe.rukamori.archivetune.constants.AudioFocusResumeAfterCallKey
 import moe.rukamori.archivetune.constants.PermanentShuffleKey
 import moe.rukamori.archivetune.constants.PersistentQueueKey
 import moe.rukamori.archivetune.constants.PlayerVolumeKey
@@ -323,6 +326,9 @@ class MusicService :
     private var audioFocusRequest: AudioFocusRequest? = null
     private var lastAudioFocusState = AudioManager.AUDIOFOCUS_NONE
     private var wasPlayingBeforeAudioFocusLoss = false
+    private var audioFocusLevel = AUDIO_FOCUS_BEHAVIOR_DEFAULT
+    private var resumeAfterCallEnabled = true
+    private var keepingPlaybackWithoutAudioFocus = false
     private var pauseOnDeviceMuteEnabled = false
     private var deviceMutePlaybackRecoveryVolumePercent = 0
     private var wasAutoPausedByDeviceMute = false
@@ -1382,6 +1388,19 @@ class MusicService :
             }
 
         dataStore.data
+            .map { it[AudioFocusBehaviorKey]?.toIntOrNull()?.coerceIn(0, 4) ?: AUDIO_FOCUS_BEHAVIOR_DEFAULT }
+            .distinctUntilChanged()
+            .collectLatest(scope) { level ->
+                audioFocusLevel = level
+                if (::player.isInitialized) ensureAudioFocusForActivePlayback()
+            }
+
+        dataStore.data
+            .map { it[AudioFocusResumeAfterCallKey] ?: true }
+            .distinctUntilChanged()
+            .collectLatest(scope) { resumeAfterCallEnabled = it }
+
+        dataStore.data
             .map { (it[DeviceMutePlaybackRecoveryVolumeKey] ?: 0).coerceIn(0, 100) }
             .distinctUntilChanged()
             .collectLatest(scope) { percent ->
@@ -2351,6 +2370,7 @@ class MusicService :
                 ).setOnAudioFocusChangeListener { focusChange ->
                     handleAudioFocusChange(focusChange)
                 }.setAcceptsDelayedFocusGain(true)
+                .setWillPauseWhenDucked(true)
                 .build()
     }
 
@@ -3307,10 +3327,11 @@ class MusicService :
     private fun handleAudioFocusChange(focusChange: Int) {
         when (focusChange) {
             AudioManager.AUDIOFOCUS_GAIN -> {
+                keepingPlaybackWithoutAudioFocus = false
                 hasAudioFocus = true
                 audioFocusVolumeFactor.value = 1f
 
-                if (wasPlayingBeforeAudioFocusLoss) {
+                if (wasPlayingBeforeAudioFocusLoss && !isInPhoneCall()) {
                     player.play()
                     wasPlayingBeforeAudioFocusLoss = false
                 }
@@ -3320,32 +3341,46 @@ class MusicService :
 
             AudioManager.AUDIOFOCUS_LOSS -> {
                 hasAudioFocus = false
-                pauseForAudioFocusLoss(resumeWhenFocusReturns = false)
-
-                abandonAudioFocus()
+                if (audioFocusLevel >= 2) {
+                    pauseForAudioFocusLoss(resumeWhenFocusReturns = false)
+                    abandonAudioFocus()
+                } else {
+                    keepingPlaybackWithoutAudioFocus = true
+                }
 
                 lastAudioFocusState = focusChange
             }
 
             AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> {
                 hasAudioFocus = false
-                pauseForAudioFocusLoss(resumeWhenFocusReturns = true)
+                if (audioFocusLevel >= 2) {
+                    pauseForAudioFocusLoss(resumeWhenFocusReturns = resumeAfterCallEnabled)
+                } else {
+                    keepingPlaybackWithoutAudioFocus = true
+                }
 
                 lastAudioFocusState = focusChange
             }
 
             AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK -> {
-                hasAudioFocus = false
-                pauseForAudioFocusLoss(resumeWhenFocusReturns = true)
+                if (audioFocusLevel >= 4) {
+                    hasAudioFocus = false
+                    pauseForAudioFocusLoss(resumeWhenFocusReturns = true)
+                } else if (audioFocusLevel == 3) {
+                    audioFocusVolumeFactor.value = MIN_AUDIO_FOCUS_VOLUME_FACTOR
+                } else {
+                    keepingPlaybackWithoutAudioFocus = true
+                }
 
                 lastAudioFocusState = focusChange
             }
 
             AudioManager.AUDIOFOCUS_GAIN_TRANSIENT -> {
+                keepingPlaybackWithoutAudioFocus = false
                 hasAudioFocus = true
                 audioFocusVolumeFactor.value = 1f
 
-                if (wasPlayingBeforeAudioFocusLoss) {
+                if (wasPlayingBeforeAudioFocusLoss && !isInPhoneCall()) {
                     player.play()
                     wasPlayingBeforeAudioFocusLoss = false
                 }
@@ -3354,6 +3389,7 @@ class MusicService :
             }
 
             AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK -> {
+                keepingPlaybackWithoutAudioFocus = false
                 hasAudioFocus = true
                 audioFocusVolumeFactor.value = 1f
 
@@ -3363,6 +3399,7 @@ class MusicService :
     }
 
     private fun requestAudioFocus(): Boolean {
+        if (keepingPlaybackWithoutAudioFocus) return audioFocusLevel <= 1
         if (hasAudioFocus) {
             if (audioFocusVolumeFactor.value != 1f || lastAudioFocusState == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK) {
                 restoreAudioFocusVolume()
@@ -3382,6 +3419,7 @@ class MusicService :
     }
 
     private fun abandonAudioFocus() {
+        keepingPlaybackWithoutAudioFocus = false
         if (hasAudioFocus) {
             audioFocusRequest?.let { request ->
                 audioManager.abandonAudioFocusRequest(request)
@@ -3391,6 +3429,13 @@ class MusicService :
     }
 
     fun hasAudioFocusForPlayback(): Boolean = hasAudioFocus
+
+    private fun isInPhoneCall(): Boolean =
+        runCatching {
+            audioManager.mode == AudioManager.MODE_IN_CALL ||
+                audioManager.mode == AudioManager.MODE_IN_COMMUNICATION ||
+                audioManager.mode == AudioManager.MODE_RINGTONE
+        }.getOrDefault(false)
 
     private fun isDeviceMutedNow(): Boolean {
         val streamVolume =

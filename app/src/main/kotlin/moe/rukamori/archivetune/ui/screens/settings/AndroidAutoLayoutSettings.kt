@@ -13,23 +13,34 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -41,6 +52,7 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -48,6 +60,18 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.Color
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import androidx.datastore.preferences.core.Preferences
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -60,6 +84,7 @@ import moe.rukamori.archivetune.constants.AutoCustomFolder
 import moe.rukamori.archivetune.constants.AutoTopLevelEntry
 import moe.rukamori.archivetune.constants.deserializeAutoBrowseOrder
 import moe.rukamori.archivetune.constants.deserializeAutoBrowseStringOrder
+import moe.rukamori.archivetune.playback.AutoArtworkRepository
 import moe.rukamori.archivetune.ui.component.IconButton
 import moe.rukamori.archivetune.ui.utils.backToMain
 import moe.rukamori.archivetune.utils.rememberPreference
@@ -410,6 +435,25 @@ internal fun ReorderRow(
     onTileChange: (Boolean) -> Unit = {},
     trailing: @Composable (() -> Unit)? = null,
 ) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var showDisplaySettings by remember { mutableStateOf(false) }
+    var styleMenuExpanded by remember { mutableStateOf(false) }
+    var previewTile by remember(key) { mutableStateOf(tile == true) }
+    var artwork by remember(key) { mutableStateOf<Uri?>(null) }
+    var artworkLoading by remember(key) { mutableStateOf(false) }
+    val imagePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            artworkLoading = true
+            scope.launch {
+                artwork = withContext(Dispatchers.IO) { AutoArtworkRepository.importArtwork(context, key, uri) }
+                artworkLoading = false
+            }
+        }
+    }
+    LaunchedEffect(key) {
+        artwork = withContext(Dispatchers.IO) { AutoArtworkRepository.artworkUri(context, key) }
+    }
     Box(
         modifier =
             Modifier
@@ -447,7 +491,7 @@ internal fun ReorderRow(
                 )
             } else {
                 AsyncImage(
-                    model = thumbnailUrl,
+                    model = artwork ?: thumbnailUrl,
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
                     modifier =
@@ -494,18 +538,185 @@ internal fun ReorderRow(
 
         if (tile != null) {
             IconButton(
-                onClick = { onTileChange(!tile) },
-                onLongClick = { onTileChange(!tile) },
+                onClick = { showDisplaySettings = true },
+                onLongClick = { showDisplaySettings = true },
                 modifier = Modifier.align(Alignment.TopEnd),
             ) {
                 Icon(
-                    painter = painterResource(if (tile) R.drawable.grid_view else R.drawable.list),
+                    painter = painterResource(R.drawable.settings),
                     contentDescription =
                         stringResource(
-                            if (tile) R.string.android_auto_display_tile else R.string.android_auto_display_row,
+                            R.string.android_auto_display_settings,
                         ),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+            }
+        }
+    }
+    if (showDisplaySettings && tile != null) {
+        Dialog(
+            onDismissRequest = { if (!artworkLoading) showDisplaySettings = false },
+            properties = DialogProperties(usePlatformDefaultWidth = false),
+        ) {
+            Surface(
+                modifier = Modifier.fillMaxSize(),
+                color = MaterialTheme.colorScheme.surface,
+            ) {
+                Scaffold(
+                    topBar = {
+                        TopAppBar(
+                            title = { Text(title) },
+                            navigationIcon = {
+                                IconButton(
+                                    onClick = { if (!artworkLoading) showDisplaySettings = false },
+                                    onLongClick = { if (!artworkLoading) showDisplaySettings = false },
+                                ) {
+                                    Icon(
+                                        painterResource(R.drawable.arrow_back),
+                                        contentDescription = null,
+                                    )
+                                }
+                            },
+                        )
+                    },
+                ) { innerPadding ->
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .verticalScroll(rememberScrollState())
+                            .padding(innerPadding)
+                            .padding(24.dp),
+                        verticalArrangement = Arrangement.spacedBy(16.dp),
+                    ) {
+                        Text(stringResource(R.string.android_auto_display_style), style = MaterialTheme.typography.titleMedium)
+                    Box(
+                        modifier = Modifier.fillMaxWidth(),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Box(modifier = Modifier.widthIn(min = 280.dp, max = 380.dp)) {
+                            OutlinedButton(
+                                onClick = { styleMenuExpanded = true },
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                Text(stringResource(if (previewTile) R.string.android_auto_style_tile else R.string.android_auto_style_list))
+                            }
+                            DropdownMenu(
+                                expanded = styleMenuExpanded,
+                                onDismissRequest = { styleMenuExpanded = false },
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                listOf(false, true).forEach { asTile ->
+                                    DropdownMenuItem(
+                                        text = {
+                                            Text(
+                                                stringResource(if (asTile) R.string.android_auto_style_tile else R.string.android_auto_style_list),
+                                                style = MaterialTheme.typography.titleMedium,
+                                            )
+                                        },
+                                        modifier = Modifier.heightIn(min = 56.dp),
+                                        onClick = {
+                                            previewTile = asTile
+                                            onTileChange(asTile)
+                                            styleMenuExpanded = false
+                                        },
+                                    )
+                                }
+                            }
+                        }
+                    }
+                    Text(stringResource(R.string.android_auto_selected_artwork), style = MaterialTheme.typography.titleMedium)
+                    OutlinedButton(
+                        enabled = !artworkLoading,
+                        onClick = { imagePicker.launch(arrayOf("image/*")) },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text(stringResource(R.string.android_auto_choose_artwork))
+                    }
+                    if (artwork != null) {
+                        TextButton(
+                            enabled = !artworkLoading,
+                            onClick = {
+                                AutoArtworkRepository.resetArtwork(context, key)
+                                artwork = null
+                            },
+                        ) {
+                            Text(stringResource(R.string.reset))
+                        }
+                    }
+                    Surface(
+                        color = Color(0xFF17191C),
+                        shape = RoundedCornerShape(16.dp),
+                        modifier = Modifier.fillMaxWidth().widthIn(max = 520.dp),
+                    ) {
+                        if (previewTile) {
+                            Column(
+                                modifier = Modifier.fillMaxWidth().padding(12.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(12.dp),
+                            ) {
+                                Box(
+                                    modifier = Modifier.widthIn(max = 240.dp).fillMaxWidth().aspectRatio(1f),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    if (artwork != null || thumbnailUrl != null) {
+                                        AsyncImage(
+                                            model = artwork ?: thumbnailUrl,
+                                            contentDescription = stringResource(R.string.android_auto_artwork_preview),
+                                            contentScale = ContentScale.Crop,
+                                            modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(12.dp)),
+                                        )
+                                    } else if (iconRes != null) {
+                                        Icon(
+                                            painter = painterResource(iconRes),
+                                            contentDescription = null,
+                                            tint = Color.White,
+                                            modifier = Modifier.size(96.dp),
+                                        )
+                                    }
+                                }
+                                Text(
+                                    title,
+                                    color = Color.White,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    textAlign = TextAlign.Center,
+                                    modifier = Modifier.fillMaxWidth(),
+                                )
+                            }
+                        } else {
+                            Row(
+                                modifier = Modifier.padding(12.dp),
+                                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Box(modifier = Modifier.size(56.dp), contentAlignment = Alignment.Center) {
+                                    if (artwork != null || thumbnailUrl != null) {
+                                        AsyncImage(
+                                            model = artwork ?: thumbnailUrl,
+                                            contentDescription = stringResource(R.string.android_auto_artwork_preview),
+                                            contentScale = ContentScale.Crop,
+                                            modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(12.dp)),
+                                        )
+                                    } else if (iconRes != null) {
+                                        Icon(
+                                            painter = painterResource(iconRes),
+                                            contentDescription = null,
+                                            tint = Color.White,
+                                            modifier = Modifier.size(56.dp),
+                                        )
+                                    }
+                                }
+                                Text(
+                                    title,
+                                    color = Color.White,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    modifier = Modifier.weight(1f),
+                                )
+                            }
+                        }
+                    }
+                        Text(stringResource(R.string.android_auto_preview_note), style = MaterialTheme.typography.bodySmall)
+                    }
+                }
             }
         }
     }

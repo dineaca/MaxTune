@@ -8,8 +8,10 @@
 
 package moe.rukamori.archivetune.playback
 
+import android.app.PendingIntent
 import android.content.ContentResolver
 import android.content.Context
+import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import androidx.annotation.DrawableRes
@@ -19,6 +21,7 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.exoplayer.offline.Download
 import androidx.media3.session.LibraryResult
+import androidx.media3.session.MediaConstants
 import androidx.media3.session.MediaLibraryService
 import androidx.media3.session.MediaLibraryService.MediaLibrarySession
 import androidx.media3.session.MediaSession
@@ -30,16 +33,27 @@ import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.guava.future
+import kotlinx.coroutines.guava.await
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.plus
 import kotlinx.coroutines.withContext
+import io.ktor.client.plugins.ClientRequestException
+import io.ktor.client.plugins.HttpRequestTimeoutException
+import io.ktor.client.plugins.ServerResponseException
+import io.ktor.http.HttpStatusCode
+import moe.rukamori.archivetune.MainActivity
+import moe.rukamori.archivetune.utils.YTPlayerUtils
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.constants.AutoCustomFolder
 import moe.rukamori.archivetune.constants.AutoCustomFoldersKey
@@ -86,12 +100,65 @@ class MediaLibrarySessionCallback
         val database: MusicDatabase,
         val downloadUtil: DownloadUtil,
     ) : MediaLibrarySession.Callback {
-        private val scope = CoroutineScope(Dispatchers.Main) + Job()
+        private val scope = CoroutineScope(Dispatchers.Main + SupervisorJob())
         private var pendingSearchJob: Job? = null
         private val onlineSearchItemCache = ConcurrentHashMap<String, MediaItem>()
+        private val searchFailures = ConcurrentHashMap<Pair<MediaSession.ControllerInfo, String>, Throwable>()
         var toggleLike: () -> Unit = {}
         var toggleStartRadio: () -> Unit = {}
         var toggleLibrary: () -> Unit = {}
+
+        private suspend fun <T : Any> libraryError(
+            error: Throwable,
+            params: MediaLibraryService.LibraryParams? = null,
+            session: MediaLibrarySession? = null,
+            browser: MediaSession.ControllerInfo? = null,
+        ): LibraryResult<T> {
+            val sessionError = toSessionError(error)
+            if (session != null && browser != null && sessionError.code != SessionError.ERROR_SESSION_AUTHENTICATION_EXPIRED) {
+                withContext(Dispatchers.Main.immediate) { session.sendError(browser, sessionError) }
+            }
+            return LibraryResult.ofError(
+                sessionError,
+                params ?: MediaLibraryService.LibraryParams.Builder().build(),
+            )
+        }
+
+        private fun toSessionError(error: Throwable): SessionError {
+            val causes = generateSequence(error) { it.cause }.take(16).toList()
+            val authenticationRequired = causes.any {
+                it is YTPlayerUtils.LoginRequiredForPlaybackException ||
+                    (it is ClientRequestException && it.response.status == HttpStatusCode.Unauthorized)
+            }
+            val networkFailure = causes.any {
+                it is java.io.IOException || it is HttpRequestTimeoutException || it is ServerResponseException
+            }
+            val code = when {
+                authenticationRequired -> SessionError.ERROR_SESSION_AUTHENTICATION_EXPIRED
+                networkFailure -> SessionError.ERROR_IO
+                else -> SessionError.ERROR_UNKNOWN
+            }
+            val messageRes = when {
+                authenticationRequired -> R.string.auto_error_sign_in
+                networkFailure -> R.string.auto_error_network
+                else -> R.string.auto_error_browse
+            }
+            val extras = Bundle().apply {
+                putString(MediaConstants.EXTRAS_KEY_ERROR_RESOLUTION_ACTION_LABEL_COMPAT, context.getString(R.string.auto_open_on_phone))
+                putParcelable(
+                    MediaConstants.EXTRAS_KEY_ERROR_RESOLUTION_ACTION_INTENT_COMPAT,
+                    PendingIntent.getActivity(
+                        context,
+                        0,
+                        Intent(context, MainActivity::class.java).apply {
+                            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP
+                        },
+                        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+                    ),
+                )
+            }
+            return SessionError(code, context.getString(messageRes), extras)
+        }
 
         private data class AutoPlaylistSortOption(
             val sortType: PlaylistSongSortType,
@@ -260,22 +327,31 @@ class MediaLibrarySessionCallback
                 pendingSearchJob?.cancel()
                 pendingSearchJob =
                     scope.launch(Dispatchers.IO) {
-                        val count =
-                            runCatching {
-                                if (q.isBlank()) {
-                                    0
-                                } else {
-                                    val localCount =
-                                        searchOfflineSongs(q, previewSize = 25).count +
-                                            database.searchArtistsCount(q) +
-                                            database.searchAlbumsCount(q) +
-                                            database.searchPlaylistsCount(q)
-                                    val onlineCount = searchOnlineSongs(q, previewSize = 25).size
-                                    localCount + onlineCount
-                                }
-                            }.getOrElse { 0 }
-                        withContext(Dispatchers.Main) {
-                            session.notifySearchResultChanged(browser, query, count, params)
+                        if (q.isBlank()) {
+                            searchFailures.remove(browser to query)
+                            withContext(Dispatchers.Main) {
+                                session.notifySearchResultChanged(browser, query, 0, params)
+                            }
+                            return@launch
+                        }
+                        try {
+                            val localCount =
+                                searchOfflineSongs(q, previewSize = 25).count +
+                                    database.searchArtistsCount(q) +
+                                    database.searchAlbumsCount(q) +
+                                    database.searchPlaylistsCount(q)
+                            val onlineCount = searchOnlineSongsStrict(q, previewSize = 25).size
+                            searchFailures.remove(browser to query)
+                            withContext(Dispatchers.Main) {
+                                session.notifySearchResultChanged(browser, query, localCount + onlineCount, params)
+                            }
+                        } catch (cancellation: CancellationException) {
+                            throw cancellation
+                        } catch (error: Throwable) {
+                            searchFailures[browser to query] = error
+                            withContext(Dispatchers.Main) {
+                                session.sendError(browser, toSessionError(error))
+                            }
                         }
                     }
             }
@@ -296,25 +372,30 @@ class MediaLibrarySessionCallback
                     return@future LibraryResult.ofItemList(emptyList(), params)
                 }
 
-                val requested = (safePage + 1) * safePageSize
-                val items = ArrayList<MediaItem>(min(requested, 200))
+                searchFailures[browser to query]?.let { error ->
+                    return@future libraryError<ImmutableList<MediaItem>>(error, params)
+                }
 
-                val offlineSongs = searchOfflineSongs(q, previewSize = requested)
-                val existingSongIds =
+                try {
+                    val requested = (safePage + 1) * safePageSize
+                    val items = ArrayList<MediaItem>(min(requested, 200))
+
+                    val offlineSongs = searchOfflineSongs(q, previewSize = requested)
+                    val existingSongIds =
                     offlineSongs.items
                         .mapTo(HashSet(offlineSongs.items.size * 2), ::searchSongIdentity)
-                val onlineSongs =
-                    searchOnlineSongs(q, previewSize = requested).filter { onlineItem ->
+                    val onlineSongs =
+                        searchOnlineSongsStrict(q, previewSize = requested).filter { onlineItem ->
                         existingSongIds.add(searchSongIdentity(onlineItem))
                     }
-                onlineSongs.forEach { onlineSearchItemCache[it.mediaId] = it }
-                items +=
+                    onlineSongs.forEach { onlineSearchItemCache[it.mediaId] = it }
+                    items +=
                     interleaveMediaItems(
                         first = offlineSongs.items,
                         second = onlineSongs,
                     ).take(requested)
 
-                if (items.size < requested) {
+                    if (items.size < requested) {
                     val remaining = requested - items.size
 
                     val artists = database.searchArtists(q, previewSize = remaining).first()
@@ -334,7 +415,7 @@ class MediaLibrarySessionCallback
                         }
                 }
 
-                if (items.size < requested) {
+                    if (items.size < requested) {
                     val remaining = requested - items.size
 
                     val albums = database.searchAlbums(q, previewSize = remaining).first()
@@ -350,7 +431,7 @@ class MediaLibrarySessionCallback
                         }
                 }
 
-                if (items.size < requested) {
+                    if (items.size < requested) {
                     val remaining = requested - items.size
 
                     val playlists = database.searchPlaylists(q, previewSize = remaining).first()
@@ -370,11 +451,18 @@ class MediaLibrarySessionCallback
                         }
                 }
 
-                val from = safePage * safePageSize
-                if (from >= items.size) return@future LibraryResult.ofItemList(emptyList(), params)
-                val to = min(from + safePageSize, items.size)
+                    val from = safePage * safePageSize
+                    if (from >= items.size) return@future LibraryResult.ofItemList(emptyList(), params)
+                    val to = min(from + safePageSize, items.size)
 
-                LibraryResult.ofItemList(items.subList(from, to), params)
+                    searchFailures.remove(browser to query)
+                    LibraryResult.ofItemList(items.subList(from, to), params)
+                } catch (cancellation: CancellationException) {
+                    throw cancellation
+                } catch (error: Throwable) {
+                    searchFailures[browser to query] = error
+                    libraryError(error, params, session, browser)
+                }
             }
 
         override fun onGetChildren(
@@ -386,7 +474,8 @@ class MediaLibrarySessionCallback
             params: MediaLibraryService.LibraryParams?,
         ): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> =
             scope.future(Dispatchers.IO) {
-                val items =
+                try {
+                    val items =
                     when (parentId) {
                         MusicService.ROOT -> {
                             configuredAutoFolders().map { folder ->
@@ -683,7 +772,12 @@ class MediaLibrarySessionCallback
                         }
                     }
 
-                LibraryResult.ofItemList(items.paged(page, pageSize), params)
+                    LibraryResult.ofItemList(items.paged(page, pageSize), params)
+                } catch (cancellation: CancellationException) {
+                    throw cancellation
+                } catch (error: Throwable) {
+                    libraryError(error, params, session, browser)
+                }
             }
 
         override fun onGetItem(
@@ -983,6 +1077,10 @@ class MediaLibrarySessionCallback
                         ?.trim()
                         .orEmpty()
                 if (voiceQuery.isNotBlank()) {
+                    val voiceRequest = VoiceSearchRequest.from(voiceQuery, firstItem.requestMetadata.extras)
+                    if (voiceRequest.isResume) {
+                        return@future onPlaybackResumption(mediaSession, controller).await()
+                    }
                     val offlineSongs = searchOfflineSongs(voiceQuery, previewSize = 50)
                     val existingSongIds =
                         offlineSongs.items.mapTo(HashSet(offlineSongs.items.size * 2), ::searchSongIdentity)
@@ -2126,9 +2224,11 @@ class MediaLibrarySessionCallback
         internal suspend fun resolveVoiceMediaItems(
             query: String,
             previewSize: Int = 50,
+            extras: Bundle? = null,
         ): List<MediaItem> {
             val q = query.trim()
             if (q.isBlank()) return emptyList()
+            if (VoiceSearchRequest.from(q, extras).isResume) return emptyList()
             val offlineSongs = searchOfflineSongs(q, previewSize)
             val existingIds = offlineSongs.items.mapTo(HashSet(offlineSongs.items.size * 2), ::searchSongIdentity)
             val onlineSongs =
@@ -2151,6 +2251,23 @@ class MediaLibrarySessionCallback
                 .getOrNull()
                 ?.items
                 .orEmpty()
+                .asSequence()
+                .filterIsInstance<SongItem>()
+                .distinctBy { it.id }
+                .take(previewSize)
+                .map { it.toMediaItem() }
+                .toList()
+        }
+
+        private suspend fun searchOnlineSongsStrict(
+            query: String,
+            previewSize: Int,
+        ): List<MediaItem> {
+            if (query.isBlank() || previewSize <= 0) return emptyList()
+            return YouTube
+                .search(query, YouTube.SearchFilter.FILTER_SONG)
+                .getOrThrow()
+                .items
                 .asSequence()
                 .filterIsInstance<SongItem>()
                 .distinctBy { it.id }

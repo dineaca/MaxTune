@@ -774,4 +774,16 @@
     <string name="android_auto_button_continuous">Continuous playlist</string>
     <string name="home_section_similar_recommendations">Similar to ..</string>
     <string name="home_section_library_top_mixes">Top Mixes</string>
+    <string name="android_auto_display_settings">Display settings</string>
+    <string name="android_auto_display_style">Display style</string>
+    <string name="android_auto_style_tile">Shown as tile item</string>
+    <string name="android_auto_style_list">Shown as list item</string>
+    <string name="android_auto_selected_artwork">Selected artwork</string>
+    <string name="android_auto_choose_artwork">Choose artwork</string>
+    <string name="android_auto_artwork_preview">Artwork preview</string>
+    <string name="android_auto_preview_note">Preview of how this item appears in Android Auto</string>
+    <string name="auto_error_sign_in">Sign in on your phone to use this feature</string>
+    <string name="auto_error_network">Network error. Check your connection and try again</string>
+    <string name="auto_error_browse">Unable to load this content</string>
+    <string name="auto_open_on_phone">Open ArchiveTune on phone</string>
 </resources>

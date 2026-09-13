@@ -193,35 +193,28 @@ object BotGuardTokenGenerator {
         if (permanentlyBroken) return null
 
         val deadline = SystemClock.elapsedRealtime() + maximumWaitMillis
-        val acquired =
-            withTimeoutOrNull(maximumWaitMillis) {
-                mutex.lock()
-                true
-            } ?: false
-        if (!acquired) {
-            Timber.tag(TAG).w(
-                "Token generation exceeded ${maximumWaitMillis}ms while waiting for the engine",
-            )
-            return null
-        }
-
-        return try {
-            val remainingMillis = deadline - SystemClock.elapsedRealtime()
-            if (remainingMillis <= 0L) {
-                Timber.tag(TAG).w(
-                    "Token generation exceeded ${maximumWaitMillis}ms stream resolution budget",
-                )
-                null
-            } else {
-                mintTokenLocked(
-                    ctx = ctx,
-                    videoId = videoId,
-                    sessionId = sessionId,
-                    maximumOperationMillis = remainingMillis,
-                )
+        return withTimeoutOrNull(maximumWaitMillis) {
+            mutex.withLock {
+                val remainingMillis = deadline - SystemClock.elapsedRealtime()
+                if (remainingMillis <= 0L) {
+                    Timber.tag(TAG).w(
+                        "Token generation exceeded ${maximumWaitMillis}ms stream resolution budget",
+                    )
+                    null
+                } else {
+                    mintTokenLocked(
+                        ctx = ctx,
+                        videoId = videoId,
+                        sessionId = sessionId,
+                        maximumOperationMillis = remainingMillis,
+                    )
+                }
             }
-        } finally {
-            mutex.unlock()
+        } ?: run {
+            Timber.tag(TAG).w(
+                "Token generation exceeded ${maximumWaitMillis}ms while waiting for or generating the engine",
+            )
+            null
         }
     }
 
