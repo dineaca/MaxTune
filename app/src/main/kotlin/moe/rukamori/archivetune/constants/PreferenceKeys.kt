@@ -40,7 +40,15 @@ val HidePlayerThumbnailKey = booleanPreferencesKey("hidePlayerThumbnail")
 val ArchiveTuneCanvasKey = booleanPreferencesKey("archiveTuneCanvas")
 val AudioFocusBehaviorKey = stringPreferencesKey("audioFocusBehavior")
 val AudioFocusResumeAfterCallKey = booleanPreferencesKey("audioFocusResumeAfterCall")
-const val AUDIO_FOCUS_BEHAVIOR_DEFAULT = 2
+const val AUDIO_FOCUS_BEHAVIOR_DEFAULT = 4
+
+enum class AudioFocusBehavior {
+    LEVEL_0,
+    LEVEL_1,
+    LEVEL_2,
+    LEVEL_3,
+    LEVEL_4,
+}
 val CanvasSourceKey = stringPreferencesKey("canvasSource")
 val CanvasWifiOnlyKey = booleanPreferencesKey("canvasWifiOnly")
 val StopMusicOnAndroidAutoDisconnectKey = booleanPreferencesKey("stopMusicOnAndroidAutoDisconnect")

@@ -119,12 +119,6 @@ fun AutoCustomFolderEditor(
                     }
                 },
                 actions = {
-                    IconButton(
-                        onClick = { showPicker = true },
-                        onLongClick = { showPicker = true },
-                    ) {
-                        Icon(painterResource(R.drawable.add), contentDescription = null)
-                    }
                     // Home and Library are fixed parts of the tree and keep their names. Their
                     // sub-folders, and folders the user created, can be renamed.
                     if (folder?.isProtected != true || subFolderId != null) {
@@ -245,6 +239,10 @@ fun AutoCustomFolderEditor(
                             viewModel.setChildHidden(folderId, subFolderId, childId, !visible)
                         },
                         tile = child.tile,
+                        artworkKey = when (child) {
+                            is AutoFolderChild.Item -> child.key
+                            is AutoFolderChild.SubFolder -> child.id
+                        },
                         onTileChange = { asTile ->
                             viewModel.setChildTile(folderId, subFolderId, childId, asTile)
                         },
@@ -396,7 +394,7 @@ private fun AutoFolderPickerDialog(
                     val isCurrentRoot = target.id == currentFolderId && currentSubFolderId == null
                     item(key = "folder_${target.id}") {
                         FolderPickerRow(
-                            title = target.title.ifBlank { stringResource(R.string.filter_library) },
+                            title = autoFolderTitle(target),
                             iconRes = if (target.isHome) R.drawable.home_filled else R.drawable.snippet_folder,
                             enabled = !isCurrentRoot,
                             indent = 0.dp,
@@ -468,7 +466,7 @@ internal fun AutoItemPickerDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.android_auto_add_item)) },
+        title = { Text(stringResource(R.string.android_auto_select_item)) },
         text = {
             LazyColumn(modifier = Modifier.heightIn(max = 420.dp)) {
                 if (loading) {

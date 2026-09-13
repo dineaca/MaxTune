@@ -432,6 +432,7 @@ internal fun ReorderRow(
     onRowClick: (() -> Unit)? = null,
     /** Null hides the tile/row control for rows where the display style is not configurable. */
     tile: Boolean? = null,
+    artworkKey: String = key,
     onTileChange: (Boolean) -> Unit = {},
     trailing: @Composable (() -> Unit)? = null,
 ) {
@@ -440,19 +441,22 @@ internal fun ReorderRow(
     var showDisplaySettings by remember { mutableStateOf(false) }
     var styleMenuExpanded by remember { mutableStateOf(false) }
     var previewTile by remember(key) { mutableStateOf(tile == true) }
-    var artwork by remember(key) { mutableStateOf<Uri?>(null) }
-    var artworkLoading by remember(key) { mutableStateOf(false) }
+    var artwork by remember(artworkKey) { mutableStateOf<Uri?>(null) }
+    var artworkLoading by remember(artworkKey) { mutableStateOf(false) }
     val imagePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
             artworkLoading = true
             scope.launch {
-                artwork = withContext(Dispatchers.IO) { AutoArtworkRepository.importArtwork(context, key, uri) }
+                artwork = withContext(Dispatchers.IO) { AutoArtworkRepository.importArtwork(context, artworkKey, uri) }
                 artworkLoading = false
             }
         }
     }
-    LaunchedEffect(key) {
-        artwork = withContext(Dispatchers.IO) { AutoArtworkRepository.artworkUri(context, key) }
+    LaunchedEffect(artworkKey) {
+        artwork = withContext(Dispatchers.IO) { AutoArtworkRepository.artworkUri(context, artworkKey) }
+    }
+    LaunchedEffect(tile) {
+        previewTile = tile == true
     }
     Box(
         modifier =
@@ -636,7 +640,7 @@ internal fun ReorderRow(
                         TextButton(
                             enabled = !artworkLoading,
                             onClick = {
-                                AutoArtworkRepository.resetArtwork(context, key)
+                                AutoArtworkRepository.resetArtwork(context, artworkKey)
                                 artwork = null
                             },
                         ) {

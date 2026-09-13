@@ -7,16 +7,30 @@
 
 package moe.rukamori.archivetune.ui.screens.settings
 
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -25,15 +39,19 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
+import androidx.core.content.ContextCompat
 import com.google.common.collect.ImmutableList
 import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
 import moe.rukamori.archivetune.R
@@ -42,6 +60,9 @@ import moe.rukamori.archivetune.constants.AudioNormalizationKey
 import moe.rukamori.archivetune.constants.AudioOffload
 import moe.rukamori.archivetune.constants.AudioQuality
 import moe.rukamori.archivetune.constants.AudioQualityKey
+import moe.rukamori.archivetune.constants.AudioFocusBehavior
+import moe.rukamori.archivetune.constants.AudioFocusBehaviorKey
+import moe.rukamori.archivetune.constants.AudioFocusResumeAfterCallKey
 import moe.rukamori.archivetune.constants.AutoDownloadOnLikeKey
 import moe.rukamori.archivetune.constants.AutoSkipNextOnErrorKey
 import moe.rukamori.archivetune.constants.AutoStartOnBluetoothKey
@@ -85,6 +106,7 @@ import moe.rukamori.archivetune.viewmodels.SponsorBlockSettingsViewModel
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PlayerSettings(navController: NavController) {
+    val context = LocalContext.current
     val playbackPerformanceSettingsViewModel: PlaybackPerformanceSettingsViewModel =
         hiltViewModel()
     val playbackPerformanceSettingsState by
@@ -191,6 +213,16 @@ fun PlayerSettings(navController: NavController) {
             AutoSkipNextOnErrorKey,
             defaultValue = false,
         )
+    val (audioFocusBehavior, onAudioFocusBehaviorChange) =
+        rememberEnumPreference(
+            AudioFocusBehaviorKey,
+            defaultValue = AudioFocusBehavior.LEVEL_4,
+        )
+    val (audioFocusResumeAfterCall, onAudioFocusResumeAfterCallChange) =
+        rememberPreference(
+            AudioFocusResumeAfterCallKey,
+            defaultValue = true,
+        )
     val (pauseOnDeviceMute, onPauseOnDeviceMuteChange) =
         rememberPreference(
             PauseOnDeviceMuteKey,
@@ -259,6 +291,13 @@ fun PlayerSettings(navController: NavController) {
         )
     var showArtistSeparatorsDialog by remember { mutableStateOf(false) }
     var showExternalDownloaderPackageDialog by remember { mutableStateOf(false) }
+    val phoneStatePermissionLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    val requestPhoneStatePermissionIfNeeded: () -> Unit = {
+        if (ContextCompat.checkSelfPermission(context, Manifest.permission.READ_PHONE_STATE) != PackageManager.PERMISSION_GRANTED) {
+            phoneStatePermissionLauncher.launch(Manifest.permission.READ_PHONE_STATE)
+        }
+    }
 
     if (showArtistSeparatorsDialog) {
         ArtistSeparatorsDialog(
@@ -351,6 +390,43 @@ fun PlayerSettings(navController: NavController) {
                         icon = { Icon(painterResource(R.drawable.history), null) },
                         value = historyDuration,
                         onValueChange = onHistoryDurationChange,
+                    )
+                }
+
+                item {
+                    EnumListPreference(
+                        title = { Text(stringResource(R.string.audio_focus)) },
+                        description = stringResource(R.string.audio_focus_desc),
+                        icon = { Icon(painterResource(R.drawable.graphic_eq), null) },
+                        selectedValue = audioFocusBehavior,
+                        valueText = { behavior ->
+                            stringResource(
+                                when (behavior) {
+                                    AudioFocusBehavior.LEVEL_0 -> R.string.audio_focus_level_0
+                                    AudioFocusBehavior.LEVEL_1 -> R.string.audio_focus_level_1
+                                    AudioFocusBehavior.LEVEL_2 -> R.string.audio_focus_level_2
+                                    AudioFocusBehavior.LEVEL_3 -> R.string.audio_focus_level_3
+                                    AudioFocusBehavior.LEVEL_4 -> R.string.audio_focus_level_4
+                                },
+                            )
+                        },
+                        onValueSelected = { behavior ->
+                            onAudioFocusBehaviorChange(behavior)
+                            if (behavior != AudioFocusBehavior.LEVEL_0) requestPhoneStatePermissionIfNeeded()
+                        },
+                    )
+                }
+
+                item(visible = audioFocusBehavior != AudioFocusBehavior.LEVEL_0) {
+                    SwitchPreference(
+                        title = { Text(stringResource(R.string.audio_focus_resume_after_call)) },
+                        description = stringResource(R.string.audio_focus_resume_after_call_desc),
+                        icon = { Icon(painterResource(R.drawable.play), null) },
+                        checked = audioFocusResumeAfterCall,
+                        onCheckedChange = { enabled ->
+                            onAudioFocusResumeAfterCallChange(enabled)
+                            if (enabled) requestPhoneStatePermissionIfNeeded()
+                        },
                     )
                 }
 

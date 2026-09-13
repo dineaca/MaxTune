@@ -237,8 +237,8 @@
     <string name="continuous">Continuous</string>
     <string name="liked">Liked</string>
     <string name="offline">Downloaded</string>
-    <string name="my_top">My top</string>
-    <string name="cached_playlist">Cached</string>
+    <string name="my_top">My Top</string>
+    <string name="cached_playlist">Cached songs</string>
     <string name="sync_playlist">Sync playlist</string>
     <string name="playlist_sync_progress_step">%1$d/%2$d Songs</string>
     <string name="playlist_sync_failed">Playlist sync failed: %1$s</string>
@@ -786,4 +786,13 @@
     <string name="auto_error_network">Network error. Check your connection and try again</string>
     <string name="auto_error_browse">Unable to load this content</string>
     <string name="auto_open_on_phone">Open ArchiveTune on phone</string>
+    <string name="audio_focus">Audio focus</string>
+    <string name="audio_focus_desc">Choose how playback reacts to phone calls and other apps that request audio focus</string>
+    <string name="audio_focus_level_0">Level 0: Never interrupt</string>
+    <string name="audio_focus_level_1">Level 1: Calls only</string>
+    <string name="audio_focus_level_2">Level 2: Calls and other apps</string>
+    <string name="audio_focus_level_3">Level 3: Duck for short sounds</string>
+    <string name="audio_focus_level_4">Level 4: Interrupt for everything</string>
+    <string name="audio_focus_resume_after_call">Resume after call ends</string>
+    <string name="audio_focus_resume_after_call_desc">Continue playback automatically once a phone call ends</string>
 </resources>

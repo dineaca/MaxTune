@@ -78,7 +78,7 @@ fun homeSectionTitleRes(key: String): Int? =
         HomeSectionKeys.QUICK_PICKS -> R.string.quick_picks
         HomeSectionKeys.SPEED_DIAL -> R.string.speed_dial
         HomeSectionKeys.KEEP_LISTENING -> R.string.keep_listening
-        HomeSectionKeys.ACCOUNT_PLAYLISTS -> R.string.your_playlists
+        HomeSectionKeys.ACCOUNT_PLAYLISTS -> R.string.your_youtube_playlists
         HomeSectionKeys.FORGOTTEN_FAVORITES -> R.string.forgotten_favorites
         HomeSectionKeys.SIMILAR_RECOMMENDATIONS -> R.string.home_section_similar_recommendations
         HomeSectionKeys.AUTO_SUGGESTED_SONGS -> R.string.android_auto_suggested_songs

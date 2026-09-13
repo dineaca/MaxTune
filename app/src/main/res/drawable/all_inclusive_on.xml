@@ -1,4 +1,4 @@
-<!--
+﻿<!--
   Active state for the continuous-playlist button.
 
   Android Auto has no toggle state for custom actions, so "on" has to be carried by the icon itself.

@@ -22,6 +22,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
+import android.Manifest
 import android.database.ContentObserver
 import android.database.SQLException
 import android.media.AudioDeviceCallback
@@ -40,9 +41,13 @@ import android.os.Binder
 import android.os.Build
 import android.os.Handler
 import android.os.PowerManager
+import android.telephony.PhoneStateListener
+import android.telephony.TelephonyCallback
+import android.telephony.TelephonyManager
 import android.util.LruCache
 import android.widget.Toast
 import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
 import androidx.core.net.toUri
 import androidx.datastore.preferences.core.Preferences
@@ -134,6 +139,9 @@ import moe.rukamori.archivetune.constants.AudioQuality
 import moe.rukamori.archivetune.constants.AudioQualityKey
 import moe.rukamori.archivetune.constants.AutoDownloadOnLikeKey
 import moe.rukamori.archivetune.constants.AutoLoadMoreKey
+import moe.rukamori.archivetune.constants.AutoPlaybackButton
+import moe.rukamori.archivetune.constants.AutoPlaybackButtonsHiddenKey
+import moe.rukamori.archivetune.constants.AutoPlaybackButtonsOrderKey
 import moe.rukamori.archivetune.constants.AutoSkipNextOnErrorKey
 import moe.rukamori.archivetune.constants.AutoStartOnBluetoothKey
 import moe.rukamori.archivetune.constants.CrossfadeDurationKey
@@ -165,6 +173,7 @@ import moe.rukamori.archivetune.constants.LastFMUseNowPlaying
 import moe.rukamori.archivetune.constants.ListenBrainzEnabledKey
 import moe.rukamori.archivetune.constants.ListenBrainzTokenKey
 import moe.rukamori.archivetune.constants.MaxSongCacheSizeKey
+import moe.rukamori.archivetune.constants.MediaSessionConstants.CommandToggleInfiniteQueue
 import moe.rukamori.archivetune.constants.MediaSessionConstants.CommandToggleLike
 import moe.rukamori.archivetune.constants.MediaSessionConstants.CommandToggleRepeatMode
 import moe.rukamori.archivetune.constants.MediaSessionConstants.CommandToggleShuffle
@@ -174,6 +183,7 @@ import moe.rukamori.archivetune.constants.PauseOnDeviceMuteKey
 import moe.rukamori.archivetune.constants.AUDIO_FOCUS_BEHAVIOR_DEFAULT
 import moe.rukamori.archivetune.constants.AudioFocusBehaviorKey
 import moe.rukamori.archivetune.constants.AudioFocusResumeAfterCallKey
+import moe.rukamori.archivetune.constants.AudioFocusBehavior
 import moe.rukamori.archivetune.constants.PermanentShuffleKey
 import moe.rukamori.archivetune.constants.PersistentQueueKey
 import moe.rukamori.archivetune.constants.PlayerVolumeKey
@@ -184,6 +194,7 @@ import moe.rukamori.archivetune.constants.ScrobbleMinSongDurationKey
 import moe.rukamori.archivetune.constants.ShowLyricsKey
 import moe.rukamori.archivetune.constants.SkipSilenceKey
 import moe.rukamori.archivetune.constants.SmartTrimmerKey
+import moe.rukamori.archivetune.constants.StopMusicOnAndroidAutoDisconnectKey
 import moe.rukamori.archivetune.constants.StopMusicOnTaskClearKey
 import moe.rukamori.archivetune.constants.TogetherClientIdKey
 import moe.rukamori.archivetune.constants.WakelockKey
@@ -250,6 +261,7 @@ import moe.rukamori.archivetune.utils.StreamClientUtils
 import moe.rukamori.archivetune.utils.SyncUtils
 import moe.rukamori.archivetune.utils.YTPlayerUtils
 import moe.rukamori.archivetune.utils.dataStore
+import moe.rukamori.archivetune.constants.effectiveAutoBrowseOrder
 import moe.rukamori.archivetune.utils.enumPreference
 import moe.rukamori.archivetune.utils.get
 import moe.rukamori.archivetune.utils.getAsync
@@ -329,6 +341,13 @@ class MusicService :
     private var audioFocusLevel = AUDIO_FOCUS_BEHAVIOR_DEFAULT
     private var resumeAfterCallEnabled = true
     private var keepingPlaybackWithoutAudioFocus = false
+    private var phoneCallActive = false
+    private var resumeAfterPhoneCall = false
+    private var callResumeJob: Job? = null
+    private var telephonyListenerRegistered = false
+    private var telephonyManager: TelephonyManager? = null
+    private var telephonyCallback: TelephonyCallback? = null
+    private var phoneStateListener: PhoneStateListener? = null
     private var pauseOnDeviceMuteEnabled = false
     private var deviceMutePlaybackRecoveryVolumePercent = 0
     private var wasAutoPausedByDeviceMute = false
@@ -337,6 +356,8 @@ class MusicService :
     private var hasAudioFocus = false
     private var autoStartOnBluetoothEnabled = false
     private var bluetoothReceiverRegistered = false
+    private var stopMusicOnAndroidAutoDisconnectEnabled = false
+    private var preservingPlaybackResume = false
     private var wakeLock: PowerManager.WakeLock? = null
     private var wakelockEnabled = false
     private var audioDeviceCallbackRegistered = false
@@ -426,6 +447,9 @@ class MusicService :
     private var hideMusicVideos = false
     private var infiniteQueueJob: Job? = null
     private var infiniteQueueGeneration = 0L
+    private var queueAutoExtendAllowed = true
+    private var radioQueueActive = false
+    private var lastPublishedCustomLayout: List<CommandButton>? = null
     private val persistentStateLock = Any()
     private val persistentSaveGeneration = AtomicLong(0L)
 
@@ -464,6 +488,7 @@ class MusicService :
     private val pendingDiscordRefreshWaiters = mutableListOf<CompletableDeferred<Boolean>>()
     private val discordRefreshWaitersMutex = Mutex()
     private val toggleLikeMutex = Mutex()
+    private val toggleInfiniteQueueMutex = Mutex()
 
     @Volatile
     private var lastLoginRecoveryPrompt: Pair<String, Long>? = null
@@ -1215,6 +1240,8 @@ class MusicService :
                 .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "ArchiveTune:Playback")
                 .also { it.setReferenceCounted(false) }
         setupAudioFocusRequest()
+        telephonyManager = getSystemService(TelephonyManager::class.java)
+        registerTelephonyListener()
         audioManager.registerAudioDeviceCallback(audioDeviceCallback, android.os.Handler(mainLooper))
         audioDeviceCallbackRegistered = true
         lastAudioOutputDeviceSignature = currentAudioOutputDeviceSignature()
@@ -1261,7 +1288,10 @@ class MusicService :
         mediaLibrarySessionCallback.apply {
             toggleLike = ::toggleLike
             toggleStartRadio = ::toggleStartRadio
+            toggleInfiniteQueue = ::toggleInfiniteQueue
             toggleLibrary = ::toggleLibrary
+            onAndroidAutoDisconnected = ::handleAndroidAutoDisconnected
+            onAutoQueueStarted = ::applyAutoQueueContext
         }
         mediaSession =
             MediaLibrarySession
@@ -1388,7 +1418,12 @@ class MusicService :
             }
 
         dataStore.data
-            .map { it[AudioFocusBehaviorKey]?.toIntOrNull()?.coerceIn(0, 4) ?: AUDIO_FOCUS_BEHAVIOR_DEFAULT }
+            .map {
+                val stored = it[AudioFocusBehaviorKey].orEmpty()
+                stored.toIntOrNull()?.coerceIn(0, 4)
+                    ?: runCatching { AudioFocusBehavior.valueOf(stored).ordinal }
+                        .getOrDefault(AUDIO_FOCUS_BEHAVIOR_DEFAULT)
+            }
             .distinctUntilChanged()
             .collectLatest(scope) { level ->
                 audioFocusLevel = level
@@ -1417,6 +1452,23 @@ class MusicService :
                 } else {
                     unregisterBluetoothReceiver()
                 }
+            }
+
+        dataStore.data
+            .map { it[StopMusicOnAndroidAutoDisconnectKey] ?: false }
+            .distinctUntilChanged()
+            .collectLatest(scope) { enabled ->
+                stopMusicOnAndroidAutoDisconnectEnabled = enabled
+            }
+
+        dataStore.data
+            .map { preferences ->
+                preferences[AutoPlaybackButtonsOrderKey] to
+                    (preferences[AutoPlaybackButtonsHiddenKey] ?: emptySet())
+            }
+            .distinctUntilChanged()
+            .collectLatest(scope) {
+                updateNotification()
             }
 
         combine(
@@ -3312,13 +3364,48 @@ class MusicService :
     private fun pauseForAudioFocusLoss(resumeWhenFocusReturns: Boolean) {
         audioFocusVolumeFactor.value = 1f
         wasPlayingBeforeAudioFocusLoss = resumeWhenFocusReturns && player.playWhenReady
-        if (player.playWhenReady) {
-            player.pause()
+        pausePreservingPlaybackResume()
+    }
+
+    private fun pausePreservingPlaybackResume() {
+        preservingPlaybackResume = true
+        try {
+            if (player.playWhenReady) player.pause()
+        } finally {
+            preservingPlaybackResume = false
+        }
+    }
+
+    private fun cancelPendingPlaybackResumes() {
+        wasPlayingBeforeAudioFocusLoss = false
+        resumeAfterPhoneCall = false
+        callResumeJob?.cancel()
+        callResumeJob = null
+    }
+
+    private fun pauseForPhoneCall() {
+        resumeAfterPhoneCall = resumeAfterCallEnabled && player.playWhenReady
+        pauseForAudioFocusLoss(resumeWhenFocusReturns = false)
+        if (!resumeAfterPhoneCall || callResumeJob?.isActive == true) return
+        callResumeJob = scope.launch {
+            while (resumeAfterPhoneCall) {
+                delay(500L)
+                if (isInPhoneCall()) continue
+                if (requestAudioFocus()) {
+                    resumeAfterPhoneCall = false
+                    player.play()
+                    break
+                }
+            }
         }
     }
 
     private fun ensureAudioFocusForActivePlayback(): Boolean {
         if (!player.playWhenReady) return true
+        if (audioFocusLevel >= AudioFocusBehavior.LEVEL_1.ordinal && isInPhoneCall()) {
+            pauseForPhoneCall()
+            return false
+        }
         if (requestAudioFocus()) return true
         pauseForAudioFocusLoss(resumeWhenFocusReturns = true)
         return false
@@ -3341,7 +3428,10 @@ class MusicService :
 
             AudioManager.AUDIOFOCUS_LOSS -> {
                 hasAudioFocus = false
-                if (audioFocusLevel >= 2) {
+                if (isInPhoneCall() && audioFocusLevel >= AudioFocusBehavior.LEVEL_1.ordinal) {
+                    pauseForPhoneCall()
+                    abandonAudioFocus()
+                } else if (audioFocusLevel >= AudioFocusBehavior.LEVEL_2.ordinal) {
                     pauseForAudioFocusLoss(resumeWhenFocusReturns = false)
                     abandonAudioFocus()
                 } else {
@@ -3353,7 +3443,9 @@ class MusicService :
 
             AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> {
                 hasAudioFocus = false
-                if (audioFocusLevel >= 2) {
+                if (isInPhoneCall() && audioFocusLevel >= AudioFocusBehavior.LEVEL_1.ordinal) {
+                    pauseForPhoneCall()
+                } else if (audioFocusLevel >= AudioFocusBehavior.LEVEL_2.ordinal) {
                     pauseForAudioFocusLoss(resumeWhenFocusReturns = resumeAfterCallEnabled)
                 } else {
                     keepingPlaybackWithoutAudioFocus = true
@@ -3363,7 +3455,9 @@ class MusicService :
             }
 
             AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK -> {
-                if (audioFocusLevel >= 4) {
+                if (isInPhoneCall() && audioFocusLevel >= AudioFocusBehavior.LEVEL_1.ordinal) {
+                    pauseForPhoneCall()
+                } else if (audioFocusLevel >= AudioFocusBehavior.LEVEL_4.ordinal) {
                     hasAudioFocus = false
                     pauseForAudioFocusLoss(resumeWhenFocusReturns = true)
                 } else if (audioFocusLevel == 3) {
@@ -3431,11 +3525,57 @@ class MusicService :
     fun hasAudioFocusForPlayback(): Boolean = hasAudioFocus
 
     private fun isInPhoneCall(): Boolean =
-        runCatching {
+        phoneCallActive || runCatching {
             audioManager.mode == AudioManager.MODE_IN_CALL ||
                 audioManager.mode == AudioManager.MODE_IN_COMMUNICATION ||
                 audioManager.mode == AudioManager.MODE_RINGTONE
         }.getOrDefault(false)
+
+    private fun registerTelephonyListener() {
+        if (telephonyListenerRegistered) return
+        val manager = telephonyManager ?: return
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_PHONE_STATE) != PackageManager.PERMISSION_GRANTED) return
+        runCatching {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                val callback = object : TelephonyCallback(), TelephonyCallback.CallStateListener {
+                    override fun onCallStateChanged(state: Int) {
+                        phoneCallActive = state != TelephonyManager.CALL_STATE_IDLE
+                    }
+                }
+                manager.registerTelephonyCallback(mainExecutor, callback)
+                telephonyCallback = callback
+            } else {
+                @Suppress("DEPRECATION")
+                val listener = object : PhoneStateListener() {
+                    @Deprecated("Deprecated in Java")
+                    override fun onCallStateChanged(state: Int, phoneNumber: String?) {
+                        phoneCallActive = state != TelephonyManager.CALL_STATE_IDLE
+                    }
+                }
+                @Suppress("DEPRECATION")
+                manager.listen(listener, PhoneStateListener.LISTEN_CALL_STATE)
+                phoneStateListener = listener
+            }
+            telephonyListenerRegistered = true
+        }
+    }
+
+    private fun unregisterTelephonyListener() {
+        runCatching {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                telephonyCallback?.let { telephonyManager?.unregisterTelephonyCallback(it) }
+            } else {
+                @Suppress("DEPRECATION")
+                phoneStateListener?.let {
+                    telephonyManager?.listen(it, PhoneStateListener.LISTEN_NONE)
+                }
+            }
+        }
+        telephonyCallback = null
+        phoneStateListener = null
+        telephonyListenerRegistered = false
+        phoneCallActive = false
+    }
 
     private fun isDeviceMutedNow(): Boolean {
         val streamVolume =
@@ -3861,60 +4001,115 @@ class MusicService :
 
     private fun updateNotification() {
         try {
-            val customLayout =
-                listOf(
-                    CommandButton
-                        .Builder()
-                        .setDisplayName(
-                            getString(
-                                if (currentSong.value?.song?.liked == true) {
-                                    R.string.action_remove_like
-                                } else {
-                                    R.string.action_like
-                                },
-                            ),
-                        ).setIconResId(if (currentSong.value?.song?.liked == true) R.drawable.favorite else R.drawable.favorite_border)
-                        .setSessionCommand(CommandToggleLike)
-                        .setEnabled(currentSong.value != null)
-                        .build(),
-                    CommandButton
-                        .Builder()
-                        .setDisplayName(
-                            getString(
+            val likeButton =
+                CommandButton
+                    .Builder()
+                    .setDisplayName(
+                        getString(
+                            if (currentSong.value?.song?.liked == true) R.string.action_remove_like else R.string.action_like,
+                        ),
+                    ).setIconResId(if (currentSong.value?.song?.liked == true) R.drawable.favorite else R.drawable.favorite_border)
+                    .setSessionCommand(CommandToggleLike)
+                    .setEnabled(currentSong.value != null)
+                    .build()
+
+            fun configurableButton(button: AutoPlaybackButton): CommandButton =
+                when (button) {
+                    AutoPlaybackButton.REPEAT ->
+                        CommandButton
+                            .Builder()
+                            .setDisplayName(
+                                getString(
+                                    when (player.repeatMode) {
+                                        REPEAT_MODE_OFF -> R.string.repeat_mode_off
+                                        REPEAT_MODE_ONE -> R.string.repeat_mode_one
+                                        REPEAT_MODE_ALL -> R.string.repeat_mode_all
+                                        else -> R.string.repeat_mode_off
+                                    },
+                                ),
+                            ).setIconResId(
                                 when (player.repeatMode) {
-                                    REPEAT_MODE_OFF -> R.string.repeat_mode_off
-                                    REPEAT_MODE_ONE -> R.string.repeat_mode_one
-                                    REPEAT_MODE_ALL -> R.string.repeat_mode_all
-                                    else -> R.string.repeat_mode_off
+                                    REPEAT_MODE_OFF -> R.drawable.repeat
+                                    REPEAT_MODE_ONE -> R.drawable.repeat_one_on
+                                    REPEAT_MODE_ALL -> R.drawable.repeat_on
+                                    else -> R.drawable.repeat
                                 },
-                            ),
-                        ).setIconResId(
-                            when (player.repeatMode) {
-                                REPEAT_MODE_OFF -> R.drawable.repeat
-                                REPEAT_MODE_ONE -> R.drawable.repeat_one_on
-                                REPEAT_MODE_ALL -> R.drawable.repeat_on
-                                else -> R.drawable.repeat
-                            },
-                        ).setSessionCommand(CommandToggleRepeatMode)
-                        .build(),
-                    CommandButton
-                        .Builder()
-                        .setDisplayName(
-                            getString(if (player.shuffleModeEnabled) R.string.action_shuffle_off else R.string.action_shuffle_on),
-                        ).setIconResId(if (player.shuffleModeEnabled) R.drawable.shuffle_on else R.drawable.shuffle)
-                        .setSessionCommand(CommandToggleShuffle)
-                        .build(),
-                    CommandButton
-                        .Builder()
-                        .setDisplayName(getString(R.string.start_radio))
-                        .setIconResId(R.drawable.radio)
-                        .setSessionCommand(CommandToggleStartRadio)
-                        .setEnabled(currentSong.value != null && currentMediaMetadata.value?.isPodcast != true)
-                        .build(),
-                )
+                            ).setSessionCommand(CommandToggleRepeatMode)
+                            .build()
+
+                    AutoPlaybackButton.SHUFFLE ->
+                        CommandButton
+                            .Builder()
+                            .setDisplayName(
+                                getString(if (player.shuffleModeEnabled) R.string.action_shuffle_off else R.string.action_shuffle_on),
+                            ).setIconResId(if (player.shuffleModeEnabled) R.drawable.shuffle_on else R.drawable.shuffle)
+                            .setSessionCommand(CommandToggleShuffle)
+                            .build()
+
+                    AutoPlaybackButton.RADIO ->
+                        CommandButton
+                            .Builder()
+                            .setDisplayName(getString(R.string.start_radio))
+                            .setIconResId(if (radioQueueActive) R.drawable.radio_on else R.drawable.radio)
+                            .setSessionCommand(CommandToggleStartRadio)
+                            .build()
+
+                    AutoPlaybackButton.CONTINUOUS ->
+                        CommandButton
+                            .Builder()
+                            .setDisplayName(getString(R.string.similar_content))
+                            .setIconResId(if (dataStore.get(AutoLoadMoreKey, true)) R.drawable.all_inclusive_on else R.drawable.all_inclusive)
+                            .setSessionCommand(CommandToggleInfiniteQueue)
+                            .build()
+                }
+
+            val configurableButtons =
+                effectiveAutoBrowseOrder(
+                    orderStr = dataStore.get(AutoPlaybackButtonsOrderKey),
+                    hidden = dataStore.get(AutoPlaybackButtonsHiddenKey, emptySet()),
+                    defaults = AutoPlaybackButton.entries,
+                ).filter(::isPlaybackButtonApplicable).map(::configurableButton)
+            val customLayout = listOf(likeButton) + configurableButtons
+            if (customLayout == lastPublishedCustomLayout) return
+            lastPublishedCustomLayout = customLayout
             mediaSession.setCustomLayout(customLayout)
+            mediaSession.setMediaButtonPreferences(customLayout)
         } catch (e: Exception) {
             reportException(e)
+        }
+    }
+
+    private fun isCurrentPlaybackItemLocal(metadata: MediaMetadata): Boolean =
+        currentSong.value?.song?.isLocal == true ||
+            metadata.id.trim().isLocalMediaId() ||
+            player.currentMediaItem?.localConfiguration?.uri?.shouldBypassPlayerCache() == true
+
+    private fun isPlaybackButtonApplicable(button: AutoPlaybackButton): Boolean =
+        when (button) {
+            AutoPlaybackButton.REPEAT,
+            AutoPlaybackButton.SHUFFLE,
+            -> true
+
+            AutoPlaybackButton.RADIO,
+            AutoPlaybackButton.CONTINUOUS,
+            -> currentMediaMetadata.value?.let { !isCurrentPlaybackItemLocal(it) } ?: true
+        }
+
+    private fun applyAutoQueueContext(autoQueue: MediaLibrarySessionCallback.AutoQueueContext) {
+        cancelInfiniteQueueBootstrap()
+        clearAutomix()
+        currentQueue = EmptyQueue
+        radioQueueActive = false
+        queueAutoExtendAllowed = !autoQueue.finite
+        queueTitle = autoQueue.title?.trim()?.takeIf(String::isNotBlank)
+        updateNotification()
+    }
+
+    private fun handleAndroidAutoDisconnected() {
+        if (!stopMusicOnAndroidAutoDisconnectEnabled) return
+        cancelPendingPlaybackResumes()
+        if (player.playWhenReady || player.isPlaying) {
+            player.pause()
         }
     }
 
@@ -4053,6 +4248,8 @@ class MusicService :
         suppressAutoPlayback = false
         currentQueue = queue
         queueTitle = null
+        radioQueueActive = false
+        queueAutoExtendAllowed = true
         val permanentShuffle = dataStore.get(PermanentShuffleKey, false)
         if (!permanentShuffle) {
             player.shuffleModeEnabled = false
@@ -4134,6 +4331,7 @@ class MusicService :
 
             if (
                 autoLoadMoreEnabled &&
+                queueAutoExtendAllowed &&
                 player.currentMetadata?.isPodcast != true &&
                 !queue.hasNextPage() &&
                 player.mediaItemCount - player.currentMediaItemIndex <= 3
@@ -4261,6 +4459,9 @@ class MusicService :
             }
 
             currentQueue = radioQueue
+            radioQueueActive = true
+            queueAutoExtendAllowed = true
+            updateNotification()
         }
     }
 
@@ -4270,6 +4471,8 @@ class MusicService :
 
     fun onInfiniteQueueDisabled() {
         cancelInfiniteQueueBootstrap()
+        radioQueueActive = false
+        updateNotification()
         val currentIndex = player.currentMediaItemIndex
         val idsToRemove = synchronized(autoAddedMediaIds) { autoAddedMediaIds.toSet() }
         if (idsToRemove.isEmpty()) {
@@ -4337,9 +4540,12 @@ class MusicService :
                     }
 
                     currentQueue = radioQueue
+                    queueAutoExtendAllowed = true
 
-                    if (player.playbackState == Player.STATE_ENDED ||
+                    if (player.playWhenReady &&
+                        (player.playbackState == Player.STATE_ENDED ||
                         player.mediaItemCount == player.currentMediaItemIndex + 1
+                        )
                     ) {
                         player.seekToNext()
                         player.play()
@@ -4364,6 +4570,26 @@ class MusicService :
         infiniteQueueLoading.value = false
     }
 
+    fun toggleInfiniteQueue() {
+        val metadata = player.currentMetadata ?: return
+        if (isCurrentPlaybackItemLocal(metadata)) return
+
+        scope.launch(SilentHandler) {
+            toggleInfiniteQueueMutex.withLock {
+                val latestMetadata = player.currentMetadata ?: return@withLock
+                if (isCurrentPlaybackItemLocal(latestMetadata)) return@withLock
+
+                var enabled = false
+                dataStore.edit { preferences ->
+                    enabled = !(preferences[AutoLoadMoreKey] ?: true)
+                    preferences[AutoLoadMoreKey] = enabled
+                }
+                updateNotification()
+                if (enabled) onInfiniteQueueEnabled() else onInfiniteQueueDisabled()
+            }
+        }
+    }
+
     fun stopAndClearPlayback(clearPersistentState: Boolean = false) {
         cancelRestoredQueueHydration()
         cancelInfiniteQueueBootstrap()
@@ -4372,6 +4598,7 @@ class MusicService :
         clearAutomix()
         currentQueue = EmptyQueue
         queueTitle = null
+        radioQueueActive = false
         waitingForNetworkConnection.value = false
         currentMediaMetadata.value = null
         player.playWhenReady = false
@@ -6752,6 +6979,7 @@ class MusicService :
         // Auto-load more from queue if available
         if (!suppressAutoPlayback &&
             !timelineEmpty &&
+            queueAutoExtendAllowed &&
             currentMediaMetadata.value?.isPodcast != true &&
             dataStore.get(AutoLoadMoreKey, true) &&
             reason != Player.MEDIA_ITEM_TRANSITION_REASON_REPEAT &&
@@ -6780,6 +7008,7 @@ class MusicService :
 
         if (!suppressAutoPlayback &&
             !timelineEmpty &&
+            queueAutoExtendAllowed &&
             dataStore.get(AutoLoadMoreKey, true) &&
             reason != Player.MEDIA_ITEM_TRANSITION_REASON_REPEAT &&
             player.repeatMode == REPEAT_MODE_OFF &&
@@ -6826,6 +7055,7 @@ class MusicService :
             }
             if (playbackState == Player.STATE_ENDED &&
                 !suppressAutoPlayback &&
+                queueAutoExtendAllowed &&
                 player.currentMetadata?.isPodcast != true &&
                 dataStore.get(AutoLoadMoreKey, true) &&
                 player.repeatMode == REPEAT_MODE_OFF &&
@@ -6853,6 +7083,9 @@ class MusicService :
         reason: Int,
     ) {
         super.onPlayWhenReadyChanged(playWhenReady, reason)
+        if (!playWhenReady && !preservingPlaybackResume) {
+            cancelPendingPlaybackResumes()
+        }
         secondaryCrossfadePlayer?.let { secondaryPlayer ->
             if (isCrossfading) {
                 val isEndOfOutgoingItemPause =
@@ -8350,6 +8583,10 @@ class MusicService :
             audioDeviceCallbackRegistered = false
         }
         unregisterBluetoothReceiver()
+        unregisterTelephonyListener()
+        callResumeJob?.cancel()
+        callResumeJob = null
+        cancelPendingPlaybackResumes()
         unregisterMuteRecoveryObserver()
         if (aodScreenOffReceiver != null) {
             try {

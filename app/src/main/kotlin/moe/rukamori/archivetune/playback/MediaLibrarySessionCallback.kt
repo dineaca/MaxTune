@@ -43,6 +43,9 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.guava.future
 import kotlinx.coroutines.guava.await
 import kotlinx.coroutines.launch
@@ -62,6 +65,8 @@ import moe.rukamori.archivetune.constants.AutoItemKeys
 import moe.rukamori.archivetune.constants.AutoTopLevelEntry
 import moe.rukamori.archivetune.constants.deserializeAutoCustomFolders
 import moe.rukamori.archivetune.constants.withHomeFolder
+import moe.rukamori.archivetune.home.homeSectionTitleRes
+import moe.rukamori.archivetune.ui.screens.settings.autoTopLevelTitleRes
 import moe.rukamori.archivetune.constants.HideExplicitKey
 import moe.rukamori.archivetune.constants.HideVideoKey
 import moe.rukamori.archivetune.constants.MediaSessionConstants
@@ -77,6 +82,8 @@ import moe.rukamori.archivetune.extensions.toMediaItem
 import moe.rukamori.archivetune.extensions.toggleRepeatMode
 import moe.rukamori.archivetune.innertube.YouTube
 import moe.rukamori.archivetune.innertube.models.PlaylistItem
+import moe.rukamori.archivetune.innertube.models.AlbumItem
+import moe.rukamori.archivetune.innertube.models.ArtistItem
 import moe.rukamori.archivetune.innertube.models.SongItem
 import moe.rukamori.archivetune.innertube.models.filterExplicit
 import moe.rukamori.archivetune.innertube.models.filterVideo
@@ -85,6 +92,9 @@ import moe.rukamori.archivetune.playback.MusicService.Companion.PERSISTENT_QUEUE
 import moe.rukamori.archivetune.utils.dataStore
 import moe.rukamori.archivetune.utils.get
 import moe.rukamori.archivetune.utils.isLocalMediaId
+import moe.rukamori.archivetune.utils.SpeedDialPinType
+import moe.rukamori.archivetune.utils.parseSpeedDialPins
+import timber.log.Timber
 import java.io.ObjectInputStream
 import java.text.Collator
 import java.time.LocalDateTime
@@ -101,12 +111,23 @@ class MediaLibrarySessionCallback
         val downloadUtil: DownloadUtil,
     ) : MediaLibrarySession.Callback {
         private val scope = CoroutineScope(Dispatchers.Main + SupervisorJob())
-        private var pendingSearchJob: Job? = null
+        private val pendingSearchJobs = ConcurrentHashMap<MediaSession.ControllerInfo, Job>()
         private val onlineSearchItemCache = ConcurrentHashMap<String, MediaItem>()
+        private val browseItems = ConcurrentHashMap<String, MediaItem>()
+        private val browseSongQueues = ConcurrentHashMap<String, List<MediaItem>>()
+        private val activeAutoBrowsers = ConcurrentHashMap<MediaSession.ControllerInfo, MediaLibrarySession>()
+        private val autoSubscriptions = ConcurrentHashMap<MediaSession.ControllerInfo, MutableSet<String>>()
+        private var libraryChangesJob: Job? = null
+        private var browseRefreshJob: Job? = null
         private val searchFailures = ConcurrentHashMap<Pair<MediaSession.ControllerInfo, String>, Throwable>()
         var toggleLike: () -> Unit = {}
         var toggleStartRadio: () -> Unit = {}
         var toggleLibrary: () -> Unit = {}
+        var toggleInfiniteQueue: () -> Unit = {}
+        var onAndroidAutoDisconnected: () -> Unit = {}
+        var onAutoQueueStarted: (AutoQueueContext) -> Unit = {}
+
+        data class AutoQueueContext(val title: String?, val finite: Boolean)
 
         private suspend fun <T : Any> libraryError(
             error: Throwable,
@@ -167,7 +188,7 @@ class MediaLibrarySessionCallback
         )
 
         private fun browsableExtras(
-            browsableHint: Int = CONTENT_STYLE_GRID_ITEM,
+            browsableHint: Int = CONTENT_STYLE_LIST_ITEM,
             playableHint: Int = CONTENT_STYLE_LIST_ITEM,
         ) = Bundle().apply {
             putBoolean(EXTRA_CONTENT_STYLE_SUPPORTED, true)
@@ -196,18 +217,110 @@ class MediaLibrarySessionCallback
             session: MediaSession,
             controller: MediaSession.ControllerInfo,
         ): MediaSession.ConnectionResult {
-            val connectionResult = super.onConnect(session, controller)
+            if (isAndroidAuto(controller) && session is MediaLibrarySession) {
+                activeAutoBrowsers[controller] = session
+                observeAutoLibraryChanges()
+            }
             return MediaSession.ConnectionResult.accept(
-                connectionResult.availableSessionCommands
+                MediaSession.ConnectionResult.DEFAULT_SESSION_AND_LIBRARY_COMMANDS
                     .buildUpon()
                     .add(MediaSessionConstants.CommandToggleLike)
                     .add(MediaSessionConstants.CommandToggleStartRadio)
+                    .add(MediaSessionConstants.CommandToggleInfiniteQueue)
                     .add(MediaSessionConstants.CommandToggleLibrary)
                     .add(MediaSessionConstants.CommandToggleShuffle)
                     .add(MediaSessionConstants.CommandToggleRepeatMode)
                     .build(),
-                connectionResult.availablePlayerCommands,
+                MediaSession.ConnectionResult.DEFAULT_PLAYER_COMMANDS,
             )
+        }
+
+        private fun isAndroidAuto(controller: MediaSession.ControllerInfo): Boolean =
+            controller.packageName in ANDROID_AUTO_PACKAGES
+
+        override fun onDisconnected(session: MediaSession, controller: MediaSession.ControllerInfo) {
+            pendingSearchJobs.remove(controller)?.cancel()
+            searchFailures.keys.removeAll { it.first == controller }
+            autoSubscriptions.remove(controller)
+            if (activeAutoBrowsers.remove(controller) != null && activeAutoBrowsers.isEmpty()) {
+                libraryChangesJob?.cancel()
+                libraryChangesJob = null
+                browseRefreshJob?.cancel()
+                browseSongQueues.clear()
+                browseItems.clear()
+                onlineSearchItemCache.clear()
+                onAndroidAutoDisconnected()
+            }
+            super.onDisconnected(session, controller)
+        }
+
+        override fun onSubscribe(
+            session: MediaLibrarySession,
+            browser: MediaSession.ControllerInfo,
+            parentId: String,
+            params: MediaLibraryService.LibraryParams?,
+        ): ListenableFuture<LibraryResult<Void>> {
+            if (isAndroidAuto(browser)) {
+                autoSubscriptions.getOrPut(browser) { ConcurrentHashMap.newKeySet() }.add(parentId)
+            }
+            return Futures.immediateFuture(LibraryResult.ofVoid(params))
+        }
+
+        override fun onUnsubscribe(
+            session: MediaLibrarySession,
+            browser: MediaSession.ControllerInfo,
+            parentId: String,
+        ): ListenableFuture<LibraryResult<Void>> {
+            autoSubscriptions[browser]?.remove(parentId)
+            return Futures.immediateFuture(LibraryResult.ofVoid())
+        }
+
+        private fun observeAutoLibraryChanges() {
+            if (libraryChangesJob != null) return
+            libraryChangesJob = scope.launch {
+                launch(Dispatchers.IO) {
+                    context.dataStore.data.distinctUntilChanged().drop(1).collect { scheduleBrowseRefresh() }
+                }
+                launch(Dispatchers.IO) {
+                    database.allSongs().drop(1).collect { scheduleBrowseRefresh() }
+                }
+                launch(Dispatchers.IO) {
+                    database.playlists(PlaylistSortType.CUSTOM, false).drop(1).collect { scheduleBrowseRefresh() }
+                }
+                launch {
+                    downloadUtil.downloads.map { downloads -> downloads.mapValues { it.value.state } }
+                        .distinctUntilChanged().drop(1).collect { scheduleBrowseRefresh() }
+                }
+            }
+        }
+
+        private fun scheduleBrowseRefresh() {
+            if (browseRefreshJob?.isActive == true) return
+            browseRefreshJob = scope.launch {
+                delay(300)
+                browseItems.clear()
+                for ((browser, session) in activeAutoBrowsers) {
+                    for (parentId in autoSubscriptions[browser].orEmpty().toList()) {
+                        try {
+                            session.notifyChildrenChanged(browser, parentId, Int.MAX_VALUE, null)
+                        } catch (error: Exception) {
+                            if (error is CancellationException) throw error
+                            Timber.w(error, "Failed to refresh Android Auto browser")
+                        }
+                    }
+                }
+            }.also { job -> job.invokeOnCompletion { if (browseRefreshJob === job) browseRefreshJob = null } }
+        }
+
+        fun release() {
+            activeAutoBrowsers.clear()
+            autoSubscriptions.clear()
+            pendingSearchJobs.clear()
+            searchFailures.clear()
+            browseItems.clear()
+            browseSongQueues.clear()
+            onlineSearchItemCache.clear()
+            scope.cancel()
         }
 
         override fun onPlaybackResumption(
@@ -277,6 +390,8 @@ class MediaLibrarySessionCallback
                     toggleStartRadio()
                 }
 
+                MediaSessionConstants.ACTION_TOGGLE_INFINITE_QUEUE -> toggleInfiniteQueue()
+
                 MediaSessionConstants.ACTION_TOGGLE_LIBRARY -> {
                     toggleLibrary()
                 }
@@ -289,6 +404,7 @@ class MediaLibrarySessionCallback
                 MediaSessionConstants.ACTION_TOGGLE_REPEAT_MODE -> {
                     session.player.toggleRepeatMode()
                 }
+                else -> return super.onCustomCommand(session, controller, customCommand, args)
             }
             return Futures.immediateFuture(SessionResult(SessionResult.RESULT_SUCCESS))
         }
@@ -324,8 +440,8 @@ class MediaLibrarySessionCallback
         ): ListenableFuture<LibraryResult<Void>> =
             Futures.immediateFuture(LibraryResult.ofVoid(params)).also {
                 val q = query.trim()
-                pendingSearchJob?.cancel()
-                pendingSearchJob =
+                pendingSearchJobs.remove(browser)?.cancel()
+                pendingSearchJobs[browser] =
                     scope.launch(Dispatchers.IO) {
                         if (q.isBlank()) {
                             searchFailures.remove(browser to query)
@@ -351,6 +467,7 @@ class MediaLibrarySessionCallback
                             searchFailures[browser to query] = error
                             withContext(Dispatchers.Main) {
                                 session.sendError(browser, toSessionError(error))
+                                session.notifySearchResultChanged(browser, query, 0, params)
                             }
                         }
                     }
@@ -1992,11 +2109,18 @@ class MediaLibrarySessionCallback
                 AutoItemKeys.playlistId(key) != null -> "${MusicService.PLAYLIST}/${AutoItemKeys.playlistId(key)}"
                 else -> null
             } ?: return null
+            val title = autoItemTitle(key)
             return when (target) {
                 MusicService.HOME, MusicService.SONG, MusicService.ARTIST, MusicService.ALBUM, MusicService.PLAYLIST,
-                MusicService.HOME_MIXES_AND_RADIOS -> browsableMediaItem(mediaId, key, null, drawableUri(R.drawable.list), MediaMetadata.MEDIA_TYPE_FOLDER_MIXED)
-                else -> queueMediaItem(mediaId, key, null, drawableUri(R.drawable.playlist_play))
+                MusicService.HOME_MIXES_AND_RADIOS -> browsableMediaItem(mediaId, title, null, drawableUri(R.drawable.list), MediaMetadata.MEDIA_TYPE_FOLDER_MIXED)
+                else -> queueMediaItem(mediaId, title, null, drawableUri(R.drawable.playlist_play))
             }
+        }
+
+        private fun autoItemTitle(key: String): String {
+            homeSectionTitleRes(key)?.let { return context.getString(it) }
+            AutoItemKeys.topLevelEntry(key)?.let { return context.getString(autoTopLevelTitleRes(it)) }
+            return key
         }
 
         private suspend fun autoFolderChildrenForQueue(folderId: String, subFolderId: String?): List<MediaItem> {
