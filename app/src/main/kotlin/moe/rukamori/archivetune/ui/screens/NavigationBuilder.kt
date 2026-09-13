@@ -5,6 +5,8 @@
  * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
+
+
 package moe.rukamori.archivetune.ui.screens
 
 import android.net.Uri
@@ -51,6 +53,11 @@ import moe.rukamori.archivetune.ui.screens.search.OnlineSearchResultRoute
 import moe.rukamori.archivetune.ui.screens.search.OnlineSearchResultRoutePrefix
 import moe.rukamori.archivetune.ui.screens.search.SearchScreen
 import moe.rukamori.archivetune.ui.screens.settings.AboutScreen
+import moe.rukamori.archivetune.ui.screens.settings.AndroidAutoLayoutSettings
+import moe.rukamori.archivetune.ui.screens.settings.AndroidAutoPlaybackButtonsSettings
+import moe.rukamori.archivetune.ui.screens.settings.AndroidAutoSettings
+import moe.rukamori.archivetune.ui.screens.settings.AndroidAutoSubEntrySettings
+import moe.rukamori.archivetune.ui.screens.settings.AutoCustomFolderEditor
 import moe.rukamori.archivetune.ui.screens.settings.AccountSettings
 import moe.rukamori.archivetune.ui.screens.settings.AiIntegrationSettings
 import moe.rukamori.archivetune.ui.screens.settings.AodCustomizedScreen
@@ -438,6 +445,28 @@ fun NavGraphBuilder.navigationBuilder(
     }
     composable("settings/canvas") {
         CanvasSettings(navController)
+    }
+    composable("settings/android_auto") {
+        AndroidAutoSettings(navController)
+    }
+    composable("settings/android_auto/layout") {
+        AndroidAutoLayoutSettings(navController)
+    }
+    composable("settings/android_auto/layout/{folder}") {
+        AndroidAutoSubEntrySettings(navController, it.arguments?.getString("folder").orEmpty())
+    }
+    composable("settings/android_auto/playback_buttons") {
+        AndroidAutoPlaybackButtonsSettings(navController)
+    }
+    composable("settings/android_auto/folders/{folderId}") {
+        AutoCustomFolderEditor(navController, it.arguments?.getString("folderId").orEmpty())
+    }
+    composable("settings/android_auto/folders/{folderId}/{subFolderId}") {
+        AutoCustomFolderEditor(
+            navController,
+            it.arguments?.getString("folderId").orEmpty(),
+            it.arguments?.getString("subFolderId"),
+        )
     }
     composable("settings/storage") {
         StorageSettings(navController)

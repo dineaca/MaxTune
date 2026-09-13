@@ -1,0 +1,350 @@
+/*
+ * MaxTune (2026)
+ * © dineaca — github.com/dineaca
+ * GPL-3.0 License | Contributors: see git history
+ * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
+ */
+
+package moe.rukamori.archivetune.constants
+
+import androidx.datastore.preferences.core.stringPreferencesKey
+import org.json.JSONArray
+import org.json.JSONObject
+import java.util.UUID
+
+/**
+ * The Android Auto browse tree.
+ *
+ * Home is a folder like any other — it simply cannot be deleted, because it is the entry point every
+ * car surfaces first. Its contents are ordinary children, so a shelf can be hidden, reordered, or
+ * moved out into a folder of your own, and anything else can be moved into it.
+ *
+ * Nesting is capped at one sub-folder level, enforced structurally: a sub-folder holds items only.
+ * A car browser is used at a glance while driving, and deeper trees are hostile to both use and
+ * editing on a phone.
+ */
+data class AutoCustomFolder(
+    val id: String,
+    val title: String,
+    val children: List<AutoFolderChild>,
+    val hidden: Boolean = false,
+    /** Drawn as a large artwork tile in the car rather than a list row. */
+    val tile: Boolean = false,
+) {
+    val isHome: Boolean get() = id == HOME_FOLDER_ID
+
+    /**
+     * Home and Library are fixed parts of the tree and cannot be deleted. They disappear from the
+     * car on their own once nothing inside them is enabled, which is the same thing a user would
+     * have wanted delete for.
+     */
+    val isProtected: Boolean get() = id == HOME_FOLDER_ID || id == LIBRARY_FOLDER_ID
+
+    /** True when the car should not draw this folder at all. */
+    val hasVisibleChildren: Boolean
+        get() =
+            children.any { child ->
+                !child.hidden && (child !is AutoFolderChild.SubFolder || child.items.any { !it.hidden })
+            }
+
+    companion object {
+        const val HOME_FOLDER_ID = "home"
+        const val LIBRARY_FOLDER_ID = "default_library"
+    }
+}
+
+sealed interface AutoFolderChild {
+    val id: String
+    val hidden: Boolean
+
+    /**
+     * Whether the car should draw this as a large artwork tile rather than a list row.
+     *
+     * Defaults to a list row: a car list fits far more entries per screen and is the safer default
+     * for a glanceable browse tree.
+     */
+    val tile: Boolean
+
+    /** A reference to something that already exists elsewhere in the app; see [AutoItemKeys]. */
+    data class Item(
+        override val id: String,
+        val key: String,
+        override val hidden: Boolean = false,
+        override val tile: Boolean = false,
+    ) : AutoFolderChild
+
+    data class SubFolder(
+        override val id: String,
+        val title: String,
+        val items: List<Item>,
+        override val hidden: Boolean = false,
+        override val tile: Boolean = false,
+    ) : AutoFolderChild
+}
+
+/**
+ * The whole browse tree, as JSON.
+ *
+ * Backup exports every DataStore preference that is not an account secret and not on the
+ * non-portable denylist, so this travels with the "App Settings" category automatically. It must
+ * never be added to `BackupArchiveRepository.NON_PORTABLE_PREFERENCE_KEYS`: the tree is user
+ * configuration, not device-bound state.
+ */
+val AutoCustomFoldersKey = stringPreferencesKey("autoCustomFolders")
+
+/**
+ * Namespacing for the things a folder can contain.
+ *
+ * Bare keys are Home shelf keys (see [HomeSectionKeys]) so the phone's Home layout and the car tree
+ * describe shelves the same way; the prefixes below cover everything that is not a shelf.
+ */
+object AutoItemKeys {
+    const val TOP_LEVEL_PREFIX = "top:"
+    const val PLAYLIST_PREFIX = "playlist:"
+
+    fun topLevel(entry: AutoTopLevelEntry): String = "$TOP_LEVEL_PREFIX${entry.entryName}"
+
+    fun playlist(playlistId: String): String = "$PLAYLIST_PREFIX$playlistId"
+
+    fun topLevelEntry(key: String): AutoTopLevelEntry? =
+        if (!key.startsWith(TOP_LEVEL_PREFIX)) {
+            null
+        } else {
+            val name = key.removePrefix(TOP_LEVEL_PREFIX)
+            AutoTopLevelEntry.entries.firstOrNull { it.entryName == name }
+        }
+
+    fun playlistId(key: String): String? = if (key.startsWith(PLAYLIST_PREFIX)) key.removePrefix(PLAYLIST_PREFIX) else null
+}
+
+fun newAutoFolderId(): String = UUID.randomUUID().toString().take(8)
+
+fun serializeAutoCustomFolders(folders: List<AutoCustomFolder>): String =
+    JSONArray()
+        .apply {
+            folders.forEach { folder ->
+                put(
+                    JSONObject()
+                        .put("id", folder.id)
+                        .put("title", folder.title)
+                        .put("hidden", folder.hidden)
+                        .put("tile", folder.tile)
+                        .put(
+                            "children",
+                            JSONArray().apply {
+                                folder.children.forEach { child -> put(child.toJson()) }
+                            },
+                        ),
+                )
+            }
+        }.toString()
+
+private fun AutoFolderChild.toJson(): JSONObject =
+    when (this) {
+        is AutoFolderChild.Item ->
+            JSONObject()
+                .put("t", "i")
+                .put("id", id)
+                .put("k", key)
+                .put("hidden", hidden)
+                .put("tile", tile)
+
+        is AutoFolderChild.SubFolder ->
+            JSONObject()
+                .put("t", "f")
+                .put("id", id)
+                .put("title", title)
+                .put("hidden", hidden)
+                .put("tile", tile)
+                .put("items", JSONArray().apply { items.forEach { put(it.toJson()) } })
+    }
+
+fun deserializeAutoCustomFolders(raw: String?): List<AutoCustomFolder> {
+    if (raw.isNullOrBlank()) return emptyList()
+    return runCatching {
+        val array = JSONArray(raw)
+        buildList {
+            for (index in 0 until array.length()) {
+                val folder = array.optJSONObject(index) ?: continue
+                val id = folder.optString("id").takeIf { it.isNotBlank() } ?: continue
+                add(
+                    AutoCustomFolder(
+                        id = id,
+                        title = folder.optString("title"),
+                        hidden = folder.optBoolean("hidden", false),
+                        tile = folder.optBoolean("tile", false),
+                        children = folder.optJSONArray("children").toFolderChildren(),
+                    ),
+                )
+            }
+        }
+    }.getOrElse { emptyList() }
+}
+
+private fun JSONArray?.toFolderChildren(): List<AutoFolderChild> {
+    if (this == null) return emptyList()
+    return buildList {
+        for (index in 0 until length()) {
+            val child = optJSONObject(index) ?: continue
+            val id = child.optString("id").takeIf { it.isNotBlank() } ?: continue
+            when (child.optString("t")) {
+                "i" -> child.toItem(id)?.let(::add)
+
+                "f" ->
+                    add(
+                        AutoFolderChild.SubFolder(
+                            id = id,
+                            title = child.optString("title"),
+                            hidden = child.optBoolean("hidden", false),
+                            tile = child.optBoolean("tile", false),
+                            items = child.optJSONArray("items").toItems(),
+                        ),
+                    )
+            }
+        }
+    }
+}
+
+private fun JSONObject.toItem(id: String): AutoFolderChild.Item? {
+    val key = optString("k").takeIf { it.isNotBlank() } ?: return null
+    return AutoFolderChild.Item(
+        id = id,
+        key = key,
+        hidden = optBoolean("hidden", false),
+        tile = optBoolean("tile", false),
+    )
+}
+
+private fun JSONArray?.toItems(): List<AutoFolderChild.Item> {
+    if (this == null) return emptyList()
+    return buildList {
+        for (index in 0 until length()) {
+            // Older builds stored sub-folder contents as bare key strings.
+            optJSONObject(index)?.let { obj ->
+                val id = obj.optString("id").takeIf { it.isNotBlank() } ?: newAutoFolderId()
+                obj.toItem(id)?.let(::add)
+            } ?: optString(index).takeIf { it.isNotBlank() }?.let { key ->
+                add(AutoFolderChild.Item(id = newAutoFolderId(), key = key))
+            }
+        }
+    }
+}
+
+/**
+ * The tree a fresh install starts from: Home holding the shelves it has always shown, and a Library
+ * folder holding everything the old fixed browse root offered, so nothing becomes unreachable.
+ */
+fun defaultAutoCustomFolders(
+    homeTitle: String,
+    libraryTitle: String,
+): List<AutoCustomFolder> =
+    listOf(
+        AutoCustomFolder(
+            id = AutoCustomFolder.HOME_FOLDER_ID,
+            title = homeTitle,
+            children =
+                DEFAULT_HOME_SHELF_KEYS.map { key ->
+                    AutoFolderChild.Item(id = "default_$key", key = key)
+                },
+        ),
+        AutoCustomFolder(
+            id = AutoCustomFolder.LIBRARY_FOLDER_ID,
+            title = libraryTitle,
+            children =
+                AutoTopLevelEntry.entries
+                    // Home is the root folder, and Quick picks already sits in it — listing it here
+                    // too would put the same entry on screen twice.
+                    .filterNot { it == AutoTopLevelEntry.HOME || it == AutoTopLevelEntry.QUICK_PICKS }
+                    .map { entry ->
+                        AutoFolderChild.Item(id = "default_${entry.entryName}", key = AutoItemKeys.topLevel(entry))
+                    },
+        ),
+    )
+
+private val DEFAULT_HOME_SHELF_KEYS =
+    listOf(
+        HomeSectionKeys.QUICK_PICKS,
+        HomeSectionKeys.FORGOTTEN_FAVORITES,
+        HomeSectionKeys.KEEP_LISTENING,
+        HomeSectionKeys.LIBRARY_TOP_MIXES,
+        HomeSectionKeys.SIMILAR_RECOMMENDATIONS,
+        HomeSectionKeys.AUTO_SUGGESTED_SONGS,
+    )
+
+/**
+ * Guarantees Home exists and is first, whatever is in storage. Deleting it is not offered, but a
+ * hand-edited or partially migrated config should not be able to strand the car with no root.
+ */
+fun List<AutoCustomFolder>.withHomeFolder(
+    homeTitle: String,
+    libraryTitle: String,
+): List<AutoCustomFolder> {
+    if (isEmpty()) return defaultAutoCustomFolders(homeTitle, libraryTitle)
+    val home =
+        firstOrNull { it.isHome }
+            ?: defaultAutoCustomFolders(homeTitle, libraryTitle).first { it.isHome }
+    return listOf(home) + filterNot { it.isHome }
+}
+
+/**
+ * Appends newly discovered Home shelves to Home without undoing the user's folder choices.
+ *
+ * A key already moved into another folder or sub-folder stays there. Existing Home children retain
+ * their order, hidden state and display style; only keys absent from the entire tree are appended.
+ */
+fun List<AutoCustomFolder>.withAvailableHomeSections(keys: List<String>): List<AutoCustomFolder> {
+    val existingKeys =
+        flatMap { folder ->
+            folder.children.flatMap { child ->
+                when (child) {
+                    is AutoFolderChild.Item -> listOf(child.key)
+                    is AutoFolderChild.SubFolder -> child.items.map { it.key }
+                }
+            }
+        }.toHashSet()
+    val missingKeys = keys.distinct().filterNot { it in existingKeys }
+    if (missingKeys.isEmpty()) return this
+
+    return map { folder ->
+        if (!folder.isHome) {
+            folder
+        } else {
+            folder.copy(
+                children =
+                    folder.children +
+                        missingKeys.map { key ->
+                            AutoFolderChild.Item(
+                                id = "home_${UUID.nameUUIDFromBytes(key.toByteArray(Charsets.UTF_8)).toString()}",
+                                key = key,
+                            )
+                        },
+            )
+        }
+    }
+}
+
+/** Omits remote shelves that are absent from the current feed without changing persisted config. */
+fun List<AutoCustomFolder>.withCurrentHomeSections(keys: List<String>): List<AutoCustomFolder> {
+    val availableKeys = keys.toHashSet()
+    return withAvailableHomeSections(keys).map { folder ->
+        folder.copy(
+            children =
+                folder.children.mapNotNull { child ->
+                    when (child) {
+                        is AutoFolderChild.Item ->
+                            child.takeUnless {
+                                HomeSectionKeys.isRemote(it.key) && it.key !in availableKeys
+                            }
+
+                        is AutoFolderChild.SubFolder ->
+                            child.copy(
+                                items =
+                                    child.items.filterNot {
+                                        HomeSectionKeys.isRemote(it.key) && it.key !in availableKeys
+                                    },
+                            )
+                    }
+                },
+        )
+    }
+}

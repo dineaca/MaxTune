@@ -5,6 +5,7 @@
  * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
+
 package moe.rukamori.archivetune.playback
 
 import android.content.ContentResolver
@@ -40,6 +41,13 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.plus
 import kotlinx.coroutines.withContext
 import moe.rukamori.archivetune.R
+import moe.rukamori.archivetune.constants.AutoCustomFolder
+import moe.rukamori.archivetune.constants.AutoCustomFoldersKey
+import moe.rukamori.archivetune.constants.AutoFolderChild
+import moe.rukamori.archivetune.constants.AutoItemKeys
+import moe.rukamori.archivetune.constants.AutoTopLevelEntry
+import moe.rukamori.archivetune.constants.deserializeAutoCustomFolders
+import moe.rukamori.archivetune.constants.withHomeFolder
 import moe.rukamori.archivetune.constants.HideExplicitKey
 import moe.rukamori.archivetune.constants.HideVideoKey
 import moe.rukamori.archivetune.constants.MediaSessionConstants
@@ -381,7 +389,15 @@ class MediaLibrarySessionCallback
                 val items =
                     when (parentId) {
                         MusicService.ROOT -> {
-                            listOf(
+                            configuredAutoFolders().map { folder ->
+                                browsableMediaItem(
+                                    autoFolderId(folder.id),
+                                    folder.title,
+                                    null,
+                                    drawableUri(if (folder.isHome) R.drawable.home_filled else R.drawable.snippet_folder),
+                                    MediaMetadata.MEDIA_TYPE_FOLDER_MIXED,
+                                )
+                            }.ifEmpty { listOf(
                                 browsableMediaItem(
                                     MusicService.HOME,
                                     context.getString(R.string.home),
@@ -445,7 +461,7 @@ class MediaLibrarySessionCallback
                                     drawableUri(R.drawable.queue_music),
                                     MediaMetadata.MEDIA_TYPE_FOLDER_PLAYLISTS,
                                 ),
-                            )
+                            ) }
                         }
 
                         MusicService.HOME -> {
@@ -630,6 +646,7 @@ class MediaLibrarySessionCallback
 
                         else -> {
                             when {
+                                parentId.startsWith("$AUTO_FOLDER_PREFIX/") -> autoFolderChildren(parentId)
                                 parentId.startsWith("${MusicService.ARTIST}/") -> {
                                     database
                                         .artistSongsByCreateDateAsc(parentId.removePrefix("${MusicService.ARTIST}/"))
@@ -692,6 +709,11 @@ class MediaLibrarySessionCallback
                                 ).build(),
                             null,
                         )
+                    }
+
+                    mediaId.startsWith("$AUTO_FOLDER_PREFIX/") -> {
+                        autoFolderItem(mediaId)?.let { LibraryResult.ofItem(it, null) }
+                            ?: LibraryResult.ofError(SessionError.ERROR_UNKNOWN)
                     }
 
                     mediaId == MusicService.HOME -> {
@@ -979,6 +1001,21 @@ class MediaLibrarySessionCallback
                 }
                 val path = firstItem.mediaId.split("/").filter { it.isNotBlank() }
                 when (path.firstOrNull()) {
+                    AUTO_FOLDER_PREFIX -> {
+                        val folderId = path.getOrNull(1) ?: return@future defaultResult
+                        val configuredFolder = configuredAutoFolders().firstOrNull { it.id == folderId }
+                        val possibleChild = configuredFolder?.children?.firstOrNull { it.id == path.getOrNull(2) }
+                        val subFolderId = (possibleChild as? AutoFolderChild.SubFolder)?.id
+                        val selectedId = if (subFolderId == null) path.getOrNull(2) else path.getOrNull(3)
+                        val children = autoFolderChildrenForQueue(folderId, subFolderId)
+                        MediaSession.MediaItemsWithStartPosition(
+                            children,
+                            selectedId?.let { selected ->
+                                children.indexOfFirst { it.mediaId == selected }.takeIf { it >= 0 }
+                            } ?: 0,
+                            startPositionMs,
+                        )
+                    }
                     MusicService.HOME_QUICK_PICKS -> {
                         val songs =
                             database
@@ -1796,6 +1833,105 @@ class MediaLibrarySessionCallback
 
         private fun String.pathSegments(): List<String> = split("/").filter { it.isNotBlank() }
 
+        private fun autoFolderId(id: String) = "$AUTO_FOLDER_PREFIX/$id"
+
+        private fun configuredAutoFolders(): List<AutoCustomFolder> =
+            deserializeAutoCustomFolders(context.dataStore.get(AutoCustomFoldersKey, ""))
+                .withHomeFolder(context.getString(R.string.home), context.getString(R.string.filter_library))
+                .filter { !it.hidden && it.hasVisibleChildren }
+
+        private fun autoFolderChildren(parentId: String): List<MediaItem> {
+            val path = parentId.pathSegments()
+            val folder = configuredAutoFolders().firstOrNull { it.id == path.getOrNull(1) } ?: return emptyList()
+            val children = if (path.size > 2) {
+                (folder.children.firstOrNull { it is AutoFolderChild.SubFolder && it.id == path[2] } as? AutoFolderChild.SubFolder)
+                    ?.items.orEmpty()
+            } else {
+                folder.children
+            }
+            return children.filterNot { it.hidden }.mapNotNull { child ->
+                when (child) {
+                    is AutoFolderChild.SubFolder -> browsableMediaItem(
+                        "$parentId/${child.id}", child.title, null,
+                        drawableUri(R.drawable.snippet_folder), MediaMetadata.MEDIA_TYPE_FOLDER_MIXED,
+                    )
+                    is AutoFolderChild.Item -> autoItem(child.key, "$parentId/${child.id}")
+                }
+            }
+        }
+
+        private fun autoFolderItem(mediaId: String): MediaItem? {
+            val path = mediaId.pathSegments()
+            val folder = configuredAutoFolders().firstOrNull { it.id == path.getOrNull(1) } ?: return null
+            if (path.size == 2) return browsableMediaItem(mediaId, folder.title, null, drawableUri(if (folder.isHome) R.drawable.home_filled else R.drawable.snippet_folder), MediaMetadata.MEDIA_TYPE_FOLDER_MIXED)
+            val child = folder.children.firstOrNull { it.id == path[2] } ?: return null
+            return when (child) {
+                is AutoFolderChild.SubFolder -> browsableMediaItem(mediaId, child.title, null, drawableUri(R.drawable.snippet_folder), MediaMetadata.MEDIA_TYPE_FOLDER_MIXED)
+                is AutoFolderChild.Item -> autoItem(child.key, mediaId)
+            }
+        }
+
+        private fun autoItem(key: String, mediaId: String): MediaItem? {
+            val top = AutoItemKeys.topLevelEntry(key)
+            val target = when {
+                top != null -> when (top) {
+                    AutoTopLevelEntry.HOME -> MusicService.HOME
+                    AutoTopLevelEntry.QUICK_PICKS -> MusicService.QUICK_PICKS
+                    AutoTopLevelEntry.RECENT -> MusicService.RECENT
+                    AutoTopLevelEntry.LIKED -> MusicService.LIKED
+                    AutoTopLevelEntry.DOWNLOADED -> MusicService.DOWNLOADED
+                    AutoTopLevelEntry.SONG -> MusicService.SONG
+                    AutoTopLevelEntry.ARTIST -> MusicService.ARTIST
+                    AutoTopLevelEntry.ALBUM -> MusicService.ALBUM
+                    AutoTopLevelEntry.PLAYLIST -> MusicService.PLAYLIST
+                    else -> null
+                }
+                key == "quick_picks" -> MusicService.HOME_QUICK_PICKS
+                key == "forgotten_favorites" -> MusicService.HOME_FORGOTTEN_FAVORITES
+                key == "keep_listening" -> MusicService.HOME_KEEP_LISTENING
+                key == "auto_suggested_songs" -> MusicService.HOME_SUGGESTED_SONGS
+                key == "library_top_mixes" -> MusicService.HOME_MIXES_AND_RADIOS
+                AutoItemKeys.playlistId(key) != null -> "${MusicService.PLAYLIST}/${AutoItemKeys.playlistId(key)}"
+                else -> null
+            } ?: return null
+            return when (target) {
+                MusicService.HOME, MusicService.SONG, MusicService.ARTIST, MusicService.ALBUM, MusicService.PLAYLIST,
+                MusicService.HOME_MIXES_AND_RADIOS -> browsableMediaItem(mediaId, key, null, drawableUri(R.drawable.list), MediaMetadata.MEDIA_TYPE_FOLDER_MIXED)
+                else -> queueMediaItem(mediaId, key, null, drawableUri(R.drawable.playlist_play))
+            }
+        }
+
+        private suspend fun autoFolderChildrenForQueue(folderId: String, subFolderId: String?): List<MediaItem> {
+            val folder = configuredAutoFolders().firstOrNull { it.id == folderId } ?: return emptyList()
+            val children = if (subFolderId == null) {
+                folder.children
+            } else {
+                (folder.children.firstOrNull { it.id == subFolderId } as? AutoFolderChild.SubFolder)
+                    ?.items.orEmpty()
+            }
+            return children.filterNot { it.hidden }.flatMap { child ->
+                when (child) {
+                    is AutoFolderChild.SubFolder -> emptyList()
+                    is AutoFolderChild.Item -> autoQueueItemsForKey(child.key)
+                }
+            }
+        }
+
+        private suspend fun autoQueueItemsForKey(key: String): List<MediaItem> = when {
+            key == "quick_picks" -> database.quickPicks().first().map { it.toMediaItem() }
+            key == "forgotten_favorites" -> database.forgottenFavorites().first().map { it.toMediaItem() }
+            key == "keep_listening" -> homeKeepListeningSongs().map { it.toMediaItem() }
+            key == "auto_suggested_songs" -> homeSuggestedSongs().map { it.toMediaItem() }
+            key == "library_top_mixes" -> homeMixesAndRadios().filter { it.mediaMetadata.isPlayable == true }
+            AutoItemKeys.topLevelEntry(key) == AutoTopLevelEntry.QUICK_PICKS -> database.quickPicks().first().map { it.toMediaItem() }
+            AutoItemKeys.topLevelEntry(key) == AutoTopLevelEntry.RECENT -> database.recentSongs(AUTO_BROWSE_LIMIT).first().map { it.toMediaItem() }
+            AutoItemKeys.topLevelEntry(key) == AutoTopLevelEntry.LIKED -> database.likedSongs(SongSortType.CREATE_DATE, true).first().map { it.toMediaItem() }
+            AutoItemKeys.topLevelEntry(key) == AutoTopLevelEntry.DOWNLOADED -> downloadedSongs().first().map { it.toMediaItem() }
+            AutoItemKeys.topLevelEntry(key) == AutoTopLevelEntry.SONG -> database.songsByCreateDateAsc().first().map { it.toMediaItem() }
+            AutoItemKeys.playlistId(key) != null -> playlistSongs(AutoItemKeys.playlistId(key)!!).map { it.toMediaItem() }
+            else -> emptyList()
+        }
+
         private fun drawableUri(
             @DrawableRes id: Int,
         ) = Uri
@@ -2033,6 +2169,7 @@ class MediaLibrarySessionCallback
             private const val CONTENT_STYLE_LIST_ITEM = 1
             private const val CONTENT_STYLE_GRID_ITEM = 2
             private const val AUTO_BROWSE_LIMIT = 100
+            private const val AUTO_FOLDER_PREFIX = "auto_folder"
             private const val AUTO_HOME_PLAYLIST_LIMIT = 20
             private const val HOME_RECENT_WINDOW_MS = 86400000L * 14L
             private const val PLAYLIST_ACTION_SHUFFLE = "_shuffle"

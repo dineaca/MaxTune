@@ -5,6 +5,9 @@
  * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
+
+
+
 package moe.rukamori.archivetune.ui.screens.settings
 
 import android.content.ActivityNotFoundException
@@ -63,6 +66,15 @@ fun buildSettingsGroups(
             subtitle = stringResource(R.string.settings_playback_subtitle),
             accentColor = MaterialTheme.colorScheme.tertiary,
             onClick = { navController.navigate("settings/player") },
+        )
+    val androidAuto =
+        SettingsItem(
+            key = "android_auto",
+            icon = painterResource(R.drawable.directions_car),
+            title = stringResource(R.string.android_auto),
+            subtitle = stringResource(R.string.android_auto_customize_layout_desc),
+            accentColor = MaterialTheme.colorScheme.primary,
+            onClick = { navController.navigate("settings/android_auto") },
         )
     val canvas =
         SettingsItem(
@@ -242,7 +254,7 @@ fun buildSettingsGroups(
         ),
         SettingsGroup(
             title = stringResource(R.string.settings_section_player_content),
-            items = listOf(appearance, playback, canvas, lyrics, content, behavior),
+            items = listOf(appearance, playback, androidAuto, canvas, lyrics, content, behavior),
         ),
         SettingsGroup(
             title = stringResource(R.string.integration),

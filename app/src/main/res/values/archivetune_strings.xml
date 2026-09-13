@@ -743,4 +743,35 @@
     <string name="media_info_empty">No information available</string>
     <string name="media_info_load_error">Couldn’t load this information</string>
     <string name="media_info_itag" translatable="false">Itag</string>
+    <string name="android_auto">Android Auto</string>
+    <string name="stop_music_on_android_auto_disconnect">Stop music on disconnect</string>
+    <string name="stop_music_on_android_auto_disconnect_desc">Pause playback when Android Auto disconnects</string>
+    <string name="android_auto_customize_layout">Customize layout</string>
+    <string name="android_auto_customize_layout_desc">Choose and arrange Android Auto folders and shelves</string>
+    <string name="android_auto_playback_buttons">Playback buttons</string>
+    <string name="android_auto_playback_buttons_desc">Choose which playback buttons Android Auto displays</string>
+    <string name="android_auto_add_folder">Add folder</string>
+    <string name="android_auto_add_item">Add item</string>
+    <string name="android_auto_custom_folders">Custom folders</string>
+    <string name="android_auto_rename_folder">Rename folder</string>
+    <string name="android_auto_reset_folder">Reset folder</string>
+    <string name="android_auto_reset_folder_desc">Restore this folder to its default contents</string>
+    <string name="android_auto_delete_folder">Delete folder</string>
+    <string name="android_auto_move_to">Move to</string>
+    <string name="android_auto_add_subfolder">Add subfolder</string>
+    <string name="android_auto_select_item">Select item</string>
+    <string name="android_auto_loading_shelves">Loading shelves</string>
+    <string name="android_auto_folder_editor_hint">Arrange the items shown in this Android Auto folder</string>
+    <string name="android_auto_root_hint">Arrange the folders shown at the Android Auto root</string>
+    <string name="android_auto_reorder_hint">Drag to reorder items</string>
+    <string name="android_auto_configure_folder">Configure folder</string>
+    <string name="android_auto_home_sections">Home sections</string>
+    <string name="android_auto_display_tile">Tile</string>
+    <string name="android_auto_display_row">Row</string>
+    <string name="android_auto_button_repeat">Repeat</string>
+    <string name="android_auto_button_shuffle">Shuffle</string>
+    <string name="android_auto_button_radio">Radio</string>
+    <string name="android_auto_button_continuous">Continuous playlist</string>
+    <string name="home_section_similar_recommendations">Similar to ..</string>
+    <string name="home_section_library_top_mixes">Top Mixes</string>
 </resources>

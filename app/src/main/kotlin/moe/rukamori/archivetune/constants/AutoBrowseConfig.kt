@@ -1,0 +1,107 @@
+/*
+ * MaxTune (2026)
+ * © dineaca — github.com/dineaca
+ * GPL-3.0 License | Contributors: see git history
+ * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
+ */
+
+package moe.rukamori.archivetune.constants
+
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
+
+interface AutoBrowseEntry {
+    val entryName: String
+}
+
+/**
+ * Library destinations that can be placed into an Android Auto folder.
+ *
+ * Not a browse root any more — the root is user-defined (see AutoFolderConfig) and these are simply
+ * the built-in things a folder can hold, alongside Home shelves and individual playlists.
+ */
+enum class AutoTopLevelEntry(
+    val mediaId: String,
+) : AutoBrowseEntry {
+    HOME("home"),
+    QUICK_PICKS("quick_picks"),
+    RECENT("recent"),
+    LIKED("liked"),
+    DOWNLOADED("downloaded"),
+    CACHED("cached"),
+    LOCAL("local"),
+    TOP("top"),
+    SONG("song"),
+    ARTIST("artist"),
+    ALBUM("album"),
+    PLAYLIST("playlist"),
+    ;
+
+    override val entryName: String get() = name
+}
+
+enum class AutoPlaybackButton : AutoBrowseEntry {
+    REPEAT,
+    SHUFFLE,
+    RADIO,
+    CONTINUOUS,
+    ;
+
+    override val entryName: String get() = name
+}
+
+// The car's browse root is the fixed Home folder plus the user's own folders (see AutoFolderConfig),
+// and the Home folder's contents come from the shared home layout (see HomeLayoutConfig) so a shelf
+// is ordered and hidden once for both the phone feed and Android Auto. AutoTopLevelEntry survives
+// only as the set of library destinations that can be placed inside a folder.
+
+val AutoPlaylistsFolderOrderKey = stringPreferencesKey("autoPlaylistsFolderOrder")
+val AutoPlaylistsFolderHiddenKey = stringSetPreferencesKey("autoPlaylistsFolderHidden")
+val AutoPlaybackButtonsOrderKey = stringPreferencesKey("autoPlaybackButtonsOrder")
+val AutoPlaybackButtonsHiddenKey = stringSetPreferencesKey("autoPlaybackButtonsHidden")
+
+fun <T> deserializeAutoBrowseOrder(
+    orderStr: String?,
+    defaults: List<T>,
+): List<T> where T : Enum<T>, T : AutoBrowseEntry {
+    if (orderStr.isNullOrBlank()) return defaults
+    val byName = defaults.associateBy { it.entryName }
+    val parsed =
+        orderStr
+            .split(",")
+            .mapNotNull { byName[it.trim()] }
+            .distinct()
+    val missing = defaults.filterNot { it in parsed }
+    return parsed + missing
+}
+
+fun <T> effectiveAutoBrowseOrder(
+    orderStr: String?,
+    hidden: Set<String>,
+    defaults: List<T>,
+): List<T> where T : Enum<T>, T : AutoBrowseEntry =
+    deserializeAutoBrowseOrder(orderStr, defaults).filterNot { it.entryName in hidden }
+
+fun deserializeAutoBrowseStringOrder(
+    orderStr: String?,
+    available: List<String>,
+): List<String> {
+    if (orderStr.isNullOrBlank()) return available
+    val availableSet = available.toHashSet()
+    val parsed =
+        orderStr
+            .split(",")
+            .map { it.trim() }
+            .filter { it.isNotEmpty() && it in availableSet }
+            .distinct()
+    val seen = parsed.toHashSet()
+    val missing = available.filterNot { it in seen }
+    return parsed + missing
+}
+
+fun effectiveAutoBrowseStringOrder(
+    orderStr: String?,
+    hidden: Set<String>,
+    available: List<String>,
+): List<String> =
+    deserializeAutoBrowseStringOrder(orderStr, available).filterNot { it in hidden }
