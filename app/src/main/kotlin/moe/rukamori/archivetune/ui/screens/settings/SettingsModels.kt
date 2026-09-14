@@ -36,5 +36,11 @@ data class SettingsItem(
     val showUpdateIndicator: Boolean = false,
     val accentColor: Color = Color.Unspecified,
     val keywords: List<String> = emptyList(),
+    /**
+     * Navigation destination this entry opens, when it opens one inside the app. Settings
+     * search uses it to attach the category icon to results coming from that destination
+     * and the screens nested under it.
+     */
+    val route: String? = null,
     val onClick: () -> Unit,
 )

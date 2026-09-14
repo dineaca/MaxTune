@@ -92,17 +92,15 @@ class AutoFoldersViewModel
                 database.playlists(PlaylistSortType.CUSTOM, descending = false),
             ) { catalog, playlists ->
                 buildList {
-                    // The catalog only lists shelves the Home feed could draw when it last ran, so a
-                    // shelf that happened to be empty then would otherwise vanish from the picker
-                    // and any folder already holding it would fall back to showing its raw key.
+                    // Exactly the shelves the Home feed reported, in feed order. Padding this with
+                    // every built-in offered shelves the phone does not draw, which then appeared in
+                    // the car — an empty "Your YouTube playlists" being the usual one.
                     //
                     // Built first so that where a shelf and a library entry describe the same thing
                     // ("Quick picks"), the shelf is the one that survives deduplication — the
                     // default Home folder is built from shelf keys.
                     val catalogByKey = catalog.associateBy { it.key }
-                    val shelfKeys =
-                        (HomeSectionKeys.BUILT_IN + HomeSectionKeys.AUTO_ONLY + catalog.map { it.key })
-                            .distinct()
+                    val shelfKeys = catalog.map { it.key }.distinct()
 
                     shelfKeys.forEach { key ->
                         val titleRes = homeSectionTitleRes(key)

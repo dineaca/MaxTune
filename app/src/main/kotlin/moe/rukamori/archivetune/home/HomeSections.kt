@@ -13,6 +13,16 @@ import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.constants.HomeSectionDescriptor
 import moe.rukamori.archivetune.constants.HomeSectionKeys
 import moe.rukamori.archivetune.constants.QuickPicks
+import moe.rukamori.archivetune.db.entities.Album
+import moe.rukamori.archivetune.db.entities.Artist
+import moe.rukamori.archivetune.db.entities.LocalItem
+import moe.rukamori.archivetune.db.entities.Playlist
+import moe.rukamori.archivetune.db.entities.Song
+import moe.rukamori.archivetune.innertube.models.AlbumItem
+import moe.rukamori.archivetune.innertube.models.ArtistItem
+import moe.rukamori.archivetune.innertube.models.PlaylistItem
+import moe.rukamori.archivetune.innertube.models.SongItem
+import moe.rukamori.archivetune.innertube.models.YTItem
 import moe.rukamori.archivetune.innertube.pages.HomePage
 
 /**
@@ -58,7 +68,9 @@ fun isQuickPicksShelfTitle(
  * playback service and composables alike.
  */
 fun reservedHomeSectionTitles(resolveString: (Int) -> String): Set<String> =
-    (HomeSectionKeys.BUILT_IN + HomeSectionKeys.AUTO_ONLY)
+    // Only shelves the feed itself renders belong here. Reserving an Android Auto-only label used to
+    // delete the matching YouTube Music shelf from the feed, so neither surface ever showed it.
+    HomeSectionKeys.BUILT_IN
         .mapNotNull(::homeSectionTitleRes)
         .mapTo(HashSet()) { resolveString(it).normalizedShelfTitle() }
 
@@ -161,6 +173,133 @@ fun homeSectionEntries(
 }
 
 fun List<HomeSectionEntry>.toCatalog(): List<HomeSectionDescriptor> = map { HomeSectionDescriptor(it.key, it.remoteTitle) }
+
+/**
+ * Records the shelves the feed just drew, together with what is in them.
+ *
+ * Built from [homeSectionEntries] so a shelf can never exist here and not on screen, which is the
+ * property Android Auto relies on to stop inventing rows of its own.
+ */
+fun homeContentSnapshot(
+    uiState: HomeUiState,
+    quickPicksLabel: String,
+    reservedTitles: Set<String>,
+): List<HomeSnapshotSection> {
+    val entries = homeSectionEntries(uiState, quickPicksLabel, reservedTitles)
+    return entries.mapNotNull { entry ->
+        val items = uiState.sectionItems(entry)
+        // A shelf with nothing the car can address is a row that opens onto an empty list.
+        if (items.isEmpty()) return@mapNotNull null
+        HomeSnapshotSection(
+            key = entry.key,
+            title = entry.remoteTitle,
+            items = items,
+        )
+    }
+}
+
+private fun HomeUiState.sectionItems(entry: HomeSectionEntry): List<HomeSnapshotItem> =
+    when (entry.key) {
+        HomeSectionKeys.QUICK_PICKS ->
+            if (quickPicksMode == QuickPicks.QUICK_PICKS) {
+                remoteQuickPicks?.items.orEmpty().mapNotNull(YTItem::toSnapshotItem)
+            } else {
+                quickPicks.mapNotNull(LocalItem::toSnapshotItem)
+            }
+
+        HomeSectionKeys.SPEED_DIAL -> speedDialItems.mapNotNull(LocalItem::toSnapshotItem)
+        HomeSectionKeys.KEEP_LISTENING -> keepListening.mapNotNull(LocalItem::toSnapshotItem)
+        HomeSectionKeys.ACCOUNT_PLAYLISTS -> accountPlaylists.mapNotNull(YTItem::toSnapshotItem)
+        HomeSectionKeys.FORGOTTEN_FAVORITES -> forgottenFavorites.mapNotNull(LocalItem::toSnapshotItem)
+        HomeSectionKeys.SIMILAR_RECOMMENDATIONS ->
+            similarRecommendations
+                .flatMap { it.items }
+                .mapNotNull(YTItem::toSnapshotItem)
+
+        else -> entry.remoteSection?.items.orEmpty().mapNotNull(YTItem::toSnapshotItem)
+    }.distinctBy { it.type to it.id }
+
+private fun LocalItem.toSnapshotItem(): HomeSnapshotItem? =
+    when (this) {
+        is Song ->
+            HomeSnapshotItem(
+                type = HomeSnapshotItemType.LOCAL_SONG,
+                id = id,
+                title = title,
+                subtitle = artists.joinToString { it.name }.takeIf(String::isNotBlank),
+                thumbnailUrl = thumbnailUrl,
+            )
+
+        is Album ->
+            HomeSnapshotItem(
+                type = HomeSnapshotItemType.LOCAL_ALBUM,
+                id = id,
+                title = title,
+                subtitle = artists.joinToString { it.name }.takeIf(String::isNotBlank),
+                thumbnailUrl = thumbnailUrl,
+            )
+
+        is Artist ->
+            HomeSnapshotItem(
+                type = HomeSnapshotItemType.LOCAL_ARTIST,
+                id = id,
+                title = title,
+                thumbnailUrl = thumbnailUrl,
+            )
+
+        is Playlist ->
+            HomeSnapshotItem(
+                type = HomeSnapshotItemType.LOCAL_PLAYLIST,
+                id = id,
+                title = title,
+                thumbnailUrl = thumbnails.firstOrNull(),
+            )
+
+        else -> null
+    }
+
+private fun YTItem.toSnapshotItem(): HomeSnapshotItem? =
+    when (this) {
+        is SongItem ->
+            HomeSnapshotItem(
+                type = HomeSnapshotItemType.ONLINE_SONG,
+                id = id,
+                title = title,
+                subtitle = artists.joinToString { it.name }.takeIf(String::isNotBlank),
+                thumbnailUrl = thumbnail,
+            )
+
+        is AlbumItem ->
+            HomeSnapshotItem(
+                type = HomeSnapshotItemType.ONLINE_ALBUM,
+                id = browseId,
+                title = title,
+                subtitle = artists?.joinToString { it.name }?.takeIf(String::isNotBlank),
+                thumbnailUrl = thumbnail,
+            )
+
+        is ArtistItem ->
+            HomeSnapshotItem(
+                type = HomeSnapshotItemType.ONLINE_ARTIST,
+                id = id,
+                title = title,
+                subtitle = subscriberCountText,
+                thumbnailUrl = thumbnail,
+            )
+
+        is PlaylistItem ->
+            HomeSnapshotItem(
+                type = HomeSnapshotItemType.ONLINE_PLAYLIST,
+                id = id,
+                title = title,
+                subtitle = songCountText ?: author?.name,
+                thumbnailUrl = thumbnail,
+            )
+
+        // Podcasts and episodes have no destination in the car browse tree, so listing them would
+        // only produce rows that open onto nothing.
+        else -> null
+    }
 
 private fun builtIn(key: String) =
     HomeSectionEntry(

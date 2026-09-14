@@ -118,25 +118,20 @@ fun deserializeHomeSectionCatalog(raw: String?): List<HomeSectionDescriptor> {
                     ),
                 )
             }
-        }.ifEmpty { defaultHomeSectionCatalog() }
+            }.ifEmpty { defaultHomeSectionCatalog() }
     }.getOrElse { defaultHomeSectionCatalog() }
-        .withDefaultSections()
 }
-
-/** Used until the Home feed has been rendered at least once. */
-fun defaultHomeSectionCatalog(): List<HomeSectionDescriptor> =
-    HomeSectionKeys.BUILT_IN.map { HomeSectionDescriptor(it, null) }.withDefaultSections()
 
 /**
- * The Home feed publishes only shelves with current content. Built-ins are merged back in so users
- * can configure them before content becomes available; remote shelves still follow the live feed.
+ * Used until the Home feed has been rendered at least once.
+ *
+ * Deliberately *not* merged into a stored catalog. The catalog records the shelves the Home feed
+ * actually drew, and padding it with every built-in put shelves in Android Auto that the phone never
+ * shows — an empty "Your YouTube playlists" being the one users hit, since it is built-in but only
+ * has content while signed in to an account that owns playlists.
  */
-private fun List<HomeSectionDescriptor>.withDefaultSections(): List<HomeSectionDescriptor> {
-    val defaultKeys = HomeSectionKeys.BUILT_IN + HomeSectionKeys.AUTO_ONLY
-    val byKey = associateBy { it.key }
-    return defaultKeys.map { key -> byKey[key] ?: HomeSectionDescriptor(key, null) } +
-        filterNot { it.key in defaultKeys }
-}
+fun defaultHomeSectionCatalog(): List<HomeSectionDescriptor> =
+    HomeSectionKeys.BUILT_IN.map { HomeSectionDescriptor(it, null) }
 
 /**
  * Applies the stored order to the shelves that currently exist. Unknown shelves (a new "Mixed for

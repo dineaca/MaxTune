@@ -86,6 +86,7 @@ import moe.rukamori.archivetune.ui.component.ArtistSeparatorsDialog
 import moe.rukamori.archivetune.ui.component.CrossfadeSliderPreference
 import moe.rukamori.archivetune.ui.component.EnumListPreference
 import moe.rukamori.archivetune.ui.component.IconButton
+import moe.rukamori.archivetune.ui.component.ListPreference
 import moe.rukamori.archivetune.ui.component.MultiSelectListPreference
 import moe.rukamori.archivetune.ui.component.NumberPickerPreference
 import moe.rukamori.archivetune.ui.component.PreferenceEntry
@@ -394,11 +395,12 @@ fun PlayerSettings(navController: NavController) {
                 }
 
                 item {
-                    EnumListPreference(
+                    ListPreference(
                         title = { Text(stringResource(R.string.audio_focus)) },
                         description = stringResource(R.string.audio_focus_desc),
                         icon = { Icon(painterResource(R.drawable.graphic_eq), null) },
                         selectedValue = audioFocusBehavior,
+                        values = AudioFocusBehavior.entries,
                         valueText = { behavior ->
                             stringResource(
                                 when (behavior) {
@@ -410,22 +412,119 @@ fun PlayerSettings(navController: NavController) {
                                 },
                             )
                         },
+                        valueExtraContent = { behavior, selected ->
+                            val description =
+                                stringResource(
+                                    when (behavior) {
+                                        AudioFocusBehavior.LEVEL_0 -> R.string.audio_focus_level_0_desc
+                                        AudioFocusBehavior.LEVEL_1 -> R.string.audio_focus_level_1_desc
+                                        AudioFocusBehavior.LEVEL_2 -> R.string.audio_focus_level_2_desc
+                                        AudioFocusBehavior.LEVEL_3 -> R.string.audio_focus_level_3_desc
+                                        AudioFocusBehavior.LEVEL_4 -> R.string.audio_focus_level_4_desc
+                                    },
+                                )
+                            val lines = description.split("\n")
+                            Spacer(Modifier.height(4.dp))
+                            lines.forEachIndexed { index, line ->
+                                // The icon mirrors what playback actually does in that situation and is
+                                // derived from the level ordinal, so it stays correct in every locale
+                                // (see MusicService.handleAudioFocusChange).
+                                val iconRes =
+                                    when (index) {
+                                        0 ->
+                                            if (behavior.ordinal >= AudioFocusBehavior.LEVEL_1.ordinal) {
+                                                R.drawable.pause
+                                            } else {
+                                                R.drawable.play
+                                            }
+
+                                        1 ->
+                                            if (behavior.ordinal >= AudioFocusBehavior.LEVEL_2.ordinal) {
+                                                R.drawable.pause
+                                            } else {
+                                                R.drawable.play
+                                            }
+
+                                        else ->
+                                            when {
+                                                behavior.ordinal >= AudioFocusBehavior.LEVEL_4.ordinal -> R.drawable.pause
+                                                behavior.ordinal == AudioFocusBehavior.LEVEL_3.ordinal -> R.drawable.volume_off
+                                                else -> R.drawable.play
+                                            }
+                                    }
+                                Row(verticalAlignment = Alignment.Top) {
+                                    Icon(
+                                        painter = painterResource(iconRes),
+                                        contentDescription = null,
+                                        modifier =
+                                            Modifier
+                                                .padding(top = 2.dp)
+                                                .size(18.dp),
+                                    )
+                                    Spacer(Modifier.width(8.dp))
+                                    Text(
+                                        text = line,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                    )
+                                }
+                                if (index < lines.lastIndex) {
+                                    Spacer(Modifier.height(4.dp))
+                                }
+                            }
+                            if (behavior.ordinal >= AudioFocusBehavior.LEVEL_1.ordinal) {
+                                val checkColor =
+                                    if (selected) {
+                                        MaterialTheme.colorScheme.onPrimary
+                                    } else {
+                                        MaterialTheme.colorScheme.primary
+                                    }
+                                Spacer(Modifier.height(8.dp))
+                                Row(
+                                    modifier =
+                                        Modifier
+                                            .fillMaxWidth()
+                                            .clickable {
+                                                val newValue = !audioFocusResumeAfterCall
+                                                onAudioFocusResumeAfterCallChange(newValue)
+                                                if (newValue) {
+                                                    requestPhoneStatePermissionIfNeeded()
+                                                }
+                                            },
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    Checkbox(
+                                        checked = audioFocusResumeAfterCall,
+                                        onCheckedChange = { newValue ->
+                                            onAudioFocusResumeAfterCallChange(newValue)
+                                            if (newValue) {
+                                                requestPhoneStatePermissionIfNeeded()
+                                            }
+                                        },
+                                        colors =
+                                            CheckboxDefaults.colors(
+                                                checkedColor = checkColor,
+                                                uncheckedColor = checkColor,
+                                                checkmarkColor =
+                                                    if (selected) {
+                                                        MaterialTheme.colorScheme.primary
+                                                    } else {
+                                                        MaterialTheme.colorScheme.onPrimary
+                                                    },
+                                            ),
+                                    )
+                                    Spacer(Modifier.width(8.dp))
+                                    Text(
+                                        text = stringResource(R.string.audio_focus_resume_after_call),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                    )
+                                }
+                            }
+                        },
                         onValueSelected = { behavior ->
                             onAudioFocusBehaviorChange(behavior)
-                            if (behavior != AudioFocusBehavior.LEVEL_0) requestPhoneStatePermissionIfNeeded()
-                        },
-                    )
-                }
-
-                item(visible = audioFocusBehavior != AudioFocusBehavior.LEVEL_0) {
-                    SwitchPreference(
-                        title = { Text(stringResource(R.string.audio_focus_resume_after_call)) },
-                        description = stringResource(R.string.audio_focus_resume_after_call_desc),
-                        icon = { Icon(painterResource(R.drawable.play), null) },
-                        checked = audioFocusResumeAfterCall,
-                        onCheckedChange = { enabled ->
-                            onAudioFocusResumeAfterCallChange(enabled)
-                            if (enabled) requestPhoneStatePermissionIfNeeded()
+                            if (behavior.ordinal >= AudioFocusBehavior.LEVEL_1.ordinal) {
+                                requestPhoneStatePermissionIfNeeded()
+                            }
                         },
                     )
                 }

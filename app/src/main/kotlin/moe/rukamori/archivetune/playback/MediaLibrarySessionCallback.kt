@@ -64,15 +64,29 @@ import moe.rukamori.archivetune.constants.AutoFolderChild
 import moe.rukamori.archivetune.constants.AutoItemKeys
 import moe.rukamori.archivetune.constants.AutoTopLevelEntry
 import moe.rukamori.archivetune.constants.deserializeAutoCustomFolders
+import moe.rukamori.archivetune.constants.isHomeShelfKey
+import moe.rukamori.archivetune.constants.withCurrentHomeSections
 import moe.rukamori.archivetune.constants.withHomeFolder
+import moe.rukamori.archivetune.home.HomeContentSnapshotKey
+import moe.rukamori.archivetune.home.HomeSnapshotItem
+import moe.rukamori.archivetune.home.HomeSnapshotItemType
+import moe.rukamori.archivetune.home.HomeSnapshotSection
+import moe.rukamori.archivetune.home.deserializeHomeContentSnapshot
+import moe.rukamori.archivetune.home.homeSectionIconRes
 import moe.rukamori.archivetune.home.homeSectionTitleRes
+import moe.rukamori.archivetune.home.isDuplicateHomeShelfTitle
+import moe.rukamori.archivetune.home.reservedHomeSectionTitles
+import moe.rukamori.archivetune.ui.screens.settings.autoTopLevelIconRes
 import moe.rukamori.archivetune.ui.screens.settings.autoTopLevelTitleRes
 import moe.rukamori.archivetune.constants.HideExplicitKey
 import moe.rukamori.archivetune.constants.HideVideoKey
+import moe.rukamori.archivetune.constants.HomeSectionKeys
 import moe.rukamori.archivetune.constants.MediaSessionConstants
+import moe.rukamori.archivetune.constants.MyTopFilter
 import moe.rukamori.archivetune.constants.PlaylistSongSortType
 import moe.rukamori.archivetune.constants.PlaylistSortType
 import moe.rukamori.archivetune.constants.SongSortType
+import moe.rukamori.archivetune.constants.SpeedDialSongIdsKey
 import moe.rukamori.archivetune.db.MusicDatabase
 import moe.rukamori.archivetune.db.entities.PlaylistEntity
 import moe.rukamori.archivetune.db.entities.PlaylistSong
@@ -87,6 +101,8 @@ import moe.rukamori.archivetune.innertube.models.ArtistItem
 import moe.rukamori.archivetune.innertube.models.SongItem
 import moe.rukamori.archivetune.innertube.models.filterExplicit
 import moe.rukamori.archivetune.innertube.models.filterVideo
+import moe.rukamori.archivetune.innertube.pages.HomePage
+import moe.rukamori.archivetune.innertube.utils.completed
 import moe.rukamori.archivetune.models.PersistQueue
 import moe.rukamori.archivetune.playback.MusicService.Companion.PERSISTENT_QUEUE_FILE
 import moe.rukamori.archivetune.utils.dataStore
@@ -120,6 +136,9 @@ class MediaLibrarySessionCallback
         private var libraryChangesJob: Job? = null
         private var browseRefreshJob: Job? = null
         private val searchFailures = ConcurrentHashMap<Pair<MediaSession.ControllerInfo, String>, Throwable>()
+
+        @Volatile
+        private var cachedHomeSnapshot: Pair<String, List<HomeSnapshotSection>>? = null
         var toggleLike: () -> Unit = {}
         var toggleStartRadio: () -> Unit = {}
         var toggleLibrary: () -> Unit = {}
@@ -195,6 +214,21 @@ class MediaLibrarySessionCallback
             putInt(EXTRA_CONTENT_STYLE_BROWSABLE_HINT, browsableHint)
             putInt(EXTRA_CONTENT_STYLE_PLAYABLE_HINT, playableHint)
         }
+
+        /**
+         * Applies the per-entry display style the user chose for one row.
+         *
+         * The browsable/playable hints describe a folder's children, so a single entry drawn as a
+         * large artwork tile has to override it for itself; without this the "Tile" choice in the
+         * layout editor never reaches the car.
+         */
+        private fun Bundle.withSingleItemStyle(tile: Boolean): Bundle =
+            apply {
+                putInt(
+                    EXTRA_CONTENT_STYLE_SINGLE_ITEM_HINT,
+                    if (tile) CONTENT_STYLE_GRID_ITEM else CONTENT_STYLE_LIST_ITEM,
+                )
+            }
 
         private fun playableExtras(playableHint: Int = CONTENT_STYLE_LIST_ITEM) =
             Bundle().apply {
@@ -592,16 +626,23 @@ class MediaLibrarySessionCallback
         ): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> =
             scope.future(Dispatchers.IO) {
                 try {
+                    // A folder entry is published under its destination's media ID, so only a tree
+                    // cached by the car before that change still arrives folder-scoped.
+                    val resolvedParentId = autoFolderItemRedirect(parentId) ?: parentId
                     val items =
-                    when (parentId) {
+                    when (resolvedParentId) {
                         MusicService.ROOT -> {
                             configuredAutoFolders().map { folder ->
                                 browsableMediaItem(
                                     autoFolderId(folder.id),
-                                    folder.title,
+                                    autoFolderTitle(folder),
                                     null,
-                                    drawableUri(if (folder.isHome) R.drawable.home_filled else R.drawable.snippet_folder),
+                                    autoArtworkUri(folder.id)
+                                        ?: drawableUri(
+                                            if (folder.isHome) R.drawable.home_filled else R.drawable.snippet_folder,
+                                        ),
                                     MediaMetadata.MEDIA_TYPE_FOLDER_MIXED,
+                                    tile = folder.tile,
                                 )
                             }.ifEmpty { listOf(
                                 browsableMediaItem(
@@ -716,7 +757,7 @@ class MediaLibrarySessionCallback
                                 .first()
                                 .shuffled()
                                 .take(AUTO_BROWSE_LIMIT)
-                                .map { it.toMediaItem(parentId) }
+                                .map { it.toMediaItem(resolvedParentId) }
                         }
 
                         MusicService.HOME_FORGOTTEN_FAVORITES -> {
@@ -725,35 +766,59 @@ class MediaLibrarySessionCallback
                                 .first()
                                 .shuffled()
                                 .take(AUTO_BROWSE_LIMIT)
-                                .map { it.toMediaItem(parentId) }
+                                .map { it.toMediaItem(resolvedParentId) }
                         }
 
                         MusicService.HOME_KEEP_LISTENING -> {
                             homeKeepListeningSongs()
-                                .map { it.toMediaItem(parentId) }
+                                .map { it.toMediaItem(resolvedParentId) }
                         }
 
                         MusicService.HOME_SUGGESTED_SONGS -> {
                             homeSuggestedSongs()
-                                .map { it.toMediaItem(parentId) }
+                                .map { it.toMediaItem(resolvedParentId) }
                         }
 
                         MusicService.HOME_MIXES_AND_RADIOS -> {
                             homeMixesAndRadios()
                         }
 
+                        MusicService.HOME_SPEED_DIAL -> {
+                            speedDialChildren(resolvedParentId)
+                        }
+
+                        MusicService.HOME_ACCOUNT_PLAYLISTS -> {
+                            accountPlaylistItems()
+                        }
+
+                        MusicService.HOME_SIMILAR_RECOMMENDATIONS -> {
+                            similarRecommendationSongs().map { it.toMediaItem(resolvedParentId) }
+                        }
+
+                        MusicService.CACHED -> {
+                            cachedOnlySongs().map { it.toMediaItem(resolvedParentId) }
+                        }
+
+                        MusicService.LOCAL -> {
+                            localFileSongs().map { it.toMediaItem(resolvedParentId) }
+                        }
+
+                        MusicService.TOP -> {
+                            topSongs().map { it.toMediaItem(resolvedParentId) }
+                        }
+
                         MusicService.QUICK_PICKS -> {
                             database
                                 .quickPicks()
                                 .first()
-                                .map { it.toMediaItem(parentId) }
+                                .map { it.toMediaItem(resolvedParentId) }
                         }
 
                         MusicService.RECENT -> {
                             database
                                 .recentSongs(AUTO_BROWSE_LIMIT)
                                 .first()
-                                .map { it.toMediaItem(parentId) }
+                                .map { it.toMediaItem(resolvedParentId) }
                         }
 
                         MusicService.LIKED -> {
@@ -762,20 +827,20 @@ class MediaLibrarySessionCallback
                                     SongSortType.CREATE_DATE,
                                     descending = true,
                                 ).first()
-                                .map { it.toMediaItem(parentId) }
+                                .map { it.toMediaItem(resolvedParentId) }
                         }
 
                         MusicService.DOWNLOADED -> {
                             downloadedSongs()
                                 .first()
-                                .map { it.toMediaItem(parentId) }
+                                .map { it.toMediaItem(resolvedParentId) }
                         }
 
                         MusicService.SONG -> {
                             database
                                 .songsByCreateDateAsc()
                                 .first()
-                                .map { it.toMediaItem(parentId) }
+                                .map { it.toMediaItem(resolvedParentId) }
                         }
 
                         MusicService.ARTIST -> {
@@ -852,34 +917,51 @@ class MediaLibrarySessionCallback
 
                         else -> {
                             when {
-                                parentId.startsWith("$AUTO_FOLDER_PREFIX/") -> autoFolderChildren(parentId)
-                                parentId.startsWith("${MusicService.ARTIST}/") -> {
+                                resolvedParentId.startsWith("$AUTO_FOLDER_PREFIX/") -> autoFolderChildren(resolvedParentId)
+                                resolvedParentId.startsWith("${MusicService.HOME_SHELF}/") -> {
+                                    homeShelfChildren(resolvedParentId)
+                                        .ifEmpty { homeShelfFallbackChildren(resolvedParentId) }
+                                }
+
+                                resolvedParentId.startsWith("${MusicService.ONLINE_ALBUM}/") -> {
+                                    onlineAlbumChildren(resolvedParentId)
+                                }
+
+                                resolvedParentId.startsWith("${MusicService.ONLINE_ARTIST}/") -> {
+                                    onlineArtistChildren(resolvedParentId)
+                                }
+
+                                resolvedParentId.startsWith("${MusicService.HOME_REMOTE_SHELF}/") -> {
+                                    homeRemoteShelfChildren(resolvedParentId)
+                                }
+
+                                resolvedParentId.startsWith("${MusicService.ARTIST}/") -> {
                                     database
-                                        .artistSongsByCreateDateAsc(parentId.removePrefix("${MusicService.ARTIST}/"))
+                                        .artistSongsByCreateDateAsc(resolvedParentId.removePrefix("${MusicService.ARTIST}/"))
                                         .first()
                                         .map {
-                                            it.toMediaItem(parentId)
+                                            it.toMediaItem(resolvedParentId)
                                         }
                                 }
 
-                                parentId.startsWith("${MusicService.ALBUM}/") -> {
+                                resolvedParentId.startsWith("${MusicService.ALBUM}/") -> {
                                     database
-                                        .albumSongs(parentId.removePrefix("${MusicService.ALBUM}/"))
+                                        .albumSongs(resolvedParentId.removePrefix("${MusicService.ALBUM}/"))
                                         .first()
                                         .map {
-                                            it.toMediaItem(parentId)
+                                            it.toMediaItem(resolvedParentId)
                                         }
                                 }
 
-                                parentId.startsWith("${MusicService.PLAYLIST}/") -> {
+                                resolvedParentId.startsWith("${MusicService.PLAYLIST}/") -> {
                                     playlistChildren(
                                         session = session,
-                                        parentId = parentId,
+                                        parentId = resolvedParentId,
                                     )
                                 }
 
-                                parentId.startsWith("${MusicService.ONLINE_PLAYLIST}/") -> {
-                                    onlinePlaylistChildren(parentId)
+                                resolvedParentId.startsWith("${MusicService.ONLINE_PLAYLIST}/") -> {
+                                    onlinePlaylistChildren(resolvedParentId)
                                 }
 
                                 else -> {
@@ -903,8 +985,10 @@ class MediaLibrarySessionCallback
             mediaId: String,
         ): ListenableFuture<LibraryResult<MediaItem>> =
             scope.future(Dispatchers.IO) {
+                // See onGetChildren: only a stale car-side tree still uses folder-scoped item IDs.
+                val resolvedMediaId = autoFolderItemRedirect(mediaId) ?: mediaId
                 when {
-                    mediaId == MusicService.ROOT -> {
+                    resolvedMediaId == MusicService.ROOT -> {
                         LibraryResult.ofItem(
                             MediaItem
                                 .Builder()
@@ -922,12 +1006,12 @@ class MediaLibrarySessionCallback
                         )
                     }
 
-                    mediaId.startsWith("$AUTO_FOLDER_PREFIX/") -> {
-                        autoFolderItem(mediaId)?.let { LibraryResult.ofItem(it, null) }
+                    resolvedMediaId.startsWith("$AUTO_FOLDER_PREFIX/") -> {
+                        autoFolderItem(resolvedMediaId)?.let { LibraryResult.ofItem(it, null) }
                             ?: LibraryResult.ofError(SessionError.ERROR_UNKNOWN)
                     }
 
-                    mediaId == MusicService.HOME -> {
+                    resolvedMediaId == MusicService.HOME -> {
                         LibraryResult.ofItem(
                             browsableMediaItem(
                                 MusicService.HOME,
@@ -940,7 +1024,7 @@ class MediaLibrarySessionCallback
                         )
                     }
 
-                    mediaId == MusicService.HOME_QUICK_PICKS -> {
+                    resolvedMediaId == MusicService.HOME_QUICK_PICKS -> {
                         LibraryResult.ofItem(
                             queueMediaItem(
                                 MusicService.HOME_QUICK_PICKS,
@@ -953,7 +1037,7 @@ class MediaLibrarySessionCallback
                         )
                     }
 
-                    mediaId == MusicService.HOME_FORGOTTEN_FAVORITES -> {
+                    resolvedMediaId == MusicService.HOME_FORGOTTEN_FAVORITES -> {
                         LibraryResult.ofItem(
                             queueMediaItem(
                                 MusicService.HOME_FORGOTTEN_FAVORITES,
@@ -966,7 +1050,7 @@ class MediaLibrarySessionCallback
                         )
                     }
 
-                    mediaId == MusicService.HOME_KEEP_LISTENING -> {
+                    resolvedMediaId == MusicService.HOME_KEEP_LISTENING -> {
                         LibraryResult.ofItem(
                             queueMediaItem(
                                 MusicService.HOME_KEEP_LISTENING,
@@ -979,7 +1063,7 @@ class MediaLibrarySessionCallback
                         )
                     }
 
-                    mediaId == MusicService.HOME_SUGGESTED_SONGS -> {
+                    resolvedMediaId == MusicService.HOME_SUGGESTED_SONGS -> {
                         LibraryResult.ofItem(
                             queueMediaItem(
                                 MusicService.HOME_SUGGESTED_SONGS,
@@ -992,7 +1076,7 @@ class MediaLibrarySessionCallback
                         )
                     }
 
-                    mediaId == MusicService.HOME_MIXES_AND_RADIOS -> {
+                    resolvedMediaId == MusicService.HOME_MIXES_AND_RADIOS -> {
                         LibraryResult.ofItem(
                             browsableMediaItem(
                                 MusicService.HOME_MIXES_AND_RADIOS,
@@ -1005,7 +1089,7 @@ class MediaLibrarySessionCallback
                         )
                     }
 
-                    mediaId == MusicService.SONG -> {
+                    resolvedMediaId == MusicService.SONG -> {
                         LibraryResult.ofItem(
                             browsableMediaItem(
                                 MusicService.SONG,
@@ -1018,7 +1102,173 @@ class MediaLibrarySessionCallback
                         )
                     }
 
-                    mediaId == MusicService.QUICK_PICKS -> {
+                    resolvedMediaId == MusicService.HOME_SPEED_DIAL -> {
+                        LibraryResult.ofItem(
+                            browsableMediaItem(
+                                MusicService.HOME_SPEED_DIAL,
+                                context.getString(R.string.speed_dial),
+                                null,
+                                drawableUri(R.drawable.trending_up),
+                                MediaMetadata.MEDIA_TYPE_FOLDER_MIXED,
+                            ),
+                            null,
+                        )
+                    }
+
+                    resolvedMediaId == MusicService.HOME_ACCOUNT_PLAYLISTS -> {
+                        LibraryResult.ofItem(
+                            browsableMediaItem(
+                                MusicService.HOME_ACCOUNT_PLAYLISTS,
+                                context.getString(R.string.your_youtube_playlists),
+                                null,
+                                drawableUri(R.drawable.queue_music),
+                                MediaMetadata.MEDIA_TYPE_FOLDER_PLAYLISTS,
+                            ),
+                            null,
+                        )
+                    }
+
+                    resolvedMediaId == MusicService.HOME_SIMILAR_RECOMMENDATIONS -> {
+                        LibraryResult.ofItem(
+                            queueMediaItem(
+                                MusicService.HOME_SIMILAR_RECOMMENDATIONS,
+                                context.getString(R.string.home_section_similar_recommendations),
+                                null,
+                                drawableUri(R.drawable.artist),
+                                MediaMetadata.MEDIA_TYPE_PLAYLIST,
+                            ),
+                            null,
+                        )
+                    }
+
+                    resolvedMediaId == MusicService.CACHED -> {
+                        LibraryResult.ofItem(
+                            queueMediaItem(
+                                MusicService.CACHED,
+                                context.getString(R.string.cached_playlist),
+                                null,
+                                drawableUri(R.drawable.cached),
+                                MediaMetadata.MEDIA_TYPE_PLAYLIST,
+                            ),
+                            null,
+                        )
+                    }
+
+                    resolvedMediaId == MusicService.LOCAL -> {
+                        LibraryResult.ofItem(
+                            queueMediaItem(
+                                MusicService.LOCAL,
+                                context.getString(R.string.local_files),
+                                null,
+                                drawableUri(R.drawable.storage),
+                                MediaMetadata.MEDIA_TYPE_PLAYLIST,
+                            ),
+                            null,
+                        )
+                    }
+
+                    resolvedMediaId == MusicService.TOP -> {
+                        LibraryResult.ofItem(
+                            queueMediaItem(
+                                MusicService.TOP,
+                                context.getString(R.string.my_top),
+                                null,
+                                drawableUri(R.drawable.trending_up),
+                                MediaMetadata.MEDIA_TYPE_PLAYLIST,
+                            ),
+                            null,
+                        )
+                    }
+
+                    resolvedMediaId.startsWith("${MusicService.HOME_SHELF}/") -> {
+                        val key = homeShelfKey(resolvedMediaId)
+                        val section = key?.let(::homeSnapshotSection)
+                        val itemId = AutoMediaId.songId(resolvedMediaId, index = 2)
+                        when {
+                            key == null -> LibraryResult.ofError(SessionError.ERROR_BAD_VALUE)
+
+                            itemId != null ->
+                                section
+                                    ?.items
+                                    ?.firstOrNull { it.id == itemId }
+                                    ?.let {
+                                        LibraryResult.ofItem(
+                                            it.toMediaItem(resolvedMediaId.substringBeforeLast('/')),
+                                            null,
+                                        )
+                                    } ?: LibraryResult.ofError(SessionError.ERROR_UNKNOWN)
+
+                            else ->
+                                LibraryResult.ofItem(
+                                    queueMediaItem(
+                                        resolvedMediaId,
+                                        section?.let(::homeShelfTitle)
+                                            ?: homeSectionTitleRes(key)?.let(context::getString)
+                                            ?: HomeSectionKeys.remoteTitle(key),
+                                        null,
+                                        drawableUri(homeSectionIconRes(key)),
+                                        MediaMetadata.MEDIA_TYPE_PLAYLIST,
+                                    ),
+                                    null,
+                                )
+                        }
+                    }
+
+                    resolvedMediaId.startsWith("${MusicService.ONLINE_ALBUM}/") ||
+                        resolvedMediaId.startsWith("${MusicService.ONLINE_ARTIST}/") -> {
+                        val songId = AutoMediaId.songId(resolvedMediaId, index = 2)
+                        val parentId = resolvedMediaId.substringBeforeLast('/')
+                        if (songId == null) {
+                            LibraryResult.ofItem(
+                                queueMediaItem(
+                                    resolvedMediaId,
+                                    context.getString(R.string.songs),
+                                    null,
+                                    drawableUri(R.drawable.music_note),
+                                    MediaMetadata.MEDIA_TYPE_PLAYLIST,
+                                ),
+                                null,
+                            )
+                        } else {
+                            onlineSearchItemCache[songId]
+                                ?.buildUpon()
+                                ?.setMediaId(resolvedMediaId)
+                                ?.build()
+                                ?.let { LibraryResult.ofItem(it, null) }
+                                ?: LibraryResult.ofError(SessionError.ERROR_UNKNOWN)
+                        }
+                    }
+
+                    resolvedMediaId.startsWith("${MusicService.HOME_REMOTE_SHELF}/") -> {
+                        val key = remoteShelfKey(resolvedMediaId)
+                        val songId = resolvedMediaId.pathSegments().getOrNull(2)
+                        when {
+                            key == null -> LibraryResult.ofError(SessionError.ERROR_BAD_VALUE)
+                            songId == null ->
+                                LibraryResult.ofItem(
+                                    browsableMediaItem(
+                                        resolvedMediaId,
+                                        HomeSectionKeys.remoteTitle(key),
+                                        null,
+                                        drawableUri(R.drawable.list),
+                                        MediaMetadata.MEDIA_TYPE_FOLDER_MIXED,
+                                    ),
+                                    null,
+                                )
+
+                            else ->
+                                homeRemoteShelfSongs(resolvedMediaId.substringBeforeLast('/'))
+                                    .firstOrNull { it.id == songId }
+                                    ?.let {
+                                        LibraryResult.ofItem(
+                                            it.toMediaItem(resolvedMediaId.substringBeforeLast('/')),
+                                            null,
+                                        )
+                                    } ?: LibraryResult.ofError(SessionError.ERROR_UNKNOWN)
+                        }
+                    }
+
+                    resolvedMediaId == MusicService.QUICK_PICKS -> {
                         LibraryResult.ofItem(
                             queueMediaItem(
                                 MusicService.QUICK_PICKS,
@@ -1031,7 +1281,7 @@ class MediaLibrarySessionCallback
                         )
                     }
 
-                    mediaId == MusicService.RECENT -> {
+                    resolvedMediaId == MusicService.RECENT -> {
                         LibraryResult.ofItem(
                             queueMediaItem(
                                 MusicService.RECENT,
@@ -1044,7 +1294,7 @@ class MediaLibrarySessionCallback
                         )
                     }
 
-                    mediaId == MusicService.LIKED -> {
+                    resolvedMediaId == MusicService.LIKED -> {
                         LibraryResult.ofItem(
                             queueMediaItem(
                                 MusicService.LIKED,
@@ -1057,7 +1307,7 @@ class MediaLibrarySessionCallback
                         )
                     }
 
-                    mediaId == MusicService.DOWNLOADED -> {
+                    resolvedMediaId == MusicService.DOWNLOADED -> {
                         LibraryResult.ofItem(
                             queueMediaItem(
                                 MusicService.DOWNLOADED,
@@ -1070,7 +1320,7 @@ class MediaLibrarySessionCallback
                         )
                     }
 
-                    mediaId == MusicService.ARTIST -> {
+                    resolvedMediaId == MusicService.ARTIST -> {
                         LibraryResult.ofItem(
                             browsableMediaItem(
                                 MusicService.ARTIST,
@@ -1083,7 +1333,7 @@ class MediaLibrarySessionCallback
                         )
                     }
 
-                    mediaId == MusicService.ALBUM -> {
+                    resolvedMediaId == MusicService.ALBUM -> {
                         LibraryResult.ofItem(
                             browsableMediaItem(
                                 MusicService.ALBUM,
@@ -1096,7 +1346,7 @@ class MediaLibrarySessionCallback
                         )
                     }
 
-                    mediaId == MusicService.PLAYLIST -> {
+                    resolvedMediaId == MusicService.PLAYLIST -> {
                         LibraryResult.ofItem(
                             browsableMediaItem(
                                 MusicService.PLAYLIST,
@@ -1109,26 +1359,26 @@ class MediaLibrarySessionCallback
                         )
                     }
 
-                    mediaId.startsWith("${MusicService.ONLINE_PLAYLIST}/") -> {
-                        onlinePlaylistItem(mediaId)?.let {
+                    resolvedMediaId.startsWith("${MusicService.ONLINE_PLAYLIST}/") -> {
+                        onlinePlaylistItem(resolvedMediaId)?.let {
                             LibraryResult.ofItem(it, null)
                         } ?: LibraryResult.ofError(SessionError.ERROR_UNKNOWN)
                     }
 
-                    mediaId.isAutoQueueSongPath() -> {
-                        autoQueueSongPathItem(mediaId)?.let {
+                    resolvedMediaId.isAutoQueueSongPath() -> {
+                        autoQueueSongPathItem(resolvedMediaId)?.let {
                             LibraryResult.ofItem(it, null)
                         } ?: LibraryResult.ofError(SessionError.ERROR_UNKNOWN)
                     }
 
-                    mediaId.startsWith("${MusicService.SONG}/") -> {
-                        database.song(mediaId.removePrefix("${MusicService.SONG}/")).first()?.let {
+                    resolvedMediaId.startsWith("${MusicService.SONG}/") -> {
+                        database.song(resolvedMediaId.removePrefix("${MusicService.SONG}/")).first()?.let {
                             LibraryResult.ofItem(it.toMediaItem(MusicService.SONG), null)
                         } ?: LibraryResult.ofError(SessionError.ERROR_UNKNOWN)
                     }
 
-                    mediaId.startsWith("${MusicService.ARTIST}/") -> {
-                        database.artist(mediaId.removePrefix("${MusicService.ARTIST}/")).first()?.let { artist ->
+                    resolvedMediaId.startsWith("${MusicService.ARTIST}/") -> {
+                        database.artist(resolvedMediaId.removePrefix("${MusicService.ARTIST}/")).first()?.let { artist ->
                             LibraryResult.ofItem(
                                 browsableMediaItem(
                                     "${MusicService.ARTIST}/${artist.id}",
@@ -1146,8 +1396,8 @@ class MediaLibrarySessionCallback
                         } ?: LibraryResult.ofError(SessionError.ERROR_UNKNOWN)
                     }
 
-                    mediaId.startsWith("${MusicService.ALBUM}/") -> {
-                        database.album(mediaId.removePrefix("${MusicService.ALBUM}/")).first()?.let { album ->
+                    resolvedMediaId.startsWith("${MusicService.ALBUM}/") -> {
+                        database.album(resolvedMediaId.removePrefix("${MusicService.ALBUM}/")).first()?.let { album ->
                             LibraryResult.ofItem(
                                 browsableMediaItem(
                                     "${MusicService.ALBUM}/${album.id}",
@@ -1161,16 +1411,16 @@ class MediaLibrarySessionCallback
                         } ?: LibraryResult.ofError(SessionError.ERROR_UNKNOWN)
                     }
 
-                    mediaId.startsWith("${MusicService.PLAYLIST}/") -> {
-                        playlistItem(mediaId)?.let {
+                    resolvedMediaId.startsWith("${MusicService.PLAYLIST}/") -> {
+                        playlistItem(resolvedMediaId)?.let {
                             LibraryResult.ofItem(it, null)
                         } ?: LibraryResult.ofError(SessionError.ERROR_UNKNOWN)
                     }
 
                     else -> {
-                        onlineSearchItemCache[mediaId]?.let {
+                        onlineSearchItemCache[resolvedMediaId]?.let {
                             LibraryResult.ofItem(it, null)
-                        } ?: database.song(mediaId).first()?.toMediaItem()?.let {
+                        } ?: database.song(resolvedMediaId).first()?.toMediaItem()?.let {
                             LibraryResult.ofItem(it, null)
                         } ?: LibraryResult.ofError(SessionError.ERROR_UNKNOWN)
                     }
@@ -1214,23 +1464,11 @@ class MediaLibrarySessionCallback
                         )
                     }
                 }
-                val path = firstItem.mediaId.split("/").filter { it.isNotBlank() }
+                // A folder entry carries its destination's media ID, so only a stale tree cached by
+                // the car still asks to play a folder-scoped one.
+                val resolvedMediaId = autoFolderItemRedirect(firstItem.mediaId) ?: firstItem.mediaId
+                val path = resolvedMediaId.split("/").filter { it.isNotBlank() }
                 when (path.firstOrNull()) {
-                    AUTO_FOLDER_PREFIX -> {
-                        val folderId = path.getOrNull(1) ?: return@future defaultResult
-                        val configuredFolder = configuredAutoFolders().firstOrNull { it.id == folderId }
-                        val possibleChild = configuredFolder?.children?.firstOrNull { it.id == path.getOrNull(2) }
-                        val subFolderId = (possibleChild as? AutoFolderChild.SubFolder)?.id
-                        val selectedId = if (subFolderId == null) path.getOrNull(2) else path.getOrNull(3)
-                        val children = autoFolderChildrenForQueue(folderId, subFolderId)
-                        MediaSession.MediaItemsWithStartPosition(
-                            children,
-                            selectedId?.let { selected ->
-                                children.indexOfFirst { it.mediaId == selected }.takeIf { it >= 0 }
-                            } ?: 0,
-                            startPositionMs,
-                        )
-                    }
                     MusicService.HOME_QUICK_PICKS -> {
                         val songs =
                             database
@@ -1258,6 +1496,72 @@ class MediaLibrarySessionCallback
 
                     MusicService.HOME_SUGGESTED_SONGS -> {
                         val songs = homeSuggestedSongs().map { it.toMediaItem() }
+                        songs.toMediaItemsWithStartPosition(path.getOrNull(1), startPositionMs)
+                    }
+
+                    MusicService.HOME_SIMILAR_RECOMMENDATIONS -> {
+                        val songs = similarRecommendationSongs().map { it.toMediaItem() }
+                        songs.toMediaItemsWithStartPosition(path.getOrNull(1), startPositionMs)
+                    }
+
+                    MusicService.HOME_SPEED_DIAL -> {
+                        val songs = speedDialSongs()
+                        songs.toMediaItemsWithStartPosition(path.getOrNull(1), startPositionMs)
+                    }
+
+                    MusicService.HOME_SHELF -> {
+                        val shelfId = path.getOrNull(1) ?: return@future defaultResult
+                        val parentId = "${MusicService.HOME_SHELF}/$shelfId"
+                        val songs =
+                            homeShelfSongs(parentId)
+                                .ifEmpty { homeShelfFallbackSongs(parentId) }
+                        val selectedId = AutoMediaId.songId(resolvedMediaId, index = 2)
+                        MediaSession.MediaItemsWithStartPosition(
+                            songs,
+                            selectedId?.let { id ->
+                                songs
+                                    .indexOfFirst { it.songIdentity(parentId) == id }
+                                    .takeIf { it >= 0 }
+                            } ?: 0,
+                            startPositionMs,
+                        )
+                    }
+
+                    MusicService.ONLINE_ALBUM, MusicService.ONLINE_ARTIST -> {
+                        val browseId = path.getOrNull(1) ?: return@future defaultResult
+                        val parentId = "${path.first()}/$browseId"
+                        val songs =
+                            if (path.first() == MusicService.ONLINE_ALBUM) {
+                                onlineAlbumSongs(parentId)
+                            } else {
+                                onlineArtistSongs(parentId)
+                            }.map { it.toMediaItem() }
+                        songs.toMediaItemsWithStartPosition(
+                            AutoMediaId.songId(resolvedMediaId, index = 2),
+                            startPositionMs,
+                        )
+                    }
+
+                    MusicService.HOME_REMOTE_SHELF -> {
+                        val shelfId = path.getOrNull(1) ?: return@future defaultResult
+                        val songs =
+                            homeRemoteShelfSongs("${MusicService.HOME_REMOTE_SHELF}/$shelfId")
+                                .map { it.toMediaItem() }
+                        songs.toMediaItemsWithStartPosition(path.getOrNull(2), startPositionMs)
+                    }
+
+                    MusicService.CACHED -> {
+                        val songs = cachedOnlySongs()
+                        songs.toMediaItemsWithStartPosition(path.getOrNull(1), startPositionMs)
+                    }
+
+                    MusicService.LOCAL -> {
+                        val songs = localFileSongs()
+                        songs.toMediaItemsWithStartPosition(path.getOrNull(1), startPositionMs)
+                    }
+
+                    MusicService.TOP -> {
+                        val songs = topSongs()
                         songs.toMediaItemsWithStartPosition(path.getOrNull(1), startPositionMs)
                     }
 
@@ -1826,6 +2130,478 @@ class MediaLibrarySessionCallback
                 }
         }
 
+        /**
+         * Parses the stored snapshot at most once per version of it.
+         *
+         * Every browse request resolves the folder tree, which needs the snapshot, and re-parsing a
+         * feed's worth of JSON per request is work the car pays for as latency.
+         */
+        private fun homeSnapshot(): List<HomeSnapshotSection> {
+            val raw = context.dataStore.get(HomeContentSnapshotKey, "")
+            cachedHomeSnapshot?.takeIf { it.first == raw }?.let { return it.second }
+            val parsed = deserializeHomeContentSnapshot(raw)
+            cachedHomeSnapshot = raw to parsed
+            return parsed
+        }
+
+        private fun homeShelfKey(mediaId: String): String? =
+            mediaId
+                .pathSegments()
+                .getOrNull(1)
+                ?.let(AutoMediaId::decode)
+
+        private fun homeSnapshotSection(key: String): HomeSnapshotSection? =
+            homeSnapshot().firstOrNull { it.key == key }
+
+        private fun homeShelfTitle(section: HomeSnapshotSection): String =
+            section.title?.takeIf(String::isNotBlank)
+                ?: homeSectionTitleRes(section.key)?.let(context::getString)
+                ?: HomeSectionKeys.remoteTitle(section.key)
+
+        /**
+         * Replays one Home shelf exactly as the phone drew it.
+         *
+         * Each entry is published under the media ID of the destination that can actually serve it,
+         * so a row the car shows is always a row the car can open or play.
+         */
+        private fun homeShelfChildren(parentId: String): List<MediaItem> {
+            val key = homeShelfKey(parentId) ?: return emptyList()
+            val section = homeSnapshotSection(key) ?: return emptyList()
+            return section.items.map { item -> item.toMediaItem(parentId) }
+        }
+
+        private fun HomeSnapshotItem.toMediaItem(parentId: String): MediaItem {
+            val artwork = thumbnailUrl?.toUri()
+            return when (type) {
+                HomeSnapshotItemType.LOCAL_SONG,
+                HomeSnapshotItemType.ONLINE_SONG,
+                ->
+                    MediaItem
+                        .Builder()
+                        .setMediaId("$parentId/${AutoMediaId.encode(id)}")
+                        .setMediaMetadata(
+                            MediaMetadata
+                                .Builder()
+                                .setTitle(title)
+                                .setSubtitle(subtitle)
+                                .setArtist(subtitle)
+                                .setArtworkUri(artwork)
+                                .setIsPlayable(true)
+                                .setIsBrowsable(false)
+                                .setMediaType(MediaMetadata.MEDIA_TYPE_MUSIC)
+                                .setExtras(playableExtras())
+                                .build(),
+                        ).build()
+
+                HomeSnapshotItemType.LOCAL_ALBUM ->
+                    browsableMediaItem(
+                        "${MusicService.ALBUM}/${AutoMediaId.encode(id)}",
+                        title,
+                        subtitle,
+                        artwork,
+                        MediaMetadata.MEDIA_TYPE_ALBUM,
+                    )
+
+                HomeSnapshotItemType.LOCAL_ARTIST ->
+                    browsableMediaItem(
+                        "${MusicService.ARTIST}/${AutoMediaId.encode(id)}",
+                        title,
+                        subtitle,
+                        artwork,
+                        MediaMetadata.MEDIA_TYPE_ARTIST,
+                    )
+
+                HomeSnapshotItemType.LOCAL_PLAYLIST ->
+                    queueMediaItem(
+                        "${MusicService.PLAYLIST}/${AutoMediaId.encode(id)}",
+                        title,
+                        subtitle,
+                        artwork,
+                        MediaMetadata.MEDIA_TYPE_PLAYLIST,
+                    )
+
+                HomeSnapshotItemType.ONLINE_PLAYLIST ->
+                    queueMediaItem(
+                        "${MusicService.ONLINE_PLAYLIST}/${AutoMediaId.encode(id)}",
+                        title,
+                        subtitle,
+                        artwork,
+                        MediaMetadata.MEDIA_TYPE_PLAYLIST,
+                    )
+
+                HomeSnapshotItemType.ONLINE_ALBUM ->
+                    queueMediaItem(
+                        "${MusicService.ONLINE_ALBUM}/${AutoMediaId.encode(id)}",
+                        title,
+                        subtitle,
+                        artwork,
+                        MediaMetadata.MEDIA_TYPE_ALBUM,
+                    )
+
+                HomeSnapshotItemType.ONLINE_ARTIST ->
+                    queueMediaItem(
+                        "${MusicService.ONLINE_ARTIST}/${AutoMediaId.encode(id)}",
+                        title,
+                        subtitle,
+                        artwork,
+                        MediaMetadata.MEDIA_TYPE_ARTIST,
+                    )
+            }
+        }
+
+        /**
+         * The songs of one Home shelf, resolved for playback.
+         *
+         * A shelf can mix songs with albums, artists and playlists; only the songs form a queue, and
+         * the rest are folders the car opens instead of playing.
+         */
+        private suspend fun homeShelfSongs(parentId: String): List<MediaItem> {
+            val key = homeShelfKey(parentId) ?: return emptyList()
+            val section = homeSnapshotSection(key) ?: return emptyList()
+            return section.items
+                .filter { it.type.isSong }
+                .mapNotNull { item -> resolveSnapshotSong(item) }
+        }
+
+        /**
+         * Turns a recorded song identity back into something playable.
+         *
+         * The library is tried first so a song that has since been downloaded plays from disk, and
+         * the online lookup is only reached for feed songs that were never in the library.
+         */
+        private suspend fun resolveSnapshotSong(item: HomeSnapshotItem): MediaItem? {
+            database.song(item.id).first()?.let { return it.toMediaItem() }
+            onlineSearchItemCache[item.id]?.let { return it }
+            if (item.type != HomeSnapshotItemType.ONLINE_SONG) return null
+            // Nothing in the feed snapshot proves the stream still resolves, so a song that cannot be
+            // rebuilt is dropped rather than queued as an item that fails on play.
+            val songItem =
+                runCatching { YouTube.queue(listOf(item.id)).getOrNull()?.firstOrNull() }
+                    .getOrNull() ?: return null
+            return songItem.toMediaItem().also { onlineSearchItemCache[item.id] = it }
+        }
+
+        /**
+         * Serves a Home shelf before the phone feed has ever published one.
+         *
+         * A car can be connected on a fresh install without the Home tab having been opened, and an
+         * empty folder there is indistinguishable from a broken one. This keeps the pre-snapshot
+         * behaviour for that case only; once the feed reports, the snapshot takes over.
+         */
+        private suspend fun homeShelfFallbackChildren(parentId: String): List<MediaItem> {
+            val key = homeShelfKey(parentId) ?: return emptyList()
+            if (homeSnapshotSection(key) != null) return emptyList()
+            return when (key) {
+                HomeSectionKeys.QUICK_PICKS ->
+                    database.quickPicks().first().take(AUTO_BROWSE_LIMIT).map { it.toMediaItem(parentId) }
+
+                HomeSectionKeys.FORGOTTEN_FAVORITES ->
+                    database.forgottenFavorites().first().take(AUTO_BROWSE_LIMIT).map { it.toMediaItem(parentId) }
+
+                HomeSectionKeys.KEEP_LISTENING -> homeKeepListeningSongs().map { it.toMediaItem(parentId) }
+                HomeSectionKeys.SPEED_DIAL -> speedDialChildren(parentId)
+                HomeSectionKeys.ACCOUNT_PLAYLISTS -> accountPlaylistItems()
+                HomeSectionKeys.SIMILAR_RECOMMENDATIONS ->
+                    similarRecommendationSongs().map { it.toMediaItem(parentId) }
+
+                HomeSectionKeys.AUTO_SUGGESTED_SONGS -> homeSuggestedSongs().map { it.toMediaItem(parentId) }
+                HomeSectionKeys.LIBRARY_TOP_MIXES -> homeMixesAndRadios()
+                else -> homeRemoteShelfChildren("${MusicService.HOME_REMOTE_SHELF}/${Uri.encode(key)}")
+            }
+        }
+
+        /**
+         * The song id a queue entry stands for, whether it was built bare or under [parentId].
+         *
+         * Local songs are identified by a MediaStore URI, so the trailing path segment is not the id
+         * and the prefix has to be stripped explicitly rather than by taking the last segment.
+         */
+        private fun MediaItem.songIdentity(parentId: String): String =
+            if (mediaId.startsWith("$parentId/")) {
+                AutoMediaId.decode(mediaId.removePrefix("$parentId/"))
+            } else {
+                mediaId
+            }
+
+        /** Playback counterpart of [homeShelfFallbackChildren], for the pre-snapshot case only. */
+        private suspend fun homeShelfFallbackSongs(parentId: String): List<MediaItem> =
+            homeShelfFallbackChildren(parentId).filter {
+                it.mediaMetadata.mediaType == MediaMetadata.MEDIA_TYPE_MUSIC
+            }
+
+        private suspend fun onlineAlbumSongs(mediaId: String): List<SongItem> {
+            val browseId = AutoMediaId.songId(mediaId, index = 1) ?: return emptyList()
+            val hideExplicit = context.dataStore.get(HideExplicitKey, false)
+            val hideVideo = context.dataStore.get(HideVideoKey, false)
+            return YouTube
+                .album(browseId)
+                .getOrNull()
+                ?.songs
+                .orEmpty()
+                .filterExplicit(hideExplicit)
+                .filterVideo(hideVideo)
+                .take(AUTO_BROWSE_LIMIT)
+                .onEach { onlineSearchItemCache[it.id] = it.toMediaItem() }
+        }
+
+        private suspend fun onlineAlbumChildren(parentId: String): List<MediaItem> =
+            onlineAlbumSongs(parentId).map { it.toMediaItem(parentId) }
+
+        private suspend fun onlineArtistSongs(mediaId: String): List<SongItem> {
+            val browseId = AutoMediaId.songId(mediaId, index = 1) ?: return emptyList()
+            val hideExplicit = context.dataStore.get(HideExplicitKey, false)
+            val hideVideo = context.dataStore.get(HideVideoKey, false)
+            return YouTube
+                .artist(browseId)
+                .getOrNull()
+                ?.sections
+                .orEmpty()
+                .flatMap { it.items }
+                .filterExplicit(hideExplicit)
+                .filterVideo(hideVideo)
+                .filterIsInstance<SongItem>()
+                .distinctBy { it.id }
+                .take(AUTO_BROWSE_LIMIT)
+                .onEach { onlineSearchItemCache[it.id] = it.toMediaItem() }
+        }
+
+        private suspend fun onlineArtistChildren(parentId: String): List<MediaItem> =
+            onlineArtistSongs(parentId).map { it.toMediaItem(parentId) }
+
+        /**
+         * Looks songs up by id without overflowing SQLite's bind-variable limit.
+         *
+         * `getSongsByIds` expands to one bind variable per id, and the playback cache accumulates an
+         * entry for every song ever streamed, so passing it whole throws "too many SQL variables".
+         * In a browse request that surfaces as a failed or empty folder rather than as a crash, which
+         * is how the car's Cached songs list came up empty while the phone's did not.
+         */
+        private suspend fun songsByIds(ids: List<String>): List<Song> =
+            ids.chunked(SQL_BATCH_SIZE).flatMap { chunk -> database.getSongsByIds(chunk) }
+
+        /** Songs held in the playback cache only — what the Cached songs screen lists. */
+        private suspend fun cachedOnlySongs(): List<Song> {
+            val playerCacheIds = runCatching { downloadUtil.playerCache.keys.toSet() }.getOrDefault(emptySet())
+            val downloadCacheIds = runCatching { downloadUtil.downloadCache.keys.toSet() }.getOrDefault(emptySet())
+            val pureCacheIds =
+                (playerCacheIds - downloadCacheIds)
+                    .map(String::trim)
+                    .filter(String::isNotBlank)
+            if (pureCacheIds.isEmpty()) return emptyList()
+            return songsByIds(pureCacheIds)
+                .filter { song ->
+                    val contentLength = song.format?.contentLength ?: return@filter false
+                    runCatching { downloadUtil.playerCache.isCached(song.id, 0, contentLength) }
+                        .getOrDefault(false)
+                }.sortedByDescending { it.song.dateDownload ?: LocalDateTime.MIN }
+                .take(AUTO_BROWSE_LIMIT)
+        }
+
+        private suspend fun localFileSongs(): List<Song> = database.localSongs().first().take(AUTO_BROWSE_LIMIT)
+
+        private suspend fun topSongs(): List<Song> =
+            database
+                .mostPlayedSongs(MyTopFilter.ALL_TIME.toTimeMillis(), limit = AUTO_BROWSE_LIMIT)
+                .first()
+
+        /**
+         * The pinned Speed dial entries, in the order the user pinned them.
+         *
+         * Songs are playable in place; an album, artist or playlist pin is a folder, because that is
+         * what it is everywhere else in the app.
+         */
+        private suspend fun speedDialChildren(parentId: String): List<MediaItem> {
+            val pins = parseSpeedDialPins(context.dataStore.get(SpeedDialSongIdsKey, ""))
+            if (pins.isEmpty()) return emptyList()
+            val songsById =
+                database
+                    .getSongsByIds(pins.filter { it.type == SpeedDialPinType.SONG }.map { it.id })
+                    .associateBy { it.id }
+            return pins.mapNotNull { pin ->
+                when (pin.type) {
+                    SpeedDialPinType.SONG -> songsById[pin.id]?.toMediaItem(parentId)
+
+                    SpeedDialPinType.ALBUM ->
+                        database.album(pin.id).first()?.let { album ->
+                            browsableMediaItem(
+                                "${MusicService.ALBUM}/${album.id}",
+                                album.title,
+                                album.artists.joinToString { it.name },
+                                album.thumbnailUrl?.toUri(),
+                                MediaMetadata.MEDIA_TYPE_ALBUM,
+                            )
+                        }
+
+                    SpeedDialPinType.ARTIST ->
+                        database.artist(pin.id).first()?.let { artist ->
+                            browsableMediaItem(
+                                "${MusicService.ARTIST}/${artist.id}",
+                                artist.title,
+                                context.resources.getQuantityString(
+                                    R.plurals.n_song,
+                                    artist.songCount,
+                                    artist.songCount,
+                                ),
+                                artist.thumbnailUrl?.toUri(),
+                                MediaMetadata.MEDIA_TYPE_ARTIST,
+                            )
+                        }
+
+                    SpeedDialPinType.PLAYLIST ->
+                        database.getPlaylistById(pin.id)?.let { playlist ->
+                            queueMediaItem(
+                                "${MusicService.PLAYLIST}/${playlist.id}",
+                                playlist.playlist.name,
+                                context.resources.getQuantityString(
+                                    R.plurals.n_song,
+                                    playlist.songCount,
+                                    playlist.songCount,
+                                ),
+                                playlist.thumbnails.firstOrNull()?.toUri(),
+                                MediaMetadata.MEDIA_TYPE_PLAYLIST,
+                            )
+                        }
+                }
+            }
+        }
+
+        /** The song pins only, which is what a "play Speed dial" request can turn into a queue. */
+        private suspend fun speedDialSongs(): List<Song> {
+            val pins = parseSpeedDialPins(context.dataStore.get(SpeedDialSongIdsKey, ""))
+            val songIds = pins.filter { it.type == SpeedDialPinType.SONG }.map { it.id }
+            if (songIds.isEmpty()) return emptyList()
+            val songsById = database.getSongsByIds(songIds).associateBy { it.id }
+            return songIds.mapNotNull(songsById::get)
+        }
+
+        private suspend fun accountPlaylistItems(): List<MediaItem> =
+            YouTube
+                .library("FEmusic_liked_playlists")
+                .completed()
+                .getOrNull()
+                ?.items
+                .orEmpty()
+                .filterIsInstance<PlaylistItem>()
+                .filterNot { it.id == "SE" }
+                .distinctBy { it.id }
+                .take(AUTO_BROWSE_LIMIT)
+                .map { playlist ->
+                    queueMediaItem(
+                        "${MusicService.ONLINE_PLAYLIST}/${playlist.id}",
+                        playlist.title,
+                        playlist.songCountText ?: playlist.author?.name,
+                        playlist.thumbnail?.toUri(),
+                        MediaMetadata.MEDIA_TYPE_PLAYLIST,
+                    )
+                }
+
+        /**
+         * Songs similar to what has been played most, flattened into one list.
+         *
+         * The phone groups these per seed artist; a car browse row has no room for that nesting, so
+         * the groups are merged and only songs are kept — an entry that cannot be played from the
+         * car browse tree is a dead end at the wheel.
+         */
+        private suspend fun similarRecommendationSongs(): List<SongItem> {
+            val hideExplicit = context.dataStore.get(HideExplicitKey, false)
+            val hideVideo = context.dataStore.get(HideVideoKey, false)
+            val fromTimeStamp = System.currentTimeMillis() - HOME_RECENT_WINDOW_MS
+            val seeds =
+                database
+                    .mostPlayedMusicArtists(fromTimeStamp, limit = 10)
+                    .first()
+                    .filter { it.artist.blockedAt == null && it.artist.isYouTubeArtist }
+                    .take(AUTO_SIMILAR_SEED_LIMIT)
+            return seeds
+                .flatMap { artist ->
+                    val page = YouTube.artist(artist.id).getOrNull() ?: return@flatMap emptyList()
+                    page.sections.flatMap { it.items }
+                }.filterExplicit(hideExplicit)
+                .filterVideo(hideVideo)
+                .filterIsInstance<SongItem>()
+                .distinctBy { it.id }
+                .take(AUTO_BROWSE_LIMIT)
+                .onEach { onlineSearchItemCache[it.id] = it.toMediaItem() }
+        }
+
+        /**
+         * Finds one YouTube Music home shelf by its persisted key.
+         *
+         * The key is the shelf title, so the feed has to be filtered exactly the way the Home screen
+         * filters it before positional `#n` suffixes are assigned; a different filter resolves a
+         * different shelf.
+         */
+        private suspend fun homeRemoteShelf(key: String): HomePage.Section? {
+            val page = YouTube.home().getOrNull() ?: return null
+            val quickPicksLabel = context.getString(R.string.quick_picks)
+            val reservedTitles = reservedHomeSectionTitles { res -> context.getString(res) }
+            val sections =
+                page.sections.filterNot {
+                    isDuplicateHomeShelfTitle(it.title, quickPicksLabel, reservedTitles)
+                }
+            val index =
+                HomeSectionKeys
+                    .remoteKeys(sections.map { it.title })
+                    .indexOf(key)
+                    .takeIf { it >= 0 } ?: return null
+            return sections.getOrNull(index)
+        }
+
+        private fun remoteShelfKey(parentId: String): String? =
+            parentId
+                .pathSegments()
+                .getOrNull(1)
+                ?.let(Uri::decode)
+                ?.takeIf { HomeSectionKeys.isRemote(it) }
+
+        private suspend fun homeRemoteShelfChildren(parentId: String): List<MediaItem> {
+            val key = remoteShelfKey(parentId) ?: return emptyList()
+            val hideExplicit = context.dataStore.get(HideExplicitKey, false)
+            val hideVideo = context.dataStore.get(HideVideoKey, false)
+            val items =
+                homeRemoteShelf(key)
+                    ?.items
+                    .orEmpty()
+                    .filterExplicit(hideExplicit)
+                    .filterVideo(hideVideo)
+            return items.mapNotNull { item ->
+                when (item) {
+                    is SongItem -> {
+                        onlineSearchItemCache[item.id] = item.toMediaItem()
+                        item.toMediaItem(parentId)
+                    }
+
+                    is PlaylistItem ->
+                        queueMediaItem(
+                            "${MusicService.ONLINE_PLAYLIST}/${item.id}",
+                            item.title,
+                            item.songCountText ?: item.author?.name,
+                            item.thumbnail?.toUri(),
+                            MediaMetadata.MEDIA_TYPE_PLAYLIST,
+                        )
+
+                    // Albums and artists have no online browse destination in the car tree, so
+                    // offering them would only produce rows that open onto nothing.
+                    else -> null
+                }
+            }.take(AUTO_BROWSE_LIMIT)
+        }
+
+        private suspend fun homeRemoteShelfSongs(parentId: String): List<SongItem> {
+            val key = remoteShelfKey(parentId) ?: return emptyList()
+            val hideExplicit = context.dataStore.get(HideExplicitKey, false)
+            val hideVideo = context.dataStore.get(HideVideoKey, false)
+            return homeRemoteShelf(key)
+                ?.items
+                .orEmpty()
+                .filterExplicit(hideExplicit)
+                .filterVideo(hideVideo)
+                .filterIsInstance<SongItem>()
+                .distinctBy { it.id }
+                .take(AUTO_BROWSE_LIMIT)
+                .onEach { onlineSearchItemCache[it.id] = it.toMediaItem() }
+        }
+
         private suspend fun onlinePlaylistChildren(parentId: String): List<MediaItem> {
             val path = parentId.pathSegments()
             val playlistId = path.getOrNull(1) ?: return emptyList()
@@ -2050,12 +2826,17 @@ class MediaLibrarySessionCallback
 
         private fun autoFolderId(id: String) = "$AUTO_FOLDER_PREFIX/$id"
 
+        /**
+         * The browse tree as configured, narrowed to the shelves the phone's Home feed currently
+         * draws, so the car never offers a row the phone does not have.
+         */
         private fun configuredAutoFolders(): List<AutoCustomFolder> =
             deserializeAutoCustomFolders(context.dataStore.get(AutoCustomFoldersKey, ""))
                 .withHomeFolder(context.getString(R.string.home), context.getString(R.string.filter_library))
+                .withCurrentHomeSections(homeSnapshot().map { it.key })
                 .filter { !it.hidden && it.hasVisibleChildren }
 
-        private fun autoFolderChildren(parentId: String): List<MediaItem> {
+        private suspend fun autoFolderChildren(parentId: String): List<MediaItem> {
             val path = parentId.pathSegments()
             val folder = configuredAutoFolders().firstOrNull { it.id == path.getOrNull(1) } ?: return emptyList()
             val children = if (path.size > 2) {
@@ -2067,92 +2848,178 @@ class MediaLibrarySessionCallback
             return children.filterNot { it.hidden }.mapNotNull { child ->
                 when (child) {
                     is AutoFolderChild.SubFolder -> browsableMediaItem(
-                        "$parentId/${child.id}", child.title, null,
-                        drawableUri(R.drawable.snippet_folder), MediaMetadata.MEDIA_TYPE_FOLDER_MIXED,
+                        "$parentId/${child.id}", autoSubFolderTitle(child), null,
+                        autoArtworkUri(child.id) ?: drawableUri(R.drawable.snippet_folder),
+                        MediaMetadata.MEDIA_TYPE_FOLDER_MIXED,
+                        tile = child.tile,
                     )
-                    is AutoFolderChild.Item -> autoItem(child.key, "$parentId/${child.id}")
+                    is AutoFolderChild.Item -> autoItem(child)
                 }
             }
         }
 
-        private fun autoFolderItem(mediaId: String): MediaItem? {
+        private suspend fun autoFolderItem(mediaId: String): MediaItem? {
             val path = mediaId.pathSegments()
             val folder = configuredAutoFolders().firstOrNull { it.id == path.getOrNull(1) } ?: return null
-            if (path.size == 2) return browsableMediaItem(mediaId, folder.title, null, drawableUri(if (folder.isHome) R.drawable.home_filled else R.drawable.snippet_folder), MediaMetadata.MEDIA_TYPE_FOLDER_MIXED)
+            if (path.size == 2) {
+                return browsableMediaItem(
+                    mediaId,
+                    autoFolderTitle(folder),
+                    null,
+                    autoArtworkUri(folder.id)
+                        ?: drawableUri(if (folder.isHome) R.drawable.home_filled else R.drawable.snippet_folder),
+                    MediaMetadata.MEDIA_TYPE_FOLDER_MIXED,
+                    tile = folder.tile,
+                )
+            }
             val child = folder.children.firstOrNull { it.id == path[2] } ?: return null
             return when (child) {
-                is AutoFolderChild.SubFolder -> browsableMediaItem(mediaId, child.title, null, drawableUri(R.drawable.snippet_folder), MediaMetadata.MEDIA_TYPE_FOLDER_MIXED)
-                is AutoFolderChild.Item -> autoItem(child.key, mediaId)
+                is AutoFolderChild.SubFolder ->
+                    if (path.size > 3) {
+                        child.items.firstOrNull { it.id == path[3] }?.let { autoItem(it) }
+                    } else {
+                        browsableMediaItem(
+                            mediaId,
+                            autoSubFolderTitle(child),
+                            null,
+                            autoArtworkUri(child.id) ?: drawableUri(R.drawable.snippet_folder),
+                            MediaMetadata.MEDIA_TYPE_FOLDER_MIXED,
+                            tile = child.tile,
+                        )
+                    }
+
+                is AutoFolderChild.Item -> autoItem(child)
             }
         }
 
-        private fun autoItem(key: String, mediaId: String): MediaItem? {
-            val top = AutoItemKeys.topLevelEntry(key)
-            val target = when {
-                top != null -> when (top) {
+        /**
+         * Resolves a legacy `auto_folder/…` media ID that points at an item rather than a folder.
+         *
+         * Items are published under the media ID of what they reference (see [autoItem]), so the car
+         * reaches them through the ordinary browse roots. A car that cached an older tree can still
+         * ask for the folder-scoped ID, and answering it with the real target keeps that working
+         * instead of returning an empty folder.
+         */
+        private fun autoFolderItemRedirect(mediaId: String): String? {
+            if (!mediaId.startsWith("$AUTO_FOLDER_PREFIX/")) return null
+            val path = mediaId.pathSegments()
+            if (path.size < 3) return null
+            val folder = configuredAutoFolders().firstOrNull { it.id == path[1] } ?: return null
+            val child = folder.children.firstOrNull { it.id == path[2] }
+            val item =
+                when {
+                    child is AutoFolderChild.Item -> child
+                    child is AutoFolderChild.SubFolder && path.size > 3 ->
+                        child.items.firstOrNull { it.id == path[3] }
+
+                    else -> null
+                } ?: return null
+            return autoItemTargetId(item.key)
+        }
+
+        /**
+         * The browse media ID that an item key stands for.
+         *
+         * Every key the layout editor can place has to land here. A key without a target is dropped
+         * from the browse tree without trace, which is how a configured entry silently goes missing
+         * from the car.
+         */
+        private fun autoItemTargetId(key: String): String? {
+            AutoItemKeys.topLevelEntry(key)?.let { entry ->
+                return when (entry) {
                     AutoTopLevelEntry.HOME -> MusicService.HOME
                     AutoTopLevelEntry.QUICK_PICKS -> MusicService.QUICK_PICKS
                     AutoTopLevelEntry.RECENT -> MusicService.RECENT
                     AutoTopLevelEntry.LIKED -> MusicService.LIKED
                     AutoTopLevelEntry.DOWNLOADED -> MusicService.DOWNLOADED
+                    AutoTopLevelEntry.CACHED -> MusicService.CACHED
+                    AutoTopLevelEntry.LOCAL -> MusicService.LOCAL
+                    AutoTopLevelEntry.TOP -> MusicService.TOP
                     AutoTopLevelEntry.SONG -> MusicService.SONG
                     AutoTopLevelEntry.ARTIST -> MusicService.ARTIST
                     AutoTopLevelEntry.ALBUM -> MusicService.ALBUM
                     AutoTopLevelEntry.PLAYLIST -> MusicService.PLAYLIST
-                    else -> null
                 }
-                key == "quick_picks" -> MusicService.HOME_QUICK_PICKS
-                key == "forgotten_favorites" -> MusicService.HOME_FORGOTTEN_FAVORITES
-                key == "keep_listening" -> MusicService.HOME_KEEP_LISTENING
-                key == "auto_suggested_songs" -> MusicService.HOME_SUGGESTED_SONGS
-                key == "library_top_mixes" -> MusicService.HOME_MIXES_AND_RADIOS
-                AutoItemKeys.playlistId(key) != null -> "${MusicService.PLAYLIST}/${AutoItemKeys.playlistId(key)}"
-                else -> null
-            } ?: return null
-            val title = autoItemTitle(key)
-            return when (target) {
-                MusicService.HOME, MusicService.SONG, MusicService.ARTIST, MusicService.ALBUM, MusicService.PLAYLIST,
-                MusicService.HOME_MIXES_AND_RADIOS -> browsableMediaItem(mediaId, title, null, drawableUri(R.drawable.list), MediaMetadata.MEDIA_TYPE_FOLDER_MIXED)
-                else -> queueMediaItem(mediaId, title, null, drawableUri(R.drawable.playlist_play))
+            }
+            AutoItemKeys.playlistId(key)?.let { return "${MusicService.PLAYLIST}/$it" }
+            // Every Home shelf resolves to the same root: its contents are replayed from what the
+            // phone feed drew, so the car cannot disagree with the phone about what a shelf holds.
+            if (isHomeShelfKey(key)) {
+                return "${MusicService.HOME_SHELF}/${AutoMediaId.encode(key)}"
+            }
+            return null
+        }
+
+
+
+        /**
+         * Publishes a folder entry under the media ID of what it references, so selecting it runs
+         * through the same browse and playback paths as the destination itself.
+         */
+        private suspend fun autoItem(child: AutoFolderChild.Item): MediaItem? {
+            val key = child.key
+            val target = autoItemTargetId(key) ?: return null
+            val playlist = AutoItemKeys.playlistId(key)?.let { database.getPlaylistById(it) }
+            if (AutoItemKeys.playlistId(key) != null && playlist == null) return null
+            val title =
+                playlist?.playlist?.name
+                    ?: homeSnapshotSection(key)?.let(::homeShelfTitle)
+                    ?: autoItemTitle(key)
+            val subtitle =
+                playlist?.let {
+                    context.resources.getQuantityString(R.plurals.n_song, it.songCount, it.songCount)
+                }
+            val artwork =
+                autoArtworkUri(key)
+                    ?: playlist?.thumbnails?.firstOrNull()?.toUri()
+                    ?: drawableUri(autoItemIconRes(key))
+            return if (target in AUTO_BROWSABLE_ONLY_TARGETS || target.startsWith("${MusicService.HOME_REMOTE_SHELF}/")) {
+                browsableMediaItem(
+                    target,
+                    title,
+                    subtitle,
+                    artwork,
+                    MediaMetadata.MEDIA_TYPE_FOLDER_MIXED,
+                    tile = child.tile,
+                )
+            } else {
+                queueMediaItem(
+                    target,
+                    title,
+                    subtitle,
+                    artwork,
+                    MediaMetadata.MEDIA_TYPE_PLAYLIST,
+                    tile = child.tile,
+                )
             }
         }
 
         private fun autoItemTitle(key: String): String {
             homeSectionTitleRes(key)?.let { return context.getString(it) }
             AutoItemKeys.topLevelEntry(key)?.let { return context.getString(autoTopLevelTitleRes(it)) }
+            if (HomeSectionKeys.isRemote(key)) return HomeSectionKeys.remoteTitle(key)
             return key
         }
 
-        private suspend fun autoFolderChildrenForQueue(folderId: String, subFolderId: String?): List<MediaItem> {
-            val folder = configuredAutoFolders().firstOrNull { it.id == folderId } ?: return emptyList()
-            val children = if (subFolderId == null) {
-                folder.children
-            } else {
-                (folder.children.firstOrNull { it.id == subFolderId } as? AutoFolderChild.SubFolder)
-                    ?.items.orEmpty()
-            }
-            return children.filterNot { it.hidden }.flatMap { child ->
-                when (child) {
-                    is AutoFolderChild.SubFolder -> emptyList()
-                    is AutoFolderChild.Item -> autoQueueItemsForKey(child.key)
-                }
-            }
+        @DrawableRes
+        private fun autoItemIconRes(key: String): Int {
+            AutoItemKeys.topLevelEntry(key)?.let { return autoTopLevelIconRes(it) }
+            if (AutoItemKeys.playlistId(key) != null) return R.drawable.queue_music
+            return homeSectionIconRes(key)
         }
 
-        private suspend fun autoQueueItemsForKey(key: String): List<MediaItem> = when {
-            key == "quick_picks" -> database.quickPicks().first().map { it.toMediaItem() }
-            key == "forgotten_favorites" -> database.forgottenFavorites().first().map { it.toMediaItem() }
-            key == "keep_listening" -> homeKeepListeningSongs().map { it.toMediaItem() }
-            key == "auto_suggested_songs" -> homeSuggestedSongs().map { it.toMediaItem() }
-            key == "library_top_mixes" -> homeMixesAndRadios().filter { it.mediaMetadata.isPlayable == true }
-            AutoItemKeys.topLevelEntry(key) == AutoTopLevelEntry.QUICK_PICKS -> database.quickPicks().first().map { it.toMediaItem() }
-            AutoItemKeys.topLevelEntry(key) == AutoTopLevelEntry.RECENT -> database.recentSongs(AUTO_BROWSE_LIMIT).first().map { it.toMediaItem() }
-            AutoItemKeys.topLevelEntry(key) == AutoTopLevelEntry.LIKED -> database.likedSongs(SongSortType.CREATE_DATE, true).first().map { it.toMediaItem() }
-            AutoItemKeys.topLevelEntry(key) == AutoTopLevelEntry.DOWNLOADED -> downloadedSongs().first().map { it.toMediaItem() }
-            AutoItemKeys.topLevelEntry(key) == AutoTopLevelEntry.SONG -> database.songsByCreateDateAsc().first().map { it.toMediaItem() }
-            AutoItemKeys.playlistId(key) != null -> playlistSongs(AutoItemKeys.playlistId(key)!!).map { it.toMediaItem() }
-            else -> emptyList()
-        }
+        private fun autoArtworkUri(key: String): Uri? = AutoArtworkRepository.artworkUri(context, key)
+
+        /** Matches the layout editor: Home and Library are named by the app, not by stored text. */
+        private fun autoFolderTitle(folder: AutoCustomFolder): String =
+            when {
+                folder.isHome -> context.getString(R.string.home)
+                folder.id == AutoCustomFolder.LIBRARY_FOLDER_ID -> context.getString(R.string.filter_library)
+                else -> folder.title.ifBlank { context.getString(R.string.custom) }
+            }
+
+        private fun autoSubFolderTitle(subFolder: AutoFolderChild.SubFolder): String =
+            subFolder.title.ifBlank { context.getString(R.string.custom) }
 
         private fun drawableUri(
             @DrawableRes id: Int,
@@ -2170,6 +3037,7 @@ class MediaLibrarySessionCallback
             subtitle: String?,
             iconUri: Uri?,
             mediaType: Int = MediaMetadata.MEDIA_TYPE_MUSIC,
+            tile: Boolean = false,
         ) = MediaItem
             .Builder()
             .setMediaId(id)
@@ -2183,7 +3051,7 @@ class MediaLibrarySessionCallback
                     .setIsPlayable(false)
                     .setIsBrowsable(true)
                     .setMediaType(mediaType)
-                    .setExtras(browsableExtras())
+                    .setExtras(browsableExtras().withSingleItemStyle(tile))
                     .build(),
             ).build()
 
@@ -2193,6 +3061,7 @@ class MediaLibrarySessionCallback
             subtitle: String?,
             iconUri: Uri?,
             mediaType: Int = MediaMetadata.MEDIA_TYPE_PLAYLIST,
+            tile: Boolean = false,
         ) = MediaItem
             .Builder()
             .setMediaId(id)
@@ -2206,7 +3075,7 @@ class MediaLibrarySessionCallback
                     .setIsPlayable(true)
                     .setIsBrowsable(true)
                     .setMediaType(mediaType)
-                    .setExtras(browsableExtras())
+                    .setExtras(browsableExtras().withSingleItemStyle(tile))
                     .build(),
             ).build()
 
@@ -2295,8 +3164,7 @@ class MediaLibrarySessionCallback
             if (cachedIds.isEmpty()) return emptyList()
 
             val normalizedQuery = query.lowercase(Locale.getDefault())
-            return database
-                .getSongsByIds(cachedIds)
+            return songsByIds(cachedIds)
                 .asSequence()
                 .filter { it.song.inLibrary == null }
                 .filterNot { it.id in excludeIds }
@@ -2412,12 +3280,25 @@ class MediaLibrarySessionCallback
                 "android.media.browse.CONTENT_STYLE_BROWSABLE_HINT"
             private const val EXTRA_CONTENT_STYLE_PLAYABLE_HINT =
                 "android.media.browse.CONTENT_STYLE_PLAYABLE_HINT"
+            private const val EXTRA_CONTENT_STYLE_SINGLE_ITEM_HINT =
+                "android.media.browse.CONTENT_STYLE_SINGLE_ITEM_HINT"
 
             private const val CONTENT_STYLE_LIST_ITEM = 1
             private const val CONTENT_STYLE_GRID_ITEM = 2
             private const val AUTO_BROWSE_LIMIT = 100
+
+            /** Ids per `IN (…)` lookup, kept under SQLite's 999 bind-variable limit. */
+            private const val SQL_BATCH_SIZE = 900
             private const val AUTO_FOLDER_PREFIX = "auto_folder"
             private const val AUTO_HOME_PLAYLIST_LIMIT = 20
+
+            /**
+             * Seed artists fanned out for the car's Similar recommendations shelf.
+             *
+             * Each seed costs one YouTube request on a browse that the car expects to answer
+             * promptly, so this stays well below what the phone feed fans out to.
+             */
+            private const val AUTO_SIMILAR_SEED_LIMIT = 3
             private const val HOME_RECENT_WINDOW_MS = 86400000L * 14L
             private const val PLAYLIST_ACTION_SHUFFLE = "_shuffle"
             private const val PLAYLIST_ACTION_SORT = "_sort"
@@ -2430,11 +3311,32 @@ class MediaLibrarySessionCallback
                     MusicService.HOME_FORGOTTEN_FAVORITES,
                     MusicService.HOME_KEEP_LISTENING,
                     MusicService.HOME_SUGGESTED_SONGS,
+                    MusicService.HOME_SIMILAR_RECOMMENDATIONS,
+                    MusicService.HOME_SPEED_DIAL,
                     MusicService.QUICK_PICKS,
                     MusicService.RECENT,
                     MusicService.LIKED,
                     MusicService.DOWNLOADED,
+                    MusicService.CACHED,
+                    MusicService.LOCAL,
+                    MusicService.TOP,
                     MusicService.SONG,
+                )
+
+            /**
+             * Destinations the car may only browse into. Everything else a folder can hold resolves
+             * to a queue of songs, so it is offered as playable as well as browsable.
+             */
+            private val AUTO_BROWSABLE_ONLY_TARGETS =
+                setOf(
+                    MusicService.HOME,
+                    MusicService.SONG,
+                    MusicService.ARTIST,
+                    MusicService.ALBUM,
+                    MusicService.PLAYLIST,
+                    MusicService.HOME_MIXES_AND_RADIOS,
+                    MusicService.HOME_ACCOUNT_PLAYLISTS,
+                    MusicService.HOME_SPEED_DIAL,
                 )
             private val PLAYLIST_SORT_OPTIONS =
                 listOf(

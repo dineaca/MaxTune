@@ -261,15 +261,12 @@ fun defaultAutoCustomFolders(
         ),
     )
 
-private val DEFAULT_HOME_SHELF_KEYS =
-    listOf(
-        HomeSectionKeys.QUICK_PICKS,
-        HomeSectionKeys.FORGOTTEN_FAVORITES,
-        HomeSectionKeys.KEEP_LISTENING,
-        HomeSectionKeys.LIBRARY_TOP_MIXES,
-        HomeSectionKeys.SIMILAR_RECOMMENDATIONS,
-        HomeSectionKeys.AUTO_SUGGESTED_SONGS,
-    )
+/**
+ * The car's Home folder mirrors the phone's Home feed, so it starts from the shelves the phone can
+ * draw and nothing else. Shelves the feed reports later are appended by [withAvailableHomeSections],
+ * and ones it stops reporting drop out through [withCurrentHomeSections].
+ */
+private val DEFAULT_HOME_SHELF_KEYS = HomeSectionKeys.BUILT_IN
 
 /**
  * Guarantees Home exists and is first, whatever is in storage. Deleting it is not offered, but a
@@ -323,26 +320,36 @@ fun List<AutoCustomFolder>.withAvailableHomeSections(keys: List<String>): List<A
     }
 }
 
-/** Omits remote shelves that are absent from the current feed without changing persisted config. */
+/**
+ * True for the keys that name a Home shelf, as opposed to a library destination or a playlist.
+ *
+ * Shelf keys are bare by construction (see [AutoItemKeys]), so anything without one of the explicit
+ * prefixes describes a shelf and its existence is decided by the Home feed.
+ */
+fun isHomeShelfKey(key: String): Boolean =
+    !key.startsWith(AutoItemKeys.TOP_LEVEL_PREFIX) && !key.startsWith(AutoItemKeys.PLAYLIST_PREFIX)
+
+/**
+ * Restricts the tree to the shelves the Home feed currently draws, without changing stored config.
+ *
+ * Applies to built-in shelves as well as remote ones: "Your YouTube playlists" is built-in but only
+ * has content while signed in, and Android Auto offering a shelf the phone does not show is the
+ * mismatch this exists to prevent. An empty [keys] means the feed has not reported yet — filtering
+ * then would empty the car's Home folder, so the stored tree is passed through untouched.
+ */
 fun List<AutoCustomFolder>.withCurrentHomeSections(keys: List<String>): List<AutoCustomFolder> {
+    if (keys.isEmpty()) return this
     val availableKeys = keys.toHashSet()
+    fun AutoFolderChild.Item.isAbsent(): Boolean = isHomeShelfKey(key) && key !in availableKeys
     return withAvailableHomeSections(keys).map { folder ->
         folder.copy(
             children =
                 folder.children.mapNotNull { child ->
                     when (child) {
-                        is AutoFolderChild.Item ->
-                            child.takeUnless {
-                                HomeSectionKeys.isRemote(it.key) && it.key !in availableKeys
-                            }
+                        is AutoFolderChild.Item -> child.takeUnless { it.isAbsent() }
 
                         is AutoFolderChild.SubFolder ->
-                            child.copy(
-                                items =
-                                    child.items.filterNot {
-                                        HomeSectionKeys.isRemote(it.key) && it.key !in availableKeys
-                                    },
-                            )
+                            child.copy(items = child.items.filterNot { it.isAbsent() })
                     }
                 },
         )

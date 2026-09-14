@@ -38,6 +38,7 @@ fun buildSettingsGroups(
             title = stringResource(R.string.account),
             subtitle = stringResource(R.string.settings_account_subtitle),
             accentColor = MaterialTheme.colorScheme.primary,
+            route = "settings/account",
             onClick = { navController.navigate("settings/account") },
         )
     val stats =
@@ -47,6 +48,7 @@ fun buildSettingsGroups(
             title = stringResource(R.string.settings_stats_title),
             subtitle = stringResource(R.string.settings_stats_subtitle),
             accentColor = MaterialTheme.colorScheme.primary,
+            route = "stats",
             onClick = { navController.navigate("stats") },
         )
     val appearance =
@@ -56,6 +58,7 @@ fun buildSettingsGroups(
             title = stringResource(R.string.appearance),
             subtitle = stringResource(R.string.settings_appearance_subtitle),
             accentColor = MaterialTheme.colorScheme.secondary,
+            route = "settings/appearance",
             onClick = { navController.navigate("settings/appearance") },
         )
     val playback =
@@ -65,6 +68,7 @@ fun buildSettingsGroups(
             title = stringResource(R.string.settings_playback_title),
             subtitle = stringResource(R.string.settings_playback_subtitle),
             accentColor = MaterialTheme.colorScheme.tertiary,
+            route = "settings/player",
             onClick = { navController.navigate("settings/player") },
         )
     val androidAuto =
@@ -74,6 +78,7 @@ fun buildSettingsGroups(
             title = stringResource(R.string.android_auto),
             subtitle = stringResource(R.string.android_auto_customize_layout_desc),
             accentColor = MaterialTheme.colorScheme.primary,
+            route = "settings/android_auto",
             onClick = { navController.navigate("settings/android_auto") },
         )
     val canvas =
@@ -83,6 +88,7 @@ fun buildSettingsGroups(
             title = stringResource(R.string.archivetune_canvas),
             subtitle = stringResource(R.string.canvas_settings_subtitle),
             accentColor = MaterialTheme.colorScheme.tertiary,
+            route = "settings/canvas",
             onClick = { navController.navigate("settings/canvas") },
         )
     val lyrics =
@@ -92,6 +98,7 @@ fun buildSettingsGroups(
             title = stringResource(R.string.lyrics),
             subtitle = stringResource(R.string.settings_lyrics_subtitle),
             accentColor = MaterialTheme.colorScheme.secondary,
+            route = "settings/lyrics",
             onClick = { navController.navigate("settings/lyrics") },
         )
     val content =
@@ -101,6 +108,7 @@ fun buildSettingsGroups(
             title = stringResource(R.string.content),
             subtitle = stringResource(R.string.settings_content_subtitle),
             accentColor = MaterialTheme.colorScheme.primary,
+            route = "settings/content",
             onClick = { navController.navigate("settings/content") },
         )
     val behavior =
@@ -110,6 +118,7 @@ fun buildSettingsGroups(
             title = stringResource(R.string.settings_behavior_title),
             subtitle = stringResource(R.string.settings_behavior_subtitle),
             accentColor = MaterialTheme.colorScheme.primary,
+            route = "settings/privacy",
             onClick = { navController.navigate("settings/privacy") },
         )
     val integration =
@@ -119,6 +128,7 @@ fun buildSettingsGroups(
             title = stringResource(R.string.integration),
             subtitle = stringResource(R.string.settings_integration_subtitle),
             accentColor = MaterialTheme.colorScheme.secondary,
+            route = "settings/integration",
             onClick = { navController.navigate("settings/integration") },
         )
     val aiIntegration =
@@ -128,6 +138,7 @@ fun buildSettingsGroups(
             title = stringResource(R.string.ai_integration),
             subtitle = stringResource(R.string.ai_integration_desc),
             accentColor = MaterialTheme.colorScheme.secondary,
+            route = "settings/ai_integration",
             onClick = { navController.navigate("settings/ai_integration") },
         )
     val internet =
@@ -137,6 +148,7 @@ fun buildSettingsGroups(
             title = stringResource(R.string.internet),
             subtitle = stringResource(R.string.settings_internet_subtitle),
             accentColor = MaterialTheme.colorScheme.tertiary,
+            route = "settings/internet",
             onClick = { navController.navigate("settings/internet") },
         )
     val storage =
@@ -146,6 +158,7 @@ fun buildSettingsGroups(
             title = stringResource(R.string.storage),
             subtitle = stringResource(R.string.settings_storage_subtitle),
             accentColor = MaterialTheme.colorScheme.primary,
+            route = "settings/storage",
             onClick = { navController.navigate("settings/storage") },
         )
     val backupRestore =
@@ -155,6 +168,7 @@ fun buildSettingsGroups(
             title = stringResource(R.string.backup_restore),
             subtitle = stringResource(R.string.settings_backup_restore_subtitle),
             accentColor = MaterialTheme.colorScheme.primary,
+            route = "settings/backup_restore",
             onClick = { navController.navigate("settings/backup_restore") },
         )
     val developerOptions =
@@ -164,6 +178,7 @@ fun buildSettingsGroups(
             title = stringResource(R.string.settings_developer_options_title),
             subtitle = stringResource(R.string.settings_developer_options_subtitle),
             accentColor = MaterialTheme.colorScheme.tertiary,
+            route = "settings/misc",
             onClick = { navController.navigate("settings/misc") },
         )
     val defaultLinks =
@@ -232,6 +247,7 @@ fun buildSettingsGroups(
                         MaterialTheme.colorScheme.primary
                     },
                 badge = if (hasUpdate) "v${BuildConfig.VERSION_NAME}" else BuildConfig.VERSION_NAME,
+                route = "settings/update",
                 onClick = { navController.navigate("settings/update") },
             )
         } else {
@@ -244,6 +260,7 @@ fun buildSettingsGroups(
             title = stringResource(R.string.about),
             subtitle = stringResource(R.string.settings_about_subtitle),
             accentColor = MaterialTheme.colorScheme.secondary,
+            route = "settings/about",
             onClick = { navController.navigate("settings/about") },
         )
 

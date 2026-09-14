@@ -51,12 +51,13 @@ class CachePlaylistViewModel
                     val downloadedIds = downloadCache.keys.toSet()
                     val pureCacheIds = cachedIds.subtract(downloadedIds)
 
+                    // Chunked because the query binds one variable per id and the playback cache
+                    // grows with every song ever streamed; passing it whole throws "too many SQL
+                    // variables" once it passes SQLite's limit, emptying the list.
                     val songs =
-                        if (pureCacheIds.isNotEmpty()) {
-                            database.getSongsByIds(pureCacheIds.toList())
-                        } else {
-                            emptyList()
-                        }
+                        pureCacheIds
+                            .chunked(SqlBatchSize)
+                            .flatMap { chunk -> database.getSongsByIds(chunk) }
 
                     val completeSongs =
                         songs.filter {
@@ -88,5 +89,10 @@ class CachePlaylistViewModel
 
         fun removeSongFromCache(songId: String) {
             playerCache.removeResource(songId)
+        }
+
+        private companion object {
+            /** Ids per `IN (…)` lookup, kept under SQLite's 999 bind-variable limit. */
+            const val SqlBatchSize = 900
         }
     }

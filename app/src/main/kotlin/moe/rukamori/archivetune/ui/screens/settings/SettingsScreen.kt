@@ -38,6 +38,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -111,6 +112,16 @@ fun SettingsScreen(
             Updater.isUpdateAvailable(latestVersionName, BuildConfig.VERSION_NAME)
     var isUpdateDismissed by remember { mutableStateOf(false) }
     val settingsGroups = buildSettingsGroups(navController, isAndroid12OrLater, hasUpdate, context)
+    var isSearchActive by rememberSaveable { mutableStateOf(false) }
+
+    if (isSearchActive) {
+        SettingsSearchScreen(
+            navController = navController,
+            groups = settingsGroups,
+            onClose = { isSearchActive = false },
+        )
+        return
+    }
 
     Scaffold(
         modifier =
@@ -163,6 +174,16 @@ fun SettingsScreen(
                     bottom = SettingsDimensions.ScreenBottomPadding,
                 ),
         ) {
+            item(key = "search", contentType = "settings_search") {
+                SettingsSearchEntryField(
+                    onClick = { isSearchActive = true },
+                    modifier =
+                        Modifier
+                            .padding(horizontal = SettingsDimensions.ScreenHorizontalPadding)
+                            .padding(bottom = SettingsDimensions.SectionSpacing),
+                )
+            }
+
             if (hasUpdate && !isUpdateDismissed) {
                 item(key = "update", contentType = "settings_banner") {
                     SettingsUpdateBanner(

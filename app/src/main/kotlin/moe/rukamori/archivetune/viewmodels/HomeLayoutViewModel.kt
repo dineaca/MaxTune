@@ -30,6 +30,8 @@ import moe.rukamori.archivetune.constants.HomeSectionDescriptor
 import moe.rukamori.archivetune.constants.HomeSectionKeys
 import moe.rukamori.archivetune.constants.deserializeHomeSectionCatalog
 import moe.rukamori.archivetune.constants.serializeHomeSectionCatalog
+import moe.rukamori.archivetune.home.HomeContentSnapshotKey
+import moe.rukamori.archivetune.home.deserializeHomeContentSnapshot
 import moe.rukamori.archivetune.home.loadRemoteHomeSectionCatalog
 import moe.rukamori.archivetune.home.reservedHomeSectionTitles
 import moe.rukamori.archivetune.innertube.YouTube
@@ -84,7 +86,14 @@ class HomeLayoutViewModel
         private fun hydrateRemoteSections() {
             if (isLoading.value) return
             viewModelScope.launch {
-                val current = deserializeHomeSectionCatalog(context.dataStore.data.first()[HomeSectionCatalogKey])
+                val preferences = context.dataStore.data.first()
+                // The Home feed publishes what it actually drew. Once it has, that is the definition
+                // of which shelves exist, and refetching here would re-add shelves it left out.
+                if (deserializeHomeContentSnapshot(preferences[HomeContentSnapshotKey]).isNotEmpty()) {
+                    isLoading.value = false
+                    return@launch
+                }
+                val current = deserializeHomeSectionCatalog(preferences[HomeSectionCatalogKey])
 
                 isLoading.value = true
                 try {

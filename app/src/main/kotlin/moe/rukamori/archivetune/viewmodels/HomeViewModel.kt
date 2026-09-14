@@ -36,7 +36,10 @@ import moe.rukamori.archivetune.constants.AccountNameKey
 import moe.rukamori.archivetune.constants.DataSyncIdKey
 import moe.rukamori.archivetune.constants.HideExplicitKey
 import moe.rukamori.archivetune.constants.HideVideoKey
+import moe.rukamori.archivetune.constants.HomeSectionCatalogKey
+import moe.rukamori.archivetune.constants.HomeSectionDescriptor
 import moe.rukamori.archivetune.constants.InnerTubeCookieKey
+import moe.rukamori.archivetune.constants.serializeHomeSectionCatalog
 import moe.rukamori.archivetune.constants.QuickPicks
 import moe.rukamori.archivetune.constants.QuickPicksKey
 import moe.rukamori.archivetune.constants.SpeedDialSongIdsKey
@@ -46,12 +49,16 @@ import moe.rukamori.archivetune.db.entities.*
 import moe.rukamori.archivetune.extensions.filterBlockedArtists
 import moe.rukamori.archivetune.extensions.toEnum
 import moe.rukamori.archivetune.home.HomeAction
+import moe.rukamori.archivetune.home.HomeContentSnapshotKey
 import moe.rukamori.archivetune.home.HomeEvent
 import moe.rukamori.archivetune.home.HomePresentationPreferences
 import moe.rukamori.archivetune.home.HomeScreenState
 import moe.rukamori.archivetune.home.HomeUiState
 import moe.rukamori.archivetune.home.LoadPersonalizedQuickPicksUseCase
 import moe.rukamori.archivetune.home.ObserveHomePresentationPreferencesUseCase
+import moe.rukamori.archivetune.home.homeContentSnapshot
+import moe.rukamori.archivetune.home.reservedHomeSectionTitles
+import moe.rukamori.archivetune.home.serializeHomeContentSnapshot
 import moe.rukamori.archivetune.innertube.YouTube
 import moe.rukamori.archivetune.innertube.models.AccountChannel
 import moe.rukamori.archivetune.innertube.models.EpisodeItem
@@ -391,6 +398,46 @@ class HomeViewModel
             _allLocalItems.value =
                 (quickPicks.value.orEmpty() + forgottenFavorites.value.orEmpty() + keepListening.value.orEmpty())
                     .filter { it is Song || it is Album }
+        }
+
+        /**
+         * Mirrors the rendered feed into [HomeContentSnapshotKey] for the surfaces that cannot run
+         * it themselves — the Android Auto browse tree and its layout editor.
+         *
+         * Only a fully loaded feed is published: writing while shelves are still arriving would
+         * briefly tell the car that shelves the phone is about to draw do not exist, and a car
+         * reading it at that moment would cache the gap.
+         */
+        private fun publishHomeContentSnapshot() {
+            viewModelScope.launch(Dispatchers.IO) {
+                val quickPicksLabel = context.getString(R.string.quick_picks)
+                val reservedTitles = reservedHomeSectionTitles { res -> context.getString(res) }
+                screenState
+                    .filterIsInstance<HomeScreenState.Success>()
+                    .filterNot { it.uiState.isRefreshing }
+                    .map { state ->
+                        homeContentSnapshot(
+                            uiState = state.uiState,
+                            quickPicksLabel = quickPicksLabel,
+                            reservedTitles = reservedTitles,
+                        )
+                    }.filter { it.isNotEmpty() }
+                    .distinctUntilChanged()
+                    .collect { snapshot ->
+                        runCatching {
+                            val serialized = serializeHomeContentSnapshot(snapshot)
+                            context.dataStore.edit { preferences ->
+                                if (preferences[HomeContentSnapshotKey] != serialized) {
+                                    preferences[HomeContentSnapshotKey] = serialized
+                                }
+                                preferences[HomeSectionCatalogKey] =
+                                    serializeHomeSectionCatalog(
+                                        snapshot.map { HomeSectionDescriptor(it.key, it.title) },
+                                    )
+                            }
+                        }.onFailure(::reportException)
+                    }
+            }
         }
 
         private fun updateAllYtItems() {
@@ -1017,6 +1064,8 @@ class HomeViewModel
 
         init {
             observeQuickPicks()
+
+            publishHomeContentSnapshot()
 
             viewModelScope.launch(Dispatchers.IO) {
                 load()

@@ -788,11 +788,20 @@
     <string name="auto_open_on_phone">Open ArchiveTune on phone</string>
     <string name="audio_focus">Audio focus</string>
     <string name="audio_focus_desc">Choose how playback reacts to phone calls and other apps that request audio focus</string>
-    <string name="audio_focus_level_0">Level 0: Never interrupt</string>
-    <string name="audio_focus_level_1">Level 1: Calls only</string>
-    <string name="audio_focus_level_2">Level 2: Calls and other apps</string>
-    <string name="audio_focus_level_3">Level 3: Duck for short sounds</string>
-    <string name="audio_focus_level_4">Level 4: Interrupt for everything</string>
+    <string name="audio_focus_level_0">Level 0 — Never interrupt (not recommended)</string>
+    <string name="audio_focus_level_0_desc">Keep playing during phone calls.\nKeep playing when an app requests audio focus for a long or unspecified time.\nKeep playing at full volume for short focus requests (notifications, navigation prompts).</string>
+    <string name="audio_focus_level_1">Level 1 — Calls only (not recommended)</string>
+    <string name="audio_focus_level_1_desc">Pause during phone calls.\nKeep playing when an app requests audio focus for a long or unspecified time.\nKeep playing at full volume for short focus requests (notifications, navigation prompts).</string>
+    <string name="audio_focus_level_2">Level 2 — Calls &amp; other apps</string>
+    <string name="audio_focus_level_2_desc">Pause during phone calls.\nPause when an app requests audio focus for a long or unspecified time.\nKeep playing at full volume for short focus requests (notifications, navigation prompts).</string>
+    <string name="audio_focus_level_3">Level 3 — Duck for short sounds</string>
+    <string name="audio_focus_level_3_desc">Pause during phone calls.\nPause when an app requests audio focus for a long or unspecified time.\nLower the volume for short focus requests (notifications, navigation prompts).</string>
+    <string name="audio_focus_level_4">Level 4 — Interrupt for everything</string>
+    <string name="audio_focus_level_4_desc">Pause during phone calls.\nPause when an app requests audio focus for a long or unspecified time.\nPause for short focus requests (notifications, navigation prompts).</string>
     <string name="audio_focus_resume_after_call">Resume after call ends</string>
     <string name="audio_focus_resume_after_call_desc">Continue playback automatically once a phone call ends</string>
+    <string name="settings_search_hint">Search settings</string>
+    <string name="settings_search_empty_hint">Search for a setting by its name or description</string>
+    <string name="settings_search_no_results">No settings match “%1$s”</string>
+    <string name="settings_search_breadcrumb">%1$s › %2$s</string>
 </resources>

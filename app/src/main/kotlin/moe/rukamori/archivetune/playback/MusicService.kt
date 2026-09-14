@@ -8821,10 +8821,24 @@ class MusicService :
         const val HOME_KEEP_LISTENING = "home_keep_listening"
         const val HOME_SUGGESTED_SONGS = "home_suggested_songs"
         const val HOME_MIXES_AND_RADIOS = "home_mixes_and_radios"
+        const val HOME_SPEED_DIAL = "home_speed_dial"
+        const val HOME_ACCOUNT_PLAYLISTS = "home_account_playlists"
+        const val HOME_SIMILAR_RECOMMENDATIONS = "home_similar_recommendations"
+
+        /** Root of one YouTube Music home shelf; the second path segment is the encoded shelf key. */
+        const val HOME_REMOTE_SHELF = "home_remote_shelf"
+
+        /** Root of one Home shelf replayed from the phone feed; segment 1 is the encoded shelf key. */
+        const val HOME_SHELF = "home_shelf"
+        const val ONLINE_ALBUM = "online_album"
+        const val ONLINE_ARTIST = "online_artist"
         const val QUICK_PICKS = "quick_picks"
         const val RECENT = "recent"
         const val LIKED = "liked"
         const val DOWNLOADED = "downloaded"
+        const val CACHED = "cached"
+        const val LOCAL = "local"
+        const val TOP = "top"
         const val SONG = "song"
         const val ARTIST = "artist"
         const val ALBUM = "album"

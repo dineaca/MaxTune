@@ -91,6 +91,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.google.common.collect.ImmutableList
@@ -364,6 +365,7 @@ fun <T> ListPreference(
     values: List<T>,
     valueText: @Composable (T) -> String,
     valueDescription: (@Composable (T) -> String)? = null,
+    valueExtraContent: (@Composable (value: T, selected: Boolean) -> Unit)? = null,
     isValueEnabled: (T) -> Boolean = { true },
     onValueSelected: (T) -> Unit,
     isEnabled: Boolean = true,
@@ -381,6 +383,7 @@ fun <T> ListPreference(
             selectedValue = selectedValue,
             valueText = valueText,
             valueDescription = valueDescription,
+            valueExtraContent = valueExtraContent,
             isValueEnabled = isValueEnabled,
             sheetState = sheetState,
             onDismiss = { showBottomSheet = false },
@@ -607,8 +610,6 @@ private fun MultiSelectPreferenceOption(
             style = MaterialTheme.typography.titleMedium,
             fontWeight = if (checked) FontWeight.Bold else FontWeight.Normal,
             color = contentColor,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
         Spacer(Modifier.width(16.dp))
@@ -653,6 +654,7 @@ private fun <T> PreferenceSelectionBottomSheet(
     selectedValue: T,
     valueText: @Composable (T) -> String,
     valueDescription: (@Composable (T) -> String)? = null,
+    valueExtraContent: (@Composable (value: T, selected: Boolean) -> Unit)? = null,
     isValueEnabled: (T) -> Boolean,
     sheetState: SheetState,
     onDismiss: () -> Unit,
@@ -706,12 +708,14 @@ private fun <T> PreferenceSelectionBottomSheet(
                     key = { index, value -> preferenceOptionKey(index, value) },
                     contentType = { _, _ -> "preference_option" },
                 ) { _, value ->
+                    val isSelected = value == selectedValue
                     PreferenceSelectionOption(
                         text = valueText(value),
                         description = valueDescription?.invoke(value),
-                        selected = value == selectedValue,
+                        selected = isSelected,
                         enabled = isValueEnabled(value),
                         onClick = { onValueSelected(value) },
+                        extraContent = valueExtraContent?.let { { it(value, isSelected) } },
                     )
                 }
             }
@@ -726,6 +730,7 @@ private fun PreferenceSelectionOption(
     selected: Boolean,
     enabled: Boolean,
     onClick: () -> Unit,
+    extraContent: (@Composable () -> Unit)? = null,
 ) {
     val containerColor =
         if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh
@@ -734,7 +739,7 @@ private fun PreferenceSelectionOption(
     val descriptionColor =
         if (selected) contentColor.copy(alpha = 0.78f) else MaterialTheme.colorScheme.onSurfaceVariant
 
-    Row(
+    Column(
         modifier =
             Modifier
                 .fillMaxWidth()
@@ -748,40 +753,43 @@ private fun PreferenceSelectionOption(
                     onClick = onClick,
                     role = Role.RadioButton,
                 ).padding(horizontal = 24.dp, vertical = 20.dp),
-        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column(
-            verticalArrangement = Arrangement.Center,
-            modifier = Modifier.weight(1f),
-        ) {
-            Text(
-                text = text,
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
-                color = contentColor,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-            if (description != null) {
-                Spacer(Modifier.height(4.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(
+                verticalArrangement = Arrangement.Center,
+                modifier = Modifier.weight(1f),
+            ) {
                 Text(
-                    text = description,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = descriptionColor,
-                    maxLines = 3,
-                    overflow = TextOverflow.Ellipsis,
+                    text = text,
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+                    color = contentColor,
+                )
+                if (description != null) {
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        text = description,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = descriptionColor,
+                    )
+                }
+            }
+
+            if (selected) {
+                Spacer(Modifier.width(16.dp))
+                Icon(
+                    painter = painterResource(R.drawable.check),
+                    contentDescription = null,
+                    tint = contentColor,
+                    modifier = Modifier.size(28.dp),
                 )
             }
         }
 
-        if (selected) {
-            Spacer(Modifier.width(16.dp))
-            Icon(
-                painter = painterResource(R.drawable.check),
-                contentDescription = null,
-                tint = contentColor,
-                modifier = Modifier.size(28.dp),
-            )
+        if (extraContent != null) {
+            CompositionLocalProvider(LocalContentColor provides contentColor) {
+                extraContent()
+            }
         }
     }
 }
@@ -800,8 +808,6 @@ private fun PreferenceValueChip(text: String) {
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.primary,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
         )
     }
 }
@@ -986,8 +992,7 @@ fun SliderPreference(
                 ) {
                     Text(
                         text = stringResource(R.string.history_duration),
-                        overflow = TextOverflow.Ellipsis,
-                        maxLines = 1,
+                        textAlign = TextAlign.Center,
                         style = MaterialTheme.typography.headlineSmall,
                     )
                 }
@@ -1085,8 +1090,7 @@ fun CrossfadeSliderPreference(
                 ) {
                     Text(
                         text = stringResource(R.string.audio_crossfade_dialog_title),
-                        overflow = TextOverflow.Ellipsis,
-                        maxLines = 1,
+                        textAlign = TextAlign.Center,
                         style = MaterialTheme.typography.headlineSmall,
                     )
                 }
