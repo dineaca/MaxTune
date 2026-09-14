@@ -4079,11 +4079,6 @@ class MusicService :
         }
     }
 
-    private fun isCurrentPlaybackItemLocal(metadata: MediaMetadata): Boolean =
-        currentSong.value?.song?.isLocal == true ||
-            metadata.id.trim().isLocalMediaId() ||
-            player.currentMediaItem?.localConfiguration?.uri?.shouldBypassPlayerCache() == true
-
     private fun isPlaybackButtonApplicable(button: AutoPlaybackButton): Boolean =
         when (button) {
             AutoPlaybackButton.REPEAT,

@@ -2401,6 +2401,12 @@ class MediaLibrarySessionCallback
         }
 
         companion object {
+            private val ANDROID_AUTO_PACKAGES =
+                setOf(
+                    "com.google.android.projection.gearhead",
+                    "com.google.android.autosimulator",
+                    "com.google.android.carassistant",
+                )
             private const val EXTRA_CONTENT_STYLE_SUPPORTED = "android.media.browse.CONTENT_STYLE_SUPPORTED"
             private const val EXTRA_CONTENT_STYLE_BROWSABLE_HINT =
                 "android.media.browse.CONTENT_STYLE_BROWSABLE_HINT"
