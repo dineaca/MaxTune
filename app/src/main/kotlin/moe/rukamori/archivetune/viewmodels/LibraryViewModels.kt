@@ -37,6 +37,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import moe.rukamori.archivetune.R
+import moe.rukamori.archivetune.ai.reportAiFailure
 import moe.rukamori.archivetune.constants.AiApiKeyKey
 import moe.rukamori.archivetune.constants.AiApiValidationStatus
 import moe.rukamori.archivetune.constants.AiApiValidationStatusKey
@@ -651,11 +652,19 @@ class LibraryMixViewModel
                         }
 
                         is RefreshLibraryTopMixesResult.Failure -> {
-                            result.cause?.let(::reportException)
-                            val message = result.reason.toTopMixMessage(result.cause)
-                            if (!isInitialGeneration && hasVisibleMixes) {
+                            val cause = result.cause
+                            val message = result.reason.toTopMixMessage(cause)
+                            if (cause != null) {
+                                // The configured provider actually failed, so surface it even during
+                                // the automatic first generation and archive it under ErrorType.AI.
+                                reportAiFailure(operation = "top mix generation", throwable = cause)
                                 _topMixEvents.emit(message)
-                            } else {
+                            } else if (!isInitialGeneration && hasVisibleMixes) {
+                                // Missing configuration or history is a state, not a failure: it
+                                // stays inline so opening the library never spams notifications.
+                                _topMixEvents.emit(message)
+                            }
+                            if (isInitialGeneration || !hasVisibleMixes) {
                                 _topMixInitialError.value = message
                             }
                         }
@@ -663,11 +672,10 @@ class LibraryMixViewModel
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
-                    reportException(e)
+                    reportAiFailure(operation = "top mix generation", throwable = e)
                     val message = TopMixGenerationFailure.AI_REQUEST_FAILED.toTopMixMessage(e)
-                    if (!isInitialGeneration && hasVisibleMixes) {
-                        _topMixEvents.emit(message)
-                    } else {
+                    _topMixEvents.emit(message)
+                    if (isInitialGeneration || !hasVisibleMixes) {
                         _topMixInitialError.value = message
                     }
                 } finally {

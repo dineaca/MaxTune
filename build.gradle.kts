@@ -10,7 +10,11 @@ plugins {
 
 spotless {
     kotlin {
-        target("app/src/debug/**/*.kt", "app/src/nightly/**/*.kt")
+        target(
+            "app/src/debug/**/*.kt",
+            "app/src/nightly/**/*.kt",
+            "app/src/leakcanary/**/*.kt",
+        )
         targetExclude("**/build/**", "**/.gradle/**")
         lineEndings = com.diffplug.spotless.LineEnding.UNIX
         ktfmt("0.54").googleStyle()

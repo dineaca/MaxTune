@@ -13,6 +13,7 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
@@ -104,37 +105,37 @@ fun LogcatScreen(
             when (effect) {
                 is LogcatEffect.Copy -> {
                     val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                    clipboard.setPrimaryClip(ClipData.newPlainText(null, effect.text))
-                    snackbarHostState.showSnackbar(context.getString(effect.confirmationResId))
+                    val copied =
+                        runCatching {
+                            clipboard.setPrimaryClip(ClipData.newPlainText(null, effect.text))
+                        }.isSuccess
+                    snackbarHostState.showSnackbar(
+                        context.getString(if (copied) effect.confirmationResId else R.string.error_unknown),
+                    )
                 }
 
-                is LogcatEffect.Share -> {
+                is LogcatEffect.ShareText -> {
                     val shareIntent =
                         Intent(Intent.ACTION_SEND).apply {
                             type = "text/plain"
                             putExtra(Intent.EXTRA_TEXT, effect.text)
                         }
-                    context.startActivity(
-                        Intent.createChooser(
-                            shareIntent,
-                            context.getString(R.string.share_logs),
-                        ),
+                    context.startChooser(shareIntent, R.string.share_logs, snackbarHostState)
+                }
+
+                is LogcatEffect.ShareDocument -> {
+                    context.startChooser(
+                        effect.uri.toLogDocumentIntent(),
+                        R.string.share_logs,
+                        snackbarHostState,
                     )
                 }
 
                 is LogcatEffect.Export -> {
-                    val exportIntent =
-                        Intent(Intent.ACTION_SEND).apply {
-                            type = "text/plain"
-                            clipData = ClipData.newRawUri("archivetune-log.txt", effect.uri)
-                            putExtra(Intent.EXTRA_STREAM, effect.uri)
-                            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                        }
-                    context.startActivity(
-                        Intent.createChooser(
-                            exportIntent,
-                            context.getString(R.string.export),
-                        ),
+                    context.startChooser(
+                        effect.uri.toLogDocumentIntent(),
+                        R.string.export,
+                        snackbarHostState,
                     )
                 }
 
@@ -150,6 +151,7 @@ fun LogcatScreen(
         snackbarHostState = snackbarHostState,
         onNavigateBack = navController::navigateUp,
         onNavigateBackLongClick = navController::backToMain,
+        onOpenErrorLogSettings = { navController.navigate("settings/logcat/error_log") },
         onQueryChange = viewModel::updateQuery,
         onToggleLevel = viewModel::toggleLevel,
         onTogglePaused = viewModel::togglePaused,
@@ -165,12 +167,35 @@ fun LogcatScreen(
     )
 }
 
+private fun Uri.toLogDocumentIntent(): Intent =
+    Intent(Intent.ACTION_SEND).apply {
+        type = "text/plain"
+        clipData = ClipData.newRawUri("maxtune-log.txt", this@toLogDocumentIntent)
+        putExtra(Intent.EXTRA_STREAM, this@toLogDocumentIntent)
+        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    }
+
+private suspend fun Context.startChooser(
+    intent: Intent,
+    titleResId: Int,
+    snackbarHostState: SnackbarHostState,
+) {
+    val started =
+        runCatching {
+            startActivity(Intent.createChooser(intent, getString(titleResId)))
+        }.isSuccess
+    if (!started) {
+        snackbarHostState.showSnackbar(getString(R.string.error_unknown))
+    }
+}
+
 @Composable
 private fun LogcatScreenContent(
     state: LogcatScreenState,
     snackbarHostState: SnackbarHostState,
     onNavigateBack: () -> Unit,
     onNavigateBackLongClick: () -> Unit,
+    onOpenErrorLogSettings: () -> Unit,
     onQueryChange: (String) -> Unit,
     onToggleLevel: (LogcatLevel) -> Unit,
     onTogglePaused: () -> Unit,
@@ -219,6 +244,7 @@ private fun LogcatScreenContent(
                 model = model,
                 onNavigateBack = onNavigateBack,
                 onNavigateBackLongClick = onNavigateBackLongClick,
+                onOpenErrorLogSettings = onOpenErrorLogSettings,
                 onTogglePaused = onTogglePaused,
                 onSetMenuExpanded = onSetMenuExpanded,
                 onClear = onClear,
@@ -323,6 +349,7 @@ private fun LogcatTopBar(
     model: LogcatUiModel?,
     onNavigateBack: () -> Unit,
     onNavigateBackLongClick: () -> Unit,
+    onOpenErrorLogSettings: () -> Unit,
     onTogglePaused: () -> Unit,
     onSetMenuExpanded: (Boolean) -> Unit,
     onClear: () -> Unit,
@@ -357,6 +384,12 @@ private fun LogcatTopBar(
             }
         },
         actions = {
+            IconButton(onClick = onOpenErrorLogSettings) {
+                Icon(
+                    painter = painterResource(R.drawable.tune),
+                    contentDescription = stringResource(R.string.error_log_settings),
+                )
+            }
             IconButton(
                 onClick = onTogglePaused,
                 enabled = model != null,
@@ -386,6 +419,19 @@ private fun LogcatTopBar(
                     expanded = model?.isMenuExpanded == true,
                     onDismissRequest = { onSetMenuExpanded(false) },
                 ) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.error_log_settings)) },
+                        onClick = {
+                            onSetMenuExpanded(false)
+                            onOpenErrorLogSettings()
+                        },
+                        leadingIcon = {
+                            Icon(
+                                painter = painterResource(R.drawable.tune),
+                                contentDescription = null,
+                            )
+                        },
+                    )
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.share)) },
                         onClick = onShare,
@@ -478,7 +524,7 @@ private fun LogcatLogContent(
                     .horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            LogcatLevel.entries.forEach { level ->
+            LogcatLevel.entries.reversed().forEach { level ->
                 FilterChip(
                     selected = level in model.selectedLevels,
                     onClick = { onToggleLevel(level) },

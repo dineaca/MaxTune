@@ -9,10 +9,30 @@ package moe.rukamori.archivetune.utils
 
 import android.content.Context
 import android.content.res.Configuration
+import timber.log.Timber
 import java.util.Locale
 
+private const val APP_PACKAGE_PREFIX = "moe.rukamori.archivetune"
+
+/**
+ * Routes a caught exception through Timber so it reaches the in-app Debug Logs and the error
+ * archive. Printing the stack trace alone left every one of these call sites invisible to both.
+ */
 fun reportException(throwable: Throwable) {
-    throwable.printStackTrace()
+    Timber.tag(throwable.originTag()).e(throwable, "Reported exception")
+}
+
+/**
+ * Names the reporting site from the first app frame in the stack, because that tag is what the
+ * error archive classifies the entry by.
+ */
+private fun Throwable.originTag(): String {
+    val frame =
+        stackTrace.firstOrNull { element ->
+            element.className.startsWith(APP_PACKAGE_PREFIX) &&
+                !element.className.startsWith("$APP_PACKAGE_PREFIX.utils.UtilsKt")
+        } ?: return javaClass.simpleName.ifBlank { "ReportedException" }
+    return frame.className.substringAfterLast('.').substringBefore('$').ifBlank { "ReportedException" }
 }
 
 @Suppress("DEPRECATION")

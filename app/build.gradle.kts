@@ -218,6 +218,7 @@ android {
             buildConfigField("boolean", "GATEKEEPER_ENABLED", "false")
             applicationIdSuffix = ".debug"
             isDebuggable = true
+            buildConfigField("boolean", "LEAK_CANARY_TOGGLE_AVAILABLE", "true")
         }
         create("nightly") {
             applicationIdSuffix = ".nightly"
@@ -243,6 +244,13 @@ android {
             buildConfigField("String", "RELEASE_GITHUB_OWNER", nightlyReleaseOwner.asBuildConfigString())
             buildConfigField("String", "RELEASE_GITHUB_REPO", nightlyReleaseRepo.asBuildConfigString())
         }
+    }
+
+    sourceSets {
+        // LeakCanary wiring is identical for the two variants that bundle the library; keeping one
+        // copy is what stops them from drifting apart.
+        getByName("debug") { kotlin.srcDir("src/leakcanary/kotlin") }
+        getByName("nightly") { kotlin.srcDir("src/leakcanary/kotlin") }
     }
 
     compileOptions {

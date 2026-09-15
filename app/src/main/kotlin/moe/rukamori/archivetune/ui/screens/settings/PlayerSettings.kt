@@ -9,6 +9,7 @@ package moe.rukamori.archivetune.ui.screens.settings
 
 import android.Manifest
 import android.content.pm.PackageManager
+import androidx.annotation.StringRes
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
@@ -32,6 +33,8 @@ import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -53,6 +56,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.core.content.ContextCompat
 import com.google.common.collect.ImmutableList
+import kotlinx.coroutines.launch
 import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.constants.ArtistSeparatorsKey
@@ -63,9 +67,19 @@ import moe.rukamori.archivetune.constants.AudioQualityKey
 import moe.rukamori.archivetune.constants.AudioFocusBehavior
 import moe.rukamori.archivetune.constants.AudioFocusBehaviorKey
 import moe.rukamori.archivetune.constants.AudioFocusResumeAfterCallKey
+import moe.rukamori.archivetune.constants.AUTO_DOWNLOAD_ON_REPEAT_PERCENTAGE_DEFAULT
+import moe.rukamori.archivetune.constants.AUTO_DOWNLOAD_ON_REPEAT_PERCENTAGE_MAX
+import moe.rukamori.archivetune.constants.AUTO_DOWNLOAD_ON_REPEAT_PERCENTAGE_MIN
+import moe.rukamori.archivetune.constants.AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_DEFAULT
+import moe.rukamori.archivetune.constants.AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_MAX
+import moe.rukamori.archivetune.constants.AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_MIN
 import moe.rukamori.archivetune.constants.AutoDownloadOnLikeKey
+import moe.rukamori.archivetune.constants.AutoDownloadOnRepeatKey
+import moe.rukamori.archivetune.constants.AutoDownloadOnRepeatPercentageKey
+import moe.rukamori.archivetune.constants.AutoDownloadOnRepeatPlayCountKey
 import moe.rukamori.archivetune.constants.AutoSkipNextOnErrorKey
 import moe.rukamori.archivetune.constants.AutoStartOnBluetoothKey
+import moe.rukamori.archivetune.constants.CacheNextTrackKey
 import moe.rukamori.archivetune.constants.CrossfadeDurationKey
 import moe.rukamori.archivetune.constants.CrossfadeEnabledKey
 import moe.rukamori.archivetune.constants.CrossfadeGaplessKey
@@ -74,6 +88,7 @@ import moe.rukamori.archivetune.constants.ExternalDownloaderEnabledKey
 import moe.rukamori.archivetune.constants.ExternalDownloaderPackageKey
 import moe.rukamori.archivetune.constants.HISTORY_DURATION_DEFAULT
 import moe.rukamori.archivetune.constants.HistoryDuration
+import moe.rukamori.archivetune.constants.MaxSongCacheSizeKey
 import moe.rukamori.archivetune.constants.PauseOnDeviceMuteKey
 import moe.rukamori.archivetune.constants.PermanentShuffleKey
 import moe.rukamori.archivetune.constants.PersistentQueueKey
@@ -124,6 +139,20 @@ fun PlayerSettings(navController: NavController) {
         remember(playbackPerformanceSettingsViewModel) {
             playbackPerformanceSettingsViewModel::retry
         }
+    val (cacheNextTrack, onCacheNextTrackChange) =
+        rememberPreference(
+            CacheNextTrackKey,
+            defaultValue = false,
+        )
+    // Read here rather than in Storage settings: caching the next song is pointless without a song
+    // cache, and the setting has to say so instead of silently doing nothing.
+    val maxSongCacheSize by
+        rememberPreference(
+            MaxSongCacheSizeKey,
+            defaultValue = 1024,
+        )
+    val playerSettingsSnackbarHostState = remember { SnackbarHostState() }
+    val playerSettingsCoroutineScope = rememberCoroutineScope()
     val sponsorBlockSettingsViewModel: SponsorBlockSettingsViewModel = hiltViewModel()
     val sponsorBlockSettingsState by
         sponsorBlockSettingsViewModel.uiState.collectAsStateWithLifecycle()
@@ -208,6 +237,21 @@ fun PlayerSettings(navController: NavController) {
         rememberPreference(
             AutoDownloadOnLikeKey,
             defaultValue = false,
+        )
+    val (autoDownloadOnRepeat, onAutoDownloadOnRepeatChange) =
+        rememberPreference(
+            AutoDownloadOnRepeatKey,
+            defaultValue = false,
+        )
+    val (autoDownloadOnRepeatPercentage, onAutoDownloadOnRepeatPercentageChange) =
+        rememberPreference(
+            AutoDownloadOnRepeatPercentageKey,
+            defaultValue = AUTO_DOWNLOAD_ON_REPEAT_PERCENTAGE_DEFAULT,
+        )
+    val (autoDownloadOnRepeatPlayCount, onAutoDownloadOnRepeatPlayCountChange) =
+        rememberPreference(
+            AutoDownloadOnRepeatPlayCountKey,
+            defaultValue = AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_DEFAULT,
         )
     val (autoSkipNextOnError, onAutoSkipNextOnErrorChange) =
         rememberPreference(
@@ -334,6 +378,7 @@ fun PlayerSettings(navController: NavController) {
     )
 
     Scaffold(
+        snackbarHost = { SnackbarHost(playerSettingsSnackbarHostState) },
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.player_and_audio)) },
@@ -380,8 +425,17 @@ fun PlayerSettings(navController: NavController) {
 
                 playbackPerformancePreferences(
                     state = playbackPerformanceSettingsState,
+                    cacheNextSong = cacheNextTrack,
+                    songCacheSizeMb = maxSongCacheSize,
                     onLowDataModeChange = onLowDataModeChange,
                     onPreloadNextSongChange = onPreloadNextSongChange,
+                    onCacheNextSongChange = onCacheNextTrackChange,
+                    onNotice = { message ->
+                        playerSettingsCoroutineScope.launch {
+                            playerSettingsSnackbarHostState.currentSnackbarData?.dismiss()
+                            playerSettingsSnackbarHostState.showSnackbar(message)
+                        }
+                    },
                     onRetry = onPlaybackPerformanceRetry,
                 )
 
@@ -700,6 +754,56 @@ fun PlayerSettings(navController: NavController) {
 
                 item {
                     SwitchPreference(
+                        title = { Text(stringResource(R.string.auto_download_on_repeat)) },
+                        description = stringResource(R.string.auto_download_on_repeat_desc),
+                        icon = { Icon(painterResource(R.drawable.download), null) },
+                        checked = autoDownloadOnRepeat,
+                        onCheckedChange = onAutoDownloadOnRepeatChange,
+                    )
+                }
+
+                item(visible = autoDownloadOnRepeat) {
+                    val itemContext = LocalContext.current
+                    val percentageText =
+                        remember(itemContext) {
+                            { value: Int -> itemContext.getString(R.string.percentage_format, value) }
+                        }
+                    NumberPickerPreference(
+                        title = { Text(stringResource(R.string.auto_download_on_repeat_percentage)) },
+                        icon = { Icon(painterResource(R.drawable.play), null) },
+                        value = autoDownloadOnRepeatPercentage,
+                        onValueChange = onAutoDownloadOnRepeatPercentageChange,
+                        minValue = AUTO_DOWNLOAD_ON_REPEAT_PERCENTAGE_MIN,
+                        maxValue = AUTO_DOWNLOAD_ON_REPEAT_PERCENTAGE_MAX,
+                        valueText = percentageText,
+                    )
+                }
+
+                item(visible = autoDownloadOnRepeat) {
+                    val itemContext = LocalContext.current
+                    val playCountText =
+                        remember(itemContext) {
+                            { value: Int ->
+                                itemContext.resources.getQuantityString(
+                                    R.plurals.auto_download_on_repeat_plays,
+                                    value,
+                                    value,
+                                )
+                            }
+                        }
+                    NumberPickerPreference(
+                        title = { Text(stringResource(R.string.auto_download_on_repeat_play_count)) },
+                        icon = { Icon(painterResource(R.drawable.replay), null) },
+                        value = autoDownloadOnRepeatPlayCount,
+                        onValueChange = onAutoDownloadOnRepeatPlayCountChange,
+                        minValue = AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_MIN,
+                        maxValue = AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_MAX,
+                        valueText = playCountText,
+                    )
+                }
+
+                item {
+                    SwitchPreference(
                         title = { Text(stringResource(R.string.auto_skip_next_on_error)) },
                         description = stringResource(R.string.auto_skip_next_on_error_desc),
                         icon = { Icon(painterResource(R.drawable.skip_next), null) },
@@ -870,10 +974,26 @@ private fun PreferenceGroupScope.sponsorBlockPreferences(
 private val EMPTY_SPONSOR_BLOCK_CATEGORY_OPTIONS: ImmutableList<SponsorBlockCategoryUiModel> =
     ImmutableList.of()
 
+private enum class NextSongCacheMode(
+    @StringRes val titleRes: Int,
+    @StringRes val descriptionRes: Int,
+) {
+    NONE(R.string.next_song_cache_none, R.string.next_song_cache_none_description),
+    STREAM_LINK(
+        R.string.next_song_cache_stream_link,
+        R.string.next_song_cache_stream_link_description,
+    ),
+    WHOLE_SONG(R.string.next_song_cache_whole_song, R.string.next_song_cache_whole_song_description),
+}
+
 private fun PreferenceGroupScope.playbackPerformancePreferences(
     state: PlaybackPerformanceSettingsUiState,
+    cacheNextSong: Boolean,
+    songCacheSizeMb: Int,
     onLowDataModeChange: (Boolean) -> Unit,
     onPreloadNextSongChange: (Boolean) -> Unit,
+    onCacheNextSongChange: (Boolean) -> Unit,
+    onNotice: (String) -> Unit,
     onRetry: () -> Unit,
 ) {
     val data = (state as? PlaybackPerformanceSettingsUiState.Success)?.data
@@ -902,13 +1022,38 @@ private fun PreferenceGroupScope.playbackPerformancePreferences(
     }
 
     item {
-        SwitchPreference(
-            title = { Text(stringResource(R.string.preload_next_song_title)) },
-            description = stringResource(R.string.preload_next_song_warning),
-            icon = { Icon(painterResource(R.drawable.error), null) },
-            checked = preloadNextSongEnabled,
-            onCheckedChange = onPreloadNextSongChange,
-            isEnabled = preloadNextSongControlEnabled,
+        val needsCache = stringResource(R.string.cache_next_song_needs_cache)
+        val selectedMode =
+            when {
+                cacheNextSong -> NextSongCacheMode.WHOLE_SONG
+                preloadNextSongEnabled -> NextSongCacheMode.STREAM_LINK
+                else -> NextSongCacheMode.NONE
+            }
+        val modes = remember { NextSongCacheMode.entries.toList() }
+
+        ListPreference(
+            title = { Text(stringResource(R.string.next_song_cache_title)) },
+            description = stringResource(R.string.next_song_cache_description),
+            icon = { Icon(painterResource(R.drawable.download), null) },
+            selectedValue = selectedMode,
+            values = modes,
+            valueText = { mode -> stringResource(mode.titleRes) },
+            valueDescription = { mode -> stringResource(mode.descriptionRes) },
+            // Preloading the stream link is the one strategy Low Data Mode switches off outright,
+            // so it must not be offered while that mode is on.
+            isValueEnabled = { mode ->
+                mode != NextSongCacheMode.STREAM_LINK || preloadNextSongControlEnabled
+            },
+            onValueSelected = { mode ->
+                // Nowhere to write means the choice would read as active while doing nothing at all.
+                if (mode == NextSongCacheMode.WHOLE_SONG && songCacheSizeMb == 0) {
+                    onNotice(needsCache)
+                } else {
+                    onPreloadNextSongChange(mode == NextSongCacheMode.STREAM_LINK)
+                    onCacheNextSongChange(mode == NextSongCacheMode.WHOLE_SONG)
+                }
+            },
+            isEnabled = lowDataModeControlEnabled,
         )
     }
 

@@ -52,11 +52,6 @@ class ResolveAudioStreamUseCase
             val priority: StreamResolutionPriority,
         )
 
-        private enum class ResolutionConsumer {
-            PLAYBACK,
-            PRELOAD,
-        }
-
         private class InFlightResolution(
             val deferred: Deferred<ResolvedAudioStream>,
             var playbackOwners: Int = 0,
@@ -78,15 +73,15 @@ class ResolveAudioStreamUseCase
         private val inFlight = mutableMapOf<InFlightKey, InFlightResolution>()
 
         suspend operator fun invoke(request: AudioStreamRequest): ResolvedAudioStream =
-            resolve(request, ResolutionConsumer.PLAYBACK)
+            resolve(request, StreamResolutionConsumer.FOREGROUND)
 
         suspend fun preload(request: AudioStreamRequest) {
-            resolve(request, ResolutionConsumer.PRELOAD)
+            resolve(request, StreamResolutionConsumer.BACKGROUND)
         }
 
         private suspend fun resolve(
             request: AudioStreamRequest,
-            consumer: ResolutionConsumer,
+            consumer: StreamResolutionConsumer,
         ): ResolvedAudioStream {
             val key = request.cacheKey()
             val priority = request.resolutionPriority(consumer)
@@ -106,7 +101,7 @@ class ResolveAudioStreamUseCase
         private fun acquireResolution(
             key: CacheKey,
             request: AudioStreamRequest,
-            consumer: ResolutionConsumer,
+            consumer: StreamResolutionConsumer,
             priority: StreamResolutionPriority,
         ): ResolutionLease {
             var preloadsToCancel: List<Deferred<ResolvedAudioStream>> = emptyList()
@@ -199,7 +194,7 @@ class ResolveAudioStreamUseCase
         private fun releaseResolution(
             key: InFlightKey,
             resolution: InFlightResolution,
-            consumer: ResolutionConsumer,
+            consumer: StreamResolutionConsumer,
         ) {
             val deferredToCancel =
                 synchronized(inFlightLock) {
@@ -219,10 +214,10 @@ class ResolveAudioStreamUseCase
             deferredToCancel?.cancel()
         }
 
-        private fun InFlightResolution.addOwner(consumer: ResolutionConsumer) {
+        private fun InFlightResolution.addOwner(consumer: StreamResolutionConsumer) {
             when (consumer) {
-                ResolutionConsumer.PLAYBACK -> playbackOwners += 1
-                ResolutionConsumer.PRELOAD -> preloadOwners += 1
+                StreamResolutionConsumer.FOREGROUND -> playbackOwners += 1
+                StreamResolutionConsumer.BACKGROUND -> preloadOwners += 1
             }
         }
 
@@ -232,15 +227,18 @@ class ResolveAudioStreamUseCase
         private fun InFlightResolution.hasOnlyPreloadOwners(): Boolean =
             playbackOwners == 0 && preloadOwners > 0
 
-        private fun InFlightResolution.removeOwner(consumer: ResolutionConsumer) {
+        private fun InFlightResolution.removeOwner(consumer: StreamResolutionConsumer) {
             when (consumer) {
-                ResolutionConsumer.PLAYBACK -> playbackOwners -= 1
-                ResolutionConsumer.PRELOAD -> preloadOwners -= 1
+                StreamResolutionConsumer.FOREGROUND -> playbackOwners -= 1
+                StreamResolutionConsumer.BACKGROUND -> preloadOwners -= 1
             }
         }
 
         @WorkerThread
-        fun resolveBlocking(request: AudioStreamRequest): ResolvedAudioStream {
+        fun resolveBlocking(
+            request: AudioStreamRequest,
+            consumer: StreamResolutionConsumer = StreamResolutionConsumer.FOREGROUND,
+        ): ResolvedAudioStream {
             check(Looper.myLooper() != Looper.getMainLooper())
             val timeoutSeconds =
                 if (request.purpose == StreamPurpose.DOWNLOAD) {
@@ -255,7 +253,7 @@ class ResolveAudioStreamUseCase
                 request.purpose,
                 timeoutSeconds,
             )
-            val future = scope.future { invoke(request) }
+            val future = scope.future { resolve(request, consumer) }
             return try {
                 future.get(timeoutSeconds, TimeUnit.SECONDS).also {
                     Timber.tag(TAG).d("Resolution delivered elapsedMs=%d", SystemClock.elapsedRealtime() - startedAt)
@@ -372,9 +370,9 @@ class ResolveAudioStreamUseCase
         }
 
         private fun AudioStreamRequest.resolutionPriority(
-            consumer: ResolutionConsumer,
+            consumer: StreamResolutionConsumer,
         ): StreamResolutionPriority =
-            if (consumer == ResolutionConsumer.PLAYBACK && purpose == StreamPurpose.PLAYBACK) {
+            if (consumer == StreamResolutionConsumer.FOREGROUND && purpose == StreamPurpose.PLAYBACK) {
                 StreamResolutionPriority.FOREGROUND
             } else {
                 StreamResolutionPriority.BACKGROUND

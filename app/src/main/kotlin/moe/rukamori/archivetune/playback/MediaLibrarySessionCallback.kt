@@ -258,6 +258,10 @@ class MediaLibrarySessionCallback
             return MediaSession.ConnectionResult.accept(
                 MediaSession.ConnectionResult.DEFAULT_SESSION_AND_LIBRARY_COMMANDS
                     .buildUpon()
+                    // Granted explicitly: the legacy browser bridge advertises search support from
+                    // the commands granted here, and newer media3 defaults no longer include them.
+                    .add(SessionCommand.COMMAND_CODE_LIBRARY_SEARCH)
+                    .add(SessionCommand.COMMAND_CODE_LIBRARY_GET_SEARCH_RESULT)
                     .add(MediaSessionConstants.CommandToggleLike)
                     .add(MediaSessionConstants.CommandToggleStartRadio)
                     .add(MediaSessionConstants.CommandToggleInfiniteQueue)
@@ -462,7 +466,12 @@ class MediaLibrarySessionCallback
                                 .setExtras(browsableExtras())
                                 .build(),
                         ).build(),
-                    params,
+                    // Our own content-style extras, not the browser's root hints echoed back: the
+                    // legacy bridge reads search support out of the params it receives here.
+                    MediaLibraryService.LibraryParams
+                        .Builder()
+                        .setExtras(browsableExtras())
+                        .build(),
                 ),
             )
 
@@ -528,7 +537,13 @@ class MediaLibrarySessionCallback
                 }
 
                 try {
-                    val requested = (safePage + 1) * safePageSize
+                    // A car that keeps paging can push `page` high enough to overflow the product,
+                    // which turns into a negative size and an IllegalArgumentException.
+                    val fromLong = safePage.toLong() * safePageSize
+                    if (fromLong > Int.MAX_VALUE - safePageSize) {
+                        return@future LibraryResult.ofItemList(emptyList(), params)
+                    }
+                    val requested = fromLong.toInt() + safePageSize
                     val items = ArrayList<MediaItem>(min(requested, 200))
 
                     val offlineSongs = searchOfflineSongs(q, previewSize = requested)
@@ -607,11 +622,47 @@ class MediaLibrarySessionCallback
                     val to = min(from + safePageSize, items.size)
 
                     searchFailures.remove(browser to query)
-                    LibraryResult.ofItemList(items.subList(from, to), params)
+                    // Songs, artists, albums and playlists arrive in one flat list, so without a
+                    // group title the car shows an unlabelled run of mixed result types.
+                    LibraryResult.ofItemList(
+                        items.subList(from, to).map { item ->
+                            val groupTitle =
+                                context.getString(
+                                    when (item.mediaMetadata.mediaType) {
+                                        MediaMetadata.MEDIA_TYPE_ARTIST -> R.string.artists
+                                        MediaMetadata.MEDIA_TYPE_ALBUM -> R.string.albums
+                                        MediaMetadata.MEDIA_TYPE_PLAYLIST -> R.string.playlists
+                                        else -> R.string.songs
+                                    },
+                                )
+                            item
+                                .buildUpon()
+                                .setMediaMetadata(
+                                    item.mediaMetadata
+                                        .buildUpon()
+                                        .setExtras(
+                                            Bundle(item.mediaMetadata.extras ?: Bundle.EMPTY).apply {
+                                                putString(
+                                                    MediaConstants.EXTRAS_KEY_CONTENT_STYLE_GROUP_TITLE,
+                                                    groupTitle,
+                                                )
+                                            },
+                                        ).build(),
+                                ).build()
+                        },
+                        params,
+                    )
                 } catch (cancellation: CancellationException) {
                     throw cancellation
                 } catch (error: Throwable) {
-                    searchFailures[browser to query] = error
+                    val searchKey = browser to query
+                    searchFailures[searchKey] = error
+                    // Without an expiry a transient network failure is remembered until the car
+                    // disconnects, so repeating the same search keeps returning the stale error.
+                    scope.launch {
+                        delay(SEARCH_FAILURE_RETENTION_MILLIS)
+                        searchFailures.remove(searchKey, error)
+                    }
                     libraryError(error, params, session, browser)
                 }
             }
@@ -1443,26 +1494,37 @@ class MediaLibrarySessionCallback
                     firstItem.requestMetadata.searchQuery
                         ?.trim()
                         .orEmpty()
-                if (voiceQuery.isNotBlank()) {
-                    val voiceRequest = VoiceSearchRequest.from(voiceQuery, firstItem.requestMetadata.extras)
-                    if (voiceRequest.isResume) {
-                        return@future onPlaybackResumption(mediaSession, controller).await()
-                    }
-                    val offlineSongs = searchOfflineSongs(voiceQuery, previewSize = 50)
-                    val existingSongIds =
-                        offlineSongs.items.mapTo(HashSet(offlineSongs.items.size * 2), ::searchSongIdentity)
-                    val onlineSongs =
-                        searchOnlineSongs(voiceQuery, previewSize = 50).filter { onlineItem ->
-                            existingSongIds.add(searchSongIdentity(onlineItem))
+                val voiceRequest = VoiceSearchRequest.from(voiceQuery, firstItem.requestMetadata.extras)
+                if (!voiceRequest.isResume) {
+                    val voiceExtras = firstItem.requestMetadata.extras
+                    val searchQueue =
+                        try {
+                            resolveVoiceMediaItems(voiceQuery, extras = voiceExtras)
+                        } catch (cancellation: CancellationException) {
+                            throw cancellation
+                        } catch (error: Throwable) {
+                            // Already archived by the resolver. Returning an empty queue reads as
+                            // "nothing found" in the car; a failed future reads as a broken app.
+                            emptyList()
                         }
-                    val searchQueue = interleaveMediaItems(offlineSongs.items, onlineSongs)
                     if (searchQueue.isNotEmpty()) {
+                        val queueName =
+                            VoiceSearchQuery.from(voiceQuery, voiceExtras).queueName()
+                                ?: voiceRequest.name
+                        withContext(Dispatchers.Main.immediate) {
+                            onAutoQueueStarted(AutoQueueContext(queueName, finite = true))
+                        }
                         return@future MediaSession.MediaItemsWithStartPosition(
                             searchQueue,
                             0,
                             startPositionMs,
                         )
                     }
+                    // A spoken request that matched nothing must not fall through to the browse
+                    // path below, where an unrecognised media ID would clear the queue instead.
+                    return@future defaultResult
+                } else if (firstItem.requestMetadata.searchQuery != null) {
+                    return@future onPlaybackResumption(mediaSession, controller).await()
                 }
                 // A folder entry carries its destination's media ID, so only a stale tree cached by
                 // the car still asks to play a folder-scoped one.
@@ -1726,19 +1788,35 @@ class MediaLibrarySessionCallback
             mediaItems: MutableList<MediaItem>,
         ): ListenableFuture<MutableList<MediaItem>> =
             scope.future(Dispatchers.IO) {
-                mediaItems
-                    .flatMap { item ->
-                        val query =
-                            item.requestMetadata.searchQuery
-                                ?.trim()
-                                .orEmpty()
-                        if (query.isBlank()) {
-                            listOf(item)
-                        } else {
-                            val resolved = resolveVoiceMediaItems(query)
-                            resolved.ifEmpty { listOf(item) }
-                        }
-                    }.toMutableList()
+                try {
+                    mediaItems
+                        .flatMap { item ->
+                            val query =
+                                item.requestMetadata.searchQuery
+                                    ?.trim()
+                                    .orEmpty()
+                            when {
+                                !VoiceSearchRequest.from(query, item.requestMetadata.extras).isResume ->
+                                    resolveVoiceMediaItems(query, extras = item.requestMetadata.extras)
+                                        .ifEmpty { listOf(item) }
+
+                                item.requestMetadata.searchQuery != null ->
+                                    onPlaybackResumption(mediaSession, controller).await().mediaItems
+
+                                // Browsed category items only carry a browse path, so they are
+                                // hydrated with the playable configuration before reaching the player.
+                                item.mediaId.isAutoQueueSongPath() ->
+                                    listOf(autoQueueSongPathItem(item.mediaId) ?: item)
+
+                                else -> listOf(item)
+                            }
+                        }.toMutableList()
+                } catch (cancellation: CancellationException) {
+                    throw cancellation
+                } catch (error: Throwable) {
+                    Timber.tag(TAG).e(error, "Failed to resolve media items to add")
+                    mediaItems
+                }
             }
 
         private suspend fun autoQueueSongPathItem(mediaId: String): MediaItem? {
@@ -3213,18 +3291,137 @@ class MediaLibrarySessionCallback
             return merged
         }
 
+        /**
+         * Turns a spoken request into a playable queue.
+         *
+         * The assistant hands over the request already split into title / artist / album / playlist
+         * plus the focus saying which of them was asked for, so that structure is used before
+         * falling back to a plain text search of the whole utterance. Asking for an artist, album or
+         * playlist that exists in the library is answered with that entity's own songs rather than
+         * with whatever a keyword search happens to return.
+         */
         internal suspend fun resolveVoiceMediaItems(
             query: String,
             previewSize: Int = 50,
             extras: Bundle? = null,
         ): List<MediaItem> {
             val q = query.trim()
-            if (q.isBlank()) return emptyList()
+            if (previewSize <= 0) return emptyList()
             if (VoiceSearchRequest.from(q, extras).isResume) return emptyList()
-            val offlineSongs = searchOfflineSongs(q, previewSize)
+
+            return try {
+                val voiceQuery = VoiceSearchQuery.from(q, extras)
+
+                // A named artist/album/playlist the library already holds is answered with that
+                // entity's own songs. When it holds none, the structured search terms below still
+                // narrow the query to "<album> <artist>" rather than the whole spoken sentence.
+                resolveVoiceLibraryEntity(voiceQuery, previewSize)
+                    ?.takeIf { it.isNotEmpty() }
+                    ?.let { return it }
+
+                voiceQuery
+                    .searchTerms()
+                    .firstNotNullOfOrNull { term ->
+                        searchVoiceSongs(term, previewSize).takeIf { it.isNotEmpty() }
+                    }.orEmpty()
+                    .also { items ->
+                        if (items.isEmpty()) {
+                            Timber.tag(TAG).e("Voice search resolved no playable media")
+                        }
+                    }
+            } catch (cancellation: CancellationException) {
+                throw cancellation
+            } catch (error: Exception) {
+                // ERROR entries reach the persistent archive; omit spoken queries and extras.
+                Timber.tag(TAG).e(error, "Voice search media resolution failed")
+                throw error
+            }
+        }
+
+        /**
+         * Answers an artist / album / playlist request from the library when one matches by name.
+         *
+         * Returns `null` when the request was not about an entity at all, and an empty list when it
+         * was but the library holds nothing matching; both leave the caller to fall back to search.
+         */
+        private suspend fun resolveVoiceLibraryEntity(
+            voiceQuery: VoiceSearchQuery,
+            previewSize: Int,
+        ): List<MediaItem>? {
+            suspend fun artistSongs(name: String): List<MediaItem> {
+                val artistId =
+                    database.artistByName(name)?.id
+                        ?: database
+                            .searchArtists(name, previewSize = 1)
+                            .first()
+                            .firstOrNull()
+                            ?.id
+                        ?: return emptyList()
+                return database
+                    .artistSongsByCreateDateAsc(artistId)
+                    .first()
+                    .take(previewSize)
+                    .map { it.toMediaItem() }
+            }
+
+            return when (voiceQuery.focus) {
+                VoiceSearchFocus.ARTIST ->
+                    voiceQuery.artist?.let { artistSongs(it) } ?: emptyList()
+
+                VoiceSearchFocus.ALBUM -> {
+                    val albumName = voiceQuery.album ?: return emptyList()
+                    val albumId =
+                        database
+                            .searchAlbums(albumName, previewSize = 50)
+                            .first()
+                            .firstOrNull { album ->
+                                voiceQuery.artist.isNullOrBlank() ||
+                                    album.artists.any { it.name.equals(voiceQuery.artist, ignoreCase = true) }
+                            }
+                            ?.id
+                            ?: return emptyList()
+                    database
+                        .albumWithSongs(albumId)
+                        .first()
+                        ?.songs
+                        .orEmpty()
+                        .take(previewSize)
+                        .map { it.toMediaItem() }
+                }
+
+                VoiceSearchFocus.PLAYLIST -> {
+                    val playlistName = voiceQuery.playlist ?: return emptyList()
+                    val playlistId =
+                        database
+                            .searchPlaylists(playlistName, previewSize = 1)
+                            .first()
+                            .firstOrNull()
+                            ?.id
+                            ?: return emptyList()
+                    database
+                        .playlistSongs(playlistId)
+                        .first()
+                        .take(previewSize)
+                        .map { it.song.toMediaItem() }
+                }
+
+                VoiceSearchFocus.SONG,
+                VoiceSearchFocus.GENRE,
+                VoiceSearchFocus.UNSTRUCTURED,
+                -> null
+            }
+        }
+
+        /** Library-and-cache results first, then online results that are not already listed. */
+        private suspend fun searchVoiceSongs(
+            term: String,
+            previewSize: Int,
+        ): List<MediaItem> {
+            if (term.isBlank()) return emptyList()
+            val offlineSongs = searchOfflineSongs(term, previewSize)
             val existingIds = offlineSongs.items.mapTo(HashSet(offlineSongs.items.size * 2), ::searchSongIdentity)
             val onlineSongs =
-                searchOnlineSongs(q, previewSize).filter { onlineItem ->
+                searchOnlineSongs(term, previewSize).filter { onlineItem ->
                     existingIds.add(searchSongIdentity(onlineItem))
                 }
             onlineSongs.forEach { onlineSearchItemCache[it.mediaId] = it }
@@ -3269,6 +3466,12 @@ class MediaLibrarySessionCallback
         }
 
         companion object {
+            /** Matched by ErrorType.classify, so Android Auto failures reach the error archive. */
+            private const val TAG = "MediaLibrarySession"
+
+            /** How long a failed search keeps returning its error before it is retried. */
+            private const val SEARCH_FAILURE_RETENTION_MILLIS = 60_000L
+
             private val ANDROID_AUTO_PACKAGES =
                 setOf(
                     "com.google.android.projection.gearhead",

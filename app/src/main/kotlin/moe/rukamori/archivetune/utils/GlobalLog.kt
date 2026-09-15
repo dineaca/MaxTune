@@ -9,6 +9,7 @@ package moe.rukamori.archivetune.utils
 
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import moe.rukamori.archivetune.errorlog.ErrorLogBuffer
 import timber.log.Timber
 import java.text.SimpleDateFormat
 import java.util.*
@@ -66,8 +67,10 @@ class GlobalLogTree : Timber.DebugTree() {
         t: Throwable?,
     ) {
         try {
-            val final = if (t != null) "$message\n$t" else message
-            GlobalLog.append(priority, tag, final)
+            // Timber has already included the throwable's stack trace in message; appending `t`
+            // again is what made every archived entry contain the same details twice.
+            GlobalLog.append(priority, tag, message)
+            ErrorLogBuffer.offer(priority, tag, message)
         } catch (_: Exception) {
             // swallow
         }

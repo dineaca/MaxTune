@@ -19,6 +19,7 @@ import io.ktor.http.contentType
 import moe.rukamori.archivetune.constants.AiProvider
 import org.json.JSONArray
 import org.json.JSONObject
+import timber.log.Timber
 import java.util.concurrent.TimeUnit
 
 class AiServiceException(
@@ -46,15 +47,17 @@ object AiTextService {
         }
 
     suspend fun test(config: AiServiceConfig) {
+        // The budget stays generous: reasoning models spend most of it before emitting any text,
+        // and an empty answer is indistinguishable from a broken configuration.
         val response =
             complete(
                 config = config.copy(model = config.model.ifBlank { defaultModelFor(config.provider) }),
                 systemPrompt = "You are a health check endpoint. Reply with OK only.",
                 userPrompt = "Reply exactly OK.",
                 temperature = 0.0,
-                maxTokens = 32,
+                maxTokens = 512,
             ).trim()
-        if (!response.contains("OK", ignoreCase = true)) {
+        if (response.isBlank()) {
             throw AiServiceException("AI API returned an unexpected test response")
         }
     }
@@ -75,7 +78,8 @@ object AiTextService {
             Translate each input string into $targetLanguage with natural, accurate lyric phrasing.
             Preserve meaning, tone, profanity level, names, repeated hooks, and line-level intent.
             Do not add timestamps, IDs, XML, markdown, explanations, or extra lines.
-            Return only a JSON array of strings with exactly ${lines.size} items in the same order.
+            Return only JSON shaped as {"lines":["translated line"]} whose "lines" array holds
+            exactly ${lines.size} strings in the same order as the input.
             The caller will reconstruct the $formatName lyrics container separately.
             """.trimIndent()
         val response =
@@ -85,6 +89,7 @@ object AiTextService {
                 userPrompt = payload.toString(),
                 temperature = 0.15,
                 maxTokens = 8192,
+                responseSchema = AiResponseSchemas.lyrics(),
             )
         val array = extractJsonArray(response)
         require(array.length() == lines.size) { "AI response changed the lyric segment count" }
@@ -102,9 +107,16 @@ object AiTextService {
         userPrompt: String,
         temperature: Double = 0.2,
         maxTokens: Int = 4096,
+        responseSchema: AiResponseSchema? = null,
     ): String {
         if (!config.canCallApi) throw AiServiceException("AI provider is not configured")
         val model = config.model.ifBlank { defaultModelFor(config.provider) }
+        // Budgets are sized to the task, then clamped to what the model actually accepts. Providers
+        // answer an oversized budget with an outright rejection rather than clamping it themselves,
+        // and the limit is unknown for OpenAI and self-hosted endpoints, so `negotiate` still has to
+        // recover from the cases this cannot prevent.
+        val budget =
+            config.maxOutputTokens?.takeIf { it > 0 }?.let { minOf(maxTokens, it) } ?: maxTokens
         return when (config.provider) {
             AiProvider.CHATGPT -> {
                 completeOpenAiCompatible(
@@ -114,7 +126,8 @@ object AiTextService {
                     systemPrompt = systemPrompt,
                     userPrompt = userPrompt,
                     temperature = temperature,
-                    maxTokens = maxTokens,
+                    maxTokens = budget,
+                    responseSchema = responseSchema,
                 )
             }
 
@@ -126,19 +139,21 @@ object AiTextService {
                     systemPrompt = systemPrompt,
                     userPrompt = userPrompt,
                     temperature = temperature,
-                    maxTokens = maxTokens,
+                    maxTokens = budget,
+                    responseSchema = responseSchema,
                 )
             }
 
             AiProvider.CUSTOM -> {
                 completeOpenAiCompatible(
-                    endpoint = config.customEndpoint,
+                    endpoint = AiEndpointResolver.chatCompletionsUrl(config.customEndpoint),
                     apiKey = config.apiKey,
                     model = model,
                     systemPrompt = systemPrompt,
                     userPrompt = userPrompt,
                     temperature = temperature,
-                    maxTokens = maxTokens,
+                    maxTokens = budget,
+                    responseSchema = responseSchema,
                 )
             }
 
@@ -150,7 +165,8 @@ object AiTextService {
                     systemPrompt = systemPrompt,
                     userPrompt = userPrompt,
                     temperature = temperature,
-                    maxTokens = maxTokens,
+                    maxTokens = budget,
+                    responseSchema = responseSchema,
                 )
             }
 
@@ -166,7 +182,13 @@ object AiTextService {
             AiProvider.CHATGPT -> fetchOpenAiModels(OpenAiModelsEndpoint, config.apiKey)
             AiProvider.OPENROUTER -> fetchOpenAiModels(OpenRouterModelsEndpoint, config.apiKey)
             AiProvider.GEMINI -> fetchGeminiModels(config.apiKey)
-            AiProvider.CUSTOM, AiProvider.NONE -> emptyList()
+            AiProvider.CUSTOM ->
+                fetchOpenAiModels(
+                    endpoint = AiEndpointResolver.modelsUrl(config.customEndpoint),
+                    apiKey = config.apiKey,
+                )
+
+            AiProvider.NONE -> emptyList()
         }
     }
 
@@ -178,36 +200,65 @@ object AiTextService {
         userPrompt: String,
         temperature: Double,
         maxTokens: Int,
+        responseSchema: AiResponseSchema?,
     ): String {
         val messages =
             JSONArray()
                 .put(JSONObject().put("role", "system").put("content", systemPrompt))
                 .put(JSONObject().put("role", "user").put("content", userPrompt))
-        val body =
-            JSONObject()
-                .put("model", model)
-                .put("messages", messages)
-                .put("temperature", temperature)
-                .put("max_tokens", maxTokens)
-                .toString()
-        val response =
-            client.post(endpoint.trim()) {
-                header("Authorization", "Bearer ${apiKey.trim()}")
-                contentType(ContentType.Application.Json)
-                setBody(body)
-            }
-        val raw = response.bodyAsText()
-        if (response.status.value !in 200..299) throw apiException(response.status.value, raw)
-        val json = JSONObject(raw)
-        val content =
-            json
-                .optJSONArray("choices")
+
+        suspend fun send(plan: AiRequestPlan): AiHttpResult {
+            val tokenField = if (plan.useLegacyMaxTokensField) "max_tokens" else "max_completion_tokens"
+            val body =
+                JSONObject()
+                    .put("model", model)
+                    .put("messages", messages)
+                    .put("temperature", temperature)
+                    .put(tokenField, plan.maxTokens)
+                    .apply { plan.schema?.let { put("response_format", it.toOpenAiResponseFormat()) } }
+                    .toString()
+            val response =
+                client.post(endpoint.trim()) {
+                    header("Authorization", "Bearer ${apiKey.trim()}")
+                    header("Accept", ContentType.Application.Json.toString())
+                    contentType(ContentType.Application.Json)
+                    setBody(body)
+                }
+            return AiHttpResult(response.status.value, response.bodyAsText())
+        }
+
+        val result = negotiate(model, AiRequestPlan(responseSchema, maxTokens)) { plan -> send(plan) }
+        if (result.status !in 200..299) throw apiException(result.status, result.raw)
+        val choice =
+            runCatching { JSONObject(result.raw) }
+                .getOrNull()
+                ?.optJSONArray("choices")
                 ?.optJSONObject(0)
-                ?.optJSONObject("message")
-                ?.optString("content")
-                ?.takeIf { it.isNotBlank() }
+                ?: throw AiServiceException("AI API returned an unreadable response")
+        val content = choice.readChoiceContent()
         return content ?: throw AiServiceException("AI API returned an empty response")
     }
+
+    /**
+     * Reads the assistant text from a chat completion choice. Besides the plain OpenAI shape this
+     * covers gateways that stream structured content parts, expose reasoning models through
+     * `reasoning_content`, or answer with the legacy text completion shape.
+     */
+    private fun JSONObject.readChoiceContent(): String? {
+        val message = optJSONObject("message") ?: optJSONObject("delta")
+        val text =
+            message?.takeUnless { it.isNull("content") }?.optString("content")?.takeIf { it.isNotBlank() }
+                ?: message?.optJSONArray("content")?.joinTextParts()
+                ?: message?.optString("reasoning_content")?.takeIf { it.isNotBlank() }
+                ?: optString("text").takeIf { it.isNotBlank() }
+        return text?.takeIf { it.isNotBlank() }
+    }
+
+    private fun JSONArray.joinTextParts(): String? =
+        (0 until length())
+            .mapNotNull { index -> optJSONObject(index)?.optString("text")?.takeIf { it.isNotBlank() } }
+            .joinToString("\n")
+            .takeIf { it.isNotBlank() }
 
     private suspend fun completeGemini(
         apiKey: String,
@@ -216,35 +267,47 @@ object AiTextService {
         userPrompt: String,
         temperature: Double,
         maxTokens: Int,
+        responseSchema: AiResponseSchema?,
     ): String {
         val endpoint = "$GeminiBaseEndpoint/models/${model.trim()}:generateContent?key=${apiKey.trim()}"
-        val body =
-            JSONObject()
-                .put(
-                    "contents",
-                    JSONArray().put(
-                        JSONObject().put(
-                            "parts",
-                            JSONArray().put(
-                                JSONObject().put("text", "$systemPrompt\n\n$userPrompt"),
+
+        suspend fun send(plan: AiRequestPlan): AiHttpResult {
+            val generationConfig =
+                JSONObject()
+                    .put("temperature", temperature)
+                    .put("maxOutputTokens", plan.maxTokens)
+                    .apply {
+                        plan.schema?.let {
+                            put("responseMimeType", "application/json")
+                            put("responseSchema", it.geminiSchema)
+                        }
+                    }
+            val body =
+                JSONObject()
+                    .put(
+                        "contents",
+                        JSONArray().put(
+                            JSONObject().put(
+                                "parts",
+                                JSONArray().put(
+                                    JSONObject().put("text", "$systemPrompt\n\n$userPrompt"),
+                                ),
                             ),
                         ),
-                    ),
-                ).put(
-                    "generationConfig",
-                    JSONObject()
-                        .put("temperature", temperature)
-                        .put("maxOutputTokens", maxTokens),
-                ).toString()
-        val response =
-            client.post(endpoint) {
-                contentType(ContentType.Application.Json)
-                setBody(body)
-            }
-        val raw = response.bodyAsText()
-        if (response.status.value !in 200..299) throw apiException(response.status.value, raw)
+                    ).put("generationConfig", generationConfig)
+                    .toString()
+            val response =
+                client.post(endpoint) {
+                    contentType(ContentType.Application.Json)
+                    setBody(body)
+                }
+            return AiHttpResult(response.status.value, response.bodyAsText())
+        }
+
+        val result = negotiate(model, AiRequestPlan(responseSchema, maxTokens)) { plan -> send(plan) }
+        if (result.status !in 200..299) throw apiException(result.status, result.raw)
         val content =
-            JSONObject(raw)
+            JSONObject(result.raw)
                 .optJSONArray("candidates")
                 ?.optJSONObject(0)
                 ?.optJSONObject("content")
@@ -271,17 +334,84 @@ object AiTextService {
         val response =
             client.get(endpoint) {
                 header("Authorization", "Bearer ${apiKey.trim()}")
+                header("Accept", ContentType.Application.Json.toString())
             }
         val raw = response.bodyAsText()
         if (response.status.value !in 200..299) throw apiException(response.status.value, raw)
-        val data = JSONObject(raw).optJSONArray("data") ?: return emptyList()
+        val data = readModelList(raw) ?: return emptyList()
         return buildList {
             for (i in 0 until data.length()) {
-                val obj = data.optJSONObject(i) ?: continue
-                val id = obj.optString("id").takeIf { it.isNotBlank() } ?: continue
-                add(AiModelOption(id = id, displayName = id))
+                val obj = data.optJSONObject(i)
+                if (obj == null) {
+                    // Minimal gateways answer with a plain array of model identifiers.
+                    val id = data.optString(i).takeIf { it.isNotBlank() } ?: continue
+                    add(AiModelOption(id = id, displayName = id))
+                    continue
+                }
+                val id =
+                    listOf("id", "model", "name")
+                        .firstNotNullOfOrNull { key -> obj.optString(key).takeIf { it.isNotBlank() } }
+                        ?: continue
+                if (!obj.supportsTextGeneration()) continue
+                val displayName = obj.optString("name").takeIf { it.isNotBlank() } ?: id
+                add(
+                    AiModelOption(
+                        id = id,
+                        displayName = displayName,
+                        maxOutputTokens = obj.readMaxOutputTokens(),
+                    ),
+                )
             }
-        }.sortedBy { it.id }
+        }.distinctBy { it.id }.sortedBy { it.id }
+    }
+
+    /**
+     * Reads the advertised completion limit from a model listing entry.
+     *
+     * OpenRouter nests it under `top_provider`, self-hosted gateways use assorted top level names,
+     * and OpenAI publishes nothing at all. Context length is deliberately not used as a substitute:
+     * it covers prompt plus completion, so treating it as a completion limit would authorise a
+     * budget the model cannot actually produce.
+     */
+    private fun JSONObject.readMaxOutputTokens(): Int? {
+        val candidates =
+            listOfNotNull(
+                optJSONObject("top_provider")?.optInt("max_completion_tokens"),
+                optInt("max_completion_tokens").takeIf { it > 0 },
+                optInt("max_output_tokens").takeIf { it > 0 },
+                optInt("output_token_limit").takeIf { it > 0 },
+            )
+        return candidates.firstOrNull { it > 0 }
+    }
+
+    /**
+     * Accepts the OpenAI `{"data": [...]}` envelope plus the `{"models": [...]}` and bare array
+     * variants used by self-hosted gateways.
+     */
+    private fun readModelList(raw: String): JSONArray? {
+        val trimmed = raw.trim()
+        if (trimmed.startsWith("[")) return runCatching { JSONArray(trimmed) }.getOrNull()
+        val json = runCatching { JSONObject(trimmed) }.getOrNull() ?: return null
+        return json.optJSONArray("data") ?: json.optJSONArray("models")
+    }
+
+    /**
+     * Drops image, video, audio and embedding models when the gateway advertises the routes a
+     * model is reachable on. Gateways that publish no routing metadata keep every entry.
+     */
+    private fun JSONObject.supportsTextGeneration(): Boolean {
+        val routes = mutableListOf<String>()
+        optString("endpoint").takeIf { it.isNotBlank() }?.let { routes.add(it) }
+        val endpoints = optJSONArray("endpoints")
+        for (index in 0 until (endpoints?.length() ?: 0)) {
+            endpoints?.optString(index)?.takeIf { it.isNotBlank() }?.let { routes.add(it) }
+        }
+        if (routes.isEmpty()) return true
+        return routes.any { route ->
+            route.contains("chat/completions", ignoreCase = true) ||
+                route.contains("responses", ignoreCase = true) ||
+                route.contains("messages", ignoreCase = true)
+        }
     }
 
     private suspend fun fetchGeminiModels(apiKey: String): List<AiModelOption> {
@@ -300,7 +430,13 @@ object AiTextService {
                 if (!supportsGenerate) continue
                 val id = obj.optString("name").removePrefix("models/").takeIf { it.isNotBlank() } ?: continue
                 val displayName = obj.optString("displayName").ifBlank { id }
-                add(AiModelOption(id = id, displayName = displayName))
+                add(
+                    AiModelOption(
+                        id = id,
+                        displayName = displayName,
+                        maxOutputTokens = obj.optInt("outputTokenLimit").takeIf { it > 0 },
+                    ),
+                )
             }
         }
     }
@@ -312,7 +448,147 @@ object AiTextService {
     ): AiServiceException {
         val message =
             runCatching { JSONObject(raw).readErrorMessage() }.getOrNull()
+                // Not truncated: the provider's own wording is the only actionable part of the
+                // failure, and it is what ends up in the error log file.
                 ?: raw.ifBlank { "HTTP $status" }
         return AiServiceException("AI API failed ($status): $message")
     }
+
+    /**
+     * Replays a rejected request with progressively weaker parameters until the provider accepts it
+     * or nothing is left to give up.
+     *
+     * Providers do not agree on which optional parameters they support, and they reject unsupported
+     * ones outright rather than ignoring them. Without this, requesting structured output or a
+     * task sized token budget would turn configurations that work today into hard failures.
+     *
+     * Only the failing parameter is weakened on each pass, so a request never loses capability it
+     * did not have to.
+     */
+    private suspend fun negotiate(
+        model: String,
+        initialPlan: AiRequestPlan,
+        send: suspend (AiRequestPlan) -> AiHttpResult,
+    ): AiHttpResult {
+        var plan = initialPlan
+        var result = send(plan)
+        var attempts = 0
+        while (result.status !in 200..299 && attempts < MaxNegotiationRetries) {
+            val next = plan.degradedFor(result) ?: return result
+            Timber.tag(AiLogTag).w(
+                "Model %s rejected a request parameter (HTTP %d); retrying with schema=%b maxTokens=%d field=%s",
+                model,
+                result.status,
+                next.schema != null,
+                next.maxTokens,
+                if (next.useLegacyMaxTokensField) "max_tokens" else "max_completion_tokens",
+            )
+            plan = next
+            result = send(plan)
+            attempts++
+        }
+        return result
+    }
+
+    /**
+     * Chooses the single parameter to give up on, or `null` when the failure is not about a
+     * parameter at all. The status alone is not enough — a plain "invalid api key" is also a 400 —
+     * so the response body has to name the offending field first.
+     */
+    private fun AiRequestPlan.degradedFor(result: AiHttpResult): AiRequestPlan? {
+        if (result.status !in parameterRejectionStatuses) return null
+        val body = result.raw.lowercase()
+        return when {
+            schema != null && schemaRejectionMarkers.any(body::contains) -> copy(schema = null)
+
+            // Newer OpenAI models reject `max_tokens` and name the replacement in the error, so the
+            // budget is fine and only the field needs renaming. Checked before the size reduction
+            // because that message also mentions a token field.
+            useLegacyMaxTokensField && body.contains("max_completion_tokens") ->
+                copy(useLegacyMaxTokensField = false)
+
+            maxTokens > MinTokenBudget && body.indicatesTokenBudgetTooLarge() ->
+                copy(maxTokens = maxOf(MinTokenBudget, maxTokens / 2))
+
+            else -> null
+        }
+    }
+
+    /**
+     * A token field named together with a magnitude complaint. Matching the field name alone would
+     * treat every error that happens to mention `max_tokens` as an oversized budget.
+     */
+    private fun String.indicatesTokenBudgetTooLarge(): Boolean =
+        tokenBudgetFieldMarkers.any(::contains) && tokenBudgetMagnitudeMarkers.any(::contains)
+
+    private const val MaxNegotiationRetries = 3
+
+    /** Halving stops here: below this the tasks cannot produce a usable answer anyway. */
+    private const val MinTokenBudget = 512
+
+    /**
+     * Statuses a provider uses to reject a request parameter.
+     *
+     * 5xx is deliberately absent: a genuine upstream failure whose body happens to mention a token
+     * field would otherwise be replayed three times with a shrinking budget, tripling the latency of
+     * a hard failure and logging a budget that was never the problem.
+     */
+    private val parameterRejectionStatuses = setOf(400, 404, 405, 422)
+
+    private val schemaRejectionMarkers =
+        listOf(
+            "response_format",
+            "responseformat",
+            "json_schema",
+            "jsonschema",
+            "response_schema",
+            "responseschema",
+            "response_mime_type",
+            "responsemimetype",
+            "structured output",
+        )
+
+    private val tokenBudgetFieldMarkers =
+        listOf(
+            "max_tokens",
+            "max_completion_tokens",
+            "max_output_tokens",
+            "maxoutputtokens",
+        )
+
+    private val tokenBudgetMagnitudeMarkers =
+        listOf(
+            "less than",
+            "at most",
+            "maximum",
+            "exceed",
+            "too large",
+            "greater than",
+            "must be",
+            "limit",
+        )
+
+    private fun AiResponseSchema.toOpenAiResponseFormat(): JSONObject =
+        JSONObject()
+            .put("type", "json_schema")
+            .put(
+                "json_schema",
+                JSONObject()
+                    .put("name", name)
+                    .put("strict", true)
+                    .put("schema", schema),
+            )
 }
+
+/** Raw transport outcome, so a rejected request can be inspected and replayed. */
+private data class AiHttpResult(
+    val status: Int,
+    val raw: String,
+)
+
+/** The optional request parameters that can be given up when a provider rejects them. */
+private data class AiRequestPlan(
+    val schema: AiResponseSchema?,
+    val maxTokens: Int,
+    val useLegacyMaxTokensField: Boolean = true,
+)

@@ -37,9 +37,10 @@ import moe.rukamori.archivetune.ai.FetchAiModelsUseCase
 import moe.rukamori.archivetune.ai.ObserveAiIntegrationSettingsUseCase
 import moe.rukamori.archivetune.ai.TestAiIntegrationUseCase
 import moe.rukamori.archivetune.ai.UpdateAiIntegrationSettingsUseCase
+import moe.rukamori.archivetune.ai.aiFailureMessage
+import moe.rukamori.archivetune.ai.reportAiFailure
 import moe.rukamori.archivetune.constants.AiApiValidationStatus
 import moe.rukamori.archivetune.constants.AiProvider
-import timber.log.Timber
 import java.util.concurrent.atomic.AtomicInteger
 import javax.inject.Inject
 
@@ -98,30 +99,29 @@ data class AiIntegrationSettingsUiModel(
     val modelPicker: AiModelPickerUiModel,
     val apiTestError: String? = null,
 ) {
+    /** Custom providers keep their model in [customModel]; every other provider uses [selectedModel]. */
+    val activeModel: String
+        get() = if (provider == AiProvider.CUSTOM) customModel else selectedModel
+
+    private val hasEndpoint: Boolean
+        get() = provider != AiProvider.CUSTOM || customEndpoint.isNotBlank()
+
     val canUseModelPicker: Boolean
         get() =
             provider != AiProvider.NONE &&
-                provider != AiProvider.CUSTOM &&
-                apiKey.isNotBlank()
+                apiKey.isNotBlank() &&
+                hasEndpoint
 
     val canFetchModels: Boolean
-        get() = apiKey.isNotBlank() && !isFetchingModels
+        get() = canUseModelPicker && !isFetchingModels
 
     val canTestApi: Boolean
-        get() {
-            val hasEndpoint = provider != AiProvider.CUSTOM || customEndpoint.isNotBlank()
-            val hasModel =
-                when (provider) {
-                    AiProvider.CUSTOM -> customModel.isNotBlank()
-                    AiProvider.NONE -> false
-                    else -> selectedModel.isNotBlank()
-                }
-            return provider != AiProvider.NONE &&
+        get() =
+            provider != AiProvider.NONE &&
                 apiKey.isNotBlank() &&
                 hasEndpoint &&
-                hasModel &&
+                activeModel.isNotBlank() &&
                 !isTesting
-        }
 }
 
 @Immutable
@@ -162,7 +162,7 @@ class AiIntegrationSettingsViewModel
                 screenState
             }.catch { throwable ->
                 if (throwable is CancellationException) throw throwable
-                Timber.e(throwable, "Failed to load AI integration settings")
+                reportAiFailure(operation = "settings load", throwable = throwable)
                 emit(AiIntegrationSettingsScreenState.Error(R.string.error_unknown))
             }.stateIn(
                 scope = viewModelScope,
@@ -252,14 +252,28 @@ class AiIntegrationSettingsViewModel
         }
 
         fun selectModel(modelId: String) {
+            val provider = currentModel()?.provider ?: return
+            // The listing is the only place the advertised completion limit exists, so it is captured
+            // here and persisted alongside the id. Reading it back at request time would mean
+            // refetching the whole model list on every call.
+            val maxOutputTokens =
+                transientState.value.availableModels
+                    .firstOrNull { it.id == modelId }
+                    ?.maxOutputTokens
             dismissModelPicker()
-            updateSetting { updateSettings.setSelectedModel(modelId) }
+            updateSetting {
+                if (provider == AiProvider.CUSTOM) {
+                    updateSettings.setCustomModel(modelId)
+                } else {
+                    updateSettings.setSelectedModel(modelId, maxOutputTokens)
+                }
+            }
         }
 
         fun fetchModels() {
             if (fetchModelsJob?.isActive == true) return
             val model = currentModel() ?: return
-            if (!model.canUseModelPicker || !model.canFetchModels) return
+            if (!model.canFetchModels) return
             val requestId = fetchModelsRequestId.incrementAndGet()
             val config =
                 AiServiceConfig(
@@ -285,9 +299,17 @@ class AiIntegrationSettingsViewModel
                     } catch (e: CancellationException) {
                         throw e
                     } catch (e: Exception) {
+                        reportAiFailure(operation = "model discovery", throwable = e)
                         if (requestId == fetchModelsRequestId.get()) {
+                            val fallback = context.getString(R.string.ai_model_fetch_failed)
                             transientState.update {
-                                it.copy(errorMessage = e.shortMessage(R.string.ai_model_fetch_failed))
+                                it.copy(
+                                    errorMessage = e.shortMessage(R.string.ai_model_fetch_failed),
+                                    // Model discovery has the same failure modes as a connection
+                                    // test — wrong key, wrong endpoint, model not served — so it
+                                    // gets the same full-detail dialog instead of a clipped line.
+                                    apiTestError = e.aiFailureMessage(fallback),
+                                )
                             }
                         }
                     } finally {
@@ -312,6 +334,7 @@ class AiIntegrationSettingsViewModel
                     } catch (e: CancellationException) {
                         throw e
                     } catch (e: Exception) {
+                        reportAiFailure(operation = "connection test", throwable = e)
                         val details = e.apiTestErrorDetails()
                         transientState.update {
                             it.copy(apiTestError = details)
@@ -349,7 +372,7 @@ class AiIntegrationSettingsViewModel
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
-                    Timber.e(e, "Failed to update AI integration setting")
+                    reportAiFailure(operation = "settings update", throwable = e)
                     transientState.update {
                         it.copy(errorMessage = e.shortMessage(R.string.error_unknown))
                     }

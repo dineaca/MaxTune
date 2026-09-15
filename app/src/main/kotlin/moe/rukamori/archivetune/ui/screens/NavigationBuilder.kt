@@ -69,6 +69,7 @@ import moe.rukamori.archivetune.ui.screens.settings.ContentSettings
 import moe.rukamori.archivetune.ui.screens.settings.CustomizeBackground
 import moe.rukamori.archivetune.ui.screens.settings.DebugSettings
 import moe.rukamori.archivetune.ui.screens.settings.DiscordSettings
+import moe.rukamori.archivetune.ui.screens.settings.ErrorLogSettings
 import moe.rukamori.archivetune.ui.screens.settings.HiddenPlaylistsScreen
 import moe.rukamori.archivetune.ui.screens.settings.IconScreen
 import moe.rukamori.archivetune.ui.screens.settings.IntegrationScreen
@@ -501,6 +502,9 @@ fun NavGraphBuilder.navigationBuilder(
     }
     composable("settings/logcat") {
         LogcatScreen(navController)
+    }
+    composable("settings/logcat/error_log") {
+        ErrorLogSettings(navController)
     }
     if (BuildConfig.UPDATER_AVAILABLE) {
         composable("settings/update") {

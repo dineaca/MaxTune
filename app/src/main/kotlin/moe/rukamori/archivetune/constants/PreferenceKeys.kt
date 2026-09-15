@@ -255,6 +255,15 @@ val AiCustomEndpointKey = stringPreferencesKey("ai_custom_endpoint")
 val AiApiKeyKey = stringPreferencesKey("ai_api_key")
 val AiApiValidationStatusKey = stringPreferencesKey("ai_api_validation_status")
 val AiSelectedModelKey = stringPreferencesKey("ai_selected_model")
+
+/**
+ * Completion limit advertised for [AiSelectedModelKey], captured when the model was picked.
+ *
+ * Absent or `0` means unknown, which is the normal case for providers whose model listing carries no
+ * limit. Requests clamp to this value when it is present so a task sized budget cannot exceed what
+ * the model accepts.
+ */
+val AiSelectedModelMaxTokensKey = intPreferencesKey("ai_selected_model_max_tokens")
 val AiCustomModelKey = stringPreferencesKey("ai_custom_model")
 val AiCustomPromptKey = stringPreferencesKey("ai_custom_prompt")
 
@@ -323,6 +332,24 @@ val CrossfadeDurationKey = floatPreferencesKey("crossfadeDuration")
 val CrossfadeGaplessKey = booleanPreferencesKey("crossfadeGapless")
 val AutoLoadMoreKey = booleanPreferencesKey("autoLoadMore")
 val AutoDownloadOnLikeKey = booleanPreferencesKey("autoDownloadOnLike")
+
+// Auto-download a song once it has been listened to often enough: every play that reached at least
+// AutoDownloadOnRepeatPercentageKey percent of the track counts, and the download starts once
+// AutoDownloadOnRepeatPlayCountKey such plays have been recorded.
+val AutoDownloadOnRepeatKey = booleanPreferencesKey("autoDownloadOnRepeat")
+val AutoDownloadOnRepeatPercentageKey = intPreferencesKey("autoDownloadOnRepeatPercentage")
+val AutoDownloadOnRepeatPlayCountKey = intPreferencesKey("autoDownloadOnRepeatPlayCount")
+
+const val AUTO_DOWNLOAD_ON_REPEAT_PERCENTAGE_DEFAULT = 80
+const val AUTO_DOWNLOAD_ON_REPEAT_PERCENTAGE_MIN = 10
+const val AUTO_DOWNLOAD_ON_REPEAT_PERCENTAGE_MAX = 100
+const val AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_DEFAULT = 3
+const val AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_MIN = 1
+const val AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_MAX = 20
+
+// Whole-song caching of the upcoming track, so the change-over is not interrupted.
+val CacheNextTrackKey = booleanPreferencesKey("cacheNextTrack")
+
 val AutoSkipNextOnErrorKey = booleanPreferencesKey("autoSkipNextOnError")
 val PauseOnDeviceMuteKey = booleanPreferencesKey("pauseOnDeviceMute")
 val DeviceMutePlaybackRecoveryVolumeKey = intPreferencesKey("deviceMutePlaybackRecoveryVolume")
@@ -929,6 +956,13 @@ val TogetherOnlineEndpointCacheKey = stringPreferencesKey("together_online_endpo
 val TogetherOnlineEndpointLastCheckedAtKey = longPreferencesKey("together_online_endpoint_last_checked_at")
 
 val RedownloadOnRestoreKey = booleanPreferencesKey("redownloadOnRestore")
+
+// Error log archive. The folder URI and its display name are device bound, so they are excluded
+// from backups (see ErrorLogArchiveRepository.NON_PORTABLE_PREFERENCE_KEYS).
+val ErrorLogDirectoryUriKey = stringPreferencesKey("errorLogDirectoryUri")
+val ErrorLogDirectoryNameKey = stringPreferencesKey("errorLogDirectoryName")
+val ErrorLogAutoExportKey = booleanPreferencesKey("errorLogAutoExport")
+val ErrorLogEnabledTypesKey = stringSetPreferencesKey("errorLogEnabledTypes")
 
 enum class UpdateChannel {
     STABLE,

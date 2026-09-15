@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- LeakCanary remains enabled in Debug, but does not expose a separate launcher icon. -->
+    <!-- ArchiveTune installs the object watcher itself so leak detection stays behind the
+         developer options switch instead of running from the moment the process starts. -->
+    <bool name="leak_canary_watcher_auto_install">false</bool>
+
+    <!-- LeakCanary remains available in Debug, but does not expose a separate launcher icon. -->
     <bool name="leak_canary_add_launcher_icon">false</bool>
     <bool name="leak_canary_add_dynamic_shortcut">true</bool>
 </resources>

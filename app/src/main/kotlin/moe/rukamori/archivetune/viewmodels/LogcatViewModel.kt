@@ -13,6 +13,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -23,6 +24,7 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.logcat.ClearLogcatUseCase
 import moe.rukamori.archivetune.logcat.ExportLogcatUseCase
@@ -35,6 +37,8 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import javax.inject.Inject
+
+private const val MAX_INLINE_SHARE_LENGTH = 64 * 1024
 
 sealed interface LogcatScreenState {
     data object Loading : LogcatScreenState
@@ -89,8 +93,12 @@ sealed interface LogcatEffect {
         val confirmationResId: Int,
     ) : LogcatEffect
 
-    data class Share(
+    data class ShareText(
         val text: String,
+    ) : LogcatEffect
+
+    data class ShareDocument(
+        val uri: Uri,
     ) : LogcatEffect
 
     data class Export(
@@ -114,7 +122,7 @@ class LogcatViewModel
     ) : ViewModel() {
         private val records = MutableStateFlow<List<LogcatRecord>>(emptyList())
         private val query = MutableStateFlow("")
-        private val selectedLevels = MutableStateFlow(LogcatLevel.entries.toSet())
+        private val selectedLevels = MutableStateFlow(setOf(LogcatLevel.ERROR))
         private val paused = MutableStateFlow(false)
         private val autoScrollPaused = MutableStateFlow(false)
         private val menuExpanded = MutableStateFlow(false)
@@ -124,6 +132,7 @@ class LogcatViewModel
         private val effectChannel = Channel<LogcatEffect>(capacity = Channel.BUFFERED)
         private var observationJob: Job? = null
         private var exportJob: Job? = null
+        private var shareJob: Job? = null
 
         val effects = effectChannel.receiveAsFlow()
 
@@ -242,10 +251,33 @@ class LogcatViewModel
 
         fun share() {
             menuExpanded.value = false
-            val text = formatLogcat(visibleRecords())
-            if (text.isNotBlank()) {
-                effectChannel.trySend(LogcatEffect.Share(text))
-            }
+            if (shareJob?.isActive == true) return
+
+            val entries = visibleRecords()
+            if (entries.isEmpty()) return
+
+            shareJob =
+                viewModelScope.launch {
+                    val text = withContext(Dispatchers.Default) { formatLogcat(entries) }
+                    if (text.isBlank()) return@launch
+
+                    if (text.length <= MAX_INLINE_SHARE_LENGTH) {
+                        effectChannel.send(LogcatEffect.ShareText(text))
+                        return@launch
+                    }
+
+                    // Intent extras travel through a Binder transaction with a budget of roughly one
+                    // megabyte for the whole process, so a long log has to be shared as a file.
+                    exporting.value = true
+                    try {
+                        effectChannel.send(LogcatEffect.ShareDocument(exportLogcat(entries)))
+                    } catch (throwable: Throwable) {
+                        if (throwable is CancellationException) throw throwable
+                        effectChannel.send(LogcatEffect.Message(R.string.export_logs_failed))
+                    } finally {
+                        exporting.value = false
+                    }
+                }
         }
 
         fun export() {

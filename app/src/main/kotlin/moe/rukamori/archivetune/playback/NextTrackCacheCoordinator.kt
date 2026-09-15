@@ -11,8 +11,10 @@ import androidx.media3.common.C
 import androidx.media3.common.Player
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runInterruptible
 import timber.log.Timber
 
 internal data class NextTrackCachePolicyInput(
@@ -81,7 +83,10 @@ internal class NextTrackCacheCoordinator(
                             }
                             activeWriter = writer
                         }
-                        writer.cache()
+                        // CacheWriter.cache() blocks, and Job.cancel() alone would not stop it:
+                        // runInterruptible turns cancellation into a thread interrupt so the
+                        // resolver is released instead of staying busy on obsolete work.
+                        runInterruptible(Dispatchers.IO) { writer.cache() }
                     } catch (error: CancellationException) {
                         throw error
                     } catch (error: Exception) {

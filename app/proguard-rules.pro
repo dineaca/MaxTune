@@ -153,3 +153,11 @@
 
 # engine HTTP Android/OkHttp Ktor
 -dontwarn kotlinx.coroutines.**
+
+## LeakCanary
+# LeakCanaryController reaches the variant specific wiring by reflection, so R8 sees no use for it
+# and would otherwise strip it out of the minified Nightly variant, silently disabling the toggle.
+-keep class moe.rukamori.archivetune.LeakCanaryVariant {
+    public static void initialize(android.app.Application);
+    public static void setEnabled(android.content.Context, boolean);
+}

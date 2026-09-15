@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import moe.rukamori.archivetune.db.InternalDatabase
 import moe.rukamori.archivetune.db.MusicDatabase
+import moe.rukamori.archivetune.errorlog.ErrorLogArchiveRepository
 import moe.rukamori.archivetune.extensions.zipOutputStream
 import moe.rukamori.archivetune.utils.dataStore
 import java.io.FileInputStream
@@ -169,7 +170,9 @@ class BackupArchiveRepository
             preferences.forEach { (key, value) ->
                 if (
                     key.name !in excludedKeyNames &&
-                    key.name !in ScheduledBackupRepository.NON_PORTABLE_PREFERENCE_KEYS
+                    key.name !in ScheduledBackupRepository.NON_PORTABLE_PREFERENCE_KEYS &&
+                    // The selected error log folder is device-bound and must not travel in a backup.
+                    key.name !in ErrorLogArchiveRepository.NON_PORTABLE_PREFERENCE_KEYS
                 ) {
                     serializer.writePreference(key, value)
                 }

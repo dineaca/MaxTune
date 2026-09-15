@@ -37,6 +37,8 @@ import kotlinx.coroutines.launch
 import moe.rukamori.archivetune.canvas.StartCanvasPolicyUseCase
 import moe.rukamori.archivetune.constants.*
 import moe.rukamori.archivetune.downloads.DownloadedArtworkRepository
+import moe.rukamori.archivetune.errorlog.ErrorLogRecorder
+import moe.rukamori.archivetune.errorlog.ExportClosedDayErrorLogsUseCase
 import moe.rukamori.archivetune.extensions.*
 import moe.rukamori.archivetune.gatekeeper.GatekeeperResult
 import moe.rukamori.archivetune.gatekeeper.RunGatekeeperCheckUseCase
@@ -91,6 +93,12 @@ class App :
 
     @Inject
     lateinit var startCanvasPolicy: StartCanvasPolicyUseCase
+
+    @Inject
+    lateinit var errorLogRecorder: ErrorLogRecorder
+
+    @Inject
+    lateinit var exportClosedDayErrorLogs: ExportClosedDayErrorLogsUseCase
 
     private val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
 
@@ -177,6 +185,12 @@ class App :
     }
 
     private fun initializeDeferredAsync() {
+        errorLogRecorder.start(applicationScope)
+        applicationScope.launch(Dispatchers.IO) {
+            runCatching { exportClosedDayErrorLogs() }
+                .onFailure { error -> Timber.w(error, "Unable to export stored error logs") }
+        }
+
         applicationScope.launch(Dispatchers.IO) {
             try {
                 youtubeiStreamRepository.preWarm()
@@ -307,6 +321,9 @@ class App :
         try {
             Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
                 try {
+                    // Written synchronously: the process is about to die, so the periodic flush
+                    // would never run.
+                    runCatching { errorLogRecorder.recordCrash(throwable, thread.name) }
                     val sw = StringWriter()
                     val pw = PrintWriter(sw)
                     throwable.printStackTrace(pw)

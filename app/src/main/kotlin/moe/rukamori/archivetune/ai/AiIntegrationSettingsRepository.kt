@@ -23,6 +23,7 @@ import moe.rukamori.archivetune.constants.AiCustomPromptKey
 import moe.rukamori.archivetune.constants.AiProvider
 import moe.rukamori.archivetune.constants.AiProviderKey
 import moe.rukamori.archivetune.constants.AiSelectedModelKey
+import moe.rukamori.archivetune.constants.AiSelectedModelMaxTokensKey
 import moe.rukamori.archivetune.extensions.toEnum
 import moe.rukamori.archivetune.utils.dataStore
 import javax.inject.Inject
@@ -34,6 +35,7 @@ data class AiIntegrationSettingsData(
     val customEndpoint: String,
     val validationStatus: AiApiValidationStatus,
     val selectedModel: String,
+    val selectedModelMaxOutputTokens: Int?,
     val customModel: String,
     val customPrompt: String,
 ) {
@@ -43,6 +45,8 @@ data class AiIntegrationSettingsData(
             apiKey = apiKey,
             customEndpoint = customEndpoint,
             model = if (provider == AiProvider.CUSTOM) customModel else selectedModel,
+            // A hand typed custom model has no listing to read a limit from.
+            maxOutputTokens = if (provider == AiProvider.CUSTOM) null else selectedModelMaxOutputTokens,
         )
 }
 
@@ -63,6 +67,8 @@ class AiIntegrationSettingsRepository
                 val currentProvider = preferences[AiProviderKey].toEnum(AiProvider.NONE)
                 if (currentProvider != provider) {
                     preferences[AiSelectedModelKey] = ""
+                    // The limit belongs to the cleared model, so it must not outlive it.
+                    preferences.remove(AiSelectedModelMaxTokensKey)
                 }
                 preferences[AiProviderKey] = provider.name
                 preferences[AiApiValidationStatusKey] = AiApiValidationStatus.UNKNOWN.name
@@ -83,9 +89,19 @@ class AiIntegrationSettingsRepository
             }
         }
 
-        suspend fun setSelectedModel(model: String) {
+        suspend fun setSelectedModel(
+            model: String,
+            maxOutputTokens: Int?,
+        ) {
             context.dataStore.edit { preferences ->
                 preferences[AiSelectedModelKey] = model
+                if (maxOutputTokens != null && maxOutputTokens > 0) {
+                    preferences[AiSelectedModelMaxTokensKey] = maxOutputTokens
+                } else {
+                    // Providers that advertise no limit must clear the previous model's value
+                    // instead of inheriting it.
+                    preferences.remove(AiSelectedModelMaxTokensKey)
+                }
                 preferences[AiApiValidationStatusKey] = AiApiValidationStatus.UNKNOWN.name
             }
         }
@@ -124,6 +140,7 @@ class AiIntegrationSettingsRepository
                 validationStatus =
                     preferences[AiApiValidationStatusKey].toEnum(AiApiValidationStatus.UNKNOWN),
                 selectedModel = preferences[AiSelectedModelKey].orEmpty(),
+                selectedModelMaxOutputTokens = preferences[AiSelectedModelMaxTokensKey]?.takeIf { it > 0 },
                 customModel = preferences[AiCustomModelKey].orEmpty(),
                 customPrompt = preferences[AiCustomPromptKey].orEmpty(),
             )

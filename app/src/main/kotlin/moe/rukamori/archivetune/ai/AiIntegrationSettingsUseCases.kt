@@ -38,8 +38,11 @@ class UpdateAiIntegrationSettingsUseCase
             repository.setCustomEndpoint(endpoint)
         }
 
-        suspend fun setSelectedModel(model: String) {
-            repository.setSelectedModel(model)
+        suspend fun setSelectedModel(
+            model: String,
+            maxOutputTokens: Int?,
+        ) {
+            repository.setSelectedModel(model, maxOutputTokens)
         }
 
         suspend fun setCustomModel(model: String) {

@@ -39,6 +39,7 @@ import android.net.ConnectivityManager
 import android.net.Uri
 import android.os.Binder
 import android.os.Build
+import android.os.Bundle
 import android.os.Handler
 import android.os.PowerManager
 import android.telephony.PhoneStateListener
@@ -76,6 +77,7 @@ import androidx.media3.datasource.TransferListener
 import androidx.media3.datasource.cache.Cache
 import androidx.media3.datasource.cache.CacheDataSource
 import androidx.media3.datasource.cache.CacheDataSource.FLAG_IGNORE_CACHE_ON_ERROR
+import androidx.media3.datasource.cache.CacheWriter
 import androidx.media3.datasource.cache.ContentMetadata
 import androidx.media3.datasource.cache.ContentMetadataMutations
 import androidx.media3.datasource.okhttp.OkHttpDataSource
@@ -133,12 +135,23 @@ import moe.rukamori.archivetune.constants.AodModeEnabledKey
 import moe.rukamori.archivetune.cast.CastMediaItemResolver
 import moe.rukamori.archivetune.cast.CastPlaybackRepository
 import moe.rukamori.archivetune.cast.CastPlaybackRepositoryLocator
+import moe.rukamori.archivetune.cast.CastScreenState
 import moe.rukamori.archivetune.constants.AudioNormalizationKey
 import moe.rukamori.archivetune.constants.AudioOffload
 import moe.rukamori.archivetune.constants.AudioQuality
 import moe.rukamori.archivetune.constants.AudioQualityKey
+import moe.rukamori.archivetune.constants.AUTO_DOWNLOAD_ON_REPEAT_PERCENTAGE_DEFAULT
+import moe.rukamori.archivetune.constants.AUTO_DOWNLOAD_ON_REPEAT_PERCENTAGE_MAX
+import moe.rukamori.archivetune.constants.AUTO_DOWNLOAD_ON_REPEAT_PERCENTAGE_MIN
+import moe.rukamori.archivetune.constants.AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_DEFAULT
+import moe.rukamori.archivetune.constants.AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_MAX
+import moe.rukamori.archivetune.constants.AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_MIN
 import moe.rukamori.archivetune.constants.AutoDownloadOnLikeKey
+import moe.rukamori.archivetune.constants.AutoDownloadOnRepeatKey
+import moe.rukamori.archivetune.constants.AutoDownloadOnRepeatPercentageKey
+import moe.rukamori.archivetune.constants.AutoDownloadOnRepeatPlayCountKey
 import moe.rukamori.archivetune.constants.AutoLoadMoreKey
+import moe.rukamori.archivetune.constants.CacheNextTrackKey
 import moe.rukamori.archivetune.constants.AutoPlaybackButton
 import moe.rukamori.archivetune.constants.AutoPlaybackButtonsHiddenKey
 import moe.rukamori.archivetune.constants.AutoPlaybackButtonsOrderKey
@@ -240,6 +253,7 @@ import moe.rukamori.archivetune.playback.stream.AudioStreamRequest
 import moe.rukamori.archivetune.playback.stream.ResolveAudioStreamUseCase
 import moe.rukamori.archivetune.playback.stream.ResolvedAudioStream
 import moe.rukamori.archivetune.playback.stream.StreamPurpose
+import moe.rukamori.archivetune.playback.stream.StreamResolutionConsumer
 import moe.rukamori.archivetune.playback.queues.EmptyQueue
 import moe.rukamori.archivetune.playback.queues.ListQueue
 import moe.rukamori.archivetune.playback.queues.Queue
@@ -332,6 +346,9 @@ class MusicService :
     @Inject
     lateinit var sponsorBlockPlaybackController: SponsorBlockPlaybackController
 
+    @Inject
+    lateinit var downloadUtil: DownloadUtil
+
     private var playbackPreloadConfiguration: PlaybackPreloadConfiguration? = null
 
     private lateinit var audioManager: AudioManager
@@ -395,6 +412,13 @@ class MusicService :
     lateinit var connectivityObserver: NetworkConnectivityObserver
     val waitingForNetworkConnection = MutableStateFlow(false)
     private val isNetworkConnected = MutableStateFlow(false)
+
+    private var voiceSearchJob: Job? = null
+
+    private var nextTrackCacheCoordinator: NextTrackCacheCoordinator? = null
+    private var cacheNextTrackEnabled = false
+    private var maxSongCacheSizeMb = 1024
+    private var castConnectedForCaching = false
 
     private val audioQuality by enumPreference(
         this,
@@ -1335,6 +1359,7 @@ class MusicService :
         scope.launch {
             connectivityObserver.networkStatus.collect { isConnected ->
                 isNetworkConnected.value = isConnected
+                reconcileNextTrackCaching()
                 if (isConnected && waitingForNetworkConnection.value) {
                     waitingForNetworkConnection.value = false
                     if (player.currentMediaItem != null && player.playWhenReady &&
@@ -1354,6 +1379,34 @@ class MusicService :
         }.collectLatest(scope) { finalVolume ->
             updateEffectiveVolume(finalVolume)
         }
+
+        combine(
+            dataStore.data.map { prefs ->
+                Triple(
+                    prefs[CacheNextTrackKey] ?: false,
+                    prefs[MaxSongCacheSizeKey] ?: 1024,
+                    // Never read back: it is only here so the flow re-emits when Low Data Mode flips.
+                    isLowDataModeActive(),
+                )
+            },
+            castPlaybackRepository.screenState,
+        ) { cacheConfig, castState ->
+            cacheConfig to ((castState as? CastScreenState.Success)?.uiState?.isConnected == true)
+        }.distinctUntilChanged()
+            .collectLatest(scope) { (cacheConfig, connectedToCast) ->
+                cacheNextTrackEnabled = cacheConfig.first
+                maxSongCacheSizeMb = cacheConfig.second
+                castConnectedForCaching = connectedToCast
+                reconcileNextTrackCaching()
+            }
+
+        nextTrackCacheCoordinator =
+            NextTrackCacheCoordinator(
+                scope = ioScope,
+                isFullyCached = ::isNextTrackFullyCached,
+                createWriter = ::createNextTrackCacheWriter,
+            )
+        reconcileNextTrackCaching()
 
         playerVolume.debounce(1000).collect(ioScope) { volume ->
             dataStore.edit { settings ->
@@ -4586,6 +4639,7 @@ class MusicService :
     }
 
     fun stopAndClearPlayback(clearPersistentState: Boolean = false) {
+        nextTrackCacheCoordinator?.cancel()
         cancelRestoredQueueHydration()
         cancelInfiniteQueueBootstrap()
         suppressAutoPlayback = true
@@ -4718,18 +4772,38 @@ class MusicService :
         player.prepare()
     }
 
-    fun playFromVoiceSearch(query: String) {
+    /**
+     * Plays what a voice assistant asked for, or resumes when it asked for nothing in particular.
+     *
+     * The persisted queue is awaited first, because a resume that arrives before the restore has
+     * finished would otherwise find an empty player and do nothing at all.
+     */
+    fun playFromVoiceSearch(
+        query: String,
+        extras: Bundle? = null,
+    ) {
         val trimmed = query.trim()
-        if (trimmed.isBlank()) return
+        val voiceExtras = extras?.let { Bundle(it) }
         ensureScopesActive()
-        scope.launch(SilentHandler) {
-            val mediaItems =
-                withContext(Dispatchers.IO) {
-                    mediaLibrarySessionCallback.resolveVoiceMediaItems(trimmed)
+        voiceSearchJob?.cancel()
+        voiceSearchJob =
+            scope.launch(SilentHandler) {
+                queueRestoreCompleted.first { it }
+                if (VoiceSearchRequest.from(trimmed, voiceExtras).isResume) {
+                    if (player.mediaItemCount > 0) {
+                        suppressAutoPlayback = false
+                        if (player.playbackState == Player.STATE_IDLE) player.prepare()
+                        player.play()
+                    }
+                    return@launch
                 }
-            if (mediaItems.isEmpty()) return@launch
-            playQueue(ListQueue(items = mediaItems))
-        }
+                val mediaItems =
+                    withContext(Dispatchers.IO) {
+                        mediaLibrarySessionCallback.resolveVoiceMediaItems(trimmed, extras = voiceExtras)
+                    }
+                if (mediaItems.isEmpty()) return@launch
+                playQueue(ListQueue(items = mediaItems))
+            }
     }
 
     fun startTogetherHost(
@@ -6809,6 +6883,64 @@ class MusicService :
         }
     }
 
+    /**
+     * Downloads a song the listener keeps coming back to.
+     *
+     * A play qualifies once it covered at least [AutoDownloadOnRepeatPercentageKey] percent of the
+     * track, and the download starts as soon as [AutoDownloadOnRepeatPlayCountKey] such plays are on
+     * record. The tally is read from the listen history, so a song only makes progress towards the
+     * threshold while history recording is enabled.
+     *
+     * Called after the current session's event has been written, so this play is already counted.
+     */
+    private suspend fun maybeAutoDownloadFrequentlyPlayedSong(mediaId: String) {
+        try {
+            if (!dataStore.get(AutoDownloadOnRepeatKey, false)) return
+
+            // An entry of any state means Media3 already knows this song: re-adding the request
+            // would move a completed download back to QUEUED and download it all over again.
+            if (downloadUtil.downloads.value.containsKey(mediaId)) return
+
+            val song = database.song(mediaId).first() ?: return
+            if (song.song.isLocal) return
+
+            val percentage =
+                dataStore
+                    .get(AutoDownloadOnRepeatPercentageKey, AUTO_DOWNLOAD_ON_REPEAT_PERCENTAGE_DEFAULT)
+                    .coerceIn(
+                        AUTO_DOWNLOAD_ON_REPEAT_PERCENTAGE_MIN,
+                        AUTO_DOWNLOAD_ON_REPEAT_PERCENTAGE_MAX,
+                    )
+            val requiredPlays =
+                dataStore
+                    .get(AutoDownloadOnRepeatPlayCountKey, AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_DEFAULT)
+                    .coerceIn(
+                        AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_MIN,
+                        AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_MAX,
+                    )
+
+            val qualifyingPlays = database.countPlaysReachingDurationPercentage(mediaId, percentage)
+            if (qualifyingPlays < requiredPlays) return
+
+            val downloadRequest =
+                androidx.media3.exoplayer.offline.DownloadRequest
+                    .Builder(mediaId, mediaId.toUri())
+                    .setCustomCacheKey(mediaId)
+                    .setData(song.song.title.toByteArray())
+                    .build()
+            androidx.media3.exoplayer.offline.DownloadService.sendAddDownload(
+                this,
+                ExoDownloadService::class.java,
+                downloadRequest,
+                false,
+            )
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Throwable) {
+            reportException(error)
+        }
+    }
+
     private suspend fun insertPlaybackHistoryEvent(
         mediaId: String,
         playTimeMs: Long,
@@ -7208,6 +7340,14 @@ class MusicService :
             )
         ) {
             updateNextStreamPreload()
+            reconcileNextTrackCaching()
+        }
+        if (events.containsAny(
+                Player.EVENT_PLAY_WHEN_READY_CHANGED,
+                Player.EVENT_IS_PLAYING_CHANGED,
+            )
+        ) {
+            reconcileNextTrackCaching()
         }
         val currentMediaId = player.currentMediaItem?.mediaId
         if (currentMediaId == null && currentHistoryMediaId != null) {
@@ -7766,13 +7906,162 @@ class MusicService :
         return contentLength > 0L && isCached(mediaId, 0L, contentLength)
     }
 
-    private fun createResolvedUpstreamDataSourceFactory(): DataSource.Factory {
+    private fun createResolvedUpstreamDataSourceFactory(
+        fullResource: Boolean = false,
+        consumer: StreamResolutionConsumer = StreamResolutionConsumer.FOREGROUND,
+    ): DataSource.Factory {
         val httpFactory = OkHttpDataSource.Factory(mediaOkHttpClient)
         val chunkedFactory = DataSource.Factory {
             ChunkedDataSource(httpFactory.createDataSource(), CHUNK_LENGTH)
         }
-        val mediaFactory = DefaultDataSource.Factory(this, chunkedFactory)
-        return ResolvingDataSource.Factory(mediaFactory, ::resolvePlaybackDataSpec)
+        // Chunking exists so playback can start before the whole resource arrives. Background
+        // whole-song caching has nothing to start, so it asks for the resource in one request.
+        val upstreamFactory = if (fullResource) httpFactory else chunkedFactory
+        val mediaFactory = DefaultDataSource.Factory(this, upstreamFactory)
+        return ResolvingDataSource.Factory(mediaFactory) { dataSpec ->
+            resolvePlaybackDataSpec(dataSpec, consumer)
+        }
+    }
+
+    private fun createNextTrackCacheWriter(mediaId: String): NextTrackCacheWriter {
+        val downloadCacheFactory =
+            CacheDataSource
+                .Factory()
+                .setCache(downloadCache)
+                .setUpstreamDataSourceFactory(
+                    createResolvedUpstreamDataSourceFactory(
+                        fullResource = true,
+                        consumer = StreamResolutionConsumer.BACKGROUND,
+                    ),
+                ).setCacheWriteDataSinkFactory(null)
+                .setFlags(FLAG_IGNORE_CACHE_ON_ERROR)
+        val playerCacheDataSource =
+            CacheDataSource
+                .Factory()
+                .setCache(playerCache)
+                .setUpstreamDataSourceFactory(downloadCacheFactory)
+                .setFlags(FLAG_IGNORE_CACHE_ON_ERROR)
+                .createDataSource()
+        val dataSpec =
+            DataSpec
+                .Builder()
+                .setUri(mediaId.toUri())
+                .setKey(mediaId)
+                .build()
+        val writer = CacheWriter(playerCacheDataSource, dataSpec, null, null)
+        return object : NextTrackCacheWriter {
+            override fun cache() = writer.cache()
+
+            override fun cancel() = writer.cancel()
+        }
+    }
+
+    private suspend fun isNextTrackFullyCached(mediaId: String): Boolean {
+        val contentLength =
+            runCatching {
+                ContentMetadata.getContentLength(downloadCache.getContentMetadata(mediaId))
+            }.getOrNull()?.takeIf { it > 0L }
+                ?: runCatching {
+                    ContentMetadata.getContentLength(playerCache.getContentMetadata(mediaId))
+                }.getOrNull()?.takeIf { it > 0L }
+                ?: database.format(mediaId).first()?.contentLength?.takeIf { it > 0L }
+                ?: return false
+        return getContinuousCachedLength(mediaId, 0L, contentLength) >= contentLength
+    }
+
+    /**
+     * Length of the uninterrupted cached run starting at [position], across both caches.
+     *
+     * A song can be split between the download cache and the player cache, so neither one alone can
+     * answer whether the whole track is already on disk.
+     */
+    private fun getContinuousCachedLength(
+        mediaId: String,
+        position: Long,
+        requestedLength: Long,
+    ): Long {
+        val targetEnd = position.saturatingAdd(requestedLength)
+        var cursor = position
+        val spans =
+            (
+                runCatching { downloadCache.getCachedSpans(mediaId).toList() }.getOrNull().orEmpty() +
+                    runCatching { playerCache.getCachedSpans(mediaId).toList() }.getOrNull().orEmpty()
+            ).asSequence()
+                .filter { span -> span.position.saturatingAdd(span.length) > position }
+                .sortedBy { span -> span.position }
+                .toList()
+
+        for (span in spans) {
+            if (span.position > cursor) break
+            val spanEnd = span.position.saturatingAdd(span.length)
+            if (spanEnd > cursor) {
+                cursor = minOf(spanEnd, targetEnd)
+                if (cursor >= targetEnd) break
+            }
+        }
+
+        return (cursor - position).coerceAtLeast(0L)
+    }
+
+    private fun Long.saturatingAdd(value: Long): Long {
+        if (value <= 0L) return this
+        val result = this + value
+        return if (result < this) Long.MAX_VALUE else result
+    }
+
+    private fun reconcileNextTrackCaching() {
+        val coordinator = nextTrackCacheCoordinator ?: return
+        val cachingAllowed =
+            cacheNextTrackEnabled &&
+                maxSongCacheSizeMb != 0 &&
+                isNetworkConnected.value &&
+                !isLowDataModeActive() &&
+                !castConnectedForCaching
+        val playbackMediaId = player.currentMediaItem?.mediaId
+        if (!cachingAllowed || !player.isPlaying || playbackMediaId == null) {
+            coordinator.cancel()
+            return
+        }
+        // Caching starts the moment the current song is playing. A head start bought nothing: the
+        // slow part is resolving the stream, and the coordinator already cancels itself whenever the
+        // song, queue or connection changes underneath it.
+
+        val currentIndex = player.currentMediaItemIndex
+        val nextIndex = player.nextMediaItemIndex
+        val currentMediaId =
+            currentIndex.takeIf { it in 0 until player.mediaItemCount }
+                ?.let(player::getMediaItemAt)
+                ?.mediaId
+        val nextItem =
+            nextIndex.takeIf { it in 0 until player.mediaItemCount }
+                ?.let(player::getMediaItemAt)
+        val nextUri = nextItem?.localConfiguration?.uri
+        val nextIsLocal =
+            nextItem == null ||
+                nextItem.mediaId.isLocalMediaId() ||
+                nextUri?.shouldBypassPlayerCache() == true
+        val targetIndex =
+            resolveNextTrackCacheIndex(
+                NextTrackCachePolicyInput(
+                    enabled = cacheNextTrackEnabled,
+                    maxCacheSizeMb = maxSongCacheSizeMb,
+                    networkConnected = isNetworkConnected.value,
+                    lowDataModeActive = isLowDataModeActive(),
+                    castConnected = castConnectedForCaching,
+                    repeatMode = player.repeatMode,
+                    currentIndex = currentIndex,
+                    nextIndex = nextIndex,
+                    mediaItemCount = player.mediaItemCount,
+                    currentMediaId = currentMediaId,
+                    nextMediaId = nextItem?.mediaId,
+                    nextIsLocal = nextIsLocal,
+                ),
+            )
+        coordinator.reconcile(
+            targetIndex
+                ?.takeIf { it == nextIndex }
+                ?.let { nextItem?.mediaId },
+        )
     }
 
     private fun String?.toCastMimeType(): String? {
@@ -7819,7 +8108,10 @@ class MusicService :
             .build()
     }
 
-    private fun resolvePlaybackDataSpec(dataSpec: DataSpec): DataSpec {
+    private fun resolvePlaybackDataSpec(
+        dataSpec: DataSpec,
+        consumer: StreamResolutionConsumer = StreamResolutionConsumer.FOREGROUND,
+    ): DataSpec {
         if (dataSpec.uri.shouldBypassYouTubeResolver()) {
             return dataSpec
         }
@@ -7854,6 +8146,7 @@ class MusicService :
                             authState = YouTube.currentPlaybackAuthState(),
                             pinnedFormatId = pinnedFormatId,
                         ),
+                        consumer = consumer,
                     ).also { resolved ->
                         resolvedRequestHeaders = resolved.requestHeaders
                     }.toPlaybackData(mediaId)
@@ -8218,6 +8511,8 @@ class MusicService :
                     reportException(throwable)
                 }
 
+                maybeAutoDownloadFrequentlyPlayedSong(mediaId)
+
                 if (pendingResult?.remoteRegistered != true) {
                     registerRemotePlaybackHistory(mediaId)
                 }
@@ -8560,6 +8855,10 @@ class MusicService :
     }
 
     override fun onDestroy() {
+        // The callback owns its own CoroutineScope; without this it leaks across service restarts.
+        mediaLibrarySessionCallback.release()
+        voiceSearchJob?.cancel()
+        voiceSearchJob = null
         equalizerPlaybackController.detach(this)
         sponsorBlockPlaybackController.detach()
         discordServiceStopping = true
@@ -8627,6 +8926,8 @@ class MusicService :
         } catch (_: Exception) {
         }
         nextStreamPreloader.cancel()
+        nextTrackCacheCoordinator?.destroy()
+        nextTrackCacheCoordinator = null
         scopeJob.cancel()
     }
 

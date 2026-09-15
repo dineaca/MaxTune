@@ -15,6 +15,12 @@ enum class StreamPurpose {
     DOWNLOAD,
 }
 
+/** Scheduling ownership, independent of the requested format/extraction purpose. */
+enum class StreamResolutionConsumer {
+    FOREGROUND,
+    BACKGROUND,
+}
+
 enum class StreamSource {
     YOUTUBEI,
 }

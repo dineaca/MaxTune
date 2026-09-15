@@ -30,6 +30,9 @@ import kotlinx.coroutines.launch
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.ai.AiLyricsTranslator
 import moe.rukamori.archivetune.ai.AiServiceConfig
+import moe.rukamori.archivetune.ai.AiServiceException
+import moe.rukamori.archivetune.ai.aiFailureMessage
+import moe.rukamori.archivetune.ai.reportAiFailure
 import moe.rukamori.archivetune.constants.AiApiKeyKey
 import moe.rukamori.archivetune.constants.AiApiValidationStatus
 import moe.rukamori.archivetune.constants.AiApiValidationStatusKey
@@ -39,6 +42,7 @@ import moe.rukamori.archivetune.constants.AiCustomPromptKey
 import moe.rukamori.archivetune.constants.AiProvider
 import moe.rukamori.archivetune.constants.AiProviderKey
 import moe.rukamori.archivetune.constants.AiSelectedModelKey
+import moe.rukamori.archivetune.constants.AiSelectedModelMaxTokensKey
 import moe.rukamori.archivetune.db.MusicDatabase
 import moe.rukamori.archivetune.db.entities.LyricsEntity
 import moe.rukamori.archivetune.extensions.toEnum
@@ -353,6 +357,12 @@ class LyricsMenuViewModel
                                             } else {
                                                 prefs[AiSelectedModelKey].orEmpty()
                                             },
+                                        maxOutputTokens =
+                                            if (prefs[AiProviderKey].toEnum(AiProvider.NONE) == AiProvider.CUSTOM) {
+                                                null
+                                            } else {
+                                                prefs[AiSelectedModelMaxTokensKey]?.takeIf { it > 0 }
+                                            },
                                     ),
                                 lyrics = lyrics,
                                 targetLanguage = targetLanguage.ifBlank { "ENGLISH" },
@@ -360,6 +370,12 @@ class LyricsMenuViewModel
                             )
                         val usableLyrics = usableTranslatedLyrics(translatedLyrics)
                         if (usableLyrics == null) {
+                            // Not an exception path, but still an AI failure the user just watched
+                            // happen: archive it so Developer options can explain the empty result.
+                            reportAiFailure(
+                                operation = "lyrics translation",
+                                throwable = AiServiceException("AI returned no usable translated lyrics"),
+                            )
                             _aiTranslationEvents.emit(context.getString(R.string.translation_failed))
                             return@launch
                         }
@@ -375,8 +391,10 @@ class LyricsMenuViewModel
                     } catch (e: CancellationException) {
                         throw e
                     } catch (e: Exception) {
-                        val msg = context.getString(R.string.translation_failed) + ": " + (e.localizedMessage ?: e.toString())
-                        _aiTranslationEvents.emit(msg)
+                        reportAiFailure(operation = "lyrics translation", throwable = e)
+                        _aiTranslationEvents.emit(
+                            e.aiFailureMessage(context.getString(R.string.translation_failed)),
+                        )
                     } finally {
                         isAiTranslating.value = false
                         aiTranslationJob = null

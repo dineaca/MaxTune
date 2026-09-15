@@ -1573,6 +1573,28 @@ interface DatabaseDao {
     @Query("SELECT songId FROM event ORDER BY rowId DESC LIMIT 1")
     fun lastEventSongId(): Flow<String?>
 
+    /**
+     * How many recorded plays of [songId] reached at least [percentage] percent of the track.
+     *
+     * Durations are stored in seconds and play times in milliseconds, so comparing them scales the
+     * duration by 1000 and the percentage by 1/100 — a single factor of 10. Songs with an unknown
+     * duration are excluded because no percentage can be established for them.
+     */
+    @Query(
+        """
+        SELECT COUNT(*)
+        FROM event
+        JOIN song ON song.id = event.songId
+        WHERE event.songId = :songId
+            AND song.duration > 0
+            AND event.playTime >= song.duration * :percentage * 10
+        """,
+    )
+    suspend fun countPlaysReachingDurationPercentage(
+        songId: String,
+        percentage: Int,
+    ): Int
+
     @Transaction
     @Query("DELETE FROM event")
     fun clearListenHistory()

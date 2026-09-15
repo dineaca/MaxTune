@@ -30,3 +30,21 @@ internal fun formatVersionName(
     versionName: String = BuildConfig.VERSION_NAME,
     buildHash: String? = currentBuildHash,
 ): String = listOfNotNull(versionName.takeIf { it.isNotBlank() }, buildHash).joinToString(" ")
+
+/**
+ * Build label recorded alongside diagnostics, for example `14.1.0 (140)`.
+ *
+ * An archived error is useless without knowing which build produced it, and the version has to be
+ * readable from a plain text file long after the build is gone.
+ */
+internal val appVersionLabel: String
+    get() {
+        val name = formatVersionName().trim()
+        val code = BuildConfig.VERSION_CODE.takeIf { it > 0 }
+        return when {
+            name.isNotBlank() && code != null -> "$name ($code)"
+            name.isNotBlank() -> name
+            code != null -> code.toString()
+            else -> ""
+        }
+    }

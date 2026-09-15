@@ -215,7 +215,8 @@ private fun AiIntegrationSettingsContent(
             item(visible = model.provider == AiProvider.CUSTOM) {
                 PreferenceEntry(
                     title = { Text(stringResource(R.string.ai_custom_endpoint)) },
-                    description = model.customEndpoint,
+                    description =
+                        model.customEndpoint.ifBlank { stringResource(R.string.ai_custom_endpoint_desc) },
                     icon = { Icon(painterResource(R.drawable.website), null) },
                     onClick = { onOpenEditor(AiSettingsEditorField.CUSTOM_ENDPOINT) },
                 )
@@ -236,9 +237,9 @@ private fun AiIntegrationSettingsContent(
                 )
             }
 
-            item(visible = model.provider != AiProvider.NONE && model.provider != AiProvider.CUSTOM) {
+            item(visible = model.provider != AiProvider.NONE) {
                 ModelPickerPreference(
-                    selectedModel = model.selectedModel,
+                    selectedModel = model.activeModel,
                     availableModels = model.availableModels,
                     filteredModels = model.modelPicker.filteredModels,
                     searchQuery = model.modelPicker.searchQuery,
@@ -246,6 +247,8 @@ private fun AiIntegrationSettingsContent(
                     isFetching = model.isFetchingModels,
                     isEnabled = model.canUseModelPicker,
                     canFetch = model.canFetchModels,
+                    needsCustomEndpoint =
+                        model.provider == AiProvider.CUSTOM && model.customEndpoint.isBlank(),
                     onShowSheet = onOpenModelPicker,
                     onDismissSheet = onDismissModelPicker,
                     onSearchQueryChange = onModelSearchQueryChange,
@@ -254,11 +257,13 @@ private fun AiIntegrationSettingsContent(
                 )
             }
 
+            // Endpoints that do not expose `/models` still need a way to name the model.
             item(visible = model.provider == AiProvider.CUSTOM) {
                 PreferenceEntry(
-                    title = { Text(stringResource(R.string.ai_model)) },
-                    description = model.customModel,
-                    icon = { Icon(painterResource(R.drawable.auto_awesome), null) },
+                    title = { Text(stringResource(R.string.ai_model_manual)) },
+                    description =
+                        model.customModel.ifBlank { stringResource(R.string.ai_model_not_selected) },
+                    icon = { Icon(painterResource(R.drawable.edit), null) },
                     onClick = { onOpenEditor(AiSettingsEditorField.CUSTOM_MODEL) },
                 )
             }
@@ -507,10 +512,16 @@ private fun AiSettingsEditorDialog(
             keyboardOptions = keyboardOptions,
             label = { Text(stringResource(titleResId)) },
             supportingText =
-                if (isCustomPrompt) {
-                    { Text(stringResource(R.string.ai_custom_prompt_desc)) }
-                } else {
-                    null
+                when (field) {
+                    AiSettingsEditorField.CUSTOM_PROMPT -> {
+                        { Text(stringResource(R.string.ai_custom_prompt_desc)) }
+                    }
+
+                    AiSettingsEditorField.CUSTOM_ENDPOINT -> {
+                        { Text(stringResource(R.string.ai_custom_endpoint_desc)) }
+                    }
+
+                    else -> null
                 },
         )
     }
@@ -605,6 +616,7 @@ private fun ModelPickerPreference(
     isFetching: Boolean,
     isEnabled: Boolean,
     canFetch: Boolean,
+    needsCustomEndpoint: Boolean = false,
     onShowSheet: () -> Unit,
     onDismissSheet: () -> Unit,
     onSearchQueryChange: (String) -> Unit,
@@ -616,6 +628,9 @@ private fun ModelPickerPreference(
     val description =
         when {
             isFetching && availableModels.isEmpty() -> stringResource(R.string.ai_model_loading)
+            availableModels.isEmpty() && needsCustomEndpoint ->
+                stringResource(R.string.ai_model_endpoint_required)
+
             availableModels.isEmpty() && !canFetch -> stringResource(R.string.ai_model_api_key_required)
             availableModels.isEmpty() -> stringResource(R.string.ai_model_fetch_hint)
             selectedModel.isBlank() -> stringResource(R.string.ai_model_not_selected)
@@ -740,8 +755,6 @@ private fun ModelPickerPreference(
                                     } else {
                                         MaterialTheme.colorScheme.onSurface
                                     },
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
                             )
                             if (displayName != id) {
                                 Text(
@@ -753,8 +766,6 @@ private fun ModelPickerPreference(
                                         } else {
                                             MaterialTheme.colorScheme.onSurfaceVariant
                                         },
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
                                 )
                             }
                         }

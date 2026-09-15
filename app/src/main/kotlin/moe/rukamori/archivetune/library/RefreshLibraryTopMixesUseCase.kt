@@ -13,6 +13,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.flow.first
+import moe.rukamori.archivetune.ai.AiResponseSchemas
 import moe.rukamori.archivetune.ai.AiServiceConfig
 import moe.rukamori.archivetune.ai.AiTextService
 import moe.rukamori.archivetune.constants.AiApiKeyKey
@@ -23,6 +24,7 @@ import moe.rukamori.archivetune.constants.AiCustomModelKey
 import moe.rukamori.archivetune.constants.AiProvider
 import moe.rukamori.archivetune.constants.AiProviderKey
 import moe.rukamori.archivetune.constants.AiSelectedModelKey
+import moe.rukamori.archivetune.constants.AiSelectedModelMaxTokensKey
 import moe.rukamori.archivetune.db.entities.Song
 import moe.rukamori.archivetune.extensions.toEnum
 import moe.rukamori.archivetune.innertube.YouTube
@@ -40,6 +42,7 @@ private const val TopMixCountLimit = 5
 private const val TopMixCandidateLimit = 100
 private const val TopMixSongsPerMix = 50
 private const val TopMixPromptCandidateLimit = 80
+private const val TopMixResponseTokenLimit = 8192
 
 class RefreshLibraryTopMixesUseCase
     @Inject
@@ -90,6 +93,12 @@ class RefreshLibraryTopMixesUseCase
                         prefs[AiCustomModelKey].orEmpty()
                     } else {
                         prefs[AiSelectedModelKey].orEmpty()
+                    },
+                maxOutputTokens =
+                    if (provider == AiProvider.CUSTOM) {
+                        null
+                    } else {
+                        prefs[AiSelectedModelMaxTokensKey]?.takeIf { it > 0 }
                     },
             )
         }
@@ -143,7 +152,13 @@ class RefreshLibraryTopMixesUseCase
                             .put("candidates", candidatePayload)
                             .toString(),
                     temperature = 0.35,
-                    maxTokens = 4096,
+                    // The prompt asks for up to TopMixCountLimit * TopMixSongsPerMix entries, and a
+                    // recommendation object alone costs roughly 25 tokens, so 4096 truncated the
+                    // reply well before the model was done. Truncated JSON is not an error here: it
+                    // parses partially and silently yields fewer, smaller mixes. The cap only bounds
+                    // generation, so raising it costs nothing on replies that were already short.
+                    maxTokens = TopMixResponseTokenLimit,
+                    responseSchema = AiResponseSchemas.topMixes(),
                 )
             return parseGeneratedMixes(
                 response = response,
