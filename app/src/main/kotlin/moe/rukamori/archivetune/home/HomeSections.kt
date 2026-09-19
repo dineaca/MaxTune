@@ -153,10 +153,12 @@ fun homeSectionEntries(
         }
 
         val remoteSections =
-            uiState.homePage
-                ?.sections
-                .orEmpty()
-                .filterNot { isDuplicateHomeShelfTitle(it.title, quickPicksLabel, reservedTitles) }
+            mergeRemoteHomeSections(
+                uiState.homePage
+                    ?.sections
+                    .orEmpty()
+                    .filterNot { isDuplicateHomeShelfTitle(it.title, quickPicksLabel, reservedTitles) },
+            )
         val remoteKeys = HomeSectionKeys.remoteKeys(remoteSections.map { it.title })
         remoteSections.forEachIndexed { index, section ->
             if (section.items.isEmpty()) return@forEachIndexed
@@ -172,13 +174,40 @@ fun homeSectionEntries(
     }
 }
 
+/**
+ * Collapses remote shelves that share a title into a single shelf.
+ *
+ * YouTube Music occasionally returns the same shelf ("Featured playlists for you") more than once,
+ * either within one feed or across independently fetched continuations. Rendering each separately
+ * produced duplicate rows on Home, so the first occurrence keeps its feed position and metadata
+ * (label, thumbnail, endpoint) and later ones only contribute their items, de-duplicated by id.
+ */
+fun mergeRemoteHomeSections(sections: List<HomePage.Section>): List<HomePage.Section> {
+    if (sections.size < 2) return sections
+    val indexByTitle = HashMap<String, Int>()
+    val merged = ArrayList<HomePage.Section>(sections.size)
+    sections.forEach { section ->
+        val titleKey = section.title.normalizedShelfTitle()
+        val existingIndex = indexByTitle[titleKey]
+        if (existingIndex == null) {
+            indexByTitle[titleKey] = merged.size
+            merged.add(section)
+        } else {
+            val existing = merged[existingIndex]
+            merged[existingIndex] =
+                existing.copy(items = (existing.items + section.items).distinctBy { it.id })
+        }
+    }
+    return merged
+}
+
 fun List<HomeSectionEntry>.toCatalog(): List<HomeSectionDescriptor> = map { HomeSectionDescriptor(it.key, it.remoteTitle) }
 
 /**
- * Records the shelves the feed just drew, together with what is in them.
+ * Records available feed shelves and their contents before surface-specific visibility and order.
  *
- * Built from [homeSectionEntries] so a shelf can never exist here and not on screen, which is the
- * property Android Auto relies on to stop inventing rows of its own.
+ * Built from [homeSectionEntries], the same source used by Home. Hidden shelves stay in the catalog
+ * so they can be re-enabled; Home and Android Auto apply their own layout preferences to this data.
  */
 fun homeContentSnapshot(
     uiState: HomeUiState,
@@ -187,14 +216,27 @@ fun homeContentSnapshot(
 ): List<HomeSnapshotSection> {
     val entries = homeSectionEntries(uiState, quickPicksLabel, reservedTitles)
     return entries.mapNotNull { entry ->
-        val items = uiState.sectionItems(entry)
-        // A shelf with nothing the car can address is a row that opens onto an empty list.
-        if (items.isEmpty()) return@mapNotNull null
-        HomeSnapshotSection(
-            key = entry.key,
-            title = entry.remoteTitle,
-            items = items,
-        )
+        if (entry.key == HomeSectionKeys.SIMILAR_RECOMMENDATIONS) {
+            val children = uiState.similarRecommendations.mapNotNull recommendation@{ recommendation ->
+                val seed = recommendation.title.toSnapshotItem() ?: return@recommendation null
+                val recommendationItems = recommendation.items.mapNotNull(YTItem::toSnapshotItem)
+                if (recommendationItems.isEmpty()) null else HomeSnapshotSection(
+                    key = "${entry.key}/${seed.type.name}/${seed.id}",
+                    title = "Similar to ${recommendation.title.title}",
+                    items = recommendationItems,
+                )
+            }
+            if (children.isEmpty()) null else HomeSnapshotSection(
+                key = entry.key,
+                title = entry.remoteTitle,
+                items = emptyList(),
+                children = children,
+            )
+        } else {
+            val items = uiState.sectionItems(entry)
+            // A shelf with nothing the car can address opens onto an empty list.
+            if (items.isEmpty()) null else HomeSnapshotSection(entry.key, entry.remoteTitle, items)
+        }
     }
 }
 
@@ -211,11 +253,6 @@ private fun HomeUiState.sectionItems(entry: HomeSectionEntry): List<HomeSnapshot
         HomeSectionKeys.KEEP_LISTENING -> keepListening.mapNotNull(LocalItem::toSnapshotItem)
         HomeSectionKeys.ACCOUNT_PLAYLISTS -> accountPlaylists.mapNotNull(YTItem::toSnapshotItem)
         HomeSectionKeys.FORGOTTEN_FAVORITES -> forgottenFavorites.mapNotNull(LocalItem::toSnapshotItem)
-        HomeSectionKeys.SIMILAR_RECOMMENDATIONS ->
-            similarRecommendations
-                .flatMap { it.items }
-                .mapNotNull(YTItem::toSnapshotItem)
-
         else -> entry.remoteSection?.items.orEmpty().mapNotNull(YTItem::toSnapshotItem)
     }.distinctBy { it.type to it.id }
 
@@ -294,6 +331,7 @@ private fun YTItem.toSnapshotItem(): HomeSnapshotItem? =
                 title = title,
                 subtitle = songCountText ?: author?.name,
                 thumbnailUrl = thumbnail,
+                playEndpoint = playEndpoint,
             )
 
         // Podcasts and episodes have no destination in the car browse tree, so listing them would

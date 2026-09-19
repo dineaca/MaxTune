@@ -142,21 +142,33 @@ fun orderedHomeSections(
     available: List<String>,
 ): List<String> {
     if (orderStr.isNullOrBlank()) return available
-    val availableSet = available.toHashSet()
+    val availableByIdentity = available.groupBy(::homeSectionVisibilityIdentity)
     val ordered =
         orderStr
             .splitOrderEntries()
-            .filter { it in availableSet }
+            .map(::homeSectionVisibilityIdentity)
+            .filter { it in availableByIdentity }
             .distinct()
     val seen = ordered.toHashSet()
-    return ordered + available.filterNot { it in seen }
+    return ordered.flatMap { availableByIdentity.getValue(it) } +
+        available.filterNot { homeSectionVisibilityIdentity(it) in seen }
 }
 
 fun visibleHomeSections(
     orderStr: String?,
     hidden: Set<String>,
     available: List<String>,
-): List<String> = orderedHomeSections(orderStr, available).filterNot { it in hidden }
+): List<String> {
+    val hiddenIdentities = hidden.mapTo(HashSet(), ::homeSectionVisibilityIdentity)
+    return orderedHomeSections(orderStr, available).filterNot { homeSectionVisibilityIdentity(it) in hiddenIdentities }
+}
+
+/** Remote duplicates share visibility and ordering across independently fetched feeds. */
+fun homeSectionVisibilityIdentity(key: String): String =
+    if (HomeSectionKeys.isRemote(key)) {
+        HomeSectionKeys.REMOTE_PREFIX + HomeSectionKeys.remoteTitle(key)
+            .trim().lowercase(java.util.Locale.ROOT).replace(Regex("\\s+"), " ")
+    } else key
 
 /**
  * Serialises a new order while preserving the recorded position of shelves that are not in the feed

@@ -54,6 +54,7 @@ import moe.rukamori.archivetune.ui.screens.search.OnlineSearchResultRoutePrefix
 import moe.rukamori.archivetune.ui.screens.search.SearchScreen
 import moe.rukamori.archivetune.ui.screens.settings.AboutScreen
 import moe.rukamori.archivetune.ui.screens.settings.AndroidAutoLayoutSettings
+import moe.rukamori.archivetune.ui.screens.settings.AutoHomeShelfEditor
 import moe.rukamori.archivetune.ui.screens.settings.AndroidAutoPlaybackButtonsSettings
 import moe.rukamori.archivetune.ui.screens.settings.AndroidAutoSettings
 import moe.rukamori.archivetune.ui.screens.settings.AndroidAutoSubEntrySettings
@@ -66,6 +67,9 @@ import moe.rukamori.archivetune.ui.screens.settings.AppearanceSettings
 import moe.rukamori.archivetune.ui.screens.settings.BackupAndRestore
 import moe.rukamori.archivetune.ui.screens.settings.ChangelogScreen
 import moe.rukamori.archivetune.ui.screens.settings.ContentSettings
+import moe.rukamori.archivetune.ui.screens.settings.ContentCustomizationSettings
+import moe.rukamori.archivetune.ui.screens.settings.ContentCustomizationHomeSettings
+import moe.rukamori.archivetune.ui.screens.settings.ContentCustomizationLibrarySettings
 import moe.rukamori.archivetune.ui.screens.settings.CustomizeBackground
 import moe.rukamori.archivetune.ui.screens.settings.DebugSettings
 import moe.rukamori.archivetune.ui.screens.settings.DiscordSettings
@@ -453,11 +457,26 @@ fun NavGraphBuilder.navigationBuilder(
     composable("settings/android_auto/layout") {
         AndroidAutoLayoutSettings(navController)
     }
+    composable("settings/content_customization") {
+        ContentCustomizationSettings(navController)
+    }
+    composable("settings/content_customization/home") {
+        ContentCustomizationHomeSettings(navController)
+    }
+    composable("settings/content_customization/library") {
+        ContentCustomizationLibrarySettings(navController)
+    }
     composable("settings/android_auto/layout/{folder}") {
         AndroidAutoSubEntrySettings(navController, it.arguments?.getString("folder").orEmpty())
     }
     composable("settings/android_auto/playback_buttons") {
         AndroidAutoPlaybackButtonsSettings(navController)
+    }
+    composable(
+        route = "settings/android_auto/home_shelf/{shelfKey}",
+        arguments = listOf(navArgument("shelfKey") { type = NavType.StringType }),
+    ) {
+        AutoHomeShelfEditor(navController, it.arguments?.getString("shelfKey").orEmpty())
     }
     composable("settings/android_auto/folders/{folderId}") {
         AutoCustomFolderEditor(navController, it.arguments?.getString("folderId").orEmpty())

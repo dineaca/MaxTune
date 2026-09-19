@@ -27,6 +27,9 @@ import moe.rukamori.archivetune.constants.AutoCustomFoldersKey
 import moe.rukamori.archivetune.constants.AutoFolderChild
 import moe.rukamori.archivetune.constants.AutoItemKeys
 import moe.rukamori.archivetune.constants.AutoTopLevelEntry
+import moe.rukamori.archivetune.constants.autoHomeRootKeys
+import moe.rukamori.archivetune.constants.autoSimilarSections
+import moe.rukamori.archivetune.constants.autoHomeSections
 import moe.rukamori.archivetune.constants.HomeSectionCatalogKey
 import moe.rukamori.archivetune.constants.HomeSectionKeys
 import moe.rukamori.archivetune.constants.PlaylistSortType
@@ -40,8 +43,10 @@ import moe.rukamori.archivetune.constants.withAvailableHomeSections
 import moe.rukamori.archivetune.constants.withCurrentHomeSections
 import moe.rukamori.archivetune.db.MusicDatabase
 import moe.rukamori.archivetune.home.homeSectionIconRes
+import moe.rukamori.archivetune.home.HomeContentSnapshotKey
+import moe.rukamori.archivetune.home.HomeSnapshotSection
+import moe.rukamori.archivetune.home.deserializeHomeContentSnapshot
 import moe.rukamori.archivetune.home.homeSectionTitleRes
-import moe.rukamori.archivetune.home.normalizedShelfTitle
 import moe.rukamori.archivetune.ui.screens.settings.autoTopLevelIconRes
 import moe.rukamori.archivetune.ui.screens.settings.autoTopLevelTitleRes
 import moe.rukamori.archivetune.utils.dataStore
@@ -55,6 +60,7 @@ data class AutoPlaceableItem(
     val iconRes: Int?,
     val thumbnailUrl: String? = null,
     val group: AutoPlaceableGroup,
+    val children: List<AutoPlaceableItem> = emptyList(),
 )
 
 enum class AutoPlaceableGroup {
@@ -79,28 +85,55 @@ class AutoFoldersViewModel
         private val storedFolders =
             context.dataStore.data.map { preferences ->
                 val catalog = deserializeHomeSectionCatalog(preferences[HomeSectionCatalogKey])
+                val snapshot = deserializeHomeContentSnapshot(preferences[HomeContentSnapshotKey])
                 deserializeAutoCustomFolders(preferences[AutoCustomFoldersKey])
                     .withHomeFolder(
                         homeTitle = context.getString(R.string.home),
                         libraryTitle = context.getString(R.string.filter_library),
-                    ).withCurrentHomeSections(catalog.map { it.key })
+                    ).withCurrentHomeSections(
+                        keys = snapshot.autoHomeSections().map { it.key }.toList().ifEmpty { catalog.map { it.key } },
+                        rootKeys = autoHomeRootKeys(snapshot.map { it.key }.ifEmpty { catalog.map { it.key } }),
+                    )
             }
 
         private val availableItems =
             combine(
-                context.dataStore.data.map { deserializeHomeSectionCatalog(it[HomeSectionCatalogKey]) },
+                context.dataStore.data,
                 database.playlists(PlaylistSortType.CUSTOM, descending = false),
-            ) { catalog, playlists ->
+            ) { preferences, playlists ->
+                val catalog = deserializeHomeSectionCatalog(preferences[HomeSectionCatalogKey])
+                val snapshot = deserializeHomeContentSnapshot(preferences[HomeContentSnapshotKey])
+                fun sectionItem(section: HomeSnapshotSection): AutoPlaceableItem = AutoPlaceableItem(
+                    key = section.key,
+                    title = section.title?.takeIf(String::isNotBlank)
+                        ?: homeSectionTitleRes(section.key)?.let(context::getString)
+                        ?: HomeSectionKeys.remoteTitle(section.key),
+                    iconRes = R.drawable.snippet_folder,
+                    group = AutoPlaceableGroup.HOME_SHELF,
+                    // The Settings editor lists only the structural children — sub-folders and
+                    // playlists/albums — so a shelf drills down to its containers rather than to its
+                    // individual songs. The car browse tree (MediaLibrarySessionCallback) still
+                    // surfaces the songs themselves; this filter is Settings-only.
+                    children = section.children.map { sectionItem(it) } +
+                        section.items.filterNot { it.type.isSong }.map { item ->
+                            AutoPlaceableItem(
+                                key = "${item.type}:${item.id}",
+                                title = item.title,
+                                iconRes = R.drawable.snippet_folder,
+                                thumbnailUrl = item.thumbnailUrl,
+                                group = AutoPlaceableGroup.HOME_SHELF,
+                            )
+                        },
+                )
                 buildList {
                     // Exactly the shelves the Home feed reported, in feed order. Padding this with
                     // every built-in offered shelves the phone does not draw, which then appeared in
                     // the car — an empty "Your YouTube playlists" being the usual one.
-                    //
-                    // Built first so that where a shelf and a library entry describe the same thing
-                    // ("Quick picks"), the shelf is the one that survives deduplication — the
-                    // default Home folder is built from shelf keys.
                     val catalogByKey = catalog.associateBy { it.key }
-                    val shelfKeys = catalog.map { it.key }.distinct()
+                    val shelfKeys = autoHomeRootKeys(
+                        snapshot.map { it.key }.ifEmpty { catalog.map { it.key } }
+                            .ifEmpty { HomeSectionKeys.BUILT_IN },
+                    )
 
                     shelfKeys.forEach { key ->
                         val titleRes = homeSectionTitleRes(key)
@@ -108,11 +141,19 @@ class AutoFoldersViewModel
                             AutoPlaceableItem(
                                 key = key,
                                 title =
-                                    titleRes?.let(context::getString)
+                                    snapshot.firstOrNull { it.key == key }?.title?.takeIf(String::isNotBlank)
+                                        ?: titleRes?.let(context::getString)
                                         ?: catalogByKey[key]?.title?.takeIf(String::isNotBlank)
                                         ?: HomeSectionKeys.remoteTitle(key),
                                 iconRes = homeSectionIconRes(key),
                                 group = AutoPlaceableGroup.HOME_SHELF,
+                                children = if (key == HomeSectionKeys.SIMILAR_RECOMMENDATIONS && snapshot.autoSimilarSections().isNotEmpty()) {
+                                    snapshot.autoSimilarSections().map(::sectionItem) +
+                                        snapshot.firstOrNull { it.key == key }?.copy(children = emptyList())
+                                            ?.let(::sectionItem)?.children.orEmpty()
+                                } else {
+                                    snapshot.firstOrNull { it.key == key }?.let(::sectionItem)?.children.orEmpty()
+                                },
                             ),
                         )
                     }
@@ -144,9 +185,7 @@ class AutoFoldersViewModel
                             ),
                         )
                     }
-                    // Two offers with the same name are impossible to tell apart in the picker, and
-                    // picking the wrong one silently adds something else to the folder.
-                }.distinctBy { it.title.normalizedShelfTitle() }
+                }.distinctBy { it.key }
             }
 
         val state: StateFlow<AutoFoldersState> =
@@ -415,11 +454,12 @@ class AutoFoldersViewModel
                 val current =
                     context.dataStore.data.first().let { preferences ->
                         val catalog = deserializeHomeSectionCatalog(preferences[HomeSectionCatalogKey])
+                        val snapshot = deserializeHomeContentSnapshot(preferences[HomeContentSnapshotKey])
                         deserializeAutoCustomFolders(preferences[AutoCustomFoldersKey])
                         .withHomeFolder(
                             homeTitle = context.getString(R.string.home),
                             libraryTitle = context.getString(R.string.filter_library),
-                        ).withAvailableHomeSections(catalog.map { it.key })
+                        ).withAvailableHomeSections(autoHomeRootKeys(snapshot.map { it.key }.ifEmpty { catalog.map { it.key } }))
                     }
                 val next = transform(current).withHomeFolder(
                     homeTitle = context.getString(R.string.home),

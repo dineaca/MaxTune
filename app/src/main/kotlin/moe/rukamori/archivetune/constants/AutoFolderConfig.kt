@@ -8,6 +8,8 @@
 package moe.rukamori.archivetune.constants
 
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
+import moe.rukamori.archivetune.home.HomeSnapshotSection
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.UUID
@@ -91,6 +93,55 @@ sealed interface AutoFolderChild {
  * configuration, not device-bound state.
  */
 val AutoCustomFoldersKey = stringPreferencesKey("autoCustomFolders")
+
+/**
+ * Per-child visibility and order for the contents of a Home/Library shelf, edited on the shelf's own
+ * settings screen. Shelf contents are remote (derived from the Home snapshot) rather than stored in
+ * the folder tree, so their user overrides live here, keyed by the child's stable key.
+ *
+ * User configuration, so it travels with the "App Settings" backup like every other preference.
+ */
+val AutoHomeChildHiddenKey = stringSetPreferencesKey("autoHomeChildHidden")
+val AutoHomeChildOrderKey = stringPreferencesKey("autoHomeChildOrder")
+
+/** Serialises `{ parentKey: [childKey, …] }` for [AutoHomeChildOrderKey]. */
+fun serializeAutoHomeChildOrder(order: Map<String, List<String>>): String =
+    JSONObject()
+        .apply {
+            order.forEach { (parent, children) ->
+                if (children.isNotEmpty()) put(parent, JSONArray(children))
+            }
+        }.toString()
+
+fun deserializeAutoHomeChildOrder(raw: String?): Map<String, List<String>> {
+    if (raw.isNullOrBlank()) return emptyMap()
+    return runCatching {
+        val obj = JSONObject(raw)
+        buildMap {
+            obj.keys().forEach { parent ->
+                val array = obj.optJSONArray(parent) ?: return@forEach
+                val children =
+                    (0 until array.length()).mapNotNull { array.optString(it).takeIf(String::isNotBlank) }
+                if (children.isNotEmpty()) put(parent, children)
+            }
+        }
+    }.getOrElse { emptyMap() }
+}
+
+/**
+ * Applies a stored child order to the keys currently available under a shelf. Keys not yet recorded
+ * (new content the feed just added) keep their feed position at the end rather than being dropped.
+ */
+fun orderedAutoHomeChildKeys(
+    stored: List<String>,
+    available: List<String>,
+): List<String> {
+    if (stored.isEmpty()) return available
+    val availableSet = available.toHashSet()
+    val ordered = stored.filter { it in availableSet }.distinct()
+    val seen = ordered.toHashSet()
+    return ordered + available.filterNot { it in seen }
+}
 
 /**
  * Namespacing for the things a folder can contain.
@@ -329,6 +380,28 @@ fun List<AutoCustomFolder>.withAvailableHomeSections(keys: List<String>): List<A
 fun isHomeShelfKey(key: String): Boolean =
     !key.startsWith(AutoItemKeys.TOP_LEVEL_PREFIX) && !key.startsWith(AutoItemKeys.PLAYLIST_PREFIX)
 
+/** Recommendation shelves are children of Similar, not additional Home roots. */
+fun autoHomeRootKeys(keys: List<String>): List<String> =
+    keys.map { key ->
+        if (key.startsWith("${HomeSectionKeys.SIMILAR_RECOMMENDATIONS}/")) {
+            HomeSectionKeys.SIMILAR_RECOMMENDATIONS
+        } else {
+            key
+        }
+    }.distinct()
+
+fun List<HomeSnapshotSection>.autoSimilarSections(): List<HomeSnapshotSection> =
+    firstOrNull { it.key == HomeSectionKeys.SIMILAR_RECOMMENDATIONS }?.children
+        ?.takeIf { it.isNotEmpty() }
+        ?: filter { it.key.startsWith("${HomeSectionKeys.SIMILAR_RECOMMENDATIONS}/") }
+
+fun List<HomeSnapshotSection>.autoHomeSections(): Sequence<HomeSnapshotSection> = sequence {
+    for (section in this@autoHomeSections) {
+        yield(section)
+        yieldAll(section.children.autoHomeSections())
+    }
+}
+
 /**
  * Restricts the tree to the shelves the Home feed currently draws, without changing stored config.
  *
@@ -337,11 +410,14 @@ fun isHomeShelfKey(key: String): Boolean =
  * mismatch this exists to prevent. An empty [keys] means the feed has not reported yet — filtering
  * then would empty the car's Home folder, so the stored tree is passed through untouched.
  */
-fun List<AutoCustomFolder>.withCurrentHomeSections(keys: List<String>): List<AutoCustomFolder> {
+fun List<AutoCustomFolder>.withCurrentHomeSections(
+    keys: List<String>,
+    rootKeys: List<String> = autoHomeRootKeys(keys),
+): List<AutoCustomFolder> {
     if (keys.isEmpty()) return this
-    val availableKeys = keys.toHashSet()
+    val availableKeys = (keys + rootKeys).toHashSet()
     fun AutoFolderChild.Item.isAbsent(): Boolean = isHomeShelfKey(key) && key !in availableKeys
-    return withAvailableHomeSections(keys).map { folder ->
+    return withAvailableHomeSections(rootKeys).map { folder ->
         folder.copy(
             children =
                 folder.children.mapNotNull { child ->

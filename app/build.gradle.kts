@@ -62,7 +62,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
-    applicationId = "moe.rukamori.archivetune"
+    applicationId = "com.dineaca.maxtune"
         minSdk = 26
         targetSdk = 37
         versionCode = 141
@@ -308,6 +308,7 @@ ksp {
 }
 
 dependencies {
+    implementation("androidx.car.app:app:1.7.0")
     implementation(libs.guava)
     implementation(libs.coroutines.guava)
     implementation(libs.concurrent.futures)
@@ -416,6 +417,7 @@ dependencies {
     implementation(libs.timber)
     testImplementation(libs.junit)
     testImplementation(libs.turbine)
+    testImplementation("org.json:json:20240303")
     implementation(libs.translator)
     implementation("androidx.lifecycle:lifecycle-process:2.11.0")
     implementation("androidx.compose.material3.adaptive:adaptive:1.3.0-rc01")

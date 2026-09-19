@@ -48,6 +48,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -59,6 +60,13 @@ import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
 import moe.rukamori.archivetune.LocalPlayerConnection
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.constants.QuickPicks
+import moe.rukamori.archivetune.constants.HomeSectionKeys
+import moe.rukamori.archivetune.constants.HomeSectionOrderKey
+import moe.rukamori.archivetune.constants.HomeSectionHiddenKey
+import moe.rukamori.archivetune.constants.visibleHomeSections
+import moe.rukamori.archivetune.home.homeSectionEntries
+import moe.rukamori.archivetune.home.reservedHomeSectionTitles
+import moe.rukamori.archivetune.utils.rememberPreference
 import moe.rukamori.archivetune.home.HomeAction
 import moe.rukamori.archivetune.home.HomeEvent
 import moe.rukamori.archivetune.home.HomeScreenState
@@ -134,7 +142,8 @@ fun HomeScreen(
         snapshotFlow {
             val layoutInfo = lazyListState.layoutInfo
             val lastVisibleIndex = layoutInfo.visibleItemsInfo.lastOrNull()?.index
-            lastVisibleIndex != null && lastVisibleIndex >= layoutInfo.totalItemsCount - 3
+            layoutInfo.totalItemsCount == 0 ||
+                (lastVisibleIndex != null && lastVisibleIndex >= layoutInfo.totalItemsCount - 3)
         }.collect { shouldLoadMore ->
             if (shouldLoadMore) {
                 viewModel.onAction(HomeAction.LoadMore(continuation))
@@ -295,6 +304,16 @@ private fun HomeContent(
         uiState
             .takeIf { it.quickPicksMode == QuickPicks.QUICK_PICKS }
             ?.remoteQuickPicks
+    val context = LocalContext.current
+    val (sectionOrder) = rememberPreference(HomeSectionOrderKey, "")
+    val (hiddenSections) = rememberPreference(HomeSectionHiddenKey, emptySet<String>())
+    val entries = homeSectionEntries(
+        uiState,
+        stringResource(R.string.quick_picks),
+        reservedHomeSectionTitles(context::getString),
+    )
+    val entriesByKey = entries.associateBy { it.key }
+    val visibleKeys = visibleHomeSections(sectionOrder, hiddenSections, entries.map { it.key })
     val tonalStart = MaterialTheme.colorScheme.primaryContainer
     val tonalMiddle = MaterialTheme.colorScheme.secondaryContainer
     Box(modifier = modifier.fillMaxSize()) {
@@ -358,7 +377,9 @@ private fun HomeContent(
                         }
                     }
 
-                    if (remoteQuickPicks?.items?.isNotEmpty() == true) {
+                    visibleKeys.forEach { key ->
+                    val entry = entriesByKey.getValue(key)
+                    if (key == HomeSectionKeys.QUICK_PICKS && remoteQuickPicks?.items?.isNotEmpty() == true) {
                         item(
                             key = "home_remote_quick_picks_header",
                             contentType = "section_header",
@@ -385,7 +406,7 @@ private fun HomeContent(
                             )
                         }
                     } else if (
-                        uiState.quickPicksMode == QuickPicks.LAST_LISTEN &&
+                        key == HomeSectionKeys.QUICK_PICKS && uiState.quickPicksMode == QuickPicks.LAST_LISTEN &&
                             uiState.quickPicks.isNotEmpty()
                     ) {
                         item(
@@ -415,7 +436,7 @@ private fun HomeContent(
                         }
                     }
 
-                    if (uiState.speedDialItems.isNotEmpty()) {
+                    if (key == HomeSectionKeys.SPEED_DIAL) {
                         sectionSpacer("speed_dial")
                         item(
                             key = "home_speed_dial_header",
@@ -444,7 +465,7 @@ private fun HomeContent(
                         }
                     }
 
-                    if (uiState.keepListening.isNotEmpty()) {
+                    if (key == HomeSectionKeys.KEEP_LISTENING) {
                         sectionSpacer("keep_listening")
                         item(
                             key = "home_keep_listening_header",
@@ -473,7 +494,7 @@ private fun HomeContent(
                         }
                     }
 
-                    if (uiState.accountPlaylists.isNotEmpty()) {
+                    if (key == HomeSectionKeys.ACCOUNT_PLAYLISTS) {
                         sectionSpacer("account_playlists")
                         item(
                             key = "home_account_playlists",
@@ -499,7 +520,7 @@ private fun HomeContent(
                         }
                     }
 
-                    if (uiState.forgottenFavorites.isNotEmpty()) {
+                    if (key == HomeSectionKeys.FORGOTTEN_FAVORITES) {
                         sectionSpacer("forgotten_favorites")
                         item(
                             key = "home_forgotten_favorites_header",
@@ -530,7 +551,7 @@ private fun HomeContent(
                         }
                     }
 
-                    uiState.similarRecommendations.forEach { recommendation ->
+                    if (key == HomeSectionKeys.SIMILAR_RECOMMENDATIONS) uiState.similarRecommendations.forEach { recommendation ->
                         sectionSpacer("similar_${recommendation.title.id}")
                         item(
                             key = "home_similar_header_${recommendation.title.id}",
@@ -560,8 +581,8 @@ private fun HomeContent(
                         }
                     }
 
-                    uiState.homePage?.sections.orEmpty().forEachIndexed { index, section ->
-                        val sectionKey = "${section.endpoint?.browseId ?: section.title}_$index"
+                    entry.remoteSection?.let { section ->
+                        val sectionKey = entry.key
                         sectionSpacer("remote_$sectionKey")
                         item(
                             key = "home_remote_header_$sectionKey",
@@ -590,6 +611,8 @@ private fun HomeContent(
                                 modifier = Modifier.animateItem(),
                             )
                         }
+                    }
+
                     }
 
                     if (uiState.isLoadingMore) {

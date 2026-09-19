@@ -12,6 +12,8 @@ import androidx.media3.common.PlaybackException
 import io.ktor.client.plugins.ClientRequestException
 import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import moe.rukamori.archivetune.constants.AudioQuality
@@ -632,6 +634,73 @@ object YTPlayerUtils {
         val streamExpiresInSeconds: Int,
         val authFingerprint: String,
     )
+
+    internal suspend fun findPremiumPlaybackUpgrade(
+        videoId: String,
+        playlistId: String?,
+        authState: PlaybackAuthState,
+        minimumBitrate: Int,
+        fallbackDurationSeconds: Int?,
+    ): PlaybackData? {
+        if (!authState.hasLoginCookie) return null
+        // WEB_REMIX is the only client that exposes the premium (>160 kbps) itags (e.g. 141 AAC,
+        // 774 Opus), but those formats are ciphered. When web PoToken playback is enabled they are
+        // unusable without a WEB GVS PoToken: shouldSkipCipheredWebCandidate() would drop every one
+        // of them and this method would silently return null, leaving the caller on the standard
+        // ~128-160 kbps stream. Mint the token up front so the candidates survive the gate below and
+        // the deciphered URL carries a valid token instead of being rejected by googlevideo.
+        val webAuthState =
+            if (authState.webClientPoTokenEnabled) {
+                runCatching { ensureWebPoTokensForPlayback(videoId, authState) }
+                    .getOrDefault(authState)
+            } else {
+                authState
+            }
+        val response =
+            YouTube.player(
+                videoId = videoId,
+                playlistId = playlistId,
+                client = WEB_REMIX,
+                signatureTimestamp = getSignatureTimestampOrNull(videoId),
+                // Cookies authenticate the account; dataSyncId is optional delegation/token context.
+                setLogin = true,
+                authState = webAuthState,
+            ).getOrThrow()
+        if (response.playabilityStatus.status != "OK") return null
+        if (response.videoDetails?.videoId?.let { it != videoId } == true) return null
+        val expectedDurationMs =
+            listOfNotNull(fallbackDurationSeconds?.toLong(), response.videoDetails?.lengthSeconds?.toLongOrNull())
+                .filter { it in 1L..(Long.MAX_VALUE / 1000L) }
+                .maxOrNull()
+                ?.times(1000L)
+        for (candidate in selectAudioFormatCandidates(response, AudioQuality.HIGHEST, networkMetered = false)) {
+            // Compare like-for-like against the incumbent stream's bitrate. The minimumBitrate passed
+            // in is a peak value, so take the candidate's peak (falling back to average) rather than
+            // its average alone; otherwise a genuinely higher-quality format whose *average* dips just
+            // under the incumbent's *peak* would be wrongly rejected.
+            val candidateBitrate = maxOf(candidate.bitrate, candidate.averageBitrate ?: 0)
+            if (candidateBitrate <= minimumBitrate) continue
+            if (expectedDurationMs != null && isLikelyPreview(candidate, expectedDurationMs)) continue
+            if (shouldSkipCipheredWebCandidate(WEB_REMIX, candidate, videoId, webAuthState)) continue
+            val result = findUrl(candidate, videoId, WEB_REMIX, webAuthState)
+            val failure = result.exceptionOrNull()
+            if (failure is CancellationException) throw failure
+            val url = result.getOrNull() ?: continue
+            currentCoroutineContext().ensureActive()
+            if (url.toHttpUrlOrNull() == null) continue
+            if (isExpiredOrNearExpiredStreamUrl(url)) continue
+            return PlaybackData(
+                audioConfig = response.playerConfig?.audioConfig,
+                videoDetails = response.videoDetails,
+                playbackTracking = response.playbackTracking,
+                format = candidate,
+                streamUrl = url,
+                streamExpiresInSeconds = resolveExpireSeconds(response.streamingData?.expiresInSeconds, url),
+                authFingerprint = authState.streamCacheFingerprint,
+            )
+        }
+        return null
+    }
 
     /**
      * Custom player response intended to use for playback.
@@ -1427,14 +1496,14 @@ object YTPlayerUtils {
             }
 
         val preferHigher =
-            compareByDescending<PlayerResponse.StreamingData.Format> { it.url != null }
-                .thenByDescending { it.bitrate }
+            compareByDescending<PlayerResponse.StreamingData.Format> { it.bitrate }
+                .thenByDescending { it.url != null }
                 .thenByDescending { codecRank(extractCodec(it.mimeType)) }
                 .thenByDescending { it.audioSampleRate ?: 0 }
 
         val preferLowerAboveTarget =
-            compareByDescending<PlayerResponse.StreamingData.Format> { it.url != null }
-                .thenBy { it.bitrate }
+            compareBy<PlayerResponse.StreamingData.Format> { it.bitrate }
+                .thenByDescending { it.url != null }
                 .thenByDescending { codecRank(extractCodec(it.mimeType)) }
                 .thenByDescending { it.audioSampleRate ?: 0 }
 

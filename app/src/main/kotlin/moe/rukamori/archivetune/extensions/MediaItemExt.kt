@@ -69,6 +69,7 @@ fun Song.toMediaItem() =
                 )
                 .setAlbumTitle(song.albumName)
                 .setIsPlayable(true)
+                .setIsBrowsable(false)
                 .setMediaType(if (song.isPodcast) MEDIA_TYPE_PODCAST_EPISODE else MEDIA_TYPE_MUSIC)
                 .setExtras(
                     Bundle().apply {
@@ -100,6 +101,7 @@ fun SongItem.toMediaItem() =
                     },
                 ).setAlbumTitle(album?.name)
                 .setIsPlayable(true)
+                .setIsBrowsable(false)
                 .setMediaType(MEDIA_TYPE_MUSIC)
                 .setExtras(
                     Bundle().apply {
@@ -133,6 +135,7 @@ fun MediaMetadata.toMediaItem() =
                     },
                 ).setAlbumTitle(album?.title)
                 .setIsPlayable(true)
+                .setIsBrowsable(false)
                 .setMediaType(if (isPodcast) MEDIA_TYPE_PODCAST_EPISODE else MEDIA_TYPE_MUSIC)
                 .setExtras(
                     Bundle().apply {

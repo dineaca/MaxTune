@@ -5,12 +5,14 @@
  * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
-@file:OptIn(ExperimentalMaterial3Api::class)
+@file:OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 
 package moe.rukamori.archivetune.ui.screens.settings
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -64,6 +66,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import android.net.Uri
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.aspectRatio
@@ -81,14 +84,20 @@ import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.constants.AutoBrowseEntry
 import moe.rukamori.archivetune.constants.AutoCustomFolder
+import moe.rukamori.archivetune.constants.AutoHomeChildHiddenKey
+import moe.rukamori.archivetune.constants.AutoHomeChildOrderKey
 import moe.rukamori.archivetune.constants.AutoTopLevelEntry
 import moe.rukamori.archivetune.constants.deserializeAutoBrowseOrder
 import moe.rukamori.archivetune.constants.deserializeAutoBrowseStringOrder
+import moe.rukamori.archivetune.constants.deserializeAutoHomeChildOrder
+import moe.rukamori.archivetune.constants.orderedAutoHomeChildKeys
+import moe.rukamori.archivetune.constants.serializeAutoHomeChildOrder
 import moe.rukamori.archivetune.playback.AutoArtworkRepository
 import moe.rukamori.archivetune.ui.component.IconButton
 import moe.rukamori.archivetune.ui.utils.backToMain
 import moe.rukamori.archivetune.utils.rememberPreference
 import moe.rukamori.archivetune.viewmodels.AutoFoldersViewModel
+import moe.rukamori.archivetune.viewmodels.AutoPlaceableItem
 import moe.rukamori.archivetune.viewmodels.HomeLayoutViewModel
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
@@ -193,6 +202,7 @@ private fun AndroidAutoLayoutList(
                     hidden = folder.hidden,
                     configurable = true,
                     onConfigure = { navController.navigate("settings/android_auto/folders/$folderId") },
+                    onRowClick = { navController.navigate("settings/android_auto/folders/$folderId") },
                     // Home is the browse entry point, so it cannot be hidden either.
                     showVisibilityToggle = !folder.isHome,
                     onVisibilityChange = { visible -> foldersViewModel.setFolderHidden(folderId, !visible) },
@@ -230,6 +240,101 @@ private fun AndroidAutoLayoutList(
             showAddFolder = false
         },
     )
+}
+
+/**
+ * Full-screen editor for the contents of a Home/Library shelf ("Similar to…", "From your library",
+ * …). Mirrors the folder editor: a shelf's sub-folders/playlists can be reordered and toggled here,
+ * and any child that itself contains more drills down into the same screen. Overrides persist in
+ * [AutoHomeChildHiddenKey]/[AutoHomeChildOrderKey] and are applied by the car browse tree.
+ */
+@Composable
+fun AutoHomeShelfEditor(
+    navController: NavController,
+    shelfKey: String,
+    viewModel: AutoFoldersViewModel = hiltViewModel(),
+) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    val root = state.available.firstOrNull { it.key == shelfKey }
+    // Drill-down happens in-screen: the path is the chain of keys from the shelf to the open node.
+    var path by remember(shelfKey) { mutableStateOf(listOf(shelfKey)) }
+    val current: AutoPlaceableItem? =
+        remember(root, path) {
+            var node = root
+            for (segment in path.drop(1)) {
+                node = node?.children?.firstOrNull { it.key == segment }
+            }
+            node
+        }
+    val currentKey = path.last()
+
+    val (hidden, setHidden) = rememberPreference(AutoHomeChildHiddenKey, emptySet<String>())
+    val (orderRaw, setOrderRaw) = rememberPreference(AutoHomeChildOrderKey, "")
+    val orderMap = remember(orderRaw) { deserializeAutoHomeChildOrder(orderRaw) }
+
+    val children = current?.children.orEmpty()
+    val childByKey = remember(children) { children.associateBy { it.key } }
+    val orderedKeys =
+        remember(orderMap, children, currentKey) {
+            orderedAutoHomeChildKeys(orderMap[currentKey].orEmpty(), children.map { it.key })
+        }
+
+    val listState = rememberLazyListState()
+    val reorderState =
+        rememberReorderableLazyListState(listState) { from, to ->
+            val fromIndex = orderedKeys.indexOfFirst { "child:$it" == from.key }
+            val toIndex = orderedKeys.indexOfFirst { "child:$it" == to.key }
+            if (fromIndex >= 0 && toIndex >= 0) {
+                val reordered = orderedKeys.toMutableList().apply { add(toIndex, removeAt(fromIndex)) }
+                setOrderRaw(serializeAutoHomeChildOrder(orderMap + (currentKey to reordered)))
+            }
+        }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(current?.title ?: shelfKey) },
+                navigationIcon = {
+                    IconButton(
+                        onClick = { if (path.size > 1) path = path.dropLast(1) else navController.navigateUp() },
+                        onLongClick = navController::backToMain,
+                    ) {
+                        Icon(painterResource(R.drawable.arrow_back), contentDescription = null)
+                    }
+                },
+            )
+        },
+        contentWindowInsets = LocalPlayerAwareWindowInsets.current,
+    ) { padding ->
+        LazyColumn(
+            state = listState,
+            modifier = Modifier.fillMaxSize().padding(padding),
+            contentPadding = PaddingValues(16.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            item(key = "__hint__") { ReorderHint(R.string.android_auto_reorder_hint) }
+            items(orderedKeys, key = { "child:$it" }) { childKey ->
+                val child = childByKey[childKey] ?: return@items
+                val hasChildren = child.children.isNotEmpty()
+                ReorderableItem(reorderState, key = "child:$childKey") {
+                    ReorderRow(
+                        key = childKey,
+                        title = child.title,
+                        iconRes = child.iconRes,
+                        thumbnailUrl = child.thumbnailUrl,
+                        hidden = childKey in hidden,
+                        configurable = hasChildren,
+                        onConfigure = { if (hasChildren) path = path + childKey },
+                        onRowClick = if (hasChildren) ({ path = path + childKey }) else null,
+                        onVisibilityChange = { visible ->
+                            setHidden(if (visible) hidden - childKey else hidden + childKey)
+                        },
+                        dragModifier = Modifier.draggableHandle(),
+                    )
+                }
+            }
+        }
+    }
 }
 
 @Composable
@@ -430,6 +535,11 @@ internal fun ReorderRow(
     showDragHandle: Boolean = true,
     /** Makes the whole row open what [onConfigure] opens, instead of only the chevron. */
     onRowClick: (() -> Unit)? = null,
+    /**
+     * "Move to…" action offered in the row's long-press menu. When set (or when [tile] provides a
+     * Settings entry), a long-press opens a dropdown instead of a dedicated trailing button.
+     */
+    onMoveTo: (() -> Unit)? = null,
     /** Null hides the tile/row control for rows where the display style is not configurable. */
     tile: Boolean? = null,
     artworkKey: String = key,
@@ -439,7 +549,10 @@ internal fun ReorderRow(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var showDisplaySettings by remember { mutableStateOf(false) }
+    var showRowMenu by remember { mutableStateOf(false) }
     var styleMenuExpanded by remember { mutableStateOf(false) }
+    // A long-press has something to offer when the row can be moved or has display settings.
+    val hasRowMenu = onMoveTo != null || tile != null
     var previewTile by remember(key) { mutableStateOf(tile == true) }
     var artwork by remember(artworkKey) { mutableStateOf<Uri?>(null) }
     var artworkLoading by remember(artworkKey) { mutableStateOf(false) }
@@ -447,7 +560,16 @@ internal fun ReorderRow(
         if (uri != null) {
             artworkLoading = true
             scope.launch {
-                artwork = withContext(Dispatchers.IO) { AutoArtworkRepository.importArtwork(context, artworkKey, uri) }
+                val imported = withContext(Dispatchers.IO) { AutoArtworkRepository.importArtwork(context, artworkKey, uri) }
+                if (imported != null) {
+                    artwork = imported
+                } else {
+                    Toast.makeText(
+                        context,
+                        context.getString(R.string.android_auto_artwork_decode_failed),
+                        Toast.LENGTH_LONG,
+                    ).show()
+                }
                 artworkLoading = false
             }
         }
@@ -464,26 +586,23 @@ internal fun ReorderRow(
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(12.dp))
                 .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                .then(if (onRowClick != null) Modifier.clickable(onClick = onRowClick) else Modifier),
+                    .then(if (onRowClick != null) Modifier else Modifier),
     ) {
         Row(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    // Room on the right for the tile control pinned to the corner, so the name is
-                    // never squeezed into the sliver of width that caused character-by-character
-                    // wrapping.
-                    .padding(start = 12.dp, end = if (tile != null) 48.dp else 12.dp)
+                    .padding(horizontal = 12.dp)
                     .padding(vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            if (showDragHandle) {
-                Icon(
-                    painter = painterResource(R.drawable.drag_handle),
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = dragModifier.size(24.dp),
+            // The enable/disable switch leads the row at the far left; the drag handle trails it at
+            // the far right (the two swapped places).
+            if (showVisibilityToggle) {
+                Switch(
+                    checked = !hidden,
+                    onCheckedChange = onVisibilityChange,
                 )
             }
             if (iconRes != null) {
@@ -505,57 +624,105 @@ internal fun ReorderRow(
                             .background(MaterialTheme.colorScheme.surfaceVariant),
                 )
             }
-            Text(
-                text = title,
-                style = MaterialTheme.typography.bodyLarge,
-                // Long names such as "Featured playlists for you" wrap onto further lines and the
-                // row grows to fit. The reserved space on the right is what keeps the wrap at word
-                // boundaries — without it the text is squeezed to a sliver and breaks per character.
-                color =
-                    if (hidden) {
-                        MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
-                    } else {
-                        MaterialTheme.colorScheme.onSurface
-                    },
-                modifier = Modifier.weight(1f),
-            )
-            if (configurable) {
-                // A chevron, not a list glyph: the tile/menu toggle already uses list and grid
-                // icons, and reusing one of them here made "open this folder" look like a third
-                // display-style option.
-                IconButton(onClick = onConfigure, onLongClick = onConfigure) {
-                    Icon(
-                        painter = painterResource(R.drawable.navigate_next),
-                        contentDescription = stringResource(R.string.android_auto_configure_folder),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+            // Name and its chevron are grouped so the "open this folder" arrow sits immediately after
+            // the label ("Home >"), while this group takes the row's flexible width so the trailing
+            // controls stay pinned to the right.
+            Row(
+                modifier = Modifier
+                    .weight(1f)
+                    // Tap opens the folder (when the row navigates); long-press opens the row menu
+                    // ("Move to…", "Settings"), replacing the old dedicated trailing arrow.
+                    .then(
+                        if (onRowClick != null || hasRowMenu) {
+                            Modifier.combinedClickable(
+                                onClick = { onRowClick?.invoke() },
+                                onLongClick = if (hasRowMenu) {
+                                    { showRowMenu = true }
+                                } else {
+                                    null
+                                },
+                            )
+                        } else {
+                            Modifier
+                        },
+                    ),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.bodyLarge,
+                    // Long names such as "Featured playlists for you" wrap onto further lines and the
+                    // row grows to fit; fill = false keeps the chevron hugging the end of the label.
+                    color =
+                        if (hidden) {
+                            MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                        } else {
+                            MaterialTheme.colorScheme.onSurface
+                        },
+                    modifier = Modifier.weight(1f, fill = false),
+                )
+                if (configurable) {
+                    // A chevron, not a list glyph: the tile/menu toggle already uses list and grid
+                    // icons, and reusing one of them here made "open this folder" look like a third
+                    // display-style option.
+                    Box(
+                        modifier = Modifier
+                            .clickable(onClick = onConfigure)
+                            .padding(4.dp),
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.navigate_next),
+                            contentDescription = stringResource(R.string.android_auto_configure_folder),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(28.dp),
+                        )
+                    }
                 }
             }
             trailing?.invoke()
-            if (showVisibilityToggle) {
-                Switch(
-                    checked = !hidden,
-                    onCheckedChange = onVisibilityChange,
+            if (showDragHandle) {
+                Icon(
+                    painter = painterResource(R.drawable.drag_handle),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = dragModifier.size(24.dp),
                 )
             }
         }
 
-        if (tile != null) {
-            IconButton(
-                onClick = { showDisplaySettings = true },
-                onLongClick = { showDisplaySettings = true },
-                modifier = Modifier.align(Alignment.TopEnd),
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.settings),
-                    contentDescription =
-                        stringResource(
-                            R.string.android_auto_display_settings,
-                        ),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        // Long-press menu, styled like the app's other row dropdowns, exposing the same actions the
+        // row already offers: moving the entry, and its display settings.
+        DropdownMenu(
+            expanded = showRowMenu,
+            onDismissRequest = { showRowMenu = false },
+        ) {
+            if (onMoveTo != null) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.android_auto_move_to)) },
+                    leadingIcon = {
+                        Icon(painterResource(R.drawable.arrow_forward), contentDescription = null)
+                    },
+                    onClick = {
+                        showRowMenu = false
+                        onMoveTo()
+                    },
+                )
+            }
+            if (tile != null) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.settings)) },
+                    leadingIcon = {
+                        Icon(painterResource(R.drawable.settings), contentDescription = null)
+                    },
+                    onClick = {
+                        showRowMenu = false
+                        showDisplaySettings = true
+                    },
                 )
             }
         }
+
     }
     if (showDisplaySettings && tile != null) {
         Dialog(
@@ -636,6 +803,11 @@ internal fun ReorderRow(
                     ) {
                         Text(stringResource(R.string.android_auto_choose_artwork))
                     }
+                    Text(
+                        text = stringResource(R.string.android_auto_artwork_format_hint),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                     if (artwork != null) {
                         TextButton(
                             enabled = !artworkLoading,

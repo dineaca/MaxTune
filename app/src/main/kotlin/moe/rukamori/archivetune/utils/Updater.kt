@@ -339,7 +339,7 @@ object Updater {
             client.get("https://api.github.com/repos/$releaseOwner/$releaseRepo/releases?per_page=$perPage") {
                 headers {
                     append("Accept", "application/vnd.github+json")
-                    append("User-Agent", "ArchiveTune")
+                        append("User-Agent", "MaxTune")
                     if (!cachedEtag.isNullOrBlank()) {
                         append("If-None-Match", cachedEtag)
                     }
@@ -553,7 +553,7 @@ object Updater {
             client.get(artifactWorkflowRunsUrl) {
                 headers {
                     append("Accept", "application/vnd.github+json")
-                    append("User-Agent", "ArchiveTune")
+                        append("User-Agent", "MaxTune")
                 }
             }
         val responseBody = response.bodyAsText()

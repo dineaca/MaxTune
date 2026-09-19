@@ -354,6 +354,20 @@ class MusicService :
     private lateinit var audioManager: AudioManager
     private var audioFocusRequest: AudioFocusRequest? = null
     private var lastAudioFocusState = AudioManager.AUDIOFOCUS_NONE
+    private var audioFocusRequestPending = false
+    private var androidAutoDisconnectGeneration = 0L
+    private var androidAutoProjectionConnected = false
+    private lateinit var carConnection: androidx.car.app.connection.CarConnection
+    private val carConnectionObserver = androidx.lifecycle.Observer<Int> { type ->
+        val wasConnected = androidAutoProjectionConnected
+        androidAutoProjectionConnected = type == androidx.car.app.connection.CarConnection.CONNECTION_TYPE_PROJECTION
+        if (!wasConnected && androidAutoProjectionConnected) {
+            refreshAudioFocusForActivePlayback()
+        }
+        if (wasConnected && type == androidx.car.app.connection.CarConnection.CONNECTION_TYPE_NOT_CONNECTED) {
+            handleAndroidAutoDisconnected()
+        }
+    }
     private var wasPlayingBeforeAudioFocusLoss = false
     private var audioFocusLevel = AUDIO_FOCUS_BEHAVIOR_DEFAULT
     private var resumeAfterCallEnabled = true
@@ -706,7 +720,7 @@ class MusicService :
         if (lastPrompt?.first == mediaId && now - lastPrompt.second < 10000L) return
         lastLoginRecoveryPrompt = mediaId to now
 
-        val deepLink = Uri.parse("archivetune://login?url=${Uri.encode(targetUrl)}")
+        val deepLink = Uri.parse("maxtune://login?url=${Uri.encode(targetUrl)}")
         val intent =
             Intent(Intent.ACTION_VIEW, deepLink, this, MainActivity::class.java).apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -1314,7 +1328,9 @@ class MusicService :
             toggleStartRadio = ::toggleStartRadio
             toggleInfiniteQueue = ::toggleInfiniteQueue
             toggleLibrary = ::toggleLibrary
-            onAndroidAutoDisconnected = ::handleAndroidAutoDisconnected
+            onAndroidAutoDisconnected = {
+                if (!androidAutoProjectionConnected) handleAndroidAutoDisconnected()
+            }
             onAutoQueueStarted = ::applyAutoQueueContext
         }
         mediaSession =
@@ -1336,6 +1352,8 @@ class MusicService :
             ),
         )
         addSession(mediaSession)
+        carConnection = androidx.car.app.connection.CarConnection(this)
+        carConnection.type.observeForever(carConnectionObserver)
 
         updateNotification()
         player.repeatMode = REPEAT_MODE_OFF
@@ -1519,6 +1537,13 @@ class MusicService :
                 preferences[AutoPlaybackButtonsOrderKey] to
                     (preferences[AutoPlaybackButtonsHiddenKey] ?: emptySet())
             }
+            .distinctUntilChanged()
+            .collectLatest(scope) {
+                updateNotification()
+            }
+
+        dataStore.data
+            .map { it[AutoLoadMoreKey] ?: true }
             .distinctUntilChanged()
             .collectLatest(scope) {
                 updateNotification()
@@ -2487,6 +2512,7 @@ class MusicService :
         audioOutputResolver.refresh()
         cancelCrossfade(resetVolume = true, resetPauseAtEnd = true)
         player.setAudioAttributes(playbackAudioAttributes(), false)
+        refreshAudioFocusForActivePlayback()
         audioRouteRecoveryJob?.cancel()
         audioRouteRecoveryJob =
             scope.launch {
@@ -2498,9 +2524,27 @@ class MusicService :
     private suspend fun recoverAudioRouteAfterDeviceChange() {
         if (!::player.isInitialized) return
 
-        rebindAudioEffectsAfterRouteChange()
+        val recoveryGeneration = androidAutoDisconnectGeneration
 
-        if (!shouldRebuildPlaybackForAudioRouteChange()) return
+        rebindAudioEffectsAfterRouteChange()
+        if (recoveryGeneration != androidAutoDisconnectGeneration) return
+
+        val shouldResumePlayback =
+            player.playWhenReady ||
+                wasPlayingBeforeAudioFocusLoss ||
+                audioFocusRequestPending
+        if (!shouldRebuildPlaybackForAudioRouteChange()) {
+            if (shouldResumePlayback) {
+                if (requestAudioFocus()) {
+                    player.play()
+                    wasPlayingBeforeAudioFocusLoss = false
+                } else {
+                    wasPlayingBeforeAudioFocusLoss = true
+                    pausePreservingPlaybackResume()
+                }
+            }
+            return
+        }
 
         val now = android.os.SystemClock.elapsedRealtime()
         if (now - lastAudioRouteRecoveryRealtimeMs < AUDIO_ROUTE_RECOVERY_MIN_INTERVAL_MS) return
@@ -2508,7 +2552,6 @@ class MusicService :
 
         val mediaItemIndex = player.currentMediaItemIndex.takeIf { it != C.INDEX_UNSET } ?: return
         val playbackPosition = player.currentPosition.coerceAtLeast(0L)
-        val shouldResumePlayback = player.playWhenReady
 
         Timber.tag("MusicService").i(
             "Recovering audio route after output change at index=$mediaItemIndex position=$playbackPosition resume=$shouldResumePlayback",
@@ -2516,7 +2559,7 @@ class MusicService :
 
         if (shouldResumePlayback && !requestAudioFocus()) {
             wasPlayingBeforeAudioFocusLoss = true
-            player.playWhenReady = false
+            pausePreservingPlaybackResume()
             return
         }
 
@@ -2525,13 +2568,20 @@ class MusicService :
         player.seekTo(mediaItemIndex, playbackPosition)
         delay(AUDIO_ROUTE_RECOVERY_RESUME_DELAY_MS)
 
+        if (recoveryGeneration != androidAutoDisconnectGeneration) return
+
         if (
             shouldResumePlayback &&
             player.currentMediaItem != null &&
-            player.playbackState != Player.STATE_ENDED &&
-            requestAudioFocus()
+            player.playbackState != Player.STATE_ENDED
         ) {
-            player.playWhenReady = true
+            if (requestAudioFocus()) {
+                player.playWhenReady = true
+                wasPlayingBeforeAudioFocusLoss = false
+            } else {
+                wasPlayingBeforeAudioFocusLoss = true
+                pausePreservingPlaybackResume()
+            }
         }
     }
 
@@ -3416,7 +3466,8 @@ class MusicService :
 
     private fun pauseForAudioFocusLoss(resumeWhenFocusReturns: Boolean) {
         audioFocusVolumeFactor.value = 1f
-        wasPlayingBeforeAudioFocusLoss = resumeWhenFocusReturns && player.playWhenReady
+        wasPlayingBeforeAudioFocusLoss =
+            resumeWhenFocusReturns && (player.playWhenReady || wasPlayingBeforeAudioFocusLoss)
         pausePreservingPlaybackResume()
     }
 
@@ -3434,6 +3485,9 @@ class MusicService :
         resumeAfterPhoneCall = false
         callResumeJob?.cancel()
         callResumeJob = null
+        if (audioFocusRequestPending) {
+            abandonAudioFocus()
+        }
     }
 
     private fun pauseForPhoneCall() {
@@ -3453,18 +3507,40 @@ class MusicService :
         }
     }
 
+    private fun refreshAudioFocusForActivePlayback() {
+        if (!::player.isInitialized || !player.playWhenReady) return
+        // A grant on the previous route may not have opened Android Auto's media channel.
+        // Leave transient losses and delayed requests alone so we do not steal focus.
+        if (!hasAudioFocus || lastAudioFocusState != AudioManager.AUDIOFOCUS_GAIN) return
+        abandonAudioFocus()
+        ensureAudioFocusForActivePlayback()
+    }
+
     private fun ensureAudioFocusForActivePlayback(): Boolean {
         if (!player.playWhenReady) return true
         if (audioFocusLevel >= AudioFocusBehavior.LEVEL_1.ordinal && isInPhoneCall()) {
             pauseForPhoneCall()
             return false
         }
+        ensureStartedAsForeground()
         if (requestAudioFocus()) return true
         pauseForAudioFocusLoss(resumeWhenFocusReturns = true)
         return false
     }
 
     private fun handleAudioFocusChange(focusChange: Int) {
+        // The system invokes this from its own callback, so an exception escaping here would take
+        // the process down with a stack trace that never names audio focus. It is archived under
+        // the AudioFocus tag instead, and the focus state is left for the next transition to fix.
+        try {
+            dispatchAudioFocusChange(focusChange)
+        } catch (error: Exception) {
+            Timber.tag(AUDIO_FOCUS_TAG).e(error, "Audio focus change %d failed", focusChange)
+        }
+    }
+
+    private fun dispatchAudioFocusChange(focusChange: Int) {
+        audioFocusRequestPending = false
         when (focusChange) {
             AudioManager.AUDIOFOCUS_GAIN -> {
                 keepingPlaybackWithoutAudioFocus = false
@@ -3553,26 +3629,59 @@ class MusicService :
             }
             return true
         }
+        if (audioFocusRequestPending) return false
 
-        audioFocusRequest?.let { request ->
-            val result = audioManager.requestAudioFocus(request)
-            hasAudioFocus = result == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
-            if (hasAudioFocus) {
-                restoreAudioFocusVolume()
-            }
-            return hasAudioFocus
+        val request = audioFocusRequest
+        if (request == null) {
+            // Playback cannot legally start without a focus request, so a missing one is a defect
+            // here rather than another app holding focus.
+            Timber.tag(AUDIO_FOCUS_TAG).e("Audio focus requested before the focus request was built")
+            return false
         }
-        return false
+
+        ensureStartedAsForeground()
+        val result =
+            try {
+                audioManager.requestAudioFocus(request)
+            } catch (error: Exception) {
+                Timber.tag(AUDIO_FOCUS_TAG).e(error, "Requesting audio focus failed")
+                hasAudioFocus = false
+                audioFocusRequestPending = false
+                return false
+            }
+        if (result == AudioManager.AUDIOFOCUS_REQUEST_DELAYED) {
+            hasAudioFocus = false
+            audioFocusRequestPending = true
+            Timber.tag(AUDIO_FOCUS_TAG).i("Audio focus request delayed")
+            return false
+        }
+        audioFocusRequestPending = false
+        hasAudioFocus = result == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
+        if (hasAudioFocus) {
+            restoreAudioFocusVolume()
+        } else {
+            // A denied request is why playback pauses or never starts, and nothing else reports it.
+            Timber.tag(AUDIO_FOCUS_TAG).e("Audio focus request denied (result %d)", result)
+        }
+        return hasAudioFocus
     }
 
     private fun abandonAudioFocus() {
         keepingPlaybackWithoutAudioFocus = false
-        if (hasAudioFocus) {
-            audioFocusRequest?.let { request ->
-                audioManager.abandonAudioFocusRequest(request)
+        audioFocusRequest?.let { request ->
+            if (hasAudioFocus || audioFocusRequestPending || lastAudioFocusState != AudioManager.AUDIOFOCUS_NONE) {
+                try {
+                    audioManager.abandonAudioFocusRequest(request)
+                } catch (error: Exception) {
+                    Timber.tag(AUDIO_FOCUS_TAG).e(error, "Abandoning audio focus failed")
+                }
+                // Focus is dropped either way: leaving the flag set would stop the next request
+                // from ever reaching the system.
                 hasAudioFocus = false
+                audioFocusRequestPending = false
             }
         }
+        lastAudioFocusState = AudioManager.AUDIOFOCUS_NONE
     }
 
     fun hasAudioFocusForPlayback(): Boolean = hasAudioFocus
@@ -3593,6 +3702,7 @@ class MusicService :
                 val callback = object : TelephonyCallback(), TelephonyCallback.CallStateListener {
                     override fun onCallStateChanged(state: Int) {
                         phoneCallActive = state != TelephonyManager.CALL_STATE_IDLE
+                        updateNotification()
                     }
                 }
                 manager.registerTelephonyCallback(mainExecutor, callback)
@@ -3603,6 +3713,7 @@ class MusicService :
                     @Deprecated("Deprecated in Java")
                     override fun onCallStateChanged(state: Int, phoneNumber: String?) {
                         phoneCallActive = state != TelephonyManager.CALL_STATE_IDLE
+                        updateNotification()
                     }
                 }
                 @Suppress("DEPRECATION")
@@ -3780,8 +3891,10 @@ class MusicService :
 
                 if (!isAudioDevice) return
 
+                val generation = androidAutoDisconnectGeneration
                 scope.launch {
                     delay(1500)
+                    if (generation != androidAutoDisconnectGeneration) return@launch
                     handleBluetoothAutoStart()
                 }
             }
@@ -3789,6 +3902,12 @@ class MusicService :
 
     private fun handleBluetoothAutoStart() {
         if (isTogetherGuestSession()) return
+
+        if (!requestAudioFocus()) {
+            wasPlayingBeforeAudioFocusLoss = true
+            pausePreservingPlaybackResume()
+            return
+        }
 
         if (player.currentMediaItem != null &&
             player.playbackState != Player.STATE_IDLE &&
@@ -4155,10 +4274,15 @@ class MusicService :
 
     private fun handleAndroidAutoDisconnected() {
         if (!stopMusicOnAndroidAutoDisconnectEnabled) return
+        androidAutoDisconnectGeneration++
+        audioRouteRecoveryJob?.cancel()
         cancelPendingPlaybackResumes()
-        if (player.playWhenReady || player.isPlaying) {
-            player.pause()
-        }
+        wasAutoPausedByDeviceMute = false
+        unregisterMuteRecoveryObserver()
+        cancelCrossfade(resetVolume = true, resetPauseAtEnd = true)
+        player.playWhenReady = false
+        player.pause()
+        abandonAudioFocus()
     }
 
     fun refreshPlaybackNotification() {
@@ -4623,18 +4747,19 @@ class MusicService :
         if (isCurrentPlaybackItemLocal(metadata)) return
 
         scope.launch(SilentHandler) {
-            toggleInfiniteQueueMutex.withLock {
-                val latestMetadata = player.currentMetadata ?: return@withLock
-                if (isCurrentPlaybackItemLocal(latestMetadata)) return@withLock
+            val enabled: Boolean? = toggleInfiniteQueueMutex.withLock {
+                val latestMetadata = player.currentMetadata ?: return@withLock null
+                if (isCurrentPlaybackItemLocal(latestMetadata)) return@withLock null
 
-                var enabled = false
+                var nextValue = false
                 dataStore.edit { preferences ->
-                    enabled = !(preferences[AutoLoadMoreKey] ?: true)
-                    preferences[AutoLoadMoreKey] = enabled
+                    nextValue = !(preferences[AutoLoadMoreKey] ?: true)
+                    preferences[AutoLoadMoreKey] = nextValue
                 }
-                updateNotification()
-                if (enabled) onInfiniteQueueEnabled() else onInfiniteQueueDisabled()
+                nextValue
             }
+            updateNotification()
+            if (enabled == true) onInfiniteQueueEnabled() else if (enabled == false) onInfiniteQueueDisabled()
         }
     }
 
@@ -7443,7 +7568,7 @@ class MusicService :
                 Player.EVENT_PLAY_WHEN_READY_CHANGED,
             )
         ) {
-            if (player.playWhenReady && shouldKeepAudioEffectSessionOpen()) {
+            if (player.playWhenReady) {
                 ensureAudioFocusForActivePlayback()
             }
             updateWakeLock()
@@ -7907,107 +8032,69 @@ class MusicService :
     }
 
     private fun createResolvedUpstreamDataSourceFactory(
-        fullResource: Boolean = false,
         consumer: StreamResolutionConsumer = StreamResolutionConsumer.FOREGROUND,
     ): DataSource.Factory {
         val httpFactory = OkHttpDataSource.Factory(mediaOkHttpClient)
         val chunkedFactory = DataSource.Factory {
             ChunkedDataSource(httpFactory.createDataSource(), CHUNK_LENGTH)
         }
-        // Chunking exists so playback can start before the whole resource arrives. Background
-        // whole-song caching has nothing to start, so it asks for the resource in one request.
-        val upstreamFactory = if (fullResource) httpFactory else chunkedFactory
-        val mediaFactory = DefaultDataSource.Factory(this, upstreamFactory)
+        // Whole-song writers also need bounded ranges to avoid a throttled full-resource request.
+        val mediaFactory = DefaultDataSource.Factory(this, chunkedFactory)
         return ResolvingDataSource.Factory(mediaFactory) { dataSpec ->
             resolvePlaybackDataSpec(dataSpec, consumer)
         }
     }
 
     private fun createNextTrackCacheWriter(mediaId: String): NextTrackCacheWriter {
-        val downloadCacheFactory =
-            CacheDataSource
-                .Factory()
-                .setCache(downloadCache)
-                .setUpstreamDataSourceFactory(
-                    createResolvedUpstreamDataSourceFactory(
-                        fullResource = true,
-                        consumer = StreamResolutionConsumer.BACKGROUND,
-                    ),
-                ).setCacheWriteDataSinkFactory(null)
-                .setFlags(FLAG_IGNORE_CACHE_ON_ERROR)
         val playerCacheDataSource =
             CacheDataSource
                 .Factory()
                 .setCache(playerCache)
-                .setUpstreamDataSourceFactory(downloadCacheFactory)
-                .setFlags(FLAG_IGNORE_CACHE_ON_ERROR)
-                .createDataSource()
+                .setUpstreamDataSourceFactory(
+                    createResolvedUpstreamDataSourceFactory(
+                        consumer = StreamResolutionConsumer.BACKGROUND,
+                    ),
+                )
+                .setCacheWriteDataSinkFactory(
+                    androidx.media3.datasource.cache.CacheDataSink.Factory()
+                        .setCache(playerCache)
+                        .setFragmentSize(512 * 1024L),
+                )
+                // Wait for competing writers instead of reading uncached bytes past their locks.
+                .createDataSourceForDownloading()
         val dataSpec =
             DataSpec
                 .Builder()
                 .setUri(mediaId.toUri())
                 .setKey(mediaId)
+                // Publish prefixes while the rest downloads, before playback opens this item.
+                .setFlags(DataSpec.FLAG_ALLOW_CACHE_FRAGMENTATION)
                 .build()
         val writer = CacheWriter(playerCacheDataSource, dataSpec, null, null)
         return object : NextTrackCacheWriter {
-            override fun cache() = writer.cache()
+            override fun cache() {
+                try {
+                    writer.cache()
+                } catch (error: IOException) {
+                    val httpFailure = generateSequence<Throwable>(error) { it.cause }
+                        .filterIsInstance<HttpDataSource.InvalidResponseCodeException>()
+                        .firstOrNull()
+                    if (httpFailure != null && httpFailure.responseCode in listOf(401, 403, 410)) {
+                        // Retrying the same signed URL cannot recover an expired/rejected stream.
+                        // Remove only that URL's aliases, not a newer foreground resolution.
+                        resolveAudioStream.invalidateUrl(httpFailure.dataSpec.uri.toString())
+                    }
+                    throw error
+                }
+            }
 
             override fun cancel() = writer.cancel()
         }
     }
 
-    private suspend fun isNextTrackFullyCached(mediaId: String): Boolean {
-        val contentLength =
-            runCatching {
-                ContentMetadata.getContentLength(downloadCache.getContentMetadata(mediaId))
-            }.getOrNull()?.takeIf { it > 0L }
-                ?: runCatching {
-                    ContentMetadata.getContentLength(playerCache.getContentMetadata(mediaId))
-                }.getOrNull()?.takeIf { it > 0L }
-                ?: database.format(mediaId).first()?.contentLength?.takeIf { it > 0L }
-                ?: return false
-        return getContinuousCachedLength(mediaId, 0L, contentLength) >= contentLength
-    }
-
-    /**
-     * Length of the uninterrupted cached run starting at [position], across both caches.
-     *
-     * A song can be split between the download cache and the player cache, so neither one alone can
-     * answer whether the whole track is already on disk.
-     */
-    private fun getContinuousCachedLength(
-        mediaId: String,
-        position: Long,
-        requestedLength: Long,
-    ): Long {
-        val targetEnd = position.saturatingAdd(requestedLength)
-        var cursor = position
-        val spans =
-            (
-                runCatching { downloadCache.getCachedSpans(mediaId).toList() }.getOrNull().orEmpty() +
-                    runCatching { playerCache.getCachedSpans(mediaId).toList() }.getOrNull().orEmpty()
-            ).asSequence()
-                .filter { span -> span.position.saturatingAdd(span.length) > position }
-                .sortedBy { span -> span.position }
-                .toList()
-
-        for (span in spans) {
-            if (span.position > cursor) break
-            val spanEnd = span.position.saturatingAdd(span.length)
-            if (spanEnd > cursor) {
-                cursor = minOf(spanEnd, targetEnd)
-                if (cursor >= targetEnd) break
-            }
-        }
-
-        return (cursor - position).coerceAtLeast(0L)
-    }
-
-    private fun Long.saturatingAdd(value: Long): Long {
-        if (value <= 0L) return this
-        val result = this + value
-        return if (result < this) Long.MAX_VALUE else result
-    }
+    // Match playback routing: partial downloads are not a playback source, and may use another itag.
+    private suspend fun isNextTrackFullyCached(mediaId: String): Boolean =
+        downloadCache.isFullyCached(mediaId) || playerCache.isFullyCached(mediaId)
 
     private fun reconcileNextTrackCaching() {
         val coordinator = nextTrackCacheCoordinator ?: return
@@ -8018,28 +8105,31 @@ class MusicService :
                 !isLowDataModeActive() &&
                 !castConnectedForCaching
         val playbackMediaId = player.currentMediaItem?.mediaId
-        if (!cachingAllowed || !player.isPlaying || playbackMediaId == null) {
+        if (!cachingAllowed || !player.playWhenReady || playbackMediaId == null ||
+            (player.playbackState != Player.STATE_READY && player.playbackState != Player.STATE_BUFFERING)
+        ) {
             coordinator.cancel()
             return
         }
-        // Caching starts the moment the current song is playing. A head start bought nothing: the
-        // slow part is resolving the stream, and the coordinator already cancels itself whenever the
-        // song, queue or connection changes underneath it.
+        // Keep the target through transient buffering, but cancel on pause or policy changes.
 
         val currentIndex = player.currentMediaItemIndex
         val nextIndex = player.nextMediaItemIndex
         val currentMediaId =
             currentIndex.takeIf { it in 0 until player.mediaItemCount }
                 ?.let(player::getMediaItemAt)
-                ?.mediaId
+                ?.let { it.localConfiguration?.customCacheKey ?: it.mediaId }
         val nextItem =
             nextIndex.takeIf { it in 0 until player.mediaItemCount }
                 ?.let(player::getMediaItemAt)
         val nextUri = nextItem?.localConfiguration?.uri
+        val nextMediaId = nextItem?.let { it.localConfiguration?.customCacheKey ?: it.mediaId }
         val nextIsLocal =
             nextItem == null ||
                 nextItem.mediaId.isLocalMediaId() ||
-                nextUri?.shouldBypassPlayerCache() == true
+                nextUri == null ||
+                nextUri.shouldBypassYouTubeResolver() ||
+                nextMediaId in cacheBypassMediaIds
         val targetIndex =
             resolveNextTrackCacheIndex(
                 NextTrackCachePolicyInput(
@@ -8053,14 +8143,14 @@ class MusicService :
                     nextIndex = nextIndex,
                     mediaItemCount = player.mediaItemCount,
                     currentMediaId = currentMediaId,
-                    nextMediaId = nextItem?.mediaId,
+                    nextMediaId = nextMediaId,
                     nextIsLocal = nextIsLocal,
                 ),
             )
         coordinator.reconcile(
             targetIndex
                 ?.takeIf { it == nextIndex }
-                ?.let { nextItem?.mediaId },
+                ?.let { nextMediaId },
         )
     }
 
@@ -8855,6 +8945,9 @@ class MusicService :
     }
 
     override fun onDestroy() {
+        if (::carConnection.isInitialized) {
+            carConnection.type.removeObserver(carConnectionObserver)
+        }
         // The callback owns its own CoroutineScope; without this it leaks across service restarts.
         mediaLibrarySessionCallback.release()
         voiceSearchJob?.cancel()
@@ -9176,6 +9269,9 @@ class MusicService :
         const val AUDIO_ROUTE_RECOVERY_RESUME_DELAY_MS = 150L
         const val DEVICE_MUTE_PLAYBACK_NOTICE_INTERVAL_MS = 1_200L
         const val MIN_AUDIO_FOCUS_VOLUME_FACTOR = 0.2f
+
+        /** Tag used for audio focus failures; ErrorType.classify files it under PLAYBACK. */
+        const val AUDIO_FOCUS_TAG = "AudioFocus"
         const val MIN_AUDIO_NORMALIZATION_FACTOR = 0.25f
         const val MAX_AUDIO_NORMALIZATION_FACTOR = 1.414f
         const val EFFECTIVE_VOLUME_RAMP_FRAME_MS = 16L

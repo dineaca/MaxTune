@@ -225,7 +225,7 @@ fun AutoCustomFolderEditor(
                         hidden = child.hidden,
                         // The Playlists entry keeps its own sub-editor for choosing which playlists
                         // the car lists; everything else is configured by what you put in the folder.
-                        configurable = nested != null || itemKey == playlistsEntryKey,
+                        configurable = nested != null || itemKey == playlistsEntryKey || placeable?.children?.isNotEmpty() == true,
                         onConfigure = {
                             when {
                                 nested != null ->
@@ -233,6 +233,11 @@ fun AutoCustomFolderEditor(
 
                                 itemKey == playlistsEntryKey ->
                                     navController.navigate("settings/android_auto/layout/playlist")
+
+                                placeable?.children?.isNotEmpty() == true && itemKey != null ->
+                                    navController.navigate(
+                                        "settings/android_auto/home_shelf/${android.net.Uri.encode(itemKey)}",
+                                    )
                             }
                         },
                         onVisibilityChange = { visible ->
@@ -246,19 +251,10 @@ fun AutoCustomFolderEditor(
                         onTileChange = { asTile ->
                             viewModel.setChildTile(folderId, subFolderId, childId, asTile)
                         },
-                        // No remove button: the switch already takes an entry out of the car, and
-                        // two controls that both make something disappear is one too many.
-                        trailing = {
-                            IconButton(
-                                onClick = { moveTarget = childId },
-                                onLongClick = { moveTarget = childId },
-                            ) {
-                                Icon(
-                                    painterResource(R.drawable.arrow_forward),
-                                    contentDescription = stringResource(R.string.android_auto_move_to),
-                                )
-                            }
-                        },
+                        // No remove button and no dedicated move arrow: a long-press opens the row
+                        // menu offering "Move to…" and the entry's display settings, keeping the row
+                        // itself to a switch, name and drag handle.
+                        onMoveTo = { moveTarget = childId },
                         dragModifier = Modifier.draggableHandle(),
                     )
                 }

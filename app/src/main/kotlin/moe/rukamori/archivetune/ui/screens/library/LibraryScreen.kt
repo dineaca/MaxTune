@@ -73,6 +73,7 @@ import moe.rukamori.archivetune.constants.ChipSortTypeKey
 import moe.rukamori.archivetune.constants.DefaultLibraryFilterOrderPreference
 import moe.rukamori.archivetune.constants.DisableBlurKey
 import moe.rukamori.archivetune.constants.LibraryChipOrderKey
+import moe.rukamori.archivetune.constants.LibraryChipHiddenKey
 import moe.rukamori.archivetune.constants.LibraryFilter
 import moe.rukamori.archivetune.constants.PlaylistTagOrderKey
 import moe.rukamori.archivetune.constants.ShowSpotifyPlaylistsKey
@@ -101,6 +102,7 @@ fun LibraryScreen(navController: NavController) {
             LibraryChipOrderKey,
             defaultValue = DefaultLibraryFilterOrderPreference,
         )
+    val (libraryChipHidden) = rememberPreference(LibraryChipHiddenKey, emptySet<String>())
     val (playlistTagOrderPreference) = rememberPreference(PlaylistTagOrderKey, defaultValue = "")
     var showTagsManagementDialog by rememberSaveable { mutableStateOf(false) }
     val activeSelectedTagIds = if (showTagsInLibrary) selectedTagIds else emptySet()
@@ -112,10 +114,12 @@ fun LibraryScreen(navController: NavController) {
                 .mapNotNull { tagId -> tagsById[tagId] }
         }
     val libraryFilters =
-        remember(showSpotifyPlaylists, libraryChipOrderPreference) {
+        remember(showSpotifyPlaylists, libraryChipOrderPreference, libraryChipHidden) {
             libraryChipOrderPreference
                 .toLibraryFilterOrder()
-                .filter { filter -> showSpotifyPlaylists || filter != LibraryFilter.SPOTIFY }
+                .filter { filter ->
+                    (showSpotifyPlaylists || filter != LibraryFilter.SPOTIFY) && filter.name !in libraryChipHidden
+                }
         }
 
     if (showTagsManagementDialog) {
@@ -172,6 +176,7 @@ fun LibraryScreen(navController: NavController) {
             val coroutineScope = rememberCoroutineScope()
 
             LaunchedEffect(defaultFilter, libraryFilters) {
+                if (libraryFilters.isEmpty()) return@LaunchedEffect
                 val selectedFilter = defaultFilter.takeIf { it in libraryFilters } ?: LibraryFilter.LIBRARY
                 val selectedPage = libraryFilters.indexOf(selectedFilter).takeIf { it >= 0 } ?: 0
                 if (pagerState.currentPage != selectedPage) {
@@ -181,6 +186,7 @@ fun LibraryScreen(navController: NavController) {
 
             // Sync Pager -> Preference & lazy list centering
             LaunchedEffect(pagerState.currentPage, libraryFilters) {
+                if (libraryFilters.isEmpty()) return@LaunchedEffect
                 val targetPage = pagerState.currentPage.coerceIn(0, libraryFilters.lastIndex)
                 val targetFilter = libraryFilters.getOrElse(targetPage) { LibraryFilter.LIBRARY }
 
@@ -208,6 +214,12 @@ fun LibraryScreen(navController: NavController) {
                         .weight(1f)
                         .fillMaxWidth(),
             ) {
+                if (libraryFilters.isEmpty()) {
+                    Text(
+                        text = stringResource(R.string.no_results_found),
+                        modifier = Modifier.align(Alignment.Center),
+                    )
+                }
                 HorizontalPager(
                     state = pagerState,
                     modifier = Modifier.fillMaxSize(),
@@ -233,7 +245,7 @@ fun LibraryScreen(navController: NavController) {
                             onTabSelected = { targetFilter ->
                                 coroutineScope.launch {
                                     val targetPage = libraryFilters.indexOf(targetFilter)
-                                    pagerState.animateScrollToPage(targetPage.takeIf { it >= 0 } ?: 0)
+                                    if (targetPage >= 0) pagerState.animateScrollToPage(targetPage)
                                 }
                             },
                         )

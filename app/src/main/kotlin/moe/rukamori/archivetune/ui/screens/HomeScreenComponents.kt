@@ -325,11 +325,10 @@ fun QuickPicksSection(
                                             playerConnection.player.togglePlayPause()
                                         } else {
                                             playerConnection.playQueue(
-                                                if (song.song.isLocal) {
-                                                    ListQueue(items = listOf(song.toMediaItem()))
-                                                } else {
-                                                    YouTubeQueue.radio(song.toMediaMetadata())
-                                                },
+                                                ListQueue(
+                                                    items = distinctQuickPicks.map { it.toMediaItem() },
+                                                    startIndex = distinctQuickPicks.indexOfFirst { it.id == song.id },
+                                                ),
                                             )
                                         }
                                     },
@@ -481,11 +480,10 @@ fun QuickPicksSection(
                                                 playerConnection.player.togglePlayPause()
                                             } else {
                                                 playerConnection.playQueue(
-                                                    if (song.song.isLocal) {
-                                                        ListQueue(items = listOf(song.toMediaItem()))
-                                                    } else {
-                                                        YouTubeQueue.radio(song.toMediaMetadata())
-                                                    },
+                                                    ListQueue(
+                                                        items = distinctQuickPicks.map { it.toMediaItem() },
+                                                        startIndex = distinctQuickPicks.indexOfFirst { it.id == song.id },
+                                                    ),
                                                 )
                                             }
                                         },
@@ -588,9 +586,9 @@ fun RemoteQuickPicksSection(
                                             playerConnection.player.togglePlayPause()
                                         } else {
                                             playerConnection.playQueue(
-                                                YouTubeQueue(
-                                                    endpoint = song.endpoint ?: WatchEndpoint(videoId = song.id),
-                                                    preloadItem = song.toMediaMetadata(),
+                                                ListQueue(
+                                                    items = songs.map { it.toMediaItem() },
+                                                    startIndex = songs.indexOfFirst { it.id == song.id },
                                                 ),
                                             )
                                         }
@@ -740,9 +738,9 @@ fun RemoteQuickPicksSection(
                                                 playerConnection.player.togglePlayPause()
                                             } else {
                                                 playerConnection.playQueue(
-                                                    YouTubeQueue(
-                                                        endpoint = song.endpoint ?: WatchEndpoint(videoId = song.id),
-                                                        preloadItem = song.toMediaMetadata(),
+                                                    ListQueue(
+                                                        items = songs.map { it.toMediaItem() },
+                                                        startIndex = songs.indexOfFirst { it.id == song.id },
                                                     ),
                                                 )
                                             }
@@ -1794,10 +1792,12 @@ fun HomePageSectionTitle(
         onClick =
             section.endpoint?.browseId?.let { browseId ->
                 {
-                    if (browseId == "FEmusic_moods_and_genres") {
-                        navController.navigate(Screens.MoodAndGenres.route)
-                    } else {
-                        navController.navigate("browse/$browseId")
+                    when {
+                        browseId == "FEmusic_moods_and_genres" -> navController.navigate(Screens.MoodAndGenres.route)
+                        else -> navController.navigate(
+                            "youtube_browse/${android.net.Uri.encode(browseId)}" +
+                                (section.endpoint?.params?.let { "?params=${android.net.Uri.encode(it)}" } ?: ""),
+                        )
                     }
                 }
             },

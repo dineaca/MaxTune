@@ -1190,8 +1190,7 @@ private fun ExpressiveSwitchRow(
                 {
                     Text(
                         text = supportingText,
-                        maxLines = 3,
-                        overflow = TextOverflow.Ellipsis,
+                        softWrap = true,
                     )
                 }
             },

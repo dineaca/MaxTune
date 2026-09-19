@@ -434,6 +434,12 @@ class ResolveAudioStreamUseCase
                     authFingerprint = resolved.authFingerprint,
                 ),
             ] = resolved
+            // Once bytes land on disk, playback pins this format. Reuse its URL and headers
+            // without crossing quality, purpose, metadata or authenticated-session boundaries.
+            if (resolved.formatId > 0 && (key.pinnedFormatId == null || key.pinnedFormatId == resolved.formatId)) {
+                cache[key.copy(pinnedFormatId = resolved.formatId)] = resolved
+                cache[key.copy(authFingerprint = resolved.authFingerprint, pinnedFormatId = resolved.formatId)] = resolved
+            }
         }
 
         private fun isFresh(stream: ResolvedAudioStream): Boolean =

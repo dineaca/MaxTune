@@ -13,9 +13,13 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runInterruptible
 import timber.log.Timber
+import java.io.IOException
+import kotlin.coroutines.coroutineContext
 
 internal data class NextTrackCachePolicyInput(
     val enabled: Boolean,
@@ -74,19 +78,38 @@ internal class NextTrackCacheCoordinator(
             activeJob =
                 scope.launch {
                     try {
-                        if (isFullyCached(mediaId)) return@launch
-                        val writer = createWriter(mediaId)
-                        synchronized(lock) {
-                            if (requestGeneration != generation || activeMediaId != mediaId) {
-                                writer.cancel()
-                                return@launch
+                        for (attempt in 1..3) {
+                            coroutineContext.ensureActive()
+                            try {
+                                if (isFullyCached(mediaId)) return@launch
+                                val writer = createWriter(mediaId)
+                                synchronized(lock) {
+                                    if (requestGeneration != generation || activeMediaId != mediaId) {
+                                        writer.cancel()
+                                        return@launch
+                                    }
+                                    activeWriter = writer
+                                }
+                                // Interrupt blocking resolution/read/lock waits on target changes.
+                                runInterruptible(Dispatchers.IO) { writer.cache() }
+                                coroutineContext.ensureActive()
+                                if (isFullyCached(mediaId)) {
+                                    Timber.tag(TAG).d("Next track fully cached: %s", mediaId)
+                                    return@launch
+                                }
+                                throw IOException("Next-track writer finished without a complete playable cache")
+                            } catch (error: Exception) {
+                                // A resolver may cancel obsolete background work without cancelling us.
+                                coroutineContext.ensureActive()
+                                if (attempt == 3) throw IOException("Next-track cache attempts exhausted", error)
+                                Timber.tag(TAG).d(error, "Retrying next-track cache %s (attempt %d)", mediaId, attempt)
+                            } finally {
+                                synchronized(lock) {
+                                    if (requestGeneration == generation) activeWriter = null
+                                }
                             }
-                            activeWriter = writer
+                            delay(attempt * 2_000L)
                         }
-                        // CacheWriter.cache() blocks, and Job.cancel() alone would not stop it:
-                        // runInterruptible turns cancellation into a thread interrupt so the
-                        // resolver is released instead of staying busy on obsolete work.
-                        runInterruptible(Dispatchers.IO) { writer.cache() }
                     } catch (error: CancellationException) {
                         throw error
                     } catch (error: Exception) {

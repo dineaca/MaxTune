@@ -361,6 +361,7 @@ val ExternalDownloaderEnabledKey = booleanPreferencesKey("externalDownloaderEnab
 val ExternalDownloaderPackageKey = stringPreferencesKey("externalDownloaderPackage")
 val PlaylistTagsFilterKey = stringPreferencesKey("playlistTagsFilter")
 val LibraryChipOrderKey = stringPreferencesKey("libraryChipOrder")
+val LibraryChipHiddenKey = stringSetPreferencesKey("libraryChipHidden")
 val PlaylistTagOrderKey = stringPreferencesKey("playlistTagOrder")
 val ShowHomeCategoryChipsKey = booleanPreferencesKey("showHomeCategoryChips")
 val ShowTagsInLibraryKey = booleanPreferencesKey("showTagsInLibrary")
@@ -389,6 +390,7 @@ val StorageFolderDisplayNameKey = stringPreferencesKey("storageFolderDisplayName
 
 val PauseListenHistoryKey = booleanPreferencesKey("pauseListenHistory")
 val PauseSearchHistoryKey = booleanPreferencesKey("pauseSearchHistory")
+val SettingsSearchHistoryKey = stringSetPreferencesKey("settingsSearchHistory")
 val DisableScreenshotKey = booleanPreferencesKey("disableScreenshot")
 
 val DiscordTokenKey = stringPreferencesKey("discordToken")

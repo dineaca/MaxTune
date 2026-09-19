@@ -17,6 +17,7 @@ import android.os.Bundle
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.core.net.toUri
+import androidx.datastore.preferences.core.edit
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.exoplayer.offline.Download
@@ -46,6 +47,8 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.guava.future
 import kotlinx.coroutines.guava.await
 import kotlinx.coroutines.launch
@@ -61,13 +64,20 @@ import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.constants.AutoCustomFolder
 import moe.rukamori.archivetune.constants.AutoCustomFoldersKey
 import moe.rukamori.archivetune.constants.AutoFolderChild
+import moe.rukamori.archivetune.constants.AutoHomeChildHiddenKey
+import moe.rukamori.archivetune.constants.AutoHomeChildOrderKey
 import moe.rukamori.archivetune.constants.AutoItemKeys
 import moe.rukamori.archivetune.constants.AutoTopLevelEntry
 import moe.rukamori.archivetune.constants.deserializeAutoCustomFolders
+import moe.rukamori.archivetune.constants.deserializeAutoHomeChildOrder
+import moe.rukamori.archivetune.constants.orderedAutoHomeChildKeys
 import moe.rukamori.archivetune.constants.isHomeShelfKey
 import moe.rukamori.archivetune.constants.withCurrentHomeSections
 import moe.rukamori.archivetune.constants.withHomeFolder
 import moe.rukamori.archivetune.home.HomeContentSnapshotKey
+import moe.rukamori.archivetune.constants.autoHomeRootKeys
+import moe.rukamori.archivetune.constants.autoSimilarSections
+import moe.rukamori.archivetune.constants.autoHomeSections
 import moe.rukamori.archivetune.home.HomeSnapshotItem
 import moe.rukamori.archivetune.home.HomeSnapshotItemType
 import moe.rukamori.archivetune.home.HomeSnapshotSection
@@ -76,6 +86,11 @@ import moe.rukamori.archivetune.home.homeSectionIconRes
 import moe.rukamori.archivetune.home.homeSectionTitleRes
 import moe.rukamori.archivetune.home.isDuplicateHomeShelfTitle
 import moe.rukamori.archivetune.home.reservedHomeSectionTitles
+import moe.rukamori.archivetune.home.loadHomeFeedContinuations
+import moe.rukamori.archivetune.constants.HomeSectionCatalogKey
+import moe.rukamori.archivetune.constants.HomeSectionDescriptor
+import moe.rukamori.archivetune.constants.serializeHomeSectionCatalog
+import moe.rukamori.archivetune.home.serializeHomeContentSnapshot
 import moe.rukamori.archivetune.ui.screens.settings.autoTopLevelIconRes
 import moe.rukamori.archivetune.ui.screens.settings.autoTopLevelTitleRes
 import moe.rukamori.archivetune.constants.HideExplicitKey
@@ -99,6 +114,7 @@ import moe.rukamori.archivetune.innertube.models.PlaylistItem
 import moe.rukamori.archivetune.innertube.models.AlbumItem
 import moe.rukamori.archivetune.innertube.models.ArtistItem
 import moe.rukamori.archivetune.innertube.models.SongItem
+import moe.rukamori.archivetune.innertube.models.WatchEndpoint
 import moe.rukamori.archivetune.innertube.models.filterExplicit
 import moe.rukamori.archivetune.innertube.models.filterVideo
 import moe.rukamori.archivetune.innertube.pages.HomePage
@@ -139,6 +155,9 @@ class MediaLibrarySessionCallback
 
         @Volatile
         private var cachedHomeSnapshot: Pair<String, List<HomeSnapshotSection>>? = null
+        private val homePlaylistEndpoints = java.util.concurrent.ConcurrentHashMap<String, WatchEndpoint>()
+        private val homeHydrationMutex = Mutex()
+        @Volatile private var homeHydrationStarted = false
         var toggleLike: () -> Unit = {}
         var toggleStartRadio: () -> Unit = {}
         var toggleLibrary: () -> Unit = {}
@@ -463,6 +482,10 @@ class MediaLibrarySessionCallback
                                 .setIsPlayable(false)
                                 .setIsBrowsable(true)
                                 .setMediaType(MediaMetadata.MEDIA_TYPE_FOLDER_MIXED)
+                                // Android Auto uses the root artwork for the app tile. Keep this
+                                // tied to the manifest icon so icon-pack changes are reflected in
+                                // the car instead of exposing a hard-coded browse icon.
+                                .setArtworkUri(drawableUri(context.applicationInfo.icon))
                                 .setExtras(browsableExtras())
                                 .build(),
                         ).build(),
@@ -680,6 +703,9 @@ class MediaLibrarySessionCallback
                     // A folder entry is published under its destination's media ID, so only a tree
                     // cached by the car before that change still arrives folder-scoped.
                     val resolvedParentId = autoFolderItemRedirect(parentId) ?: parentId
+                    if (resolvedParentId == MusicService.ROOT && isAndroidAuto(browser)) {
+                        hydrateHomeForAuto()
+                    }
                     val items =
                     when (resolvedParentId) {
                         MusicService.ROOT -> {
@@ -763,7 +789,16 @@ class MediaLibrarySessionCallback
                         }
 
                         MusicService.HOME -> {
-                            listOf(
+                            autoHomeRootKeys(homeSnapshot().map { it.key }).map { key ->
+                                browsableMediaItem(
+                                    "${MusicService.HOME_SHELF}/${AutoMediaId.encode(key)}",
+                                    homeSnapshotSection(key)?.let(::homeShelfTitle) ?: autoItemTitle(key),
+                                    null,
+                                    drawableUri(homeSectionIconRes(key)),
+                                    MediaMetadata.MEDIA_TYPE_FOLDER_MIXED,
+                                )
+                            }.ifEmpty {
+                                listOf(
                                 queueMediaItem(
                                     MusicService.HOME_QUICK_PICKS,
                                     context.getString(R.string.quick_picks),
@@ -799,7 +834,8 @@ class MediaLibrarySessionCallback
                                     drawableUri(R.drawable.radio),
                                     MediaMetadata.MEDIA_TYPE_FOLDER_PLAYLISTS,
                                 ),
-                            )
+                                )
+                            }
                         }
 
                         MusicService.HOME_QUICK_PICKS -> {
@@ -843,7 +879,8 @@ class MediaLibrarySessionCallback
                         }
 
                         MusicService.HOME_SIMILAR_RECOMMENDATIONS -> {
-                            similarRecommendationSongs().map { it.toMediaItem(resolvedParentId) }
+                            homeShelfChildren("${MusicService.HOME_SHELF}/${AutoMediaId.encode(HomeSectionKeys.SIMILAR_RECOMMENDATIONS)}")
+                                .ifEmpty { similarRecommendationSongs().map { it.toMediaItem(resolvedParentId) } }
                         }
 
                         MusicService.CACHED -> {
@@ -1247,18 +1284,21 @@ class MediaLibrarySessionCallback
                                             it.toMediaItem(resolvedMediaId.substringBeforeLast('/')),
                                             null,
                                         )
-                                    } ?: LibraryResult.ofError(SessionError.ERROR_UNKNOWN)
+                                    } ?: homeShelfFallbackChildren(resolvedMediaId.substringBeforeLast('/'))
+                                        .firstOrNull { it.songIdentity(resolvedMediaId.substringBeforeLast('/')) == itemId }
+                                        ?.let { LibraryResult.ofItem(it, null) }
+                                        ?: LibraryResult.ofError(SessionError.ERROR_UNKNOWN)
 
                             else ->
                                 LibraryResult.ofItem(
-                                    queueMediaItem(
+                                    browsableMediaItem(
                                         resolvedMediaId,
                                         section?.let(::homeShelfTitle)
                                             ?: homeSectionTitleRes(key)?.let(context::getString)
                                             ?: HomeSectionKeys.remoteTitle(key),
                                         null,
                                         drawableUri(homeSectionIconRes(key)),
-                                        MediaMetadata.MEDIA_TYPE_PLAYLIST,
+                                        MediaMetadata.MEDIA_TYPE_FOLDER_MIXED,
                                     ),
                                     null,
                                 )
@@ -2222,6 +2262,92 @@ class MediaLibrarySessionCallback
             return parsed
         }
 
+        private suspend fun hydrateHomeForAuto() {
+            // A phone snapshot is authoritative, including its mixed shelves and recommendation groups.
+            if (homeHydrationStarted || homeSnapshot().isNotEmpty()) return
+            homeHydrationMutex.withLock {
+                if (homeHydrationStarted || homeSnapshot().isNotEmpty()) return
+                runCatching {
+                    val page = YouTube.home().getOrThrow()
+                    val complete = loadHomeFeedContinuations(page) { continuation ->
+                        YouTube.home(continuation).getOrElse { error ->
+                            if (error is CancellationException) throw error
+                            null
+                        }
+                    }
+                    val quickPicksLabel = context.getString(R.string.quick_picks)
+                    val reserved = reservedHomeSectionTitles(context::getString)
+                    val remoteSections = complete.sections.filterNot {
+                        isDuplicateHomeShelfTitle(it.title, quickPicksLabel, reserved)
+                    }
+                    val remoteKeys = HomeSectionKeys.remoteKeys(remoteSections.map { it.title })
+                    val sections = remoteSections.mapIndexedNotNull { index, section ->
+                        val items = section.items.mapNotNull { it.toSnapshotItemForAuto() }
+                        items.takeIf { it.isNotEmpty() }?.let {
+                            HomeSnapshotSection(remoteKeys[index], section.title, it)
+                        }
+                    }.toMutableList()
+                    sections.addAll(0, homeSnapshot().filterNot {
+                        HomeSectionKeys.isRemote(it.key) || it.key == HomeSectionKeys.QUICK_PICKS
+                    })
+                    val quickPicks = database.quickPicks().first().take(AUTO_BROWSE_LIMIT).map { song ->
+                        HomeSnapshotItem(
+                            HomeSnapshotItemType.LOCAL_SONG,
+                            song.id,
+                            song.title,
+                            song.artists.joinToString { it.name },
+                            song.thumbnailUrl,
+                        )
+                    }
+                    if (quickPicks.isNotEmpty()) {
+                        sections.add(0, HomeSnapshotSection(HomeSectionKeys.QUICK_PICKS, null, quickPicks))
+                    }
+                    if (sections.none { it.key == HomeSectionKeys.FORGOTTEN_FAVORITES }) {
+                        val forgotten = database.forgottenFavorites().first().take(AUTO_BROWSE_LIMIT).map { song ->
+                            HomeSnapshotItem(
+                                HomeSnapshotItemType.LOCAL_SONG,
+                                song.id,
+                                song.title,
+                                song.artists.joinToString { it.name },
+                                song.thumbnailUrl,
+                            )
+                        }
+                        if (forgotten.isNotEmpty()) {
+                            sections.add(HomeSnapshotSection(HomeSectionKeys.FORGOTTEN_FAVORITES, null, forgotten))
+                        }
+                    }
+                    if (sections.isNotEmpty()) context.dataStore.edit { preferences ->
+                        // The phone may publish while the network request is in flight.
+                        if (deserializeHomeContentSnapshot(preferences[HomeContentSnapshotKey]).isNotEmpty()) return@edit
+                        preferences[HomeContentSnapshotKey] = serializeHomeContentSnapshot(sections)
+                        preferences[HomeSectionCatalogKey] = serializeHomeSectionCatalog(
+                            sections.map { HomeSectionDescriptor(it.key, it.title) },
+                        )
+                    }
+                    cachedHomeSnapshot = null
+                    homeHydrationStarted = true
+                }.onFailure { error ->
+                    if (error is CancellationException) throw error
+                    Timber.tag(TAG).e(error, "Failed to hydrate Android Auto Home")
+                }
+            }
+        }
+
+        private fun moe.rukamori.archivetune.innertube.models.YTItem.toSnapshotItemForAuto(): HomeSnapshotItem? =
+            when (this) {
+                is SongItem -> HomeSnapshotItem(HomeSnapshotItemType.ONLINE_SONG, id, title, artists.joinToString { it.name }, thumbnail)
+                is AlbumItem -> HomeSnapshotItem(HomeSnapshotItemType.ONLINE_ALBUM, browseId, title, artists?.joinToString { it.name }, thumbnail)
+                is ArtistItem -> HomeSnapshotItem(HomeSnapshotItemType.ONLINE_ARTIST, id, title, subscriberCountText, thumbnail)
+                is PlaylistItem -> {
+                    playEndpoint?.let { homePlaylistEndpoints[id.removePrefix("VL")] = it }
+                    HomeSnapshotItem(
+                        HomeSnapshotItemType.ONLINE_PLAYLIST, id, title, songCountText ?: author?.name, thumbnail,
+                        playEndpoint = playEndpoint,
+                    )
+                }
+                else -> null
+            }
+
         private fun homeShelfKey(mediaId: String): String? =
             mediaId
                 .pathSegments()
@@ -2229,7 +2355,7 @@ class MediaLibrarySessionCallback
                 ?.let(AutoMediaId::decode)
 
         private fun homeSnapshotSection(key: String): HomeSnapshotSection? =
-            homeSnapshot().firstOrNull { it.key == key }
+            homeSnapshot().autoHomeSections().firstOrNull { it.key == key }
 
         private fun homeShelfTitle(section: HomeSnapshotSection): String =
             section.title?.takeIf(String::isNotBlank)
@@ -2244,8 +2370,34 @@ class MediaLibrarySessionCallback
          */
         private fun homeShelfChildren(parentId: String): List<MediaItem> {
             val key = homeShelfKey(parentId) ?: return emptyList()
-            val section = homeSnapshotSection(key) ?: return emptyList()
-            return section.items.map { item -> item.toMediaItem(parentId) }
+            val section = homeSnapshotSection(key)
+            val subSections = if (key == HomeSectionKeys.SIMILAR_RECOMMENDATIONS) {
+                homeSnapshot().autoSimilarSections()
+            } else {
+                section?.children.orEmpty()
+            }
+            // Feed order — sub-sections first, then this shelf's own items — each tagged with the
+            // stable key the Settings shelf editor addresses it by, so the user's overrides map back.
+            val entries: List<Pair<String, MediaItem>> =
+                subSections.map { child ->
+                    child.key to browsableMediaItem(
+                        "${MusicService.HOME_SHELF}/${AutoMediaId.encode(child.key)}",
+                        homeShelfTitle(child),
+                        null,
+                        child.items.firstOrNull()?.thumbnailUrl?.toUri(),
+                        MediaMetadata.MEDIA_TYPE_FOLDER_MIXED,
+                    )
+                } + section?.items.orEmpty().map { item ->
+                    "${item.type}:${item.id}" to item.toMediaItem(parentId)
+                }
+            // Apply the per-child visibility and order chosen on the shelf's Settings screen. With no
+            // overrides stored this is a no-op, so the car still replays the shelf in feed order.
+            val hidden = context.dataStore.get(AutoHomeChildHiddenKey, emptySet<String>())
+            val storedOrder =
+                deserializeAutoHomeChildOrder(context.dataStore.get(AutoHomeChildOrderKey, ""))[key].orEmpty()
+            val visible = entries.filterNot { it.first in hidden }
+            val byKey = visible.associateBy({ it.first }, { it.second })
+            return orderedAutoHomeChildKeys(storedOrder, visible.map { it.first }).mapNotNull(byKey::get)
         }
 
         private fun HomeSnapshotItem.toMediaItem(parentId: String): MediaItem {
@@ -2290,7 +2442,7 @@ class MediaLibrarySessionCallback
                     )
 
                 HomeSnapshotItemType.LOCAL_PLAYLIST ->
-                    queueMediaItem(
+                    browsableMediaItem(
                         "${MusicService.PLAYLIST}/${AutoMediaId.encode(id)}",
                         title,
                         subtitle,
@@ -2299,7 +2451,7 @@ class MediaLibrarySessionCallback
                     )
 
                 HomeSnapshotItemType.ONLINE_PLAYLIST ->
-                    queueMediaItem(
+                    browsableMediaItem(
                         "${MusicService.ONLINE_PLAYLIST}/${AutoMediaId.encode(id)}",
                         title,
                         subtitle,
@@ -2308,7 +2460,7 @@ class MediaLibrarySessionCallback
                     )
 
                 HomeSnapshotItemType.ONLINE_ALBUM ->
-                    queueMediaItem(
+                    browsableMediaItem(
                         "${MusicService.ONLINE_ALBUM}/${AutoMediaId.encode(id)}",
                         title,
                         subtitle,
@@ -2317,7 +2469,7 @@ class MediaLibrarySessionCallback
                     )
 
                 HomeSnapshotItemType.ONLINE_ARTIST ->
-                    queueMediaItem(
+                    browsableMediaItem(
                         "${MusicService.ONLINE_ARTIST}/${AutoMediaId.encode(id)}",
                         title,
                         subtitle,
@@ -2353,9 +2505,10 @@ class MediaLibrarySessionCallback
             if (item.type != HomeSnapshotItemType.ONLINE_SONG) return null
             // Nothing in the feed snapshot proves the stream still resolves, so a song that cannot be
             // rebuilt is dropped rather than queued as an item that fails on play.
-            val songItem =
-                runCatching { YouTube.queue(listOf(item.id)).getOrNull()?.firstOrNull() }
-                    .getOrNull() ?: return null
+            val songItem = YouTube.queue(listOf(item.id)).getOrElse { error ->
+                if (error is CancellationException) throw error
+                null
+            }?.firstOrNull() ?: return null
             return songItem.toMediaItem().also { onlineSearchItemCache[item.id] = it }
         }
 
@@ -2384,7 +2537,28 @@ class MediaLibrarySessionCallback
 
                 HomeSectionKeys.AUTO_SUGGESTED_SONGS -> homeSuggestedSongs().map { it.toMediaItem(parentId) }
                 HomeSectionKeys.LIBRARY_TOP_MIXES -> homeMixesAndRadios()
-                else -> homeRemoteShelfChildren("${MusicService.HOME_REMOTE_SHELF}/${Uri.encode(key)}")
+                else -> {
+                    val remoteParentId = "${MusicService.HOME_REMOTE_SHELF}/${Uri.encode(key)}"
+                    homeRemoteShelfChildren(remoteParentId).map { item ->
+                        if (item.mediaMetadata.mediaType == MediaMetadata.MEDIA_TYPE_MUSIC) {
+                            item.buildUpon()
+                                .setMediaId("$parentId/${item.mediaId.removePrefix("$remoteParentId/")}")
+                                .build()
+                        } else {
+                            item
+                        }
+                    }
+                }
+            }.map { item ->
+                // These fallback converters append raw IDs. Encode once here so a MediaStore URI
+                // is one segment, matching snapshot rows, onGetItem and playback selection.
+                if (item.mediaMetadata.mediaType == MediaMetadata.MEDIA_TYPE_MUSIC) {
+                    item.buildUpon()
+                        .setMediaId("$parentId/${AutoMediaId.encode(item.mediaId.removePrefix("$parentId/"))}")
+                        .build()
+                } else {
+                    item
+                }
             }
         }
 
@@ -2405,6 +2579,16 @@ class MediaLibrarySessionCallback
         private suspend fun homeShelfFallbackSongs(parentId: String): List<MediaItem> =
             homeShelfFallbackChildren(parentId).filter {
                 it.mediaMetadata.mediaType == MediaMetadata.MEDIA_TYPE_MUSIC
+            }.mapNotNull { item ->
+                resolveSnapshotSong(
+                    HomeSnapshotItem(
+                        HomeSnapshotItemType.ONLINE_SONG,
+                        item.songIdentity(parentId),
+                        item.mediaMetadata.title?.toString().orEmpty(),
+                        item.mediaMetadata.subtitle?.toString(),
+                        item.mediaMetadata.artworkUri?.toString(),
+                    ),
+                )
             }
 
         private suspend fun onlineAlbumSongs(mediaId: String): List<SongItem> {
@@ -2413,9 +2597,8 @@ class MediaLibrarySessionCallback
             val hideVideo = context.dataStore.get(HideVideoKey, false)
             return YouTube
                 .album(browseId)
-                .getOrNull()
-                ?.songs
-                .orEmpty()
+                .getOrThrow()
+                .songs
                 .filterExplicit(hideExplicit)
                 .filterVideo(hideVideo)
                 .take(AUTO_BROWSE_LIMIT)
@@ -2431,9 +2614,8 @@ class MediaLibrarySessionCallback
             val hideVideo = context.dataStore.get(HideVideoKey, false)
             return YouTube
                 .artist(browseId)
-                .getOrNull()
-                ?.sections
-                .orEmpty()
+                .getOrThrow()
+                .sections
                 .flatMap { it.items }
                 .filterExplicit(hideExplicit)
                 .filterVideo(hideVideo)
@@ -2711,12 +2893,15 @@ class MediaLibrarySessionCallback
             val playlistId = path.getOrNull(1) ?: return null
             return when (path.getOrNull(2)) {
                 null -> {
-                    val playlist = YouTube.playlist(playlistId).getOrNull()?.playlist
-                    queueMediaItem(
+                    val id = AutoMediaId.decode(playlistId).removePrefix("VL")
+                    val snapshotItem = homeSnapshot().autoHomeSections().flatMap { it.items.asSequence() }
+                        .firstOrNull { it.type == HomeSnapshotItemType.ONLINE_PLAYLIST && it.id.removePrefix("VL") == id }
+                    val playlist = if (snapshotItem == null) YouTube.playlist(id).getOrNull()?.playlist else null
+                    browsableMediaItem(
                         "${MusicService.ONLINE_PLAYLIST}/$playlistId",
-                        playlist?.title ?: playlistId,
-                        playlist?.songCountText ?: playlist?.author?.name,
-                        playlist?.thumbnail?.toUri(),
+                        snapshotItem?.title ?: playlist?.title ?: id,
+                        snapshotItem?.subtitle ?: playlist?.songCountText ?: playlist?.author?.name,
+                        (snapshotItem?.thumbnailUrl ?: playlist?.thumbnail)?.toUri(),
                         MediaMetadata.MEDIA_TYPE_PLAYLIST,
                     )
                 }
@@ -2752,15 +2937,43 @@ class MediaLibrarySessionCallback
             }
         }
 
-        private suspend fun onlinePlaylistSongs(playlistId: String): List<SongItem> =
-            YouTube
-                .playlist(playlistId)
-                .getOrNull()
-                ?.songs
-                .orEmpty()
+        private suspend fun onlinePlaylistSongs(playlistId: String): List<SongItem> {
+            val id = AutoMediaId.decode(playlistId).removePrefix("VL")
+            val snapshotEndpoint = homeSnapshot().autoHomeSections()
+                .flatMap { it.items.asSequence() }
+                .firstOrNull {
+                    it.type == HomeSnapshotItemType.ONLINE_PLAYLIST && it.id.removePrefix("VL") == id && it.playEndpoint != null
+                }?.playEndpoint
+            val page = YouTube.playlist(id).getOrElse { error ->
+                if (error is CancellationException) throw error
+                null
+            }
+            if (page?.songs.isNullOrEmpty() && snapshotEndpoint == null &&
+                page?.playlist?.playEndpoint == null && homePlaylistEndpoints[id] == null
+            ) {
+                // Recover context for persisted snapshots written before endpoints were included.
+                val home = YouTube.home().getOrElse { error ->
+                    if (error is CancellationException) throw error
+                    null
+                }
+                home?.sections?.flatMap { it.items }?.filterIsInstance<PlaylistItem>()?.forEach { playlist ->
+                    playlist.playEndpoint?.let { homePlaylistEndpoints[playlist.id.removePrefix("VL")] = it }
+                }
+            }
+            // Personalized mixes can expose a watch queue without a browsable playlist header.
+            val songs = page?.songs?.takeIf { it.isNotEmpty() }
+                ?: YouTube.next(
+                    snapshotEndpoint ?: page?.playlist?.playEndpoint ?: homePlaylistEndpoints[id]
+                        ?: WatchEndpoint(playlistId = id),
+                    followAutomixPreview = false,
+                ).getOrThrow().items
+            return songs
+                .filterExplicit(context.dataStore.get(HideExplicitKey, false))
+                .filterVideo(context.dataStore.get(HideVideoKey, false))
                 .distinctBy { it.id }
                 .take(AUTO_BROWSE_LIMIT)
                 .onEach { onlineSearchItemCache[it.id] = it.toMediaItem() }
+        }
 
         private suspend fun onlinePlaylistSongItem(
             playlistId: String,
@@ -2911,7 +3124,10 @@ class MediaLibrarySessionCallback
         private fun configuredAutoFolders(): List<AutoCustomFolder> =
             deserializeAutoCustomFolders(context.dataStore.get(AutoCustomFoldersKey, ""))
                 .withHomeFolder(context.getString(R.string.home), context.getString(R.string.filter_library))
-                .withCurrentHomeSections(homeSnapshot().map { it.key })
+                .withCurrentHomeSections(
+                    keys = homeSnapshot().autoHomeSections().map { it.key }.toList(),
+                    rootKeys = autoHomeRootKeys(homeSnapshot().map { it.key }),
+                )
                 .filter { !it.hidden && it.hasVisibleChildren }
 
         private suspend fun autoFolderChildren(parentId: String): List<MediaItem> {
@@ -3051,7 +3267,10 @@ class MediaLibrarySessionCallback
                 autoArtworkUri(key)
                     ?: playlist?.thumbnails?.firstOrNull()?.toUri()
                     ?: drawableUri(autoItemIconRes(key))
-            return if (target in AUTO_BROWSABLE_ONLY_TARGETS || target.startsWith("${MusicService.HOME_REMOTE_SHELF}/")) {
+            return if (target in AUTO_BROWSABLE_ONLY_TARGETS ||
+                target.startsWith("${MusicService.HOME_REMOTE_SHELF}/") ||
+                target.startsWith("${MusicService.HOME_SHELF}/")
+            ) {
                 browsableMediaItem(
                     target,
                     title,

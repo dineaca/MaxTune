@@ -84,6 +84,7 @@ import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
 import moe.rukamori.archivetune.LocalPlayerConnection
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.constants.LibraryFilter
+import moe.rukamori.archivetune.constants.LibraryChipHiddenKey
 import moe.rukamori.archivetune.constants.ShowSpotifyPlaylistsKey
 import moe.rukamori.archivetune.extensions.toMediaItem
 import moe.rukamori.archivetune.playback.queues.ListQueue
@@ -136,6 +137,10 @@ fun LibraryMixScreen(
     val topMixesUiState by viewModel.topMixesUiState.collectAsStateWithLifecycle()
     val spotifyPlaylists by spotifyLibraryViewModel.playlists.collectAsStateWithLifecycle()
     val (showSpotifyPlaylists) = rememberPreference(ShowSpotifyPlaylistsKey, false)
+    val (hiddenLibraryContent) = rememberPreference(LibraryChipHiddenKey, emptySet<String>())
+    val showSongs = LibraryFilter.SONGS.name !in hiddenLibraryContent
+    val showPlaylists = LibraryFilter.PLAYLISTS.name !in hiddenLibraryContent
+    val playlistTarget = if (showPlaylists) LibraryFilter.PLAYLISTS else LibraryFilter.SPOTIFY
 
     val filteredPlaylistIds by database
         .playlistIdsByTags(
@@ -143,17 +148,17 @@ fun LibraryMixScreen(
         ).collectAsState(initial = emptyList())
 
     val visiblePlaylists =
-        remember(playlists, selectedTagIds, filteredPlaylistIds) {
+        remember(playlists, selectedTagIds, filteredPlaylistIds, showPlaylists) {
             playlists.filter { playlist ->
                 val name = playlist.playlist.name
                 val matchesName = !name.contains("episode", ignoreCase = true)
                 val matchesTags = selectedTagIds.isEmpty() || playlist.id in filteredPlaylistIds
-                matchesName && matchesTags
+                showPlaylists && matchesName && matchesTags
             }
         }
     val visibleSpotifyPlaylists =
-        remember(showSpotifyPlaylists, spotifyPlaylists) {
-            if (showSpotifyPlaylists) {
+        remember(showSpotifyPlaylists, spotifyPlaylists, hiddenLibraryContent) {
+            if (showSpotifyPlaylists && LibraryFilter.SPOTIFY.name !in hiddenLibraryContent) {
                 spotifyPlaylists
             } else {
                 emptyList()
@@ -189,7 +194,7 @@ fun LibraryMixScreen(
                     ),
                 modifier = Modifier.fillMaxSize(),
             ) {
-                item(key = "most_played_album_spotlight", contentType = "spotlight") {
+                if (LibraryFilter.ALBUMS.name !in hiddenLibraryContent) item(key = "most_played_album_spotlight", contentType = "spotlight") {
                     val state = mostPlayedAlbumUiState
                     if (state is MostPlayedAlbumUiState.Success) {
                         val album = state.album
@@ -220,7 +225,7 @@ fun LibraryMixScreen(
                 }
 
                 // 2. Shortcuts Grid
-                item(key = "shortcuts_grid", contentType = "shortcuts_grid") {
+                if (showSongs) item(key = "shortcuts_grid", contentType = "shortcuts_grid") {
                     Column(
                         modifier =
                             Modifier
@@ -311,7 +316,7 @@ fun LibraryMixScreen(
                 }
 
                 // 3. Recently Played Horizontal Row
-                if (recentSongs.isNotEmpty()) {
+                if (showSongs && recentSongs.isNotEmpty()) {
                     item(key = "recently_played") {
                         Column(modifier = Modifier.fillMaxWidth()) {
                             Text(
@@ -387,7 +392,7 @@ fun LibraryMixScreen(
                     }
                 }
 
-                item(key = "top_mixes") {
+                if (showSongs) item(key = "top_mixes") {
                     TopMixesForYouSection(
                         state = topMixesUiState,
                         onRefresh = viewModel::refreshTopMixes,
@@ -403,7 +408,7 @@ fun LibraryMixScreen(
                 }
 
                 val playlistTagFilterContent = filterContent
-                if (playlistTagFilterContent != null) {
+                if (showPlaylists && playlistTagFilterContent != null) {
                     item(key = "playlist_tag_filters") {
                         playlistTagFilterContent()
                     }
@@ -436,7 +441,7 @@ fun LibraryMixScreen(
                                     modifier =
                                         Modifier
                                             .clip(CircleShape)
-                                            .clickable { onTabSelected(LibraryFilter.PLAYLISTS) }
+                                            .clickable { onTabSelected(playlistTarget) }
                                             .padding(horizontal = 8.dp, vertical = 4.dp),
                                 )
                             }
@@ -578,7 +583,7 @@ fun LibraryMixScreen(
                                                 .clip(RoundedCornerShape(32.dp))
                                                 .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f))
                                                 .clickable {
-                                                    onTabSelected(LibraryFilter.PLAYLISTS)
+                                                    onTabSelected(playlistTarget)
                                                 },
                                         verticalArrangement = Arrangement.Center,
                                         horizontalAlignment = Alignment.CenterHorizontally,
@@ -612,7 +617,7 @@ fun LibraryMixScreen(
                 }
 
                 // 5. Your Artists Row
-                if (artists.isNotEmpty()) {
+                if (LibraryFilter.ARTISTS.name !in hiddenLibraryContent && artists.isNotEmpty()) {
                     item(key = "your_artists") {
                         Column(modifier = Modifier.fillMaxWidth()) {
                             Row(

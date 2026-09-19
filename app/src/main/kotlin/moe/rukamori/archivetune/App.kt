@@ -137,9 +137,57 @@ class App :
         } catch (_: Exception) {
         }
 
+        // Installed before the rest of start-up so a crash anywhere — including during
+        // initialisation and while navigating settings — is staged for the error log database.
+        installCrashHandler()
+
         initializeGatekeeper()
         initializeCriticalSync()
         initializeDeferredAsync()
+    }
+
+    /**
+     * Routes every uncaught exception into the error log database.
+     *
+     * The record is staged synchronously — the process is about to die, so the periodic flush that
+     * moves buffered logs into the database never runs — and ingested on the next launch. Installed
+     * as early as possible so crashes during start-up and ordinary navigation are all captured, and
+     * chained to any handler already present so nothing that relied on it is lost.
+     */
+    private fun installCrashHandler() {
+        val previousHandler = Thread.getDefaultUncaughtExceptionHandler()
+        try {
+            Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
+                try {
+                    runCatching { errorLogRecorder.recordCrash(throwable, thread.name) }
+                    val sw = StringWriter()
+                    val pw = PrintWriter(sw)
+                    throwable.printStackTrace(pw)
+                    val stack = sw.toString()
+
+                    val intent =
+                        Intent(this@App, DebugActivity::class.java).apply {
+                            putExtra(DebugActivity.EXTRA_STACK_TRACE, stack)
+                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                        }
+                    startActivity(intent)
+                    try {
+                        Thread.sleep(100)
+                    } catch (_: InterruptedException) {
+                    }
+                } catch (e: Exception) {
+                    reportException(e)
+                    // Preserve whatever handler was installed before us so the crash is not silently
+                    // swallowed if our own reporting path fails.
+                    runCatching { previousHandler?.uncaughtException(thread, throwable) }
+                } finally {
+                    android.os.Process.killProcess(android.os.Process.myPid())
+                    exitProcess(2)
+                }
+            }
+        } catch (e: Exception) {
+            reportException(e)
+        }
     }
 
     private fun initializeGatekeeper() {
@@ -318,37 +366,6 @@ class App :
                 }
         }
 
-        try {
-            Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
-                try {
-                    // Written synchronously: the process is about to die, so the periodic flush
-                    // would never run.
-                    runCatching { errorLogRecorder.recordCrash(throwable, thread.name) }
-                    val sw = StringWriter()
-                    val pw = PrintWriter(sw)
-                    throwable.printStackTrace(pw)
-                    val stack = sw.toString()
-
-                    val intent =
-                        Intent(this@App, DebugActivity::class.java).apply {
-                            putExtra(DebugActivity.EXTRA_STACK_TRACE, stack)
-                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                        }
-                    startActivity(intent)
-                    try {
-                        Thread.sleep(100)
-                    } catch (_: InterruptedException) {
-                    }
-                } catch (e: Exception) {
-                    reportException(e)
-                } finally {
-                    android.os.Process.killProcess(android.os.Process.myPid())
-                    exitProcess(2)
-                }
-            }
-        } catch (e: Exception) {
-            reportException(e)
-        }
         applicationScope.launch(Dispatchers.IO) {
             dataStore.data
                 .map { prefs ->

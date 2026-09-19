@@ -36,6 +36,9 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.foundation.layout.Column
+import androidx.compose.ui.res.stringResource
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -94,6 +97,8 @@ fun YouTubeBrowseScreen(
     val mediaMetadata by playerConnection.mediaMetadata.collectAsState()
 
     val browseResult by viewModel.result.collectAsState()
+    val isLoading by viewModel.isLoading.collectAsState()
+    val hasError by viewModel.hasError.collectAsState()
 
     val coroutineScope = rememberCoroutineScope()
 
@@ -114,7 +119,7 @@ fun YouTubeBrowseScreen(
         LazyColumn(
             contentPadding = LocalPlayerAwareWindowInsets.current.asPaddingValues(),
         ) {
-            if (browseResult == null) {
+            if (isLoading && browseResult == null) {
                 item {
                     ShimmerHost(
                         modifier = Modifier.animateItem(),
@@ -130,6 +135,17 @@ fun YouTubeBrowseScreen(
                             items(4) {
                                 GridItemPlaceHolder()
                             }
+                        }
+                    }
+                }
+            }
+
+            if (!isLoading && (hasError || browseResult?.items.isNullOrEmpty())) {
+                item {
+                    Column(Modifier.padding(24.dp)) {
+                        Text(stringResource(if (hasError) R.string.error_unknown else R.string.no_results_found))
+                        if (hasError) {
+                            TextButton(onClick = viewModel::load) { Text(stringResource(R.string.retry)) }
                         }
                     }
                 }

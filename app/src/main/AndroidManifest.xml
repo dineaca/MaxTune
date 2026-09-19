@@ -88,7 +88,7 @@
 
                 <data
                     android:host="together"
-                    android:scheme="archivetune" />
+                    android:scheme="maxtune" />
             </intent-filter>
 
             <!-- Youtube filter -->
@@ -220,6 +220,7 @@
 
         <service
             android:name=".playback.MusicService"
+            android:icon="@mipmap/icon_pack_9e93960b0c46754338571b4f"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback"
             tools:ignore="ExportedService">

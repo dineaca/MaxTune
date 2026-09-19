@@ -8,6 +8,7 @@
 package moe.rukamori.archivetune.playback
 
 import android.content.Context
+import android.graphics.BitmapFactory
 import android.net.Uri
 
 /** Stores the user-selected artwork URI for an Android Auto folder. */
@@ -19,7 +20,18 @@ object AutoArtworkRepository {
             .getString(key, null)
             ?.let(Uri::parse)
 
-    fun importArtwork(context: Context, key: String, uri: Uri): Uri {
+    /**
+     * Persists [uri] as the artwork for [key], but only if it decodes to a raster bitmap.
+     *
+     * Android Auto icons are rendered through [android.graphics.BitmapFactory] (see
+     * [moe.rukamori.archivetune.utils.CoilBitmapLoader]), which handles PNG/JPG/WebP/etc. but not
+     * vector formats such as SVG. Rejecting undecodable images here avoids storing an artwork that
+     * would silently fail to show on the head unit.
+     *
+     * @return the persisted [uri] on success, or `null` when the image cannot be decoded.
+     */
+    fun importArtwork(context: Context, key: String, uri: Uri): Uri? {
+        if (!canDecode(context, uri)) return null
         runCatching {
             context.contentResolver.takePersistableUriPermission(
                 uri,
@@ -32,6 +44,16 @@ object AutoArtworkRepository {
             .apply()
         return uri
     }
+
+    /** True when [uri] points to an image the platform bitmap decoder can read. */
+    private fun canDecode(context: Context, uri: Uri): Boolean =
+        runCatching {
+            context.contentResolver.openInputStream(uri)?.use { stream ->
+                val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                BitmapFactory.decodeStream(stream, null, bounds)
+                bounds.outWidth > 0 && bounds.outHeight > 0
+            } ?: false
+        }.getOrDefault(false)
 
     fun resetArtwork(context: Context, key: String) {
         context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)

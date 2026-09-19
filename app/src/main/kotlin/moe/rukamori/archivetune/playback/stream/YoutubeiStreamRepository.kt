@@ -10,9 +10,11 @@ package moe.rukamori.archivetune.playback.stream
 import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.withTimeoutOrNull
 import moe.rukamori.archivetune.constants.AudioQuality
 import moe.rukamori.archivetune.innertube.NetworkGatekeeper
 import moe.rukamori.archivetune.innertube.YouTube
+import moe.rukamori.archivetune.innertube.models.YouTubeClient.Companion.WEB_REMIX
 import moe.rukamori.archivetune.innertube.utils.hasCompleteYouTubeLoginCookies
 import moe.rukamori.archivetune.morideobfuscator.youtubei.YoutubeiAudioQuality
 import moe.rukamori.archivetune.morideobfuscator.youtubei.YoutubeiException
@@ -132,7 +134,7 @@ class YoutubeiStreamRepository
                     throw failure
                 }
 
-            return ResolvedAudioStream(
+            val fallback = ResolvedAudioStream(
                 url = resolved.url,
                 requestHeaders = resolved.requestHeaders,
                 formatId = resolved.formatId,
@@ -151,6 +153,55 @@ class YoutubeiStreamRepository
                 loudnessDb = resolved.loudnessDb,
                 perceptualLoudnessDb = resolved.perceptualLoudnessDb,
                 playbackTrackingUrl = resolved.playbackTrackingUrl,
+            )
+            val wantsMaximumQuality = request.quality == AudioQuality.HIGHEST ||
+                request.quality == AudioQuality.AUTO && !request.networkMetered
+            if (!wantsMaximumQuality || !authState.hasLoginCookie || request.pinnedFormatId != null) return fallback
+
+            // WEB_CREATOR can succeed with only standard audio; check Music before accepting it for Max.
+            val upgrade = try {
+                withTimeoutOrNull(8_000L) {
+                    YTPlayerUtils.findPremiumPlaybackUpgrade(
+                        videoId = request.mediaId,
+                        playlistId = request.playlistId,
+                        authState = authState,
+                        minimumBitrate = fallback.bitrate,
+                        fallbackDurationSeconds = fallback.durationSeconds,
+                    )
+                }
+            } catch (cancellation: CancellationException) {
+                throw cancellation
+            } catch (failure: Exception) {
+                Timber.tag("YoutubeiResolver").d(failure, "Premium Music lookup failed; retaining resolved audio")
+                null
+            } ?: return fallback
+            val format = upgrade.format
+            Timber.tag("YoutubeiResolver").i(
+                "Max audio upgraded via WEB_REMIX: %d -> %d bps (itag %d)",
+                fallback.bitrate,
+                format.bitrate,
+                format.itag,
+            )
+            return fallback.copy(
+                url = upgrade.streamUrl,
+                requestHeaders = mapOf(
+                    "User-Agent" to WEB_REMIX.userAgent,
+                    "Origin" to WEB_REMIX.requestOrigin(),
+                    "Referer" to WEB_REMIX.requestReferer(),
+                ),
+                formatId = format.itag,
+                mimeType = format.mimeType.substringBefore(';'),
+                codecs = Regex("""codecs="([^"]+)"""").find(format.mimeType)?.groupValues?.get(1).orEmpty(),
+                bitrate = format.averageBitrate?.takeIf { it > 0 } ?: format.bitrate,
+                sampleRate = format.audioSampleRate,
+                contentLength = format.contentLength ?: 0L,
+                expiresAtMs = System.currentTimeMillis() + upgrade.streamExpiresInSeconds * 1000L,
+                runtimeVersion = null,
+                title = upgrade.videoDetails?.title ?: fallback.title,
+                durationSeconds = upgrade.videoDetails?.lengthSeconds?.toIntOrNull() ?: fallback.durationSeconds,
+                loudnessDb = format.loudnessDb ?: upgrade.audioConfig?.loudnessDb,
+                perceptualLoudnessDb = upgrade.audioConfig?.perceptualLoudnessDb,
+                playbackTrackingUrl = upgrade.playbackTracking?.videostatsPlaybackUrl?.baseUrl,
             )
         }
 
