@@ -94,6 +94,7 @@ import moe.rukamori.archivetune.constants.AiApiValidationStatus
 import moe.rukamori.archivetune.constants.AiProvider
 import moe.rukamori.archivetune.ui.component.DefaultDialog
 import moe.rukamori.archivetune.ui.component.IconButton
+import moe.rukamori.archivetune.ui.component.InfoLabel
 import moe.rukamori.archivetune.ui.component.ListPreference
 import moe.rukamori.archivetune.ui.component.PreferenceEntry
 import moe.rukamori.archivetune.ui.component.PreferenceGroup
@@ -111,6 +112,10 @@ private val AiProviderOptions =
         AiProvider.GEMINI,
         AiProvider.CHATGPT,
         AiProvider.OPENROUTER,
+        AiProvider.HUGGINGFACE,
+        AiProvider.VERCEL,
+        AiProvider.OPENCODE,
+        AiProvider.ORCAROUTER,
         AiProvider.CUSTOM,
         AiProvider.NONE,
     )
@@ -370,6 +375,15 @@ private fun AiIntegrationSettingsContent(
                 )
             }
         }
+
+        PreferenceGroup(title = stringResource(R.string.ai_usage_title)) {
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    InfoLabel(text = stringResource(R.string.ai_usage_lyrics))
+                    InfoLabel(text = stringResource(R.string.ai_usage_mixes))
+                }
+            }
+        }
     }
 }
 
@@ -565,6 +579,10 @@ private fun AiProvider.label(): String =
         AiProvider.CHATGPT -> stringResource(R.string.ai_provider_openai)
         AiProvider.GEMINI -> stringResource(R.string.ai_provider_gemini)
         AiProvider.OPENROUTER -> stringResource(R.string.ai_provider_openrouter)
+        AiProvider.HUGGINGFACE -> stringResource(R.string.ai_provider_huggingface)
+        AiProvider.VERCEL -> stringResource(R.string.ai_provider_vercel)
+        AiProvider.OPENCODE -> stringResource(R.string.ai_provider_opencode)
+        AiProvider.ORCAROUTER -> stringResource(R.string.ai_provider_orcarouter)
         AiProvider.CUSTOM -> stringResource(R.string.custom)
         AiProvider.NONE -> stringResource(R.string.ai_provider_none)
     }
@@ -628,13 +646,15 @@ private fun ModelPickerPreference(
     val description =
         when {
             isFetching && availableModels.isEmpty() -> stringResource(R.string.ai_model_loading)
-            availableModels.isEmpty() && needsCustomEndpoint ->
-                stringResource(R.string.ai_model_endpoint_required)
+            // A remembered selection is shown even before the list is re-fetched, so switching
+            // back to a provider surfaces its last used model instead of a generic hint.
+            selectedModel.isNotBlank() ->
+                availableModels.firstOrNull { it.id == selectedModel }?.displayName ?: selectedModel
 
-            availableModels.isEmpty() && !canFetch -> stringResource(R.string.ai_model_api_key_required)
+            needsCustomEndpoint -> stringResource(R.string.ai_model_endpoint_required)
+            !canFetch -> stringResource(R.string.ai_model_api_key_required)
             availableModels.isEmpty() -> stringResource(R.string.ai_model_fetch_hint)
-            selectedModel.isBlank() -> stringResource(R.string.ai_model_not_selected)
-            else -> availableModels.firstOrNull { it.id == selectedModel }?.displayName ?: selectedModel
+            else -> stringResource(R.string.ai_model_not_selected)
         }
 
     if (showSheet) {

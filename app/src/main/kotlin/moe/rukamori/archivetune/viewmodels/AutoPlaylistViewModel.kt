@@ -82,6 +82,10 @@ class AutoPlaylistViewModel
                             database.likedSongs(songSortType, descending, hideVideo).map { it.filterExplicit(hideExplicit) }
                         }
 
+                        "liked_more" -> {
+                            database.likedMoreSongs(songSortType, descending, hideVideo).map { it.filterExplicit(hideExplicit) }
+                        }
+
                         else -> {
                             MutableStateFlow(emptyList())
                         }
@@ -95,6 +99,7 @@ class AutoPlaylistViewModel
                 try {
                     when (playlist) {
                         "liked" -> syncUtils.syncLikedSongs()
+                        "liked_more" -> syncUtils.uploadLikedMoreSongsToYouTube()
                         else -> Unit
                     }
                 } catch (e: Exception) {

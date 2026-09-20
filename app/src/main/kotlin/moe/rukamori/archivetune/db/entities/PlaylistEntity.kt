@@ -49,6 +49,7 @@ data class PlaylistEntity(
 ) {
     companion object {
         const val LIKED_PLAYLIST_ID = "LP_LIKED"
+        const val LIKED_MORE_PLAYLIST_ID = "LP_LIKED_MORE"
         const val DOWNLOADED_PLAYLIST_ID = "LP_DOWNLOADED"
         private const val LOCAL_CUSTOM_COVER_PREFIX = "content://"
         private const val REMOTE_CUSTOM_COVER_MARKER = "studio_square_thumbnail"

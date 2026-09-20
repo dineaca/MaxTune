@@ -426,6 +426,7 @@ fun BottomSheetPlayer(
     val mediaMetadata by playerConnection.mediaMetadata.collectAsState()
     val currentSong by playerConnection.currentSong.collectAsState(initial = null)
     val currentSongLiked = currentSong?.song?.liked == true
+    val currentSongLikedMore = currentSong?.song?.likedMore == true
     val queueTitle by playerConnection.queueTitle.collectAsState()
     val currentFormat by playerConnection.currentFormat.collectAsState(initial = null)
     val queueWindows by playerConnection.queueWindows.collectAsState()
@@ -1325,6 +1326,7 @@ fun BottomSheetPlayer(
                                     durationMs = duration,
                                     textColor = littleTextColor,
                                     liked = currentSongLiked,
+                                    likedMore = currentSongLikedMore,
                                     onCollapse = state::collapseSoft,
                                     onToggleLike = playerConnection::toggleLike,
                                     onExpandQueue = openQueue,
@@ -1669,6 +1671,7 @@ fun BottomSheetPlayer(
                                         durationMs = duration,
                                         textColor = littleTextColor,
                                         liked = currentSongLiked,
+                                        likedMore = currentSongLikedMore,
                                         onCollapse = state::collapseSoft,
                                         onToggleLike = playerConnection::toggleLike,
                                         onExpandQueue = openQueue,
@@ -2670,6 +2673,7 @@ private fun LittlePlayerContent(
     onToggleLike: () -> Unit,
     onExpandQueue: () -> Unit,
     onMenuClick: () -> Unit,
+    likedMore: Boolean = false,
 ) {
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val titleColor = textColor.copy(alpha = 0.95f)
@@ -2806,7 +2810,7 @@ private fun LittlePlayerContent(
                 Spacer(Modifier.weight(1f))
 
                 Icon(
-                    painter = painterResource(if (liked) R.drawable.favorite else R.drawable.favorite_border),
+                    painter = painterResource(likeIconRes(liked, likedMore)),
                     contentDescription = null,
                     tint =
                         if (liked) {

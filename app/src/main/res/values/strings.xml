@@ -703,6 +703,7 @@
     <string name="enable_kugou">Enable KuGou lyrics provider</string>
     <string name="display">Display</string>
     <string name="romanization">Romanization</string>
+    <string name="romanization_description">Romanization rewrites lyrics from non-Latin scripts (such as Japanese, Korean, Chinese, or Hindi) into the Latin alphabet, so you can read and sing along phonetically without knowing the original script. Turn on a script below to show its romanized reading in place of the original characters.</string>
     <string name="hide_explicit">Hide explicit content</string>
     <string name="hide_video">Hide music videos</string>
     <string name="ai_content_filter">AI content filter</string>

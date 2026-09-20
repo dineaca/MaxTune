@@ -32,6 +32,14 @@ object AiTextService {
     private const val OpenAiModelsEndpoint = "https://api.openai.com/v1/models"
     private const val OpenRouterEndpoint = "https://openrouter.ai/api/v1/chat/completions"
     private const val OpenRouterModelsEndpoint = "https://openrouter.ai/api/v1/models"
+    private const val HuggingFaceEndpoint = "https://router.huggingface.co/v1/chat/completions"
+    private const val HuggingFaceModelsEndpoint = "https://router.huggingface.co/v1/models"
+    private const val VercelEndpoint = "https://ai-gateway.vercel.sh/v1/chat/completions"
+    private const val VercelModelsEndpoint = "https://ai-gateway.vercel.sh/v1/models"
+    private const val OpencodeEndpoint = "https://opencode.ai/zen/v1/chat/completions"
+    private const val OpencodeModelsEndpoint = "https://opencode.ai/zen/v1/models"
+    private const val OrcaRouterEndpoint = "https://api.orcarouter.ai/v1/chat/completions"
+    private const val OrcaRouterModelsEndpoint = "https://api.orcarouter.ai/v1/models"
     private const val GeminiBaseEndpoint = "https://generativelanguage.googleapis.com/v1beta"
 
     private val client =
@@ -144,6 +152,23 @@ object AiTextService {
                 )
             }
 
+            AiProvider.HUGGINGFACE,
+            AiProvider.VERCEL,
+            AiProvider.OPENCODE,
+            AiProvider.ORCAROUTER,
+            -> {
+                completeOpenAiCompatible(
+                    endpoint = chatCompletionsEndpointFor(config.provider),
+                    apiKey = config.apiKey,
+                    model = model,
+                    systemPrompt = systemPrompt,
+                    userPrompt = userPrompt,
+                    temperature = temperature,
+                    maxTokens = budget,
+                    responseSchema = responseSchema,
+                )
+            }
+
             AiProvider.CUSTOM -> {
                 completeOpenAiCompatible(
                     endpoint = AiEndpointResolver.chatCompletionsUrl(config.customEndpoint),
@@ -181,6 +206,11 @@ object AiTextService {
         return when (config.provider) {
             AiProvider.CHATGPT -> fetchOpenAiModels(OpenAiModelsEndpoint, config.apiKey)
             AiProvider.OPENROUTER -> fetchOpenAiModels(OpenRouterModelsEndpoint, config.apiKey)
+            AiProvider.HUGGINGFACE,
+            AiProvider.VERCEL,
+            AiProvider.OPENCODE,
+            AiProvider.ORCAROUTER,
+            -> fetchOpenAiModels(modelsEndpointFor(config.provider), config.apiKey)
             AiProvider.GEMINI -> fetchGeminiModels(config.apiKey)
             AiProvider.CUSTOM ->
                 fetchOpenAiModels(
@@ -318,11 +348,37 @@ object AiTextService {
         return content ?: throw AiServiceException("AI API returned an empty response")
     }
 
+    /** Chat completions route for the OpenAI-compatible gateways served through fixed endpoints. */
+    private fun chatCompletionsEndpointFor(provider: AiProvider): String =
+        when (provider) {
+            AiProvider.HUGGINGFACE -> HuggingFaceEndpoint
+            AiProvider.VERCEL -> VercelEndpoint
+            AiProvider.OPENCODE -> OpencodeEndpoint
+            AiProvider.ORCAROUTER -> OrcaRouterEndpoint
+            else -> throw AiServiceException("No AI endpoint configured")
+        }
+
+    /** Model listing route for the OpenAI-compatible gateways served through fixed endpoints. */
+    private fun modelsEndpointFor(provider: AiProvider): String =
+        when (provider) {
+            AiProvider.HUGGINGFACE -> HuggingFaceModelsEndpoint
+            AiProvider.VERCEL -> VercelModelsEndpoint
+            AiProvider.OPENCODE -> OpencodeModelsEndpoint
+            AiProvider.ORCAROUTER -> OrcaRouterModelsEndpoint
+            else -> throw AiServiceException("No AI endpoint configured")
+        }
+
     private fun defaultModelFor(provider: AiProvider): String =
         when (provider) {
             AiProvider.CHATGPT -> "gpt-4o"
             AiProvider.GEMINI -> "gemini-3.5-flash"
             AiProvider.OPENROUTER -> "~openai/gpt-latest"
+            // Multi-provider gateways expect a provider-namespaced model id.
+            AiProvider.VERCEL -> "openai/gpt-4o"
+            AiProvider.ORCAROUTER -> "openai/gpt-4o"
+            AiProvider.OPENCODE -> "gpt-5"
+            // Hugging Face routes through named repositories, so there is no safe universal default.
+            AiProvider.HUGGINGFACE -> throw AiServiceException("No AI model configured")
             AiProvider.CUSTOM -> throw AiServiceException("No AI model configured")
             AiProvider.NONE -> throw AiServiceException("AI provider is disabled")
         }

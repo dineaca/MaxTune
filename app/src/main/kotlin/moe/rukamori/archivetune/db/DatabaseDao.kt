@@ -313,6 +313,133 @@ interface DatabaseDao {
     @Query("SELECT COUNT(1) FROM song WHERE liked")
     fun likedSongsCount(): Flow<Int>
 
+    // --- "Liked more songs" (cumulative subset of liked) ---
+
+    @Transaction
+    @Query("SELECT * FROM song WHERE likedMore ORDER BY rowId")
+    fun likedMoreSongsByRowIdAsc(): Flow<List<Song>>
+
+    @Transaction
+    @Query("SELECT * FROM song WHERE likedMore ORDER BY likedMoreDate, rowId")
+    fun likedMoreSongsByCreateDateAsc(): Flow<List<Song>>
+
+    @Transaction
+    @Query("SELECT * FROM song WHERE likedMore ORDER BY title")
+    fun likedMoreSongsByNameAsc(): Flow<List<Song>>
+
+    @Transaction
+    @Query("SELECT * FROM song WHERE likedMore ORDER BY totalPlayTime")
+    fun likedMoreSongsByPlayTimeAsc(): Flow<List<Song>>
+
+    @Transaction
+    @Query(
+        """
+        SELECT * FROM song
+        WHERE likedMore AND isMusicVideo = 0
+        ORDER BY song.rowid
+        """,
+    )
+    fun likedMoreSongsByRowIdAscNoVideo(): Flow<List<Song>>
+
+    @Transaction
+    @Query(
+        """
+        SELECT * FROM song
+        WHERE likedMore AND isMusicVideo = 0
+        ORDER BY likedMoreDate, song.rowid
+        """,
+    )
+    fun likedMoreSongsByCreateDateAscNoVideo(): Flow<List<Song>>
+
+    @Transaction
+    @Query(
+        """
+        SELECT * FROM song
+        WHERE likedMore AND isMusicVideo = 0
+        ORDER BY title
+        """,
+    )
+    fun likedMoreSongsByNameAscNoVideo(): Flow<List<Song>>
+
+    @Transaction
+    @Query(
+        """
+        SELECT * FROM song
+        WHERE likedMore AND isMusicVideo = 0
+        ORDER BY totalPlayTime
+        """,
+    )
+    fun likedMoreSongsByPlayTimeAscNoVideo(): Flow<List<Song>>
+
+    fun likedMoreSongs(
+        sortType: SongSortType,
+        descending: Boolean,
+        filterVideo: Boolean = false,
+    ) = when (sortType) {
+        SongSortType.CREATE_DATE -> {
+            if (filterVideo) {
+                likedMoreSongsByCreateDateAscNoVideo()
+            } else {
+                likedMoreSongsByCreateDateAsc()
+            }
+        }
+
+        SongSortType.NAME -> {
+            (
+                if (filterVideo) {
+                    likedMoreSongsByNameAscNoVideo()
+                } else {
+                    likedMoreSongsByNameAsc()
+                }
+            ).map { songs ->
+                val collator = Collator.getInstance(Locale.getDefault())
+                collator.strength = Collator.PRIMARY
+                songs.sortedWith(compareBy(collator) { it.song.title })
+            }
+        }
+
+        SongSortType.ARTIST -> {
+            (
+                if (filterVideo) {
+                    likedMoreSongsByRowIdAscNoVideo()
+                } else {
+                    likedMoreSongsByRowIdAsc()
+                }
+            ).map { songs ->
+                val collator = Collator.getInstance(Locale.getDefault())
+                collator.strength = Collator.PRIMARY
+                songs.sortedWith(
+                    compareBy(collator) { song ->
+                        song.artists.joinToString("") { artist -> artist.name }
+                    },
+                )
+            }
+        }
+
+        SongSortType.PLAY_TIME -> {
+            if (filterVideo) {
+                likedMoreSongsByPlayTimeAscNoVideo()
+            } else {
+                likedMoreSongsByPlayTimeAsc()
+            }
+        }
+    }.map { songs ->
+        songs.filter { song -> song.artists.none { it.blockedAt != null } }.reversed(descending)
+    }
+
+    @Transaction
+    @Query("SELECT COUNT(1) FROM song WHERE likedMore")
+    fun likedMoreSongsCount(): Flow<Int>
+
+    // Persists only the "liked more" dimension so the ordinary like flow (which syncs YouTube and
+    // writes liked/likedDate/inLibrary) is left untouched.
+    @Query("UPDATE song SET likedMore = :likedMore, likedMoreDate = :likedMoreDate WHERE id = :songId")
+    suspend fun updateSongLikedMore(
+        songId: String,
+        likedMore: Boolean,
+        likedMoreDate: LocalDateTime?,
+    )
+
     @Transaction
     @Query("SELECT song.* FROM song JOIN song_album_map ON song.id = song_album_map.songId WHERE song_album_map.albumId = :albumId")
     fun albumSongs(albumId: String): Flow<List<Song>>

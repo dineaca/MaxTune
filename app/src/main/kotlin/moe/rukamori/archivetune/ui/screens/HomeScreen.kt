@@ -473,6 +473,7 @@ private fun HomeContent(
                         ) {
                             HomeSectionHeader(
                                 title = stringResource(R.string.keep_listening),
+                                onClick = { navController.navigate("keep_listening") },
                                 modifier = Modifier.animateItem(),
                             )
                         }

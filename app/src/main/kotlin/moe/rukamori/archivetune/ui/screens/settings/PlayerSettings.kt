@@ -74,6 +74,7 @@ import moe.rukamori.archivetune.constants.AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_DEF
 import moe.rukamori.archivetune.constants.AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_MAX
 import moe.rukamori.archivetune.constants.AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_MIN
 import moe.rukamori.archivetune.constants.AutoDownloadOnLikeKey
+import moe.rukamori.archivetune.constants.LikedMoreSongsKey
 import moe.rukamori.archivetune.constants.AutoDownloadOnRepeatKey
 import moe.rukamori.archivetune.constants.AutoDownloadOnRepeatPercentageKey
 import moe.rukamori.archivetune.constants.AutoDownloadOnRepeatPlayCountKey
@@ -236,6 +237,11 @@ fun PlayerSettings(navController: NavController) {
     val (autoDownloadOnLike, onAutoDownloadOnLikeChange) =
         rememberPreference(
             AutoDownloadOnLikeKey,
+            defaultValue = false,
+        )
+    val (likedMoreSongs, onLikedMoreSongsChange) =
+        rememberPreference(
+            LikedMoreSongsKey,
             defaultValue = false,
         )
     val (autoDownloadOnRepeat, onAutoDownloadOnRepeatChange) =
@@ -749,6 +755,16 @@ fun PlayerSettings(navController: NavController) {
                         icon = { Icon(painterResource(R.drawable.download), null) },
                         checked = autoDownloadOnLike,
                         onCheckedChange = onAutoDownloadOnLikeChange,
+                    )
+                }
+
+                item {
+                    SwitchPreference(
+                        title = { Text(stringResource(R.string.liked_more_songs)) },
+                        description = stringResource(R.string.liked_more_songs_desc),
+                        icon = { Icon(painterResource(R.drawable.favorite_add), null) },
+                        checked = likedMoreSongs,
+                        onCheckedChange = onLikedMoreSongsChange,
                     )
                 }
 

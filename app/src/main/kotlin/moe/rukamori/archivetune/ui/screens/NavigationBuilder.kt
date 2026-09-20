@@ -178,6 +178,9 @@ fun NavGraphBuilder.navigationBuilder(
     composable("account") {
         AccountScreen(navController, scrollBehavior)
     }
+    composable("keep_listening") {
+        KeepListeningScreen(navController, scrollBehavior, homeViewModel)
+    }
     composable("new_release") {
         NewReleaseScreen(navController, scrollBehavior)
     }

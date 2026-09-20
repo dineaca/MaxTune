@@ -147,6 +147,7 @@ import moe.rukamori.archivetune.constants.AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_DEF
 import moe.rukamori.archivetune.constants.AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_MAX
 import moe.rukamori.archivetune.constants.AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_MIN
 import moe.rukamori.archivetune.constants.AutoDownloadOnLikeKey
+import moe.rukamori.archivetune.constants.LikedMoreSongsKey
 import moe.rukamori.archivetune.constants.AutoDownloadOnRepeatKey
 import moe.rukamori.archivetune.constants.AutoDownloadOnRepeatPercentageKey
 import moe.rukamori.archivetune.constants.AutoDownloadOnRepeatPlayCountKey
@@ -357,14 +358,17 @@ class MusicService :
     private var audioFocusRequestPending = false
     private var androidAutoDisconnectGeneration = 0L
     private var androidAutoProjectionConnected = false
+    private var androidAutoBrowserConnected = false
+    private var androidAutoFocusRecoveryJob: Job? = null
     private lateinit var carConnection: androidx.car.app.connection.CarConnection
     private val carConnectionObserver = androidx.lifecycle.Observer<Int> { type ->
         val wasConnected = androidAutoProjectionConnected
         androidAutoProjectionConnected = type == androidx.car.app.connection.CarConnection.CONNECTION_TYPE_PROJECTION
         if (!wasConnected && androidAutoProjectionConnected) {
-            refreshAudioFocusForActivePlayback()
+            handleAndroidAutoConnected()
         }
         if (wasConnected && type == androidx.car.app.connection.CarConnection.CONNECTION_TYPE_NOT_CONNECTED) {
+            androidAutoFocusRecoveryJob?.cancel()
             handleAndroidAutoDisconnected()
         }
     }
@@ -1328,9 +1332,11 @@ class MusicService :
             toggleStartRadio = ::toggleStartRadio
             toggleInfiniteQueue = ::toggleInfiniteQueue
             toggleLibrary = ::toggleLibrary
-            onAndroidAutoDisconnected = {
-                if (!androidAutoProjectionConnected) handleAndroidAutoDisconnected()
+            onAndroidAutoConnected = {
+                androidAutoBrowserConnected = true
+                handleAndroidAutoConnected()
             }
+            onAndroidAutoDisconnected = ::handleAndroidAutoBrowserDisconnected
             onAutoQueueStarted = ::applyAutoQueueContext
         }
         mediaSession =
@@ -1344,6 +1350,15 @@ class MusicService :
                         PendingIntent.FLAG_IMMUTABLE,
                     ),
                 ).setBitmapLoader(CoilBitmapLoader(this, scope))
+                // Android Auto refreshes its Now Playing queue on every session update. With
+                // periodic position updates enabled (the default), the session republishes state
+                // roughly once per second, which makes Auto rebuild the queue list continuously:
+                // it snaps the scroll back to the top while the user is scrolling and prevents the
+                // list from anchoring on the currently playing track when opened. Disabling the
+                // periodic push stops the churn; position still updates on discrete events
+                // (play/pause/seek/transition) and Auto extrapolates the progress bar locally.
+                // See androidx/media#2192.
+                .setPeriodicPositionUpdateEnabled(false)
                 .build()
         setMediaNotificationProvider(
             ArchiveTuneMediaNotificationProvider(
@@ -3540,6 +3555,48 @@ class MusicService :
         ensureAudioFocusForActivePlayback()
     }
 
+    private fun handleAndroidAutoConnected() {
+        // Fast path: some head units only need the focus re-grabbed on the new route.
+        refreshAudioFocusForActivePlayback()
+        // The connected signal arrives before the car has finished opening its media audio
+        // channel, so a focus grant issued right now can settle on the phone's previous route and
+        // never reach the car. Playback then runs but stays silent until something forces a fresh
+        // focus transition on the ready route -- the reason starting another car app "unlocks" the
+        // sound. Re-issue a genuine focus request a few times after the route settles so at least
+        // one grant lands on the established car channel.
+        if (!::player.isInitialized) return
+        androidAutoFocusRecoveryJob?.cancel()
+        androidAutoFocusRecoveryJob =
+            scope.launch {
+                for (stepDelay in ANDROID_AUTO_FOCUS_REACQUIRE_DELAYS_MS) {
+                    delay(stepDelay)
+                    if (!androidAutoProjectionConnected && !androidAutoBrowserConnected) return@launch
+                    if (!::player.isInitialized || !player.playWhenReady) return@launch
+                    reacquireAudioFocusForAndroidAuto()
+                }
+            }
+    }
+
+    private fun reacquireAudioFocusForAndroidAuto() {
+        if (audioFocusLevel >= AudioFocusBehavior.LEVEL_1.ordinal && isInPhoneCall()) return
+        ensureStartedAsForeground()
+        // requestAudioFocus() short-circuits while we already hold focus, so drop it first to
+        // guarantee the system sees a brand-new request on the current (now car) route.
+        keepingPlaybackWithoutAudioFocus = false
+        abandonAudioFocus()
+        if (!requestAudioFocus()) {
+            // A delayed or denied grant means the car cannot route us yet; pause and let the
+            // delayed AUDIOFOCUS_GAIN callback resume playback once the channel is ready.
+            pauseForAudioFocusLoss(resumeWhenFocusReturns = true)
+        }
+    }
+
+    private fun handleAndroidAutoBrowserDisconnected() {
+        androidAutoBrowserConnected = false
+        androidAutoFocusRecoveryJob?.cancel()
+        if (!androidAutoProjectionConnected) handleAndroidAutoDisconnected()
+    }
+
     private fun ensureAudioFocusForActivePlayback(): Boolean {
         if (!player.playWhenReady) return true
         if (audioFocusLevel >= AudioFocusBehavior.LEVEL_1.ordinal && isInPhoneCall()) {
@@ -4197,15 +4254,27 @@ class MusicService :
 
     private fun updateNotification() {
         try {
+            val likeStateSong = currentSong.value?.song
+            val likeState = likeStateSong?.liked == true
+            val likeMoreState = likeStateSong?.likedMore == true
             val likeButton =
                 CommandButton
                     .Builder()
                     .setDisplayName(
                         getString(
-                            if (currentSong.value?.song?.liked == true) R.string.action_remove_like else R.string.action_like,
+                            when {
+                                likeMoreState -> R.string.action_remove_like_more
+                                likeState -> R.string.action_remove_like
+                                else -> R.string.action_like
+                            },
                         ),
-                    ).setIconResId(if (currentSong.value?.song?.liked == true) R.drawable.favorite else R.drawable.favorite_border)
-                    .setSessionCommand(CommandToggleLike)
+                    ).setIconResId(
+                        when {
+                            likeMoreState -> R.drawable.favorite_add
+                            likeState -> R.drawable.favorite
+                            else -> R.drawable.favorite_border
+                        },
+                    ).setSessionCommand(CommandToggleLike)
                     .setEnabled(currentSong.value != null)
                     .build()
 
@@ -6449,6 +6518,11 @@ class MusicService :
         val mediaMetadata = currentMediaMetadata.value ?: return
         ioScope.launch {
             try {
+                val likedMoreEnabled = dataStore.get(LikedMoreSongsKey, false)
+                // Captured across the transaction so the "Liked more songs" YouTube playlist can be
+                // updated after the local like state has been committed.
+                var likedMoreSyncSong: SongEntity? = null
+                var likedMoreSyncAdded = false
                 val result =
                     toggleLikeMutex.withLock {
                         val requestedSong =
@@ -6462,10 +6536,37 @@ class MusicService :
                                             getSongById(mediaMetadata.id)
                                         }
                                         ?: return@withTransaction null
-                                currentSongEntity.song.toggleLike()
+                                val wasLikedMore = currentSongEntity.song.likedMore
+                                val newSong =
+                                    if (likedMoreEnabled) {
+                                        currentSongEntity.song.cycleLikeMore()
+                                    } else {
+                                        currentSongEntity.song.toggleLike()
+                                    }
+                                // The "liked more" column is not handled by syncUtils.likeSong, so
+                                // persist it here. The liked/YouTube dimension is left to likeSong.
+                                updateSongLikedMore(newSong.id, newSong.likedMore, newSong.likedMoreDate)
+                                if (wasLikedMore != newSong.likedMore) {
+                                    likedMoreSyncSong = newSong
+                                    likedMoreSyncAdded = newSong.likedMore
+                                }
+                                newSong
                             } ?: return@withLock null
                         syncUtils.likeSong(requestedSong)
                     } ?: return@launch
+
+                // Mirror the change to the account's "Liked more songs" playlist off the like path.
+                likedMoreSyncSong?.let { syncSong ->
+                    ioScope.launch {
+                        try {
+                            syncUtils.syncLikedMoreSong(syncSong, added = likedMoreSyncAdded)
+                        } catch (error: CancellationException) {
+                            throw error
+                        } catch (error: Exception) {
+                            reportException(error)
+                        }
+                    }
+                }
                 val song =
                     result.getOrElse { error ->
                         reportException(error)
@@ -9345,6 +9446,7 @@ class MusicService :
         const val QUICK_PICKS = "quick_picks"
         const val RECENT = "recent"
         const val LIKED = "liked"
+        const val LIKED_MORE = "liked_more"
         const val DOWNLOADED = "downloaded"
         const val CACHED = "cached"
         const val LOCAL = "local"
@@ -9390,6 +9492,14 @@ class MusicService :
         const val AUDIO_EFFECT_ROUTE_REBIND_DELAY_MS = 200L
         const val AUDIO_ROUTE_RECOVERY_MIN_INTERVAL_MS = 1_500L
         const val AUDIO_ROUTE_RECOVERY_RESUME_DELAY_MS = 150L
+
+        /**
+         * Cumulative delays after Android Auto connects at which a fresh audio-focus request is
+         * re-issued. The car head unit opens its media audio channel a moment after the connection
+         * is reported, so spacing genuine focus grants across this window ensures at least one lands
+         * on the established car route instead of the phone's previous route.
+         */
+        val ANDROID_AUTO_FOCUS_REACQUIRE_DELAYS_MS = longArrayOf(1_200L, 1_600L, 2_000L)
         const val DEVICE_MUTE_PLAYBACK_NOTICE_INTERVAL_MS = 1_200L
         const val MIN_AUDIO_FOCUS_VOLUME_FACTOR = 0.2f
 

@@ -99,6 +99,7 @@ fun CurrentSongHeader(
     sheetState: BottomSheetState,
     mediaMetadata: MediaMetadata?,
     liked: Boolean,
+    likedMore: Boolean = false,
     isPlaying: Boolean,
     repeatMode: Int,
     shuffleModeEnabled: Boolean,
@@ -206,14 +207,7 @@ fun CurrentSongHeader(
                     ),
             ) {
                 Icon(
-                    painter =
-                        painterResource(
-                            if (liked) {
-                                R.drawable.favorite
-                            } else {
-                                R.drawable.favorite_border
-                            },
-                        ),
+                    painter = painterResource(likeIconRes(liked, likedMore)),
                     contentDescription = stringResource(R.string.action_like),
                     modifier = Modifier.size(26.dp),
                 )

@@ -160,6 +160,7 @@ fun Queue(
     val mediaMetadata by playerConnection.mediaMetadata.collectAsState()
     val currentSong by playerConnection.currentSong.collectAsState(initial = null)
     val currentSongLiked = currentSong?.song?.liked == true
+    val currentSongLikedMore = currentSong?.song?.likedMore == true
 
     val currentFormat by playerConnection.currentFormat.collectAsState(initial = null)
     val queueTitle by playerConnection.queueTitle.collectAsState()
@@ -843,6 +844,7 @@ fun Queue(
                     sheetState = state,
                     mediaMetadata = mediaMetadata,
                     liked = currentSongLiked,
+                    likedMore = currentSongLikedMore,
                     isPlaying = isPlaying,
                     repeatMode = repeatMode,
                     shuffleModeEnabled = playerConnection.player.shuffleModeEnabled,

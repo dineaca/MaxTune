@@ -1174,7 +1174,9 @@ fun KeepListeningSection(
     scope: CoroutineScope,
     modifier: Modifier = Modifier,
 ) {
-    val rows = if (keepListening.size > 6) 2 else 1
+    // On Home the shelf is always a single scrollable row, matching the other shelves; the full,
+    // two-tiles-per-row grid lives on the dedicated KeepListeningScreen reached via the header arrow.
+    val rows = 1
     val gridHeight =
         (
             GridThumbnailHeight +
@@ -1555,7 +1557,7 @@ private fun YouTubeGridItemWrapper(
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun LocalGridItem(
+internal fun LocalGridItem(
     item: LocalItem,
     mediaMetadata: MediaMetadata?,
     isPlaying: Boolean,

@@ -271,6 +271,10 @@ enum class AiProvider {
     CHATGPT,
     GEMINI,
     OPENROUTER,
+    HUGGINGFACE,
+    VERCEL,
+    OPENCODE,
+    ORCAROUTER,
     CUSTOM,
     NONE,
 }
@@ -332,6 +336,14 @@ val CrossfadeDurationKey = floatPreferencesKey("crossfadeDuration")
 val CrossfadeGaplessKey = booleanPreferencesKey("crossfadeGapless")
 val AutoLoadMoreKey = booleanPreferencesKey("autoLoadMore")
 val AutoDownloadOnLikeKey = booleanPreferencesKey("autoDownloadOnLike")
+
+// When enabled, the like/heart control cycles through three states
+// (not liked -> liked -> liked more) so songs can also be added to the "Liked more songs" playlist.
+val LikedMoreSongsKey = booleanPreferencesKey("likedMoreSongs")
+
+// Remembers the YouTube Music playlist id that backs the "Liked more songs" playlist so the
+// app can keep it uploaded/synced with the signed-in account.
+val LikedMorePlaylistBrowseIdKey = stringPreferencesKey("likedMorePlaylistBrowseId")
 
 // Auto-download a song once it has been listened to often enough: every play that reached at least
 // AutoDownloadOnRepeatPercentageKey percent of the track counts, and the download starts once

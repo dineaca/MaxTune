@@ -126,7 +126,11 @@ fun AutoPlaylistScreen(
     val isPlaying by playerConnection.isPlaying.collectAsStateWithLifecycle()
     val mediaMetadata by playerConnection.mediaMetadata.collectAsStateWithLifecycle()
     val playlist =
-        if (viewModel.playlist == "liked") stringResource(R.string.liked) else stringResource(R.string.offline)
+        when (viewModel.playlist) {
+            "liked" -> stringResource(R.string.liked)
+            "liked_more" -> stringResource(R.string.liked_more_songs)
+            else -> stringResource(R.string.offline)
+        }
 
     val songs by viewModel.likedSongs.collectAsStateWithLifecycle()
 
@@ -148,6 +152,7 @@ fun AutoPlaylistScreen(
     val playlistType =
         when (playlistId) {
             "liked" -> PlaylistType.LIKE
+            "liked_more" -> PlaylistType.LIKE
             "downloaded" -> PlaylistType.DOWNLOAD
             else -> PlaylistType.OTHER
         }

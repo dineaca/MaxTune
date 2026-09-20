@@ -604,7 +604,10 @@ fun LyricsSettings(
             }
         }
 
-        PreferenceGroup(title = stringResource(R.string.romanization)) {
+        PreferenceGroup(
+            title = stringResource(R.string.romanization),
+            description = stringResource(R.string.romanization_description),
+        ) {
             item {
                 SwitchPreference(
                     title = { Text(stringResource(R.string.lyrics_romanize_japanese)) },

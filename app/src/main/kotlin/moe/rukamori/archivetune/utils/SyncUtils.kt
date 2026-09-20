@@ -9,6 +9,7 @@ package moe.rukamori.archivetune.utils
 
 import android.content.Context
 import android.os.SystemClock
+import androidx.datastore.preferences.core.edit
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -29,7 +30,9 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
+import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.constants.InnerTubeCookieKey
+import moe.rukamori.archivetune.constants.LikedMorePlaylistBrowseIdKey
 import moe.rukamori.archivetune.constants.SelectedYtmPlaylistsKey
 import moe.rukamori.archivetune.constants.YtmSyncKey
 import moe.rukamori.archivetune.db.MusicDatabase
@@ -37,6 +40,7 @@ import moe.rukamori.archivetune.db.entities.ArtistEntity
 import moe.rukamori.archivetune.db.entities.Playlist
 import moe.rukamori.archivetune.db.entities.PlaylistEntity
 import moe.rukamori.archivetune.db.entities.PlaylistSongMap
+import moe.rukamori.archivetune.db.entities.SetVideoIdEntity
 import moe.rukamori.archivetune.db.entities.SongEntity
 import moe.rukamori.archivetune.innertube.YouTube
 import moe.rukamori.archivetune.innertube.models.AlbumItem
@@ -77,6 +81,7 @@ class SyncUtils
         private val syncMutex = Mutex()
         private val likedSongsSyncMutex = Mutex()
         private val playlistSyncMutex = Mutex()
+        private val likedMorePlaylistMutex = Mutex()
         private val dbWriteSemaphore = Semaphore(2)
         private val songLikeMutationMutexes = Array(SONG_LIKE_MUTATION_STRIPE_COUNT) { Mutex() }
         private val pendingSongLikes = ConcurrentHashMap<String, PendingSongLike>()
@@ -242,6 +247,109 @@ class SyncUtils
         }
 
         private fun isSyncStillEnabled(gen: Long): Boolean = syncEnabled.value && syncGeneration.get() == gen
+
+        // ---------------------------------------------------------------------------------------
+        // "Liked more songs" YouTube upload/sync
+        //
+        // "Liked more songs" has no native YouTube equivalent, so it is mirrored to a real playlist
+        // on the signed-in account. The playlist id is remembered in LikedMorePlaylistBrowseIdKey.
+        // ---------------------------------------------------------------------------------------
+
+        private suspend fun likedMorePlaylistId(): String? =
+            context.dataStore.data
+                .map { it[LikedMorePlaylistBrowseIdKey] }
+                .first()
+                ?.takeIf { it.isNotBlank() }
+
+        /**
+         * Returns the YouTube playlist id backing "Liked more songs", creating (and remembering) the
+         * playlist on the account when it does not exist yet. Returns null when not signed in or the
+         * playlist could not be created.
+         */
+        private suspend fun ensureLikedMoreYouTubePlaylistId(): String? {
+            likedMorePlaylistId()?.let { return it }
+            return likedMorePlaylistMutex.withLock {
+                likedMorePlaylistId()?.let { return@withLock it }
+                if (!isLoggedIn() || !isYtmSyncEnabled()) return@withLock null
+                val created =
+                    YouTube
+                        .createPlaylist(context.getString(R.string.liked_more_songs))
+                        .getOrNull()
+                        ?.takeIf { it.isNotBlank() }
+                        ?: return@withLock null
+                context.dataStore.edit { it[LikedMorePlaylistBrowseIdKey] = created }
+                created
+            }
+        }
+
+        /**
+         * Keeps the account's "Liked more songs" playlist in step with a single like-more change.
+         * Adding a song creates the playlist on demand; removing one is best-effort and skipped when
+         * the set-video id needed by YouTube is unknown.
+         */
+        suspend fun syncLikedMoreSong(
+            song: SongEntity,
+            added: Boolean,
+        ) {
+            if (song.isLocal) return
+            if (!isLoggedIn() || !isYtmSyncEnabled()) return
+            try {
+                if (added) {
+                    val playlistId = ensureLikedMoreYouTubePlaylistId() ?: return
+                    val setVideoId =
+                        YouTube.addToPlaylist(playlistId, song.id).getOrNull()?.takeIf { it.isNotBlank() }
+                    if (setVideoId != null) {
+                        database.insert(SetVideoIdEntity(videoId = song.id, setVideoId = setVideoId))
+                    }
+                } else {
+                    val playlistId = likedMorePlaylistId() ?: return
+                    val setVideoId = database.getSetVideoId(song.id)?.setVideoId?.takeIf { it.isNotBlank() } ?: return
+                    YouTube.removeFromPlaylist(playlistId, song.id, setVideoId)
+                }
+            } catch (cancellation: CancellationException) {
+                throw cancellation
+            } catch (error: Exception) {
+                Timber.w(error, "Failed to sync liked-more song ${song.id} to YouTube")
+            }
+        }
+
+        /**
+         * Uploads every current "Liked more" song to the account playlist, creating it if needed and
+         * skipping songs that are already members. Safe to call repeatedly.
+         */
+        suspend fun uploadLikedMoreSongsToYouTube() {
+            if (!isLoggedIn() || !isYtmSyncEnabled()) return
+            try {
+                val songs =
+                    database
+                        .likedMoreSongs(
+                            moe.rukamori.archivetune.constants.SongSortType.CREATE_DATE,
+                            descending = false,
+                        ).first()
+                        .map { it.song }
+                        .filterNot { it.isLocal }
+                if (songs.isEmpty()) return
+                // ensureLikedMoreYouTubePlaylistId manages its own locking, so it must not be called
+                // while holding likedMorePlaylistMutex.
+                val playlistId = ensureLikedMoreYouTubePlaylistId() ?: return
+                val missing =
+                    songs.filter { database.getSetVideoId(it.id)?.setVideoId.isNullOrBlank() }
+                if (missing.isEmpty()) return
+                val setVideoIds =
+                    YouTube
+                        .addSongsToPlaylist(playlistId, missing.map { it.id })
+                        .getOrNull()
+                        .orEmpty()
+                missing.forEachIndexed { index, song ->
+                    val setVideoId = setVideoIds.getOrNull(index)?.takeIf { it.isNotBlank() } ?: return@forEachIndexed
+                    database.insert(SetVideoIdEntity(videoId = song.id, setVideoId = setVideoId))
+                }
+            } catch (cancellation: CancellationException) {
+                throw cancellation
+            } catch (error: Exception) {
+                Timber.w(error, "Failed to upload liked-more songs to YouTube")
+            }
+        }
 
         suspend fun likeSong(song: SongEntity): Result<SongEntity> {
             val mutationMutex = songLikeMutationMutexes[(song.id.hashCode() and Int.MAX_VALUE) % SONG_LIKE_MUTATION_STRIPE_COUNT]

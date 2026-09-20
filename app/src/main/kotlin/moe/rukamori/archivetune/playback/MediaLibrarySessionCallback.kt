@@ -96,6 +96,7 @@ import moe.rukamori.archivetune.ui.screens.settings.autoTopLevelTitleRes
 import moe.rukamori.archivetune.constants.HideExplicitKey
 import moe.rukamori.archivetune.constants.HideVideoKey
 import moe.rukamori.archivetune.constants.HomeSectionKeys
+import moe.rukamori.archivetune.constants.LikedMoreSongsKey
 import moe.rukamori.archivetune.constants.MediaSessionConstants
 import moe.rukamori.archivetune.constants.MyTopFilter
 import moe.rukamori.archivetune.constants.PlaylistSongSortType
@@ -162,6 +163,7 @@ class MediaLibrarySessionCallback
         var toggleStartRadio: () -> Unit = {}
         var toggleLibrary: () -> Unit = {}
         var toggleInfiniteQueue: () -> Unit = {}
+        var onAndroidAutoConnected: () -> Unit = {}
         var onAndroidAutoDisconnected: () -> Unit = {}
         var onAutoQueueStarted: (AutoQueueContext) -> Unit = {}
 
@@ -271,8 +273,13 @@ class MediaLibrarySessionCallback
             controller: MediaSession.ControllerInfo,
         ): MediaSession.ConnectionResult {
             if (isAndroidAuto(controller) && session is MediaLibrarySession) {
+                val hadAutoBrowser = activeAutoBrowsers.isNotEmpty()
                 activeAutoBrowsers[controller] = session
                 observeAutoLibraryChanges()
+                // The first Auto browser connecting is the most reliable signal that playback is
+                // moving to the car, so re-establish audio focus on the car route from here even if
+                // CarConnection projection state has not reported yet.
+                if (!hadAutoBrowser) onAndroidAutoConnected()
             }
             return MediaSession.ConnectionResult.accept(
                 MediaSession.ConnectionResult.DEFAULT_SESSION_AND_LIBRARY_COMMANDS
@@ -964,30 +971,54 @@ class MediaLibrarySessionCallback
                         MusicService.PLAYLIST -> {
                             val likedSongCount = database.likedSongsCount().first()
                             val downloadedSongCount = downloadUtil.downloads.value.size
-                            listOf(
-                                queueMediaItem(
-                                    "${MusicService.PLAYLIST}/${PlaylistEntity.LIKED_PLAYLIST_ID}",
-                                    context.getString(R.string.liked_songs),
-                                    context.resources.getQuantityString(
-                                        R.plurals.n_song,
-                                        likedSongCount,
-                                        likedSongCount,
+                            val likedMoreEnabled = context.dataStore.get(LikedMoreSongsKey, false)
+                            buildList {
+                                add(
+                                    queueMediaItem(
+                                        "${MusicService.PLAYLIST}/${PlaylistEntity.LIKED_PLAYLIST_ID}",
+                                        context.getString(R.string.liked_songs),
+                                        context.resources.getQuantityString(
+                                            R.plurals.n_song,
+                                            likedSongCount,
+                                            likedSongCount,
+                                        ),
+                                        drawableUri(R.drawable.favorite),
+                                        MediaMetadata.MEDIA_TYPE_PLAYLIST,
+                                        browsable = false,
                                     ),
-                                    drawableUri(R.drawable.favorite),
-                                    MediaMetadata.MEDIA_TYPE_PLAYLIST,
-                                ),
-                                queueMediaItem(
-                                    "${MusicService.PLAYLIST}/${PlaylistEntity.DOWNLOADED_PLAYLIST_ID}",
-                                    context.getString(R.string.downloaded_songs),
-                                    context.resources.getQuantityString(
-                                        R.plurals.n_song,
-                                        downloadedSongCount,
-                                        downloadedSongCount,
+                                )
+                                if (likedMoreEnabled) {
+                                    val likedMoreSongCount = database.likedMoreSongsCount().first()
+                                    add(
+                                        queueMediaItem(
+                                            "${MusicService.PLAYLIST}/${PlaylistEntity.LIKED_MORE_PLAYLIST_ID}",
+                                            context.getString(R.string.liked_more_songs),
+                                            context.resources.getQuantityString(
+                                                R.plurals.n_song,
+                                                likedMoreSongCount,
+                                                likedMoreSongCount,
+                                            ),
+                                            drawableUri(R.drawable.favorite_add),
+                                            MediaMetadata.MEDIA_TYPE_PLAYLIST,
+                                            browsable = false,
+                                        ),
+                                    )
+                                }
+                                add(
+                                    queueMediaItem(
+                                        "${MusicService.PLAYLIST}/${PlaylistEntity.DOWNLOADED_PLAYLIST_ID}",
+                                        context.getString(R.string.downloaded_songs),
+                                        context.resources.getQuantityString(
+                                            R.plurals.n_song,
+                                            downloadedSongCount,
+                                            downloadedSongCount,
+                                        ),
+                                        drawableUri(R.drawable.download),
+                                        MediaMetadata.MEDIA_TYPE_PLAYLIST,
+                                        browsable = false,
                                     ),
-                                    drawableUri(R.drawable.download),
-                                    MediaMetadata.MEDIA_TYPE_PLAYLIST,
-                                ),
-                            ) +
+                                )
+                            } +
                                 database.playlists(PlaylistSortType.CUSTOM, descending = false).first().map { playlist ->
                                     queueMediaItem(
                                         "${MusicService.PLAYLIST}/${playlist.id}",
@@ -999,6 +1030,7 @@ class MediaLibrarySessionCallback
                                         ),
                                         playlist.thumbnails.firstOrNull()?.toUri(),
                                         MediaMetadata.MEDIA_TYPE_PLAYLIST,
+                                        browsable = false,
                                     )
                                 }
                         }
@@ -1090,6 +1122,21 @@ class MediaLibrarySessionCallback
                                         .setExtras(browsableExtras())
                                         .build(),
                                 ).build(),
+                            null,
+                        )
+                    }
+
+                    resolvedMediaId.startsWith("$AUTO_FOLDER_PREFIX/") &&
+                        resolvedMediaId.pathSegments().lastOrNull() == AUTO_FOLDER_ACTION_SHUFFLE -> {
+                        LibraryResult.ofItem(
+                            queueMediaItem(
+                                resolvedMediaId,
+                                context.getString(R.string.shuffle_and_play),
+                                null,
+                                drawableUri(R.drawable.shuffle),
+                                MediaMetadata.MEDIA_TYPE_PLAYLIST,
+                                browsable = false,
+                            ),
                             null,
                         )
                     }
@@ -1571,6 +1618,25 @@ class MediaLibrarySessionCallback
                 val resolvedMediaId = autoFolderItemRedirect(firstItem.mediaId) ?: firstItem.mediaId
                 val path = resolvedMediaId.split("/").filter { it.isNotBlank() }
                 when (path.firstOrNull()) {
+                    AUTO_FOLDER_PREFIX -> {
+                        // Shuffle every song held by a custom folder or sub-folder, sub-folders included.
+                        if (path.lastOrNull() != AUTO_FOLDER_ACTION_SHUFFLE) return@future defaultResult
+                        val folderId = path.getOrNull(1) ?: return@future defaultResult
+                        // auto_folder/<folderId>/_folder_shuffle
+                        //   or auto_folder/<folderId>/<subId>/_folder_shuffle
+                        val subId = if (path.size >= 4) path.getOrNull(2) else null
+                        val songs = autoFolderSongs(folderId, subId).shuffled()
+                        if (songs.isEmpty()) return@future defaultResult
+                        withContext(Dispatchers.Main.immediate) {
+                            mediaSession.player.shuffleModeEnabled = true
+                        }
+                        MediaSession.MediaItemsWithStartPosition(
+                            songs.map { it.toMediaItem() },
+                            0,
+                            startPositionMs,
+                        )
+                    }
+
                     MusicService.HOME_QUICK_PICKS -> {
                         val songs =
                             database
@@ -2050,6 +2116,19 @@ class MediaLibrarySessionCallback
                         context.resources.getQuantityString(R.plurals.n_song, count, count),
                         drawableUri(R.drawable.favorite),
                         MediaMetadata.MEDIA_TYPE_PLAYLIST,
+                        browsable = false,
+                    )
+                }
+
+                PlaylistEntity.LIKED_MORE_PLAYLIST_ID -> {
+                    val count = database.likedMoreSongsCount().first()
+                    queueMediaItem(
+                        "${MusicService.PLAYLIST}/$playlistId",
+                        context.getString(R.string.liked_more_songs),
+                        context.resources.getQuantityString(R.plurals.n_song, count, count),
+                        drawableUri(R.drawable.favorite_add),
+                        MediaMetadata.MEDIA_TYPE_PLAYLIST,
+                        browsable = false,
                     )
                 }
 
@@ -2061,6 +2140,7 @@ class MediaLibrarySessionCallback
                         context.resources.getQuantityString(R.plurals.n_song, count, count),
                         drawableUri(R.drawable.download),
                         MediaMetadata.MEDIA_TYPE_PLAYLIST,
+                        browsable = false,
                     )
                 }
 
@@ -2076,6 +2156,7 @@ class MediaLibrarySessionCallback
                             ),
                             playlist.thumbnails.firstOrNull()?.toUri(),
                             MediaMetadata.MEDIA_TYPE_PLAYLIST,
+                            browsable = false,
                         )
                     }
                 }
@@ -2090,6 +2171,15 @@ class MediaLibrarySessionCallback
                     val songSortType = sortOption?.sortType?.toSongSortType() ?: SongSortType.CREATE_DATE
                     database
                         .likedSongs(
+                            songSortType,
+                            descending = sortOption?.descending ?: true,
+                        ).first()
+                }
+
+                PlaylistEntity.LIKED_MORE_PLAYLIST_ID -> {
+                    val songSortType = sortOption?.sortType?.toSongSortType() ?: SongSortType.CREATE_DATE
+                    database
+                        .likedMoreSongs(
                             songSortType,
                             descending = sortOption?.descending ?: true,
                         ).first()
@@ -3139,16 +3229,97 @@ class MediaLibrarySessionCallback
             } else {
                 folder.children
             }
-            return children.filterNot { it.hidden }.mapNotNull { child ->
-                when (child) {
-                    is AutoFolderChild.SubFolder -> browsableMediaItem(
-                        "$parentId/${child.id}", autoSubFolderTitle(child), null,
-                        autoArtworkUri(child.id) ?: drawableUri(R.drawable.snippet_folder),
-                        MediaMetadata.MEDIA_TYPE_FOLDER_MIXED,
-                        tile = child.tile,
-                    )
-                    is AutoFolderChild.Item -> autoItem(child)
+            val visibleChildren = children.filterNot { it.hidden }
+            val childItems =
+                visibleChildren.mapNotNull { child ->
+                    when (child) {
+                        is AutoFolderChild.SubFolder -> browsableMediaItem(
+                            "$parentId/${child.id}", autoSubFolderTitle(child), null,
+                            autoArtworkUri(child.id) ?: drawableUri(R.drawable.snippet_folder),
+                            MediaMetadata.MEDIA_TYPE_FOLDER_MIXED,
+                            tile = child.tile,
+                        )
+                        is AutoFolderChild.Item -> autoItem(child)
+                    }
                 }
+            // A folder that groups sub-folders or playlists (any song-yielding entry) gets a
+            // "Shuffle to play" row first, playing every song it holds, sub-folders included.
+            val hasShuffleContent =
+                visibleChildren.any { it is AutoFolderChild.SubFolder } ||
+                    visibleChildren.any { it is AutoFolderChild.Item && isSongYieldingKey(it.key) }
+            if (!hasShuffleContent) return childItems
+            val shuffleItem =
+                queueMediaItem(
+                    "$parentId/$AUTO_FOLDER_ACTION_SHUFFLE",
+                    context.getString(R.string.shuffle_and_play),
+                    null,
+                    drawableUri(R.drawable.shuffle),
+                    MediaMetadata.MEDIA_TYPE_PLAYLIST,
+                    browsable = false,
+                )
+            return listOf(shuffleItem) + childItems
+        }
+
+        /** Whether an auto-folder item key resolves to a concrete list of songs that can be shuffled. */
+        private fun isSongYieldingKey(key: String): Boolean {
+            if (AutoItemKeys.playlistId(key) != null) return true
+            return when (AutoItemKeys.topLevelEntry(key)) {
+                AutoTopLevelEntry.LIKED,
+                AutoTopLevelEntry.DOWNLOADED,
+                AutoTopLevelEntry.CACHED,
+                AutoTopLevelEntry.LOCAL,
+                AutoTopLevelEntry.TOP,
+                AutoTopLevelEntry.RECENT,
+                AutoTopLevelEntry.QUICK_PICKS,
+                AutoTopLevelEntry.SONG,
+                -> true
+
+                else -> false
+            }
+        }
+
+        /** Collects, de-duplicated, every song under an auto-folder path, sub-folders included. */
+        private suspend fun autoFolderSongs(
+            folderId: String,
+            subId: String?,
+        ): List<Song> {
+            val folder = configuredAutoFolders().firstOrNull { it.id == folderId } ?: return emptyList()
+            val items: List<AutoFolderChild.Item> =
+                if (subId != null) {
+                    (folder.children.firstOrNull { it is AutoFolderChild.SubFolder && it.id == subId } as? AutoFolderChild.SubFolder)
+                        ?.items
+                        .orEmpty()
+                        .filterNot { it.hidden }
+                } else {
+                    folder.children.filterNot { it.hidden }.flatMap { child ->
+                        when (child) {
+                            is AutoFolderChild.Item -> listOf(child)
+                            is AutoFolderChild.SubFolder -> child.items.filterNot { it.hidden }
+                        }
+                    }
+                }
+            val collected = LinkedHashMap<String, Song>()
+            items.forEach { item ->
+                songsForAutoKey(item.key).forEach { song -> collected[song.id] = song }
+            }
+            return collected.values.toList()
+        }
+
+        /** Resolves one auto-folder item key to its concrete song list, or empty for browse-only keys. */
+        private suspend fun songsForAutoKey(key: String): List<Song> {
+            AutoItemKeys.playlistId(key)?.let { return playlistSongs(it) }
+            return when (AutoItemKeys.topLevelEntry(key)) {
+                AutoTopLevelEntry.LIKED ->
+                    database.likedSongs(SongSortType.CREATE_DATE, descending = true).first()
+
+                AutoTopLevelEntry.DOWNLOADED -> downloadedSongs().first()
+                AutoTopLevelEntry.CACHED -> cachedOnlySongs()
+                AutoTopLevelEntry.LOCAL -> localFileSongs()
+                AutoTopLevelEntry.TOP -> topSongs()
+                AutoTopLevelEntry.RECENT -> database.recentSongs(AUTO_BROWSE_LIMIT).first()
+                AutoTopLevelEntry.QUICK_PICKS -> database.quickPicks().first()
+                AutoTopLevelEntry.SONG -> database.songsByCreateDateAsc().first()
+                else -> emptyList()
             }
         }
 
@@ -3287,6 +3458,9 @@ class MediaLibrarySessionCallback
                     artwork,
                     MediaMetadata.MEDIA_TYPE_PLAYLIST,
                     tile = child.tile,
+                    // Selecting a playlist (or a song-list shelf) plays it straight away rather than
+                    // opening a song list first.
+                    browsable = false,
                 )
             }
         }
@@ -3359,6 +3533,7 @@ class MediaLibrarySessionCallback
             iconUri: Uri?,
             mediaType: Int = MediaMetadata.MEDIA_TYPE_PLAYLIST,
             tile: Boolean = false,
+            browsable: Boolean = true,
         ) = MediaItem
             .Builder()
             .setMediaId(id)
@@ -3370,7 +3545,7 @@ class MediaLibrarySessionCallback
                     .setArtist(subtitle)
                     .setArtworkUri(iconUri)
                     .setIsPlayable(true)
-                    .setIsBrowsable(true)
+                    .setIsBrowsable(browsable)
                     .setMediaType(mediaType)
                     .setExtras(browsableExtras().withSingleItemStyle(tile))
                     .build(),
@@ -3723,6 +3898,9 @@ class MediaLibrarySessionCallback
             private const val AUTO_SIMILAR_SEED_LIMIT = 3
             private const val HOME_RECENT_WINDOW_MS = 86400000L * 14L
             private const val PLAYLIST_ACTION_SHUFFLE = "_shuffle"
+
+        /** Media-ID action token for shuffling every song inside an Android Auto custom folder. */
+        private const val AUTO_FOLDER_ACTION_SHUFFLE = "_folder_shuffle"
             private const val PLAYLIST_ACTION_SORT = "_sort"
             private const val PLAYLIST_ACTION_ADD_CURRENT_SONG = "_add_current_song"
             private const val SORT_ORDER_ASC = "asc"

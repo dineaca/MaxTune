@@ -1301,6 +1301,7 @@ class PreferenceGroupScope internal constructor() {
 fun PreferenceGroup(
     modifier: Modifier = Modifier,
     title: String? = null,
+    description: String? = null,
     content: PreferenceGroupScope.() -> Unit,
 ) {
     val scope = PreferenceGroupScope().apply(content)
@@ -1314,6 +1315,18 @@ fun PreferenceGroup(
                 title = title,
                 modifier = Modifier.padding(horizontal = PreferenceGroupHorizontalPadding),
             )
+        }
+
+        if (description != null) {
+            Box(
+                modifier =
+                    Modifier.padding(
+                        horizontal = PreferenceGroupHorizontalPadding - 8.dp,
+                        vertical = 4.dp,
+                    ),
+            ) {
+                InfoLabel(text = description)
+            }
         }
 
         Column(

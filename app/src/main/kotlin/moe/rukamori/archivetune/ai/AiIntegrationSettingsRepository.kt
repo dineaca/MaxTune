@@ -10,6 +10,8 @@ package moe.rukamori.archivetune.ai
 import android.content.Context
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -66,12 +68,47 @@ class AiIntegrationSettingsRepository
             context.dataStore.edit { preferences ->
                 val currentProvider = preferences[AiProviderKey].toEnum(AiProvider.NONE)
                 if (currentProvider != provider) {
-                    preferences[AiSelectedModelKey] = ""
-                    // The limit belongs to the cleared model, so it must not outlive it.
-                    preferences.remove(AiSelectedModelMaxTokensKey)
+                    // Snapshot the outgoing provider's live credentials so that switching back to
+                    // it later restores the exact API key and model that were last in use, instead
+                    // of forcing the user to re-enter and re-pick them every time.
+                    rememberCredentials(preferences, currentProvider)
+                    // Restore the incoming provider's remembered credentials, or clear the active
+                    // slots when it has none so no other provider's key or model bleeds through.
+                    restoreCredentials(preferences, provider)
                 }
                 preferences[AiProviderKey] = provider.name
                 preferences[AiApiValidationStatusKey] = AiApiValidationStatus.UNKNOWN.name
+            }
+        }
+
+        /** Copies the currently active API key and model into [provider]'s per-provider slots. */
+        private fun rememberCredentials(
+            preferences: androidx.datastore.preferences.core.MutablePreferences,
+            provider: AiProvider,
+        ) {
+            preferences[providerApiKeyKey(provider)] = preferences[AiApiKeyKey].orEmpty()
+            preferences[providerModelKey(provider)] = preferences[AiSelectedModelKey].orEmpty()
+            val activeTokens = preferences[AiSelectedModelMaxTokensKey]?.takeIf { it > 0 }
+            if (activeTokens != null) {
+                preferences[providerModelMaxTokensKey(provider)] = activeTokens
+            } else {
+                preferences.remove(providerModelMaxTokensKey(provider))
+            }
+        }
+
+        /** Loads [provider]'s remembered API key and model into the active slots. */
+        private fun restoreCredentials(
+            preferences: androidx.datastore.preferences.core.MutablePreferences,
+            provider: AiProvider,
+        ) {
+            preferences[AiApiKeyKey] = preferences[providerApiKeyKey(provider)].orEmpty()
+            preferences[AiSelectedModelKey] = preferences[providerModelKey(provider)].orEmpty()
+            val rememberedTokens = preferences[providerModelMaxTokensKey(provider)]?.takeIf { it > 0 }
+            if (rememberedTokens != null) {
+                preferences[AiSelectedModelMaxTokensKey] = rememberedTokens
+            } else {
+                // The limit belongs to the restored model; without one it must not outlive it.
+                preferences.remove(AiSelectedModelMaxTokensKey)
             }
         }
 
@@ -131,6 +168,17 @@ class AiIntegrationSettingsRepository
         suspend fun test(config: AiServiceConfig) {
             AiTextService.test(config)
         }
+
+        // Per-provider remembered credentials. Each provider keeps its own last used API key and
+        // model, keyed by the enum name so a new provider automatically gets its own slots.
+        private fun providerApiKeyKey(provider: AiProvider) =
+            stringPreferencesKey("ai_api_key_${provider.name}")
+
+        private fun providerModelKey(provider: AiProvider) =
+            stringPreferencesKey("ai_selected_model_${provider.name}")
+
+        private fun providerModelMaxTokensKey(provider: AiProvider) =
+            intPreferencesKey("ai_selected_model_max_tokens_${provider.name}")
 
         private fun settingsFromPreferences(preferences: Preferences): AiIntegrationSettingsData =
             AiIntegrationSettingsData(

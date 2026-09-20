@@ -304,6 +304,8 @@ fun PlayerTopActions(
 ) {
     val haptic = LocalHapticFeedback.current
     val shuffleModeEnabled by playerConnection.shuffleModeEnabled.collectAsState()
+    val currentSongLikedMore =
+        playerConnection.currentSong.collectAsState(initial = null).value?.song?.likedMore == true
 
     when (playerDesignStyle) {
         PlayerDesignStyle.V2 -> {
@@ -368,14 +370,7 @@ fun PlayerTopActions(
                             },
                 ) {
                     Image(
-                        painter =
-                            painterResource(
-                                if (currentSongLiked) {
-                                    R.drawable.favorite
-                                } else {
-                                    R.drawable.favorite_border
-                                },
-                            ),
+                        painter = painterResource(likeIconRes(currentSongLiked, currentSongLikedMore)),
                         contentDescription = null,
                         colorFilter = ColorFilter.tint(iconButtonColor),
                         modifier =
@@ -427,14 +422,7 @@ fun PlayerTopActions(
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        painter =
-                            painterResource(
-                                if (currentSongLiked) {
-                                    R.drawable.favorite
-                                } else {
-                                    R.drawable.favorite_border
-                                },
-                            ),
+                        painter = painterResource(likeIconRes(currentSongLiked, currentSongLikedMore)),
                         contentDescription = null,
                         tint =
                             if (currentSongLiked) {
@@ -499,14 +487,7 @@ fun PlayerTopActions(
                 ) {
                     Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
                         Icon(
-                            painter =
-                                painterResource(
-                                    if (currentSongLiked) {
-                                        R.drawable.favorite
-                                    } else {
-                                        R.drawable.favorite_border
-                                    },
-                                ),
+                            painter = painterResource(likeIconRes(currentSongLiked, currentSongLikedMore)),
                             contentDescription = null,
                             tint =
                                 if (currentSongLiked) {
@@ -680,14 +661,7 @@ fun PlayerTopActions(
                 ) {
                     Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
                         Icon(
-                            painter =
-                                painterResource(
-                                    if (currentSongLiked) {
-                                        R.drawable.favorite
-                                    } else {
-                                        R.drawable.favorite_border
-                                    },
-                                ),
+                            painter = painterResource(likeIconRes(currentSongLiked, currentSongLikedMore)),
                             contentDescription = null,
                             tint =
                                 if (currentSongLiked) {
@@ -947,6 +921,8 @@ fun PlayerPlaybackControls(
     val shuffleModeEnabled by playerConnection.shuffleModeEnabled.collectAsState()
     val view = LocalView.current
     val (enableHapticFeedback) = rememberPreference(EnableHapticFeedbackKey, true)
+    val currentSongLikedMore =
+        playerConnection.currentSong.collectAsState(initial = null).value?.song?.likedMore == true
 
     val cinematicPlayPauseCorner by animateDpAsState(
         targetValue = if (isPlaying) 28.dp else 44.dp,
@@ -1557,7 +1533,7 @@ fun PlayerPlaybackControls(
 
                 Box(modifier = Modifier.weight(1f)) {
                     ResizableIconButton(
-                        icon = if (currentSongLiked) R.drawable.favorite else R.drawable.favorite_border,
+                        icon = likeIconRes(currentSongLiked, currentSongLikedMore),
                         color = if (currentSongLiked) MaterialTheme.colorScheme.error else textBackgroundColor,
                         modifier =
                             Modifier
@@ -1996,6 +1972,8 @@ fun V8PlayerControlsContent(
 ) {
     val foreground = Color.White
     val secondaryForeground = foreground.copy(alpha = 0.72f)
+    val currentSongLikedMore =
+        playerConnection.currentSong.collectAsState(initial = null).value?.song?.likedMore == true
     val onMenuClick =
         remember(mediaMetadata, navController, state, menuState, bottomSheetPageState) {
             {
@@ -2089,6 +2067,7 @@ fun V8PlayerControlsContent(
                 onToggleLike = onToggleLike,
                 onTitleClick = onTitleClick,
                 onArtistClick = onArtistClick,
+                likedMore = currentSongLikedMore,
             )
 
             Spacer(Modifier.height(contentGap))
@@ -2163,6 +2142,8 @@ fun V8PlayerContent(
 ) {
     val foreground = Color.White
     val secondaryForeground = foreground.copy(alpha = 0.72f)
+    val currentSongLikedMore =
+        playerConnection.currentSong.collectAsState(initial = null).value?.song?.likedMore == true
     val baseArtworkUrl = mediaMetadata.thumbnailUrl?.highRes()
     val thumbnailSwapState =
         rememberThumbnailSwapState(
@@ -2208,6 +2189,7 @@ fun V8PlayerContent(
             canSkipPrevious = canSkipPrevious,
             canSkipNext = canSkipNext,
             currentSongLiked = currentSongLiked,
+            currentSongLikedMore = currentSongLikedMore,
             sliderPosition = sliderPosition,
             position = position,
             duration = duration,
@@ -2250,6 +2232,7 @@ fun V8PlayerContent(
             canSkipPrevious = canSkipPrevious,
             canSkipNext = canSkipNext,
             currentSongLiked = currentSongLiked,
+            currentSongLikedMore = currentSongLikedMore,
             sliderPosition = sliderPosition,
             position = position,
             duration = duration,
@@ -2295,6 +2278,7 @@ private fun V8PortraitContent(
     canSkipPrevious: Boolean,
     canSkipNext: Boolean,
     currentSongLiked: Boolean,
+    currentSongLikedMore: Boolean = false,
     sliderPosition: Long?,
     position: Long,
     duration: Long,
@@ -2402,6 +2386,7 @@ private fun V8PortraitContent(
                 onToggleLike = onToggleLike,
                 onTitleClick = onTitleClick,
                 onArtistClick = onArtistClick,
+                likedMore = currentSongLikedMore,
             )
 
             Spacer(Modifier.height(controlsGap))
@@ -2461,6 +2446,7 @@ private fun V8LandscapeContent(
     canSkipPrevious: Boolean,
     canSkipNext: Boolean,
     currentSongLiked: Boolean,
+    currentSongLikedMore: Boolean = false,
     sliderPosition: Long?,
     position: Long,
     duration: Long,
@@ -2533,6 +2519,7 @@ private fun V8LandscapeContent(
                     onToggleLike = onToggleLike,
                     onTitleClick = onTitleClick,
                     onArtistClick = onArtistClick,
+                    likedMore = currentSongLikedMore,
                 )
 
                 Spacer(Modifier.height(18.dp))
@@ -2660,6 +2647,7 @@ private fun V8MetadataActions(
     onToggleLike: () -> Unit,
     onTitleClick: () -> Unit,
     onArtistClick: (artistId: String) -> Unit,
+    likedMore: Boolean = false,
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -2707,7 +2695,7 @@ private fun V8MetadataActions(
                 onClick = onMenuClick,
             )
             V8ActionButton(
-                iconRes = if (liked) R.drawable.favorite else R.drawable.favorite_border,
+                iconRes = likeIconRes(liked, likedMore),
                 contentDescription = stringResource(R.string.action_like),
                 foreground = foreground,
                 containerColor = foreground.copy(alpha = 0.16f),
@@ -3104,6 +3092,7 @@ fun V9PlayerContent(
     val repeatMode by playerConnection.repeatMode.collectAsState()
     val currentSong by playerConnection.currentSong.collectAsState(initial = null)
     val liked = currentSong?.song?.liked == true
+    val likedMore = currentSong?.song?.likedMore == true
     val onToggleLike = playerConnection::toggleLike
     val menuState = LocalMenuState.current
 
@@ -3199,6 +3188,7 @@ fun V9PlayerContent(
             onSliderValueChange = onSliderValueChange,
             onSliderValueChangeFinished = onSliderValueChangeFinished,
             liked = liked,
+            likedMore = likedMore,
             onToggleLike = onToggleLike,
             modifier = modifier,
         )
@@ -3239,6 +3229,7 @@ private fun V9PortraitContent(
     liked: Boolean,
     onToggleLike: () -> Unit,
     modifier: Modifier = Modifier,
+    likedMore: Boolean = false,
 ) {
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
         val horizontalPadding = if (maxWidth < 380.dp) 16.dp else 20.dp
@@ -3339,7 +3330,7 @@ private fun V9PortraitContent(
                     modifier = Modifier.size(48.dp)
                 ) {
                     Icon(
-                        painter = painterResource(if (liked) R.drawable.favorite else R.drawable.favorite_border),
+                        painter = painterResource(likeIconRes(liked, likedMore)),
                         contentDescription = stringResource(if (liked) R.string.action_remove_like else R.string.action_like),
                         tint = if (liked) MaterialTheme.colorScheme.primary else textBackgroundColor,
                         modifier = Modifier.size(32.dp)
@@ -4478,6 +4469,7 @@ fun V10PlayerContent(
     val repeatMode by playerConnection.repeatMode.collectAsState()
     val currentSong by playerConnection.currentSong.collectAsState(initial = null)
     val liked = currentSong?.song?.liked == true
+    val likedMore = currentSong?.song?.likedMore == true
     val onToggleLike = playerConnection::toggleLike
 
     // The two-tone contract: field + accent, nothing else.
@@ -4828,7 +4820,7 @@ fun V10PlayerContent(
                     onClick = onToggleLike,
                     accent = accent,
                     field = field,
-                    iconResId = if (liked) R.drawable.favorite else R.drawable.favorite_border,
+                    iconResId = likeIconRes(liked, likedMore),
                     contentDescription = "Like"
                 )
 
@@ -5106,4 +5098,19 @@ internal fun formatEditorialTime(durationMs: Long): String {
     val seconds = totalSeconds % 60
     return String.format("%d:%02d", minutes, seconds)
 }
+
+/**
+ * Drawable for the three-state like/heart control shared by the phone player and Android Auto:
+ * empty heart (not liked) -> filled heart (liked) -> filled heart with a plus (liked more).
+ * "Liked more" is only reachable when the corresponding setting is enabled.
+ */
+fun likeIconRes(
+    liked: Boolean,
+    likedMore: Boolean,
+): Int =
+    when {
+        likedMore -> R.drawable.favorite_add
+        liked -> R.drawable.favorite
+        else -> R.drawable.favorite_border
+    }
 

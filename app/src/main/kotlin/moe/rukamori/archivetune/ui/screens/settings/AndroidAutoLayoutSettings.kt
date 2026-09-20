@@ -630,6 +630,11 @@ internal fun ReorderRow(
             modifier =
                 Modifier
                     .fillMaxWidth()
+                    // Keep every row the same height whether or not it carries a leading Switch: a
+                    // switch-bearing row is ~48dp tall, so rows without one (e.g. Home, or the
+                    // top-level Home/Library folders) are pinned to the same minimum instead of
+                    // collapsing shorter than their switch-bearing siblings.
+                    .heightIn(min = 48.dp)
                     .padding(horizontal = 12.dp)
                     .padding(vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -690,8 +695,10 @@ internal fun ReorderRow(
                 Text(
                     // Rows that drill into sub-items carry a trailing ">" in their name (e.g.
                     // "Mixed for you >"); a short tap on the row opens those sub-items, so no separate
-                    // chevron button is needed.
-                    text = if (configurable) "$title >" else title,
+                    // chevron button is needed. The space before ">" is a non-breaking space (U+00A0)
+                    // so that, when a long name wraps, the ">" stays attached to the last word instead
+                    // of dropping onto a line of its own.
+                    text = if (configurable) "$title\u00A0>" else title,
                     style = MaterialTheme.typography.bodyLarge,
                     // Long names such as "Featured playlists for you" wrap onto further lines and the
                     // row grows to fit.

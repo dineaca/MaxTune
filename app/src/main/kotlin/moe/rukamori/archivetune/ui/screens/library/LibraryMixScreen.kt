@@ -85,6 +85,7 @@ import moe.rukamori.archivetune.LocalPlayerConnection
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.constants.LibraryFilter
 import moe.rukamori.archivetune.constants.LibraryChipHiddenKey
+import moe.rukamori.archivetune.constants.LikedMoreSongsKey
 import moe.rukamori.archivetune.constants.ShowSpotifyPlaylistsKey
 import moe.rukamori.archivetune.extensions.toMediaItem
 import moe.rukamori.archivetune.playback.queues.ListQueue
@@ -124,6 +125,8 @@ fun LibraryMixScreen(
     val database = LocalDatabase.current
 
     val likedSongsCount by database.likedSongsCount().collectAsState(initial = 0)
+    val likedMoreSongsCount by database.likedMoreSongsCount().collectAsState(initial = 0)
+    val (likedMoreSongsEnabled) = rememberPreference(LikedMoreSongsKey, false)
     val recentSongs by database.recentSongs(15).collectAsState(initial = emptyList())
     val topSize by viewModel.topValue.collectAsStateWithLifecycle(initialValue = "50")
     val myTopTitle = stringResource(R.string.my_top)
@@ -301,7 +304,19 @@ fun LibraryMixScreen(
                                 onClick = { navController.navigate("top_playlist/$topSize") },
                             )
 
-                            Spacer(modifier = Modifier.weight(1f))
+                            if (likedMoreSongsEnabled) {
+                                ShortcutCard(
+                                    title = stringResource(R.string.liked_more_songs),
+                                    countText = "$likedMoreSongsCount ${stringResource(R.string.tracks_label)}",
+                                    iconRes = R.drawable.favorite_add,
+                                    containerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.6f),
+                                    iconColor = MaterialTheme.colorScheme.error,
+                                    modifier = Modifier.weight(1f),
+                                    onClick = { navController.navigate("auto_playlist/liked_more") },
+                                )
+                            } else {
+                                Spacer(modifier = Modifier.weight(1f))
+                            }
                         }
                     }
                 }

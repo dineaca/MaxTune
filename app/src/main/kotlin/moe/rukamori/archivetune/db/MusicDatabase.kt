@@ -59,7 +59,7 @@ import java.util.concurrent.Executor
 import kotlin.coroutines.resume
 
 private const val TAG = "MusicDatabase"
-private const val CURRENT_VERSION = 35
+private const val CURRENT_VERSION = 36
 
 class MusicDatabase(
     private val delegate: InternalDatabase,
