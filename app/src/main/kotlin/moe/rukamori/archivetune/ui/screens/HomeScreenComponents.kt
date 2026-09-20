@@ -204,6 +204,7 @@ fun HomeSectionHeader(
     label: String? = null,
     thumbnail: (@Composable () -> Unit)? = null,
     onClick: (() -> Unit)? = null,
+    showArrow: Boolean = onClick != null,
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -238,7 +239,7 @@ fun HomeSectionHeader(
                 overflow = TextOverflow.Ellipsis,
             )
         }
-        if (onClick != null) {
+        if (showArrow) {
             Icon(
                 painter = painterResource(R.drawable.arrow_forward),
                 contentDescription = null,
@@ -1803,6 +1804,7 @@ fun HomePageSectionTitle(
                     }
                 }
             },
+        showArrow = true,
         modifier = modifier,
     )
 }

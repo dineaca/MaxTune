@@ -631,10 +631,12 @@ internal fun ReorderRow(
                 Modifier
                     .fillMaxWidth()
                     // Keep every row the same height whether or not it carries a leading Switch: a
-                    // switch-bearing row is ~48dp tall, so rows without one (e.g. Home, or the
-                    // top-level Home/Library folders) are pinned to the same minimum instead of
+                    // switch-bearing row is ~64dp tall (the Switch's 48dp interactive size plus the
+                    // 8dp vertical padding on each side), so rows without one (e.g. Home, or the
+                    // top-level Home/Library folders in both the Android Auto and Appearance
+                    // "Customize content" editors) are pinned to the same minimum instead of
                     // collapsing shorter than their switch-bearing siblings.
-                    .heightIn(min = 48.dp)
+                    .heightIn(min = 64.dp)
                     .padding(horizontal = 12.dp)
                     .padding(vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
