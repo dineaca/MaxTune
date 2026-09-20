@@ -2339,6 +2339,30 @@ class MusicService :
             }
 
             val fullIndex = initialStatus.mediaItemIndex.coerceIn(0, items.lastIndex)
+
+            // For reasonably sized queues, restore the whole timeline at once so the current track
+            // sits at its final index immediately. This keeps the Android Auto Now Playing queue
+            // stable (no mid-playback index shift) and lets it anchor on the current track on open.
+            if (items.size <= FULL_RESTORE_MAX_ITEMS) {
+                player.setMediaItems(
+                    items,
+                    fullIndex,
+                    initialStatus.position,
+                )
+                player.prepare()
+                player.playWhenReady = false
+                currentMediaMetadata.value = player.currentMetadata
+                updateNotification()
+
+                if (hydrationGeneration == restoredQueueHydrationGeneration.get()) {
+                    isHydratingRestoredQueue = false
+                    if (dataStore.get(PersistentQueueKey, true) && player.mediaItemCount > 0) {
+                        saveQueueToDisk()
+                    }
+                }
+                return@withContext
+            }
+
             val windowStart = (fullIndex - 20).coerceAtLeast(0)
             val windowEnd = (fullIndex + 50).coerceAtMost(items.size)
 
@@ -8031,6 +8055,88 @@ class MusicService :
         return contentLength > 0L && isCached(mediaId, 0L, contentLength)
     }
 
+    private fun Cache.cachedContentLengthOrNull(mediaId: String): Long? =
+        runCatching { ContentMetadata.getContentLength(getContentMetadata(mediaId)) }
+            .getOrNull()
+            ?.takeIf { it > 0L }
+
+    /**
+     * Returns a cache-backed [DataSpec] when the requested range of [dataSpec] is already fully
+     * cached, so playback can start straight from disk without a blocking stream resolution.
+     *
+     * The whole-song "next song cache" writes the complete upcoming track ahead of the change, but
+     * without this the player still resolves its stream URL over the network on the transition,
+     * which reads as "a wait as if nothing was cached". Short-circuiting here makes a cached next
+     * track start instantly, whether the queue is in order or shuffled. Partially cached tracks and
+     * uncached tracks return `null` and fall through to the normal resolving path unchanged.
+     */
+    private fun resolveCachedPlaybackDataSpec(dataSpec: DataSpec): DataSpec? {
+        if (dataSpec.uri.shouldBypassYouTubeResolver()) return null
+        val mediaId = dataSpec.key ?: return null
+        if (mediaId.isLocalMediaId() || mediaId in cacheBypassMediaIds) return null
+
+        val hasCachedSpans =
+            runCatching { downloadCache.getCachedSpans(mediaId).isNotEmpty() }.getOrDefault(false) ||
+                runCatching { playerCache.getCachedSpans(mediaId).isNotEmpty() }.getOrDefault(false)
+        if (!hasCachedSpans) return null
+
+        // Prefer the cache's own recorded length (it describes exactly the cached stream); fall back
+        // to the stored format only when the cache never recorded one, which is the case this fixes.
+        val knownContentLength =
+            downloadCache.cachedContentLengthOrNull(mediaId)
+                ?: playerCache.cachedContentLengthOrNull(mediaId)
+                ?: database.getFormatByIdBlocking(mediaId)?.contentLength?.takeIf { it > 0L }
+
+        val requiredLength =
+            when {
+                dataSpec.length >= 0L -> dataSpec.length
+                knownContentLength != null && knownContentLength > dataSpec.position ->
+                    knownContentLength - dataSpec.position
+                else -> return null
+            }
+        if (requiredLength <= 0L) return null
+
+        val cachedLength = getContinuousCachedLength(mediaId, dataSpec.position, requiredLength)
+        if (cachedLength < requiredLength) return null
+
+        return dataSpec.subrange(0L, requiredLength)
+    }
+
+    /** Length of the uninterrupted cached run starting at [position], across both caches. */
+    private fun getContinuousCachedLength(
+        mediaId: String,
+        position: Long,
+        requestedLength: Long,
+    ): Long {
+        val targetEnd = position.saturatingAdd(requestedLength)
+        var cursor = position
+        val spans =
+            (
+                runCatching { downloadCache.getCachedSpans(mediaId).toList() }.getOrNull().orEmpty() +
+                    runCatching { playerCache.getCachedSpans(mediaId).toList() }.getOrNull().orEmpty()
+            ).asSequence()
+                .filter { span -> span.position.saturatingAdd(span.length) > position }
+                .sortedBy { span -> span.position }
+                .toList()
+
+        for (span in spans) {
+            if (span.position > cursor) break
+            val spanEnd = span.position.saturatingAdd(span.length)
+            if (spanEnd > cursor) {
+                cursor = minOf(spanEnd, targetEnd)
+                if (cursor >= targetEnd) break
+            }
+        }
+
+        return (cursor - position).coerceAtLeast(0L)
+    }
+
+    private fun Long.saturatingAdd(value: Long): Long {
+        if (value <= 0L) return this
+        val result = this + value
+        return if (result < this) Long.MAX_VALUE else result
+    }
+
     private fun createResolvedUpstreamDataSourceFactory(
         consumer: StreamResolutionConsumer = StreamResolutionConsumer.FOREGROUND,
     ): DataSource.Factory {
@@ -8424,9 +8530,19 @@ class MusicService :
 
     private fun createMediaSourceFactory() =
         DefaultMediaSourceFactory(
-            createDataSourceFactory(),
+            createCacheShortCircuitDataSourceFactory(createDataSourceFactory()),
             DefaultExtractorsFactory(),
         )
+
+    /**
+     * Wraps the playback data-source chain so a fully cached track is served from disk without a
+     * blocking network stream resolution. Uncached and partially cached tracks pass through the
+     * original [base] chain untouched.
+     */
+    private fun createCacheShortCircuitDataSourceFactory(base: DataSource.Factory): DataSource.Factory =
+        ResolvingDataSource.Factory(base) { dataSpec ->
+            resolveCachedPlaybackDataSpec(dataSpec) ?: dataSpec
+        }
 
     private class SchemeRoutingDataSource(
         private val selectFactory: (DataSpec) -> DataSource.Factory,
@@ -9243,6 +9359,13 @@ class MusicService :
         private const val AUDIO_EFFECT_INITIALIZATION_MAX_ATTEMPTS = 4
         private const val AUDIO_EFFECT_INITIALIZATION_RETRY_DELAY_MS = 250L
         private const val INFINITE_QUEUE_MAX_BOOTSTRAP_PAGES = 3
+
+        // Restore the full persisted queue in a single setMediaItems call when it is at or below
+        // this size. A windowed restore + delayed front-insert backfill shifts every timeline index
+        // ~2s after restore, which makes the Android Auto Now Playing queue snap back to the top
+        // while scrolling and prevents it from anchoring on the current track. Only queues larger
+        // than this fall back to windowed hydration for faster cold startup.
+        private const val FULL_RESTORE_MAX_ITEMS = 400
         private const val DISCORD_SYNC_TAG = "DiscordSync"
         private const val DISCORD_HOLD_TIMEOUT_MS = 7_000L
         const val CHANNEL_ID = "music_channel_01"

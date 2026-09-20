@@ -11,7 +11,6 @@ package moe.rukamori.archivetune.ui.screens.settings
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -34,6 +33,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -272,6 +272,8 @@ fun AutoHomeShelfEditor(
     val (orderRaw, setOrderRaw) = rememberPreference(AutoHomeChildOrderKey, "")
     val orderMap = remember(orderRaw) { deserializeAutoHomeChildOrder(orderRaw) }
 
+    var showReset by remember { mutableStateOf(false) }
+
     val children = current?.children.orEmpty()
     val childByKey = remember(children) { children.associateBy { it.key } }
     val orderedKeys =
@@ -300,6 +302,19 @@ fun AutoHomeShelfEditor(
                         onLongClick = navController::backToMain,
                     ) {
                         Icon(painterResource(R.drawable.arrow_back), contentDescription = null)
+                    }
+                },
+                actions = {
+                    // Home shelves and their sub-shelves are folders too, so they get the same
+                    // "Reset folder" affordance as the custom folder editor.
+                    IconButton(
+                        onClick = { showReset = true },
+                        onLongClick = { showReset = true },
+                    ) {
+                        Icon(
+                            painterResource(R.drawable.restore),
+                            contentDescription = stringResource(R.string.android_auto_reset_folder),
+                        )
                     }
                 },
             )
@@ -334,6 +349,29 @@ fun AutoHomeShelfEditor(
                 }
             }
         }
+    }
+
+    if (showReset) {
+        AlertDialog(
+            onDismissRequest = { showReset = false },
+            title = { Text(stringResource(R.string.android_auto_reset_folder)) },
+            text = { Text(stringResource(R.string.android_auto_reset_folder_desc)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    // Drop this shelf's saved order and un-hide its children, restoring the
+                    // account's default layout for the open shelf.
+                    val childKeys = children.map { it.key }.toSet()
+                    setHidden(hidden - childKeys)
+                    setOrderRaw(serializeAutoHomeChildOrder(orderMap - currentKey))
+                    showReset = false
+                }) {
+                    Text(stringResource(R.string.android_auto_reset_folder))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showReset = false }) { Text(stringResource(android.R.string.cancel)) }
+            },
+        )
     }
 }
 
@@ -624,18 +662,18 @@ internal fun ReorderRow(
                             .background(MaterialTheme.colorScheme.surfaceVariant),
                 )
             }
-            // Name and its chevron are grouped so the "open this folder" arrow sits immediately after
-            // the label ("Home >"), while this group takes the row's flexible width so the trailing
-            // controls stay pinned to the right.
+            // The name takes the row's flexible width so the trailing controls stay pinned right.
+            // A short tap on a row that has sub-items opens them (what the old trailing chevron did);
+            // otherwise it invokes the row's navigation, if any. A long-press opens the row menu
+            // ("Move to…", "Settings") where one is offered.
+            val openSubItems: (() -> Unit)? = onRowClick ?: onConfigure.takeIf { configurable }
             Row(
                 modifier = Modifier
                     .weight(1f)
-                    // Tap opens the folder (when the row navigates); long-press opens the row menu
-                    // ("Move to…", "Settings"), replacing the old dedicated trailing arrow.
                     .then(
-                        if (onRowClick != null || hasRowMenu) {
+                        if (openSubItems != null || hasRowMenu) {
                             Modifier.combinedClickable(
-                                onClick = { onRowClick?.invoke() },
+                                onClick = { openSubItems?.invoke() },
                                 onLongClick = if (hasRowMenu) {
                                     { showRowMenu = true }
                                 } else {
@@ -650,10 +688,13 @@ internal fun ReorderRow(
                 horizontalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 Text(
-                    text = title,
+                    // Rows that drill into sub-items carry a trailing ">" in their name (e.g.
+                    // "Mixed for you >"); a short tap on the row opens those sub-items, so no separate
+                    // chevron button is needed.
+                    text = if (configurable) "$title >" else title,
                     style = MaterialTheme.typography.bodyLarge,
                     // Long names such as "Featured playlists for you" wrap onto further lines and the
-                    // row grows to fit; fill = false keeps the chevron hugging the end of the label.
+                    // row grows to fit.
                     color =
                         if (hidden) {
                             MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
@@ -662,23 +703,6 @@ internal fun ReorderRow(
                         },
                     modifier = Modifier.weight(1f, fill = false),
                 )
-                if (configurable) {
-                    // A chevron, not a list glyph: the tile/menu toggle already uses list and grid
-                    // icons, and reusing one of them here made "open this folder" look like a third
-                    // display-style option.
-                    Box(
-                        modifier = Modifier
-                            .clickable(onClick = onConfigure)
-                            .padding(4.dp),
-                    ) {
-                        Icon(
-                            painter = painterResource(R.drawable.navigate_next),
-                            contentDescription = stringResource(R.string.android_auto_configure_folder),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.size(28.dp),
-                        )
-                    }
-                }
             }
             trailing?.invoke()
             if (showDragHandle) {
