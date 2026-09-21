@@ -360,6 +360,15 @@ class MusicService :
     private var androidAutoProjectionConnected = false
     private var androidAutoBrowserConnected = false
     private var androidAutoFocusRecoveryJob: Job? = null
+
+    // Incremented on every Android Auto connection. Any focus state whose system request was
+    // issued under an older generation was never observed by the car and must not be reused
+    // while the car is connected -- the car opens its media audio channel only when it sees a
+    // focus request, so a stale grant means silent playback and an inert volume control.
+    private var androidAutoRouteGeneration = 0L
+
+    // Generation under which the most recent *system* audio focus request was issued.
+    private var audioFocusSystemRequestGeneration = 0L
     private lateinit var carConnection: androidx.car.app.connection.CarConnection
     private val carConnectionObserver = androidx.lifecycle.Observer<Int> { type ->
         val wasConnected = androidAutoProjectionConnected
@@ -445,6 +454,12 @@ class MusicService :
     )
     private val remotePlaybackTrackingUrlCache = ConcurrentHashMap<String, String>()
     private val cacheBypassMediaIds = ConcurrentHashMap.newKeySet<String>()
+
+    /**
+     * Media IDs (scoped by auth fingerprint) for which a premium max-quality re-check has already
+     * run this session, so cached low-bitrate tracks are not re-resolved on every replay.
+     */
+    private val premiumUpgradeCheckedKeys = ConcurrentHashMap.newKeySet<String>()
     private val castMimeTypeCache = LruCache<String, String>(128)
     private val mediaOkHttpClient: OkHttpClient by lazy {
         OkHttpClient
@@ -3556,14 +3571,22 @@ class MusicService :
     }
 
     private fun handleAndroidAutoConnected() {
+        // Invalidate every focus grant issued before this car connection so the next
+        // requestAudioFocus() call performs a real system request the car can observe, instead of
+        // short-circuiting on state carried over from phone playback.
+        androidAutoRouteGeneration++
         // Fast path: some head units only need the focus re-grabbed on the new route.
         refreshAudioFocusForActivePlayback()
-        // The connected signal arrives before the car has finished opening its media audio
-        // channel, so a focus grant issued right now can settle on the phone's previous route and
-        // never reach the car. Playback then runs but stays silent until something forces a fresh
-        // focus transition on the ready route -- the reason starting another car app "unlocks" the
-        // sound. Re-issue a genuine focus request a few times after the route settles so at least
-        // one grant lands on the established car channel.
+        scheduleAndroidAutoFocusRecovery()
+    }
+
+    private fun scheduleAndroidAutoFocusRecovery() {
+        // A focus request issued the moment the connection is reported can settle before the car
+        // has finished opening its media audio channel and never become audible; playback then
+        // runs silently until something forces a fresh focus transition on the ready route -- the
+        // reason starting another car app "unlocks" the sound. Re-issue a genuine focus request a
+        // few times after the route settles so at least one grant lands on the established car
+        // channel.
         if (!::player.isInitialized) return
         androidAutoFocusRecoveryJob?.cancel()
         androidAutoFocusRecoveryJob =
@@ -3571,7 +3594,10 @@ class MusicService :
                 for (stepDelay in ANDROID_AUTO_FOCUS_REACQUIRE_DELAYS_MS) {
                     delay(stepDelay)
                     if (!androidAutoProjectionConnected && !androidAutoBrowserConnected) return@launch
-                    if (!::player.isInitialized || !player.playWhenReady) return@launch
+                    if (!::player.isInitialized) return@launch
+                    // Playback may begin mid-window (the user picks the song after connecting),
+                    // so a paused step is skipped instead of ending the recovery early.
+                    if (!player.playWhenReady) continue
                     reacquireAudioFocusForAndroidAuto()
                 }
             }
@@ -3585,9 +3611,16 @@ class MusicService :
         keepingPlaybackWithoutAudioFocus = false
         abandonAudioFocus()
         if (!requestAudioFocus()) {
-            // A delayed or denied grant means the car cannot route us yet; pause and let the
-            // delayed AUDIOFOCUS_GAIN callback resume playback once the channel is ready.
-            pauseForAudioFocusLoss(resumeWhenFocusReturns = true)
+            if (audioFocusRequestPending) {
+                // Delayed grant: pause and let the delayed AUDIOFOCUS_GAIN callback resume
+                // playback once the car's channel is ready.
+                pauseForAudioFocusLoss(resumeWhenFocusReturns = true)
+            } else if (audioFocusLevel <= AudioFocusBehavior.LEVEL_1.ordinal) {
+                // The user opted to keep playing without audio focus; honour that in the car too.
+                keepingPlaybackWithoutAudioFocus = true
+            } else {
+                pauseForAudioFocusLoss(resumeWhenFocusReturns = true)
+            }
         }
     }
 
@@ -3702,7 +3735,25 @@ class MusicService :
         }
     }
 
+    private fun isAndroidAutoFocusGrantStale(): Boolean {
+        if (!androidAutoProjectionConnected && !androidAutoBrowserConnected) return false
+        if (audioFocusSystemRequestGeneration == androidAutoRouteGeneration) return false
+        return hasAudioFocus ||
+            keepingPlaybackWithoutAudioFocus ||
+            audioFocusRequestPending ||
+            lastAudioFocusState != AudioManager.AUDIOFOCUS_NONE
+    }
+
     private fun requestAudioFocus(): Boolean {
+        if (isAndroidAutoFocusGrantStale()) {
+            // Every part of this focus state comes from a system request issued before the car
+            // connected (e.g. earlier phone playback that was paused but never abandoned focus).
+            // Android Auto opens the car's media audio channel only when it observes a focus
+            // request, so reusing the old grant leaves playback running yet inaudible in the car
+            // and the volume control inert because no media stream is considered active. Drop the
+            // stale state and fall through to a brand-new system request the car can see.
+            abandonAudioFocus()
+        }
         if (keepingPlaybackWithoutAudioFocus) return audioFocusLevel <= 1
         if (hasAudioFocus) {
             if (audioFocusVolumeFactor.value != 1f || lastAudioFocusState == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK) {
@@ -3730,6 +3781,14 @@ class MusicService :
                 audioFocusRequestPending = false
                 return false
             }
+        if ((androidAutoProjectionConnected || androidAutoBrowserConnected) &&
+            audioFocusSystemRequestGeneration != androidAutoRouteGeneration
+        ) {
+            // First real request of this car connection: follow up with spaced re-requests in
+            // case the car's media channel opens a moment after this grant settles.
+            scheduleAndroidAutoFocusRecovery()
+        }
+        audioFocusSystemRequestGeneration = androidAutoRouteGeneration
         if (result == AudioManager.AUDIOFOCUS_REQUEST_DELAYED) {
             hasAudioFocus = false
             audioFocusRequestPending = true
@@ -8176,6 +8235,14 @@ class MusicService :
         val mediaId = dataSpec.key ?: return null
         if (mediaId.isLocalMediaId() || mediaId in cacheBypassMediaIds) return null
 
+        // A track cached at a sub-premium bitrate would otherwise stay pinned to that format
+        // forever: cached spans pin the itag in resolvePlaybackDataSpec, and a fully cached track
+        // short-circuits below without any stream resolution at all. Re-check for a premium
+        // upgrade before serving stale low-quality bytes.
+        if (dataSpec.position == 0L) {
+            maybeUpgradeCachedPlaybackStream(mediaId)
+        }
+
         val hasCachedSpans =
             runCatching { downloadCache.getCachedSpans(mediaId).isNotEmpty() }.getOrDefault(false) ||
                 runCatching { playerCache.getCachedSpans(mediaId).isNotEmpty() }.getOrDefault(false)
@@ -8201,6 +8268,93 @@ class MusicService :
         if (cachedLength < requiredLength) return null
 
         return dataSpec.subrange(0L, requiredLength)
+    }
+
+    /**
+     * Re-resolves a cached track without its format pin when the user wants maximum quality and a
+     * premium (>160 kbps) stream may exist, then drops the stale cached audio so playback and the
+     * cache continue with the upgraded stream.
+     *
+     * Cached spans normally pin the previously cached itag (see [resolvePlaybackDataSpec]), which
+     * makes `YoutubeiStreamRepository` skip its WEB_REMIX premium upgrade entirely. Without this,
+     * a track first streamed at ~128-160 kbps (e.g. itag 140/251) can never reach itag 141/774
+     * even with a Premium account and audio quality set to Max.
+     *
+     * Runs at most once per track and auth session, only with network available, never against
+     * downloaded tracks, and falls back to the untouched cache on any failure.
+     */
+    private fun maybeUpgradeCachedPlaybackStream(mediaId: String) {
+        if (isLowDataModeActive() || !isNetworkConnected.value) return
+        val quality = audioQuality
+        val wantsMaximumQuality =
+            quality == AudioQuality.HIGHEST ||
+                (quality == AudioQuality.AUTO && !connectivityManager.isActiveNetworkMetered)
+        if (!wantsMaximumQuality) return
+        val authState = YouTube.currentPlaybackAuthState()
+        if (!authState.hasLoginCookie) return
+
+        // Never disturb the download manager's copy; downloads keep their own format.
+        if (runCatching { downloadCache.getCachedSpans(mediaId).isNotEmpty() }.getOrDefault(false)) return
+        if (runCatching { playerCache.getCachedSpans(mediaId).isEmpty() }.getOrDefault(true)) return
+
+        val storedFormat = database.getFormatByIdBlocking(mediaId)
+        val contentMetadata = runCatching { playerCache.getContentMetadata(mediaId) }.getOrNull()
+        val pinnedItag =
+            contentMetadata
+                ?.get(PLAYBACK_FORMAT_ID_METADATA_KEY, -1L)
+                ?.toInt()
+                ?.takeIf { it > 0 }
+                ?: storedFormat?.itag?.takeIf { it > 0 } ?: return
+        if (pinnedItag in PREMIUM_AUDIO_ITAGS) return
+
+        // A persisted "no premium stream exists" marker makes this a one-time cost per track and
+        // account instead of a re-check on the first replay of every app session.
+        val fingerprint = authState.streamCacheFingerprint
+        if (contentMetadata?.get(PREMIUM_UPGRADE_CHECKED_METADATA_KEY, null as String?) == fingerprint) return
+        if (!premiumUpgradeCheckedKeys.add("$fingerprint:$mediaId")) return
+
+        val resolved =
+            runCatching {
+                resolveAudioStream.resolveBlocking(
+                    AudioStreamRequest(
+                        mediaId = mediaId,
+                        quality = quality,
+                        networkMetered = false,
+                        purpose = StreamPurpose.PLAYBACK,
+                        authState = authState,
+                        pinnedFormatId = null,
+                    ),
+                )
+            }.getOrElse { failure ->
+                if (failure is CancellationException) throw failure
+                Timber.tag("MusicService").d(failure, "Premium upgrade re-check failed for %s", mediaId)
+                return
+            }
+
+        val storedBitrate = storedFormat?.bitrate ?: 0
+        if (resolved.formatId <= 0 || resolved.formatId == pinnedItag || resolved.bitrate <= storedBitrate) {
+            // Nothing better is available for this account; remember that alongside the cached
+            // bytes so later sessions serve this track from disk without another lookup.
+            runCatching {
+                playerCache.applyContentMetadataMutations(
+                    mediaId,
+                    ContentMetadataMutations().set(PREMIUM_UPGRADE_CHECKED_METADATA_KEY, fingerprint),
+                )
+            }
+            return
+        }
+
+        Timber.tag("MusicService").i(
+            "Dropping cached itag %d for %s; premium stream resolved at %d bps (itag %d)",
+            pinnedItag,
+            mediaId,
+            resolved.bitrate,
+            resolved.formatId,
+        )
+        runCatching { playerCache.removeResource(mediaId) }
+            .onFailure { failure ->
+                Timber.tag("MusicService").w(failure, "Failed to drop stale cached stream for %s", mediaId)
+            }
     }
 
     /** Length of the uninterrupted cached run starting at [position], across both caches. */
@@ -9482,6 +9636,15 @@ class MusicService :
         private const val TOGETHER_HOST_INACTIVITY_TIMEOUT_MS = 10 * 60 * 1000L
         const val ERROR_CODE_NO_STREAM = 1000001
         private const val PLAYBACK_FORMAT_ID_METADATA_KEY = "archivetune_playback_format_id"
+
+        /** YouTube Music Premium audio itags (256 kbps AAC / ~256+ kbps Opus); already maximal. */
+        private val PREMIUM_AUDIO_ITAGS = setOf(141, 774)
+
+        /**
+         * Stores the auth fingerprint that already confirmed no premium stream exists for a cached
+         * track, so the max-quality re-check never repeats for that track and account.
+         */
+        private const val PREMIUM_UPGRADE_CHECKED_METADATA_KEY = "archivetune_premium_upgrade_checked"
         const val CHUNK_LENGTH = 8 * 1024 * 1024L
         val RETRYABLE_STREAM_RESPONSE_CODES = setOf(403, 404, 410, 416)
         const val PERSISTENT_QUEUE_FILE = "persistent_queue.data"

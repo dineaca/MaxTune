@@ -157,10 +157,16 @@ class YoutubeiStreamRepository
             val wantsMaximumQuality = request.quality == AudioQuality.HIGHEST ||
                 request.quality == AudioQuality.AUTO && !request.networkMetered
             if (!wantsMaximumQuality || !authState.hasLoginCookie || request.pinnedFormatId != null) return fallback
+            // The youtubei runtime resolves max-quality requests through WEB_REMIX itself, so a
+            // premium (>160 kbps) stream needs no second lookup here. This legacy upgrade only
+            // remains as a fallback while the resolver returns a standard <=160 kbps stream.
+            if (fallback.formatId in PREMIUM_AUDIO_ITAGS || fallback.bitrate > PREMIUM_BITRATE_FLOOR_BPS) {
+                return fallback
+            }
 
             // WEB_CREATOR can succeed with only standard audio; check Music before accepting it for Max.
             val upgrade = try {
-                withTimeoutOrNull(8_000L) {
+                withTimeoutOrNull(PREMIUM_UPGRADE_TIMEOUT_MILLIS) {
                     YTPlayerUtils.findPremiumPlaybackUpgrade(
                         videoId = request.mediaId,
                         playlistId = request.playlistId,
@@ -239,3 +245,16 @@ internal enum class StreamResolutionPriority {
     FOREGROUND,
     BACKGROUND,
 }
+
+/**
+ * Budget for the WEB_REMIX premium (>160 kbps) upgrade lookup. The first lookup of a session may
+ * mint a WEB GVS PoToken through a cold BotGuard WebView bootstrap, which alone can exceed the
+ * previous 8 s budget and silently strand playback on the standard ~128-160 kbps stream.
+ */
+private const val PREMIUM_UPGRADE_TIMEOUT_MILLIS = 15_000L
+
+/** YouTube Music Premium audio itags (256 kbps AAC / ~290 kbps Opus). */
+private val PREMIUM_AUDIO_ITAGS = setOf(141, 774)
+
+/** Streams above this bitrate are already premium-grade; no upgrade lookup can beat them. */
+private const val PREMIUM_BITRATE_FLOOR_BPS = 200_000
