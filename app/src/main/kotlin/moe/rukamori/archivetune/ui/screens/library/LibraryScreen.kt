@@ -78,6 +78,7 @@ import moe.rukamori.archivetune.constants.LibraryFilter
 import moe.rukamori.archivetune.constants.PlaylistTagOrderKey
 import moe.rukamori.archivetune.constants.ShowSpotifyPlaylistsKey
 import moe.rukamori.archivetune.constants.ShowTagsInLibraryKey
+import moe.rukamori.archivetune.constants.SpotifySpDcKey
 import moe.rukamori.archivetune.constants.toLibraryFilterOrder
 import moe.rukamori.archivetune.constants.toPlaylistTagOrder
 import moe.rukamori.archivetune.db.entities.TagEntity
@@ -96,6 +97,8 @@ fun LibraryScreen(navController: NavController) {
     val allTags by database.allTags().collectAsState(initial = emptyList())
     val (showTagsInLibrary) = rememberPreference(ShowTagsInLibraryKey, defaultValue = true)
     val (showSpotifyPlaylists) = rememberPreference(ShowSpotifyPlaylistsKey, defaultValue = false)
+    val (spotifySpDc) = rememberPreference(SpotifySpDcKey, defaultValue = "")
+    val isSpotifyLoggedIn = spotifySpDc.isNotBlank()
     val (disableBlur) = rememberPreference(DisableBlurKey, false)
     val (libraryChipOrderPreference) =
         rememberPreference(
@@ -114,11 +117,12 @@ fun LibraryScreen(navController: NavController) {
                 .mapNotNull { tagId -> tagsById[tagId] }
         }
     val libraryFilters =
-        remember(showSpotifyPlaylists, libraryChipOrderPreference, libraryChipHidden) {
+        remember(showSpotifyPlaylists, isSpotifyLoggedIn, libraryChipOrderPreference, libraryChipHidden) {
             libraryChipOrderPreference
                 .toLibraryFilterOrder()
                 .filter { filter ->
-                    (showSpotifyPlaylists || filter != LibraryFilter.SPOTIFY) && filter.name !in libraryChipHidden
+                    ((showSpotifyPlaylists && isSpotifyLoggedIn) || filter != LibraryFilter.SPOTIFY) &&
+                        filter.name !in libraryChipHidden
                 }
         }
 

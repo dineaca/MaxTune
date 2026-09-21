@@ -298,6 +298,18 @@ fun StorageSettings(
             PreferenceGroup(title = stringResource(R.string.downloaded_songs)) {
                 item {
                     PreferenceEntry(
+                        title = { Text(stringResource(R.string.manage_downloaded_songs)) },
+                        icon = {
+                            Icon(
+                                painter = painterResource(R.drawable.offline),
+                                contentDescription = null,
+                            )
+                        },
+                        onClick = { navController.navigate("auto_playlist/downloaded?tab=manage") },
+                    )
+                }
+                item {
+                    PreferenceEntry(
                         title = { Text(stringResource(R.string.clear_all_downloads)) },
                         description = stringResource(R.string.size_used, formatFileSize(downloadCacheSize)),
                         icon = {
@@ -326,7 +338,19 @@ fun StorageSettings(
                 )
             }
 
-            PreferenceGroup(title = stringResource(R.string.song_cache)) {
+            PreferenceGroup(title = stringResource(R.string.cached_songs)) {
+                item {
+                    PreferenceEntry(
+                        title = { Text(stringResource(R.string.manage_cached_songs)) },
+                        icon = {
+                            Icon(
+                                painter = painterResource(R.drawable.cached),
+                                contentDescription = null,
+                            )
+                        },
+                        onClick = { navController.navigate("manage_cached_songs") },
+                    )
+                }
                 item {
                     ListPreference(
                         title = { Text(stringResource(R.string.max_song_cache_size)) },

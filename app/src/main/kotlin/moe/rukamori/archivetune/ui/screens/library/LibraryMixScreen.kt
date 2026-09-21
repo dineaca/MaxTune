@@ -13,6 +13,7 @@ import androidx.compose.animation.core.spring
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -27,6 +28,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -42,6 +44,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -63,6 +66,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
@@ -75,25 +79,40 @@ import androidx.compose.ui.unit.sp
 import androidx.core.graphics.ColorUtils
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.media3.exoplayer.offline.Download
 import androidx.navigation.NavController
 import coil3.compose.AsyncImage
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.launch
 import moe.rukamori.archivetune.LocalDatabase
+import moe.rukamori.archivetune.LocalDownloadUtil
 import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
 import moe.rukamori.archivetune.LocalPlayerConnection
 import moe.rukamori.archivetune.R
+import moe.rukamori.archivetune.constants.AlbumSortType
+import moe.rukamori.archivetune.constants.GridThumbnailCornerRadius
 import moe.rukamori.archivetune.constants.LibraryFilter
 import moe.rukamori.archivetune.constants.LibraryChipHiddenKey
 import moe.rukamori.archivetune.constants.LikedMoreSongsKey
 import moe.rukamori.archivetune.constants.ShowSpotifyPlaylistsKey
+import moe.rukamori.archivetune.constants.SongSortType
 import moe.rukamori.archivetune.extensions.toMediaItem
 import moe.rukamori.archivetune.playback.queues.ListQueue
 import moe.rukamori.archivetune.spotify.SpotifyLibraryViewModel
 import moe.rukamori.archivetune.spotify.SpotifyMapper
 import moe.rukamori.archivetune.spotify.models.SpotifyPlaylist
+import moe.rukamori.archivetune.ui.component.AlbumGridItem
+import moe.rukamori.archivetune.ui.component.ArtistGridItem
 import moe.rukamori.archivetune.ui.component.ExpressivePullToRefreshBox
+import moe.rukamori.archivetune.ui.component.GridItem
+import moe.rukamori.archivetune.ui.component.ItemThumbnail
+import moe.rukamori.archivetune.ui.component.LocalMenuState
+import moe.rukamori.archivetune.ui.component.PlaylistGridItem
+import moe.rukamori.archivetune.ui.component.SongGridItem
+import moe.rukamori.archivetune.ui.menu.SongMenu
+import moe.rukamori.archivetune.ui.screens.HomeSectionHeader
 import moe.rukamori.archivetune.utils.rememberPreference
+import moe.rukamori.archivetune.viewmodels.CachePlaylistViewModel
 import moe.rukamori.archivetune.viewmodels.LibraryMixViewModel
 import moe.rukamori.archivetune.viewmodels.LibraryTopMixEmptyReason
 import moe.rukamori.archivetune.viewmodels.LibraryTopMixUiModel
@@ -110,9 +129,13 @@ fun LibraryMixScreen(
     onTabSelected: (LibraryFilter) -> Unit,
     viewModel: LibraryMixViewModel = hiltViewModel(),
     spotifyLibraryViewModel: SpotifyLibraryViewModel = hiltViewModel(),
+    cachePlaylistViewModel: CachePlaylistViewModel = hiltViewModel(),
 ) {
     val haptic = LocalHapticFeedback.current
+    val menuState = LocalMenuState.current
     val playerConnection = LocalPlayerConnection.current ?: return
+    val isPlaying by playerConnection.isPlaying.collectAsState()
+    val mediaMetadata by playerConnection.mediaMetadata.collectAsState()
     val coroutineScope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
     val showMessage: (String) -> Unit =
@@ -126,13 +149,29 @@ fun LibraryMixScreen(
 
     val likedSongsCount by database.likedSongsCount().collectAsState(initial = 0)
     val likedMoreSongsCount by database.likedMoreSongsCount().collectAsState(initial = 0)
+    val localSongsCount by database.localSongsCount().collectAsState(initial = 0)
+    val downloadUtil = LocalDownloadUtil.current
+    val downloads by downloadUtil.downloads.collectAsState()
+    val downloadedSongsCount =
+        remember(downloads) {
+            downloads.values.count { it.state == Download.STATE_COMPLETED }
+        }
+    val cachedSongs by cachePlaylistViewModel.cachedSongs.collectAsState()
     val (likedMoreSongsEnabled) = rememberPreference(LikedMoreSongsKey, false)
     val recentSongs by database.recentSongs(15).collectAsState(initial = emptyList())
+    val librarySongs by database
+        .songs(SongSortType.CREATE_DATE, descending = true)
+        .collectAsState(initial = emptyList())
+    val libraryAlbums by database
+        .albums(AlbumSortType.CREATE_DATE, descending = true)
+        .collectAsState(initial = emptyList())
     val topSize by viewModel.topValue.collectAsStateWithLifecycle(initialValue = "50")
     val myTopTitle = stringResource(R.string.my_top)
     val topPlaylistTitle = remember(myTopTitle, topSize) { "$myTopTitle $topSize" }
+    val topPlaylistSongs by remember(topSize) {
+        database.mostPlayedSongs(0, topSize.toIntOrNull() ?: 50)
+    }.collectAsState(initial = emptyList())
 
-    val albums by viewModel.albums.collectAsStateWithLifecycle()
     val artists by viewModel.artists.collectAsStateWithLifecycle()
     val playlists by viewModel.playlists.collectAsStateWithLifecycle()
     val isRefreshing by viewModel.isRefreshing.collectAsStateWithLifecycle()
@@ -251,10 +290,10 @@ fun LibraryMixScreen(
                                 onClick = { navController.navigate("auto_playlist/liked") },
                             )
 
-                            // Offline/Downloaded
+                            // Downloaded songs
                             ShortcutCard(
-                                title = stringResource(R.string.offline_shortcut),
-                                countText = stringResource(R.string.downloaded_desc),
+                                title = stringResource(R.string.downloaded_songs),
+                                countText = "$downloadedSongsCount ${stringResource(R.string.tracks_label)}",
                                 iconRes = R.drawable.offline,
                                 containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f),
                                 iconColor = MaterialTheme.colorScheme.primary,
@@ -267,10 +306,10 @@ fun LibraryMixScreen(
                             horizontalArrangement = Arrangement.spacedBy(12.dp),
                             modifier = Modifier.fillMaxWidth(),
                         ) {
-                            // Cached
+                            // Cached songs
                             ShortcutCard(
-                                title = stringResource(R.string.cached),
-                                countText = stringResource(R.string.instant_playback),
+                                title = stringResource(R.string.cached_songs),
+                                countText = "${cachedSongs.size} ${stringResource(R.string.tracks_label)}",
                                 iconRes = R.drawable.cached,
                                 containerColor = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.6f),
                                 iconColor = MaterialTheme.colorScheme.tertiary,
@@ -278,15 +317,15 @@ fun LibraryMixScreen(
                                 onClick = { navController.navigate("cache_playlist/cached") },
                             )
 
-                            // Local Files
+                            // Local songs
                             ShortcutCard(
-                                title = stringResource(R.string.local_files),
-                                countText = stringResource(R.string.on_device),
+                                title = stringResource(R.string.local_songs),
+                                countText = "$localSongsCount ${stringResource(R.string.tracks_label)}",
                                 iconRes = R.drawable.snippet_folder,
                                 containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f),
                                 iconColor = MaterialTheme.colorScheme.secondary,
                                 modifier = Modifier.weight(1f),
-                                onClick = { navController.navigate("local_songs") },
+                                onClick = { navController.navigate("auto_playlist/local") },
                             )
                         }
 
@@ -296,7 +335,7 @@ fun LibraryMixScreen(
                         ) {
                             ShortcutCard(
                                 title = topPlaylistTitle,
-                                countText = stringResource(R.string.all_time),
+                                countText = "${topPlaylistSongs.size} ${stringResource(R.string.tracks_label)}",
                                 iconRes = R.drawable.trending_up,
                                 containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f),
                                 iconColor = MaterialTheme.colorScheme.secondary,
@@ -334,73 +373,40 @@ fun LibraryMixScreen(
                 if (showSongs && recentSongs.isNotEmpty()) {
                     item(key = "recently_played") {
                         Column(modifier = Modifier.fillMaxWidth()) {
-                            Text(
-                                text = stringResource(R.string.recently_played),
-                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
-                                color = MaterialTheme.colorScheme.onBackground,
+                            HomeSectionHeader(
+                                title = stringResource(R.string.recently_played),
+                                onClick = { navController.navigate("auto_playlist/recent") },
                             )
                             LazyRow(
-                                contentPadding = PaddingValues(horizontal = 24.dp),
-                                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                                contentPadding = PaddingValues(horizontal = 4.dp),
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
-                                items(recentSongs) { song ->
-                                    Column(
+                                items(
+                                    items = recentSongs,
+                                    key = { it.id },
+                                ) { song ->
+                                    SongGridItem(
+                                        song = song,
+                                        isActive = song.id == mediaMetadata?.id,
+                                        isPlaying = isPlaying,
                                         modifier =
                                             Modifier
-                                                .width(110.dp)
-                                                .clickable {
-                                                    playerConnection.playQueue(ListQueue(items = listOf(song.toMediaItem())))
-                                                },
-                                    ) {
-                                        Box(
-                                            modifier =
-                                                Modifier
-                                                    .size(110.dp)
-                                                    .clip(RoundedCornerShape(28.dp)),
-                                        ) {
-                                            AsyncImage(
-                                                model = song.song.thumbnailUrl,
-                                                contentDescription = null,
-                                                contentScale = ContentScale.Crop,
-                                                modifier = Modifier.fillMaxSize(),
-                                            )
-                                            // Play Overlay button
-                                            Box(
-                                                modifier =
-                                                    Modifier
-                                                        .align(Alignment.BottomEnd)
-                                                        .padding(8.dp)
-                                                        .size(28.dp)
-                                                        .clip(CircleShape)
-                                                        .background(MaterialTheme.colorScheme.primary),
-                                                contentAlignment = Alignment.Center,
-                                            ) {
-                                                Icon(
-                                                    painter = painterResource(id = R.drawable.play),
-                                                    contentDescription = null,
-                                                    tint = MaterialTheme.colorScheme.onPrimary,
-                                                    modifier = Modifier.size(14.dp),
-                                                )
-                                            }
-                                        }
-                                        Spacer(modifier = Modifier.height(8.dp))
-                                        Text(
-                                            text = song.song.title,
-                                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis,
-                                            color = MaterialTheme.colorScheme.onBackground,
-                                        )
-                                        Text(
-                                            text = song.artists.joinToString(", ") { it.name },
-                                            style = MaterialTheme.typography.bodySmall,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis,
-                                            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f),
-                                        )
-                                    }
+                                                .combinedClickable(
+                                                    onClick = {
+                                                        playerConnection.playQueue(ListQueue(items = listOf(song.toMediaItem())))
+                                                    },
+                                                    onLongClick = {
+                                                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                                        menuState.show {
+                                                            SongMenu(
+                                                                originalSong = song,
+                                                                navController = navController,
+                                                                onDismiss = menuState::dismiss,
+                                                            )
+                                                        }
+                                                    },
+                                                ),
+                                    )
                                 }
                             }
                         }
@@ -419,6 +425,8 @@ fun LibraryMixScreen(
                                 ),
                             )
                         },
+                        onOpenMix = { mix -> navController.navigate("top_mix/${mix.id}") },
+                        onOpenAll = { navController.navigate("top_mixes") },
                     )
                 }
 
@@ -433,37 +441,13 @@ fun LibraryMixScreen(
                 if (visiblePlaylists.isNotEmpty() || visibleSpotifyPlaylists.isNotEmpty()) {
                     item(key = "your_playlists") {
                         Column(modifier = Modifier.fillMaxWidth()) {
-                            Row(
-                                modifier =
-                                    Modifier
-                                        .fillMaxWidth()
-                                        .padding(horizontal = 24.dp, vertical = 8.dp),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.your_playlists),
-                                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                    color = MaterialTheme.colorScheme.onBackground,
-                                )
-                                Text(
-                                    text = stringResource(R.string.see_all),
-                                    style =
-                                        MaterialTheme.typography.labelMedium.copy(
-                                            fontWeight = FontWeight.SemiBold,
-                                            color = MaterialTheme.colorScheme.primary,
-                                        ),
-                                    modifier =
-                                        Modifier
-                                            .clip(CircleShape)
-                                            .clickable { onTabSelected(playlistTarget) }
-                                            .padding(horizontal = 8.dp, vertical = 4.dp),
-                                )
-                            }
+                            HomeSectionHeader(
+                                title = stringResource(R.string.your_playlists),
+                                onClick = { onTabSelected(playlistTarget) },
+                            )
 
                             LazyRow(
-                                contentPadding = PaddingValues(horizontal = 24.dp),
-                                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                                contentPadding = PaddingValues(horizontal = 4.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
@@ -472,36 +456,11 @@ fun LibraryMixScreen(
                                     key = { playlist -> "playlist_${playlist.id}" },
                                     contentType = { "library_playlist" },
                                 ) { playlist ->
-                                    val cardBgColor =
-                                        rememberArtworkCardColor(
-                                            thumbnailUrl = playlist.thumbnails.getOrNull(0),
-                                            fallbackColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                                        )
-
-                                    val interactionSource = remember { MutableInteractionSource() }
-                                    val isPressed by interactionSource.collectIsPressedAsState()
-                                    val scale by animateFloatAsState(
-                                        targetValue = if (isPressed) 0.97f else 1.0f,
-                                        animationSpec =
-                                            spring(
-                                                dampingRatio = Spring.DampingRatioMediumBouncy,
-                                                stiffness = Spring.StiffnessLow,
-                                            ),
-                                        label = "MixPlaylistCardScale",
-                                    )
-
-                                    Column(
+                                    PlaylistGridItem(
+                                        playlist = playlist,
                                         modifier =
                                             Modifier
-                                                .width(130.dp)
-                                                .graphicsLayer {
-                                                    scaleX = scale
-                                                    scaleY = scale
-                                                }.clip(RoundedCornerShape(32.dp))
-                                                .background(cardBgColor)
-                                                .clickable(
-                                                    interactionSource = interactionSource,
-                                                    indication = null,
+                                                .combinedClickable(
                                                     onClick = {
                                                         if (!playlist.playlist.isEditable && playlist.songCount == 0 &&
                                                             playlist.playlist.remoteSongCount != 0
@@ -511,68 +470,20 @@ fun LibraryMixScreen(
                                                             navController.navigate("local_playlist/${playlist.id}")
                                                         }
                                                     },
-                                                ).padding(12.dp),
-                                    ) {
-                                        Box(
-                                            modifier =
-                                                Modifier
-                                                    .size(106.dp)
-                                                    .clip(RoundedCornerShape(24.dp)),
-                                        ) {
-                                            AsyncImage(
-                                                model = playlist.thumbnails.getOrNull(0),
-                                                contentDescription = null,
-                                                contentScale = ContentScale.Crop,
-                                                modifier = Modifier.fillMaxSize(),
-                                            )
-                                            // Play Overlay button
-                                            Box(
-                                                modifier =
-                                                    Modifier
-                                                        .align(Alignment.BottomEnd)
-                                                        .padding(6.dp)
-                                                        .size(28.dp)
-                                                        .clip(CircleShape)
-                                                        .background(MaterialTheme.colorScheme.primary)
-                                                        .clickable {
-                                                            playerConnection.let { conn ->
-                                                                coroutineScope.launch {
-                                                                    database.playlistSongs(playlist.id).firstOrNull()?.let { songs ->
-                                                                        if (songs.isNotEmpty()) {
-                                                                            conn.playQueue(
-                                                                                ListQueue(items = songs.map { it.song.toMediaItem() }),
-                                                                            )
-                                                                        }
-                                                                    }
+                                                    onLongClick = {
+                                                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                                        coroutineScope.launch {
+                                                            database.playlistSongs(playlist.id).firstOrNull()?.let { songs ->
+                                                                if (songs.isNotEmpty()) {
+                                                                    playerConnection.playQueue(
+                                                                        ListQueue(items = songs.map { it.song.toMediaItem() }),
+                                                                    )
                                                                 }
                                                             }
-                                                        },
-                                                contentAlignment = Alignment.Center,
-                                            ) {
-                                                Icon(
-                                                    painter = painterResource(id = R.drawable.play),
-                                                    contentDescription = null,
-                                                    tint = MaterialTheme.colorScheme.onPrimary,
-                                                    modifier = Modifier.size(14.dp),
-                                                )
-                                            }
-                                        }
-                                        Spacer(modifier = Modifier.height(8.dp))
-                                        Text(
-                                            text = playlist.playlist.name,
-                                            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis,
-                                            color = MaterialTheme.colorScheme.onBackground,
-                                        )
-                                        Text(
-                                            text = "${playlist.songCount} ${stringResource(R.string.tracks_label)}",
-                                            style = MaterialTheme.typography.bodySmall,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis,
-                                            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f),
-                                        )
-                                    }
+                                                        }
+                                                    },
+                                                ),
+                                    )
                                 }
 
                                 items(
@@ -587,152 +498,112 @@ fun LibraryMixScreen(
                                         },
                                     )
                                 }
+                            }
+                        }
+                    }
+                }
 
-                                // Ending "More" card
-                                item {
-                                    Column(
+                // 5. Songs Row
+                if (showSongs && librarySongs.isNotEmpty()) {
+                    item(key = "your_songs") {
+                        Column(modifier = Modifier.fillMaxWidth()) {
+                            HomeSectionHeader(
+                                title = stringResource(R.string.songs),
+                                onClick = { onTabSelected(LibraryFilter.SONGS) },
+                            )
+                            LazyRow(
+                                contentPadding = PaddingValues(horizontal = 4.dp),
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                items(
+                                    items = librarySongs.take(10),
+                                    key = { it.id },
+                                ) { song ->
+                                    SongGridItem(
+                                        song = song,
+                                        isActive = song.id == mediaMetadata?.id,
+                                        isPlaying = isPlaying,
                                         modifier =
                                             Modifier
-                                                .width(130.dp)
-                                                .height(168.dp)
-                                                .clip(RoundedCornerShape(32.dp))
-                                                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f))
-                                                .clickable {
-                                                    onTabSelected(playlistTarget)
-                                                },
-                                        verticalArrangement = Arrangement.Center,
-                                        horizontalAlignment = Alignment.CenterHorizontally,
-                                    ) {
-                                        Box(
-                                            modifier =
-                                                Modifier
-                                                    .size(56.dp)
-                                                    .clip(CircleShape)
-                                                    .background(MaterialTheme.colorScheme.surfaceVariant),
-                                            contentAlignment = Alignment.Center,
-                                        ) {
-                                            Icon(
-                                                painter = painterResource(id = R.drawable.expand_more),
-                                                contentDescription = stringResource(R.string.more_playlists_desc),
-                                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                modifier = Modifier.size(24.dp),
-                                            )
-                                        }
-                                        Spacer(modifier = Modifier.height(12.dp))
-                                        Text(
-                                            text = stringResource(R.string.more_label),
-                                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                                            color = MaterialTheme.colorScheme.onBackground,
-                                        )
-                                    }
+                                                .combinedClickable(
+                                                    onClick = {
+                                                        playerConnection.playQueue(ListQueue(items = listOf(song.toMediaItem())))
+                                                    },
+                                                    onLongClick = {
+                                                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                                        menuState.show {
+                                                            SongMenu(
+                                                                originalSong = song,
+                                                                navController = navController,
+                                                                onDismiss = menuState::dismiss,
+                                                            )
+                                                        }
+                                                    },
+                                                ),
+                                    )
                                 }
                             }
                         }
                     }
                 }
 
-                // 5. Your Artists Row
+                // 6. Artists Row
                 if (LibraryFilter.ARTISTS.name !in hiddenLibraryContent && artists.isNotEmpty()) {
                     item(key = "your_artists") {
                         Column(modifier = Modifier.fillMaxWidth()) {
-                            Row(
-                                modifier =
-                                    Modifier
-                                        .fillMaxWidth()
-                                        .padding(horizontal = 24.dp, vertical = 8.dp),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.your_artists),
-                                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                    color = MaterialTheme.colorScheme.onBackground,
-                                )
-                                Text(
-                                    text = stringResource(R.string.see_all),
-                                    style =
-                                        MaterialTheme.typography.labelMedium.copy(
-                                            fontWeight = FontWeight.SemiBold,
-                                            color = MaterialTheme.colorScheme.primary,
-                                        ),
-                                    modifier =
-                                        Modifier
-                                            .clip(CircleShape)
-                                            .clickable { onTabSelected(LibraryFilter.ARTISTS) }
-                                            .padding(horizontal = 8.dp, vertical = 4.dp),
-                                )
-                            }
+                            HomeSectionHeader(
+                                title = stringResource(R.string.artists),
+                                onClick = { onTabSelected(LibraryFilter.ARTISTS) },
+                            )
                             LazyRow(
-                                contentPadding = PaddingValues(horizontal = 24.dp),
-                                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                                contentPadding = PaddingValues(horizontal = 4.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
-                                items(artists.take(10)) { item ->
-                                    val artist = item.artist
-                                    Column(
+                                items(
+                                    items = artists.take(10),
+                                    key = { it.id },
+                                ) { item ->
+                                    ArtistGridItem(
+                                        artist = item,
                                         modifier =
                                             Modifier
-                                                .width(80.dp)
                                                 .clickable {
-                                                    navController.navigate("artist/${artist.id}")
+                                                    navController.navigate("artist/${item.id}")
                                                 },
-                                        horizontalAlignment = Alignment.CenterHorizontally,
-                                    ) {
-                                        AsyncImage(
-                                            model = artist.thumbnailUrl,
-                                            contentDescription = null,
-                                            contentScale = ContentScale.Crop,
-                                            modifier =
-                                                Modifier
-                                                    .size(72.dp)
-                                                    .clip(CircleShape),
-                                        )
-                                        Spacer(modifier = Modifier.height(8.dp))
-                                        Text(
-                                            text = artist.name,
-                                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis,
-                                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                                            color = MaterialTheme.colorScheme.onBackground,
-                                        )
-                                    }
+                                    )
                                 }
+                            }
+                        }
+                    }
+                }
 
-                                // Ending "+" button
-                                item {
-                                    Column(
+                // 7. Albums Row
+                if (LibraryFilter.ALBUMS.name !in hiddenLibraryContent && libraryAlbums.isNotEmpty()) {
+                    item(key = "your_albums") {
+                        Column(modifier = Modifier.fillMaxWidth()) {
+                            HomeSectionHeader(
+                                title = stringResource(R.string.albums),
+                                onClick = { onTabSelected(LibraryFilter.ALBUMS) },
+                            )
+                            LazyRow(
+                                contentPadding = PaddingValues(horizontal = 4.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                items(
+                                    items = libraryAlbums.take(10),
+                                    key = { it.id },
+                                ) { album ->
+                                    AlbumGridItem(
+                                        album = album,
+                                        coroutineScope = coroutineScope,
                                         modifier =
                                             Modifier
-                                                .width(80.dp)
                                                 .clickable {
-                                                    onTabSelected(LibraryFilter.ARTISTS)
+                                                    navController.navigate("album/${album.id}")
                                                 },
-                                        horizontalAlignment = Alignment.CenterHorizontally,
-                                    ) {
-                                        Box(
-                                            modifier =
-                                                Modifier
-                                                    .size(72.dp)
-                                                    .clip(CircleShape)
-                                                    .background(MaterialTheme.colorScheme.surfaceVariant),
-                                            contentAlignment = Alignment.Center,
-                                        ) {
-                                            Icon(
-                                                painter = painterResource(id = R.drawable.add),
-                                                contentDescription = stringResource(R.string.more_label),
-                                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                modifier = Modifier.size(24.dp),
-                                            )
-                                        }
-                                        Spacer(modifier = Modifier.height(8.dp))
-                                        Text(
-                                            text = stringResource(R.string.more_label),
-                                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                                            color = MaterialTheme.colorScheme.onBackground,
-                                        )
-                                    }
+                                    )
                                 }
                             }
                         }
@@ -758,80 +629,32 @@ private fun SpotifyPlaylistCompactCard(
     modifier: Modifier = Modifier,
 ) {
     val thumbnailUrl = remember(playlist) { SpotifyMapper.getPlaylistThumbnail(playlist) }
-    val cardBgColor =
-        rememberArtworkCardColor(
-            thumbnailUrl = thumbnailUrl,
-            fallbackColor = MaterialTheme.colorScheme.surfaceContainerLow,
-        )
-    val interactionSource = remember { MutableInteractionSource() }
-    val isPressed by interactionSource.collectIsPressedAsState()
-    val scale by animateFloatAsState(
-        targetValue = if (isPressed) 0.97f else 1.0f,
-        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessLow),
-        label = "SpotifyPlaylistCompactCardScale",
-    )
 
-    Column(
-        modifier =
-            modifier
-                .width(130.dp)
-                .graphicsLayer {
-                    scaleX = scale
-                    scaleY = scale
-                }.clip(RoundedCornerShape(32.dp))
-                .background(cardBgColor)
-                .clickable(
-                    interactionSource = interactionSource,
-                    indication = null,
-                    onClick = onClick,
-                ).padding(12.dp),
-    ) {
-        Box(
-            modifier =
-                Modifier
-                    .size(106.dp)
-                    .clip(RoundedCornerShape(24.dp)),
-        ) {
-            AsyncImage(
-                model = thumbnailUrl,
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize(),
-            )
-            Box(
+    GridItem(
+        title = playlist.name,
+        subtitle = "${playlist.tracks?.total ?: 0} ${stringResource(R.string.tracks_label)}",
+        badges = {
+            Icon(
+                painter = painterResource(R.drawable.spotify_icon),
+                contentDescription = stringResource(R.string.spotify_account),
+                tint = MaterialTheme.colorScheme.primary,
                 modifier =
                     Modifier
-                        .align(Alignment.BottomEnd)
-                        .padding(6.dp)
-                        .size(28.dp)
-                        .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.primary),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    painter = painterResource(id = R.drawable.spotify_icon),
-                    contentDescription = stringResource(R.string.spotify_account),
-                    tint = MaterialTheme.colorScheme.onPrimary,
-                    modifier = Modifier.size(14.dp),
-                )
-            }
-        }
-        Spacer(modifier = Modifier.height(8.dp))
-        Text(
-            text = playlist.name,
-            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            color = MaterialTheme.colorScheme.onBackground,
-        )
-        Text(
-            text = "${playlist.tracks?.total ?: 0} ${stringResource(R.string.tracks_label)}",
-            style = MaterialTheme.typography.bodySmall,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f),
-        )
-    }
+                        .size(18.dp)
+                        .padding(end = 2.dp),
+            )
+        },
+        thumbnailContent = {
+            ItemThumbnail(
+                thumbnailUrl = thumbnailUrl,
+                isActive = false,
+                isPlaying = false,
+                shape = RoundedCornerShape(GridThumbnailCornerRadius),
+                modifier = Modifier.fillMaxSize(),
+            )
+        },
+        modifier = modifier.clickable(onClick = onClick),
+    )
 }
 
 @Composable
@@ -840,6 +663,8 @@ private fun TopMixesForYouSection(
     onRefresh: () -> Unit,
     onConfigureAi: () -> Unit,
     onPlayMix: (LibraryTopMixUiModel) -> Unit,
+    onOpenMix: (LibraryTopMixUiModel) -> Unit,
+    onOpenAll: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     when (state) {
@@ -888,6 +713,7 @@ private fun TopMixesForYouSection(
                         isRefreshing = state.isRefreshing,
                         onRefresh = onRefresh,
                         showRefresh = true,
+                        onOpenAll = onOpenAll,
                     )
                     LazyRow(
                         contentPadding = PaddingValues(horizontal = 24.dp),
@@ -902,6 +728,7 @@ private fun TopMixesForYouSection(
                             LibraryTopMixCard(
                                 mix = mix,
                                 onPlay = { onPlayMix(mix) },
+                                onOpen = { onOpenMix(mix) },
                             )
                         }
                     }
@@ -1007,24 +834,37 @@ private fun TopMixesEmptySection(
     }
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun TopMixesHeader(
     isRefreshing: Boolean,
     onRefresh: () -> Unit,
     showRefresh: Boolean,
+    onOpenAll: (() -> Unit)? = null,
 ) {
     Row(
         modifier =
             Modifier
                 .fillMaxWidth()
-                .padding(start = 24.dp, top = 8.dp, end = 16.dp, bottom = 8.dp),
+                .heightIn(min = 64.dp)
+                .then(
+                    if (onOpenAll != null) {
+                        Modifier.clickable(onClick = onOpenAll)
+                    } else {
+                        Modifier
+                    },
+                ).padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Text(
             text = stringResource(R.string.top_mixes),
-            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-            color = MaterialTheme.colorScheme.onBackground,
+            style = MaterialTheme.typography.titleLargeEmphasized,
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.onSurface,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
         )
         if (showRefresh) {
             IconButton(
@@ -1045,13 +885,19 @@ private fun TopMixesHeader(
                 }
             }
         }
+        Icon(
+            painter = painterResource(id = R.drawable.arrow_forward),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 
 @Composable
-private fun LibraryTopMixCard(
+internal fun LibraryTopMixCard(
     mix: LibraryTopMixUiModel,
     onPlay: () -> Unit,
+    onOpen: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
@@ -1073,7 +919,7 @@ private fun LibraryTopMixCard(
                 }.clickable(
                     interactionSource = interactionSource,
                     indication = null,
-                    onClick = onPlay,
+                    onClick = onOpen,
                 ),
         shape = RoundedCornerShape(32.dp),
         colors =

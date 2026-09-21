@@ -52,7 +52,11 @@
     <string name="play_all">Play all</string>
     <string name="offline_shortcut">Offline</string>
     <string name="cached">Cached</string>
+    <string name="cached_songs">Cached songs</string>
     <string name="local_files">Local Files</string>
+    <string name="local_songs">Local songs</string>
+    <string name="manage_downloaded_songs">Manage downloaded songs</string>
+    <string name="manage_cached_songs">Manage cached songs</string>
     <string name="downloaded_desc">Downloaded</string>
     <string name="instant_playback">Instant playback</string>
     <string name="on_device">On device</string>

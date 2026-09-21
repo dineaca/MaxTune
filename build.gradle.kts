@@ -10,10 +10,13 @@ plugins {
 
 spotless {
     kotlin {
+        // Root the targets at the actual source dirs. String patterns are resolved
+        // against the project root, which makes Gradle snapshot the whole tree
+        // (including app/build/generated/ksp) and race with KSP/Hilt output.
         target(
-            "app/src/debug/**/*.kt",
-            "app/src/nightly/**/*.kt",
-            "app/src/leakcanary/**/*.kt",
+            fileTree("app/src/debug") { include("**/*.kt") },
+            fileTree("app/src/nightly") { include("**/*.kt") },
+            fileTree("app/src/leakcanary") { include("**/*.kt") },
         )
         targetExclude("**/build/**", "**/.gradle/**")
         lineEndings = com.diffplug.spotless.LineEnding.UNIX

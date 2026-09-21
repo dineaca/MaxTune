@@ -11,6 +11,7 @@ import android.content.Context
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.media3.exoplayer.offline.Download
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
@@ -30,12 +31,16 @@ import moe.rukamori.archivetune.constants.HideExplicitKey
 import moe.rukamori.archivetune.constants.HideVideoKey
 import moe.rukamori.archivetune.constants.SongSortType
 import moe.rukamori.archivetune.db.MusicDatabase
+import moe.rukamori.archivetune.db.entities.Song
 import moe.rukamori.archivetune.extensions.filterExplicit
+import moe.rukamori.archivetune.extensions.filterVideo
 import moe.rukamori.archivetune.extensions.toEnum
+import moe.rukamori.archivetune.playback.DownloadUtil
 import moe.rukamori.archivetune.utils.SyncUtils
 import moe.rukamori.archivetune.utils.dataStore
 import moe.rukamori.archivetune.utils.get
 import moe.rukamori.archivetune.utils.reportException
+import java.time.LocalDateTime
 import javax.inject.Inject
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -47,8 +52,10 @@ class AutoPlaylistViewModel
         database: MusicDatabase,
         savedStateHandle: SavedStateHandle,
         private val syncUtils: SyncUtils,
+        downloadUtil: DownloadUtil,
     ) : ViewModel() {
         val playlist = savedStateHandle.get<String>("playlist")!!
+        val tab = savedStateHandle.get<String>("tab")
 
         private val _isRefreshing = MutableStateFlow(false)
         val isRefreshing = _isRefreshing.asStateFlow()
@@ -86,6 +93,45 @@ class AutoPlaylistViewModel
                             database.likedMoreSongs(songSortType, descending, hideVideo).map { it.filterExplicit(hideExplicit) }
                         }
 
+                        "downloaded" -> {
+                            downloadUtil.downloads.flatMapLatest { downloads ->
+                                database
+                                    .allSongs()
+                                    .map { songs ->
+                                        songs
+                                            .filter { downloads[it.id]?.state == Download.STATE_COMPLETED }
+                                            .sortedForAutoPlaylist(sortType, descending)
+                                            .filterExplicit(hideExplicit)
+                                            .filterVideo(hideVideo)
+                                    }
+                            }
+                        }
+
+                        "local" -> {
+                            database.localSongs().map { songs ->
+                                songs
+                                    .sortedForAutoPlaylist(sortType, descending)
+                                    .filterExplicit(hideExplicit)
+                                    .filterVideo(hideVideo)
+                            }
+                        }
+
+                        "recent" -> {
+                            database.recentSongs(RecentSongsLimit).map { songs ->
+                                // recentSongs() already emits most-recent-first, which matches the
+                                // default (descending) create-date order of this screen.
+                                val sorted =
+                                    if (sortType == AutoPlaylistSongSortType.CREATE_DATE) {
+                                        if (descending) songs else songs.reversed()
+                                    } else {
+                                        songs.sortedForAutoPlaylist(sortType, descending)
+                                    }
+                                sorted
+                                    .filterExplicit(hideExplicit)
+                                    .filterVideo(hideVideo)
+                            }
+                        }
+
                         else -> {
                             MutableStateFlow(emptyList())
                         }
@@ -112,5 +158,34 @@ class AutoPlaylistViewModel
 
         fun syncLikedSongs() {
             refresh()
+        }
+
+        private fun List<Song>.sortedForAutoPlaylist(
+            sortType: AutoPlaylistSongSortType,
+            descending: Boolean,
+        ): List<Song> {
+            val sorted =
+                when (sortType) {
+                    AutoPlaylistSongSortType.CREATE_DATE -> {
+                        sortedBy { it.song.dateDownload ?: it.song.inLibrary ?: LocalDateTime.MIN }
+                    }
+
+                    AutoPlaylistSongSortType.NAME -> {
+                        sortedBy { it.song.title.lowercase() }
+                    }
+
+                    AutoPlaylistSongSortType.ARTIST -> {
+                        sortedBy { song -> song.artists.joinToString(separator = "") { it.name }.lowercase() }
+                    }
+
+                    AutoPlaylistSongSortType.PLAY_TIME -> {
+                        sortedBy { it.song.totalPlayTime }
+                    }
+                }
+            return if (descending) sorted.reversed() else sorted
+        }
+
+        private companion object {
+            const val RecentSongsLimit = 100
         }
     }

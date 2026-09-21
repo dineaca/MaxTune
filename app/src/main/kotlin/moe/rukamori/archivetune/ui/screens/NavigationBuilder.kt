@@ -37,13 +37,16 @@ import moe.rukamori.archivetune.ui.screens.artist.ArtistScreen
 import moe.rukamori.archivetune.ui.screens.artist.ArtistSongsScreen
 import moe.rukamori.archivetune.ui.screens.library.LibraryScreen
 import moe.rukamori.archivetune.ui.screens.library.LocalSongScreen
+import moe.rukamori.archivetune.ui.screens.library.TopMixesScreen
 import moe.rukamori.archivetune.ui.screens.musicrecognition.MusicRecognitionScreen
 import moe.rukamori.archivetune.ui.screens.musicrecognition.MusicRecognitionDetailsScreen
+import moe.rukamori.archivetune.ui.screens.downloads.ManageCachedSongsScreen
 import moe.rukamori.archivetune.ui.screens.playlist.AutoPlaylistScreen
 import moe.rukamori.archivetune.ui.screens.playlist.CachePlaylistScreen
 import moe.rukamori.archivetune.ui.screens.playlist.LocalPlaylistScreen
 import moe.rukamori.archivetune.ui.screens.playlist.OnlinePlaylistScreen
 import moe.rukamori.archivetune.ui.screens.playlist.SpotifyPlaylistScreen
+import moe.rukamori.archivetune.ui.screens.playlist.TopMixPlaylistScreen
 import moe.rukamori.archivetune.ui.screens.playlist.TopPlaylistScreen
 import moe.rukamori.archivetune.ui.screens.podcast.PodcastRoute
 import moe.rukamori.archivetune.ui.screens.podcast.PodcastScreen
@@ -380,6 +383,23 @@ fun NavGraphBuilder.navigationBuilder(
             ),
     ) {
         CachePlaylistScreen(navController, scrollBehavior)
+    }
+    composable("manage_cached_songs") {
+        ManageCachedSongsScreen(navController)
+    }
+    composable(
+        route = "top_mix/{mixId}",
+        arguments =
+            listOf(
+                navArgument("mixId") {
+                    type = NavType.StringType
+                },
+            ),
+    ) {
+        TopMixPlaylistScreen(navController, scrollBehavior)
+    }
+    composable("top_mixes") {
+        TopMixesScreen(navController)
     }
     composable(
         route = "top_playlist/{top}",
