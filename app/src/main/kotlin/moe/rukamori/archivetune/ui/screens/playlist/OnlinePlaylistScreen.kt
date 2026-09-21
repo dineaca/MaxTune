@@ -99,6 +99,7 @@ import moe.rukamori.archivetune.extensions.togglePlayPause
 import moe.rukamori.archivetune.innertube.models.SongItem
 import moe.rukamori.archivetune.innertube.models.WatchEndpoint
 import moe.rukamori.archivetune.models.toMediaMetadata
+import moe.rukamori.archivetune.playback.queues.ListQueue
 import moe.rukamori.archivetune.playback.queues.YouTubeQueue
 import moe.rukamori.archivetune.ui.component.DraggableScrollbar
 import moe.rukamori.archivetune.ui.component.ExpressivePullToRefreshBox
@@ -425,16 +426,27 @@ fun OnlinePlaylistScreen(
                                         }
                                     } ?: fallbackPlaySong?.let { firstSong ->
                                         {
-                                            playerConnection.playQueue(
-                                                YouTubeQueue.playlist(
-                                                    endpoint =
-                                                        firstSong.toPlaylistPlaybackEndpoint(
-                                                            playlistId = playlist.id,
-                                                            playlistPlayParams = null,
-                                                        ),
-                                                    preloadItem = firstSong.toMediaMetadata(),
-                                                ),
-                                            )
+                                            if (viewModel.continuation == null && songs.isNotEmpty()) {
+                                                // Fully loaded: queue every song locally so the rest
+                                                // of the playlist always follows the first one.
+                                                playerConnection.playQueue(
+                                                    ListQueue(
+                                                        title = playlist.title,
+                                                        items = songs.map { it.toMediaMetadata().toMediaItem() },
+                                                    ),
+                                                )
+                                            } else {
+                                                playerConnection.playQueue(
+                                                    YouTubeQueue.playlist(
+                                                        endpoint =
+                                                            firstSong.toPlaylistPlaybackEndpoint(
+                                                                playlistId = playlist.id,
+                                                                playlistPlayParams = null,
+                                                            ),
+                                                        preloadItem = firstSong.toMediaMetadata(),
+                                                    ),
+                                                )
+                                            }
                                         }
                                     },
                                 onToggleAdd =
@@ -688,6 +700,17 @@ fun OnlinePlaylistScreen(
                                             if (!selection) {
                                                 if (song.item.second.id == mediaMetadata?.id) {
                                                     playerConnection.player.togglePlayPause()
+                                                } else if (viewModel.continuation == null) {
+                                                    // Fully loaded: queue the whole playlist locally so
+                                                    // the remaining songs always follow the tapped one,
+                                                    // even when the remote watch endpoint yields nothing.
+                                                    playerConnection.playQueue(
+                                                        ListQueue(
+                                                            title = playlist.title,
+                                                            items = songs.map { it.toMediaMetadata().toMediaItem() },
+                                                            startIndex = song.item.first,
+                                                        ),
+                                                    )
                                                 } else {
                                                     playerConnection.playQueue(
                                                         YouTubeQueue.playlist(

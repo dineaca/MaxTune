@@ -85,6 +85,7 @@ import moe.rukamori.archivetune.ui.screens.settings.LastFMSettings
 import moe.rukamori.archivetune.ui.screens.settings.LogcatScreen
 import moe.rukamori.archivetune.ui.screens.settings.LyricsAnimationSettings
 import moe.rukamori.archivetune.ui.screens.settings.LyricsSettings
+import moe.rukamori.archivetune.ui.screens.settings.MediaPlaybackButtonsSettings
 import moe.rukamori.archivetune.ui.screens.settings.MusicTogetherScreen
 import moe.rukamori.archivetune.ui.screens.settings.PalettePickerScreen
 import moe.rukamori.archivetune.ui.screens.settings.PlayerSettings
@@ -183,6 +184,22 @@ fun NavGraphBuilder.navigationBuilder(
     }
     composable("keep_listening") {
         KeepListeningScreen(navController, scrollBehavior, homeViewModel)
+    }
+    composable(
+        route = "home_section/{sectionKey}",
+        arguments =
+            listOf(
+                navArgument("sectionKey") {
+                    type = NavType.StringType
+                },
+            ),
+    ) {
+        HomeSectionScreen(
+            navController,
+            scrollBehavior,
+            homeViewModel,
+            it.arguments?.getString("sectionKey").orEmpty(),
+        )
     }
     composable("new_release") {
         NewReleaseScreen(navController, scrollBehavior)
@@ -413,7 +430,7 @@ fun NavGraphBuilder.navigationBuilder(
         TopPlaylistScreen(navController, scrollBehavior)
     }
     composable(
-        route = "youtube_browse/{browseId}?params={params}",
+        route = "youtube_browse/{browseId}?params={params}&title={title}",
         arguments =
             listOf(
                 navArgument("browseId") {
@@ -424,9 +441,13 @@ fun NavGraphBuilder.navigationBuilder(
                     type = NavType.StringType
                     nullable = true
                 },
+                navArgument("title") {
+                    type = NavType.StringType
+                    nullable = true
+                },
             ),
     ) {
-        YouTubeBrowseScreen(navController)
+        YouTubeBrowseScreen(navController, it.arguments?.getString("title"))
     }
     composable("settings") {
         SettingsScreen(navController, latestVersionName())
@@ -494,6 +515,9 @@ fun NavGraphBuilder.navigationBuilder(
     }
     composable("settings/android_auto/playback_buttons") {
         AndroidAutoPlaybackButtonsSettings(navController)
+    }
+    composable("settings/appearance/media_playback_buttons") {
+        MediaPlaybackButtonsSettings(navController)
     }
     composable(
         route = "settings/android_auto/home_shelf/{shelfKey}",

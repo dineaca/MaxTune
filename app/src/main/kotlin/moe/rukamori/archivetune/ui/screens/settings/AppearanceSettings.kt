@@ -532,15 +532,6 @@ fun AppearanceSettings(navController: NavController) {
         ) {
             PreferenceGroup(title = stringResource(R.string.theme)) {
                 item {
-                    PreferenceEntry(
-                        title = { Text(stringResource(R.string.android_auto_customize_content)) },
-                        description = stringResource(R.string.android_auto_customize_content_desc),
-                        icon = { Icon(painterResource(R.drawable.list), null) },
-                        onClick = { navController.navigate("settings/content_customization") },
-                    )
-                }
-
-                item {
                     SwitchPreference(
                         title = { Text(stringResource(R.string.enable_dynamic_theme)) },
                         icon = { Icon(painterResource(R.drawable.palette), null) },
@@ -739,6 +730,15 @@ fun AppearanceSettings(navController: NavController) {
             }
 
             PreferenceGroup(title = stringResource(R.string.player)) {
+                item {
+                    PreferenceEntry(
+                        title = { Text(stringResource(R.string.media_playback_buttons)) },
+                        description = stringResource(R.string.media_playback_buttons_desc),
+                        icon = { Icon(painterResource(R.drawable.play), null) },
+                        onClick = { navController.navigate("settings/appearance/media_playback_buttons") },
+                    )
+                }
+
                 item {
                     EnumListPreference(
                         title = { Text(stringResource(R.string.player_design_style)) },
@@ -1017,6 +1017,15 @@ fun AppearanceSettings(navController: NavController) {
             }
 
             PreferenceGroup(title = stringResource(R.string.misc)) {
+                item {
+                    PreferenceEntry(
+                        title = { Text(stringResource(R.string.android_auto_customize_content)) },
+                        description = stringResource(R.string.android_auto_customize_content_desc),
+                        icon = { Icon(painterResource(R.drawable.list), null) },
+                        onClick = { navController.navigate("settings/content_customization") },
+                    )
+                }
+
                 item {
                     EnumListPreference(
                         title = { Text(stringResource(R.string.quick_picks_display_mode)) },

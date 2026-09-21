@@ -782,8 +782,12 @@
     <string name="stop_music_on_android_auto_disconnect_desc">Pause playback when Android Auto disconnects</string>
     <string name="android_auto_customize_layout">Customize content</string>
     <string name="android_auto_customize_layout_desc">Choose and arrange Android Auto folders and shelves</string>
-    <string name="android_auto_customize_content">Customize content</string>
-    <string name="android_auto_customize_content_desc">Review the content shown on Home and Library without changing Android Auto folders</string>
+    <string name="android_auto_customize_content">Customize tabs content</string>
+    <string name="android_auto_customize_content_desc">Review the content shown on the Home and Library tabs without changing Android Auto folders</string>
+    <string name="customize_content_home_tab">Home tab</string>
+    <string name="customize_content_library_tab">Library tab</string>
+    <string name="media_playback_buttons">Media playback buttons</string>
+    <string name="media_playback_buttons_desc">Choose which playback buttons the media and lock screen notification displays</string>
     <string name="android_auto_playback_buttons">Playback buttons</string>
     <string name="android_auto_playback_buttons_desc">Choose which playback buttons Android Auto displays</string>
     <string name="android_auto_add_folder">Add folder</string>
@@ -804,6 +808,7 @@
     <string name="android_auto_home_sections">Home sections</string>
     <string name="android_auto_display_tile">Tile</string>
     <string name="android_auto_display_row">Row</string>
+    <string name="android_auto_button_like">Like</string>
     <string name="android_auto_button_repeat">Repeat</string>
     <string name="android_auto_button_shuffle">Shuffle</string>
     <string name="android_auto_button_radio">Radio</string>

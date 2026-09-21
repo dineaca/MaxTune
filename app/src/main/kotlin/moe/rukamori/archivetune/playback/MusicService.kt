@@ -156,6 +156,8 @@ import moe.rukamori.archivetune.constants.CacheNextTrackKey
 import moe.rukamori.archivetune.constants.AutoPlaybackButton
 import moe.rukamori.archivetune.constants.AutoPlaybackButtonsHiddenKey
 import moe.rukamori.archivetune.constants.AutoPlaybackButtonsOrderKey
+import moe.rukamori.archivetune.constants.PlayerPlaybackButtonsHiddenKey
+import moe.rukamori.archivetune.constants.PlayerPlaybackButtonsOrderKey
 import moe.rukamori.archivetune.constants.AutoSkipNextOnErrorKey
 import moe.rukamori.archivetune.constants.AutoStartOnBluetoothKey
 import moe.rukamori.archivetune.constants.CrossfadeDurationKey
@@ -276,7 +278,7 @@ import moe.rukamori.archivetune.utils.StreamClientUtils
 import moe.rukamori.archivetune.utils.SyncUtils
 import moe.rukamori.archivetune.utils.YTPlayerUtils
 import moe.rukamori.archivetune.utils.dataStore
-import moe.rukamori.archivetune.constants.effectiveAutoBrowseOrder
+import moe.rukamori.archivetune.constants.effectivePlaybackButtonsOrder
 import moe.rukamori.archivetune.utils.enumPreference
 import moe.rukamori.archivetune.utils.get
 import moe.rukamori.archivetune.utils.getAsync
@@ -507,6 +509,7 @@ class MusicService :
     private var queueAutoExtendAllowed = true
     private var radioQueueActive = false
     private var lastPublishedCustomLayout: List<CommandButton>? = null
+    private var lastPublishedAutoCustomLayout: List<CommandButton>? = null
     private val persistentStateLock = Any()
     private val persistentSaveGeneration = AtomicLong(0L)
 
@@ -1352,6 +1355,15 @@ class MusicService :
                 handleAndroidAutoConnected()
             }
             onAndroidAutoDisconnected = ::handleAndroidAutoBrowserDisconnected
+            onAutoControllerConnected = { session, controller ->
+                lastPublishedAutoCustomLayout
+                    ?.let { publishAutoCustomLayout(session, controller, it) }
+                    ?: run {
+                        // Nothing published yet: recompute and push both layouts.
+                        lastPublishedCustomLayout = null
+                        updateNotification()
+                    }
+            }
             onAutoQueueStarted = ::applyAutoQueueContext
         }
         mediaSession =
@@ -1564,8 +1576,12 @@ class MusicService :
 
         dataStore.data
             .map { preferences ->
-                preferences[AutoPlaybackButtonsOrderKey] to
-                    (preferences[AutoPlaybackButtonsHiddenKey] ?: emptySet())
+                listOf(
+                    preferences[AutoPlaybackButtonsOrderKey],
+                    preferences[AutoPlaybackButtonsHiddenKey] ?: emptySet<String>(),
+                    preferences[PlayerPlaybackButtonsOrderKey],
+                    preferences[PlayerPlaybackButtonsHiddenKey] ?: emptySet<String>(),
+                )
             }
             .distinctUntilChanged()
             .collectLatest(scope) {
@@ -4316,29 +4332,30 @@ class MusicService :
             val likeStateSong = currentSong.value?.song
             val likeState = likeStateSong?.liked == true
             val likeMoreState = likeStateSong?.likedMore == true
-            val likeButton =
-                CommandButton
-                    .Builder()
-                    .setDisplayName(
-                        getString(
-                            when {
-                                likeMoreState -> R.string.action_remove_like_more
-                                likeState -> R.string.action_remove_like
-                                else -> R.string.action_like
-                            },
-                        ),
-                    ).setIconResId(
-                        when {
-                            likeMoreState -> R.drawable.favorite_add
-                            likeState -> R.drawable.favorite
-                            else -> R.drawable.favorite_border
-                        },
-                    ).setSessionCommand(CommandToggleLike)
-                    .setEnabled(currentSong.value != null)
-                    .build()
 
             fun configurableButton(button: AutoPlaybackButton): CommandButton =
                 when (button) {
+                    AutoPlaybackButton.LIKE ->
+                        CommandButton
+                            .Builder()
+                            .setDisplayName(
+                                getString(
+                                    when {
+                                        likeMoreState -> R.string.action_remove_like_more
+                                        likeState -> R.string.action_remove_like
+                                        else -> R.string.action_like
+                                    },
+                                ),
+                            ).setIconResId(
+                                when {
+                                    likeMoreState -> R.drawable.favorite_add
+                                    likeState -> R.drawable.favorite
+                                    else -> R.drawable.favorite_border
+                                },
+                            ).setSessionCommand(CommandToggleLike)
+                            .setEnabled(currentSong.value != null)
+                            .build()
+
                     AutoPlaybackButton.REPEAT ->
                         CommandButton
                             .Builder()
@@ -4387,24 +4404,51 @@ class MusicService :
                             .build()
                 }
 
-            val configurableButtons =
-                effectiveAutoBrowseOrder(
+            fun buttonsFor(
+                orderStr: String?,
+                hidden: Set<String>,
+            ): List<CommandButton> =
+                effectivePlaybackButtonsOrder(orderStr, hidden)
+                    .filter(::isPlaybackButtonApplicable)
+                    .map(::configurableButton)
+
+            // The session-wide layout drives the media (and lock screen) notification; Android Auto
+            // controllers get their own layout from the Android Auto playback-buttons settings.
+            val customLayout =
+                buttonsFor(
+                    orderStr = dataStore.get(PlayerPlaybackButtonsOrderKey),
+                    hidden = dataStore.get(PlayerPlaybackButtonsHiddenKey, emptySet()),
+                )
+            val autoLayout =
+                buttonsFor(
                     orderStr = dataStore.get(AutoPlaybackButtonsOrderKey),
                     hidden = dataStore.get(AutoPlaybackButtonsHiddenKey, emptySet()),
-                    defaults = AutoPlaybackButton.entries,
-                ).filter(::isPlaybackButtonApplicable).map(::configurableButton)
-            val customLayout = listOf(likeButton) + configurableButtons
-            if (customLayout == lastPublishedCustomLayout) return
+                )
+            if (customLayout == lastPublishedCustomLayout && autoLayout == lastPublishedAutoCustomLayout) return
             lastPublishedCustomLayout = customLayout
+            lastPublishedAutoCustomLayout = autoLayout
             mediaSession.setCustomLayout(customLayout)
             mediaSession.setMediaButtonPreferences(customLayout)
+            mediaSession.connectedControllers
+                .filter { MediaLibrarySessionCallback.isAndroidAutoPackage(it.packageName) }
+                .forEach { controller -> publishAutoCustomLayout(mediaSession, controller, autoLayout) }
         } catch (e: Exception) {
             reportException(e)
         }
     }
 
+    private fun publishAutoCustomLayout(
+        session: MediaSession,
+        controller: MediaSession.ControllerInfo,
+        layout: List<CommandButton>,
+    ) {
+        session.setCustomLayout(controller, layout)
+        session.setMediaButtonPreferences(controller, layout)
+    }
+
     private fun isPlaybackButtonApplicable(button: AutoPlaybackButton): Boolean =
         when (button) {
+            AutoPlaybackButton.LIKE,
             AutoPlaybackButton.REPEAT,
             AutoPlaybackButton.SHUFFLE,
             -> true

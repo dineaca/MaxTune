@@ -165,6 +165,7 @@ class MediaLibrarySessionCallback
         var toggleInfiniteQueue: () -> Unit = {}
         var onAndroidAutoConnected: () -> Unit = {}
         var onAndroidAutoDisconnected: () -> Unit = {}
+        var onAutoControllerConnected: (MediaSession, MediaSession.ControllerInfo) -> Unit = { _, _ -> }
         var onAutoQueueStarted: (AutoQueueContext) -> Unit = {}
 
         data class AutoQueueContext(val title: String?, val finite: Boolean)
@@ -301,6 +302,16 @@ class MediaLibrarySessionCallback
 
         private fun isAndroidAuto(controller: MediaSession.ControllerInfo): Boolean =
             controller.packageName in ANDROID_AUTO_PACKAGES
+
+        override fun onPostConnect(
+            session: MediaSession,
+            controller: MediaSession.ControllerInfo,
+        ) {
+            super.onPostConnect(session, controller)
+            // Android Auto gets its own playback-button layout, distinct from the media
+            // notification layout published session-wide.
+            if (isAndroidAuto(controller)) onAutoControllerConnected(session, controller)
+        }
 
         override fun onDisconnected(session: MediaSession, controller: MediaSession.ControllerInfo) {
             pendingSearchJobs.remove(controller)?.cancel()
@@ -1127,13 +1138,14 @@ class MediaLibrarySessionCallback
                     }
 
                     resolvedMediaId.startsWith("$AUTO_FOLDER_PREFIX/") &&
-                        resolvedMediaId.pathSegments().lastOrNull() == AUTO_FOLDER_ACTION_SHUFFLE -> {
+                        resolvedMediaId.pathSegments().lastOrNull() in AUTO_FOLDER_ACTIONS -> {
+                        val shuffle = resolvedMediaId.pathSegments().lastOrNull() == AUTO_FOLDER_ACTION_SHUFFLE
                         LibraryResult.ofItem(
                             queueMediaItem(
                                 resolvedMediaId,
-                                context.getString(R.string.shuffle_and_play),
+                                context.getString(if (shuffle) R.string.shuffle_and_play else R.string.play),
                                 null,
-                                drawableUri(R.drawable.shuffle),
+                                drawableUri(if (shuffle) R.drawable.shuffle else R.drawable.play),
                                 MediaMetadata.MEDIA_TYPE_PLAYLIST,
                                 browsable = false,
                             ),
@@ -1619,16 +1631,19 @@ class MediaLibrarySessionCallback
                 val path = resolvedMediaId.split("/").filter { it.isNotBlank() }
                 when (path.firstOrNull()) {
                     AUTO_FOLDER_PREFIX -> {
-                        // Shuffle every song held by a custom folder or sub-folder, sub-folders included.
-                        if (path.lastOrNull() != AUTO_FOLDER_ACTION_SHUFFLE) return@future defaultResult
+                        // Play (or shuffle, for trees cached by the car before the rename) every
+                        // song held by a custom folder or sub-folder, sub-folders included.
+                        val action = path.lastOrNull()
+                        if (action !in AUTO_FOLDER_ACTIONS) return@future defaultResult
+                        val shuffle = action == AUTO_FOLDER_ACTION_SHUFFLE
                         val folderId = path.getOrNull(1) ?: return@future defaultResult
-                        // auto_folder/<folderId>/_folder_shuffle
-                        //   or auto_folder/<folderId>/<subId>/_folder_shuffle
+                        // auto_folder/<folderId>/<action>
+                        //   or auto_folder/<folderId>/<subId>/<action>
                         val subId = if (path.size >= 4) path.getOrNull(2) else null
-                        val songs = autoFolderSongs(folderId, subId).shuffled()
+                        val songs = autoFolderSongs(folderId, subId).let { if (shuffle) it.shuffled() else it }
                         if (songs.isEmpty()) return@future defaultResult
                         withContext(Dispatchers.Main.immediate) {
-                            mediaSession.player.shuffleModeEnabled = true
+                            mediaSession.player.shuffleModeEnabled = shuffle
                         }
                         MediaSession.MediaItemsWithStartPosition(
                             songs.map { it.toMediaItem() },
@@ -3243,21 +3258,21 @@ class MediaLibrarySessionCallback
                     }
                 }
             // A folder that groups sub-folders or playlists (any song-yielding entry) gets a
-            // "Shuffle to play" row first, playing every song it holds, sub-folders included.
-            val hasShuffleContent =
+            // "Play" row first, playing every song it holds, sub-folders included.
+            val hasPlayableContent =
                 visibleChildren.any { it is AutoFolderChild.SubFolder } ||
                     visibleChildren.any { it is AutoFolderChild.Item && isSongYieldingKey(it.key) }
-            if (!hasShuffleContent) return childItems
-            val shuffleItem =
+            if (!hasPlayableContent) return childItems
+            val playItem =
                 queueMediaItem(
-                    "$parentId/$AUTO_FOLDER_ACTION_SHUFFLE",
-                    context.getString(R.string.shuffle_and_play),
+                    "$parentId/$AUTO_FOLDER_ACTION_PLAY",
+                    context.getString(R.string.play),
                     null,
-                    drawableUri(R.drawable.shuffle),
+                    drawableUri(R.drawable.play),
                     MediaMetadata.MEDIA_TYPE_PLAYLIST,
                     browsable = false,
                 )
-            return listOf(shuffleItem) + childItems
+            return listOf(playItem) + childItems
         }
 
         /** Whether an auto-folder item key resolves to a concrete list of songs that can be shuffled. */
@@ -3872,6 +3887,8 @@ class MediaLibrarySessionCallback
                     "com.google.android.autosimulator",
                     "com.google.android.carassistant",
                 )
+
+            internal fun isAndroidAutoPackage(packageName: String?): Boolean = packageName in ANDROID_AUTO_PACKAGES
             private const val EXTRA_CONTENT_STYLE_SUPPORTED = "android.media.browse.CONTENT_STYLE_SUPPORTED"
             private const val EXTRA_CONTENT_STYLE_BROWSABLE_HINT =
                 "android.media.browse.CONTENT_STYLE_BROWSABLE_HINT"
@@ -3899,8 +3916,14 @@ class MediaLibrarySessionCallback
             private const val HOME_RECENT_WINDOW_MS = 86400000L * 14L
             private const val PLAYLIST_ACTION_SHUFFLE = "_shuffle"
 
-        /** Media-ID action token for shuffling every song inside an Android Auto custom folder. */
-        private const val AUTO_FOLDER_ACTION_SHUFFLE = "_folder_shuffle"
+            /** Media-ID action token for shuffling every song inside an Android Auto custom folder. */
+            private const val AUTO_FOLDER_ACTION_SHUFFLE = "_folder_shuffle"
+
+            /** Media-ID action token for playing, in order, every song inside an Android Auto custom folder. */
+            private const val AUTO_FOLDER_ACTION_PLAY = "_folder_play"
+
+            /** Both folder action tokens; the shuffle one survives only for trees cached by the car. */
+            private val AUTO_FOLDER_ACTIONS = setOf(AUTO_FOLDER_ACTION_PLAY, AUTO_FOLDER_ACTION_SHUFFLE)
             private const val PLAYLIST_ACTION_SORT = "_sort"
             private const val PLAYLIST_ACTION_ADD_CURRENT_SONG = "_add_current_song"
             private const val SORT_ORDER_ASC = "asc"

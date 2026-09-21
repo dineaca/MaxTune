@@ -34,6 +34,7 @@ import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -56,6 +57,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.first
 import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
 import moe.rukamori.archivetune.LocalPlayerConnection
 import moe.rukamori.archivetune.R
@@ -119,6 +121,17 @@ fun HomeScreen(
     val lazyListState = rememberLazyListState()
     val forgottenFavoritesGridState = rememberLazyGridState()
     val scope = rememberCoroutineScope()
+
+    // Preserve the feed scroll position across navigation. The saveable mechanism alone loses it
+    // when the restored index is applied against a list that has not been populated yet (it clamps
+    // to the top), so the position is also kept in the shared view model and re-applied once the
+    // feed content is back.
+    DisposableEffect(Unit) {
+        onDispose {
+            viewModel.homeScrollIndex = lazyListState.firstVisibleItemIndex
+            viewModel.homeScrollOffset = lazyListState.firstVisibleItemScrollOffset
+        }
+    }
     val backStackEntry by navController.currentBackStackEntryAsState()
     val scrollToTop =
         backStackEntry
@@ -136,6 +149,17 @@ fun HomeScreen(
     val successState = screenState as? HomeScreenState.Success
     val uiState = successState?.uiState
     val selectedChip = uiState?.selectedChip
+
+    LaunchedEffect(successState != null) {
+        if (successState == null) return@LaunchedEffect
+        if (viewModel.homeScrollIndex == 0 && viewModel.homeScrollOffset == 0) return@LaunchedEffect
+        // Wait for the feed items to be laid out; only then can a saved position be re-applied
+        // without being clamped to the top.
+        snapshotFlow { lazyListState.layoutInfo.totalItemsCount }.first { it > 0 }
+        if (lazyListState.firstVisibleItemIndex == 0 && lazyListState.firstVisibleItemScrollOffset == 0) {
+            lazyListState.scrollToItem(viewModel.homeScrollIndex, viewModel.homeScrollOffset)
+        }
+    }
 
     LaunchedEffect(uiState?.homePage?.continuation) {
         val continuation = uiState?.homePage?.continuation ?: return@LaunchedEffect
@@ -386,6 +410,7 @@ private fun HomeContent(
                         ) {
                             HomeSectionHeader(
                                 title = stringResource(R.string.quick_picks),
+                                onClick = { navController.navigate("home_section/${HomeSectionKeys.QUICK_PICKS}") },
                                 modifier = Modifier.animateItem(),
                             )
                         }
@@ -415,6 +440,7 @@ private fun HomeContent(
                         ) {
                             HomeSectionHeader(
                                 title = stringResource(R.string.quick_picks),
+                                onClick = { navController.navigate("home_section/${HomeSectionKeys.QUICK_PICKS}") },
                                 modifier = Modifier.animateItem(),
                             )
                         }
@@ -593,6 +619,7 @@ private fun HomeContent(
                                 section = section,
                                 navController = navController,
                                 modifier = Modifier.animateItem(),
+                                sectionKey = sectionKey,
                             )
                         }
                         item(

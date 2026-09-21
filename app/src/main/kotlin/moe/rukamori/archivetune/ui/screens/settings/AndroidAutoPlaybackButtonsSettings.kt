@@ -28,6 +28,9 @@ import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.constants.AutoPlaybackButton
 import moe.rukamori.archivetune.constants.AutoPlaybackButtonsHiddenKey
 import moe.rukamori.archivetune.constants.AutoPlaybackButtonsOrderKey
+import moe.rukamori.archivetune.constants.PlayerPlaybackButtonsHiddenKey
+import moe.rukamori.archivetune.constants.PlayerPlaybackButtonsOrderKey
+import moe.rukamori.archivetune.constants.deserializePlaybackButtonsOrder
 import moe.rukamori.archivetune.ui.component.IconButton
 import moe.rukamori.archivetune.ui.utils.backToMain
 
@@ -65,12 +68,57 @@ fun AndroidAutoPlaybackButtonsSettings(navController: NavController) {
             defaults = AutoPlaybackButton.entries,
             titleResFor = ::autoPlaybackButtonTitleRes,
             iconResFor = ::autoPlaybackButtonIconRes,
+            deserializeOrder = ::deserializePlaybackButtonsOrder,
+        )
+    }
+}
+
+/**
+ * Same button set and behaviour as [AndroidAutoPlaybackButtonsSettings], but for the media
+ * playback (including lock screen) notification, ordered and hidden independently.
+ */
+@Composable
+fun MediaPlaybackButtonsSettings(navController: NavController) {
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(R.string.media_playback_buttons)) },
+                navigationIcon = {
+                    IconButton(
+                        onClick = navController::navigateUp,
+                        onLongClick = navController::backToMain,
+                    ) {
+                        Icon(
+                            painterResource(R.drawable.arrow_back),
+                            contentDescription = null,
+                        )
+                    }
+                },
+            )
+        },
+    ) { innerPadding ->
+        AutoBrowseReorderList(
+            modifier =
+                Modifier
+                    .padding(top = innerPadding.calculateTopPadding())
+                    .windowInsetsPadding(
+                        LocalPlayerAwareWindowInsets.current.only(
+                            WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom,
+                        ),
+                    ),
+            orderKey = PlayerPlaybackButtonsOrderKey,
+            hiddenKey = PlayerPlaybackButtonsHiddenKey,
+            defaults = AutoPlaybackButton.entries,
+            titleResFor = ::autoPlaybackButtonTitleRes,
+            iconResFor = ::autoPlaybackButtonIconRes,
+            deserializeOrder = ::deserializePlaybackButtonsOrder,
         )
     }
 }
 
 internal fun autoPlaybackButtonTitleRes(entry: AutoPlaybackButton): Int =
     when (entry) {
+        AutoPlaybackButton.LIKE -> R.string.android_auto_button_like
         AutoPlaybackButton.REPEAT -> R.string.android_auto_button_repeat
         AutoPlaybackButton.SHUFFLE -> R.string.android_auto_button_shuffle
         AutoPlaybackButton.RADIO -> R.string.android_auto_button_radio
@@ -79,6 +127,7 @@ internal fun autoPlaybackButtonTitleRes(entry: AutoPlaybackButton): Int =
 
 internal fun autoPlaybackButtonIconRes(entry: AutoPlaybackButton): Int =
     when (entry) {
+        AutoPlaybackButton.LIKE -> R.drawable.favorite
         AutoPlaybackButton.REPEAT -> R.drawable.repeat
         AutoPlaybackButton.SHUFFLE -> R.drawable.shuffle
         AutoPlaybackButton.RADIO -> R.drawable.radio

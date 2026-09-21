@@ -22,6 +22,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -56,7 +57,6 @@ import moe.rukamori.archivetune.innertube.models.SongItem
 import moe.rukamori.archivetune.models.toMediaMetadata
 import moe.rukamori.archivetune.extensions.toMediaItem
 import moe.rukamori.archivetune.playback.queues.ListQueue
-import moe.rukamori.archivetune.playback.queues.YouTubeQueue
 import moe.rukamori.archivetune.ui.component.IconButton
 import moe.rukamori.archivetune.ui.component.LocalMenuState
 import moe.rukamori.archivetune.ui.component.NavigationTitle
@@ -76,6 +76,7 @@ import moe.rukamori.archivetune.viewmodels.YouTubeBrowseViewModel
 @Composable
 fun YouTubeBrowseScreen(
     navController: NavController,
+    fallbackTitle: String? = null,
     viewModel: YouTubeBrowseViewModel = hiltViewModel(),
 ) {
     val menuState = LocalMenuState.current
@@ -140,12 +141,13 @@ fun YouTubeBrowseScreen(
                     }
                 }
                 if (section.items.all { item -> item is SongItem }) {
-                    items(
-                        items = section.items,
-                        span = { GridItemSpan(maxLineSpan) },
-                    ) { song ->
+                    val sectionSongs = section.items.filterIsInstance<SongItem>()
+                    itemsIndexed(
+                        items = sectionSongs,
+                        span = { _, _ -> GridItemSpan(maxLineSpan) },
+                    ) { index, song ->
                         YouTubeListItem(
-                            item = song as SongItem,
+                            item = song,
                             isActive = mediaMetadata?.id == song.id,
                             isPlaying = isPlaying,
                             isSwipeable = false,
@@ -174,9 +176,16 @@ fun YouTubeBrowseScreen(
                                         if (song.id == mediaMetadata?.id) {
                                             playerConnection.player.togglePlayPause()
                                         } else {
+                                            // Queue the whole listed shelf so the remaining songs
+                                            // follow the tapped one instead of a lone radio seed.
                                             playerConnection.playQueue(
-                                                YouTubeQueue.radio(
-                                                    song.toMediaMetadata(),
+                                                ListQueue(
+                                                    title =
+                                                        section.title
+                                                            ?: browseResult?.title
+                                                            ?: fallbackTitle,
+                                                    items = sectionSongs.map { it.toMediaMetadata().toMediaItem() },
+                                                    startIndex = index,
                                                 ),
                                             )
                                         }
@@ -270,7 +279,9 @@ fun YouTubeBrowseScreen(
     }
 
     TopAppBar(
-        title = { Text(browseResult?.title.orEmpty()) },
+        // Some browse responses (e.g. "From your library") carry no header title, so fall back to
+        // the shelf title the user tapped on Home.
+        title = { Text(browseResult?.title?.takeIf { it.isNotBlank() } ?: fallbackTitle.orEmpty()) },
         navigationIcon = {
             IconButton(
                 onClick = navController::navigateUp,

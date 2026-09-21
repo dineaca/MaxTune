@@ -1754,7 +1754,12 @@ fun SimilarRecommendationsTitle(
                     navController.navigate("artist/${recommendation.title.id}")
                 }
 
-                is Playlist -> {}
+                is Playlist -> {
+                    val playlist = recommendation.title as Playlist
+                    playlist.playlist.browseId?.let { browseId ->
+                        navController.navigate("online_playlist/$browseId")
+                    } ?: navController.navigate("local_playlist/${playlist.id}")
+                }
             }
         },
         modifier = modifier,
@@ -1769,6 +1774,7 @@ fun HomePageSectionTitle(
     section: HomePage.Section,
     navController: NavController,
     modifier: Modifier = Modifier,
+    sectionKey: String? = null,
 ) {
     HomeSectionHeader(
         title = section.title,
@@ -1799,10 +1805,16 @@ fun HomePageSectionTitle(
                         browseId == "FEmusic_moods_and_genres" -> navController.navigate(Screens.MoodAndGenres.route)
                         else -> navController.navigate(
                             "youtube_browse/${android.net.Uri.encode(browseId)}" +
-                                (section.endpoint?.params?.let { "?params=${android.net.Uri.encode(it)}" } ?: ""),
+                                (section.endpoint?.params?.let { "?params=${android.net.Uri.encode(it)}" } ?: "") +
+                                (if (section.endpoint?.params != null) "&" else "?") +
+                                "title=${android.net.Uri.encode(section.title)}",
                         )
                     }
                 }
+            } ?: sectionKey?.let { key ->
+                // No remote "more" endpoint: open the shelf's own items on a dedicated page so the
+                // arrow never does nothing.
+                { navController.navigate("home_section/${android.net.Uri.encode(key)}") }
             },
         showArrow = true,
         modifier = modifier,

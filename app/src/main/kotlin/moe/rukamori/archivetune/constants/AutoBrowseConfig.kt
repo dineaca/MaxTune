@@ -41,6 +41,7 @@ enum class AutoTopLevelEntry(
 }
 
 enum class AutoPlaybackButton : AutoBrowseEntry {
+    LIKE,
     REPEAT,
     SHUFFLE,
     RADIO,
@@ -59,6 +60,29 @@ val AutoPlaylistsFolderOrderKey = stringPreferencesKey("autoPlaylistsFolderOrder
 val AutoPlaylistsFolderHiddenKey = stringSetPreferencesKey("autoPlaylistsFolderHidden")
 val AutoPlaybackButtonsOrderKey = stringPreferencesKey("autoPlaybackButtonsOrder")
 val AutoPlaybackButtonsHiddenKey = stringSetPreferencesKey("autoPlaybackButtonsHidden")
+
+// Buttons shown on the media (and lock screen) notification. Same button set and behaviour as the
+// Android Auto playback buttons, but ordered/hidden independently.
+val PlayerPlaybackButtonsOrderKey = stringPreferencesKey("playerPlaybackButtonsOrder")
+val PlayerPlaybackButtonsHiddenKey = stringSetPreferencesKey("playerPlaybackButtonsHidden")
+
+/**
+ * Playback-buttons order with a like-first guarantee: orders persisted before the like button
+ * became configurable do not mention LIKE, and it must surface as the first entry rather than be
+ * appended at the end like other late-added defaults.
+ */
+fun deserializePlaybackButtonsOrder(orderStr: String?): List<AutoPlaybackButton> {
+    val parsed = deserializeAutoBrowseOrder(orderStr, AutoPlaybackButton.entries)
+    if (orderStr.isNullOrBlank()) return parsed
+    val explicit = orderStr.split(",").map { it.trim() }
+    if (AutoPlaybackButton.LIKE.entryName in explicit) return parsed
+    return listOf(AutoPlaybackButton.LIKE) + parsed.filterNot { it == AutoPlaybackButton.LIKE }
+}
+
+fun effectivePlaybackButtonsOrder(
+    orderStr: String?,
+    hidden: Set<String>,
+): List<AutoPlaybackButton> = deserializePlaybackButtonsOrder(orderStr).filterNot { it.entryName in hidden }
 
 fun <T> deserializeAutoBrowseOrder(
     orderStr: String?,

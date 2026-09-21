@@ -244,6 +244,14 @@ class HomeViewModel
         private val eventChannel = Channel<HomeEvent>(Channel.BUFFERED)
         val events = eventChannel.receiveAsFlow()
 
+        /**
+         * Last Home feed scroll position, held here because this view model outlives the Home
+         * composable: when the NavHost's saveable state restoration misses (state torn down, or the
+         * restored index clamped against a not-yet-populated list), the screen falls back to this.
+         */
+        var homeScrollIndex: Int = 0
+        var homeScrollOffset: Int = 0
+
         private val _accountName = MutableStateFlow("")
         val accountName: StateFlow<String> = _accountName.asStateFlow()
         private val _accountImageUrl = MutableStateFlow<String?>(null)

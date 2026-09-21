@@ -401,13 +401,14 @@ internal fun <T> AutoBrowseReorderList(
     modifier: Modifier = Modifier,
     isConfigurable: (T) -> Boolean = { false },
     onConfigure: (T) -> Unit = {},
+    deserializeOrder: (String?) -> List<T> = { deserializeAutoBrowseOrder(it, defaults) },
 ) where T : Enum<T>, T : AutoBrowseEntry {
     val (orderStr, setOrderStr) = rememberPreference(orderKey, defaultValue = "")
     val (hidden, setHidden) = rememberPreference(hiddenKey, defaultValue = emptySet())
     val byName = remember(defaults) { defaults.associateBy { it.entryName } }
     val persistedOrder =
         remember(orderStr, defaults) {
-            deserializeAutoBrowseOrder(orderStr, defaults).map { it.entryName }
+            deserializeOrder(orderStr).map { it.entryName }
         }
     val entries = remember { mutableStateListOf<String>() }
     LaunchedEffect(persistedOrder) {
