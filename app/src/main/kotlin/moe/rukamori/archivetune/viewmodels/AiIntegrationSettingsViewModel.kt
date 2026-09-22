@@ -91,6 +91,7 @@ data class AiIntegrationSettingsUiModel(
     val selectedModel: String,
     val customModel: String,
     val customPrompt: String,
+    val autoSwitchOnError: Boolean,
     val availableModels: ImmutableList<AiModelOption>,
     val isTesting: Boolean,
     val isFetchingModels: Boolean,
@@ -350,6 +351,10 @@ class AiIntegrationSettingsViewModel
             transientState.update { it.copy(apiTestError = null) }
         }
 
+        fun setAutoSwitchOnError(enabled: Boolean) {
+            updateSetting { updateSettings.setAutoSwitchOnError(enabled) }
+        }
+
         private fun clearAvailableModels() {
             fetchModelsRequestId.incrementAndGet()
             fetchModelsJob?.cancel()
@@ -458,6 +463,7 @@ private fun AiIntegrationSettingsData.toUiModel(
         selectedModel = selectedModel,
         customModel = customModel,
         customPrompt = customPrompt,
+        autoSwitchOnError = autoSwitchOnError,
         availableModels = transient.availableModels,
         isTesting = transient.isTesting,
         isFetchingModels = transient.isFetchingModels,

@@ -13,12 +13,14 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import moe.rukamori.archivetune.constants.AiApiKeyKey
 import moe.rukamori.archivetune.constants.AiApiValidationStatus
 import moe.rukamori.archivetune.constants.AiApiValidationStatusKey
+import moe.rukamori.archivetune.constants.AiAutoSwitchProviderKey
 import moe.rukamori.archivetune.constants.AiCustomEndpointKey
 import moe.rukamori.archivetune.constants.AiCustomModelKey
 import moe.rukamori.archivetune.constants.AiCustomPromptKey
@@ -40,6 +42,7 @@ data class AiIntegrationSettingsData(
     val selectedModelMaxOutputTokens: Int?,
     val customModel: String,
     val customPrompt: String,
+    val autoSwitchOnError: Boolean,
 ) {
     fun toServiceConfig(): AiServiceConfig =
         AiServiceConfig(
@@ -156,6 +159,62 @@ class AiIntegrationSettingsRepository
             }
         }
 
+        suspend fun setAutoSwitchOnError(enabled: Boolean) {
+            context.dataStore.edit { preferences ->
+                preferences[AiAutoSwitchProviderKey] = enabled
+            }
+        }
+
+        /**
+         * Runs [block] with the active provider's config; on a non-cancellation failure, and only
+         * when auto-switch is enabled, rotates to the next provider that already has stored
+         * credentials and retries. Each provider is attempted at most once, and the original failure
+         * is rethrown when no further provider can be tried, so a disabled toggle or a single
+         * configured provider preserves the previous behaviour exactly.
+         */
+        suspend fun <T> withProviderFallback(block: suspend (AiServiceConfig) -> T): T {
+            val attempted = linkedSetOf<AiProvider>()
+            var config = currentSettings().toServiceConfig()
+            while (true) {
+                attempted += config.provider
+                try {
+                    return block(config)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    val next = nextConfiguredProvider(attempted) ?: throw e
+                    setProvider(next)
+                    val switched = currentSettings().toServiceConfig()
+                    if (switched.provider in attempted || !switched.canCallApi) throw e
+                    config = switched
+                }
+            }
+        }
+
+        /**
+         * The next provider, in a stable order, that is not already attempted and has usable stored
+         * credentials. Returns `null` when auto-switch is off or nothing else is configured.
+         */
+        private suspend fun nextConfiguredProvider(exclude: Set<AiProvider>): AiProvider? {
+            val preferences = context.dataStore.data.first()
+            if (preferences[AiAutoSwitchProviderKey] != true) return null
+            return AiProviderFallbackOrder.firstOrNull { candidate ->
+                candidate !in exclude && preferences.hasUsableCredentials(candidate)
+            }
+        }
+
+        /**
+         * A provider is switchable only if it already carries a remembered API key (kept in its own
+         * per-provider slot as soon as the user switches away from it), plus a custom endpoint when
+         * the provider is [AiProvider.CUSTOM].
+         */
+        private fun Preferences.hasUsableCredentials(provider: AiProvider): Boolean {
+            if (provider == AiProvider.NONE) return false
+            if (this[providerApiKeyKey(provider)].orEmpty().isBlank()) return false
+            if (provider == AiProvider.CUSTOM && this[AiCustomEndpointKey].orEmpty().isBlank()) return false
+            return true
+        }
+
         suspend fun setValidationStatus(status: AiApiValidationStatus) {
             context.dataStore.edit { preferences ->
                 preferences[AiApiValidationStatusKey] = status.name
@@ -191,5 +250,24 @@ class AiIntegrationSettingsRepository
                 selectedModelMaxOutputTokens = preferences[AiSelectedModelMaxTokensKey]?.takeIf { it > 0 },
                 customModel = preferences[AiCustomModelKey].orEmpty(),
                 customPrompt = preferences[AiCustomPromptKey].orEmpty(),
+                autoSwitchOnError = preferences[AiAutoSwitchProviderKey] == true,
             )
     }
+
+/**
+ * Stable rotation order used when auto-switching providers on error. [AiProvider.NONE] is absent
+ * because it is not a provider; [AiProvider.CUSTOM] is last because it depends on a user endpoint.
+ */
+private val AiProviderFallbackOrder =
+    listOf(
+        AiProvider.ANTHROPIC,
+        AiProvider.CHATGPT,
+        AiProvider.GEMINI,
+        AiProvider.HUGGINGFACE,
+        AiProvider.MISTRAL,
+        AiProvider.OPENCODE,
+        AiProvider.OPENROUTER,
+        AiProvider.ORCAROUTER,
+        AiProvider.VERCEL,
+        AiProvider.CUSTOM,
+    )

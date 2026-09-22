@@ -28,6 +28,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import moe.rukamori.archivetune.R
+import moe.rukamori.archivetune.ai.AiIntegrationSettingsRepository
 import moe.rukamori.archivetune.ai.AiLyricsTranslator
 import moe.rukamori.archivetune.ai.AiServiceConfig
 import moe.rukamori.archivetune.ai.AiServiceException
@@ -120,6 +121,7 @@ class LyricsMenuViewModel
         val database: MusicDatabase,
         private val networkConnectivity: NetworkConnectivityObserver,
         private val translateLyricsUseCase: TranslateLyricsUseCase,
+        private val aiSettingsRepository: AiIntegrationSettingsRepository,
     ) : ViewModel() {
         private var job: Job? = null
         private var translationJob: Job? = null
@@ -344,30 +346,20 @@ class LyricsMenuViewModel
                     isAiTranslating.value = true
                     try {
                         val prefs = context.dataStore.data.first()
+                        val customPrompt = prefs[AiCustomPromptKey].orEmpty()
+                        val normalizedTargetLanguage = targetLanguage.ifBlank { "ENGLISH" }
+                        // withProviderFallback runs the translation against the active provider and,
+                        // when auto-switch is enabled, retries it against the next configured provider
+                        // if the request fails, so one provider outage no longer blocks translation.
                         val translatedLyrics =
-                            AiLyricsTranslator().translate(
-                                config =
-                                    AiServiceConfig(
-                                        provider = prefs[AiProviderKey].toEnum(AiProvider.NONE),
-                                        apiKey = prefs[AiApiKeyKey].orEmpty(),
-                                        customEndpoint = prefs[AiCustomEndpointKey].orEmpty(),
-                                        model =
-                                            if (prefs[AiProviderKey].toEnum(AiProvider.NONE) == AiProvider.CUSTOM) {
-                                                prefs[AiCustomModelKey].orEmpty()
-                                            } else {
-                                                prefs[AiSelectedModelKey].orEmpty()
-                                            },
-                                        maxOutputTokens =
-                                            if (prefs[AiProviderKey].toEnum(AiProvider.NONE) == AiProvider.CUSTOM) {
-                                                null
-                                            } else {
-                                                prefs[AiSelectedModelMaxTokensKey]?.takeIf { it > 0 }
-                                            },
-                                    ),
-                                lyrics = lyrics,
-                                targetLanguage = targetLanguage.ifBlank { "ENGLISH" },
-                                customPrompt = prefs[AiCustomPromptKey].orEmpty(),
-                            )
+                            aiSettingsRepository.withProviderFallback { config ->
+                                AiLyricsTranslator().translate(
+                                    config = config,
+                                    lyrics = lyrics,
+                                    targetLanguage = normalizedTargetLanguage,
+                                    customPrompt = customPrompt,
+                                )
+                            }
                         val usableLyrics = usableTranslatedLyrics(translatedLyrics)
                         if (usableLyrics == null) {
                             // Not an exception path, but still an AI failure the user just watched

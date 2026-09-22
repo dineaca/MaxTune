@@ -40,7 +40,13 @@ object AiTextService {
     private const val OpencodeModelsEndpoint = "https://opencode.ai/zen/v1/models"
     private const val OrcaRouterEndpoint = "https://api.orcarouter.ai/v1/chat/completions"
     private const val OrcaRouterModelsEndpoint = "https://api.orcarouter.ai/v1/models"
+    private const val MistralEndpoint = "https://api.mistral.ai/v1/chat/completions"
+    private const val MistralModelsEndpoint = "https://api.mistral.ai/v1/models"
     private const val GeminiBaseEndpoint = "https://generativelanguage.googleapis.com/v1beta"
+    private const val AnthropicEndpoint = "https://api.anthropic.com/v1/messages"
+    private const val AnthropicModelsEndpoint = "https://api.anthropic.com/v1/models"
+    // Anthropic requires a dated API version header on every request; this is the stable value.
+    private const val AnthropicVersion = "2023-06-01"
 
     private val client =
         HttpClient(OkHttp) {
@@ -156,9 +162,22 @@ object AiTextService {
             AiProvider.VERCEL,
             AiProvider.OPENCODE,
             AiProvider.ORCAROUTER,
+            AiProvider.MISTRAL,
             -> {
                 completeOpenAiCompatible(
                     endpoint = chatCompletionsEndpointFor(config.provider),
+                    apiKey = config.apiKey,
+                    model = model,
+                    systemPrompt = systemPrompt,
+                    userPrompt = userPrompt,
+                    temperature = temperature,
+                    maxTokens = budget,
+                    responseSchema = responseSchema,
+                )
+            }
+
+            AiProvider.ANTHROPIC -> {
+                completeAnthropic(
                     apiKey = config.apiKey,
                     model = model,
                     systemPrompt = systemPrompt,
@@ -210,8 +229,10 @@ object AiTextService {
             AiProvider.VERCEL,
             AiProvider.OPENCODE,
             AiProvider.ORCAROUTER,
+            AiProvider.MISTRAL,
             -> fetchOpenAiModels(modelsEndpointFor(config.provider), config.apiKey)
             AiProvider.GEMINI -> fetchGeminiModels(config.apiKey)
+            AiProvider.ANTHROPIC -> fetchAnthropicModels(config.apiKey)
             AiProvider.CUSTOM ->
                 fetchOpenAiModels(
                     endpoint = AiEndpointResolver.modelsUrl(config.customEndpoint),
@@ -348,6 +369,79 @@ object AiTextService {
         return content ?: throw AiServiceException("AI API returned an empty response")
     }
 
+    /**
+     * Anthropic's Messages API is not OpenAI-compatible: the system prompt is a top level field, the
+     * key travels in `x-api-key` with a dated `anthropic-version` header, `max_tokens` is mandatory,
+     * and the answer arrives as a `content` array of typed blocks. Structured output would require
+     * tool-use, so the JSON contract is left to the prompt, exactly as the callers already assume for
+     * providers that reject a response schema.
+     */
+    private suspend fun completeAnthropic(
+        apiKey: String,
+        model: String,
+        systemPrompt: String,
+        userPrompt: String,
+        temperature: Double,
+        maxTokens: Int,
+        responseSchema: AiResponseSchema?,
+    ): String {
+        suspend fun send(plan: AiRequestPlan): AiHttpResult {
+            val body =
+                JSONObject()
+                    .put("model", model)
+                    .put("max_tokens", plan.maxTokens)
+                    .put("temperature", temperature)
+                    .put("system", systemPrompt)
+                    .put(
+                        "messages",
+                        JSONArray().put(
+                            JSONObject().put("role", "user").put("content", userPrompt),
+                        ),
+                    ).toString()
+            val response =
+                client.post(AnthropicEndpoint) {
+                    header("x-api-key", apiKey.trim())
+                    header("anthropic-version", AnthropicVersion)
+                    header("Accept", ContentType.Application.Json.toString())
+                    contentType(ContentType.Application.Json)
+                    setBody(body)
+                }
+            return AiHttpResult(response.status.value, response.bodyAsText())
+        }
+
+        // The schema is not sent (see kdoc), but it stays in the plan so negotiate() can still shrink
+        // an oversized token budget the same way it does for every other provider.
+        val result = negotiate(model, AiRequestPlan(responseSchema, maxTokens)) { plan -> send(plan) }
+        if (result.status !in 200..299) throw apiException(result.status, result.raw)
+        val parts = JSONObject(result.raw).optJSONArray("content")
+        val content =
+            (0 until (parts?.length() ?: 0))
+                .mapNotNull { index -> parts?.optJSONObject(index)?.optString("text")?.takeIf { it.isNotBlank() } }
+                .joinToString("\n")
+                .takeIf { it.isNotBlank() }
+        return content ?: throw AiServiceException("AI API returned an empty response")
+    }
+
+    private suspend fun fetchAnthropicModels(apiKey: String): List<AiModelOption> {
+        val response =
+            client.get(AnthropicModelsEndpoint) {
+                header("x-api-key", apiKey.trim())
+                header("anthropic-version", AnthropicVersion)
+                header("Accept", ContentType.Application.Json.toString())
+            }
+        val raw = response.bodyAsText()
+        if (response.status.value !in 200..299) throw apiException(response.status.value, raw)
+        val data = JSONObject(raw).optJSONArray("data") ?: return emptyList()
+        return buildList {
+            for (i in 0 until data.length()) {
+                val obj = data.optJSONObject(i) ?: continue
+                val id = obj.optString("id").takeIf { it.isNotBlank() } ?: continue
+                // Anthropic's listing carries no completion limit, so it stays unknown (null).
+                add(AiModelOption(id = id, displayName = obj.optString("display_name").ifBlank { id }))
+            }
+        }.distinctBy { it.id }
+    }
+
     /** Chat completions route for the OpenAI-compatible gateways served through fixed endpoints. */
     private fun chatCompletionsEndpointFor(provider: AiProvider): String =
         when (provider) {
@@ -355,6 +449,7 @@ object AiTextService {
             AiProvider.VERCEL -> VercelEndpoint
             AiProvider.OPENCODE -> OpencodeEndpoint
             AiProvider.ORCAROUTER -> OrcaRouterEndpoint
+            AiProvider.MISTRAL -> MistralEndpoint
             else -> throw AiServiceException("No AI endpoint configured")
         }
 
@@ -365,6 +460,7 @@ object AiTextService {
             AiProvider.VERCEL -> VercelModelsEndpoint
             AiProvider.OPENCODE -> OpencodeModelsEndpoint
             AiProvider.ORCAROUTER -> OrcaRouterModelsEndpoint
+            AiProvider.MISTRAL -> MistralModelsEndpoint
             else -> throw AiServiceException("No AI endpoint configured")
         }
 
@@ -377,6 +473,8 @@ object AiTextService {
             AiProvider.VERCEL -> "openai/gpt-4o"
             AiProvider.ORCAROUTER -> "openai/gpt-4o"
             AiProvider.OPENCODE -> "gpt-5"
+            AiProvider.MISTRAL -> "mistral-large-latest"
+            AiProvider.ANTHROPIC -> "claude-3-5-sonnet-latest"
             // Hugging Face routes through named repositories, so there is no safe universal default.
             AiProvider.HUGGINGFACE -> throw AiServiceException("No AI model configured")
             AiProvider.CUSTOM -> throw AiServiceException("No AI model configured")

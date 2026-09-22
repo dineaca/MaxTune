@@ -10,6 +10,7 @@
 package moe.rukamori.archivetune.ui.screens.settings
 
 import android.widget.Toast
+import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -70,6 +71,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -98,6 +100,7 @@ import moe.rukamori.archivetune.ui.component.InfoLabel
 import moe.rukamori.archivetune.ui.component.ListPreference
 import moe.rukamori.archivetune.ui.component.PreferenceEntry
 import moe.rukamori.archivetune.ui.component.PreferenceGroup
+import moe.rukamori.archivetune.ui.component.SwitchPreference
 import moe.rukamori.archivetune.ui.utils.backToMain
 import moe.rukamori.archivetune.viewmodels.AiIntegrationSettingsScreenState
 import moe.rukamori.archivetune.viewmodels.AiIntegrationSettingsUiModel
@@ -106,6 +109,9 @@ import moe.rukamori.archivetune.viewmodels.AiSettingsEditorField
 import moe.rukamori.archivetune.viewmodels.AiSettingsEditorUiModel
 
 private enum class TestApiVisualState { Idle, Testing, Success, Failed }
+
+// Providers that stay pinned to the end of the list, in this order, instead of being sorted by name.
+private val PinnedAiProviders = listOf(AiProvider.CUSTOM, AiProvider.NONE)
 
 private val AiProviderOptions =
     ImmutableList.of(
@@ -116,9 +122,29 @@ private val AiProviderOptions =
         AiProvider.VERCEL,
         AiProvider.OPENCODE,
         AiProvider.ORCAROUTER,
+        AiProvider.ANTHROPIC,
+        AiProvider.MISTRAL,
         AiProvider.CUSTOM,
         AiProvider.NONE,
     )
+
+/**
+ * Providers ordered by their localized display name, with [PinnedAiProviders] (custom, none) kept
+ * at the end. Resolving the labels through the current context keeps the ordering correct in every
+ * locale, and it is recomputed only when the configuration changes.
+ */
+@Composable
+private fun rememberSortedAiProviderOptions(): ImmutableList<AiProvider> {
+    val context = LocalContext.current
+    val configuration = LocalConfiguration.current
+    return remember(context, configuration) {
+        val sortedNamed =
+            AiProviderOptions
+                .filterNot { it in PinnedAiProviders }
+                .sortedBy { context.getString(it.labelResId()).lowercase() }
+        ImmutableList.copyOf(sortedNamed + PinnedAiProviders)
+    }
+}
 
 @Composable
 fun AiIntegrationSettings(
@@ -142,6 +168,7 @@ fun AiIntegrationSettings(
             AiIntegrationSettingsContent(
                 model = state.model,
                 onProviderSelected = viewModel::selectProvider,
+                onAutoSwitchChanged = viewModel::setAutoSwitchOnError,
                 onOpenEditor = viewModel::openEditor,
                 onEditorValueChange = viewModel::updateEditorValue,
                 onDismissEditor = viewModel::dismissEditor,
@@ -164,6 +191,7 @@ fun AiIntegrationSettings(
 private fun AiIntegrationSettingsContent(
     model: AiIntegrationSettingsUiModel,
     onProviderSelected: (AiProvider) -> Unit,
+    onAutoSwitchChanged: (Boolean) -> Unit,
     onOpenEditor: (AiSettingsEditorField) -> Unit,
     onEditorValueChange: (String) -> Unit,
     onDismissEditor: () -> Unit,
@@ -211,7 +239,7 @@ private fun AiIntegrationSettingsContent(
                     description = stringResource(R.string.ai_provider_desc),
                     icon = { Icon(painterResource(R.drawable.auto_awesome), null) },
                     selectedValue = model.provider,
-                    values = AiProviderOptions,
+                    values = rememberSortedAiProviderOptions(),
                     valueText = { it.label() },
                     onValueSelected = onProviderSelected,
                 )
@@ -356,6 +384,16 @@ private fun AiIntegrationSettingsContent(
                     },
                     onClick = onTestApi,
                     isEnabled = model.canTestApi,
+                )
+            }
+
+            item {
+                SwitchPreference(
+                    title = { Text(stringResource(R.string.ai_auto_switch)) },
+                    description = stringResource(R.string.ai_auto_switch_desc),
+                    icon = { Icon(painterResource(R.drawable.sync), null) },
+                    checked = model.autoSwitchOnError,
+                    onCheckedChange = onAutoSwitchChanged,
                 )
             }
         }
@@ -574,17 +612,22 @@ private fun AiIntegrationErrorState(messageResId: Int) {
 }
 
 @Composable
-private fun AiProvider.label(): String =
+private fun AiProvider.label(): String = stringResource(labelResId())
+
+@StringRes
+private fun AiProvider.labelResId(): Int =
     when (this) {
-        AiProvider.CHATGPT -> stringResource(R.string.ai_provider_openai)
-        AiProvider.GEMINI -> stringResource(R.string.ai_provider_gemini)
-        AiProvider.OPENROUTER -> stringResource(R.string.ai_provider_openrouter)
-        AiProvider.HUGGINGFACE -> stringResource(R.string.ai_provider_huggingface)
-        AiProvider.VERCEL -> stringResource(R.string.ai_provider_vercel)
-        AiProvider.OPENCODE -> stringResource(R.string.ai_provider_opencode)
-        AiProvider.ORCAROUTER -> stringResource(R.string.ai_provider_orcarouter)
-        AiProvider.CUSTOM -> stringResource(R.string.custom)
-        AiProvider.NONE -> stringResource(R.string.ai_provider_none)
+        AiProvider.CHATGPT -> R.string.ai_provider_openai
+        AiProvider.GEMINI -> R.string.ai_provider_gemini
+        AiProvider.OPENROUTER -> R.string.ai_provider_openrouter
+        AiProvider.HUGGINGFACE -> R.string.ai_provider_huggingface
+        AiProvider.VERCEL -> R.string.ai_provider_vercel
+        AiProvider.OPENCODE -> R.string.ai_provider_opencode
+        AiProvider.ORCAROUTER -> R.string.ai_provider_orcarouter
+        AiProvider.ANTHROPIC -> R.string.ai_provider_anthropic
+        AiProvider.MISTRAL -> R.string.ai_provider_mistral
+        AiProvider.CUSTOM -> R.string.ai_provider_custom
+        AiProvider.NONE -> R.string.ai_provider_none
     }
 
 @Composable

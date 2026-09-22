@@ -13,6 +13,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.flow.first
+import moe.rukamori.archivetune.ai.AiIntegrationSettingsRepository
 import moe.rukamori.archivetune.ai.AiResponseSchemas
 import moe.rukamori.archivetune.ai.AiServiceConfig
 import moe.rukamori.archivetune.ai.AiTextService
@@ -49,6 +50,7 @@ class RefreshLibraryTopMixesUseCase
     constructor(
         @ApplicationContext private val context: Context,
         private val repository: LibraryTopMixRepository,
+        private val aiSettingsRepository: AiIntegrationSettingsRepository,
     ) {
         suspend operator fun invoke(): RefreshLibraryTopMixesResult {
             val config = readAiConfig()
@@ -66,7 +68,12 @@ class RefreshLibraryTopMixesUseCase
             }
 
             return runCatching {
-                val mixes = requestAiMixes(config = config, candidates = candidates)
+                // On an AI failure this rotates to the next configured provider and retries when the
+                // user enabled auto-switch; otherwise it behaves exactly like a single direct call.
+                val mixes =
+                    aiSettingsRepository.withProviderFallback { fallbackConfig ->
+                        requestAiMixes(config = fallbackConfig, candidates = candidates)
+                    }
                 if (mixes.isEmpty()) {
                     RefreshLibraryTopMixesResult.Failure(TopMixGenerationFailure.NO_VALID_MIXES)
                 } else {

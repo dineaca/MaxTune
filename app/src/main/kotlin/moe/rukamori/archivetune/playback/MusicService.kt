@@ -851,6 +851,13 @@ class MusicService :
 
     private var consecutivePlaybackErr = 0
 
+    /**
+     * Direction of the last cross-track user seek. An auto-skip past an unplayable track should
+     * continue the way the user was navigating: pressing "previous" onto a broken track must keep
+     * going back rather than bouncing forward to the track it came from.
+     */
+    private var lastCrossTrackSeekWasBackward = false
+
     val maxSafeGainFactor = MAX_AUDIO_NORMALIZATION_FACTOR
 
     @Volatile
@@ -4114,16 +4121,31 @@ class MusicService :
 
     private fun skipOnError() {
         /**
-         * Auto skip to the next media item on error.
+         * Auto skip past the unplayable media item on error.
          *
-         * To prevent a "runaway diesel engine" scenario, force the user to take action after
-         * too many errors come up too quickly. Pause to show player "stopped" state
+         * The skip follows the direction the user was last navigating so that skipping past a track
+         * reached with "previous" keeps moving backward instead of jumping forward to the origin. It
+         * falls back to the other direction when the preferred one has no target (e.g. the first or
+         * last item of a non-repeating queue).
+         *
+         * To prevent a "runaway diesel engine" scenario, force the user to take action after too many
+         * errors come up too quickly. Pause to show player "stopped" state.
          */
         consecutivePlaybackErr += 2
-        val nextWindowIndex = player.nextMediaItemIndex
 
-        if (consecutivePlaybackErr <= MAX_CONSECUTIVE_ERR && nextWindowIndex != C.INDEX_UNSET) {
-            player.seekTo(nextWindowIndex, C.TIME_UNSET)
+        val backwardIndex = player.previousMediaItemIndex
+        val forwardIndex = player.nextMediaItemIndex
+        val targetIndex =
+            if (lastCrossTrackSeekWasBackward && backwardIndex != C.INDEX_UNSET) {
+                backwardIndex
+            } else if (forwardIndex != C.INDEX_UNSET) {
+                forwardIndex
+            } else {
+                backwardIndex
+            }
+
+        if (consecutivePlaybackErr <= MAX_CONSECUTIVE_ERR && targetIndex != C.INDEX_UNSET) {
+            player.seekTo(targetIndex, C.TIME_UNSET)
             player.prepare()
             player.play()
             return
@@ -7401,6 +7423,12 @@ class MusicService :
     ) {
         super.onMediaItemTransition(mediaItem, reason)
 
+        if (reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO) {
+            // A natural end-of-track advance is always forward, so clear any stale "user pressed
+            // previous" flag; otherwise a later auto-skip on error could wrongly run backward.
+            lastCrossTrackSeekWasBackward = false
+        }
+
         if (sleepTimer.pauseWhenSongEnd) {
             pauseFromSleepTimer()
             return
@@ -7544,6 +7572,12 @@ class MusicService :
                 onInfiniteQueueEnabled()
             }
         } else if (playbackState == Player.STATE_READY) {
+            // Reaching READY means the current track loaded successfully, which breaks any run of
+            // consecutive playback errors. Without this reset the auto-skip runaway guard keeps
+            // counting failures across the whole session, so after a few scattered bad tracks it
+            // stops skipping and leaves the error on screen (notably on Android Auto) even while
+            // playable songs remain in the queue.
+            consecutivePlaybackErr = 0
             scheduleCrossfade()
         }
 
@@ -7951,6 +7985,11 @@ class MusicService :
         val isSeekDiscontinuity =
             reason == Player.DISCONTINUITY_REASON_SEEK || reason == Player.DISCONTINUITY_REASON_SEEK_ADJUSTMENT
         if (isSeekDiscontinuity) {
+            // Record which way a cross-track seek went so an auto-skip past a failed track can keep
+            // moving the same way the user just navigated.
+            if (newPosition.mediaItemIndex != oldPosition.mediaItemIndex) {
+                lastCrossTrackSeekWasBackward = newPosition.mediaItemIndex < oldPosition.mediaItemIndex
+            }
             if (!crossfadeHandoffInProgress) {
                 cancelCrossfade(resetVolume = true, resetPauseAtEnd = true)
             }

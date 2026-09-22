@@ -267,6 +267,13 @@ val AiSelectedModelMaxTokensKey = intPreferencesKey("ai_selected_model_max_token
 val AiCustomModelKey = stringPreferencesKey("ai_custom_model")
 val AiCustomPromptKey = stringPreferencesKey("ai_custom_prompt")
 
+/**
+ * When enabled, an AI-related failure in a background feature (Top Mixes, lyrics translation)
+ * rotates the active provider to the next one that already has stored credentials and retries,
+ * so a single provider outage does not disable the feature.
+ */
+val AiAutoSwitchProviderKey = booleanPreferencesKey("ai_auto_switch_provider")
+
 enum class AiProvider {
     CHATGPT,
     GEMINI,
@@ -275,6 +282,8 @@ enum class AiProvider {
     VERCEL,
     OPENCODE,
     ORCAROUTER,
+    ANTHROPIC,
+    MISTRAL,
     CUSTOM,
     NONE,
 }

@@ -52,6 +52,10 @@ class UpdateAiIntegrationSettingsUseCase
         suspend fun setCustomPrompt(prompt: String) {
             repository.setCustomPrompt(prompt)
         }
+
+        suspend fun setAutoSwitchOnError(enabled: Boolean) {
+            repository.setAutoSwitchOnError(enabled)
+        }
     }
 
 class FetchAiModelsUseCase
