@@ -866,25 +866,9 @@ private fun TopMixesHeader(
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
-        if (showRefresh) {
-            IconButton(
-                onClick = onRefresh,
-                enabled = !isRefreshing,
-            ) {
-                if (isRefreshing) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(20.dp),
-                        strokeWidth = 2.dp,
-                    )
-                } else {
-                    Icon(
-                        painter = painterResource(id = R.drawable.sync),
-                        contentDescription = stringResource(R.string.library_top_mixes_refresh),
-                        modifier = Modifier.size(20.dp),
-                    )
-                }
-            }
-        }
+        // The refresh button next to the arrow was removed; the mixes refresh on their own and the
+        // expanded screen offers playback instead. isRefreshing/onRefresh/showRefresh are kept on
+        // the signature so the existing call sites stay unchanged.
         Icon(
             painter = painterResource(id = R.drawable.arrow_forward),
             contentDescription = null,

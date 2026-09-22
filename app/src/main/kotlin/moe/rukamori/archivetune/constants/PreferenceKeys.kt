@@ -281,9 +281,12 @@ enum class AiProvider {
     HUGGINGFACE,
     VERCEL,
     OPENCODE,
+    OPENCODE_GO,
     ORCAROUTER,
     ANTHROPIC,
     MISTRAL,
+    DEEPSEEK,
+    ZAI,
     CUSTOM,
     NONE,
 }

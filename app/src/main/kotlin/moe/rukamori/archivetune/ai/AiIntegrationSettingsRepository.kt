@@ -266,8 +266,11 @@ private val AiProviderFallbackOrder =
         AiProvider.HUGGINGFACE,
         AiProvider.MISTRAL,
         AiProvider.OPENCODE,
+        AiProvider.OPENCODE_GO,
         AiProvider.OPENROUTER,
         AiProvider.ORCAROUTER,
         AiProvider.VERCEL,
+        AiProvider.DEEPSEEK,
+        AiProvider.ZAI,
         AiProvider.CUSTOM,
     )

@@ -402,7 +402,11 @@ internal fun <T> AutoBrowseReorderList(
     isConfigurable: (T) -> Boolean = { false },
     onConfigure: (T) -> Unit = {},
     deserializeOrder: (String?) -> List<T> = { deserializeAutoBrowseOrder(it, defaults) },
+    // When set, at most this many entries can be visible (not hidden) at once. Used by the media
+    // player buttons screen because the media notification only surfaces a couple of custom actions.
+    maxVisible: Int? = null,
 ) where T : Enum<T>, T : AutoBrowseEntry {
+    val context = LocalContext.current
     val (orderStr, setOrderStr) = rememberPreference(orderKey, defaultValue = "")
     val (hidden, setHidden) = rememberPreference(hiddenKey, defaultValue = emptySet())
     val byName = remember(defaults) { defaults.associateBy { it.entryName } }
@@ -415,6 +419,19 @@ internal fun <T> AutoBrowseReorderList(
         if (entries != persistedOrder) {
             entries.clear()
             entries.addAll(persistedOrder)
+        }
+    }
+
+    // Enforce the cap on entry: an existing layout (or the all-visible default) may have more than
+    // [maxVisible] active, so trim the extras down to the first few in order and persist it.
+    if (maxVisible != null) {
+        LaunchedEffect(persistedOrder, hidden) {
+            val visible = persistedOrder.filter { it !in hidden }
+            if (visible.size > maxVisible) {
+                val keep = visible.take(maxVisible).toHashSet()
+                val trimmed = persistedOrder.filterNot { it in keep }.toHashSet()
+                if (trimmed != hidden) setHidden(trimmed)
+            }
         }
     }
 
@@ -450,7 +467,21 @@ internal fun <T> AutoBrowseReorderList(
                     configurable = isConfigurable(entry),
                     onConfigure = { onConfigure(entry) },
                     onVisibilityChange = { visible ->
-                        setHidden(if (visible) hidden - key else hidden + key)
+                        if (visible) {
+                            val currentVisible = entries.count { it !in hidden }
+                            if (maxVisible == null || currentVisible < maxVisible) {
+                                setHidden(hidden - key)
+                            } else {
+                                Toast
+                                    .makeText(
+                                        context,
+                                        context.getString(R.string.media_player_buttons_limit, maxVisible),
+                                        Toast.LENGTH_SHORT,
+                                    ).show()
+                            }
+                        } else {
+                            setHidden(hidden + key)
+                        }
                     },
                     dragModifier = Modifier.draggableHandle(),
                 )

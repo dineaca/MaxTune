@@ -703,6 +703,10 @@
     <string name="ai_provider_orcarouter">OrcaRouter</string>
     <string name="ai_provider_anthropic">Anthropic</string>
     <string name="ai_provider_mistral">Mistral</string>
+    <string name="media_player_buttons_limit">You can activate up to %1$d media player buttons at once.</string>
+    <string name="ai_provider_deepseek">DeepSeek</string>
+    <string name="ai_provider_zai">Z.AI</string>
+    <string name="ai_provider_opencode_go">Opencode Go</string>
     <string name="ai_auto_switch">Auto switch providers on error</string>
     <string name="ai_auto_switch_desc">If an AI request fails, automatically switch to another configured provider and retry.</string>
     <string name="ai_usage_title">Where AI is used</string>

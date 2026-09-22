@@ -121,9 +121,12 @@ private val AiProviderOptions =
         AiProvider.HUGGINGFACE,
         AiProvider.VERCEL,
         AiProvider.OPENCODE,
+        AiProvider.OPENCODE_GO,
         AiProvider.ORCAROUTER,
         AiProvider.ANTHROPIC,
         AiProvider.MISTRAL,
+        AiProvider.DEEPSEEK,
+        AiProvider.ZAI,
         AiProvider.CUSTOM,
         AiProvider.NONE,
     )
@@ -623,9 +626,12 @@ private fun AiProvider.labelResId(): Int =
         AiProvider.HUGGINGFACE -> R.string.ai_provider_huggingface
         AiProvider.VERCEL -> R.string.ai_provider_vercel
         AiProvider.OPENCODE -> R.string.ai_provider_opencode
+        AiProvider.OPENCODE_GO -> R.string.ai_provider_opencode_go
         AiProvider.ORCAROUTER -> R.string.ai_provider_orcarouter
         AiProvider.ANTHROPIC -> R.string.ai_provider_anthropic
         AiProvider.MISTRAL -> R.string.ai_provider_mistral
+        AiProvider.DEEPSEEK -> R.string.ai_provider_deepseek
+        AiProvider.ZAI -> R.string.ai_provider_zai
         AiProvider.CUSTOM -> R.string.ai_provider_custom
         AiProvider.NONE -> R.string.ai_provider_none
     }

@@ -531,7 +531,7 @@ private fun HomeContent(
                                 AccountPlaylistsTitle(
                                     accountName = uiState.accountName,
                                     accountImageUrl = uiState.accountImageUrl,
-                                    onClick = { navController.navigate("account") },
+                                    onClick = { navController.navigate("home_section/${HomeSectionKeys.ACCOUNT_PLAYLISTS}") },
                                 )
                                 AccountPlaylistsSection(
                                     accountPlaylists = uiState.accountPlaylists,

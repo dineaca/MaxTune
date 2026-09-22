@@ -164,6 +164,7 @@
     <string name="widget_no_recommendations">No recommendations yet</string>
     <string name="play_next">Play next</string>
     <string name="add_to_queue">Add to queue</string>
+    <string name="loading_songs_into_queue">Loading songs into the queue\u2026</string>
     <string name="add_to_library">Add to library</string>
     <string name="remove_from_library">Remove from library</string>
     <string name="remove_from_library_confirm">Remove \u0022%1$s\u0022 from your library?</string>

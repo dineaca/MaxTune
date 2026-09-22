@@ -42,6 +42,12 @@ object AiTextService {
     private const val OrcaRouterModelsEndpoint = "https://api.orcarouter.ai/v1/models"
     private const val MistralEndpoint = "https://api.mistral.ai/v1/chat/completions"
     private const val MistralModelsEndpoint = "https://api.mistral.ai/v1/models"
+    private const val DeepSeekEndpoint = "https://api.deepseek.com/chat/completions"
+    private const val DeepSeekModelsEndpoint = "https://api.deepseek.com/models"
+    private const val ZaiEndpoint = "https://api.z.ai/api/paas/v4/chat/completions"
+    private const val ZaiModelsEndpoint = "https://api.z.ai/api/paas/v4/models"
+    private const val OpencodeGoEndpoint = "https://opencode.ai/zen/v1/chat/completions"
+    private const val OpencodeGoModelsEndpoint = "https://opencode.ai/zen/v1/models"
     private const val GeminiBaseEndpoint = "https://generativelanguage.googleapis.com/v1beta"
     private const val AnthropicEndpoint = "https://api.anthropic.com/v1/messages"
     private const val AnthropicModelsEndpoint = "https://api.anthropic.com/v1/models"
@@ -161,8 +167,11 @@ object AiTextService {
             AiProvider.HUGGINGFACE,
             AiProvider.VERCEL,
             AiProvider.OPENCODE,
+            AiProvider.OPENCODE_GO,
             AiProvider.ORCAROUTER,
             AiProvider.MISTRAL,
+            AiProvider.DEEPSEEK,
+            AiProvider.ZAI,
             -> {
                 completeOpenAiCompatible(
                     endpoint = chatCompletionsEndpointFor(config.provider),
@@ -228,8 +237,11 @@ object AiTextService {
             AiProvider.HUGGINGFACE,
             AiProvider.VERCEL,
             AiProvider.OPENCODE,
+            AiProvider.OPENCODE_GO,
             AiProvider.ORCAROUTER,
             AiProvider.MISTRAL,
+            AiProvider.DEEPSEEK,
+            AiProvider.ZAI,
             -> fetchOpenAiModels(modelsEndpointFor(config.provider), config.apiKey)
             AiProvider.GEMINI -> fetchGeminiModels(config.apiKey)
             AiProvider.ANTHROPIC -> fetchAnthropicModels(config.apiKey)
@@ -448,8 +460,11 @@ object AiTextService {
             AiProvider.HUGGINGFACE -> HuggingFaceEndpoint
             AiProvider.VERCEL -> VercelEndpoint
             AiProvider.OPENCODE -> OpencodeEndpoint
+            AiProvider.OPENCODE_GO -> OpencodeGoEndpoint
             AiProvider.ORCAROUTER -> OrcaRouterEndpoint
             AiProvider.MISTRAL -> MistralEndpoint
+            AiProvider.DEEPSEEK -> DeepSeekEndpoint
+            AiProvider.ZAI -> ZaiEndpoint
             else -> throw AiServiceException("No AI endpoint configured")
         }
 
@@ -459,8 +474,11 @@ object AiTextService {
             AiProvider.HUGGINGFACE -> HuggingFaceModelsEndpoint
             AiProvider.VERCEL -> VercelModelsEndpoint
             AiProvider.OPENCODE -> OpencodeModelsEndpoint
+            AiProvider.OPENCODE_GO -> OpencodeGoModelsEndpoint
             AiProvider.ORCAROUTER -> OrcaRouterModelsEndpoint
             AiProvider.MISTRAL -> MistralModelsEndpoint
+            AiProvider.DEEPSEEK -> DeepSeekModelsEndpoint
+            AiProvider.ZAI -> ZaiModelsEndpoint
             else -> throw AiServiceException("No AI endpoint configured")
         }
 
@@ -473,7 +491,10 @@ object AiTextService {
             AiProvider.VERCEL -> "openai/gpt-4o"
             AiProvider.ORCAROUTER -> "openai/gpt-4o"
             AiProvider.OPENCODE -> "gpt-5"
+            AiProvider.OPENCODE_GO -> "gpt-5.5"
             AiProvider.MISTRAL -> "mistral-large-latest"
+            AiProvider.DEEPSEEK -> "deepseek-chat"
+            AiProvider.ZAI -> "glm-4.6"
             AiProvider.ANTHROPIC -> "claude-3-5-sonnet-latest"
             // Hugging Face routes through named repositories, so there is no safe universal default.
             AiProvider.HUGGINGFACE -> throw AiServiceException("No AI model configured")
