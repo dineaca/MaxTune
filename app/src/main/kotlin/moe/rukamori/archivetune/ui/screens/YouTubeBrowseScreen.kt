@@ -13,9 +13,11 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -33,16 +35,19 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastForEach
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
+import kotlinx.coroutines.launch
 import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
 import moe.rukamori.archivetune.LocalPlayerConnection
 import moe.rukamori.archivetune.R
@@ -59,6 +64,7 @@ import moe.rukamori.archivetune.extensions.toMediaItem
 import moe.rukamori.archivetune.playback.queues.ListQueue
 import moe.rukamori.archivetune.ui.component.IconButton
 import moe.rukamori.archivetune.ui.component.LocalMenuState
+import moe.rukamori.archivetune.ui.component.MediaDetailHero
 import moe.rukamori.archivetune.ui.component.NavigationTitle
 import moe.rukamori.archivetune.ui.component.YouTubeGridItem
 import moe.rukamori.archivetune.ui.component.YouTubeListItem
@@ -70,6 +76,7 @@ import moe.rukamori.archivetune.ui.menu.YouTubeArtistMenu
 import moe.rukamori.archivetune.ui.menu.YouTubePlaylistMenu
 import moe.rukamori.archivetune.ui.menu.YouTubeSongMenu
 import moe.rukamori.archivetune.ui.utils.backToMain
+import moe.rukamori.archivetune.utils.collectYtSongsRecursively
 import moe.rukamori.archivetune.viewmodels.YouTubeBrowseViewModel
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
@@ -90,6 +97,43 @@ fun YouTubeBrowseScreen(
     val hasError by viewModel.hasError.collectAsState()
 
     val coroutineScope = rememberCoroutineScope()
+
+    val browseTitle = browseResult?.title?.takeIf { it.isNotBlank() } ?: fallbackTitle.orEmpty()
+    val allItems =
+        remember(browseResult) {
+            browseResult
+                ?.items
+                .orEmpty()
+                .flatMap { it.items }
+                .distinctBy { it.id }
+        }
+    val songsOnly = remember(allItems) { allItems.isNotEmpty() && allItems.all { it is SongItem } }
+    // A browse page acts as a folder: playing it plays its own songs plus, recursively, the songs
+    // of the sub-playlists/albums it lists. A songs-only page plays directly, like a playlist.
+    val playAll: (shuffle: Boolean) -> Unit = { shuffle ->
+        if (songsOnly) {
+            val queueItems = allItems.filterIsInstance<SongItem>().map { it.toMediaMetadata().toMediaItem() }
+            playerConnection.playQueue(
+                ListQueue(
+                    title = browseTitle,
+                    items = if (shuffle) queueItems.shuffled() else queueItems,
+                ),
+            )
+        } else {
+            coroutineScope.launch {
+                val queueItems = collectYtSongsRecursively(allItems)
+                if (queueItems.isNotEmpty()) {
+                    playerConnection.playQueue(
+                        ListQueue(
+                            title = browseTitle,
+                            items = if (shuffle) queueItems.shuffled() else queueItems,
+                        ),
+                    )
+                }
+            }
+        }
+    }
+    val systemBarsTopPadding = WindowInsets.systemBars.asPaddingValues().calculateTopPadding()
 
     val lazyGridState = rememberLazyGridState()
     // A single vertical grid: shelf titles and song rows span the full width, while album/playlist/
@@ -130,6 +174,31 @@ fun YouTubeBrowseScreen(
                         TextButton(onClick = viewModel::load) { Text(stringResource(R.string.retry)) }
                     }
                 }
+            }
+        }
+
+        if (allItems.isNotEmpty()) {
+            // Play button bar like the Liked songs page: horizontally centered on top, playing the
+            // whole page (recursively through its sub-playlists when the content is mixed).
+            item(key = "hero", span = { GridItemSpan(maxLineSpan) }) {
+                MediaDetailHero(
+                    title = browseTitle,
+                    thumbnailUrl = allItems.firstOrNull()?.thumbnail,
+                    fallbackIcon = R.drawable.music_note,
+                    systemBarsTopPadding = systemBarsTopPadding,
+                    metadata =
+                        if (songsOnly) {
+                            pluralStringResource(R.plurals.n_song, allItems.size, allItems.size)
+                        } else {
+                            null
+                        },
+                    isAdded = false,
+                    addContentDescription = R.string.add_to_queue,
+                    removeContentDescription = R.string.remove_from_queue,
+                    onShuffle = { playAll(true) },
+                    onPlay = { playAll(false) },
+                    onToggleAdd = null,
+                )
             }
         }
 
