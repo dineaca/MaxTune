@@ -317,7 +317,7 @@ fun defaultAutoCustomFolders(
  * draw and nothing else. Shelves the feed reports later are appended by [withAvailableHomeSections],
  * and ones it stops reporting drop out through [withCurrentHomeSections].
  */
-private val DEFAULT_HOME_SHELF_KEYS = HomeSectionKeys.BUILT_IN
+private val DEFAULT_HOME_SHELF_KEYS = listOf(HomeSectionKeys.LIBRARY_TOP_MIXES) + HomeSectionKeys.BUILT_IN
 
 /**
  * Guarantees Home exists and is first, whatever is in storage. Deleting it is not offered, but a
@@ -415,9 +415,13 @@ fun List<AutoCustomFolder>.withCurrentHomeSections(
     rootKeys: List<String> = autoHomeRootKeys(keys),
 ): List<AutoCustomFolder> {
     if (keys.isEmpty()) return this
-    val availableKeys = (keys + rootKeys).toHashSet()
+    // "Top mixes for you" is an always-available Home shelf backed by the AI mix generator rather
+    // than the InnerTube home feed, so it never appears in [keys]. Keep it addressable in the car and
+    // exempt from the feed-parity filter that would otherwise drop it.
+    val effectiveRootKeys = (listOf(HomeSectionKeys.LIBRARY_TOP_MIXES) + rootKeys).distinct()
+    val availableKeys = (keys + effectiveRootKeys).toHashSet()
     fun AutoFolderChild.Item.isAbsent(): Boolean = isHomeShelfKey(key) && key !in availableKeys
-    return withAvailableHomeSections(rootKeys).map { folder ->
+    return withAvailableHomeSections(effectiveRootKeys).map { folder ->
         folder.copy(
             children =
                 folder.children.mapNotNull { child ->

@@ -507,6 +507,12 @@ fun NavGraphBuilder.navigationBuilder(
     composable("settings/content_customization/home") {
         ContentCustomizationHomeSettings(navController)
     }
+    composable(
+        route = "settings/content_customization/home_shelf/{shelfKey}",
+        arguments = listOf(navArgument("shelfKey") { type = NavType.StringType }),
+    ) {
+        AutoHomeShelfEditor(navController, it.arguments?.getString("shelfKey").orEmpty())
+    }
     composable("settings/content_customization/library") {
         ContentCustomizationLibrarySettings(navController)
     }

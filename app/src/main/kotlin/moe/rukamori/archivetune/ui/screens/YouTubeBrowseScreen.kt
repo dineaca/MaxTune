@@ -63,6 +63,7 @@ import moe.rukamori.archivetune.models.toMediaMetadata
 import moe.rukamori.archivetune.extensions.toMediaItem
 import moe.rukamori.archivetune.playback.queues.ListQueue
 import moe.rukamori.archivetune.ui.component.IconButton
+import moe.rukamori.archivetune.ui.component.CollectionDownloadActions
 import moe.rukamori.archivetune.ui.component.LocalMenuState
 import moe.rukamori.archivetune.ui.component.MediaDetailHero
 import moe.rukamori.archivetune.ui.component.NavigationTitle
@@ -76,6 +77,7 @@ import moe.rukamori.archivetune.ui.menu.YouTubeArtistMenu
 import moe.rukamori.archivetune.ui.menu.YouTubePlaylistMenu
 import moe.rukamori.archivetune.ui.menu.YouTubeSongMenu
 import moe.rukamori.archivetune.ui.utils.backToMain
+import moe.rukamori.archivetune.ui.utils.HeaderDownloadItem
 import moe.rukamori.archivetune.utils.collectYtSongsRecursively
 import moe.rukamori.archivetune.viewmodels.YouTubeBrowseViewModel
 
@@ -195,9 +197,16 @@ fun YouTubeBrowseScreen(
                     isAdded = false,
                     addContentDescription = R.string.add_to_queue,
                     removeContentDescription = R.string.remove_from_queue,
-                    onShuffle = { playAll(true) },
+                    onShuffle = if (browseTitle.equals("Mixed for you", ignoreCase = true)) null else { { playAll(true) } },
                     onPlay = { playAll(false) },
                     onToggleAdd = null,
+                    additionalPrimaryActions = { contentColor ->
+                        CollectionDownloadActions(navController, contentColor) {
+                            collectYtSongsRecursively(allItems).map {
+                                HeaderDownloadItem(it.mediaId, it.mediaMetadata.title?.toString().orEmpty())
+                            }
+                        }
+                    },
                 )
             }
         }

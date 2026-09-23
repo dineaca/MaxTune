@@ -12,11 +12,15 @@ import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -24,10 +28,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.Card
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LoadingIndicator
@@ -45,6 +52,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -53,9 +61,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
+import coil3.compose.AsyncImage
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
 import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
@@ -66,6 +76,7 @@ import moe.rukamori.archivetune.constants.HomeSectionKeys
 import moe.rukamori.archivetune.constants.HomeSectionOrderKey
 import moe.rukamori.archivetune.constants.HomeSectionHiddenKey
 import moe.rukamori.archivetune.constants.visibleHomeSections
+import moe.rukamori.archivetune.home.HomeSectionEntry
 import moe.rukamori.archivetune.home.homeSectionEntries
 import moe.rukamori.archivetune.home.reservedHomeSectionTitles
 import moe.rukamori.archivetune.utils.rememberPreference
@@ -80,8 +91,11 @@ import moe.rukamori.archivetune.playback.queues.ListQueue
 import moe.rukamori.archivetune.ui.component.ExpressivePullToRefreshBox
 import moe.rukamori.archivetune.ui.component.LocalMenuState
 import moe.rukamori.archivetune.ui.component.MenuState
+import moe.rukamori.archivetune.ui.screens.library.LibraryTopMixCard
 import moe.rukamori.archivetune.ui.utils.SnapLayoutInfoProvider
 import moe.rukamori.archivetune.viewmodels.HomeViewModel
+import moe.rukamori.archivetune.viewmodels.LibraryMixViewModel
+import moe.rukamori.archivetune.viewmodels.LibraryTopMixesUiState
 
 private val HomeFeedMaxWidth = 1_200.dp
 private val HomeSectionSpacing = 18.dp
@@ -329,13 +343,34 @@ private fun HomeContent(
             .takeIf { it.quickPicksMode == QuickPicks.QUICK_PICKS }
             ?.remoteQuickPicks
     val context = LocalContext.current
+    // "Top mixes for you" now lives on Home as the default first shelf (moved off the Library tab).
+    // It reuses LibraryMixViewModel, whose init generates the mixes when an AI provider is set up.
+    val libraryMixViewModel: LibraryMixViewModel = hiltViewModel()
+    val topMixesState by libraryMixViewModel.topMixesUiState.collectAsStateWithLifecycle()
+    val topMixes = (topMixesState as? LibraryTopMixesUiState.Success)?.mixes.orEmpty()
     val (sectionOrder) = rememberPreference(HomeSectionOrderKey, "")
     val (hiddenSections) = rememberPreference(HomeSectionHiddenKey, emptySet<String>())
-    val entries = homeSectionEntries(
+    val baseEntries = homeSectionEntries(
         uiState,
         stringResource(R.string.quick_picks),
         reservedHomeSectionTitles(context::getString),
     )
+    // Top mixes is a phone-side shelf backed by LibraryMixViewModel rather than HomeUiState, so it is
+    // injected into the section list here (when mixes exist) to make it orderable and hideable through
+    // the same Home layout editor and preferences as every other shelf. It defaults to first.
+    val entries =
+        if (topMixes.isNotEmpty()) {
+            listOf(
+                HomeSectionEntry(
+                    key = HomeSectionKeys.LIBRARY_TOP_MIXES,
+                    titleRes = R.string.home_section_library_top_mixes,
+                    remoteTitle = null,
+                    remoteSection = null,
+                ),
+            ) + baseEntries
+        } else {
+            baseEntries
+        }
     val entriesByKey = entries.associateBy { it.key }
     val visibleKeys = visibleHomeSections(sectionOrder, hiddenSections, entries.map { it.key })
     val tonalStart = MaterialTheme.colorScheme.primaryContainer
@@ -403,7 +438,77 @@ private fun HomeContent(
 
                     visibleKeys.forEach { key ->
                     val entry = entriesByKey.getValue(key)
-                    if (key == HomeSectionKeys.QUICK_PICKS && remoteQuickPicks?.items?.isNotEmpty() == true) {
+                    if (key == HomeSectionKeys.LIBRARY_TOP_MIXES) {
+                        item(
+                            key = "home_top_mixes_header",
+                            contentType = "section_header",
+                        ) {
+                            HomeSectionHeader(
+                                title = stringResource(R.string.home_section_library_top_mixes),
+                                onClick = { navController.navigate("top_mixes") },
+                                modifier = Modifier.animateItem(),
+                            )
+                        }
+                        item(
+                            key = "home_top_mixes",
+                            contentType = "top_mixes",
+                        ) {
+                            LazyRow(
+                                contentPadding = PaddingValues(horizontal = 24.dp),
+                                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                                modifier = Modifier.fillMaxWidth().animateItem(),
+                            ) {
+                                item(key = "top_mixes_collection") {
+                                    Card(
+                                        modifier = Modifier
+                                            .size(180.dp, 130.dp)
+                                            .clickable { navController.navigate("top_mixes") },
+                                    ) {
+                                        Box(modifier = Modifier.fillMaxSize()) {
+                                            AsyncImage(
+                                                model = topMixes.firstNotNullOfOrNull { mix ->
+                                                    mix.tracks.firstNotNullOfOrNull { it.thumbnailUrl }
+                                                },
+                                                contentDescription = null,
+                                                contentScale = ContentScale.Crop,
+                                                fallback = painterResource(R.drawable.mix),
+                                                error = painterResource(R.drawable.mix),
+                                                modifier = Modifier.fillMaxSize(),
+                                            )
+                                            Text(
+                                                text = stringResource(R.string.home_section_library_top_mixes),
+                                                style = MaterialTheme.typography.titleMedium,
+                                                color = Color.White,
+                                                modifier = Modifier
+                                                    .align(Alignment.BottomStart)
+                                                    .fillMaxWidth()
+                                                    .background(Color.Black.copy(alpha = 0.65f))
+                                                    .padding(12.dp),
+                                            )
+                                        }
+                                    }
+                                }
+                                items(
+                                    items = topMixes,
+                                    key = { mix -> mix.id },
+                                    contentType = { "library_top_mix" },
+                                ) { mix ->
+                                    LibraryTopMixCard(
+                                        mix = mix,
+                                        onPlay = {
+                                            playerConnection.playQueue(
+                                                ListQueue(
+                                                    title = mix.title,
+                                                    items = mix.tracks.map { it.toMediaItem() },
+                                                ),
+                                            )
+                                        },
+                                        onOpen = { navController.navigate("top_mix/${mix.id}") },
+                                    )
+                                }
+                            }
+                        }
+                    } else if (key == HomeSectionKeys.QUICK_PICKS && remoteQuickPicks?.items?.isNotEmpty() == true) {
                         item(
                             key = "home_remote_quick_picks_header",
                             contentType = "section_header",

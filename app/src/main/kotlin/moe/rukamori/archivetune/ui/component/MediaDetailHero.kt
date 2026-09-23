@@ -30,6 +30,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
@@ -40,6 +41,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -48,6 +50,7 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layoutId
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -59,11 +62,62 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
+import androidx.navigation.NavController
+import kotlinx.coroutines.launch
+import moe.rukamori.archivetune.LocalDownloadUtil
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.constants.AppBarHeight
 import moe.rukamori.archivetune.ui.utils.YtimgResizePolicy
 import moe.rukamori.archivetune.ui.utils.fadingEdge
 import moe.rukamori.archivetune.ui.utils.resize
+import moe.rukamori.archivetune.ui.utils.HeaderDownloadItem
+import moe.rukamori.archivetune.ui.utils.sendAddMissingDownloads
+
+@Composable
+public fun RowScope.CollectionDownloadActions(
+    navController: NavController,
+    contentColor: Color,
+    collectSongs: suspend () -> List<HeaderDownloadItem>,
+) {
+    val context = LocalContext.current
+    val downloadUtil = LocalDownloadUtil.current
+    val menuState = LocalMenuState.current
+    val scope = rememberCoroutineScope()
+
+    MediaDetailIconAction(
+        icon = R.drawable.download,
+        contentDescription = R.string.download_all_songs,
+        contentColor = contentColor,
+        onClick = {
+            menuState.showDialog {
+                AlertDialog(
+                    onDismissRequest = menuState::dismissDialog,
+                    title = { Text(stringResource(R.string.download_all_songs)) },
+                    text = { Text(stringResource(R.string.download_all_songs_confirm)) },
+                    confirmButton = {
+                        TextButton(onClick = {
+                            menuState.dismissDialog()
+                            scope.launch {
+                                sendAddMissingDownloads(context, collectSongs(), downloadUtil.downloads.value)
+                            }
+                        }) { Text(stringResource(android.R.string.ok)) }
+                    },
+                    dismissButton = {
+                        TextButton(onClick = menuState::dismissDialog) {
+                            Text(stringResource(android.R.string.cancel))
+                        }
+                    },
+                )
+            }
+        },
+    )
+    MediaDetailIconAction(
+        icon = R.drawable.list,
+        contentDescription = R.string.view_downloads,
+        contentColor = contentColor,
+        onClick = { navController.navigate("auto_playlist/downloaded?tab=progress") },
+    )
+}
 
 @Composable
 public fun MediaDetailHero(

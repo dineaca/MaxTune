@@ -775,12 +775,13 @@ class MediaLibrarySessionCallback
                                     drawableUri(R.drawable.download),
                                     MediaMetadata.MEDIA_TYPE_PLAYLIST,
                                 ),
-                                browsableMediaItem(
+                                queueMediaItem(
                                     MusicService.SONG,
                                     context.getString(R.string.songs),
                                     null,
                                     drawableUri(R.drawable.music_note),
                                     MediaMetadata.MEDIA_TYPE_PLAYLIST,
+                                    browsable = false,
                                 ),
                                 browsableMediaItem(
                                     MusicService.ARTIST,
@@ -808,13 +809,24 @@ class MediaLibrarySessionCallback
 
                         MusicService.HOME -> {
                             autoHomeRootKeys(homeSnapshot().map { it.key }).map { key ->
-                                browsableMediaItem(
-                                    "${MusicService.HOME_SHELF}/${AutoMediaId.encode(key)}",
-                                    homeSnapshotSection(key)?.let(::homeShelfTitle) ?: autoItemTitle(key),
-                                    null,
-                                    drawableUri(homeSectionIconRes(key)),
-                                    MediaMetadata.MEDIA_TYPE_FOLDER_MIXED,
+                                val shelf = homeSnapshotSection(key)
+                                val songOnly = shelf != null && shelf.children.isEmpty() &&
+                                    (key != HomeSectionKeys.SIMILAR_RECOMMENDATIONS || homeSnapshot().autoSimilarSections().isEmpty()) &&
+                                    shelf.items.isNotEmpty() && shelf.items.all { it.type.isSong }
+                                val fallbackSongOnly = shelf == null && key in setOf(
+                                    HomeSectionKeys.QUICK_PICKS,
+                                    HomeSectionKeys.FORGOTTEN_FAVORITES,
+                                    HomeSectionKeys.KEEP_LISTENING,
+                                    HomeSectionKeys.AUTO_SUGGESTED_SONGS,
                                 )
+                                val id = "${MusicService.HOME_SHELF}/${AutoMediaId.encode(key)}"
+                                if (songOnly || fallbackSongOnly) {
+                                    queueMediaItem(id, shelf?.let(::homeShelfTitle) ?: autoItemTitle(key), null,
+                                        drawableUri(homeSectionIconRes(key)), browsable = false)
+                                } else {
+                                    browsableMediaItem(id, shelf?.let(::homeShelfTitle) ?: autoItemTitle(key),
+                                        null, drawableUri(homeSectionIconRes(key)), MediaMetadata.MEDIA_TYPE_FOLDER_MIXED)
+                                }
                             }.ifEmpty {
                                 listOf(
                                 queueMediaItem(
@@ -967,7 +979,7 @@ class MediaLibrarySessionCallback
 
                         MusicService.ALBUM -> {
                             database.albumsByCreateDateAsc().first().map { album ->
-                                browsableMediaItem(
+                                queueMediaItem(
                                     "${MusicService.ALBUM}/${album.id}",
                                     album.album.title,
                                     album.artists.joinToString {
@@ -975,6 +987,7 @@ class MediaLibrarySessionCallback
                                     },
                                     album.album.thumbnailUrl?.toUri(),
                                     MediaMetadata.MEDIA_TYPE_ALBUM,
+                                    browsable = false,
                                 )
                             }
                         }
@@ -1139,13 +1152,12 @@ class MediaLibrarySessionCallback
 
                     resolvedMediaId.startsWith("$AUTO_FOLDER_PREFIX/") &&
                         resolvedMediaId.pathSegments().lastOrNull() in AUTO_FOLDER_ACTIONS -> {
-                        val shuffle = resolvedMediaId.pathSegments().lastOrNull() == AUTO_FOLDER_ACTION_SHUFFLE
                         LibraryResult.ofItem(
                             queueMediaItem(
                                 resolvedMediaId,
-                                context.getString(if (shuffle) R.string.shuffle_and_play else R.string.play),
+                                context.getString(R.string.play),
                                 null,
-                                drawableUri(if (shuffle) R.drawable.shuffle else R.drawable.play),
+                                drawableUri(R.drawable.shuffle),
                                 MediaMetadata.MEDIA_TYPE_PLAYLIST,
                                 browsable = false,
                             ),
@@ -1350,15 +1362,19 @@ class MediaLibrarySessionCallback
 
                             else ->
                                 LibraryResult.ofItem(
-                                    browsableMediaItem(
-                                        resolvedMediaId,
-                                        section?.let(::homeShelfTitle)
-                                            ?: homeSectionTitleRes(key)?.let(context::getString)
-                                            ?: HomeSectionKeys.remoteTitle(key),
-                                        null,
-                                        drawableUri(homeSectionIconRes(key)),
-                                        MediaMetadata.MEDIA_TYPE_FOLDER_MIXED,
-                                    ),
+                                    if (section != null && section.children.isEmpty() &&
+                                        (key != HomeSectionKeys.SIMILAR_RECOMMENDATIONS || homeSnapshot().autoSimilarSections().isEmpty()) &&
+                                        section.items.isNotEmpty() && section.items.all { it.type.isSong }
+                                    ) {
+                                        queueMediaItem(resolvedMediaId, homeShelfTitle(section), null,
+                                            drawableUri(homeSectionIconRes(key)), browsable = false)
+                                    } else {
+                                        browsableMediaItem(resolvedMediaId,
+                                            section?.let(::homeShelfTitle)
+                                                ?: homeSectionTitleRes(key)?.let(context::getString)
+                                                ?: HomeSectionKeys.remoteTitle(key),
+                                            null, drawableUri(homeSectionIconRes(key)), MediaMetadata.MEDIA_TYPE_FOLDER_MIXED)
+                                    },
                                     null,
                                 )
                         }
@@ -1521,6 +1537,13 @@ class MediaLibrarySessionCallback
                         } ?: LibraryResult.ofError(SessionError.ERROR_UNKNOWN)
                     }
 
+                    resolvedMediaId == MusicService.SONG -> {
+                        LibraryResult.ofItem(
+                            queueMediaItem(MusicService.SONG, context.getString(R.string.songs), null,
+                                drawableUri(R.drawable.music_note), browsable = false), null,
+                        )
+                    }
+
                     resolvedMediaId.startsWith("${MusicService.SONG}/") -> {
                         database.song(resolvedMediaId.removePrefix("${MusicService.SONG}/")).first()?.let {
                             LibraryResult.ofItem(it.toMediaItem(MusicService.SONG), null)
@@ -1549,12 +1572,13 @@ class MediaLibrarySessionCallback
                     resolvedMediaId.startsWith("${MusicService.ALBUM}/") -> {
                         database.album(resolvedMediaId.removePrefix("${MusicService.ALBUM}/")).first()?.let { album ->
                             LibraryResult.ofItem(
-                                browsableMediaItem(
+                                queueMediaItem(
                                     "${MusicService.ALBUM}/${album.id}",
                                     album.title,
                                     album.artists.joinToString { it.name },
                                     album.thumbnailUrl?.toUri(),
                                     MediaMetadata.MEDIA_TYPE_ALBUM,
+                                    browsable = false,
                                 ),
                                 null,
                             )
@@ -1631,19 +1655,19 @@ class MediaLibrarySessionCallback
                 val path = resolvedMediaId.split("/").filter { it.isNotBlank() }
                 when (path.firstOrNull()) {
                     AUTO_FOLDER_PREFIX -> {
-                        // Play (or shuffle, for trees cached by the car before the rename) every
-                        // song held by a custom folder or sub-folder, sub-folders included.
+                        // Shuffle every song held by a custom folder or sub-folder, including nested items.
                         val action = path.lastOrNull()
                         if (action !in AUTO_FOLDER_ACTIONS) return@future defaultResult
-                        val shuffle = action == AUTO_FOLDER_ACTION_SHUFFLE
                         val folderId = path.getOrNull(1) ?: return@future defaultResult
                         // auto_folder/<folderId>/<action>
                         //   or auto_folder/<folderId>/<subId>/<action>
                         val subId = if (path.size >= 4) path.getOrNull(2) else null
-                        val songs = autoFolderSongs(folderId, subId).let { if (shuffle) it.shuffled() else it }
+                        val songs = autoFolderSongs(folderId, subId)
                         if (songs.isEmpty()) return@future defaultResult
                         withContext(Dispatchers.Main.immediate) {
-                            mediaSession.player.shuffleModeEnabled = shuffle
+                            // The queue is already randomized; a second player shuffle would make
+                            // Android Auto's displayed order differ from the actual play order.
+                            mediaSession.player.shuffleModeEnabled = false
                         }
                         MediaSession.MediaItemsWithStartPosition(
                             songs.map { it.toMediaItem() },
@@ -1774,7 +1798,7 @@ class MediaLibrarySessionCallback
                     }
 
                     MusicService.SONG -> {
-                        val songId = path.getOrNull(1) ?: return@future defaultResult
+                        val songId = path.getOrNull(1)
                         val allSongs = database.songsByCreateDateAsc().first()
                         MediaSession.MediaItemsWithStartPosition(
                             allSongs.map { it.toMediaItem() },
@@ -1795,7 +1819,7 @@ class MediaLibrarySessionCallback
                     }
 
                     MusicService.ALBUM -> {
-                        val songId = path.getOrNull(2) ?: return@future defaultResult
+                        val songId = path.getOrNull(2)
                         val albumId = path.getOrNull(1) ?: return@future defaultResult
                         val albumWithSongs =
                             database.albumWithSongs(albumId).first() ?: return@future defaultResult
@@ -1838,7 +1862,7 @@ class MediaLibrarySessionCallback
                             }
                         if (action == PLAYLIST_ACTION_SHUFFLE) {
                             withContext(Dispatchers.Main.immediate) {
-                                mediaSession.player.shuffleModeEnabled = true
+                                mediaSession.player.shuffleModeEnabled = false
                             }
                         }
                         MediaSession.MediaItemsWithStartPosition(
@@ -1861,7 +1885,7 @@ class MediaLibrarySessionCallback
                             }
                         if (action == PLAYLIST_ACTION_SHUFFLE) {
                             withContext(Dispatchers.Main.immediate) {
-                                mediaSession.player.shuffleModeEnabled = true
+                                mediaSession.player.shuffleModeEnabled = false
                             }
                         }
                         val mediaItems = songs.map { it.toMediaItem() }
@@ -2454,10 +2478,11 @@ class MediaLibrarySessionCallback
             }
 
         private fun homeShelfKey(mediaId: String): String? =
-            mediaId
-                .pathSegments()
-                .getOrNull(1)
-                ?.let(AutoMediaId::decode)
+            if (mediaId.startsWith("${MusicService.HOME_SHELF}/")) {
+                mediaId.pathSegments().getOrNull(1)?.let(AutoMediaId::decode)
+            } else {
+                null
+            }
 
         private fun homeSnapshotSection(key: String): HomeSnapshotSection? =
             homeSnapshot().autoHomeSections().firstOrNull { it.key == key }
@@ -2485,13 +2510,13 @@ class MediaLibrarySessionCallback
             // stable key the Settings shelf editor addresses it by, so the user's overrides map back.
             val entries: List<Pair<String, MediaItem>> =
                 subSections.map { child ->
-                    child.key to browsableMediaItem(
-                        "${MusicService.HOME_SHELF}/${AutoMediaId.encode(child.key)}",
-                        homeShelfTitle(child),
-                        null,
-                        child.items.firstOrNull()?.thumbnailUrl?.toUri(),
-                        MediaMetadata.MEDIA_TYPE_FOLDER_MIXED,
-                    )
+                    val childId = "${MusicService.HOME_SHELF}/${AutoMediaId.encode(child.key)}"
+                    child.key to if (child.children.isEmpty() && child.items.isNotEmpty() && child.items.all { it.type.isSong }) {
+                        queueMediaItem(childId, homeShelfTitle(child), null, child.items.firstOrNull()?.thumbnailUrl?.toUri(), browsable = false)
+                    } else {
+                        browsableMediaItem(childId, homeShelfTitle(child), null,
+                            child.items.firstOrNull()?.thumbnailUrl?.toUri(), MediaMetadata.MEDIA_TYPE_FOLDER_MIXED)
+                    }
                 } + section?.items.orEmpty().map { item ->
                     "${item.type}:${item.id}" to item.toMediaItem(parentId)
                 }
@@ -3260,15 +3285,19 @@ class MediaLibrarySessionCallback
             // A folder that groups sub-folders or playlists (any song-yielding entry) gets a
             // "Play" row first, playing every song it holds, sub-folders included.
             val hasPlayableContent =
-                visibleChildren.any { it is AutoFolderChild.SubFolder } ||
-                    visibleChildren.any { it is AutoFolderChild.Item && isSongYieldingKey(it.key) }
-            if (!hasPlayableContent) return childItems
+                visibleChildren.any { child ->
+                    when (child) {
+                        is AutoFolderChild.Item -> isSongYieldingKey(child.key)
+                        is AutoFolderChild.SubFolder -> child.items.any { !it.hidden && isSongYieldingKey(it.key) }
+                    }
+                }
+            if (!hasPlayableContent || (folder.id == AutoCustomFolder.LIBRARY_FOLDER_ID && path.size == 2)) return childItems
             val playItem =
                 queueMediaItem(
                     "$parentId/$AUTO_FOLDER_ACTION_PLAY",
                     context.getString(R.string.play),
                     null,
-                    drawableUri(R.drawable.play),
+                    drawableUri(R.drawable.shuffle),
                     MediaMetadata.MEDIA_TYPE_PLAYLIST,
                     browsable = false,
                 )
@@ -3278,6 +3307,12 @@ class MediaLibrarySessionCallback
         /** Whether an auto-folder item key resolves to a concrete list of songs that can be shuffled. */
         private fun isSongYieldingKey(key: String): Boolean {
             if (AutoItemKeys.playlistId(key) != null) return true
+            if (isHomeShelfKey(key)) {
+                val section = homeSnapshotSection(key)
+                return section?.items?.any { it.type.isSong || it.type == HomeSnapshotItemType.LOCAL_ALBUM ||
+                    it.type == HomeSnapshotItemType.LOCAL_PLAYLIST } == true || section?.children?.isNotEmpty() == true ||
+                    (key == HomeSectionKeys.SIMILAR_RECOMMENDATIONS && homeSnapshot().autoSimilarSections().isNotEmpty())
+            }
             return when (AutoItemKeys.topLevelEntry(key)) {
                 AutoTopLevelEntry.LIKED,
                 AutoTopLevelEntry.DOWNLOADED,
@@ -3323,6 +3358,32 @@ class MediaLibrarySessionCallback
         /** Resolves one auto-folder item key to its concrete song list, or empty for browse-only keys. */
         private suspend fun songsForAutoKey(key: String): List<Song> {
             AutoItemKeys.playlistId(key)?.let { return playlistSongs(it) }
+            if (isHomeShelfKey(key)) {
+                val section = homeSnapshotSection(key)
+                val sections = if (key == HomeSectionKeys.SIMILAR_RECOMMENDATIONS) {
+                    listOfNotNull(section) + homeSnapshot().autoSimilarSections()
+                } else {
+                    listOfNotNull(section)
+                }
+                val hidden = context.dataStore.get(AutoHomeChildHiddenKey, emptySet<String>())
+                fun allItems(shelf: HomeSnapshotSection): List<HomeSnapshotItem> =
+                    if (shelf.key in hidden && shelf.key != key) {
+                        emptyList()
+                    } else {
+                        shelf.items + shelf.children.flatMap(::allItems)
+                    }
+                val items = sections.flatMap(::allItems)
+                val ids = items.filter { it.type.isSong }.map { it.id }
+                val byId = songsByIds(ids).associateBy { it.id }
+                return items.flatMap { item ->
+                    if ("${item.type}:${item.id}" in hidden) return@flatMap emptyList()
+                    when (item.type) {
+                        HomeSnapshotItemType.LOCAL_ALBUM -> database.albumWithSongs(item.id).first()?.songs.orEmpty()
+                        HomeSnapshotItemType.LOCAL_PLAYLIST -> playlistSongs(item.id)
+                        else -> listOfNotNull(byId[item.id])
+                    }
+                }
+            }
             return when (AutoItemKeys.topLevelEntry(key)) {
                 AutoTopLevelEntry.LIKED ->
                     database.likedSongs(SongSortType.CREATE_DATE, descending = true).first()
@@ -3453,9 +3514,14 @@ class MediaLibrarySessionCallback
                 autoArtworkUri(key)
                     ?: playlist?.thumbnails?.firstOrNull()?.toUri()
                     ?: drawableUri(autoItemIconRes(key))
-            return if (target in AUTO_BROWSABLE_ONLY_TARGETS ||
+            val shelf = homeShelfKey(target)?.let(::homeSnapshotSection)
+            val songOnlyShelf = shelf != null &&
+                shelf.children.isEmpty() &&
+                (shelf.key != HomeSectionKeys.SIMILAR_RECOMMENDATIONS || homeSnapshot().autoSimilarSections().isEmpty()) &&
+                shelf.items.isNotEmpty() && shelf.items.all { it.type.isSong }
+            return if ((target in AUTO_BROWSABLE_ONLY_TARGETS && target != MusicService.SONG) ||
                 target.startsWith("${MusicService.HOME_REMOTE_SHELF}/") ||
-                target.startsWith("${MusicService.HOME_SHELF}/")
+                target.startsWith("${MusicService.HOME_SHELF}/") && !songOnlyShelf
             ) {
                 browsableMediaItem(
                     target,

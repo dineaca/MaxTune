@@ -126,6 +126,18 @@ class AutoFoldersViewModel
                         },
                 )
                 buildList {
+                    // "Top mixes for you" is a Home shelf on the phone but is produced by the AI mix
+                    // generator instead of the InnerTube feed, so it never arrives through the feed
+                    // snapshot; offer it explicitly so it can be placed/hidden/reordered in the car.
+                    add(
+                        AutoPlaceableItem(
+                            key = HomeSectionKeys.LIBRARY_TOP_MIXES,
+                            title = context.getString(R.string.home_section_library_top_mixes),
+                            iconRes = homeSectionIconRes(HomeSectionKeys.LIBRARY_TOP_MIXES),
+                            group = AutoPlaceableGroup.HOME_SHELF,
+                        ),
+                    )
+
                     // Exactly the shelves the Home feed reported, in feed order. Padding this with
                     // every built-in offered shelves the phone does not draw, which then appeared in
                     // the car — an empty "Your YouTube playlists" being the usual one.
@@ -459,7 +471,10 @@ class AutoFoldersViewModel
                         .withHomeFolder(
                             homeTitle = context.getString(R.string.home),
                             libraryTitle = context.getString(R.string.filter_library),
-                        ).withAvailableHomeSections(autoHomeRootKeys(snapshot.map { it.key }.ifEmpty { catalog.map { it.key } }))
+                        )                        .withAvailableHomeSections(
+                            listOf(HomeSectionKeys.LIBRARY_TOP_MIXES) +
+                                autoHomeRootKeys(snapshot.map { it.key }.ifEmpty { catalog.map { it.key } }),
+                        )
                     }
                 val next = transform(current).withHomeFolder(
                     homeTitle = context.getString(R.string.home),

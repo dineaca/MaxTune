@@ -77,6 +77,7 @@ import moe.rukamori.archivetune.extensions.toMediaItem
 import moe.rukamori.archivetune.extensions.togglePlayPause
 import moe.rukamori.archivetune.playback.queues.ListQueue
 import moe.rukamori.archivetune.ui.component.DraggableScrollbar
+import moe.rukamori.archivetune.ui.component.CollectionDownloadActions
 import moe.rukamori.archivetune.ui.component.EmptyPlaceholder
 import moe.rukamori.archivetune.ui.component.IconButton
 import moe.rukamori.archivetune.ui.component.LocalMenuState
@@ -87,6 +88,7 @@ import moe.rukamori.archivetune.ui.menu.SelectionSongMenu
 import moe.rukamori.archivetune.ui.menu.SongMenu
 import moe.rukamori.archivetune.ui.screens.downloads.DownloadLibraryScreen
 import moe.rukamori.archivetune.ui.utils.ItemWrapper
+import moe.rukamori.archivetune.ui.utils.HeaderDownloadItem
 import moe.rukamori.archivetune.ui.utils.backToMain
 import moe.rukamori.archivetune.utils.makeTimeString
 import moe.rukamori.archivetune.utils.rememberEnumPreference
@@ -298,6 +300,13 @@ fun AutoPlaylistScreen(
                                 )
                             },
                             onToggleAdd = null,
+                            additionalPrimaryActions = if (playlistId == "downloaded" || playlistId == "local") null else {
+                                { contentColor ->
+                                    CollectionDownloadActions(navController, contentColor) {
+                                        songs.map { HeaderDownloadItem(it.id, it.song.title) }
+                                    }
+                                }
+                            },
                         )
                     }
                 }

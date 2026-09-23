@@ -79,12 +79,14 @@ import moe.rukamori.archivetune.ui.component.EmptyPlaceholder
 import moe.rukamori.archivetune.ui.component.IconButton
 import moe.rukamori.archivetune.ui.component.LocalMenuState
 import moe.rukamori.archivetune.ui.component.MediaDetailHero
+import moe.rukamori.archivetune.ui.component.CollectionDownloadActions
 import moe.rukamori.archivetune.ui.component.SongListItem
 import moe.rukamori.archivetune.ui.component.SortHeader
 import moe.rukamori.archivetune.ui.menu.SelectionSongMenu
 import moe.rukamori.archivetune.ui.menu.SongMenu
 import moe.rukamori.archivetune.ui.utils.ItemWrapper
 import moe.rukamori.archivetune.ui.utils.backToMain
+import moe.rukamori.archivetune.ui.utils.HeaderDownloadItem
 import moe.rukamori.archivetune.utils.makeTimeString
 import moe.rukamori.archivetune.viewmodels.TopPlaylistViewModel
 
@@ -241,6 +243,11 @@ fun TopPlaylistScreen(
                                     )
                                 },
                                 onToggleAdd = null,
+                                additionalPrimaryActions = { contentColor ->
+                                    CollectionDownloadActions(navController, contentColor) {
+                                        songs.orEmpty().map { HeaderDownloadItem(it.id, it.song.title) }
+                                    }
+                                },
                             )
                         }
                     }

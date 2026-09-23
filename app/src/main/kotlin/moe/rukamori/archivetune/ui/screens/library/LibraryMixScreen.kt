@@ -413,22 +413,8 @@ fun LibraryMixScreen(
                     }
                 }
 
-                if (showSongs) item(key = "top_mixes") {
-                    TopMixesForYouSection(
-                        state = topMixesUiState,
-                        onRefresh = viewModel::refreshTopMixes,
-                        onConfigureAi = { navController.navigate("settings/ai_integration") },
-                        onPlayMix = { mix ->
-                            playerConnection.playQueue(
-                                ListQueue(
-                                    items = mix.tracks.map { it.toMediaItem() },
-                                ),
-                            )
-                        },
-                        onOpenMix = { mix -> navController.navigate("top_mix/${mix.id}") },
-                        onOpenAll = { navController.navigate("top_mixes") },
-                    )
-                }
+                // "Top mixes for you" moved to the Home screen as its default first shelf; it is no
+                // longer shown here on the Library tab.
 
                 val playlistTagFilterContent = filterContent
                 if (showPlaylists && playlistTagFilterContent != null) {
