@@ -125,6 +125,8 @@ import moe.rukamori.archivetune.playback.MusicService.Companion.PERSISTENT_QUEUE
 import moe.rukamori.archivetune.utils.dataStore
 import moe.rukamori.archivetune.utils.get
 import moe.rukamori.archivetune.utils.isLocalMediaId
+import moe.rukamori.archivetune.utils.likedMusicAwareSubtitle
+import moe.rukamori.archivetune.utils.likedMusicAwareTitle
 import moe.rukamori.archivetune.utils.SpeedDialPinType
 import moe.rukamori.archivetune.utils.parseSpeedDialPins
 import timber.log.Timber
@@ -2369,13 +2371,25 @@ class MediaLibrarySessionCallback
                 .map { playlist ->
                     queueMediaItem(
                         "${MusicService.ONLINE_PLAYLIST}/${playlist.id}",
-                        playlist.title,
-                        playlist.songCountText ?: playlist.author?.name,
+                        onlinePlaylistTitle(playlist.id, playlist.title),
+                        onlinePlaylistSubtitle(playlist.id, playlist.songCountText ?: playlist.author?.name),
                         playlist.thumbnail?.toUri(),
                         MediaMetadata.MEDIA_TYPE_PLAYLIST,
                     )
                 }
         }
+
+        /** An online playlist's title in the car: YouTube's "Liked Music" reads as "Liked songs". */
+        private fun onlinePlaylistTitle(
+            id: String,
+            title: String,
+        ): String = likedMusicAwareTitle(id, title, context.getString(R.string.liked_songs))
+
+        /** An online playlist's subtitle in the car, without the liked-songs "Auto playlist" tag. */
+        private fun onlinePlaylistSubtitle(
+            id: String,
+            subtitle: String?,
+        ): String? = likedMusicAwareSubtitle(id, subtitle)
 
         /**
          * Parses the stored snapshot at most once per version of it.
@@ -2583,8 +2597,8 @@ class MediaLibrarySessionCallback
                 HomeSnapshotItemType.ONLINE_PLAYLIST ->
                     browsableMediaItem(
                         "${MusicService.ONLINE_PLAYLIST}/${AutoMediaId.encode(id)}",
-                        title,
-                        subtitle,
+                        onlinePlaylistTitle(id, title),
+                        onlinePlaylistSubtitle(id, subtitle),
                         artwork,
                         MediaMetadata.MEDIA_TYPE_PLAYLIST,
                     )
@@ -2878,8 +2892,8 @@ class MediaLibrarySessionCallback
                 .map { playlist ->
                     queueMediaItem(
                         "${MusicService.ONLINE_PLAYLIST}/${playlist.id}",
-                        playlist.title,
-                        playlist.songCountText ?: playlist.author?.name,
+                        onlinePlaylistTitle(playlist.id, playlist.title),
+                        onlinePlaylistSubtitle(playlist.id, playlist.songCountText ?: playlist.author?.name),
                         playlist.thumbnail?.toUri(),
                         MediaMetadata.MEDIA_TYPE_PLAYLIST,
                     )
@@ -2964,8 +2978,8 @@ class MediaLibrarySessionCallback
                     is PlaylistItem ->
                         queueMediaItem(
                             "${MusicService.ONLINE_PLAYLIST}/${item.id}",
-                            item.title,
-                            item.songCountText ?: item.author?.name,
+                            onlinePlaylistTitle(item.id, item.title),
+                            onlinePlaylistSubtitle(item.id, item.songCountText ?: item.author?.name),
                             item.thumbnail?.toUri(),
                             MediaMetadata.MEDIA_TYPE_PLAYLIST,
                         )
@@ -3029,8 +3043,8 @@ class MediaLibrarySessionCallback
                     val playlist = if (snapshotItem == null) YouTube.playlist(id).getOrNull()?.playlist else null
                     browsableMediaItem(
                         "${MusicService.ONLINE_PLAYLIST}/$playlistId",
-                        snapshotItem?.title ?: playlist?.title ?: id,
-                        snapshotItem?.subtitle ?: playlist?.songCountText ?: playlist?.author?.name,
+                        onlinePlaylistTitle(id, snapshotItem?.title ?: playlist?.title ?: id),
+                        onlinePlaylistSubtitle(id, snapshotItem?.subtitle ?: playlist?.songCountText ?: playlist?.author?.name),
                         (snapshotItem?.thumbnailUrl ?: playlist?.thumbnail)?.toUri(),
                         MediaMetadata.MEDIA_TYPE_PLAYLIST,
                     )
@@ -3283,7 +3297,9 @@ class MediaLibrarySessionCallback
                     }
                 }
             // A folder that groups sub-folders or playlists (any song-yielding entry) gets a
-            // "Play" row first, playing every song it holds, sub-folders included.
+            // "Play" row first, playing every song it holds, sub-folders included. The built-in
+            // Home and Library folders are not collections to play as a whole, so their top level
+            // lists its entries without that row.
             val hasPlayableContent =
                 visibleChildren.any { child ->
                     when (child) {
@@ -3291,7 +3307,9 @@ class MediaLibrarySessionCallback
                         is AutoFolderChild.SubFolder -> child.items.any { !it.hidden && isSongYieldingKey(it.key) }
                     }
                 }
-            if (!hasPlayableContent || (folder.id == AutoCustomFolder.LIBRARY_FOLDER_ID && path.size == 2)) return childItems
+            val isBuiltInFolderRoot =
+                path.size == 2 && (folder.isHome || folder.id == AutoCustomFolder.LIBRARY_FOLDER_ID)
+            if (!hasPlayableContent || isBuiltInFolderRoot) return childItems
             val playItem =
                 queueMediaItem(
                     "$parentId/$AUTO_FOLDER_ACTION_PLAY",

@@ -1,29 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?><!--
-   Sample data extraction rules file; uncomment and customize as necessary.
-   See https://developer.android.com/about/versions/12/backup-restore#xml-changes
-   for details.
+    Android 12+ backup/transfer rules. Nothing of the app's data is backed up to the cloud or carried
+    over by a device-to-device transfer, so a (re)install always starts clean instead of restoring the
+    previous install's database, preferences, persisted queue and caches.
+    See https://developer.android.com/about/versions/12/backup-restore#xml-changes
 -->
 <data-extraction-rules>
     <cloud-backup>
-        <exclude
-            domain="file"
-            path="./exoplayer" />
-        <exclude
-            domain="file"
-            path="./download" />
-        <exclude
-            domain="database"
-            path="exoplayer_internal.db" />
+        <exclude domain="root" path="." />
+        <exclude domain="file" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="external" path="." />
+        <exclude domain="device_root" path="." />
+        <exclude domain="device_file" path="." />
+        <exclude domain="device_database" path="." />
+        <exclude domain="device_sharedpref" path="." />
     </cloud-backup>
     <device-transfer>
-        <exclude
-            domain="file"
-            path="./exoplayer" />
-        <exclude
-            domain="file"
-            path="./download" />
-        <exclude
-            domain="database"
-            path="exoplayer_internal.db" />
+        <exclude domain="root" path="." />
+        <exclude domain="file" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="external" path="." />
+        <exclude domain="device_root" path="." />
+        <exclude domain="device_file" path="." />
+        <exclude domain="device_database" path="." />
+        <exclude domain="device_sharedpref" path="." />
     </device-transfer>
 </data-extraction-rules>

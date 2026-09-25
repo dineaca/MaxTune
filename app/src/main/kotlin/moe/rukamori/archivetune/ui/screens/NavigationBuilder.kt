@@ -73,6 +73,7 @@ import moe.rukamori.archivetune.ui.screens.settings.ContentSettings
 import moe.rukamori.archivetune.ui.screens.settings.ContentCustomizationSettings
 import moe.rukamori.archivetune.ui.screens.settings.ContentCustomizationHomeSettings
 import moe.rukamori.archivetune.ui.screens.settings.ContentCustomizationLibrarySettings
+import moe.rukamori.archivetune.ui.screens.settings.ContentCustomizationLibrarySectionsSettings
 import moe.rukamori.archivetune.ui.screens.settings.CustomizeBackground
 import moe.rukamori.archivetune.ui.screens.settings.DebugSettings
 import moe.rukamori.archivetune.ui.screens.settings.DiscordSettings
@@ -515,6 +516,9 @@ fun NavGraphBuilder.navigationBuilder(
     }
     composable("settings/content_customization/library") {
         ContentCustomizationLibrarySettings(navController)
+    }
+    composable("settings/content_customization/library_sections") {
+        ContentCustomizationLibrarySectionsSettings(navController)
     }
     composable("settings/android_auto/layout/{folder}") {
         AndroidAutoSubEntrySettings(navController, it.arguments?.getString("folder").orEmpty())

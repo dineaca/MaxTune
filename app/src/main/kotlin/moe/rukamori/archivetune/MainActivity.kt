@@ -225,6 +225,7 @@ import moe.rukamori.archivetune.constants.UpdateChannel
 import moe.rukamori.archivetune.constants.UpdateChannelKey
 import moe.rukamori.archivetune.constants.UseSystemFontKey
 import moe.rukamori.archivetune.db.MusicDatabase
+import moe.rukamori.archivetune.downloads.RestoredDownloadsRepository
 import moe.rukamori.archivetune.db.entities.Album
 import moe.rukamori.archivetune.db.entities.Artist
 import moe.rukamori.archivetune.db.entities.Playlist
@@ -324,6 +325,9 @@ class MainActivity : ComponentActivity() {
 
     @Inject
     lateinit var downloadUtil: DownloadUtil
+
+    @Inject
+    lateinit var restoredDownloads: RestoredDownloadsRepository
 
     @Inject
     lateinit var syncUtils: SyncUtils
@@ -580,41 +584,9 @@ class MainActivity : ComponentActivity() {
                 }
                 delay(500)
 
-                try {
-                    val redownload = withContext(Dispatchers.IO) {
-                        dataStore.data.first()[moe.rukamori.archivetune.constants.RedownloadOnRestoreKey] ?: false
-                    }
-                    if (redownload) {
-                        val downloaded = withContext(Dispatchers.IO) {
-                            database.downloadedSongsList()
-                        }
-                        if (downloaded.isNotEmpty()) {
-                            downloaded.forEach { song ->
-                                val downloadRequest = androidx.media3.exoplayer.offline.DownloadRequest
-                                    .Builder(song.id, song.id.toUri())
-                                    .setCustomCacheKey(song.id)
-                                    .setData(song.title.toByteArray())
-                                    .build()
-                                androidx.media3.exoplayer.offline.DownloadService.sendAddDownload(
-                                    this@MainActivity,
-                                    moe.rukamori.archivetune.playback.ExoDownloadService::class.java,
-                                    downloadRequest,
-                                    false,
-                                )
-                            }
-                            withContext(Dispatchers.Main) {
-                                Toast.makeText(this@MainActivity, "Re-downloading ${downloaded.size} offline songs...", Toast.LENGTH_LONG).show()
-                            }
-                        }
-                        withContext(Dispatchers.IO) {
-                            dataStore.edit { prefs ->
-                                prefs[moe.rukamori.archivetune.constants.RedownloadOnRestoreKey] = false
-                            }
-                        }
-                    }
-                } catch (e: Exception) {
-                    moe.rukamori.archivetune.utils.reportException(e)
-                }
+                // Songs of a restored backup never download on their own: this queues them and, while
+                // any are left and not skipped, shows the notification that resumes or skips them.
+                restoredDownloads.onAppStarted()
 
                 if (
                     BuildConfig.UPDATER_AVAILABLE &&

@@ -369,6 +369,8 @@ fun <T> ListPreference(
     isValueEnabled: (T) -> Boolean = { true },
     onValueSelected: (T) -> Unit,
     isEnabled: Boolean = true,
+    /** Shown at the end of an option's row, before the selection check (e.g. a status icon). */
+    valueTrailingContent: (@Composable (value: T, selected: Boolean) -> Unit)? = null,
 ) {
     var showBottomSheet by remember {
         mutableStateOf(false)
@@ -384,6 +386,7 @@ fun <T> ListPreference(
             valueText = valueText,
             valueDescription = valueDescription,
             valueExtraContent = valueExtraContent,
+            valueTrailingContent = valueTrailingContent,
             isValueEnabled = isValueEnabled,
             sheetState = sheetState,
             onDismiss = { showBottomSheet = false },
@@ -655,6 +658,7 @@ private fun <T> PreferenceSelectionBottomSheet(
     valueText: @Composable (T) -> String,
     valueDescription: (@Composable (T) -> String)? = null,
     valueExtraContent: (@Composable (value: T, selected: Boolean) -> Unit)? = null,
+    valueTrailingContent: (@Composable (value: T, selected: Boolean) -> Unit)? = null,
     isValueEnabled: (T) -> Boolean,
     sheetState: SheetState,
     onDismiss: () -> Unit,
@@ -716,6 +720,7 @@ private fun <T> PreferenceSelectionBottomSheet(
                         enabled = isValueEnabled(value),
                         onClick = { onValueSelected(value) },
                         extraContent = valueExtraContent?.let { { it(value, isSelected) } },
+                        trailingContent = valueTrailingContent?.let { { it(value, isSelected) } },
                     )
                 }
             }
@@ -731,6 +736,7 @@ private fun PreferenceSelectionOption(
     enabled: Boolean,
     onClick: () -> Unit,
     extraContent: (@Composable () -> Unit)? = null,
+    trailingContent: (@Composable () -> Unit)? = null,
 ) {
     val containerColor =
         if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh
@@ -772,6 +778,13 @@ private fun PreferenceSelectionOption(
                         style = MaterialTheme.typography.bodyMedium,
                         color = descriptionColor,
                     )
+                }
+            }
+
+            if (trailingContent != null) {
+                Spacer(Modifier.width(16.dp))
+                CompositionLocalProvider(LocalContentColor provides contentColor) {
+                    trailingContent()
                 }
             }
 

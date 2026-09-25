@@ -44,6 +44,7 @@ import androidx.compose.material3.ContainedLoadingIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -97,6 +98,8 @@ import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.downloads.DownloadEntryUiModel
 import moe.rukamori.archivetune.downloads.DownloadMediaType
 import moe.rukamori.archivetune.downloads.DownloadSectionUiModel
+import moe.rukamori.archivetune.downloads.RestoredDownloadQueueUiModel
+import moe.rukamori.archivetune.downloads.RestoredQueueMode
 import moe.rukamori.archivetune.extensions.toMediaItem
 import moe.rukamori.archivetune.playback.queues.ListQueue
 import moe.rukamori.archivetune.ui.component.EmptyPlaceholder
@@ -164,6 +167,9 @@ fun DownloadLibraryScreen(
         onRequestRemoveSection = viewModel::requestRemove,
         onConfirmRemove = viewModel::confirmRemove,
         onDismissRemoveConfirmation = viewModel::dismissRemoveConfirmation,
+        onPauseRestoredQueue = viewModel::pauseRestoredQueue,
+        onResumeRestoredQueue = viewModel::resumeRestoredQueue,
+        onSkipRestoredQueue = viewModel::skipRestoredQueue,
     )
 }
 
@@ -190,6 +196,9 @@ private fun DownloadLibraryScreenContent(
     onRequestRemoveSection: (DownloadSectionUiModel) -> Unit,
     onConfirmRemove: () -> Unit,
     onDismissRemoveConfirmation: () -> Unit,
+    onPauseRestoredQueue: () -> Unit,
+    onResumeRestoredQueue: () -> Unit,
+    onSkipRestoredQueue: () -> Unit,
 ) {
     val selectedTab = state.selectedTab()
     val query = state.query()
@@ -337,6 +346,7 @@ private fun DownloadLibraryScreenContent(
                     query = query,
                     downloadedSections = emptyList(),
                     progressSections = emptyList(),
+                    restoredQueue = null,
                     contentPadding = innerPadding,
                     onOpenEntry = onOpenEntry,
                     onPauseEntry = onPauseEntry,
@@ -347,6 +357,9 @@ private fun DownloadLibraryScreenContent(
                     onResumeSection = onResumeSection,
                     onRemoveSection = onRemoveSection,
                     onRequestRemoveSection = onRequestRemoveSection,
+                    onPauseRestoredQueue = onPauseRestoredQueue,
+                    onResumeRestoredQueue = onResumeRestoredQueue,
+                    onSkipRestoredQueue = onSkipRestoredQueue,
                 )
             }
 
@@ -356,6 +369,7 @@ private fun DownloadLibraryScreenContent(
                     query = query,
                     downloadedSections = state.library.downloadedSections,
                     progressSections = state.library.progressSections,
+                    restoredQueue = state.library.restoredQueue,
                     contentPadding = innerPadding,
                     onOpenEntry = onOpenEntry,
                     onPauseEntry = onPauseEntry,
@@ -366,6 +380,9 @@ private fun DownloadLibraryScreenContent(
                     onResumeSection = onResumeSection,
                     onRemoveSection = onRemoveSection,
                     onRequestRemoveSection = onRequestRemoveSection,
+                    onPauseRestoredQueue = onPauseRestoredQueue,
+                    onResumeRestoredQueue = onResumeRestoredQueue,
+                    onSkipRestoredQueue = onSkipRestoredQueue,
                 )
             }
         }
@@ -440,6 +457,7 @@ private fun DownloadPager(
     query: String,
     downloadedSections: List<DownloadSectionUiModel>,
     progressSections: List<DownloadSectionUiModel>,
+    restoredQueue: RestoredDownloadQueueUiModel?,
     contentPadding: PaddingValues,
     onOpenEntry: (DownloadEntryUiModel) -> Unit,
     onPauseEntry: (DownloadEntryUiModel) -> Unit,
@@ -450,6 +468,9 @@ private fun DownloadPager(
     onResumeSection: (DownloadSectionUiModel) -> Unit,
     onRemoveSection: (DownloadSectionUiModel) -> Unit,
     onRequestRemoveSection: (DownloadSectionUiModel) -> Unit,
+    onPauseRestoredQueue: () -> Unit,
+    onResumeRestoredQueue: () -> Unit,
+    onSkipRestoredQueue: () -> Unit,
 ) {
     HorizontalPager(
         state = pagerState,
@@ -461,6 +482,8 @@ private fun DownloadPager(
             sections = if (inProgress) progressSections else downloadedSections,
             inProgress = inProgress,
             query = query,
+            // Shown on both tabs so a paused restore is visible as soon as Manage downloads opens.
+            restoredQueue = restoredQueue.takeIf { query.isBlank() },
             contentPadding = contentPadding,
             onOpenEntry = onOpenEntry,
             onPauseEntry = onPauseEntry,
@@ -471,6 +494,9 @@ private fun DownloadPager(
             onResumeSection = onResumeSection,
             onRemoveSection = onRemoveSection,
             onRequestRemoveSection = onRequestRemoveSection,
+            onPauseRestoredQueue = onPauseRestoredQueue,
+            onResumeRestoredQueue = onResumeRestoredQueue,
+            onSkipRestoredQueue = onSkipRestoredQueue,
         )
     }
 }
@@ -480,6 +506,7 @@ private fun DownloadSections(
     sections: List<DownloadSectionUiModel>,
     inProgress: Boolean,
     query: String,
+    restoredQueue: RestoredDownloadQueueUiModel?,
     contentPadding: PaddingValues,
     onOpenEntry: (DownloadEntryUiModel) -> Unit,
     onPauseEntry: (DownloadEntryUiModel) -> Unit,
@@ -490,9 +517,12 @@ private fun DownloadSections(
     onResumeSection: (DownloadSectionUiModel) -> Unit,
     onRemoveSection: (DownloadSectionUiModel) -> Unit,
     onRequestRemoveSection: (DownloadSectionUiModel) -> Unit,
+    onPauseRestoredQueue: () -> Unit,
+    onResumeRestoredQueue: () -> Unit,
+    onSkipRestoredQueue: () -> Unit,
 ) {
     var expandedItemIds by remember { mutableStateOf(emptySet<String>()) }
-    if (sections.isEmpty()) {
+    if (sections.isEmpty() && restoredQueue == null) {
         EmptyPlaceholder(
             icon =
                 if (query.isNotBlank()) {
@@ -531,6 +561,20 @@ private fun DownloadSections(
             ),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
+        if (restoredQueue != null) {
+            item(
+                key = RESTORED_QUEUE_ITEM_KEY,
+                contentType = CONTENT_TYPE_RESTORED_QUEUE,
+            ) {
+                RestoredDownloadQueueCard(
+                    queue = restoredQueue,
+                    onPause = onPauseRestoredQueue,
+                    onResume = onResumeRestoredQueue,
+                    onSkip = onSkipRestoredQueue,
+                    modifier = Modifier.fillMaxWidth().widthIn(max = 840.dp).animateItem(),
+                )
+            }
+        }
         sections.forEach { section ->
             item(
                 key = "header:${section.mediaType}",
@@ -601,6 +645,147 @@ private fun DownloadSections(
                 contentType = CONTENT_TYPE_SECTION_SPACER,
             ) {
                 Spacer(Modifier.height(14.dp))
+            }
+        }
+    }
+}
+
+@Composable
+private fun RestoredDownloadQueueCard(
+    queue: RestoredDownloadQueueUiModel,
+    onPause: () -> Unit,
+    onResume: () -> Unit,
+    onSkip: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val downloading = queue.mode == RestoredQueueMode.RESUMED
+    Card(
+        modifier = modifier,
+        shape = MaterialTheme.shapes.extraLarge,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+    ) {
+        ListItem(
+            headlineContent = {
+                Text(
+                    text = stringResource(R.string.restored_downloads_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                )
+            },
+            supportingContent = {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(
+                        text =
+                            stringResource(
+                                R.string.restored_downloads_summary,
+                                queue.completedCount,
+                                queue.totalCount,
+                            ),
+                    )
+                    Text(
+                        text =
+                            when (queue.mode) {
+                                RestoredQueueMode.RESUMED ->
+                                    pluralStringResource(
+                                        R.plurals.restored_downloads_active,
+                                        queue.remainingCount,
+                                        queue.remainingCount,
+                                    )
+
+                                RestoredQueueMode.PAUSED ->
+                                    pluralStringResource(
+                                        R.plurals.restored_downloads_paused,
+                                        queue.remainingCount,
+                                        queue.remainingCount,
+                                    )
+
+                                RestoredQueueMode.SKIPPED ->
+                                    pluralStringResource(
+                                        R.plurals.restored_downloads_skipped,
+                                        queue.remainingCount,
+                                        queue.remainingCount,
+                                    )
+                            },
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                    if (queue.failedCount > 0) {
+                        Text(
+                            text =
+                                pluralStringResource(
+                                    R.plurals.restored_downloads_failed,
+                                    queue.failedCount,
+                                    queue.failedCount,
+                                ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.error,
+                        )
+                    }
+                    LinearWavyProgressIndicator(
+                        progress = { queue.progress },
+                        modifier = Modifier.fillMaxWidth(),
+                        amplitude = { if (downloading) 1f else 0f },
+                    )
+                }
+            },
+            leadingContent = {
+                Surface(
+                    modifier = Modifier.size(52.dp),
+                    shape = MaterialTheme.shapes.medium,
+                    color = MaterialTheme.colorScheme.primaryContainer,
+                    contentColor = MaterialTheme.colorScheme.primary,
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Icon(
+                            painter = painterResource(R.drawable.download),
+                            contentDescription = null,
+                            modifier = Modifier.size(26.dp),
+                        )
+                    }
+                }
+            },
+            colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+        )
+        Row(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(start = 16.dp, end = 16.dp, bottom = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            // Skipping is offered until the queue is skipped; after that only resuming is left.
+            if (queue.mode != RestoredQueueMode.SKIPPED) {
+                TextButton(onClick = onSkip) {
+                    Icon(
+                        painter = painterResource(R.drawable.block),
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp),
+                    )
+                    Spacer(Modifier.size(8.dp))
+                    Text(
+                        text = stringResource(R.string.restored_downloads_skip_action),
+                        maxLines = 1,
+                    )
+                }
+            }
+            FilledTonalButton(onClick = if (downloading) onPause else onResume) {
+                Icon(
+                    painter = painterResource(if (downloading) R.drawable.pause else R.drawable.play),
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                )
+                Spacer(Modifier.size(8.dp))
+                Text(
+                    text =
+                        stringResource(
+                            if (downloading) {
+                                R.string.restored_downloads_pause_action
+                            } else {
+                                R.string.restored_downloads_resume_action
+                            },
+                        ),
+                    maxLines = 1,
+                )
             }
         }
     }
@@ -962,6 +1147,8 @@ private fun DownloadRemovalConfirmation.confirmationMessageRes(): Int =
         is DownloadRemovalConfirmation.Section -> R.string.remove_download_section_confirm
     }
 
+private const val RESTORED_QUEUE_ITEM_KEY = "restored_queue"
+private const val CONTENT_TYPE_RESTORED_QUEUE = "restored_download_queue"
 private const val CONTENT_TYPE_SECTION_HEADER = "download_section_header"
 private const val CONTENT_TYPE_DOWNLOAD_ENTRY = "download_entry"
 private const val CONTENT_TYPE_SECTION_SPACER = "download_section_spacer"

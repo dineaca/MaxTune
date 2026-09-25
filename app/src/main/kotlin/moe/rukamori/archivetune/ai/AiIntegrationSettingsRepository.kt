@@ -43,6 +43,8 @@ data class AiIntegrationSettingsData(
     val customModel: String,
     val customPrompt: String,
     val autoSwitchOnError: Boolean,
+    /** Providers whose stored setup is complete; see [AiIntegrationSettingsRepository]. */
+    val configuredProviders: Set<AiProvider> = emptySet(),
 ) {
     fun toServiceConfig(): AiServiceConfig =
         AiServiceConfig(
@@ -81,6 +83,11 @@ class AiIntegrationSettingsRepository
                 }
                 preferences[AiProviderKey] = provider.name
                 preferences[AiApiValidationStatusKey] = AiApiValidationStatus.UNKNOWN.name
+                // "none (disabled)" turns AI off, so there is nothing to switch away from on error;
+                // left on, a failure would silently re-enable AI on another configured provider.
+                if (provider == AiProvider.NONE) {
+                    preferences[AiAutoSwitchProviderKey] = false
+                }
             }
         }
 
@@ -198,6 +205,8 @@ class AiIntegrationSettingsRepository
         private suspend fun nextConfiguredProvider(exclude: Set<AiProvider>): AiProvider? {
             val preferences = context.dataStore.data.first()
             if (preferences[AiAutoSwitchProviderKey] != true) return null
+            // AI is switched off: never bring a provider back on the user's behalf.
+            if (preferences[AiProviderKey].toEnum(AiProvider.NONE) == AiProvider.NONE) return null
             return AiProviderFallbackOrder.firstOrNull { candidate ->
                 candidate !in exclude && preferences.hasUsableCredentials(candidate)
             }
@@ -251,7 +260,37 @@ class AiIntegrationSettingsRepository
                 customModel = preferences[AiCustomModelKey].orEmpty(),
                 customPrompt = preferences[AiCustomPromptKey].orEmpty(),
                 autoSwitchOnError = preferences[AiAutoSwitchProviderKey] == true,
+                configuredProviders = preferences.configuredProviders(),
             )
+
+        /**
+         * Providers whose stored setup is complete: an API key and a model, plus an endpoint for
+         * [AiProvider.CUSTOM]. The active provider is judged by the live slots (its per-provider
+         * slots are only written when switching away from it) and is left out while its last
+         * connection test failed. [AiProvider.NONE] is never configured.
+         */
+        private fun Preferences.configuredProviders(): Set<AiProvider> {
+            val active = this[AiProviderKey].toEnum(AiProvider.NONE)
+            val lastTestFailed =
+                this[AiApiValidationStatusKey].toEnum(AiApiValidationStatus.UNKNOWN) == AiApiValidationStatus.FAILED
+            val hasCustomEndpoint = !this[AiCustomEndpointKey].isNullOrBlank()
+            return AiProvider.entries.filterTo(linkedSetOf()) { provider ->
+                if (provider == AiProvider.NONE) return@filterTo false
+                val isActive = provider == active
+                val apiKey = if (isActive) this[AiApiKeyKey] else this[providerApiKeyKey(provider)]
+                val model =
+                    when {
+                        // A custom endpoint keeps its model in one shared slot.
+                        provider == AiProvider.CUSTOM -> this[AiCustomModelKey]
+                        isActive -> this[AiSelectedModelKey]
+                        else -> this[providerModelKey(provider)]
+                    }
+                !apiKey.isNullOrBlank() &&
+                    !model.isNullOrBlank() &&
+                    (provider != AiProvider.CUSTOM || hasCustomEndpoint) &&
+                    !(isActive && lastTestFailed)
+            }
+        }
     }
 
 /**

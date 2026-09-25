@@ -32,8 +32,10 @@ import moe.rukamori.archivetune.downloads.DownloadMediaType
 import moe.rukamori.archivetune.downloads.DownloadSectionUiModel
 import moe.rukamori.archivetune.downloads.ManageDownloadsUseCase
 import moe.rukamori.archivetune.models.MediaMetadata
+import moe.rukamori.archivetune.utils.reportException
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
+import kotlin.coroutines.cancellation.CancellationException
 
 enum class DownloadLibraryTab {
     DOWNLOADED,
@@ -255,6 +257,30 @@ class DownloadLibraryViewModel
 
         fun remove(section: DownloadSectionUiModel) = runAction("section:${section.mediaType}") { manageDownloads.remove(section.songIds) }
 
+        fun pauseRestoredQueue() = runRestoredQueueAction { manageDownloads.pauseRestoredQueue() }
+
+        fun resumeRestoredQueue() = runRestoredQueueAction { manageDownloads.resumeRestoredQueue() }
+
+        fun skipRestoredQueue() = runRestoredQueueAction { manageDownloads.skipRestoredQueue() }
+
+        private fun runRestoredQueueAction(action: suspend () -> Unit) {
+            actionJobs.remove(RESTORED_QUEUE_ACTION_KEY)?.cancel()
+            // Stays on the main thread: resuming starts the download service in the foreground.
+            val job =
+                viewModelScope.launch {
+                    try {
+                        action()
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        reportException(e)
+                        eventChannel.send(DownloadLibraryEvent.Message(R.string.download_action_failed))
+                    }
+                }
+            actionJobs[RESTORED_QUEUE_ACTION_KEY] = job
+            job.invokeOnCompletion { actionJobs.remove(RESTORED_QUEUE_ACTION_KEY, job) }
+        }
+
         fun requestRemove(entry: DownloadEntryUiModel) {
             pendingRemoval.value = DownloadRemovalConfirmation.Entry(entry)
         }
@@ -322,5 +348,6 @@ class DownloadLibraryViewModel
 
         private companion object {
             const val PROGRESS_TAB_ARGUMENT = "progress"
+            const val RESTORED_QUEUE_ACTION_KEY = "restored_queue"
         }
     }

@@ -7,11 +7,13 @@
 
 package moe.rukamori.archivetune.playback
 
+import android.app.ForegroundServiceStartNotAllowedException
 import android.app.Notification
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.graphics.drawable.Icon
+import android.os.Build
 import androidx.media3.common.C
 import androidx.media3.common.util.NotificationUtil
 import androidx.media3.common.util.Util
@@ -23,6 +25,9 @@ import androidx.media3.exoplayer.scheduler.PlatformScheduler
 import androidx.media3.exoplayer.scheduler.Scheduler
 import dagger.hilt.android.AndroidEntryPoint
 import moe.rukamori.archivetune.R
+import moe.rukamori.archivetune.downloads.RestoredDownloadsNotifications
+import moe.rukamori.archivetune.downloads.RestoredDownloadsRepository
+import timber.log.Timber
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -37,17 +42,41 @@ class ExoDownloadService :
     @Inject
     lateinit var downloadUtil: DownloadUtil
 
+    @Inject
+    lateinit var restoredDownloads: RestoredDownloadsRepository
+
     override fun onStartCommand(
         intent: Intent?,
         flags: Int,
         startId: Int,
     ): Int {
-        if (intent?.action == REMOVE_ALL_PENDING_DOWNLOADS) {
-            downloadManager.currentDownloads.forEach { download ->
-                downloadManager.removeDownload(download.request.id)
+        when (intent?.action) {
+            REMOVE_ALL_PENDING_DOWNLOADS -> {
+                // Restored songs go back to their queue first, so it is not refilled as they are removed.
+                restoredDownloads.onRemoveAllPendingDownloads()
+                downloadManager.currentDownloads.forEach { download ->
+                    downloadManager.removeDownload(download.request.id)
+                }
+            }
+
+            ACTION_RESUME_RESTORED_DOWNLOADS -> {
+                restoredDownloads.applyResume(downloadManager)
             }
         }
-        return super.onStartCommand(intent, flags, startId)
+        return try {
+            super.onStartCommand(intent, flags, startId)
+        } catch (e: IllegalStateException) {
+            // Android 12+ refuses a foreground start while the app is in the background, and Android 15
+            // once the daily dataSync allowance is used up. Downloads stay queued in the download index
+            // and continue the next time the service is started; the app itself must not crash for it.
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && e is ForegroundServiceStartNotAllowedException) {
+                Timber.w(e, "Download service could not enter the foreground")
+                stopSelf()
+                START_NOT_STICKY
+            } else {
+                throw e
+            }
+        }
     }
 
     override fun getDownloadManager() = downloadUtil.downloadManager
@@ -75,17 +104,44 @@ class ExoDownloadService :
             } else {
                 resources.getQuantityString(R.plurals.n_song, downloads.size, downloads.size)
             }
-        return Notification
-            .Builder(this, CHANNEL_ID)
-            .setSmallIcon(R.drawable.download)
-            .setContentTitle(getString(R.string.downloading))
-            .setContentText(contentText)
-            .setProgress(
-                100 * activeDownloads.size,
-                totalPercentage,
-                !hasKnownProgress && activeDownloads.isNotEmpty(),
-            ).setOngoing(true)
-            .setShowWhen(false)
+        val builder =
+            Notification
+                .Builder(this, CHANNEL_ID)
+                .setSmallIcon(R.drawable.download)
+                .setContentTitle(getString(R.string.downloading))
+                .setContentText(contentText)
+                .setProgress(
+                    100 * activeDownloads.size,
+                    totalPercentage,
+                    !hasKnownProgress && activeDownloads.isNotEmpty(),
+                ).setOngoing(true)
+                .setShowWhen(false)
+        val restoredStatus = restoredDownloads.status.value
+        if (restoredStatus != null && restoredDownloads.isDownloading()) {
+            builder
+                .setSubText(
+                    getString(
+                        R.string.restored_downloads_summary,
+                        restoredStatus.completedCount,
+                        restoredStatus.totalCount,
+                    ),
+                ).addAction(
+                    Notification.Action
+                        .Builder(
+                            Icon.createWithResource(this, R.drawable.pause),
+                            getString(R.string.restored_downloads_pause_action),
+                            RestoredDownloadsNotifications.pausePendingIntent(this),
+                        ).build(),
+                ).addAction(
+                    Notification.Action
+                        .Builder(
+                            Icon.createWithResource(this, R.drawable.block),
+                            getString(R.string.restored_downloads_skip_action),
+                            RestoredDownloadsNotifications.skipPendingIntent(this),
+                        ).build(),
+                )
+        }
+        return builder
             .addAction(
                 Notification.Action
                     .Builder(
@@ -132,5 +188,6 @@ class ExoDownloadService :
         const val NOTIFICATION_ID = 1
         const val JOB_ID = 1
         const val REMOVE_ALL_PENDING_DOWNLOADS = "REMOVE_ALL_PENDING_DOWNLOADS"
+        const val ACTION_RESUME_RESTORED_DOWNLOADS = "moe.rukamori.archivetune.action.RESUME_RESTORED_DOWNLOADS"
     }
 }

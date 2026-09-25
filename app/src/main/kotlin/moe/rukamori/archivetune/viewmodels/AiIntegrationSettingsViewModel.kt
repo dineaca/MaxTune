@@ -99,7 +99,13 @@ data class AiIntegrationSettingsUiModel(
     val editor: AiSettingsEditorUiModel,
     val modelPicker: AiModelPickerUiModel,
     val apiTestError: String? = null,
+    /** Providers already set up (key, model, endpoint where needed); marked in the provider list. */
+    val configuredProviders: Set<AiProvider> = emptySet(),
 ) {
+    /** Auto-switching has nothing to switch from while AI is turned off with "none (disabled)". */
+    val canAutoSwitch: Boolean
+        get() = provider != AiProvider.NONE
+
     /** Custom providers keep their model in [customModel]; every other provider uses [selectedModel]. */
     val activeModel: String
         get() = if (provider == AiProvider.CUSTOM) customModel else selectedModel
@@ -352,6 +358,8 @@ class AiIntegrationSettingsViewModel
         }
 
         fun setAutoSwitchOnError(enabled: Boolean) {
+            // Disabled in the UI while the provider is "none (disabled)"; guard the call as well.
+            if (enabled && currentModel()?.canAutoSwitch == false) return
             updateSetting { updateSettings.setAutoSwitchOnError(enabled) }
         }
 
@@ -469,6 +477,7 @@ private fun AiIntegrationSettingsData.toUiModel(
         isFetchingModels = transient.isFetchingModels,
         errorMessage = transient.errorMessage,
         apiTestError = transient.apiTestError,
+        configuredProviders = configuredProviders,
         editor = transient.editor,
         modelPicker =
             AiModelPickerUiModel(

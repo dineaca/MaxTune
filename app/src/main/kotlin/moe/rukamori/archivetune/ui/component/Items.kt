@@ -139,6 +139,8 @@ import moe.rukamori.archivetune.ui.utils.preferredThumbnailRatio
 import moe.rukamori.archivetune.ui.utils.resize
 import moe.rukamori.archivetune.ui.utils.thumbnailSourceRatio
 import moe.rukamori.archivetune.utils.joinByBullet
+import moe.rukamori.archivetune.utils.likedMusicAwareSubtitle
+import moe.rukamori.archivetune.utils.likedMusicAwareTitle
 import moe.rukamori.archivetune.utils.makeTimeString
 import moe.rukamori.archivetune.utils.rememberPreference
 import moe.rukamori.archivetune.utils.reportException
@@ -1383,10 +1385,11 @@ fun YouTubeListItem(
     },
 ) {
     val swipeEnabled by rememberPreference(SwipeToSongKey, defaultValue = true)
+    val likedSongsTitle = stringResource(R.string.liked_songs)
 
     val content: @Composable () -> Unit = {
         ListItem(
-            title = item.title,
+            title = if (item is PlaylistItem) likedMusicAwareTitle(item.id, item.title, likedSongsTitle) else item.title,
             subtitle =
                 when (item) {
                     is SongItem -> {
@@ -1406,7 +1409,7 @@ fun YouTubeListItem(
                     }
 
                     is PlaylistItem -> {
-                        joinByBullet(item.author?.name, item.songCountText)
+                        likedMusicAwareSubtitle(item.id, joinByBullet(item.author?.name, item.songCountText))
                     }
 
                     is PodcastItem -> item.author?.name
@@ -1486,11 +1489,12 @@ fun YouTubeGridItem(
 ) {
     val (cropThumbnailToSquare, _) = rememberPreference(CropThumbnailToSquareKey, false)
     val resolvedThumbnailRatio = thumbnailRatio ?: item.preferredThumbnailRatio(cropThumbnailToSquare)
+    val likedSongsTitle = stringResource(R.string.liked_songs)
 
     GridItem(
         title = {
             Text(
-                text = item.title,
+                text = if (item is PlaylistItem) likedMusicAwareTitle(item.id, item.title, likedSongsTitle) else item.title,
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
@@ -1505,7 +1509,7 @@ fun YouTubeGridItem(
                     is SongItem -> joinByBullet(item.artists.joinToString { it.name }, makeTimeString(item.duration?.times(1000L)))
                     is AlbumItem -> joinByBullet(item.artists?.joinToString { it.name }, item.year?.toString())
                     is ArtistItem -> null
-                    is PlaylistItem -> joinByBullet(item.author?.name, item.songCountText)
+                    is PlaylistItem -> likedMusicAwareSubtitle(item.id, joinByBullet(item.author?.name, item.songCountText))
                     is PodcastItem -> item.author?.name
                     is EpisodeItem -> joinByBullet(item.podcast?.name, item.dateText, item.durationText)
                 }

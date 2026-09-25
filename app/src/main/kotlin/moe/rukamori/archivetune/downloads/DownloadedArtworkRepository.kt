@@ -101,6 +101,10 @@ class DownloadedArtworkRepository
                             normalizeArtworkUrl(youtubeThumbnailAlias(mediaId))?.let(::add)
                         }
 
+                    // Nothing new to record: rewriting the whole index (and rebuilding the lookup map)
+                    // for every already-cached song made each call cost as much as the library is big.
+                    if (wasAlreadyCached && currentEntry?.sourceUrls?.toSet() == aliases) return@withLock true
+
                     if (!wasAlreadyCached) {
                         val downloaded =
                             downloadCandidates.any { sourceUrl ->
@@ -154,6 +158,12 @@ class DownloadedArtworkRepository
                     persistIndex(updatedEntries.values)
                 }
             }
+
+        /** Whether artwork for [mediaId] is already stored for offline use. Reads the index from disk on first use. */
+        fun isCached(mediaId: String): Boolean {
+            val entry = snapshot().entriesByMediaId[mediaId] ?: return false
+            return artworkDirectory().resolve(entry.fileName).isUsableArtworkFile()
+        }
 
         fun invalidateMemoryIndex() {
             synchronized(snapshotLock) {

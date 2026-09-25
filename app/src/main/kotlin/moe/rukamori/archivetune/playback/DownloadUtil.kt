@@ -210,7 +210,7 @@ class DownloadUtil
                 addListener(
                     object : DownloadManager.Listener {
                         override fun onInitialized(downloadManager: DownloadManager) {
-                            refreshActiveDownloadSnapshots()
+                            refreshActiveDownloadSnapshots(includeWaiting = true)
                             updateNextDownloadPreload(downloadManager)
                         }
 
@@ -272,7 +272,11 @@ class DownloadUtil
                 }
                 downloadedArtworkRepository.retainForDownloads(result.keys)
                 for (download in result.values) {
-                    if (download.state == Download.STATE_COMPLETED) {
+                    // Songs whose artwork is already stored need no database or network work; with a
+                    // large library that work repeated for every song on every start.
+                    if (download.state == Download.STATE_COMPLETED &&
+                        !downloadedArtworkRepository.isCached(download.request.id)
+                    ) {
                         scheduleDownloadedArtwork(download.request.id).join()
                     }
                 }
@@ -285,8 +289,16 @@ class DownloadUtil
             }
         }
 
-        private fun refreshActiveDownloadSnapshots() {
-            val activeDownloads = downloadManager.currentDownloads
+        /**
+         * Refreshes byte progress. At start-up every current download is seeded; afterwards only
+         * running downloads change between state callbacks, so a large paused or queued backlog is
+         * not copied into a new map, and pushed to every observer, once a second.
+         */
+        private fun refreshActiveDownloadSnapshots(includeWaiting: Boolean = false) {
+            val activeDownloads =
+                downloadManager.currentDownloads.filter { download ->
+                    includeWaiting || download.state == Download.STATE_DOWNLOADING
+                }
             if (activeDownloads.isEmpty()) return
             downloads.update { current ->
                 current.toMutableMap().apply {

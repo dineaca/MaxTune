@@ -54,6 +54,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
@@ -245,6 +246,18 @@ private fun AiIntegrationSettingsContent(
                     values = rememberSortedAiProviderOptions(),
                     valueText = { it.label() },
                     onValueSelected = onProviderSelected,
+                    // Providers already set up (API key and model, plus endpoint for custom) are
+                    // marked, so it is clear which ones can be switched to right away.
+                    valueTrailingContent = { provider, selected ->
+                        if (provider in model.configuredProviders) {
+                            Icon(
+                                painter = painterResource(R.drawable.check_circle),
+                                contentDescription = stringResource(R.string.ai_provider_configured),
+                                tint = if (selected) LocalContentColor.current else MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(24.dp),
+                            )
+                        }
+                    },
                 )
             }
 
@@ -395,8 +408,11 @@ private fun AiIntegrationSettingsContent(
                     title = { Text(stringResource(R.string.ai_auto_switch)) },
                     description = stringResource(R.string.ai_auto_switch_desc),
                     icon = { Icon(painterResource(R.drawable.sync), null) },
-                    checked = model.autoSwitchOnError,
+                    // With "none (disabled)" AI is off, so there is nothing to switch between: the
+                    // option is shown unchecked and cannot be turned on.
+                    checked = model.autoSwitchOnError && model.canAutoSwitch,
                     onCheckedChange = onAutoSwitchChanged,
+                    isEnabled = model.canAutoSwitch,
                 )
             }
         }

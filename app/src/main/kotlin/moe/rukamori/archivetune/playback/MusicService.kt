@@ -382,6 +382,7 @@ class MusicService :
             androidAutoFocusRecoveryJob?.cancel()
             handleAndroidAutoDisconnected()
         }
+        if (wasConnected != androidAutoProjectionConnected) refreshPlaybackButtonsForAndroidAuto()
     }
     private var wasPlayingBeforeAudioFocusLoss = false
     private var audioFocusLevel = AUDIO_FOCUS_BEHAVIOR_DEFAULT
@@ -510,6 +511,24 @@ class MusicService :
     private var radioQueueActive = false
     private var lastPublishedCustomLayout: List<CommandButton>? = null
     private var lastPublishedAutoCustomLayout: List<CommandButton>? = null
+
+    /**
+     * Button settings as last delivered by the DataStore observers in onCreate. updateNotification
+     * reads these instead of the shared PreferenceStore snapshot: that snapshot is refreshed by a
+     * separate collector of the same flow, so when an observer reacted to a settings change it could
+     * still hold the previous values, the rebuilt layout compared equal to the published one, and the
+     * change only reached the media notification on some later, unrelated update.
+     */
+    @Volatile private var playbackButtonsSettings: PlaybackButtonsSettings? = null
+
+    @Volatile private var autoLoadMoreSetting: Boolean? = null
+
+    private data class PlaybackButtonsSettings(
+        val playerOrder: String?,
+        val playerHidden: Set<String>,
+        val autoOrder: String?,
+        val autoHidden: Set<String>,
+    )
     private val persistentStateLock = Any()
     private val persistentSaveGeneration = AtomicLong(0L)
 
@@ -1360,16 +1379,14 @@ class MusicService :
             onAndroidAutoConnected = {
                 androidAutoBrowserConnected = true
                 handleAndroidAutoConnected()
+                refreshPlaybackButtonsForAndroidAuto()
             }
             onAndroidAutoDisconnected = ::handleAndroidAutoBrowserDisconnected
             onAutoControllerConnected = { session, controller ->
-                lastPublishedAutoCustomLayout
-                    ?.let { publishAutoCustomLayout(session, controller, it) }
-                    ?: run {
-                        // Nothing published yet: recompute and push both layouts.
-                        lastPublishedCustomLayout = null
-                        updateNotification()
-                    }
+                lastPublishedAutoCustomLayout?.let { publishAutoCustomLayout(session, controller, it) }
+                // The car reads the platform session's buttons, which follow the Android Auto
+                // settings only while it is connected: make sure they are the ones published.
+                refreshPlaybackButtonsForAndroidAuto()
             }
             onAutoQueueStarted = ::applyAutoQueueContext
         }
@@ -1583,22 +1600,26 @@ class MusicService :
 
         dataStore.data
             .map { preferences ->
-                listOf(
-                    preferences[AutoPlaybackButtonsOrderKey],
-                    preferences[AutoPlaybackButtonsHiddenKey] ?: emptySet<String>(),
-                    preferences[PlayerPlaybackButtonsOrderKey],
-                    preferences[PlayerPlaybackButtonsHiddenKey] ?: emptySet<String>(),
+                PlaybackButtonsSettings(
+                    playerOrder = preferences[PlayerPlaybackButtonsOrderKey],
+                    playerHidden = preferences[PlayerPlaybackButtonsHiddenKey] ?: emptySet(),
+                    autoOrder = preferences[AutoPlaybackButtonsOrderKey],
+                    autoHidden = preferences[AutoPlaybackButtonsHiddenKey] ?: emptySet(),
                 )
             }
             .distinctUntilChanged()
-            .collectLatest(scope) {
+            .collectLatest(scope) { settings ->
+                // Publish from the values this emission carries, so a change made in the Media
+                // playback buttons settings reaches the notification right away.
+                playbackButtonsSettings = settings
                 updateNotification()
             }
 
         dataStore.data
             .map { it[AutoLoadMoreKey] ?: true }
             .distinctUntilChanged()
-            .collectLatest(scope) {
+            .collectLatest(scope) { enabled ->
+                autoLoadMoreSetting = enabled
                 updateNotification()
             }
 
@@ -3651,6 +3672,7 @@ class MusicService :
         androidAutoBrowserConnected = false
         androidAutoFocusRecoveryJob?.cancel()
         if (!androidAutoProjectionConnected) handleAndroidAutoDisconnected()
+        refreshPlaybackButtonsForAndroidAuto()
     }
 
     private fun ensureAudioFocusForActivePlayback(): Boolean {
@@ -4421,7 +4443,13 @@ class MusicService :
                         CommandButton
                             .Builder()
                             .setDisplayName(getString(R.string.similar_content))
-                            .setIconResId(if (dataStore.get(AutoLoadMoreKey, true)) R.drawable.all_inclusive_on else R.drawable.all_inclusive)
+                            .setIconResId(
+                                if (autoLoadMoreSetting ?: dataStore.get(AutoLoadMoreKey, true)) {
+                                    R.drawable.all_inclusive_on
+                                } else {
+                                    R.drawable.all_inclusive
+                                },
+                            )
                             .setSessionCommand(CommandToggleInfiniteQueue)
                             .build()
                 }
@@ -4436,21 +4464,39 @@ class MusicService :
 
             // The session-wide layout drives the media (and lock screen) notification; Android Auto
             // controllers get their own layout from the Android Auto playback-buttons settings.
+            // The observed settings are authoritative once delivered; before that (early in onCreate)
+            // the shared preference snapshot is the best available source.
+            val buttonsSettings =
+                playbackButtonsSettings ?: PlaybackButtonsSettings(
+                    playerOrder = dataStore.get(PlayerPlaybackButtonsOrderKey),
+                    playerHidden = dataStore.get(PlayerPlaybackButtonsHiddenKey, emptySet()),
+                    autoOrder = dataStore.get(AutoPlaybackButtonsOrderKey),
+                    autoHidden = dataStore.get(AutoPlaybackButtonsHiddenKey, emptySet()),
+                )
             val customLayout =
                 buttonsFor(
-                    orderStr = dataStore.get(PlayerPlaybackButtonsOrderKey),
-                    hidden = dataStore.get(PlayerPlaybackButtonsHiddenKey, emptySet()),
+                    orderStr = buttonsSettings.playerOrder,
+                    hidden = buttonsSettings.playerHidden,
                 )
             val autoLayout =
                 buttonsFor(
-                    orderStr = dataStore.get(AutoPlaybackButtonsOrderKey),
-                    hidden = dataStore.get(AutoPlaybackButtonsHiddenKey, emptySet()),
+                    orderStr = buttonsSettings.autoOrder,
+                    hidden = buttonsSettings.autoHidden,
                 )
-            if (customLayout == lastPublishedCustomLayout && autoLayout == lastPublishedAutoCustomLayout) return
-            lastPublishedCustomLayout = customLayout
+            // Android Auto reads its buttons from the platform media session, the same session the
+            // system media controls read. Media3 only applies per-controller layouts to Media3
+            // controllers; for Android Auto's legacy controller setCustomLayout/
+            // setMediaButtonPreferences(controller, ...) are no-ops, so the car kept showing the
+            // phone's Media playback buttons. While the car is connected it is the main playback UI
+            // (Media3 makes the same assumption for its slot workaround), so the session-wide layout
+            // switches to the Android Auto buttons, and back to the phone's when the car disconnects.
+            val sessionLayout = if (isAndroidAutoConnected()) autoLayout else customLayout
+            if (sessionLayout == lastPublishedCustomLayout && autoLayout == lastPublishedAutoCustomLayout) return
+            lastPublishedCustomLayout = sessionLayout
             lastPublishedAutoCustomLayout = autoLayout
-            mediaSession.setCustomLayout(customLayout)
-            mediaSession.setMediaButtonPreferences(customLayout)
+            mediaSession.setCustomLayout(sessionLayout)
+            mediaSession.setMediaButtonPreferences(sessionLayout)
+            // Android Auto controllers speaking the Media3 protocol do honour a per-controller layout.
             mediaSession.connectedControllers
                 .filter { MediaLibrarySessionCallback.isAndroidAutoPackage(it.packageName) }
                 .forEach { controller -> publishAutoCustomLayout(mediaSession, controller, autoLayout) }
@@ -4466,6 +4512,15 @@ class MusicService :
     ) {
         session.setCustomLayout(controller, layout)
         session.setMediaButtonPreferences(controller, layout)
+    }
+
+    /** Whether Android Auto is showing this app: the phone is projecting, or the car browses it. */
+    private fun isAndroidAutoConnected(): Boolean = androidAutoProjectionConnected || androidAutoBrowserConnected
+
+    /** Re-publishes the playback buttons after Android Auto connected or disconnected. */
+    private fun refreshPlaybackButtonsForAndroidAuto() {
+        if (!::mediaSession.isInitialized) return
+        updateNotification()
     }
 
     private fun isPlaybackButtonApplicable(button: AutoPlaybackButton): Boolean =

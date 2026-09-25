@@ -7,6 +7,8 @@
 
 package moe.rukamori.archivetune.ui.screens.library
 
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
@@ -88,6 +90,36 @@ import moe.rukamori.archivetune.utils.rememberPreference
 
 internal val LibraryHeaderContentPadding = 64.dp
 internal val LibraryPullToRefreshIndicatorOffset = 0.dp
+
+/**
+ * Label of a Library tab chip. Shared with the "Customize tab content" editor so both screens name
+ * each tab the same way.
+ */
+@StringRes
+fun libraryFilterTitleRes(filter: LibraryFilter): Int =
+    when (filter) {
+        LibraryFilter.LIBRARY -> R.string.filter_library
+        LibraryFilter.PLAYLISTS -> R.string.playlists
+        LibraryFilter.SPOTIFY -> R.string.spotify_playlists
+        LibraryFilter.SONGS -> R.string.songs
+        LibraryFilter.ARTISTS -> R.string.artists
+        LibraryFilter.ALBUMS -> R.string.albums
+    }
+
+/**
+ * Icon of a Library tab chip. Shared with the "Customize tab content" editor so both screens show
+ * each tab with the same icon.
+ */
+@DrawableRes
+fun libraryFilterIconRes(filter: LibraryFilter): Int =
+    when (filter) {
+        LibraryFilter.LIBRARY -> R.drawable.graphic_eq
+        LibraryFilter.PLAYLISTS -> R.drawable.queue_music
+        LibraryFilter.SPOTIFY -> R.drawable.spotify_icon
+        LibraryFilter.SONGS -> R.drawable.music_note
+        LibraryFilter.ARTISTS -> R.drawable.person
+        LibraryFilter.ALBUMS -> R.drawable.album
+    }
 
 @Composable
 fun LibraryScreen(navController: NavController) {
@@ -330,27 +362,9 @@ fun LibraryScreen(navController: NavController) {
                         contentType = { "library_filter_chip" },
                     ) { filter ->
                         val page = libraryFilters.indexOf(filter)
-                        val label =
-                            when (filter) {
-                                LibraryFilter.LIBRARY -> stringResource(R.string.filter_library)
-                                LibraryFilter.PLAYLISTS -> stringResource(R.string.playlists)
-                                LibraryFilter.SPOTIFY -> stringResource(R.string.spotify_playlists)
-                                LibraryFilter.SONGS -> stringResource(R.string.songs)
-                                LibraryFilter.ARTISTS -> stringResource(R.string.artists)
-                                LibraryFilter.ALBUMS -> stringResource(R.string.albums)
-                            }
-                        val iconRes =
-                            when (filter) {
-                                LibraryFilter.LIBRARY -> R.drawable.graphic_eq
-                                LibraryFilter.PLAYLISTS -> R.drawable.queue_music
-                                LibraryFilter.SPOTIFY -> R.drawable.spotify_icon
-                                LibraryFilter.SONGS -> R.drawable.music_note
-                                LibraryFilter.ARTISTS -> R.drawable.person
-                                LibraryFilter.ALBUMS -> R.drawable.album
-                            }
                         ExpressiveTabChip(
-                            label = label,
-                            iconRes = iconRes,
+                            label = stringResource(libraryFilterTitleRes(filter)),
+                            iconRes = libraryFilterIconRes(filter),
                             selected = currentFilter == filter,
                             onClick = {
                                 coroutineScope.launch {

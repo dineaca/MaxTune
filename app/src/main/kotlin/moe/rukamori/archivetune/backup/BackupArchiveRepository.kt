@@ -10,6 +10,9 @@ package moe.rukamori.archivetune.backup
 import android.content.Context
 import android.net.Uri
 import androidx.datastore.preferences.core.Preferences
+import androidx.media3.database.DatabaseProvider
+import androidx.media3.exoplayer.offline.DefaultDownloadIndex
+import androidx.media3.exoplayer.offline.Download
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
@@ -18,10 +21,13 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import moe.rukamori.archivetune.db.InternalDatabase
 import moe.rukamori.archivetune.db.MusicDatabase
+import moe.rukamori.archivetune.downloads.RestoredDownloadsRepository
 import moe.rukamori.archivetune.errorlog.ErrorLogArchiveRepository
 import moe.rukamori.archivetune.extensions.zipOutputStream
 import moe.rukamori.archivetune.utils.dataStore
+import moe.rukamori.archivetune.utils.reportException
 import java.io.FileInputStream
+import java.io.IOException
 import java.io.OutputStream
 import java.util.zip.ZipEntry
 import javax.inject.Inject
@@ -48,6 +54,7 @@ class BackupArchiveRepository
         @ApplicationContext private val context: Context,
         private val database: MusicDatabase,
         private val operationCoordinator: BackupOperationCoordinator,
+        private val downloadDatabaseProvider: DatabaseProvider,
     ) {
         suspend fun createBackup(
             uri: Uri,
@@ -60,6 +67,7 @@ class BackupArchiveRepository
                 val includeSettings = BackupArchiveCategory.SETTINGS in categories
                 val includeAccount = BackupArchiveCategory.ACCOUNT in categories
                 val includeLibrary = BackupArchiveCategory.LIBRARY in categories
+                val includeDownloads = BackupArchiveCategory.DOWNLOADS in categories
                 val settingsExcludedKeys = if (includeAccount) emptySet() else ACCOUNT_PREFERENCE_KEYS
                 val dbFile = context.getDatabasePath(InternalDatabase.DB_NAME)
                 val dbFiles =
@@ -72,7 +80,11 @@ class BackupArchiveRepository
                         emptyList()
                     }
 
-                val totalUnits = (if (includeSettings) 1 else 0) + (if (includeLibrary) 1 else 0) + dbFiles.size
+                val totalUnits =
+                    (if (includeSettings) 1 else 0) +
+                        (if (includeDownloads) 1 else 0) +
+                        (if (includeLibrary) 1 else 0) +
+                        dbFiles.size
                 val unitSpan = 100f / totalUnits.coerceAtLeast(1)
                 var completedUnits = 0
                 var lastProgress: BackupArchiveProgress? = null
@@ -108,6 +120,30 @@ class BackupArchiveRepository
                         zipStream.putNextEntry(ZipEntry(SETTINGS_XML_FILENAME))
                         writeSettingsToXml(zipStream, settingsExcludedKeys)
                         zipStream.closeEntry()
+                        completedUnits++
+                    }
+
+                    if (includeDownloads) {
+                        // Records which songs are downloaded, so a restore offers to download exactly those.
+                        emit(
+                            BackupArchiveStep.COPY_DATABASE_FILE,
+                            RestoredDownloadsRepository.DOWNLOADED_SONGS_BACKUP_ENTRY,
+                            indeterminate = true,
+                        )
+                        // Without the list a restore falls back to its older guess, so a failed read only
+                        // leaves the entry out instead of failing the whole backup.
+                        val downloadedSongs =
+                            try {
+                                completedDownloads()
+                            } catch (e: IOException) {
+                                reportException(e)
+                                null
+                            }
+                        if (downloadedSongs != null) {
+                            zipStream.putNextEntry(ZipEntry(RestoredDownloadsRepository.DOWNLOADED_SONGS_BACKUP_ENTRY))
+                            RestoredDownloadsRepository.writeManifest(zipStream, downloadedSongs)
+                            zipStream.closeEntry()
+                        }
                         completedUnits++
                     }
 
@@ -152,6 +188,22 @@ class BackupArchiveRepository
                 }
             }
         }
+
+        /** The songs whose download is complete, read straight from the download index. */
+        private fun completedDownloads(): List<RestoredDownloadsRepository.RestoredSong> =
+            buildList {
+                DefaultDownloadIndex(downloadDatabaseProvider).getDownloads(Download.STATE_COMPLETED).use { cursor ->
+                    while (cursor.moveToNext()) {
+                        val request = cursor.download.request
+                        add(
+                            RestoredDownloadsRepository.RestoredSong(
+                                id = request.id,
+                                title = request.data.toString(Charsets.UTF_8),
+                            ),
+                        )
+                    }
+                }
+            }
 
         private suspend fun writeSettingsToXml(
             outputStream: OutputStream,

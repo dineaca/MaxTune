@@ -238,6 +238,8 @@
     <string name="liked">Liked</string>
     <string name="offline">Downloaded</string>
     <string name="my_top">My Top</string>
+    <string name="library_section_shortcuts">Shortcuts</string>
+    <string name="library_sections_reorder_hint">Most played always comes first and the shortcuts second. Shortcuts can be reordered only among themselves; the sections below them among themselves. Use the switch to show or hide an entry.</string>
     <string name="cached_playlist">Cached songs</string>
     <string name="sync_playlist">Sync playlist</string>
     <string name="playlist_sync_progress_step">%1$d/%2$d Songs</string>
@@ -694,7 +696,8 @@
     <string name="ai_provider_desc">Choose the AI service.</string>
     <string name="ai_provider_openai">OpenAI</string>
     <string name="ai_provider_gemini">Google</string>
-    <string name="ai_provider_none">none</string>
+    <string name="ai_provider_none">none (disabled)</string>
+    <string name="ai_provider_configured">Configured</string>
     <string name="ai_provider_custom">custom</string>
     <string name="ai_provider_openrouter">OpenRouter</string>
     <string name="ai_provider_huggingface">Hugging Face</string>
@@ -857,4 +860,25 @@
     <string name="settings_search_empty_hint">Search for a setting by its name or description</string>
     <string name="settings_search_no_results">No settings match “%1$s”</string>
     <string name="settings_search_breadcrumb">%1$s › %2$s</string>
+    <string name="restored_downloads_title">Songs from restored backup</string>
+    <string name="restored_downloads_resume_action">Resume</string>
+    <string name="restored_downloads_pause_action">Pause</string>
+    <string name="restored_downloads_skip_action">Skip</string>
+    <plurals name="restored_downloads_skipped">
+        <item quantity="one">Skipped — 1 song not downloaded</item>
+        <item quantity="other">Skipped — %d songs not downloaded</item>
+    </plurals>
+    <string name="restored_downloads_summary">%1$d of %2$d downloaded</string>
+    <plurals name="restored_downloads_paused">
+        <item quantity="one">Paused — 1 song waiting</item>
+        <item quantity="other">Paused — %d songs waiting</item>
+    </plurals>
+    <plurals name="restored_downloads_active">
+        <item quantity="one">Downloading — 1 song left</item>
+        <item quantity="other">Downloading — %d songs left</item>
+    </plurals>
+    <plurals name="restored_downloads_failed">
+        <item quantity="one">1 download failed and is retried on resume</item>
+        <item quantity="other">%d downloads failed and are retried on resume</item>
+    </plurals>
 </resources>

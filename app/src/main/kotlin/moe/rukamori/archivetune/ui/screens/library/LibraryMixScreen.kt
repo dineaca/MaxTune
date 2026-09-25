@@ -7,6 +7,8 @@
 
 package moe.rukamori.archivetune.ui.screens.library
 
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -93,9 +95,17 @@ import moe.rukamori.archivetune.constants.AlbumSortType
 import moe.rukamori.archivetune.constants.GridThumbnailCornerRadius
 import moe.rukamori.archivetune.constants.LibraryFilter
 import moe.rukamori.archivetune.constants.LibraryChipHiddenKey
+import moe.rukamori.archivetune.constants.LibraryMixSection
+import moe.rukamori.archivetune.constants.LibraryMixSectionHiddenKey
+import moe.rukamori.archivetune.constants.LibraryMixSectionOrderKey
+import moe.rukamori.archivetune.constants.LibraryShortcut
+import moe.rukamori.archivetune.constants.LibraryShortcutHiddenKey
+import moe.rukamori.archivetune.constants.LibraryShortcutOrderKey
 import moe.rukamori.archivetune.constants.LikedMoreSongsKey
 import moe.rukamori.archivetune.constants.ShowSpotifyPlaylistsKey
 import moe.rukamori.archivetune.constants.SongSortType
+import moe.rukamori.archivetune.constants.toLibraryMixSectionOrder
+import moe.rukamori.archivetune.constants.toLibraryShortcutOrder
 import moe.rukamori.archivetune.extensions.toMediaItem
 import moe.rukamori.archivetune.playback.queues.ListQueue
 import moe.rukamori.archivetune.spotify.SpotifyLibraryViewModel
@@ -119,6 +129,60 @@ import moe.rukamori.archivetune.viewmodels.LibraryTopMixUiModel
 import moe.rukamori.archivetune.viewmodels.LibraryTopMixesUiState
 import moe.rukamori.archivetune.viewmodels.MostPlayedAlbumUiModel
 import moe.rukamori.archivetune.viewmodels.MostPlayedAlbumUiState
+
+/**
+ * Title of a Library page section. Shared with the "Customize tab content" editor so the settings
+ * list names each section the way the page does.
+ */
+@StringRes
+fun libraryMixSectionTitleRes(section: LibraryMixSection): Int =
+    when (section) {
+        LibraryMixSection.MOST_PLAYED -> R.string.most_played_sort
+        LibraryMixSection.SHORTCUTS -> R.string.library_section_shortcuts
+        LibraryMixSection.RECENTLY_PLAYED -> R.string.recently_played
+        LibraryMixSection.YOUR_PLAYLISTS -> R.string.your_playlists
+        LibraryMixSection.SONGS -> R.string.songs
+        LibraryMixSection.ARTISTS -> R.string.artists
+        LibraryMixSection.ALBUMS -> R.string.albums
+    }
+
+@DrawableRes
+fun libraryMixSectionIconRes(section: LibraryMixSection): Int =
+    when (section) {
+        LibraryMixSection.MOST_PLAYED -> R.drawable.star
+        LibraryMixSection.SHORTCUTS -> R.drawable.grid_view
+        LibraryMixSection.RECENTLY_PLAYED -> R.drawable.history
+        LibraryMixSection.YOUR_PLAYLISTS -> R.drawable.queue_music
+        LibraryMixSection.SONGS -> R.drawable.music_note
+        LibraryMixSection.ARTISTS -> R.drawable.person
+        LibraryMixSection.ALBUMS -> R.drawable.album
+    }
+
+/**
+ * Title of a shortcut card. [LibraryShortcut.MY_TOP] resolves to the bare "My Top" label; callers
+ * append the configured size, as the card does ("My Top 50").
+ */
+@StringRes
+fun libraryShortcutTitleRes(shortcut: LibraryShortcut): Int =
+    when (shortcut) {
+        LibraryShortcut.LIKED -> R.string.liked_songs
+        LibraryShortcut.DOWNLOADED -> R.string.downloaded_songs
+        LibraryShortcut.CACHED -> R.string.cached_songs
+        LibraryShortcut.LOCAL -> R.string.local_songs
+        LibraryShortcut.MY_TOP -> R.string.my_top
+        LibraryShortcut.LIKED_MORE -> R.string.liked_more_songs
+    }
+
+@DrawableRes
+fun libraryShortcutIconRes(shortcut: LibraryShortcut): Int =
+    when (shortcut) {
+        LibraryShortcut.LIKED -> R.drawable.favorite
+        LibraryShortcut.DOWNLOADED -> R.drawable.offline
+        LibraryShortcut.CACHED -> R.drawable.cached
+        LibraryShortcut.LOCAL -> R.drawable.snippet_folder
+        LibraryShortcut.MY_TOP -> R.drawable.trending_up
+        LibraryShortcut.LIKED_MORE -> R.drawable.favorite_add
+    }
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -180,9 +244,32 @@ fun LibraryMixScreen(
     val spotifyPlaylists by spotifyLibraryViewModel.playlists.collectAsStateWithLifecycle()
     val (showSpotifyPlaylists) = rememberPreference(ShowSpotifyPlaylistsKey, false)
     val (hiddenLibraryContent) = rememberPreference(LibraryChipHiddenKey, emptySet<String>())
-    val showSongs = LibraryFilter.SONGS.name !in hiddenLibraryContent
-    val showPlaylists = LibraryFilter.PLAYLISTS.name !in hiddenLibraryContent
-    val playlistTarget = if (showPlaylists) LibraryFilter.PLAYLISTS else LibraryFilter.SPOTIFY
+    // "Your playlists" opens the Playlists tab, or the Spotify one when Playlists is hidden.
+    val playlistTarget =
+        if (LibraryFilter.PLAYLISTS.name !in hiddenLibraryContent) LibraryFilter.PLAYLISTS else LibraryFilter.SPOTIFY
+
+    // Which sections this page shows, and in what order, is configured under Settings > Appearance >
+    // Customize tab content > Library tab > Library.
+    val (sectionOrderPreference) = rememberPreference(LibraryMixSectionOrderKey, "")
+    val (hiddenSections) = rememberPreference(LibraryMixSectionHiddenKey, emptySet<String>())
+    val (shortcutOrderPreference) = rememberPreference(LibraryShortcutOrderKey, "")
+    val (hiddenShortcuts) = rememberPreference(LibraryShortcutHiddenKey, emptySet<String>())
+    val visibleSections =
+        remember(sectionOrderPreference, hiddenSections) {
+            sectionOrderPreference
+                .toLibraryMixSectionOrder()
+                // The shortcuts section has no switch of its own: it is hidden by hiding its cards.
+                .filter { section -> section == LibraryMixSection.SHORTCUTS || section.name !in hiddenSections }
+        }
+    val visibleShortcuts =
+        remember(shortcutOrderPreference, hiddenShortcuts, likedMoreSongsEnabled) {
+            shortcutOrderPreference
+                .toLibraryShortcutOrder()
+                .filter { shortcut ->
+                    shortcut.name !in hiddenShortcuts &&
+                        (shortcut != LibraryShortcut.LIKED_MORE || likedMoreSongsEnabled)
+                }
+        }
 
     val filteredPlaylistIds by database
         .playlistIdsByTags(
@@ -190,12 +277,12 @@ fun LibraryMixScreen(
         ).collectAsState(initial = emptyList())
 
     val visiblePlaylists =
-        remember(playlists, selectedTagIds, filteredPlaylistIds, showPlaylists) {
+        remember(playlists, selectedTagIds, filteredPlaylistIds) {
             playlists.filter { playlist ->
                 val name = playlist.playlist.name
                 val matchesName = !name.contains("episode", ignoreCase = true)
                 val matchesTags = selectedTagIds.isEmpty() || playlist.id in filteredPlaylistIds
-                showPlaylists && matchesName && matchesTags
+                matchesName && matchesTags
             }
         }
     val visibleSpotifyPlaylists =
@@ -236,360 +323,363 @@ fun LibraryMixScreen(
                     ),
                 modifier = Modifier.fillMaxSize(),
             ) {
-                if (LibraryFilter.ALBUMS.name !in hiddenLibraryContent) item(key = "most_played_album_spotlight", contentType = "spotlight") {
-                    val state = mostPlayedAlbumUiState
-                    if (state is MostPlayedAlbumUiState.Success) {
-                        val album = state.album
-                        val playAlbum =
-                            remember(album.tracks, playerConnection) {
-                                {
-                                    playerConnection.playQueue(
-                                        ListQueue(items = album.tracks.map { it.toMediaItem() }),
-                                    )
-                                }
-                            }
-                        val shuffleAlbum =
-                            remember(album.tracks, playerConnection) {
-                                {
-                                    playerConnection.playQueue(
-                                        ListQueue(items = album.tracks.shuffled().map { it.toMediaItem() }),
-                                    )
-                                }
-                            }
+                for (section in visibleSections) {
+                    when (section) {
+                        LibraryMixSection.MOST_PLAYED -> item(key = "most_played_album_spotlight", contentType = "spotlight") {
+                            val state = mostPlayedAlbumUiState
+                            if (state is MostPlayedAlbumUiState.Success) {
+                                val album = state.album
+                                val playAlbum =
+                                    remember(album.tracks, playerConnection) {
+                                        {
+                                            playerConnection.playQueue(
+                                                ListQueue(items = album.tracks.map { it.toMediaItem() }),
+                                            )
+                                        }
+                                    }
+                                val shuffleAlbum =
+                                    remember(album.tracks, playerConnection) {
+                                        {
+                                            playerConnection.playQueue(
+                                                ListQueue(items = album.tracks.shuffled().map { it.toMediaItem() }),
+                                            )
+                                        }
+                                    }
 
-                        MostPlayedAlbumSpotlightCard(
-                            album = album,
-                            onOpenAlbum = { navController.navigate("album/${album.id}") },
-                            onPlayAll = playAlbum,
-                            onShuffle = shuffleAlbum,
-                        )
-                    }
-                }
-
-                // 2. Shortcuts Grid
-                if (showSongs) item(key = "shortcuts_grid", contentType = "shortcuts_grid") {
-                    Column(
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 24.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(12.dp),
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            // Liked Songs
-                            ShortcutCard(
-                                title = stringResource(R.string.liked_songs),
-                                countText = "$likedSongsCount ${stringResource(R.string.tracks_label)}",
-                                iconRes = R.drawable.favorite,
-                                containerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.6f),
-                                iconColor = MaterialTheme.colorScheme.error,
-                                modifier = Modifier.weight(1f),
-                                onClick = { navController.navigate("auto_playlist/liked") },
-                            )
-
-                            // Downloaded songs
-                            ShortcutCard(
-                                title = stringResource(R.string.downloaded_songs),
-                                countText = "$downloadedSongsCount ${stringResource(R.string.tracks_label)}",
-                                iconRes = R.drawable.offline,
-                                containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f),
-                                iconColor = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.weight(1f),
-                                onClick = { navController.navigate("auto_playlist/downloaded") },
-                            )
-                        }
-
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(12.dp),
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            // Cached songs
-                            ShortcutCard(
-                                title = stringResource(R.string.cached_songs),
-                                countText = "${cachedSongs.size} ${stringResource(R.string.tracks_label)}",
-                                iconRes = R.drawable.cached,
-                                containerColor = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.6f),
-                                iconColor = MaterialTheme.colorScheme.tertiary,
-                                modifier = Modifier.weight(1f),
-                                onClick = { navController.navigate("cache_playlist/cached") },
-                            )
-
-                            // Local songs
-                            ShortcutCard(
-                                title = stringResource(R.string.local_songs),
-                                countText = "$localSongsCount ${stringResource(R.string.tracks_label)}",
-                                iconRes = R.drawable.snippet_folder,
-                                containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f),
-                                iconColor = MaterialTheme.colorScheme.secondary,
-                                modifier = Modifier.weight(1f),
-                                onClick = { navController.navigate("auto_playlist/local") },
-                            )
-                        }
-
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(12.dp),
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            ShortcutCard(
-                                title = topPlaylistTitle,
-                                countText = "${topPlaylistSongs.size} ${stringResource(R.string.tracks_label)}",
-                                iconRes = R.drawable.trending_up,
-                                containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f),
-                                iconColor = MaterialTheme.colorScheme.secondary,
-                                modifier = Modifier.weight(1f),
-                                onClick = { navController.navigate("top_playlist/$topSize") },
-                            )
-
-                            if (likedMoreSongsEnabled) {
-                                ShortcutCard(
-                                    title = stringResource(R.string.liked_more_songs),
-                                    countText = "$likedMoreSongsCount ${stringResource(R.string.tracks_label)}",
-                                    iconRes = R.drawable.favorite_add,
-                                    containerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.6f),
-                                    iconColor = MaterialTheme.colorScheme.error,
-                                    modifier = Modifier.weight(1f),
-                                    onClick = { navController.navigate("auto_playlist/liked_more") },
+                                MostPlayedAlbumSpotlightCard(
+                                    album = album,
+                                    onOpenAlbum = { navController.navigate("album/${album.id}") },
+                                    onPlayAll = playAlbum,
+                                    onShuffle = shuffleAlbum,
                                 )
-                            } else {
-                                Spacer(modifier = Modifier.weight(1f))
                             }
                         }
-                    }
-                }
 
-                if (supportArchiveTuneAvailable) {
-                    item(key = "support_archive_tune", contentType = "support_ad") {
-                        SupportArchiveTuneSection(
-                            onMessage = showMessage,
-                            modifier = Modifier.padding(horizontal = 24.dp),
-                        )
-                    }
-                }
+                        LibraryMixSection.SHORTCUTS -> {
+                            if (visibleShortcuts.isNotEmpty()) item(key = "shortcuts_grid", contentType = "shortcuts_grid") {
+                                val tracksLabel = stringResource(R.string.tracks_label)
+                                Column(
+                                    modifier =
+                                        Modifier
+                                            .fillMaxWidth()
+                                            .padding(horizontal = 24.dp),
+                                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                                ) {
+                                    // Two cards per row, in the configured order; an odd last card keeps its
+                                    // half width.
+                                    visibleShortcuts.chunked(2).forEach { rowShortcuts ->
+                                        Row(
+                                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                            modifier = Modifier.fillMaxWidth(),
+                                        ) {
+                                            rowShortcuts.forEach { shortcut ->
+                                                when (shortcut) {
+                                                    LibraryShortcut.LIKED ->
+                                                        ShortcutCard(
+                                                            title = stringResource(R.string.liked_songs),
+                                                            countText = "$likedSongsCount $tracksLabel",
+                                                            iconRes = libraryShortcutIconRes(shortcut),
+                                                            containerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.6f),
+                                                            iconColor = MaterialTheme.colorScheme.error,
+                                                            modifier = Modifier.weight(1f),
+                                                            onClick = { navController.navigate("auto_playlist/liked") },
+                                                        )
 
-                // 3. Recently Played Horizontal Row
-                if (showSongs && recentSongs.isNotEmpty()) {
-                    item(key = "recently_played") {
-                        Column(modifier = Modifier.fillMaxWidth()) {
-                            HomeSectionHeader(
-                                title = stringResource(R.string.recently_played),
-                                onClick = { navController.navigate("auto_playlist/recent") },
-                            )
-                            LazyRow(
-                                contentPadding = PaddingValues(horizontal = 4.dp),
-                                modifier = Modifier.fillMaxWidth(),
-                            ) {
-                                items(
-                                    items = recentSongs,
-                                    key = { it.id },
-                                ) { song ->
-                                    SongGridItem(
-                                        song = song,
-                                        isActive = song.id == mediaMetadata?.id,
-                                        isPlaying = isPlaying,
-                                        modifier =
-                                            Modifier
-                                                .combinedClickable(
-                                                    onClick = {
-                                                        playerConnection.playQueue(ListQueue(items = listOf(song.toMediaItem())))
-                                                    },
-                                                    onLongClick = {
-                                                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                                        menuState.show {
-                                                            SongMenu(
-                                                                originalSong = song,
-                                                                navController = navController,
-                                                                onDismiss = menuState::dismiss,
-                                                            )
-                                                        }
-                                                    },
-                                                ),
+                                                    LibraryShortcut.DOWNLOADED ->
+                                                        ShortcutCard(
+                                                            title = stringResource(R.string.downloaded_songs),
+                                                            countText = "$downloadedSongsCount $tracksLabel",
+                                                            iconRes = libraryShortcutIconRes(shortcut),
+                                                            containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f),
+                                                            iconColor = MaterialTheme.colorScheme.primary,
+                                                            modifier = Modifier.weight(1f),
+                                                            onClick = { navController.navigate("auto_playlist/downloaded") },
+                                                        )
+
+                                                    LibraryShortcut.CACHED ->
+                                                        ShortcutCard(
+                                                            title = stringResource(R.string.cached_songs),
+                                                            countText = "${cachedSongs.size} $tracksLabel",
+                                                            iconRes = libraryShortcutIconRes(shortcut),
+                                                            containerColor = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.6f),
+                                                            iconColor = MaterialTheme.colorScheme.tertiary,
+                                                            modifier = Modifier.weight(1f),
+                                                            onClick = { navController.navigate("cache_playlist/cached") },
+                                                        )
+
+                                                    LibraryShortcut.LOCAL ->
+                                                        ShortcutCard(
+                                                            title = stringResource(R.string.local_songs),
+                                                            countText = "$localSongsCount $tracksLabel",
+                                                            iconRes = libraryShortcutIconRes(shortcut),
+                                                            containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f),
+                                                            iconColor = MaterialTheme.colorScheme.secondary,
+                                                            modifier = Modifier.weight(1f),
+                                                            onClick = { navController.navigate("auto_playlist/local") },
+                                                        )
+
+                                                    LibraryShortcut.MY_TOP ->
+                                                        ShortcutCard(
+                                                            title = topPlaylistTitle,
+                                                            countText = "${topPlaylistSongs.size} $tracksLabel",
+                                                            iconRes = libraryShortcutIconRes(shortcut),
+                                                            containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f),
+                                                            iconColor = MaterialTheme.colorScheme.secondary,
+                                                            modifier = Modifier.weight(1f),
+                                                            onClick = { navController.navigate("top_playlist/$topSize") },
+                                                        )
+
+                                                    LibraryShortcut.LIKED_MORE ->
+                                                        ShortcutCard(
+                                                            title = stringResource(R.string.liked_more_songs),
+                                                            countText = "$likedMoreSongsCount $tracksLabel",
+                                                            iconRes = libraryShortcutIconRes(shortcut),
+                                                            containerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.6f),
+                                                            iconColor = MaterialTheme.colorScheme.error,
+                                                            modifier = Modifier.weight(1f),
+                                                            onClick = { navController.navigate("auto_playlist/liked_more") },
+                                                        )
+                                                }
+                                            }
+                                            if (rowShortcuts.size < 2) {
+                                                Spacer(modifier = Modifier.weight(1f))
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+                            if (supportArchiveTuneAvailable) {
+                                item(key = "support_archive_tune", contentType = "support_ad") {
+                                    SupportArchiveTuneSection(
+                                        onMessage = showMessage,
+                                        modifier = Modifier.padding(horizontal = 24.dp),
                                     )
                                 }
                             }
                         }
-                    }
-                }
 
-                // "Top mixes for you" moved to the Home screen as its default first shelf; it is no
-                // longer shown here on the Library tab.
-
-                val playlistTagFilterContent = filterContent
-                if (showPlaylists && playlistTagFilterContent != null) {
-                    item(key = "playlist_tag_filters") {
-                        playlistTagFilterContent()
-                    }
-                }
-
-                // Playlists Row
-                if (visiblePlaylists.isNotEmpty() || visibleSpotifyPlaylists.isNotEmpty()) {
-                    item(key = "your_playlists") {
-                        Column(modifier = Modifier.fillMaxWidth()) {
-                            HomeSectionHeader(
-                                title = stringResource(R.string.your_playlists),
-                                onClick = { onTabSelected(playlistTarget) },
-                            )
-
-                            LazyRow(
-                                contentPadding = PaddingValues(horizontal = 4.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier.fillMaxWidth(),
-                            ) {
-                                items(
-                                    items = visiblePlaylists.take(8),
-                                    key = { playlist -> "playlist_${playlist.id}" },
-                                    contentType = { "library_playlist" },
-                                ) { playlist ->
-                                    PlaylistGridItem(
-                                        playlist = playlist,
-                                        modifier =
-                                            Modifier
-                                                .combinedClickable(
-                                                    onClick = {
-                                                        if (!playlist.playlist.isEditable && playlist.songCount == 0 &&
-                                                            playlist.playlist.remoteSongCount != 0
-                                                        ) {
-                                                            navController.navigate("online_playlist/${playlist.playlist.browseId}")
-                                                        } else {
-                                                            navController.navigate("local_playlist/${playlist.id}")
-                                                        }
-                                                    },
-                                                    onLongClick = {
-                                                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                                        coroutineScope.launch {
-                                                            database.playlistSongs(playlist.id).firstOrNull()?.let { songs ->
-                                                                if (songs.isNotEmpty()) {
-                                                                    playerConnection.playQueue(
-                                                                        ListQueue(items = songs.map { it.song.toMediaItem() }),
+                        LibraryMixSection.RECENTLY_PLAYED -> if (recentSongs.isNotEmpty()) {
+                            item(key = "recently_played") {
+                                Column(modifier = Modifier.fillMaxWidth()) {
+                                    HomeSectionHeader(
+                                        title = stringResource(R.string.recently_played),
+                                        onClick = { navController.navigate("auto_playlist/recent") },
+                                    )
+                                    LazyRow(
+                                        contentPadding = PaddingValues(horizontal = 4.dp),
+                                        modifier = Modifier.fillMaxWidth(),
+                                    ) {
+                                        items(
+                                            items = recentSongs,
+                                            key = { it.id },
+                                        ) { song ->
+                                            SongGridItem(
+                                                song = song,
+                                                isActive = song.id == mediaMetadata?.id,
+                                                isPlaying = isPlaying,
+                                                modifier =
+                                                    Modifier
+                                                        .combinedClickable(
+                                                            onClick = {
+                                                                playerConnection.playQueue(ListQueue(items = listOf(song.toMediaItem())))
+                                                            },
+                                                            onLongClick = {
+                                                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                                                menuState.show {
+                                                                    SongMenu(
+                                                                        originalSong = song,
+                                                                        navController = navController,
+                                                                        onDismiss = menuState::dismiss,
                                                                     )
                                                                 }
-                                                            }
-                                                        }
-                                                    },
-                                                ),
-                                    )
-                                }
-
-                                items(
-                                    items = visibleSpotifyPlaylists.take(8),
-                                    key = { playlist -> "spotify_playlist_${playlist.id}" },
-                                    contentType = { "library_spotify_playlist" },
-                                ) { playlist ->
-                                    SpotifyPlaylistCompactCard(
-                                        playlist = playlist,
-                                        onClick = {
-                                            navController.navigate("spotify_playlist/${playlist.id}")
-                                        },
-                                    )
+                                                            },
+                                                        ),
+                                            )
+                                        }
+                                    }
                                 }
                             }
                         }
-                    }
-                }
 
-                // 5. Songs Row
-                if (showSongs && librarySongs.isNotEmpty()) {
-                    item(key = "your_songs") {
-                        Column(modifier = Modifier.fillMaxWidth()) {
-                            HomeSectionHeader(
-                                title = stringResource(R.string.songs),
-                                onClick = { onTabSelected(LibraryFilter.SONGS) },
-                            )
-                            LazyRow(
-                                contentPadding = PaddingValues(horizontal = 4.dp),
-                                modifier = Modifier.fillMaxWidth(),
-                            ) {
-                                items(
-                                    items = librarySongs.take(10),
-                                    key = { it.id },
-                                ) { song ->
-                                    SongGridItem(
-                                        song = song,
-                                        isActive = song.id == mediaMetadata?.id,
-                                        isPlaying = isPlaying,
-                                        modifier =
-                                            Modifier
-                                                .combinedClickable(
+                        // "Top mixes for you" moved to the Home screen as its default first shelf; it is no
+                        // longer shown here on the Library tab.
+
+                        LibraryMixSection.YOUR_PLAYLISTS -> {
+                            val playlistTagFilterContent = filterContent
+                            if (playlistTagFilterContent != null) {
+                                item(key = "playlist_tag_filters") {
+                                    playlistTagFilterContent()
+                                }
+                            }
+
+                            // Playlists Row
+                            if (visiblePlaylists.isNotEmpty() || visibleSpotifyPlaylists.isNotEmpty()) {
+                                item(key = "your_playlists") {
+                                    Column(modifier = Modifier.fillMaxWidth()) {
+                                        HomeSectionHeader(
+                                            title = stringResource(R.string.your_playlists),
+                                            onClick = { onTabSelected(playlistTarget) },
+                                        )
+
+                                        LazyRow(
+                                            contentPadding = PaddingValues(horizontal = 4.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            modifier = Modifier.fillMaxWidth(),
+                                        ) {
+                                            items(
+                                                items = visiblePlaylists.take(8),
+                                                key = { playlist -> "playlist_${playlist.id}" },
+                                                contentType = { "library_playlist" },
+                                            ) { playlist ->
+                                                PlaylistGridItem(
+                                                    playlist = playlist,
+                                                    modifier =
+                                                        Modifier
+                                                            .combinedClickable(
+                                                                onClick = {
+                                                                    if (!playlist.playlist.isEditable && playlist.songCount == 0 &&
+                                                                        playlist.playlist.remoteSongCount != 0
+                                                                    ) {
+                                                                        navController.navigate("online_playlist/${playlist.playlist.browseId}")
+                                                                    } else {
+                                                                        navController.navigate("local_playlist/${playlist.id}")
+                                                                    }
+                                                                },
+                                                                onLongClick = {
+                                                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                                                    coroutineScope.launch {
+                                                                        database.playlistSongs(playlist.id).firstOrNull()?.let { songs ->
+                                                                            if (songs.isNotEmpty()) {
+                                                                                playerConnection.playQueue(
+                                                                                    ListQueue(items = songs.map { it.song.toMediaItem() }),
+                                                                                )
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                },
+                                                            ),
+                                                )
+                                            }
+
+                                            items(
+                                                items = visibleSpotifyPlaylists.take(8),
+                                                key = { playlist -> "spotify_playlist_${playlist.id}" },
+                                                contentType = { "library_spotify_playlist" },
+                                            ) { playlist ->
+                                                SpotifyPlaylistCompactCard(
+                                                    playlist = playlist,
                                                     onClick = {
-                                                        playerConnection.playQueue(ListQueue(items = listOf(song.toMediaItem())))
+                                                        navController.navigate("spotify_playlist/${playlist.id}")
                                                     },
-                                                    onLongClick = {
-                                                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                                        menuState.show {
-                                                            SongMenu(
-                                                                originalSong = song,
-                                                                navController = navController,
-                                                                onDismiss = menuState::dismiss,
-                                                            )
-                                                        }
-                                                    },
-                                                ),
-                                    )
+                                                )
+                                            }
+                                        }
+                                    }
                                 }
                             }
                         }
-                    }
-                }
 
-                // 6. Artists Row
-                if (LibraryFilter.ARTISTS.name !in hiddenLibraryContent && artists.isNotEmpty()) {
-                    item(key = "your_artists") {
-                        Column(modifier = Modifier.fillMaxWidth()) {
-                            HomeSectionHeader(
-                                title = stringResource(R.string.artists),
-                                onClick = { onTabSelected(LibraryFilter.ARTISTS) },
-                            )
-                            LazyRow(
-                                contentPadding = PaddingValues(horizontal = 4.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier.fillMaxWidth(),
-                            ) {
-                                items(
-                                    items = artists.take(10),
-                                    key = { it.id },
-                                ) { item ->
-                                    ArtistGridItem(
-                                        artist = item,
-                                        modifier =
-                                            Modifier
-                                                .clickable {
-                                                    navController.navigate("artist/${item.id}")
-                                                },
+                        LibraryMixSection.SONGS -> if (librarySongs.isNotEmpty()) {
+                            item(key = "your_songs") {
+                                Column(modifier = Modifier.fillMaxWidth()) {
+                                    HomeSectionHeader(
+                                        title = stringResource(R.string.songs),
+                                        onClick = { onTabSelected(LibraryFilter.SONGS) },
                                     )
+                                    LazyRow(
+                                        contentPadding = PaddingValues(horizontal = 4.dp),
+                                        modifier = Modifier.fillMaxWidth(),
+                                    ) {
+                                        items(
+                                            items = librarySongs.take(10),
+                                            key = { it.id },
+                                        ) { song ->
+                                            SongGridItem(
+                                                song = song,
+                                                isActive = song.id == mediaMetadata?.id,
+                                                isPlaying = isPlaying,
+                                                modifier =
+                                                    Modifier
+                                                        .combinedClickable(
+                                                            onClick = {
+                                                                playerConnection.playQueue(ListQueue(items = listOf(song.toMediaItem())))
+                                                            },
+                                                            onLongClick = {
+                                                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                                                menuState.show {
+                                                                    SongMenu(
+                                                                        originalSong = song,
+                                                                        navController = navController,
+                                                                        onDismiss = menuState::dismiss,
+                                                                    )
+                                                                }
+                                                            },
+                                                        ),
+                                            )
+                                        }
+                                    }
                                 }
                             }
                         }
-                    }
-                }
 
-                // 7. Albums Row
-                if (LibraryFilter.ALBUMS.name !in hiddenLibraryContent && libraryAlbums.isNotEmpty()) {
-                    item(key = "your_albums") {
-                        Column(modifier = Modifier.fillMaxWidth()) {
-                            HomeSectionHeader(
-                                title = stringResource(R.string.albums),
-                                onClick = { onTabSelected(LibraryFilter.ALBUMS) },
-                            )
-                            LazyRow(
-                                contentPadding = PaddingValues(horizontal = 4.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier.fillMaxWidth(),
-                            ) {
-                                items(
-                                    items = libraryAlbums.take(10),
-                                    key = { it.id },
-                                ) { album ->
-                                    AlbumGridItem(
-                                        album = album,
-                                        coroutineScope = coroutineScope,
-                                        modifier =
-                                            Modifier
-                                                .clickable {
-                                                    navController.navigate("album/${album.id}")
-                                                },
+                        LibraryMixSection.ARTISTS -> if (artists.isNotEmpty()) {
+                            item(key = "your_artists") {
+                                Column(modifier = Modifier.fillMaxWidth()) {
+                                    HomeSectionHeader(
+                                        title = stringResource(R.string.artists),
+                                        onClick = { onTabSelected(LibraryFilter.ARTISTS) },
                                     )
+                                    LazyRow(
+                                        contentPadding = PaddingValues(horizontal = 4.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        modifier = Modifier.fillMaxWidth(),
+                                    ) {
+                                        items(
+                                            items = artists.take(10),
+                                            key = { it.id },
+                                        ) { item ->
+                                            ArtistGridItem(
+                                                artist = item,
+                                                modifier =
+                                                    Modifier
+                                                        .clickable {
+                                                            navController.navigate("artist/${item.id}")
+                                                        },
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        LibraryMixSection.ALBUMS -> if (libraryAlbums.isNotEmpty()) {
+                            item(key = "your_albums") {
+                                Column(modifier = Modifier.fillMaxWidth()) {
+                                    HomeSectionHeader(
+                                        title = stringResource(R.string.albums),
+                                        onClick = { onTabSelected(LibraryFilter.ALBUMS) },
+                                    )
+                                    LazyRow(
+                                        contentPadding = PaddingValues(horizontal = 4.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        modifier = Modifier.fillMaxWidth(),
+                                    ) {
+                                        items(
+                                            items = libraryAlbums.take(10),
+                                            key = { it.id },
+                                        ) { album ->
+                                            AlbumGridItem(
+                                                album = album,
+                                                coroutineScope = coroutineScope,
+                                                modifier =
+                                                    Modifier
+                                                        .clickable {
+                                                            navController.navigate("album/${album.id}")
+                                                        },
+                                            )
+                                        }
+                                    }
                                 }
                             }
                         }

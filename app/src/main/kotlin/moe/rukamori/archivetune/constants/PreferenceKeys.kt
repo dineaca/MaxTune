@@ -386,6 +386,13 @@ val ExternalDownloaderPackageKey = stringPreferencesKey("externalDownloaderPacka
 val PlaylistTagsFilterKey = stringPreferencesKey("playlistTagsFilter")
 val LibraryChipOrderKey = stringPreferencesKey("libraryChipOrder")
 val LibraryChipHiddenKey = stringSetPreferencesKey("libraryChipHidden")
+// Contents of the Library tab's "Library" page (see LibraryMixLayout): section order/visibility,
+// and the order/visibility of the shortcut cards that make up its second section.
+val LibraryMixSectionOrderKey = stringPreferencesKey("libraryMixSectionOrder")
+val LibraryMixSectionHiddenKey = stringSetPreferencesKey("libraryMixSectionHidden")
+val LibraryShortcutOrderKey = stringPreferencesKey("libraryShortcutOrder")
+val LibraryShortcutHiddenKey = stringSetPreferencesKey("libraryShortcutHidden")
+
 val PlaylistTagOrderKey = stringPreferencesKey("playlistTagOrder")
 val ShowHomeCategoryChipsKey = booleanPreferencesKey("showHomeCategoryChips")
 val ShowTagsInLibraryKey = booleanPreferencesKey("showTagsInLibrary")

@@ -734,6 +734,10 @@ class LibraryMixViewModel
                 .flatMapLatest { (sortType, descending) -> database.playlists(sortType, descending) }
                 .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
 
+        // This view model also backs the Home screen's "Top mixes for you" shelf, so it is created on
+        // every app start. database.query runs its block on Room's query executor, where an exception
+        // (e.g. a foreign-key failure when YouTube answers with a different album browse id) is
+        // uncaught and kills the app; a failed background refresh must only be reported.
         init {
             viewModelScope.launch(Dispatchers.IO) {
                 albums.collect { albums ->
@@ -745,13 +749,21 @@ class LibraryMixViewModel
                                 .album(album.id)
                                 .onSuccess { albumPage ->
                                     database.query {
-                                        update(album.album, albumPage, album.artists)
+                                        try {
+                                            update(album.album, albumPage, album.artists)
+                                        } catch (e: Exception) {
+                                            reportException(e)
+                                        }
                                     }
                                 }.onFailure {
                                     reportException(it)
                                     if (it.message?.contains("NOT_FOUND") == true) {
                                         database.query {
-                                            delete(album.album)
+                                            try {
+                                                delete(album.album)
+                                            } catch (e: Exception) {
+                                                reportException(e)
+                                            }
                                         }
                                     }
                                 }
@@ -771,7 +783,11 @@ class LibraryMixViewModel
                         }.forEach { artist ->
                             YouTube.artist(artist.id).onSuccess { artistPage ->
                                 database.query {
-                                    update(artist, artistPage)
+                                    try {
+                                        update(artist, artistPage)
+                                    } catch (e: Exception) {
+                                        reportException(e)
+                                    }
                                 }
                             }
                         }

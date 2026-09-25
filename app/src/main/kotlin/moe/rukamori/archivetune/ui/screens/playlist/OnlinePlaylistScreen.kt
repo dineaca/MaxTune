@@ -127,6 +127,7 @@ import moe.rukamori.archivetune.ui.utils.headerDownloadState
 import moe.rukamori.archivetune.ui.utils.sendAddMissingDownloads
 import moe.rukamori.archivetune.ui.utils.sendRemoveDownloads
 import moe.rukamori.archivetune.utils.rememberPreference
+import moe.rukamori.archivetune.utils.withLikedSongsLabel
 import moe.rukamori.archivetune.viewmodels.OnlinePlaylistViewModel
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
@@ -144,7 +145,11 @@ fun OnlinePlaylistScreen(
     val isPlaying by playerConnection.isPlaying.collectAsStateWithLifecycle()
     val mediaMetadata by playerConnection.mediaMetadata.collectAsStateWithLifecycle()
 
-    val playlist by viewModel.playlist.collectAsStateWithLifecycle()
+    val loadedPlaylist by viewModel.playlist.collectAsStateWithLifecycle()
+    // YouTube's "Liked Music" playlist is shown as the app's "Liked songs", without its
+    // "Auto playlist" tag.
+    val likedSongsTitle = stringResource(R.string.liked_songs)
+    val playlist = remember(loadedPlaylist, likedSongsTitle) { loadedPlaylist?.withLikedSongsLabel(likedSongsTitle) }
     val songs by viewModel.playlistSongs.collectAsStateWithLifecycle()
     val viewCounts by viewModel.viewCounts.collectAsStateWithLifecycle()
     val dbPlaylist by viewModel.dbPlaylist.collectAsStateWithLifecycle()

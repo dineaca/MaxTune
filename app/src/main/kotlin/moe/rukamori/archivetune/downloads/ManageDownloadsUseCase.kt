@@ -12,8 +12,8 @@ import androidx.compose.runtime.Immutable
 import androidx.media3.exoplayer.offline.Download
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
-import kotlinx.coroutines.flow.map
 import moe.rukamori.archivetune.db.entities.Song
 import moe.rukamori.archivetune.models.MediaMetadata
 import moe.rukamori.archivetune.models.toMediaMetadata
@@ -62,28 +62,62 @@ data class DownloadSectionUiModel(
     val speedBytesPerSecond: Long = entries.sumOf(DownloadEntryUiModel::speedBytesPerSecond)
 }
 
+/** The songs a restored backup queued for download that are not downloaded yet. */
+@Immutable
+data class RestoredDownloadQueueUiModel(
+    val totalCount: Int,
+    val completedCount: Int,
+    val remainingCount: Int,
+    val failedCount: Int,
+    val mode: RestoredQueueMode,
+    val progress: Float,
+)
+
 @Immutable
 data class DownloadLibraryUiModel(
     val downloadedSections: List<DownloadSectionUiModel>,
     val progressSections: List<DownloadSectionUiModel>,
+    val restoredQueue: RestoredDownloadQueueUiModel? = null,
 ) {
-    val isEmpty: Boolean = downloadedSections.isEmpty() && progressSections.isEmpty()
+    val isEmpty: Boolean = downloadedSections.isEmpty() && progressSections.isEmpty() && restoredQueue == null
 }
 
 class ManageDownloadsUseCase
     @Inject
     constructor(
         private val repository: Media3DownloadRepository,
+        private val restoredDownloads: RestoredDownloadsRepository,
     ) {
         private val byteSamples = mutableMapOf<String, ByteSample>()
 
-        fun observe(): Flow<DownloadLibraryUiModel> = repository.observeDownloads().map(::mapSnapshot).flowOn(Dispatchers.Default)
+        fun observe(): Flow<DownloadLibraryUiModel> =
+            repository
+                .observeDownloads()
+                .combine(restoredDownloads.status) { snapshot, restoredStatus ->
+                    mapSnapshot(snapshot).copy(restoredQueue = restoredStatus?.toUiModel())
+                }.flowOn(Dispatchers.Default)
 
         fun pause(songIds: Collection<String>) = repository.pause(songIds)
 
         fun resume(songIds: Collection<String>) = repository.resume(songIds)
 
         fun remove(songIds: Collection<String>) = repository.remove(songIds)
+
+        suspend fun pauseRestoredQueue() = restoredDownloads.pause()
+
+        fun resumeRestoredQueue() = restoredDownloads.resume()
+
+        suspend fun skipRestoredQueue() = restoredDownloads.skip()
+
+        private fun RestoredQueueStatus.toUiModel(): RestoredDownloadQueueUiModel =
+            RestoredDownloadQueueUiModel(
+                totalCount = totalCount,
+                completedCount = completedCount,
+                remainingCount = remainingCount,
+                failedCount = failedCount,
+                mode = mode,
+                progress = if (totalCount > 0) (completedCount.toFloat() / totalCount).coerceIn(0f, 1f) else 0f,
+            )
 
         private fun mapSnapshot(snapshot: DownloadRepositorySnapshot): DownloadLibraryUiModel {
             val now = SystemClock.elapsedRealtime()
