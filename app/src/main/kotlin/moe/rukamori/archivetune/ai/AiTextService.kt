@@ -46,6 +46,9 @@ object AiTextService {
     private const val DeepSeekModelsEndpoint = "https://api.deepseek.com/models"
     private const val ZaiEndpoint = "https://api.z.ai/api/paas/v4/chat/completions"
     private const val ZaiModelsEndpoint = "https://api.z.ai/api/paas/v4/models"
+    // Meta's Llama API exposes an OpenAI-compatible surface under /compat/v1.
+    private const val MetaEndpoint = "https://api.llama.com/compat/v1/chat/completions"
+    private const val MetaModelsEndpoint = "https://api.llama.com/compat/v1/models"
     private const val OpencodeGoEndpoint = "https://opencode.ai/zen/v1/chat/completions"
     private const val OpencodeGoModelsEndpoint = "https://opencode.ai/zen/v1/models"
     private const val GeminiBaseEndpoint = "https://generativelanguage.googleapis.com/v1beta"
@@ -172,6 +175,7 @@ object AiTextService {
             AiProvider.MISTRAL,
             AiProvider.DEEPSEEK,
             AiProvider.ZAI,
+            AiProvider.META,
             -> {
                 completeOpenAiCompatible(
                     endpoint = chatCompletionsEndpointFor(config.provider),
@@ -242,6 +246,7 @@ object AiTextService {
             AiProvider.MISTRAL,
             AiProvider.DEEPSEEK,
             AiProvider.ZAI,
+            AiProvider.META,
             -> fetchOpenAiModels(modelsEndpointFor(config.provider), config.apiKey)
             AiProvider.GEMINI -> fetchGeminiModels(config.apiKey)
             AiProvider.ANTHROPIC -> fetchAnthropicModels(config.apiKey)
@@ -465,6 +470,7 @@ object AiTextService {
             AiProvider.MISTRAL -> MistralEndpoint
             AiProvider.DEEPSEEK -> DeepSeekEndpoint
             AiProvider.ZAI -> ZaiEndpoint
+            AiProvider.META -> MetaEndpoint
             else -> throw AiServiceException("No AI endpoint configured")
         }
 
@@ -479,6 +485,7 @@ object AiTextService {
             AiProvider.MISTRAL -> MistralModelsEndpoint
             AiProvider.DEEPSEEK -> DeepSeekModelsEndpoint
             AiProvider.ZAI -> ZaiModelsEndpoint
+            AiProvider.META -> MetaModelsEndpoint
             else -> throw AiServiceException("No AI endpoint configured")
         }
 
@@ -495,6 +502,7 @@ object AiTextService {
             AiProvider.MISTRAL -> "mistral-large-latest"
             AiProvider.DEEPSEEK -> "deepseek-chat"
             AiProvider.ZAI -> "glm-4.6"
+            AiProvider.META -> "Llama-4-Maverick-17B-128E-Instruct-FP8"
             AiProvider.ANTHROPIC -> "claude-3-5-sonnet-latest"
             // Hugging Face routes through named repositories, so there is no safe universal default.
             AiProvider.HUGGINGFACE -> throw AiServiceException("No AI model configured")

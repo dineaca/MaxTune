@@ -33,6 +33,10 @@ import kotlinx.coroutines.withContext
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.constants.InnerTubeCookieKey
 import moe.rukamori.archivetune.constants.LikedMorePlaylistBrowseIdKey
+import moe.rukamori.archivetune.constants.LikedMoreSongsKey
+import moe.rukamori.archivetune.constants.LikedMoreSyncedPlaylistIdKey
+import moe.rukamori.archivetune.constants.LikedMoreSyncedSongIdsKey
+import moe.rukamori.archivetune.constants.SongSortType
 import moe.rukamori.archivetune.constants.SelectedYtmPlaylistsKey
 import moe.rukamori.archivetune.constants.YtmSyncKey
 import moe.rukamori.archivetune.db.MusicDatabase
@@ -40,7 +44,6 @@ import moe.rukamori.archivetune.db.entities.ArtistEntity
 import moe.rukamori.archivetune.db.entities.Playlist
 import moe.rukamori.archivetune.db.entities.PlaylistEntity
 import moe.rukamori.archivetune.db.entities.PlaylistSongMap
-import moe.rukamori.archivetune.db.entities.SetVideoIdEntity
 import moe.rukamori.archivetune.db.entities.SongEntity
 import moe.rukamori.archivetune.innertube.YouTube
 import moe.rukamori.archivetune.innertube.models.AlbumItem
@@ -133,6 +136,9 @@ class SyncUtils
                         if (!authoritative) {
                             syncAutoSyncPlaylists()
                         }
+                        // "Liked more songs" mirrors a regular account playlist, so it is reconciled
+                        // on every full sync, picking up changes made on YouTube or other devices.
+                        syncLikedMoreSongs()
                     }
                 } catch (e: Exception) {
                     Timber.e(e, "Error during full sync")
@@ -262,92 +268,148 @@ class SyncUtils
                 ?.takeIf { it.isNotBlank() }
 
         /**
-         * Returns the YouTube playlist id backing "Liked more songs", creating (and remembering) the
-         * playlist on the account when it does not exist yet. Returns null when not signed in or the
-         * playlist could not be created.
+         * Resolves the account playlist backing "Liked more songs". The remembered id is kept while it
+         * still opens; otherwise an existing playlist with the same title on the account is adopted
+         * (e.g. after a reinstall, a restore or on a second device), and only when neither exists is a
+         * new one created. Returns null when the account could not be reached, so a network failure
+         * never leads to a duplicate playlist.
          */
-        private suspend fun ensureLikedMoreYouTubePlaylistId(): String? {
-            likedMorePlaylistId()?.let { return it }
-            return likedMorePlaylistMutex.withLock {
-                likedMorePlaylistId()?.let { return@withLock it }
-                if (!isLoggedIn() || !isYtmSyncEnabled()) return@withLock null
-                val created =
-                    YouTube
-                        .createPlaylist(context.getString(R.string.liked_more_songs))
+        private suspend fun resolveLikedMorePlaylistId(): String? {
+            val title = context.getString(R.string.liked_more_songs)
+            val storedId = likedMorePlaylistId()
+            if (storedId != null && YouTube.playlist(storedId).isSuccess) return storedId
+
+            val accountPlaylists =
+                YouTube
+                    .library("FEmusic_liked_playlists")
+                    .completed()
+                    .getOrElse { error ->
+                        Timber.w(error, "Liked more sync: could not list account playlists")
+                        return null
+                    }.items
+                    .filterIsInstance<PlaylistItem>()
+            val adopted =
+                accountPlaylists
+                    .firstOrNull { storedId != null && it.id.removePrefix("VL") == storedId.removePrefix("VL") }
+                    ?: accountPlaylists.firstOrNull { it.isEditable && it.title.equals(title, ignoreCase = true) }
+            val playlistId =
+                adopted?.id
+                    ?: YouTube
+                        .createPlaylist(title)
                         .getOrNull()
                         ?.takeIf { it.isNotBlank() }
-                        ?: return@withLock null
-                context.dataStore.edit { it[LikedMorePlaylistBrowseIdKey] = created }
-                created
+                    ?: return null
+            if (playlistId != storedId) {
+                context.dataStore.edit { it[LikedMorePlaylistBrowseIdKey] = playlistId }
             }
+            return playlistId
         }
 
         /**
-         * Keeps the account's "Liked more songs" playlist in step with a single like-more change.
-         * Adding a song creates the playlist on demand; removing one is best-effort and skipped when
-         * the set-video id needed by YouTube is unknown.
+         * Two-way sync between the local "Liked more songs" list and its YouTube playlist.
+         *
+         * The set of songs present on both sides after the previous sync is remembered, which tells
+         * the direction of every difference: a song missing remotely that was in that set was
+         * removed on YouTube (so it is dropped locally), while one that was not in it was added in
+         * the app (so it is uploaded), and the same the other way round. On the first sync against a
+         * playlist, both sides are merged. Songs added from YouTube are also liked, since "liked
+         * more" is a stronger form of like. Removal uses the set-video ids read from the playlist
+         * itself, because the shared set-video id table can hold ids of other playlists.
          */
-        suspend fun syncLikedMoreSong(
-            song: SongEntity,
-            added: Boolean,
-        ) {
-            if (song.isLocal) return
-            if (!isLoggedIn() || !isYtmSyncEnabled()) return
-            try {
-                if (added) {
-                    val playlistId = ensureLikedMoreYouTubePlaylistId() ?: return
-                    val setVideoId =
-                        YouTube.addToPlaylist(playlistId, song.id).getOrNull()?.takeIf { it.isNotBlank() }
-                    if (setVideoId != null) {
-                        database.insert(SetVideoIdEntity(videoId = song.id, setVideoId = setVideoId))
+        suspend fun syncLikedMoreSongs() =
+            withContext(Dispatchers.IO) {
+                if (context.dataStore.data.first()[LikedMoreSongsKey] != true) return@withContext
+                if (!isLoggedIn() || !isYtmSyncEnabled()) return@withContext
+                likedMorePlaylistMutex.withLock {
+                    try {
+                        syncLikedMoreSongsLocked()
+                    } catch (cancellation: CancellationException) {
+                        throw cancellation
+                    } catch (error: Exception) {
+                        Timber.w(error, "Failed to sync liked-more songs with YouTube")
                     }
-                } else {
-                    val playlistId = likedMorePlaylistId() ?: return
-                    val setVideoId = database.getSetVideoId(song.id)?.setVideoId?.takeIf { it.isNotBlank() } ?: return
-                    YouTube.removeFromPlaylist(playlistId, song.id, setVideoId)
                 }
-            } catch (cancellation: CancellationException) {
-                throw cancellation
-            } catch (error: Exception) {
-                Timber.w(error, "Failed to sync liked-more song ${song.id} to YouTube")
             }
-        }
 
-        /**
-         * Uploads every current "Liked more" song to the account playlist, creating it if needed and
-         * skipping songs that are already members. Safe to call repeatedly.
-         */
-        suspend fun uploadLikedMoreSongsToYouTube() {
-            if (!isLoggedIn() || !isYtmSyncEnabled()) return
-            try {
-                val songs =
-                    database
-                        .likedMoreSongs(
-                            moe.rukamori.archivetune.constants.SongSortType.CREATE_DATE,
-                            descending = false,
-                        ).first()
-                        .map { it.song }
-                        .filterNot { it.isLocal }
-                if (songs.isEmpty()) return
-                // ensureLikedMoreYouTubePlaylistId manages its own locking, so it must not be called
-                // while holding likedMorePlaylistMutex.
-                val playlistId = ensureLikedMoreYouTubePlaylistId() ?: return
-                val missing =
-                    songs.filter { database.getSetVideoId(it.id)?.setVideoId.isNullOrBlank() }
-                if (missing.isEmpty()) return
-                val setVideoIds =
+        private suspend fun syncLikedMoreSongsLocked() {
+            val gen = syncGeneration.get()
+            val playlistId = resolveLikedMorePlaylistId() ?: return
+            val remoteSongs =
+                YouTube
+                    .playlist(playlistId)
+                    .completed()
+                    .getOrElse { error ->
+                        Timber.w(error, "Liked more sync: could not load playlist $playlistId")
+                        return
+                    }.songs
+                    .distinctBy { it.id }
+            if (!isSyncStillEnabled(gen)) return
+            val remoteById = remoteSongs.associateBy { it.id }
+            val remoteIds = remoteById.keys
+
+            val localIds =
+                database
+                    .likedMoreSongs(SongSortType.CREATE_DATE, descending = false)
+                    .first()
+                    .map { it.song }
+                    .filterNot { it.isLocal }
+                    .mapTo(linkedSetOf()) { it.id }
+
+            val prefs = context.dataStore.data.first()
+            val known: Set<String>? =
+                if (prefs[LikedMoreSyncedPlaylistIdKey] == playlistId) prefs[LikedMoreSyncedSongIdsKey].orEmpty() else null
+            val firstSync = known == null
+            fun isNew(id: String) = firstSync || id !in known.orEmpty()
+
+            val uploads = localIds.filter { it !in remoteIds && isNew(it) }
+            val localRemovals = localIds.filter { it !in remoteIds && !isNew(it) }
+            val downloads = remoteIds.filter { it !in localIds && isNew(it) }
+            val remoteRemovals = remoteIds.filter { it !in localIds && !isNew(it) }
+
+            val uploaded =
+                if (uploads.isEmpty()) {
+                    emptySet()
+                } else {
                     YouTube
-                        .addSongsToPlaylist(playlistId, missing.map { it.id })
-                        .getOrNull()
-                        .orEmpty()
-                missing.forEachIndexed { index, song ->
-                    val setVideoId = setVideoIds.getOrNull(index)?.takeIf { it.isNotBlank() } ?: return@forEachIndexed
-                    database.insert(SetVideoIdEntity(videoId = song.id, setVideoId = setVideoId))
+                        .addSongsToPlaylist(playlistId, uploads)
+                        .onFailure { Timber.w(it, "Liked more sync: upload failed") }
+                        .map { uploads.toSet() }
+                        .getOrDefault(emptySet())
                 }
-            } catch (cancellation: CancellationException) {
-                throw cancellation
-            } catch (error: Exception) {
-                Timber.w(error, "Failed to upload liked-more songs to YouTube")
+
+            val removedRemotely = linkedSetOf<String>()
+            val failedRemoteRemovals = linkedSetOf<String>()
+            remoteRemovals.forEach { id ->
+                val setVideoId = remoteById[id]?.setVideoId?.takeIf { it.isNotBlank() }
+                val removed =
+                    setVideoId != null && YouTube.removeFromPlaylist(playlistId, id, setVideoId).isSuccess
+                if (removed) removedRemotely += id else failedRemoteRemovals += id
+            }
+
+            if (!isSyncStillEnabled(gen)) return
+            val now = LocalDateTime.now()
+            val downloaded = linkedSetOf<String>()
+            downloads.forEach { id ->
+                val remoteSong = remoteById[id] ?: return@forEach
+                database.withTransaction { insert(remoteSong.toMediaMetadata()) }
+                val current = database.getSongById(id)?.song ?: return@forEach
+                if (!current.liked) {
+                    val liked = current.copy(liked = true)
+                    likeSong(liked).onFailure { persistSongLike(liked) }
+                }
+                database.updateSongLikedMore(id, true, now)
+                downloaded += id
+            }
+            localRemovals.forEach { id -> database.updateSongLikedMore(id, false, null) }
+
+            val remoteAfter = remoteIds + uploaded - removedRemotely
+            val localAfter = localIds + downloaded - localRemovals.toSet()
+            // Failed remote removals stay "known" so the next sync retries them instead of treating
+            // the song as newly added on YouTube.
+            val synced = remoteAfter.intersect(localAfter) + failedRemoteRemovals
+            context.dataStore.edit {
+                it[LikedMoreSyncedSongIdsKey] = synced
+                it[LikedMoreSyncedPlaylistIdKey] = playlistId
             }
         }
 

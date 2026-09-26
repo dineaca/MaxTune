@@ -15,7 +15,9 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import moe.rukamori.archivetune.backup.BackupArchiveRepository
+import moe.rukamori.archivetune.backup.PlaylistBackupRepository
 import moe.rukamori.archivetune.db.InternalDatabase
+import moe.rukamori.archivetune.downloads.RestoredDownloadsRepository
 import okhttp3.Call
 import okhttp3.Callback
 import okhttp3.HttpUrl.Companion.toHttpUrl
@@ -269,6 +271,8 @@ class DriveBackupRepository @Inject constructor(@ApplicationContext private val 
         val ZIP_TYPE = "application/zip".toMediaType()
         val ARCHIVE_ENTRIES = setOf(
             BackupArchiveRepository.SETTINGS_XML_FILENAME,
+            PlaylistBackupRepository.BACKUP_ENTRY,
+            RestoredDownloadsRepository.DOWNLOADED_SONGS_BACKUP_ENTRY,
             InternalDatabase.DB_NAME,
             "${InternalDatabase.DB_NAME}-wal",
             "${InternalDatabase.DB_NAME}-shm",

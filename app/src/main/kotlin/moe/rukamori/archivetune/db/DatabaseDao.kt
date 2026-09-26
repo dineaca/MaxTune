@@ -1513,6 +1513,13 @@ interface DatabaseDao {
     @Query("SELECT * FROM playlist WHERE browseId = :browseId LIMIT 1")
     fun playlistEntityByBrowseId(browseId: String): PlaylistEntity?
 
+    /** Every playlist row, including ones not bookmarked into the library; used by backups. */
+    @Transaction
+    @Query(
+        "SELECT *, (SELECT COUNT(*) FROM playlist_song_map WHERE playlistId = playlist.id) AS songCount FROM playlist ORDER BY rowId",
+    )
+    suspend fun allPlaylistsForBackup(): List<Playlist>
+
     @Transaction
     @Query("SELECT COUNT(*) from playlist_song_map WHERE playlistId = :playlistId AND songId = :songId LIMIT 1")
     fun checkInPlaylist(

@@ -330,6 +330,9 @@ class MainActivity : ComponentActivity() {
     lateinit var restoredDownloads: RestoredDownloadsRepository
 
     @Inject
+    lateinit var playlistBackup: moe.rukamori.archivetune.backup.PlaylistBackupRepository
+
+    @Inject
     lateinit var syncUtils: SyncUtils
 
     private lateinit var navController: NavHostController
@@ -587,6 +590,10 @@ class MainActivity : ComponentActivity() {
                 // Songs of a restored backup never download on their own: this queues them and, while
                 // any are left and not skipped, shows the notification that resumes or skips them.
                 restoredDownloads.onAppStarted()
+
+                // Playlists of a restored backup whose songs were not in the database copy (for
+                // example playlists that only mirrored YouTube) are filled from the backup's manifest.
+                playlistBackup.applyPendingRestore()
 
                 if (
                     BuildConfig.UPDATER_AVAILABLE &&

@@ -43,6 +43,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyHorizontalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.pager.HorizontalPager
@@ -118,7 +119,11 @@ import moe.rukamori.archivetune.models.toMediaMetadata
 import moe.rukamori.archivetune.playback.PlayerConnection
 import moe.rukamori.archivetune.playback.queues.ListQueue
 import moe.rukamori.archivetune.playback.queues.YouTubeQueue
+import moe.rukamori.archivetune.constants.GridThumbnailCornerRadius
 import moe.rukamori.archivetune.ui.component.AlbumGridItem
+import moe.rukamori.archivetune.ui.component.AlbumPlayButton
+import moe.rukamori.archivetune.ui.component.GridItem
+import moe.rukamori.archivetune.ui.component.PlaylistThumbnail
 import moe.rukamori.archivetune.ui.component.ArtistGridItem
 import moe.rukamori.archivetune.ui.component.IconButton
 import moe.rukamori.archivetune.ui.component.MenuState
@@ -205,6 +210,8 @@ fun HomeSectionHeader(
     thumbnail: (@Composable () -> Unit)? = null,
     onClick: (() -> Unit)? = null,
     showArrow: Boolean = onClick != null,
+    /** When set, replaces the trailing arrow with this text (e.g. "See all"). */
+    actionText: String? = null,
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -239,7 +246,15 @@ fun HomeSectionHeader(
                 overflow = TextOverflow.Ellipsis,
             )
         }
-        if (showArrow) {
+        if (actionText != null) {
+            Text(
+                text = actionText,
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.primary,
+                maxLines = 1,
+            )
+        } else if (showArrow) {
             Icon(
                 painter = painterResource(R.drawable.arrow_forward),
                 contentDescription = null,
@@ -247,6 +262,54 @@ fun HomeSectionHeader(
             )
         }
     }
+}
+
+/**
+ * Tile for a "Top mixes for you" entry on Home, laid out like the other shelves' tiles: square
+ * artwork (a collage of the mix's first track covers) with the title and description underneath,
+ * plus the overlay play button used by album tiles.
+ */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+fun HomeTopMixGridItem(
+    title: String,
+    subtitle: String,
+    thumbnails: List<String>,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    onPlay: (() -> Unit)? = null,
+) {
+    // A collage needs four covers; with fewer, the first cover fills the tile instead.
+    val artwork =
+        remember(thumbnails) {
+            thumbnails.distinct().let { covers -> if (covers.size >= 4) covers.take(4) else covers.take(1) }
+        }
+    GridItem(
+        title = title,
+        subtitle = subtitle,
+        thumbnailContent = {
+            PlaylistThumbnail(
+                thumbnails = artwork,
+                size = GridThumbnailHeight,
+                placeHolder = {
+                    Icon(
+                        painter = painterResource(R.drawable.mix),
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(GridThumbnailHeight / 2),
+                    )
+                },
+                shape = RoundedCornerShape(GridThumbnailCornerRadius),
+            )
+            if (onPlay != null) {
+                AlbumPlayButton(visible = true, onClick = onPlay)
+            }
+        },
+        modifier =
+            modifier
+                .focusable()
+                .combinedClickable(onClick = onClick),
+    )
 }
 
 @OptIn(
@@ -1175,8 +1238,153 @@ fun KeepListeningSection(
     scope: CoroutineScope,
     modifier: Modifier = Modifier,
 ) {
-    // On Home the shelf is always a single scrollable row, matching the other shelves; the full,
-    // two-tiles-per-row grid lives on the dedicated KeepListeningScreen reached via the header arrow.
+    // Songs are listed like a playlist (list rows, paged horizontally like Quick picks); the other
+    // items (artists, albums) keep the single scrollable row of tiles used by the other shelves.
+    val songs = remember(keepListening) { keepListening.filterIsInstance<Song>().distinctBy { it.id } }
+    val tileItems = remember(keepListening) { keepListening.filterNot { it is Song } }
+
+    Column(modifier = modifier.fillMaxWidth()) {
+        if (songs.isNotEmpty()) {
+            KeepListeningSongList(
+                songs = songs,
+                mediaMetadata = mediaMetadata,
+                isPlaying = isPlaying,
+                navController = navController,
+                playerConnection = playerConnection,
+                menuState = menuState,
+                haptic = haptic,
+            )
+        }
+        if (tileItems.isNotEmpty()) {
+            KeepListeningTiles(
+                tiles = tileItems,
+                mediaMetadata = mediaMetadata,
+                isPlaying = isPlaying,
+                navController = navController,
+                playerConnection = playerConnection,
+                menuState = menuState,
+                haptic = haptic,
+                scope = scope,
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun KeepListeningSongList(
+    songs: List<Song>,
+    mediaMetadata: MediaMetadata?,
+    isPlaying: Boolean,
+    navController: NavController,
+    playerConnection: PlayerConnection,
+    menuState: MenuState,
+    haptic: HapticFeedback,
+) {
+    val context = LocalContext.current
+    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+        val widthFactor = if (maxWidth * 0.475f >= 320.dp) 0.475f else 0.9f
+        val itemWidth = maxWidth * widthFactor
+        val rows = min(4, songs.size)
+        val lazyGridState = rememberLazyGridState()
+        val snapLayoutInfoProvider =
+            remember(lazyGridState, widthFactor) {
+                buildSnapLayoutInfoProvider(
+                    lazyGridState = lazyGridState,
+                    positionInLayout = { layoutSize, itemSize ->
+                        layoutSize * widthFactor / 2f - itemSize / 2f
+                    },
+                )
+            }
+        LazyHorizontalGrid(
+            state = lazyGridState,
+            rows = GridCells.Fixed(rows),
+            flingBehavior = rememberSnapFlingBehavior(snapLayoutInfoProvider),
+            contentPadding =
+                WindowInsets.systemBars
+                    .only(WindowInsetsSides.Horizontal)
+                    .asPaddingValues(),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .height(ListItemHeight * rows),
+        ) {
+            itemsIndexed(
+                items = songs,
+                key = { _, song -> "keep_listening_song_${song.id}" },
+                contentType = { _, _ -> "keep_listening_song" },
+            ) { index, song ->
+                SongListItem(
+                    song = song,
+                    showInLibraryIcon = true,
+                    isActive = song.id == mediaMetadata?.id,
+                    isPlaying = isPlaying,
+                    isSwipeable = false,
+                    trailingContent = {
+                        IconButton(
+                            onClick = {
+                                menuState.show {
+                                    SongMenu(
+                                        originalSong = song,
+                                        navController = navController,
+                                        onDismiss = menuState::dismiss,
+                                    )
+                                }
+                            },
+                        ) {
+                            Icon(
+                                painter = painterResource(R.drawable.more_vert),
+                                contentDescription = null,
+                            )
+                        }
+                    },
+                    modifier =
+                        Modifier
+                            .width(itemWidth)
+                            .focusable()
+                            .combinedClickable(
+                                onClick = {
+                                    if (song.id == mediaMetadata?.id) {
+                                        playerConnection.player.togglePlayPause()
+                                    } else {
+                                        playerConnection.playQueue(
+                                            ListQueue(
+                                                title = context.getString(R.string.keep_listening),
+                                                items = songs.map { it.toMediaItem() },
+                                                startIndex = index,
+                                            ),
+                                        )
+                                    }
+                                },
+                                onLongClick = {
+                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                    menuState.show {
+                                        SongMenu(
+                                            originalSong = song,
+                                            navController = navController,
+                                            onDismiss = menuState::dismiss,
+                                        )
+                                    }
+                                },
+                            ),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun KeepListeningTiles(
+    tiles: List<LocalItem>,
+    mediaMetadata: MediaMetadata?,
+    isPlaying: Boolean,
+    navController: NavController,
+    playerConnection: PlayerConnection,
+    menuState: MenuState,
+    haptic: HapticFeedback,
+    scope: CoroutineScope,
+) {
+    val keepListening = tiles
     val rows = 1
     val gridHeight =
         (
@@ -1193,7 +1401,7 @@ fun KeepListeningSection(
         state = rememberLazyGridState(),
         rows = GridCells.Fixed(rows),
         modifier =
-            modifier
+            Modifier
                 .fillMaxWidth()
                 .height(gridHeight),
     ) {

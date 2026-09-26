@@ -277,6 +277,10 @@
         <item quantity="one">%d song</item>
         <item quantity="other">%d songs</item>
     </plurals>
+    <plurals name="n_mix_count">
+        <item quantity="one">%d mix</item>
+        <item quantity="other">%d mixes</item>
+    </plurals>
     <plurals name="n_artist">
         <item quantity="one">%d artist</item>
         <item quantity="other">%d artists</item>
@@ -584,7 +588,7 @@
     <string name="persistent_queue">Persistent queue</string>
     <string name="persistent_queue_desc">Restore your last queue when the app starts</string>
     <string name="permanent_shuffle">Permanent shuffle mode</string>
-    <string name="permanent_shuffle_desc">Keep shuffle enabled when you start a new song</string>
+    <string name="permanent_shuffle_desc">Automatically enable shuffle whenever a playlist, album or song starts playing</string>
     <string name="skip_silence">Skip silence</string>
     <string name="audio_normalization">Audio normalization</string>
     <string name="audio_offload">Audio offload</string>

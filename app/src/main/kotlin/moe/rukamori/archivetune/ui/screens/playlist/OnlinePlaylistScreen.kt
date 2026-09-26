@@ -421,6 +421,37 @@ fun OnlinePlaylistScreen(
                                                 YouTubeQueue.playlist(shuffleEndpoint),
                                             )
                                         }
+                                    } ?: songs.takeIf { it.isNotEmpty() }?.let { loadedSongs ->
+                                        // Some playlists (e.g. "Liked songs") come without a shuffle
+                                        // endpoint; shuffle them locally instead of hiding the button.
+                                        {
+                                            if (viewModel.continuation == null) {
+                                                playerConnection.playQueue(
+                                                    ListQueue(
+                                                        title = playlist.title,
+                                                        items =
+                                                            loadedSongs
+                                                                .shuffled()
+                                                                .map { it.toMediaMetadata().toMediaItem() },
+                                                    ),
+                                                )
+                                            } else {
+                                                // Not fully loaded: start the whole playlist from a random
+                                                // loaded song and let the player shuffle the rest.
+                                                val startSong = loadedSongs.random()
+                                                playerConnection.playQueue(
+                                                    YouTubeQueue.playlist(
+                                                        endpoint =
+                                                            startSong.toPlaylistPlaybackEndpoint(
+                                                                playlistId = playlist.id,
+                                                                playlistPlayParams = null,
+                                                            ),
+                                                        preloadItem = startSong.toMediaMetadata(),
+                                                    ),
+                                                )
+                                                playerConnection.player.setShuffleModeEnabled(true)
+                                            }
+                                        }
                                     },
                                 onPlay =
                                     playlist.playEndpoint?.let { playEndpoint ->

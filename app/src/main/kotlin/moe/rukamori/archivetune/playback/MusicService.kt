@@ -4696,9 +4696,9 @@ class MusicService :
         radioQueueActive = false
         queueAutoExtendAllowed = true
         val permanentShuffle = dataStore.get(PermanentShuffleKey, false)
-        if (!permanentShuffle) {
-            player.shuffleModeEnabled = false
-        }
+        // Permanent shuffle forces shuffle on for every newly started queue (playlists, albums, ...);
+        // otherwise a new queue always starts in order.
+        player.shuffleModeEnabled = permanentShuffle
 
         clearAutomix()
         autoAddedMediaIds.clear()
@@ -6702,7 +6702,6 @@ class MusicService :
                 // Captured across the transaction so the "Liked more songs" YouTube playlist can be
                 // updated after the local like state has been committed.
                 var likedMoreSyncSong: SongEntity? = null
-                var likedMoreSyncAdded = false
                 val result =
                     toggleLikeMutex.withLock {
                         val requestedSong =
@@ -6728,7 +6727,6 @@ class MusicService :
                                 updateSongLikedMore(newSong.id, newSong.likedMore, newSong.likedMoreDate)
                                 if (wasLikedMore != newSong.likedMore) {
                                     likedMoreSyncSong = newSong
-                                    likedMoreSyncAdded = newSong.likedMore
                                 }
                                 newSong
                             } ?: return@withLock null
@@ -6739,7 +6737,9 @@ class MusicService :
                 likedMoreSyncSong?.let { syncSong ->
                     ioScope.launch {
                         try {
-                            syncUtils.syncLikedMoreSong(syncSong, added = likedMoreSyncAdded)
+                            // A full two-way reconcile: it uploads the new song or removes the dropped
+                            // one using the playlist's own set-video ids.
+                            if (!syncSong.isLocal) syncUtils.syncLikedMoreSongs()
                         } catch (error: CancellationException) {
                             throw error
                         } catch (error: Exception) {

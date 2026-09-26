@@ -128,6 +128,7 @@ private val AiProviderOptions =
         AiProvider.MISTRAL,
         AiProvider.DEEPSEEK,
         AiProvider.ZAI,
+        AiProvider.META,
         AiProvider.CUSTOM,
         AiProvider.NONE,
     )
@@ -258,6 +259,9 @@ private fun AiIntegrationSettingsContent(
                             )
                         }
                     },
+                    // The selected provider is already highlighted; a selection check next to the
+                    // "configured" marker would be ambiguous.
+                    showSelectionCheck = false,
                 )
             }
 
@@ -648,6 +652,7 @@ private fun AiProvider.labelResId(): Int =
         AiProvider.MISTRAL -> R.string.ai_provider_mistral
         AiProvider.DEEPSEEK -> R.string.ai_provider_deepseek
         AiProvider.ZAI -> R.string.ai_provider_zai
+        AiProvider.META -> R.string.ai_provider_meta
         AiProvider.CUSTOM -> R.string.ai_provider_custom
         AiProvider.NONE -> R.string.ai_provider_none
     }

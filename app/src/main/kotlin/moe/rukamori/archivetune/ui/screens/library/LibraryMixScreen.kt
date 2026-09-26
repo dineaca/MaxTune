@@ -520,6 +520,7 @@ fun LibraryMixScreen(
                                         HomeSectionHeader(
                                             title = stringResource(R.string.your_playlists),
                                             onClick = { onTabSelected(playlistTarget) },
+                                            actionText = stringResource(R.string.see_all),
                                         )
 
                                         LazyRow(
@@ -586,6 +587,7 @@ fun LibraryMixScreen(
                                     HomeSectionHeader(
                                         title = stringResource(R.string.songs),
                                         onClick = { onTabSelected(LibraryFilter.SONGS) },
+                                        actionText = stringResource(R.string.see_all),
                                     )
                                     LazyRow(
                                         contentPadding = PaddingValues(horizontal = 4.dp),
@@ -629,6 +631,7 @@ fun LibraryMixScreen(
                                     HomeSectionHeader(
                                         title = stringResource(R.string.artists),
                                         onClick = { onTabSelected(LibraryFilter.ARTISTS) },
+                                        actionText = stringResource(R.string.see_all),
                                     )
                                     LazyRow(
                                         contentPadding = PaddingValues(horizontal = 4.dp),
@@ -659,6 +662,7 @@ fun LibraryMixScreen(
                                     HomeSectionHeader(
                                         title = stringResource(R.string.albums),
                                         onClick = { onTabSelected(LibraryFilter.ALBUMS) },
+                                        actionText = stringResource(R.string.see_all),
                                     )
                                     LazyRow(
                                         contentPadding = PaddingValues(horizontal = 4.dp),

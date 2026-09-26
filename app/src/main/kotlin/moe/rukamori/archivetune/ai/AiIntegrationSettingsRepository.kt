@@ -311,5 +311,6 @@ private val AiProviderFallbackOrder =
         AiProvider.VERCEL,
         AiProvider.DEEPSEEK,
         AiProvider.ZAI,
+        AiProvider.META,
         AiProvider.CUSTOM,
     )

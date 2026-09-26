@@ -48,6 +48,7 @@ import moe.rukamori.archivetune.backup.BackupOperationCoordinator
 import moe.rukamori.archivetune.backup.BackupArchiveStep
 import moe.rukamori.archivetune.backup.CreateBackupUseCase
 import moe.rukamori.archivetune.backup.ObserveScheduledBackupSettingsUseCase
+import moe.rukamori.archivetune.backup.PlaylistBackupRepository
 import moe.rukamori.archivetune.backup.ScheduledBackupFrequency
 import moe.rukamori.archivetune.backup.ScheduledBackupSettings
 import moe.rukamori.archivetune.backup.UpdateScheduledBackupUseCase
@@ -609,7 +610,8 @@ class BackupRestoreViewModel
                                     (includeDownloads && name == RestoredDownloadsRepository.DOWNLOADED_SONGS_BACKUP_ENTRY) ||
                                     (
                                         includeLibrary && (
-                                            name == InternalDatabase.DB_NAME ||
+                                            name == PlaylistBackupRepository.BACKUP_ENTRY ||
+                                                name == InternalDatabase.DB_NAME ||
                                                 name == "${InternalDatabase.DB_NAME}-wal" ||
                                                 name == "${InternalDatabase.DB_NAME}-shm" ||
                                                 name == "${InternalDatabase.DB_NAME}-journal"
@@ -647,6 +649,7 @@ class BackupRestoreViewModel
 
                             // A list left by an earlier restore must not stand in for this backup's list.
                             RestoredDownloadsRepository.pendingManifestFile(context).delete()
+                            PlaylistBackupRepository.pendingFile(context).delete()
 
                             context.applicationContext.contentResolver.openInputStream(uri)?.use { stream ->
                                 stream.zipInputStream().use { zip ->
@@ -674,6 +677,14 @@ class BackupRestoreViewModel
 
                                             RestoredDownloadsRepository.DOWNLOADED_SONGS_BACKUP_ENTRY -> {
                                                 RestoredDownloadsRepository.pendingManifestFile(context).outputStream().use { out ->
+                                                    zip.copyTo(out)
+                                                }
+                                            }
+
+                                            // Applied on the next start, once the restored database is open.
+                                            PlaylistBackupRepository.BACKUP_ENTRY -> {
+                                                emit(context.getString(R.string.restore_step_restoring_file, name), indeterminate = true)
+                                                PlaylistBackupRepository.pendingFile(context).outputStream().use { out ->
                                                     zip.copyTo(out)
                                                 }
                                             }

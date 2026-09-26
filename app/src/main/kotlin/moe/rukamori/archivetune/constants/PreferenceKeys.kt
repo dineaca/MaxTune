@@ -287,6 +287,7 @@ enum class AiProvider {
     MISTRAL,
     DEEPSEEK,
     ZAI,
+    META,
     CUSTOM,
     NONE,
 }
@@ -356,6 +357,12 @@ val LikedMoreSongsKey = booleanPreferencesKey("likedMoreSongs")
 // Remembers the YouTube Music playlist id that backs the "Liked more songs" playlist so the
 // app can keep it uploaded/synced with the signed-in account.
 val LikedMorePlaylistBrowseIdKey = stringPreferencesKey("likedMorePlaylistBrowseId")
+
+// Song ids that were in both the local "Liked more songs" list and the YouTube playlist after the
+// last successful sync, and the playlist id that snapshot belongs to. Comparing against it tells a
+// removal on one side apart from an addition on the other, so the sync can run in both directions.
+val LikedMoreSyncedSongIdsKey = stringSetPreferencesKey("likedMoreSyncedSongIds")
+val LikedMoreSyncedPlaylistIdKey = stringPreferencesKey("likedMoreSyncedPlaylistId")
 
 // Auto-download a song once it has been listened to often enough: every play that reached at least
 // AutoDownloadOnRepeatPercentageKey percent of the track counts, and the download starts once

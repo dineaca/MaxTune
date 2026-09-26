@@ -55,6 +55,7 @@ class BackupArchiveRepository
         private val database: MusicDatabase,
         private val operationCoordinator: BackupOperationCoordinator,
         private val downloadDatabaseProvider: DatabaseProvider,
+        private val playlistBackupRepository: PlaylistBackupRepository,
     ) {
         suspend fun createBackup(
             uri: Uri,
@@ -148,6 +149,27 @@ class BackupArchiveRepository
                     }
 
                     if (includeLibrary) {
+                        // Portable copy of every playlist (as its YouTube link plus metadata) and its songs
+                        // (as links plus metadata), read from the local database only; nothing is fetched
+                        // online. A failure only leaves the entry out; the database copy below still
+                        // carries the playlists.
+                        emit(
+                            BackupArchiveStep.COPY_DATABASE_FILE,
+                            PlaylistBackupRepository.BACKUP_ENTRY,
+                            indeterminate = true,
+                        )
+                        try {
+                            val manifest = java.io.ByteArrayOutputStream()
+                            playlistBackupRepository.writeManifest(manifest)
+                            zipStream.putNextEntry(ZipEntry(PlaylistBackupRepository.BACKUP_ENTRY))
+                            manifest.writeTo(zipStream)
+                            zipStream.closeEntry()
+                        } catch (cancellation: kotlinx.coroutines.CancellationException) {
+                            throw cancellation
+                        } catch (e: Exception) {
+                            reportException(e)
+                        }
+
                         emit(BackupArchiveStep.CHECKPOINT_DATABASE, indeterminate = true)
                         database.awaitIdle()
                         database.checkpoint()

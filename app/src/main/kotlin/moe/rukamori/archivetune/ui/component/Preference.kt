@@ -371,6 +371,8 @@ fun <T> ListPreference(
     isEnabled: Boolean = true,
     /** Shown at the end of an option's row, before the selection check (e.g. a status icon). */
     valueTrailingContent: (@Composable (value: T, selected: Boolean) -> Unit)? = null,
+    /** When false, the selected option is marked only by its highlighted row, without a check icon. */
+    showSelectionCheck: Boolean = true,
 ) {
     var showBottomSheet by remember {
         mutableStateOf(false)
@@ -387,6 +389,7 @@ fun <T> ListPreference(
             valueDescription = valueDescription,
             valueExtraContent = valueExtraContent,
             valueTrailingContent = valueTrailingContent,
+            showSelectionCheck = showSelectionCheck,
             isValueEnabled = isValueEnabled,
             sheetState = sheetState,
             onDismiss = { showBottomSheet = false },
@@ -659,6 +662,7 @@ private fun <T> PreferenceSelectionBottomSheet(
     valueDescription: (@Composable (T) -> String)? = null,
     valueExtraContent: (@Composable (value: T, selected: Boolean) -> Unit)? = null,
     valueTrailingContent: (@Composable (value: T, selected: Boolean) -> Unit)? = null,
+    showSelectionCheck: Boolean = true,
     isValueEnabled: (T) -> Boolean,
     sheetState: SheetState,
     onDismiss: () -> Unit,
@@ -721,6 +725,7 @@ private fun <T> PreferenceSelectionBottomSheet(
                         onClick = { onValueSelected(value) },
                         extraContent = valueExtraContent?.let { { it(value, isSelected) } },
                         trailingContent = valueTrailingContent?.let { { it(value, isSelected) } },
+                        showSelectionCheck = showSelectionCheck,
                     )
                 }
             }
@@ -737,6 +742,7 @@ private fun PreferenceSelectionOption(
     onClick: () -> Unit,
     extraContent: (@Composable () -> Unit)? = null,
     trailingContent: (@Composable () -> Unit)? = null,
+    showSelectionCheck: Boolean = true,
 ) {
     val containerColor =
         if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh
@@ -788,7 +794,7 @@ private fun PreferenceSelectionOption(
                 }
             }
 
-            if (selected) {
+            if (selected && showSelectionCheck) {
                 Spacer(Modifier.width(16.dp))
                 Icon(
                     painter = painterResource(R.drawable.check),

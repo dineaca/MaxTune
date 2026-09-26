@@ -12,15 +12,15 @@ import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -34,7 +34,7 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.Card
+
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LoadingIndicator
@@ -52,20 +52,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
+
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
-import coil3.compose.AsyncImage
+
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
 import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
@@ -79,7 +80,14 @@ import moe.rukamori.archivetune.constants.visibleHomeSections
 import moe.rukamori.archivetune.home.HomeSectionEntry
 import moe.rukamori.archivetune.home.homeSectionEntries
 import moe.rukamori.archivetune.home.reservedHomeSectionTitles
-import moe.rukamori.archivetune.utils.rememberPreference
+import moe.rukamori.archivetune.utils.dataStore
+import moe.rukamori.archivetune.utils.get
+import androidx.datastore.preferences.core.Preferences
+import androidx.compose.runtime.State
+import androidx.compose.runtime.collectAsState
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+
 import moe.rukamori.archivetune.home.HomeAction
 import moe.rukamori.archivetune.home.HomeEvent
 import moe.rukamori.archivetune.home.HomeScreenState
@@ -91,7 +99,6 @@ import moe.rukamori.archivetune.playback.queues.ListQueue
 import moe.rukamori.archivetune.ui.component.ExpressivePullToRefreshBox
 import moe.rukamori.archivetune.ui.component.LocalMenuState
 import moe.rukamori.archivetune.ui.component.MenuState
-import moe.rukamori.archivetune.ui.screens.library.LibraryTopMixCard
 import moe.rukamori.archivetune.ui.utils.SnapLayoutInfoProvider
 import moe.rukamori.archivetune.viewmodels.HomeViewModel
 import moe.rukamori.archivetune.viewmodels.LibraryMixViewModel
@@ -144,6 +151,10 @@ fun HomeScreen(
         onDispose {
             viewModel.homeScrollIndex = lazyListState.firstVisibleItemIndex
             viewModel.homeScrollOffset = lazyListState.firstVisibleItemScrollOffset
+            viewModel.homeScrollKey =
+                lazyListState.layoutInfo.visibleItemsInfo
+                    .firstOrNull { it.index == lazyListState.firstVisibleItemIndex }
+                    ?.key
         }
     }
     val backStackEntry by navController.currentBackStackEntryAsState()
@@ -172,6 +183,19 @@ fun HomeScreen(
         snapshotFlow { lazyListState.layoutInfo.totalItemsCount }.first { it > 0 }
         if (lazyListState.firstVisibleItemIndex == 0 && lazyListState.firstVisibleItemScrollOffset == 0) {
             lazyListState.scrollToItem(viewModel.homeScrollIndex, viewModel.homeScrollOffset)
+        }
+        // The restored index can land on a different shelf when shelves before it were added or
+        // removed while away (e.g. top mixes arriving). Re-anchor on the item that was actually on
+        // screen when leaving, as long as it is still laid out nearby.
+        val savedKey = viewModel.homeScrollKey ?: return@LaunchedEffect
+        val firstVisibleKey =
+            lazyListState.layoutInfo.visibleItemsInfo
+                .firstOrNull { it.index == lazyListState.firstVisibleItemIndex }
+                ?.key
+        if (firstVisibleKey != savedKey) {
+            lazyListState.layoutInfo.visibleItemsInfo
+                .firstOrNull { it.key == savedKey }
+                ?.let { lazyListState.scrollToItem(it.index, viewModel.homeScrollOffset) }
         }
     }
 
@@ -348,8 +372,10 @@ private fun HomeContent(
     val libraryMixViewModel: LibraryMixViewModel = hiltViewModel()
     val topMixesState by libraryMixViewModel.topMixesUiState.collectAsStateWithLifecycle()
     val topMixes = (topMixesState as? LibraryTopMixesUiState.Success)?.mixes.orEmpty()
-    val (sectionOrder) = rememberPreference(HomeSectionOrderKey, "")
-    val (hiddenSections) = rememberPreference(HomeSectionHiddenKey, emptySet<String>())
+    // Seeded from the in-memory preference cache: starting from the defaults for one frame would lay
+    // the feed out in a different order and make a restored scroll position land on another shelf.
+    val sectionOrder by rememberSeededPreference(HomeSectionOrderKey, "")
+    val hiddenSections by rememberSeededPreference(HomeSectionHiddenKey, emptySet<String>())
     val baseEntries = homeSectionEntries(
         uiState,
         stringResource(R.string.quick_picks),
@@ -453,48 +479,41 @@ private fun HomeContent(
                             key = "home_top_mixes",
                             contentType = "top_mixes",
                         ) {
+                            // Same tile look as the other shelves: square artwork with title and
+                            // subtitle underneath.
                             LazyRow(
-                                contentPadding = PaddingValues(horizontal = 24.dp),
-                                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                                contentPadding =
+                                    WindowInsets.systemBars
+                                        .only(WindowInsetsSides.Horizontal)
+                                        .asPaddingValues(),
                                 modifier = Modifier.fillMaxWidth().animateItem(),
                             ) {
                                 item(key = "top_mixes_collection") {
-                                    Card(
-                                        modifier = Modifier
-                                            .size(180.dp, 130.dp)
-                                            .clickable { navController.navigate("top_mixes") },
-                                    ) {
-                                        Box(modifier = Modifier.fillMaxSize()) {
-                                            AsyncImage(
-                                                model = topMixes.firstNotNullOfOrNull { mix ->
-                                                    mix.tracks.firstNotNullOfOrNull { it.thumbnailUrl }
-                                                },
-                                                contentDescription = null,
-                                                contentScale = ContentScale.Crop,
-                                                fallback = painterResource(R.drawable.mix),
-                                                error = painterResource(R.drawable.mix),
-                                                modifier = Modifier.fillMaxSize(),
-                                            )
-                                            Text(
-                                                text = stringResource(R.string.home_section_library_top_mixes),
-                                                style = MaterialTheme.typography.titleMedium,
-                                                color = Color.White,
-                                                modifier = Modifier
-                                                    .align(Alignment.BottomStart)
-                                                    .fillMaxWidth()
-                                                    .background(Color.Black.copy(alpha = 0.65f))
-                                                    .padding(12.dp),
-                                            )
-                                        }
-                                    }
+                                    HomeTopMixGridItem(
+                                        title = stringResource(R.string.home_section_library_top_mixes),
+                                        subtitle =
+                                            pluralStringResource(
+                                                R.plurals.n_mix_count,
+                                                topMixes.size,
+                                                topMixes.size,
+                                            ),
+                                        thumbnails =
+                                            topMixes.mapNotNull { mix ->
+                                                mix.tracks.firstNotNullOfOrNull { it.thumbnailUrl }
+                                            },
+                                        onClick = { navController.navigate("top_mixes") },
+                                    )
                                 }
                                 items(
                                     items = topMixes,
                                     key = { mix -> mix.id },
                                     contentType = { "library_top_mix" },
                                 ) { mix ->
-                                    LibraryTopMixCard(
-                                        mix = mix,
+                                    HomeTopMixGridItem(
+                                        title = mix.title,
+                                        subtitle = mix.description,
+                                        thumbnails = mix.tracks.mapNotNull { it.thumbnailUrl },
+                                        onClick = { navController.navigate("top_mix/${mix.id}") },
                                         onPlay = {
                                             playerConnection.playQueue(
                                                 ListQueue(
@@ -503,7 +522,6 @@ private fun HomeContent(
                                                 ),
                                             )
                                         },
-                                        onOpen = { navController.navigate("top_mix/${mix.id}") },
                                     )
                                 }
                             }
@@ -769,6 +787,20 @@ private fun HomeContent(
             }
         }
     }
+}
+
+@Composable
+private fun <T> rememberSeededPreference(
+    key: Preferences.Key<T>,
+    defaultValue: T,
+): State<T> {
+    val context = LocalContext.current
+    val initial = remember(key) { context.dataStore.get(key, defaultValue) }
+    return remember(key) {
+        context.dataStore.data
+            .map { it[key] ?: defaultValue }
+            .distinctUntilChanged()
+    }.collectAsState(initial)
 }
 
 private fun androidx.compose.foundation.lazy.LazyListScope.sectionSpacer(key: String) {

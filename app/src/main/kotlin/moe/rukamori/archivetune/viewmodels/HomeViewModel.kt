@@ -252,6 +252,9 @@ class HomeViewModel
         var homeScrollIndex: Int = 0
         var homeScrollOffset: Int = 0
 
+        /** Key of the first visible feed item, so the position survives shelves shifting in the list. */
+        var homeScrollKey: Any? = null
+
         private val _accountName = MutableStateFlow("")
         val accountName: StateFlow<String> = _accountName.asStateFlow()
         private val _accountImageUrl = MutableStateFlow<String?>(null)

@@ -145,7 +145,7 @@ class AutoPlaylistViewModel
                 try {
                     when (playlist) {
                         "liked" -> syncUtils.syncLikedSongs()
-                        "liked_more" -> syncUtils.uploadLikedMoreSongsToYouTube()
+                        "liked_more" -> syncUtils.syncLikedMoreSongs()
                         else -> Unit
                     }
                 } catch (e: Exception) {
