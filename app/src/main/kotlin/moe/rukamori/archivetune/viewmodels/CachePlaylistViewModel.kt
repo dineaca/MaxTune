@@ -42,6 +42,14 @@ class CachePlaylistViewModel
         private val _cachedSongs = MutableStateFlow<List<Song>>(emptyList())
         val cachedSongs: StateFlow<List<Song>> = _cachedSongs
 
+        /** Lifetime play count per song id, used to sort cached songs by how often they were played. */
+        val playCounts: StateFlow<Map<String, Long>> =
+            database
+                .songPlayCounts()
+                .map { counts -> counts.associate { it.songId to it.playCount } }
+                .flowOn(Dispatchers.IO)
+                .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000L), emptyMap())
+
         init {
             viewModelScope.launch(Dispatchers.IO) {
                 while (true) {
@@ -89,6 +97,16 @@ class CachePlaylistViewModel
 
         fun removeSongFromCache(songId: String) {
             playerCache.removeResource(songId)
+        }
+
+        /** Evicts several songs off the main thread and drops them from the list right away. */
+        fun removeSongsFromCache(songIds: Collection<String>) {
+            val ids = songIds.toSet()
+            if (ids.isEmpty()) return
+            _cachedSongs.value = _cachedSongs.value.filterNot { it.id in ids }
+            viewModelScope.launch(Dispatchers.IO) {
+                ids.forEach(playerCache::removeResource)
+            }
         }
 
         private companion object {

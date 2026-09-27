@@ -491,6 +491,11 @@ val ArtistSongSortTypeKey = stringPreferencesKey("artistSongSortType")
 val ArtistSongSortDescendingKey = booleanPreferencesKey("artistSongSortDescending")
 val MixSortTypeKey = stringPreferencesKey("mixSortType")
 val MixSortDescendingKey = booleanPreferencesKey("albumSortDescending")
+/** Chained sort levels for downloaded songs, e.g. `NAME:asc,BITRATE:desc`. */
+val DownloadedSongSortChainKey = stringPreferencesKey("downloadedSongSortChain")
+
+/** Chained sort levels for cached songs, e.g. `NAME:asc,BITRATE:desc`. */
+val CachedSongSortChainKey = stringPreferencesKey("cachedSongSortChain")
 
 val SongFilterKey = stringPreferencesKey("songFilter")
 val ArtistFilterKey = stringPreferencesKey("artistFilter")
@@ -556,6 +561,18 @@ enum class SongSortType {
     NAME,
     ARTIST,
     PLAY_TIME,
+}
+
+/** Sort order for songs stored on the device: downloaded songs and cached songs. */
+enum class StoredSongSortType {
+    DATE_ADDED,
+    NAME,
+    ARTIST,
+    PLAY_COUNT,
+    PLAY_TIME,
+    SIZE,
+    DURATION,
+    BITRATE,
 }
 
 enum class PlaylistSongSortType {

@@ -238,6 +238,21 @@
     <string name="sort_by_custom">Custom order</string>
     <string name="sort_order_ascending">Ascending</string>
     <string name="sort_order_descending">Descending</string>
+    <string name="sort_by_play_count">Play count</string>
+    <string name="sort_by_size">Size</string>
+    <string name="sort_by_duration">Duration</string>
+    <string name="sort_by_bitrate">Bitrate</string>
+    <string name="sort_then_by">Then by</string>
+    <string name="sort_remove_level">Remove sort level</string>
+    <string name="select_all">Select all</string>
+    <plurals name="remove_selected_downloads_confirm">
+        <item quantity="one">Remove %d selected download? This action cannot be undone.</item>
+        <item quantity="other">Remove %d selected downloads? This action cannot be undone.</item>
+    </plurals>
+    <plurals name="remove_selected_from_cache_confirm">
+        <item quantity="one">Remove %d selected song from the cache?</item>
+        <item quantity="other">Remove %d selected songs from the cache?</item>
+    </plurals>
     <string name="media_id">Media id</string>
     <string name="mime_type">MIME type</string>
     <string name="no_matching_playlists">No matching playlists</string>

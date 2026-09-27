@@ -31,6 +31,8 @@ data class DownloadRepositorySnapshot(
     val playlists: List<Playlist>,
     val playlistSongMaps: List<PlaylistSongMap>,
     val downloads: Map<String, Download>,
+    /** Lifetime play count per song id; songs never played are absent. */
+    val playCounts: Map<String, Long> = emptyMap(),
 )
 
 interface DownloadRepository {
@@ -57,13 +59,15 @@ class Media3DownloadRepository
                 database.allAlbumsForDownloads(),
                 database.allPlaylistsForDownloads(),
                 database.allPlaylistSongMapsForDownloads(),
-            ) { songs, albums, playlists, playlistSongMaps ->
+                database.songPlayCounts(),
+            ) { songs, albums, playlists, playlistSongMaps, playCounts ->
                 DownloadRepositorySnapshot(
                     songs = songs,
                     albums = albums,
                     playlists = playlists,
                     playlistSongMaps = playlistSongMaps,
                     downloads = emptyMap(),
+                    playCounts = playCounts.associate { it.songId to it.playCount },
                 )
             }.combine(downloadUtil.downloads) { snapshot, downloads ->
                 snapshot.copy(downloads = downloads)

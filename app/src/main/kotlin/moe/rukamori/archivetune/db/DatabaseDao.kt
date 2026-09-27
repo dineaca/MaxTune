@@ -56,6 +56,7 @@ import moe.rukamori.archivetune.db.entities.Song
 import moe.rukamori.archivetune.db.entities.SongAlbumMap
 import moe.rukamori.archivetune.db.entities.SongArtistMap
 import moe.rukamori.archivetune.db.entities.SongEntity
+import moe.rukamori.archivetune.db.entities.SongPlayCount
 import moe.rukamori.archivetune.db.entities.SongWithStats
 import moe.rukamori.archivetune.db.entities.TagEntity
 import moe.rukamori.archivetune.extensions.reversed
@@ -1503,6 +1504,9 @@ interface DatabaseDao {
         """,
     )
     fun playlistPlayCounts(): Flow<List<PlaylistPlayCount>>
+
+    @Query("SELECT song AS songId, SUM(count) AS playCount FROM playCount GROUP BY song")
+    fun songPlayCounts(): Flow<List<SongPlayCount>>
 
     @Transaction
     @Query(

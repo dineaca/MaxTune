@@ -15,7 +15,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -68,10 +67,8 @@ import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
 import moe.rukamori.archivetune.LocalPlayerConnection
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.constants.AppBarHeight
+import moe.rukamori.archivetune.constants.CachedSongSortChainKey
 import moe.rukamori.archivetune.constants.HideExplicitKey
-import moe.rukamori.archivetune.constants.SongSortDescendingKey
-import moe.rukamori.archivetune.constants.SongSortType
-import moe.rukamori.archivetune.constants.SongSortTypeKey
 import moe.rukamori.archivetune.extensions.toMediaItem
 import moe.rukamori.archivetune.extensions.togglePlayPause
 import moe.rukamori.archivetune.playback.queues.ListQueue
@@ -82,16 +79,16 @@ import moe.rukamori.archivetune.ui.component.LocalMenuState
 import moe.rukamori.archivetune.ui.component.MediaDetailHero
 import moe.rukamori.archivetune.ui.component.CollectionDownloadActions
 import moe.rukamori.archivetune.ui.component.SongListItem
-import moe.rukamori.archivetune.ui.component.SortHeader
+import moe.rukamori.archivetune.ui.component.SortChainHeader
 import moe.rukamori.archivetune.ui.menu.SelectionSongMenu
 import moe.rukamori.archivetune.ui.menu.SongMenu
 import moe.rukamori.archivetune.ui.utils.ItemWrapper
 import moe.rukamori.archivetune.ui.utils.backToMain
 import moe.rukamori.archivetune.ui.utils.HeaderDownloadItem
-import moe.rukamori.archivetune.utils.rememberEnumPreference
 import moe.rukamori.archivetune.utils.rememberPreference
+import moe.rukamori.archivetune.utils.rememberStoredSongSortChain
+import moe.rukamori.archivetune.utils.sortedForStorage
 import moe.rukamori.archivetune.viewmodels.CachePlaylistViewModel
-import java.time.LocalDateTime
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class)
 @Composable
@@ -108,39 +105,16 @@ fun CachePlaylistScreen(
     val isPlaying by playerConnection.isPlaying.collectAsState()
     val mediaMetadata by playerConnection.mediaMetadata.collectAsState()
     val cachedSongs by viewModel.cachedSongs.collectAsState()
+    val playCounts by viewModel.playCounts.collectAsState()
 
-    val (sortType, onSortTypeChange) =
-        rememberEnumPreference(
-            SongSortTypeKey,
-            SongSortType.CREATE_DATE,
-        )
-    val (sortDescending, onSortDescendingChange) = rememberPreference(SongSortDescendingKey, true)
+    val (sortChain, onSortChainChange) = rememberStoredSongSortChain(CachedSongSortChainKey)
     val hideExplicit by rememberPreference(key = HideExplicitKey, defaultValue = false)
 
     val wrappedSongs =
-        remember(cachedSongs, sortType, sortDescending) {
-            val sortedSongs =
-                when (sortType) {
-                    SongSortType.CREATE_DATE -> {
-                        cachedSongs.sortedBy { it.song.dateDownload ?: LocalDateTime.MIN }
-                    }
-
-                    SongSortType.NAME -> {
-                        cachedSongs.sortedBy { it.song.title }
-                    }
-
-                    SongSortType.ARTIST -> {
-                        cachedSongs.sortedBy { song ->
-                            song.artists.joinToString(separator = "") { artist -> artist.name }
-                        }
-                    }
-
-                    SongSortType.PLAY_TIME -> {
-                        cachedSongs.sortedBy { it.song.totalPlayTime }
-                    }
-                }.let { if (sortDescending) it.reversed() else it }
-
-            sortedSongs.map { song -> ItemWrapper(song) }
+        remember(cachedSongs, playCounts, sortChain) {
+            cachedSongs
+                .sortedForStorage(sortChain, playCounts)
+                .map { song -> ItemWrapper(song) }
         }.toMutableStateList()
 
     var selection by remember { mutableStateOf(false) }
@@ -294,26 +268,11 @@ fun CachePlaylistScreen(
                 if (filteredSongs.isNotEmpty()) {
                     // Sort Header
                     item(key = "sortHeader") {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.padding(start = 16.dp),
-                        ) {
-                            SortHeader(
-                                sortType = sortType,
-                                sortDescending = sortDescending,
-                                onSortTypeChange = onSortTypeChange,
-                                onSortDescendingChange = onSortDescendingChange,
-                                sortTypeText = { sortType ->
-                                    when (sortType) {
-                                        SongSortType.CREATE_DATE -> R.string.sort_by_create_date
-                                        SongSortType.NAME -> R.string.sort_by_name
-                                        SongSortType.ARTIST -> R.string.sort_by_artist
-                                        SongSortType.PLAY_TIME -> R.string.sort_by_play_time
-                                    }
-                                },
-                                modifier = Modifier.weight(1f),
-                            )
-                        }
+                        SortChainHeader(
+                            chain = sortChain,
+                            onChainChange = onSortChainChange,
+                            modifier = Modifier.padding(horizontal = 16.dp),
+                        )
                     }
                 }
 
@@ -487,9 +446,7 @@ fun CachePlaylistScreen(
                 if (selection) {
                     val count = wrappedSongs.count { it.isSelected }
                     androidx.compose.material3.IconButton(onClick = {
-                        wrappedSongs.filter { it.isSelected }.forEach {
-                            viewModel.removeSongFromCache(it.item.id)
-                        }
+                        viewModel.removeSongsFromCache(wrappedSongs.filter { it.isSelected }.map { it.item.id })
                         selection = false
                     }) {
                         Icon(

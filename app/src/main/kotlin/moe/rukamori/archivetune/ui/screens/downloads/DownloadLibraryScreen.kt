@@ -16,6 +16,8 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -40,6 +42,7 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ContainedLoadingIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -79,6 +82,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -95,6 +100,7 @@ import kotlinx.coroutines.launch
 import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
 import moe.rukamori.archivetune.LocalPlayerConnection
 import moe.rukamori.archivetune.R
+import moe.rukamori.archivetune.constants.DownloadedSongSortChainKey
 import moe.rukamori.archivetune.downloads.DownloadEntryUiModel
 import moe.rukamori.archivetune.downloads.DownloadMediaType
 import moe.rukamori.archivetune.downloads.DownloadSectionUiModel
@@ -103,9 +109,12 @@ import moe.rukamori.archivetune.downloads.RestoredQueueMode
 import moe.rukamori.archivetune.extensions.toMediaItem
 import moe.rukamori.archivetune.playback.queues.ListQueue
 import moe.rukamori.archivetune.ui.component.EmptyPlaceholder
+import moe.rukamori.archivetune.ui.component.SortChainHeader
 import moe.rukamori.archivetune.ui.utils.backToMain
 import moe.rukamori.archivetune.ui.utils.formatFileSize
+import moe.rukamori.archivetune.utils.StoredSongSortKey
 import moe.rukamori.archivetune.utils.makeTimeString
+import moe.rukamori.archivetune.utils.rememberStoredSongSortChain
 import moe.rukamori.archivetune.viewmodels.DownloadLibraryEvent
 import moe.rukamori.archivetune.viewmodels.DownloadRemovalConfirmation
 import moe.rukamori.archivetune.viewmodels.DownloadLibraryScreenState
@@ -120,6 +129,7 @@ fun DownloadLibraryScreen(
     val state by viewModel.screenState.collectAsStateWithLifecycle()
     val playerConnection = LocalPlayerConnection.current
     val snackbarHostState = remember { SnackbarHostState() }
+    val (sortChain, onSortChainChange) = rememberStoredSongSortChain(DownloadedSongSortChainKey)
 
     LaunchedEffect(viewModel, playerConnection) {
         viewModel.events.collect { event ->
@@ -170,6 +180,12 @@ fun DownloadLibraryScreen(
         onPauseRestoredQueue = viewModel::pauseRestoredQueue,
         onResumeRestoredQueue = viewModel::resumeRestoredQueue,
         onSkipRestoredQueue = viewModel::skipRestoredQueue,
+        sortChain = sortChain,
+        onSortChainChange = onSortChainChange,
+        onToggleEntrySelection = viewModel::toggleSelection,
+        onToggleSelectAll = viewModel::toggleSelectAll,
+        onClearSelection = viewModel::clearSelection,
+        onRequestRemoveSelected = viewModel::requestRemoveSelected,
     )
 }
 
@@ -199,16 +215,37 @@ private fun DownloadLibraryScreenContent(
     onPauseRestoredQueue: () -> Unit,
     onResumeRestoredQueue: () -> Unit,
     onSkipRestoredQueue: () -> Unit,
+    sortChain: List<StoredSongSortKey>,
+    onSortChainChange: (List<StoredSongSortKey>) -> Unit,
+    onToggleEntrySelection: (DownloadEntryUiModel) -> Unit,
+    onToggleSelectAll: () -> Unit,
+    onClearSelection: () -> Unit,
+    onRequestRemoveSelected: () -> Unit,
 ) {
     val selectedTab = state.selectedTab()
     val query = state.query()
     val isSearchActive = state.isSearchActive()
+    val selectedEntryIds = (state as? DownloadLibraryScreenState.Success)?.selectedEntryIds.orEmpty()
+    val isSelectionMode = selectedEntryIds.isNotEmpty()
+    val allEntriesSelected =
+        (state as? DownloadLibraryScreenState.Success)
+            ?.library
+            ?.downloadedSections
+            ?.all { section -> section.entries.all { entry -> entry.id in selectedEntryIds } } == true
     val tabs = remember { DownloadLibraryTab.entries }
     val pagerState = rememberPagerState(initialPage = tabs.indexOf(selectedTab), pageCount = { tabs.size })
     val scope = rememberCoroutineScope()
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
 
     BackHandler(enabled = isSearchActive, onBack = onCloseSearch)
+    BackHandler(enabled = isSelectionMode && !isSearchActive, onBack = onClearSelection)
+
+    val downloadedSortHeader: @Composable () -> Unit = {
+        SortChainHeader(
+            chain = sortChain,
+            onChainChange = onSortChainChange,
+        )
+    }
 
     LaunchedEffect(selectedTab) {
         val targetPage = tabs.indexOf(selectedTab)
@@ -278,29 +315,68 @@ private fun DownloadLibraryScreenContent(
                         MediumFlexibleTopAppBar(
                             title = {
                                 Text(
-                                    text = stringResource(R.string.downloads),
+                                    text =
+                                        if (isSelectionMode) {
+                                            pluralStringResource(
+                                                R.plurals.n_selected,
+                                                selectedEntryIds.size,
+                                                selectedEntryIds.size,
+                                            )
+                                        } else {
+                                            stringResource(R.string.downloads)
+                                        },
                                     fontWeight = FontWeight.Bold,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                 )
                             },
                             navigationIcon = {
-                                moe.rukamori.archivetune.ui.component.IconButton(
-                                    onClick = onBack,
-                                    onLongClick = onBackToMain,
-                                ) {
-                                    Icon(
-                                        painter = painterResource(R.drawable.arrow_back),
-                                        contentDescription = null,
-                                    )
+                                if (isSelectionMode) {
+                                    IconButton(onClick = onClearSelection) {
+                                        Icon(
+                                            painter = painterResource(R.drawable.close),
+                                            contentDescription = stringResource(R.string.clear_selection),
+                                        )
+                                    }
+                                } else {
+                                    moe.rukamori.archivetune.ui.component.IconButton(
+                                        onClick = onBack,
+                                        onLongClick = onBackToMain,
+                                    ) {
+                                        Icon(
+                                            painter = painterResource(R.drawable.arrow_back),
+                                            contentDescription = null,
+                                        )
+                                    }
                                 }
                             },
                             actions = {
-                                IconButton(onClick = onActivateSearch) {
-                                    Icon(
-                                        painter = painterResource(R.drawable.search),
-                                        contentDescription = stringResource(R.string.search),
-                                    )
+                                if (isSelectionMode) {
+                                    IconButton(onClick = onToggleSelectAll) {
+                                        Icon(
+                                            painter =
+                                                painterResource(
+                                                    if (allEntriesSelected) R.drawable.deselect else R.drawable.select_all,
+                                                ),
+                                            contentDescription =
+                                                stringResource(
+                                                    if (allEntriesSelected) R.string.clear_selection else R.string.select_all,
+                                                ),
+                                        )
+                                    }
+                                    IconButton(onClick = onRequestRemoveSelected) {
+                                        Icon(
+                                            painter = painterResource(R.drawable.delete),
+                                            contentDescription = stringResource(R.string.remove_download),
+                                        )
+                                    }
+                                } else {
+                                    IconButton(onClick = onActivateSearch) {
+                                        Icon(
+                                            painter = painterResource(R.drawable.search),
+                                            contentDescription = stringResource(R.string.search),
+                                        )
+                                    }
                                 }
                             },
                             colors =
@@ -348,6 +424,9 @@ private fun DownloadLibraryScreenContent(
                     progressSections = emptyList(),
                     restoredQueue = null,
                     contentPadding = innerPadding,
+                    downloadedHeader = null,
+                    selectedEntryIds = emptySet(),
+                    onToggleEntrySelection = onToggleEntrySelection,
                     onOpenEntry = onOpenEntry,
                     onPauseEntry = onPauseEntry,
                     onResumeEntry = onResumeEntry,
@@ -371,6 +450,9 @@ private fun DownloadLibraryScreenContent(
                     progressSections = state.library.progressSections,
                     restoredQueue = state.library.restoredQueue,
                     contentPadding = innerPadding,
+                    downloadedHeader = downloadedSortHeader,
+                    selectedEntryIds = selectedEntryIds,
+                    onToggleEntrySelection = onToggleEntrySelection,
                     onOpenEntry = onOpenEntry,
                     onPauseEntry = onPauseEntry,
                     onResumeEntry = onResumeEntry,
@@ -393,7 +475,7 @@ private fun DownloadLibraryScreenContent(
         AlertDialog(
             onDismissRequest = onDismissRemoveConfirmation,
             title = { Text(stringResource(R.string.remove_download)) },
-            text = { Text(stringResource(pendingRemoval.confirmationMessageRes())) },
+            text = { Text(pendingRemoval.confirmationMessage()) },
             confirmButton = {
                 TextButton(onClick = onConfirmRemove) {
                     Text(stringResource(R.string.delete))
@@ -459,6 +541,9 @@ private fun DownloadPager(
     progressSections: List<DownloadSectionUiModel>,
     restoredQueue: RestoredDownloadQueueUiModel?,
     contentPadding: PaddingValues,
+    downloadedHeader: (@Composable () -> Unit)?,
+    selectedEntryIds: Set<String>,
+    onToggleEntrySelection: (DownloadEntryUiModel) -> Unit,
     onOpenEntry: (DownloadEntryUiModel) -> Unit,
     onPauseEntry: (DownloadEntryUiModel) -> Unit,
     onResumeEntry: (DownloadEntryUiModel) -> Unit,
@@ -485,6 +570,10 @@ private fun DownloadPager(
             // The restored-backup queue is pending download work, so it belongs to the In progress tab only.
             restoredQueue = restoredQueue.takeIf { inProgress && query.isBlank() },
             contentPadding = contentPadding,
+            header = downloadedHeader.takeIf { !inProgress },
+            // Multi-selection is only offered for finished downloads.
+            selectedEntryIds = if (inProgress) emptySet() else selectedEntryIds,
+            onToggleEntrySelection = if (inProgress) null else onToggleEntrySelection,
             onOpenEntry = onOpenEntry,
             onPauseEntry = onPauseEntry,
             onResumeEntry = onResumeEntry,
@@ -508,6 +597,9 @@ private fun DownloadSections(
     query: String,
     restoredQueue: RestoredDownloadQueueUiModel?,
     contentPadding: PaddingValues,
+    header: (@Composable () -> Unit)?,
+    selectedEntryIds: Set<String>,
+    onToggleEntrySelection: ((DownloadEntryUiModel) -> Unit)?,
     onOpenEntry: (DownloadEntryUiModel) -> Unit,
     onPauseEntry: (DownloadEntryUiModel) -> Unit,
     onResumeEntry: (DownloadEntryUiModel) -> Unit,
@@ -522,6 +614,8 @@ private fun DownloadSections(
     onSkipRestoredQueue: () -> Unit,
 ) {
     var expandedItemIds by remember { mutableStateOf(emptySet<String>()) }
+    val haptic = LocalHapticFeedback.current
+    val selectionMode = selectedEntryIds.isNotEmpty()
     if (sections.isEmpty() && restoredQueue == null) {
         EmptyPlaceholder(
             icon =
@@ -561,6 +655,16 @@ private fun DownloadSections(
             ),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
+        if (header != null && sections.isNotEmpty()) {
+            item(
+                key = SORT_HEADER_ITEM_KEY,
+                contentType = CONTENT_TYPE_SORT_HEADER,
+            ) {
+                Box(modifier = Modifier.fillMaxWidth().widthIn(max = 840.dp)) {
+                    header()
+                }
+            }
+        }
         if (restoredQueue != null) {
             item(
                 key = RESTORED_QUEUE_ITEM_KEY,
@@ -627,16 +731,33 @@ private fun DownloadSections(
                         expandedItemIds + entry.id
                     }
                 }
+                val toggleSelection =
+                    onToggleEntrySelection?.let { toggle ->
+                        remember(entry, toggle) { { toggle(entry) } }
+                    }
+                val startSelection =
+                    toggleSelection?.let { toggle ->
+                        {
+                            if (!selectionMode) {
+                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                toggle()
+                            }
+                        }
+                    }
                 DownloadEntry(
                     entry = entry,
                     inProgress = inProgress,
-                    onOpen = openAction,
+                    onOpen = if (selectionMode && toggleSelection != null) toggleSelection else openAction,
                     onPause = pauseAction,
                     onResume = resumeAction,
                     onRemove = removeAction,
                     isExpanded = isExpanded,
-                    onExpandToggle = toggleExpand,
+                    onExpandToggle = if (selectionMode && toggleSelection != null) toggleSelection else toggleExpand,
                     onRemoveChild = if (inProgress) onRemoveEntry else onRequestRemoveEntry,
+                    onLongClick = startSelection,
+                    selectionMode = selectionMode,
+                    isSelected = entry.id in selectedEntryIds,
+                    onToggleSelection = toggleSelection ?: {},
                     modifier = Modifier.fillMaxWidth().widthIn(max = 840.dp).animateItem(),
                 )
             }
@@ -870,6 +991,7 @@ private fun DownloadSectionHeader(
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun DownloadEntry(
     entry: DownloadEntryUiModel,
@@ -882,12 +1004,27 @@ private fun DownloadEntry(
     isExpanded: Boolean = false,
     onExpandToggle: () -> Unit = {},
     onRemoveChild: (DownloadEntryUiModel) -> Unit = {},
+    onLongClick: (() -> Unit)? = null,
+    selectionMode: Boolean = false,
+    isSelected: Boolean = false,
+    onToggleSelection: () -> Unit = {},
 ) {
+    val containerColor =
+        if (isSelected) {
+            MaterialTheme.colorScheme.secondaryContainer
+        } else {
+            MaterialTheme.colorScheme.surfaceContainerLow
+        }
     Card(
-        onClick = if (inProgress || entry.children.isEmpty()) onOpen else onExpandToggle,
-        modifier = modifier,
+        modifier =
+            modifier
+                .clip(MaterialTheme.shapes.extraLarge)
+                .combinedClickable(
+                    onClick = if (inProgress || entry.children.isEmpty()) onOpen else onExpandToggle,
+                    onLongClick = onLongClick,
+                ),
         shape = MaterialTheme.shapes.extraLarge,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        colors = CardDefaults.cardColors(containerColor = containerColor),
     ) {
         ListItem(
             headlineContent = {
@@ -953,7 +1090,12 @@ private fun DownloadEntry(
                 )
             },
             trailingContent = {
-                Row(
+                if (selectionMode) {
+                    Checkbox(
+                        checked = isSelected,
+                        onCheckedChange = { onToggleSelection() },
+                    )
+                } else Row(
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -998,7 +1140,7 @@ private fun DownloadEntry(
                     )
                 }
             },
-            colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+            colors = ListItemDefaults.colors(containerColor = containerColor),
         )
         if (isExpanded && entry.children.isNotEmpty()) {
             HorizontalDivider(
@@ -1050,11 +1192,13 @@ private fun DownloadEntry(
                                         modifier = Modifier.padding(end = 8.dp),
                                     )
                                 }
-                                PrimaryFilledIconButton(
-                                    icon = R.drawable.delete,
-                                    contentDescription = stringResource(R.string.remove_download),
-                                    onClick = { onRemoveChild(child) },
-                                )
+                                if (!selectionMode) {
+                                    PrimaryFilledIconButton(
+                                        icon = R.drawable.delete,
+                                        contentDescription = stringResource(R.string.remove_download),
+                                        onClick = { onRemoveChild(child) },
+                                    )
+                                }
                             }
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
@@ -1141,13 +1285,18 @@ private fun DownloadLibraryScreenState.isSearchActive(): Boolean =
         is DownloadLibraryScreenState.Error -> isSearchActive
     }
 
-private fun DownloadRemovalConfirmation.confirmationMessageRes(): Int =
+@Composable
+private fun DownloadRemovalConfirmation.confirmationMessage(): String =
     when (this) {
-        is DownloadRemovalConfirmation.Entry -> R.string.remove_download_confirm
-        is DownloadRemovalConfirmation.Section -> R.string.remove_download_section_confirm
+        is DownloadRemovalConfirmation.Entry -> stringResource(R.string.remove_download_confirm)
+        is DownloadRemovalConfirmation.Section -> stringResource(R.string.remove_download_section_confirm)
+        is DownloadRemovalConfirmation.Selection ->
+            pluralStringResource(R.plurals.remove_selected_downloads_confirm, entries.size, entries.size)
     }
 
 private const val RESTORED_QUEUE_ITEM_KEY = "restored_queue"
+private const val SORT_HEADER_ITEM_KEY = "sort_header"
+private const val CONTENT_TYPE_SORT_HEADER = "download_sort_header"
 private const val CONTENT_TYPE_RESTORED_QUEUE = "restored_download_queue"
 private const val CONTENT_TYPE_SECTION_HEADER = "download_section_header"
 private const val CONTENT_TYPE_DOWNLOAD_ENTRY = "download_entry"

@@ -43,6 +43,18 @@ data class DownloadEntryUiModel(
     val paused: Boolean,
     val failed: Boolean,
     val children: List<DownloadEntryUiModel> = emptyList(),
+    /** Bytes on disk for [songIds], used for sorting. */
+    val sizeBytes: Long = 0L,
+    /** Summed lifetime play count of [songIds]. */
+    val playCount: Long = 0L,
+    /** Summed listening time of [songIds], in milliseconds. */
+    val playTimeMs: Long = 0L,
+    /** Summed duration of [songIds], in seconds. */
+    val totalDurationSeconds: Long = 0L,
+    /** Most recent download update time of [songIds], in epoch milliseconds. */
+    val downloadedAtMs: Long = 0L,
+    /** Stream bitrate in bits per second; the average over [songIds] with a known format, 0 if unknown. */
+    val bitrate: Int = 0,
 )
 
 @Immutable
@@ -174,6 +186,13 @@ class ManageDownloadsUseCase
                     ).takeIf { it.isNotEmpty() }?.let {
                         add(DownloadSectionUiModel(DownloadMediaType.SONG, it))
                     }
+                }.map { section ->
+                    section.copy(
+                        entries =
+                            section.entries.map { entry ->
+                                entry.withSortMetrics(songsById, snapshot.downloads, snapshot.playCounts)
+                            },
+                    )
                 }
 
             val progressSections =
@@ -409,6 +428,40 @@ class ManageDownloadsUseCase
                 children = children,
             )
         }
+
+        /** Fills the aggregate values the Downloaded tab sorts by, recursing into grouped children. */
+        private fun DownloadEntryUiModel.withSortMetrics(
+            songsById: Map<String, Song>,
+            downloads: Map<String, Download>,
+            playCounts: Map<String, Long>,
+        ): DownloadEntryUiModel =
+            copy(
+                sizeBytes =
+                    songIds.sumOf { songId ->
+                        downloads[songId]
+                            ?.let { download ->
+                                download.contentLength.takeIf { it > 0L }
+                                    ?: download.bytesDownloaded.takeIf { it > 0L }
+                            }
+                            ?: songsById[songId]?.format?.contentLength?.coerceAtLeast(0L)
+                            ?: 0L
+                    },
+                playCount = songIds.sumOf { songId -> playCounts[songId] ?: 0L },
+                playTimeMs = songIds.sumOf { songId -> songsById[songId]?.song?.totalPlayTime ?: 0L },
+                totalDurationSeconds =
+                    songIds.sumOf { songId ->
+                        (songsById[songId]?.song?.duration ?: 0).coerceAtLeast(0).toLong()
+                    },
+                downloadedAtMs = songIds.maxOfOrNull { songId -> downloads[songId]?.updateTimeMs ?: 0L } ?: 0L,
+                bitrate =
+                    songIds
+                        .mapNotNull { songId -> songsById[songId]?.format?.bitrate?.takeIf { it > 0 } }
+                        .takeIf { it.isNotEmpty() }
+                        ?.average()
+                        ?.roundToInt()
+                        ?: 0,
+                children = children.map { child -> child.withSortMetrics(songsById, downloads, playCounts) },
+            )
 
         private fun calculateSpeeds(
             downloads: Map<String, Download>,
