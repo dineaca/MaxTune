@@ -90,6 +90,15 @@ class ScheduledBackupRepository
                     }.toScheduledBackupSettings()
             }
 
+        /** Time of the last scheduled backup that completed, or null if none did yet. */
+        suspend fun getLastSuccessfulRunAt(): Long? = context.dataStore.data.first()[LAST_SUCCESSFUL_RUN_KEY]
+
+        suspend fun recordSuccessfulRun(atMillis: Long) {
+            context.dataStore.edit { preferences ->
+                preferences[LAST_SUCCESSFUL_RUN_KEY] = atMillis
+            }
+        }
+
         suspend fun updateDirectory(uri: Uri): ScheduledBackupSettings =
             updateMutex.withLock {
                 context.contentResolver.takePersistableUriPermission(
@@ -133,12 +142,14 @@ class ScheduledBackupRepository
             private val DIRECTORY_URI_KEY = stringPreferencesKey("scheduledBackupDirectoryUri")
             private val DIRECTORY_NAME_KEY = stringPreferencesKey("scheduledBackupDirectoryName")
             private val OVERWRITE_KEY = booleanPreferencesKey("scheduledBackupOverwriteExisting")
+            private val LAST_SUCCESSFUL_RUN_KEY = longPreferencesKey("scheduledBackupLastSuccessfulRunAt")
 
             val NON_PORTABLE_PREFERENCE_KEYS: Set<String> =
                 setOf(
                     ENABLED_KEY.name,
                     DIRECTORY_URI_KEY.name,
                     DIRECTORY_NAME_KEY.name,
+                    LAST_SUCCESSFUL_RUN_KEY.name,
                 )
 
             private fun androidx.datastore.preferences.core.Preferences.toScheduledBackupSettings(): ScheduledBackupSettings =
@@ -150,7 +161,15 @@ class ScheduledBackupRepository
                             ?: ScheduledBackupFrequency.WEEKLY,
                     customDateEpochDay = this[CUSTOM_DATE_KEY],
                     directoryUri = this[DIRECTORY_URI_KEY]?.let(Uri::parse),
-                    directoryName = this[DIRECTORY_NAME_KEY],
+                    // A folder chosen before its name was stored still counts as chosen.
+                    directoryName =
+                        this[DIRECTORY_NAME_KEY]
+                            ?: this[DIRECTORY_URI_KEY]?.let { stored ->
+                                runCatching {
+                                    val documentId = DocumentsContract.getTreeDocumentId(Uri.parse(stored))
+                                    documentId.substringAfterLast(':').ifBlank { documentId }
+                                }.getOrNull()
+                            },
                     overwriteExisting = this[OVERWRITE_KEY] ?: false,
                 )
         }

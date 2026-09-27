@@ -718,7 +718,7 @@
     <string name="ai_usage_title">Where AI is used</string>
     <string name="ai_usage_intro">A configured AI provider powers these features:</string>
     <string name="ai_usage_lyrics">Lyrics translation: translate synced or plain lyrics into your language on demand.</string>
-    <string name="ai_usage_mixes">Personalized mixes: build Top Mixes for your library from your recent listening history.</string>
+    <string name="ai_usage_mixes">Personalized mixes: build \'Top mixes for you\' from your recent listening history.</string>
     <string name="ai_usage_hint">Set a provider, API key, and model below to enable them. Each provider remembers its own API key and model.</string>
     <string name="ai_custom_endpoint">Custom endpoint</string>
     <string name="ai_custom_endpoint_desc">Base URL of an OpenAI compatible API, for example https://api.example.com/v1</string>

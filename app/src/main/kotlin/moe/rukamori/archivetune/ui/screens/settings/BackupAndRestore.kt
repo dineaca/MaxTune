@@ -758,7 +758,9 @@ private fun ScheduledBackupSection(
                 icon = { Icon(painterResource(R.drawable.backup), contentDescription = null) },
                 checked = data.overwriteExisting,
                 onCheckedChange = onOverwriteChanged,
-                isEnabled = enabled && data.directoryName != null,
+                // Configurable at any time, also before a folder is chosen; it applies to the next
+                // scheduled backup.
+                isEnabled = enabled,
             )
         }
     }

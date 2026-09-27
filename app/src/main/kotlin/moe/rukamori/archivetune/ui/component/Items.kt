@@ -114,12 +114,15 @@ import moe.rukamori.archivetune.constants.GridThumbnailCornerRadius
 import moe.rukamori.archivetune.constants.GridThumbnailHeight
 import moe.rukamori.archivetune.constants.ListItemHeight
 import moe.rukamori.archivetune.constants.ListThumbnailSize
+import moe.rukamori.archivetune.constants.ShowCodecOnPlayerKey
 import moe.rukamori.archivetune.constants.SwipeToSongKey
 import moe.rukamori.archivetune.constants.ThumbnailCornerRadius
 import moe.rukamori.archivetune.db.entities.Album
 import moe.rukamori.archivetune.db.entities.Artist
+import moe.rukamori.archivetune.db.entities.FormatEntity
 import moe.rukamori.archivetune.db.entities.Playlist
 import moe.rukamori.archivetune.db.entities.Song
+import moe.rukamori.archivetune.db.entities.formattedBitrate
 import moe.rukamori.archivetune.extensions.toMediaItem
 import moe.rukamori.archivetune.innertube.YouTube
 import moe.rukamori.archivetune.innertube.models.AlbumItem
@@ -361,6 +364,26 @@ private fun SongSourceIcon(isLocal: Boolean) {
     )
 }
 
+/**
+ * Bitrate label for a song whose format is already stored (it was played, cached or downloaded),
+ * or null when the "display codec" option is off or no bitrate is known yet.
+ */
+@Composable
+fun storedBitrateText(format: FormatEntity?): String? {
+    val showBitrate by rememberPreference(ShowCodecOnPlayerKey, defaultValue = false)
+    return if (showBitrate) format?.formattedBitrate() else null
+}
+
+/** Same as [storedBitrateText] but looks the stored format up by song id. */
+@Composable
+fun storedBitrateText(songId: String): String? {
+    val showBitrate by rememberPreference(ShowCodecOnPlayerKey, defaultValue = false)
+    if (!showBitrate) return null
+    val database = LocalDatabase.current
+    val format by remember(songId) { database.format(songId) }.collectAsState(initial = null)
+    return format?.formattedBitrate()
+}
+
 @Composable
 fun SongListItem(
     song: Song,
@@ -402,6 +425,7 @@ fun SongListItem(
 ) {
     val swipeEnabled by rememberPreference(SwipeToSongKey, defaultValue = true)
     val resolvedSwipeContentBackgroundColor = swipeContentBackgroundColor ?: MaterialTheme.colorScheme.surface
+    val bitrateText = storedBitrateText(song.format)
 
     val content: @Composable () -> Unit = {
         ListItem(
@@ -411,6 +435,7 @@ fun SongListItem(
                     song.artists.joinToString { it.name },
                     makeTimeString(song.song.duration * 1000L),
                     viewCountText,
+                    bitrateText,
                 ),
             badges = badges,
             thumbnailContent = {
@@ -485,6 +510,7 @@ fun SongGridItem(
                 joinByBullet(
                     song.artists.joinToString { it.name },
                     makeTimeString(song.song.duration * 1000L),
+                    storedBitrateText(song.format),
                 ),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.secondary,
@@ -1320,12 +1346,15 @@ fun MediaMetadataListItem(
     shouldLoadImage: Boolean = true,
     trailingContent: @Composable RowScope.() -> Unit = {},
 ) {
+    val bitrateText = storedBitrateText(mediaMetadata.id)
+
     ListItem(
         title = mediaMetadata.title,
         subtitle =
             joinByBullet(
                 mediaMetadata.artists.joinToString { it.name },
                 makeTimeString(mediaMetadata.duration * 1000L),
+                bitrateText,
             ),
         thumbnailContent = {
             ItemThumbnail(
@@ -1386,6 +1415,7 @@ fun YouTubeListItem(
 ) {
     val swipeEnabled by rememberPreference(SwipeToSongKey, defaultValue = true)
     val likedSongsTitle = stringResource(R.string.liked_songs)
+    val songBitrateText = if (item is SongItem) storedBitrateText(item.id) else null
 
     val content: @Composable () -> Unit = {
         ListItem(
@@ -1397,6 +1427,7 @@ fun YouTubeListItem(
                             item.artists.joinToString { it.name },
                             makeTimeString(item.duration?.times(1000L)),
                             viewCountText,
+                            songBitrateText,
                         )
                     }
 
@@ -1506,7 +1537,13 @@ fun YouTubeGridItem(
         subtitle = {
             val subtitle =
                 when (item) {
-                    is SongItem -> joinByBullet(item.artists.joinToString { it.name }, makeTimeString(item.duration?.times(1000L)))
+                    is SongItem -> {
+                        joinByBullet(
+                            item.artists.joinToString { it.name },
+                            makeTimeString(item.duration?.times(1000L)),
+                            storedBitrateText(item.id),
+                        )
+                    }
                     is AlbumItem -> joinByBullet(item.artists?.joinToString { it.name }, item.year?.toString())
                     is ArtistItem -> null
                     is PlaylistItem -> likedMusicAwareSubtitle(item.id, joinByBullet(item.author?.name, item.songCountText))

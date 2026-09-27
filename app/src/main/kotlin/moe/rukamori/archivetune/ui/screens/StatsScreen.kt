@@ -110,6 +110,7 @@ import moe.rukamori.archivetune.ui.component.ItemThumbnail
 import moe.rukamori.archivetune.ui.component.LocalAlbumsGrid
 import moe.rukamori.archivetune.ui.component.LocalArtistsGrid
 import moe.rukamori.archivetune.ui.component.LocalMenuState
+import moe.rukamori.archivetune.ui.component.storedBitrateText
 import moe.rukamori.archivetune.ui.menu.AlbumMenu
 import moe.rukamori.archivetune.ui.menu.ArtistMenu
 import moe.rukamori.archivetune.ui.menu.SongMenu
@@ -881,6 +882,7 @@ private fun RankedSongItem(
                             song.songCountListened,
                         ),
                         makeTimeString(song.timeListened),
+                        storedBitrateText(song.id),
                     ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

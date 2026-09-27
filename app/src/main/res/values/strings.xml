@@ -244,6 +244,8 @@
     <string name="sort_by_bitrate">Bitrate</string>
     <string name="sort_then_by">Then by</string>
     <string name="sort_remove_level">Remove sort level</string>
+    <!-- Sort criterion and the value an item has for it, e.g. "Size: 4.2 MB". -->
+    <string name="sort_value_format">%1$s: %2$s</string>
     <string name="select_all">Select all</string>
     <plurals name="remove_selected_downloads_confirm">
         <item quantity="one">Remove %d selected download? This action cannot be undone.</item>
@@ -880,7 +882,7 @@
     <string name="show_nerd_stats">Show nerd stats</string>
     <string name="description_show_nerd_stats">Display real-time playback statistics (codec, bitrate, buffer)</string>
     <string name="display_codec_on_player">Display Codec on Player</string>
-    <string name="description_display_codec_on_player">Show current audio codec information on the player</string>
+    <string name="description_display_codec_on_player">Show current audio codec information on the player and the bitrate of already played, cached or downloaded songs in every song list</string>
     <string name="nerd_stats">Nerd Stats</string>
     <string name="track_label">Track</string>
     <string name="no_track_playing">No track playing</string>
@@ -907,7 +909,8 @@
     <string name="error_log_archive_folder_unselected">Choose a folder</string>
     <string name="error_log_archive_folder_selected">%1$d error log files stored</string>
     <string name="error_log_archive_permission_lost">Folder permission lost; choose the folder again</string>
-    <string name="error_log_settings">Error log</string>
+    <string name="error_log_settings">Error logs</string>
+    <string name="error_logs_entry_description">Choose which errors are recorded and export them to files</string>
     <string name="error_log_storage">Storage and export</string>
     <string name="error_log_stored_errors">Errors in database</string>
     <string name="error_log_stored_errors_description">%1$d errors waiting to be written to a file</string>

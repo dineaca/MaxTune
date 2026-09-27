@@ -37,6 +37,24 @@ class UpdateScheduledBackupUseCase
         suspend fun setOverwrite(overwriteExisting: Boolean): ScheduledBackupSettings = repository.updateOverwrite(overwriteExisting)
     }
 
+/**
+ * Run on app start: restores the automatic backup schedule if WorkManager lost it, and starts a
+ * backup right away when the last one is overdue.
+ */
+class EnsureScheduledBackupUseCase
+    @Inject
+    constructor(
+        private val repository: ScheduledBackupRepository,
+        private val scheduler: ScheduledBackupScheduler,
+    ) {
+        suspend operator fun invoke() {
+            scheduler.ensureScheduled(
+                settings = repository.getSettings(),
+                lastSuccessfulRunAtMillis = repository.getLastSuccessfulRunAt(),
+            )
+        }
+    }
+
 class CreateBackupUseCase
     @Inject
     constructor(

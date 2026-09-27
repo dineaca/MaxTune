@@ -34,6 +34,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import moe.rukamori.archivetune.backup.EnsureScheduledBackupUseCase
 import moe.rukamori.archivetune.canvas.StartCanvasPolicyUseCase
 import moe.rukamori.archivetune.constants.*
 import moe.rukamori.archivetune.downloads.DownloadedArtworkRepository
@@ -99,6 +100,9 @@ class App :
 
     @Inject
     lateinit var exportClosedDayErrorLogs: ExportClosedDayErrorLogsUseCase
+
+    @Inject
+    lateinit var ensureScheduledBackup: EnsureScheduledBackupUseCase
 
     private val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
 
@@ -239,6 +243,15 @@ class App :
         applicationScope.launch(Dispatchers.IO) {
             runCatching { exportClosedDayErrorLogs() }
                 .onFailure { error -> Timber.w(error, "Unable to export stored error logs") }
+        }
+        applicationScope.launch(Dispatchers.IO) {
+            try {
+                ensureScheduledBackup()
+            } catch (cancellation: CancellationException) {
+                throw cancellation
+            } catch (throwable: Throwable) {
+                Timber.w(throwable, "Unable to restore the automatic backup schedule")
+            }
         }
 
         applicationScope.launch(Dispatchers.IO) {

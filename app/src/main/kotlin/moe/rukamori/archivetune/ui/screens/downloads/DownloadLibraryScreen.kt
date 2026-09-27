@@ -21,6 +21,8 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -80,6 +82,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -101,6 +104,7 @@ import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
 import moe.rukamori.archivetune.LocalPlayerConnection
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.constants.DownloadedSongSortChainKey
+import moe.rukamori.archivetune.constants.StoredSongSortType
 import moe.rukamori.archivetune.downloads.DownloadEntryUiModel
 import moe.rukamori.archivetune.downloads.DownloadMediaType
 import moe.rukamori.archivetune.downloads.DownloadSectionUiModel
@@ -113,6 +117,7 @@ import moe.rukamori.archivetune.ui.component.SortChainHeader
 import moe.rukamori.archivetune.ui.utils.backToMain
 import moe.rukamori.archivetune.ui.utils.formatFileSize
 import moe.rukamori.archivetune.utils.StoredSongSortKey
+import moe.rukamori.archivetune.utils.labelRes
 import moe.rukamori.archivetune.utils.makeTimeString
 import moe.rukamori.archivetune.utils.rememberStoredSongSortChain
 import moe.rukamori.archivetune.viewmodels.DownloadLibraryEvent
@@ -120,6 +125,10 @@ import moe.rukamori.archivetune.viewmodels.DownloadRemovalConfirmation
 import moe.rukamori.archivetune.viewmodels.DownloadLibraryScreenState
 import moe.rukamori.archivetune.viewmodels.DownloadLibraryTab
 import moe.rukamori.archivetune.viewmodels.DownloadLibraryViewModel
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 
 @Composable
 fun DownloadLibraryScreen(
@@ -425,6 +434,7 @@ private fun DownloadLibraryScreenContent(
                     restoredQueue = null,
                     contentPadding = innerPadding,
                     downloadedHeader = null,
+                    sortChain = sortChain,
                     selectedEntryIds = emptySet(),
                     onToggleEntrySelection = onToggleEntrySelection,
                     onOpenEntry = onOpenEntry,
@@ -451,6 +461,7 @@ private fun DownloadLibraryScreenContent(
                     restoredQueue = state.library.restoredQueue,
                     contentPadding = innerPadding,
                     downloadedHeader = downloadedSortHeader,
+                    sortChain = sortChain,
                     selectedEntryIds = selectedEntryIds,
                     onToggleEntrySelection = onToggleEntrySelection,
                     onOpenEntry = onOpenEntry,
@@ -542,6 +553,7 @@ private fun DownloadPager(
     restoredQueue: RestoredDownloadQueueUiModel?,
     contentPadding: PaddingValues,
     downloadedHeader: (@Composable () -> Unit)?,
+    sortChain: List<StoredSongSortKey>,
     selectedEntryIds: Set<String>,
     onToggleEntrySelection: (DownloadEntryUiModel) -> Unit,
     onOpenEntry: (DownloadEntryUiModel) -> Unit,
@@ -571,6 +583,8 @@ private fun DownloadPager(
             restoredQueue = restoredQueue.takeIf { inProgress && query.isBlank() },
             contentPadding = contentPadding,
             header = downloadedHeader.takeIf { !inProgress },
+            // Only the Downloaded tab is sorted by the chain; the In progress tab keeps queue order.
+            sortChain = if (inProgress) emptyList() else sortChain,
             // Multi-selection is only offered for finished downloads.
             selectedEntryIds = if (inProgress) emptySet() else selectedEntryIds,
             onToggleEntrySelection = if (inProgress) null else onToggleEntrySelection,
@@ -598,6 +612,7 @@ private fun DownloadSections(
     restoredQueue: RestoredDownloadQueueUiModel?,
     contentPadding: PaddingValues,
     header: (@Composable () -> Unit)?,
+    sortChain: List<StoredSongSortKey>,
     selectedEntryIds: Set<String>,
     onToggleEntrySelection: ((DownloadEntryUiModel) -> Unit)?,
     onOpenEntry: (DownloadEntryUiModel) -> Unit,
@@ -747,6 +762,7 @@ private fun DownloadSections(
                 DownloadEntry(
                     entry = entry,
                     inProgress = inProgress,
+                    sortChain = sortChain,
                     onOpen = if (selectionMode && toggleSelection != null) toggleSelection else openAction,
                     onPause = pauseAction,
                     onResume = resumeAction,
@@ -1001,6 +1017,7 @@ private fun DownloadEntry(
     onResume: () -> Unit,
     onRemove: () -> Unit,
     modifier: Modifier = Modifier,
+    sortChain: List<StoredSongSortKey> = emptyList(),
     isExpanded: Boolean = false,
     onExpandToggle: () -> Unit = {},
     onRemoveChild: (DownloadEntryUiModel) -> Unit = {},
@@ -1071,11 +1088,14 @@ private fun DownloadEntry(
                             modifier = Modifier.fillMaxWidth(),
                             amplitude = { if (entry.paused) 0f else 1f },
                         )
-                    } else if (entry.destinationRoute != null || entry.totalCount > 1) {
-                        Text(
-                            text = pluralStringResource(R.plurals.n_song, entry.totalCount, entry.totalCount),
-                            style = MaterialTheme.typography.bodySmall,
-                        )
+                    } else {
+                        if (entry.destinationRoute != null || entry.totalCount > 1) {
+                            Text(
+                                text = pluralStringResource(R.plurals.n_song, entry.totalCount, entry.totalCount),
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                        }
+                        SortValueChips(entry = entry, sortChain = sortChain)
                     }
                 }
             },
@@ -1163,15 +1183,23 @@ private fun DownloadEntry(
                                 overflow = TextOverflow.Ellipsis,
                             )
                         },
-                        supportingContent = child.supportingText?.let { supportingText ->
-                            {
-                                Text(
-                                    text = supportingText,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            }
-                        },
+                        supportingContent =
+                            if (child.supportingText != null || sortChain.hasVisibleSortValues()) {
+                                {
+                                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                        child.supportingText?.let { supportingText ->
+                                            Text(
+                                                text = supportingText,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis,
+                                            )
+                                        }
+                                        SortValueChips(entry = child, sortChain = sortChain)
+                                    }
+                                }
+                            } else {
+                                null
+                            },
                         leadingContent = {
                             AsyncImage(
                                 model = child.thumbnailUrl,
@@ -1231,6 +1259,114 @@ private fun PrimaryFilledIconButton(
         )
     }
 }
+
+/**
+ * Shows the value [entry] has for each level of the active sort chain, in chain order, so the
+ * position of an item in the Downloaded list can be traced back to the criteria picked in the
+ * sort header. The primary level uses the same accent as its header chip, and each chip carries
+ * the level's direction arrow. Name and artist are omitted: the title and supporting line
+ * already show exactly the text those levels compare.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun SortValueChips(
+    entry: DownloadEntryUiModel,
+    sortChain: List<StoredSongSortKey>,
+    modifier: Modifier = Modifier,
+) {
+    val levels = sortChain.withIndex().filter { (_, key) -> key.type.hasVisibleSortValue() }
+    if (levels.isEmpty()) return
+
+    FlowRow(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        levels.forEach { (index, key) ->
+            val isPrimary = index == 0
+            Surface(
+                shape = MaterialTheme.shapes.small,
+                color =
+                    if (isPrimary) {
+                        MaterialTheme.colorScheme.secondaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.surfaceContainerHighest
+                    },
+                contentColor =
+                    if (isPrimary) {
+                        MaterialTheme.colorScheme.onSecondaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    },
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.arrow_downward),
+                        contentDescription =
+                            stringResource(
+                                if (key.descending) R.string.sort_order_descending else R.string.sort_order_ascending,
+                            ),
+                        modifier =
+                            Modifier
+                                .size(12.dp)
+                                .rotate(if (key.descending) 0f else 180f),
+                    )
+                    Spacer(Modifier.size(4.dp))
+                    Text(
+                        text =
+                            stringResource(
+                                R.string.sort_value_format,
+                                stringResource(key.type.labelRes()),
+                                entry.sortValueText(key.type),
+                            ),
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = if (isPrimary) FontWeight.SemiBold else FontWeight.Normal,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** Name and artist are already visible as the entry's title and supporting line. */
+private fun StoredSongSortType.hasVisibleSortValue(): Boolean =
+    this != StoredSongSortType.NAME && this != StoredSongSortType.ARTIST
+
+private fun List<StoredSongSortKey>.hasVisibleSortValues(): Boolean = any { key -> key.type.hasVisibleSortValue() }
+
+/** Formats the exact value [DownloadLibraryViewModel] compares for [type]. */
+@Composable
+private fun DownloadEntryUiModel.sortValueText(type: StoredSongSortType): String =
+    when (type) {
+        StoredSongSortType.DATE_ADDED -> {
+            val formatter = remember { DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT) }
+            if (downloadedAtMs > 0L) {
+                formatter.format(Instant.ofEpochMilli(downloadedAtMs).atZone(ZoneId.systemDefault()))
+            } else {
+                stringResource(R.string.unknown)
+            }
+        }
+
+        StoredSongSortType.NAME -> title
+        StoredSongSortType.ARTIST -> supportingText.orEmpty()
+        StoredSongSortType.PLAY_COUNT ->
+            pluralStringResource(
+                R.plurals.n_time,
+                playCount.coerceIn(0L, Int.MAX_VALUE.toLong()).toInt(),
+                playCount,
+            )
+
+        StoredSongSortType.PLAY_TIME -> makeTimeString(playTimeMs)
+        StoredSongSortType.SIZE -> formatFileSize(sizeBytes)
+        StoredSongSortType.DURATION -> makeTimeString(totalDurationSeconds * 1_000L)
+        StoredSongSortType.BITRATE ->
+            if (bitrate > 0) "${bitrate / 1000} kbps" else stringResource(R.string.unknown)
+    }
 
 @Composable
 private fun DownloadSectionUiModel.countText(): String =

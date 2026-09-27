@@ -157,6 +157,36 @@ fun DebugSettings(navController: NavController) {
         ) {
             PreferenceGroup(title = stringResource(R.string.experimental_features)) {
                 item {
+                    PreferenceEntry(
+                        title = { Text(stringResource(R.string.error_log_settings)) },
+                        description = stringResource(R.string.error_logs_entry_description),
+                        icon = {
+                            Icon(
+                                painter = painterResource(R.drawable.manage_search),
+                                contentDescription = null,
+                            )
+                        },
+                        trailingContent = {
+                            Icon(
+                                painter = painterResource(R.drawable.navigate_next),
+                                contentDescription = null,
+                            )
+                        },
+                        onClick = { navController.navigate("settings/logcat/error_log") },
+                    )
+                }
+
+                item {
+                    SwitchPreference(
+                        title = { Text(stringResource(R.string.display_codec_on_player)) },
+                        description = stringResource(R.string.description_display_codec_on_player),
+                        icon = { Icon(painterResource(R.drawable.graphic_eq), null) },
+                        checked = showCodecOnPlayer,
+                        onCheckedChange = onShowCodecOnPlayerChange,
+                    )
+                }
+
+                item {
                     SwitchPreference(
                         title = { Text(stringResource(R.string.show_discord_debug_ui)) },
                         description = stringResource(R.string.enable_discord_debug_lines),
@@ -176,16 +206,6 @@ fun DebugSettings(navController: NavController) {
                     )
                 }
 
-                item {
-                    SwitchPreference(
-                        title = { Text(stringResource(R.string.display_codec_on_player)) },
-                        description = stringResource(R.string.description_display_codec_on_player),
-                        icon = { Icon(painterResource(R.drawable.graphic_eq), null) },
-                        checked = showCodecOnPlayer,
-                        onCheckedChange = onShowCodecOnPlayerChange,
-                    )
-                }
-
                 leakCanaryPreference?.let { preference ->
                     item {
                         SwitchPreference(
@@ -199,26 +219,6 @@ fun DebugSettings(navController: NavController) {
                             },
                         )
                     }
-                }
-
-                item {
-                    PreferenceEntry(
-                        title = { Text(stringResource(R.string.debug_logs)) },
-                        description = stringResource(R.string.view_debug_logs_description),
-                        icon = {
-                            Icon(
-                                painter = painterResource(R.drawable.manage_search),
-                                contentDescription = null,
-                            )
-                        },
-                        trailingContent = {
-                            Icon(
-                                painter = painterResource(R.drawable.navigate_next),
-                                contentDescription = null,
-                            )
-                        },
-                        onClick = { navController.navigate("settings/logcat") },
-                    )
                 }
             }
 

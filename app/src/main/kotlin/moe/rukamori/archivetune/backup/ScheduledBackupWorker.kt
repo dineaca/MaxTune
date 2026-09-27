@@ -35,13 +35,15 @@ class ScheduledBackupWorker(
         val settings = dependencies.repository().getSettings() ?: return Result.success()
         if (!settings.enabled || settings.directoryUri == null) return Result.success()
 
+        // The next runs are scheduled by WorkManager itself (periodic work), so a failed run no
+        // longer ends the schedule: it only skips this one.
         return try {
             val destination = createDestination(settings)
             dependencies.createBackupUseCase()(
                 uri = destination,
                 categories = BackupArchiveCategory.entries.toSet(),
             )
-            dependencies.scheduler().appendNext(settings)
+            dependencies.repository().recordSuccessfulRun(System.currentTimeMillis())
             Result.success()
         } catch (cancellation: CancellationException) {
             throw cancellation
@@ -50,7 +52,7 @@ class ScheduledBackupWorker(
             Result.failure()
         } catch (exception: Exception) {
             reportException(exception)
-            Result.retry()
+            if (runAttemptCount < MAX_RUN_ATTEMPTS) Result.retry() else Result.failure()
         }
     }
 
@@ -114,6 +116,7 @@ class ScheduledBackupWorker(
 
     companion object {
         private const val BACKUP_MIME_TYPE = "application/octet-stream"
+        private const val MAX_RUN_ATTEMPTS = 5
         private val FILE_TIMESTAMP_FORMATTER = DateTimeFormatter.ofPattern("yyyyMMddHHmmss")
     }
 }
@@ -122,8 +125,6 @@ class ScheduledBackupWorker(
 @InstallIn(SingletonComponent::class)
 interface ScheduledBackupWorkerEntryPoint {
     fun repository(): ScheduledBackupRepository
-
-    fun scheduler(): ScheduledBackupScheduler
 
     fun createBackupUseCase(): CreateBackupUseCase
 }
