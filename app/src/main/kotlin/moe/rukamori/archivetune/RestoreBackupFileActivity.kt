@@ -214,6 +214,7 @@ private fun RestoreOptionsDialog(
                     BackupCategory.ACCOUNT -> R.string.backup_category_account
                     BackupCategory.SETTINGS -> R.string.backup_category_settings
                     BackupCategory.DOWNLOADS -> R.string.backup_category_downloads
+                    BackupCategory.HOME -> R.string.backup_category_home
                 }
             val descRes =
                 when (category) {
@@ -221,6 +222,7 @@ private fun RestoreOptionsDialog(
                     BackupCategory.ACCOUNT -> R.string.backup_category_account_desc
                     BackupCategory.SETTINGS -> R.string.backup_category_settings_desc
                     BackupCategory.DOWNLOADS -> R.string.backup_category_downloads_desc
+                    BackupCategory.HOME -> R.string.backup_category_home_desc
                 }
             val iconRes =
                 when (category) {
@@ -228,6 +230,7 @@ private fun RestoreOptionsDialog(
                     BackupCategory.ACCOUNT -> R.drawable.account
                     BackupCategory.SETTINGS -> R.drawable.settings
                     BackupCategory.DOWNLOADS -> R.drawable.download
+                    BackupCategory.HOME -> R.drawable.home_filled
                 }
             Surface(
                 modifier = Modifier.fillMaxWidth(),

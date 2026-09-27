@@ -181,7 +181,10 @@ class DriveBackupRepository @Inject constructor(@ApplicationContext private val 
                         if (count < 0) break
                         expandedSize += count
                         entrySize += count
-                        if (entry.name == BackupArchiveRepository.SETTINGS_XML_FILENAME && entrySize > MAX_SETTINGS_BYTES) {
+                        if ((entry.name == BackupArchiveRepository.SETTINGS_XML_FILENAME ||
+                                entry.name == BackupArchiveRepository.HOME_XML_FILENAME) &&
+                            entrySize > MAX_SETTINGS_BYTES
+                        ) {
                             throw DriveBackupException(DriveBackupFailure.INVALID)
                         }
                         if (expandedSize > MAX_EXPANDED_BYTES ||
@@ -271,6 +274,7 @@ class DriveBackupRepository @Inject constructor(@ApplicationContext private val 
         val ZIP_TYPE = "application/zip".toMediaType()
         val ARCHIVE_ENTRIES = setOf(
             BackupArchiveRepository.SETTINGS_XML_FILENAME,
+            BackupArchiveRepository.HOME_XML_FILENAME,
             PlaylistBackupRepository.BACKUP_ENTRY,
             RestoredDownloadsRepository.DOWNLOADED_SONGS_BACKUP_ENTRY,
             InternalDatabase.DB_NAME,

@@ -20,6 +20,7 @@ import androidx.core.net.toUri
 import androidx.datastore.preferences.core.edit
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
+import androidx.media3.common.Player
 import androidx.media3.exoplayer.offline.Download
 import androidx.media3.session.LibraryResult
 import androidx.media3.session.MediaConstants
@@ -96,6 +97,7 @@ import moe.rukamori.archivetune.ui.screens.settings.autoTopLevelTitleRes
 import moe.rukamori.archivetune.constants.HideExplicitKey
 import moe.rukamori.archivetune.constants.HideVideoKey
 import moe.rukamori.archivetune.constants.HomeSectionKeys
+import moe.rukamori.archivetune.constants.LikedMorePlaylistBrowseIdKey
 import moe.rukamori.archivetune.constants.LikedMoreSongsKey
 import moe.rukamori.archivetune.constants.MediaSessionConstants
 import moe.rukamori.archivetune.constants.MyTopFilter
@@ -123,6 +125,7 @@ import moe.rukamori.archivetune.innertube.utils.completed
 import moe.rukamori.archivetune.models.PersistQueue
 import moe.rukamori.archivetune.playback.MusicService.Companion.PERSISTENT_QUEUE_FILE
 import moe.rukamori.archivetune.utils.dataStore
+import moe.rukamori.archivetune.utils.distinctAccountPlaylists
 import moe.rukamori.archivetune.utils.get
 import moe.rukamori.archivetune.utils.isLocalMediaId
 import moe.rukamori.archivetune.utils.likedMusicAwareSubtitle
@@ -169,6 +172,15 @@ class MediaLibrarySessionCallback
         var onAndroidAutoDisconnected: () -> Unit = {}
         var onAutoControllerConnected: (MediaSession, MediaSession.ControllerInfo) -> Unit = { _, _ -> }
         var onAutoQueueStarted: (AutoQueueContext) -> Unit = {}
+
+        /**
+         * The player holding the real queue. While a car is connected the session publishes a view of
+         * it that starts at the playing song, so reads of the whole queue go through this instead.
+         */
+        var sessionQueuePlayer: (() -> Player)? = null
+
+        private val MediaSession.queuePlayer: Player
+            get() = sessionQueuePlayer?.invoke() ?: player
 
         data class AutoQueueContext(val title: String?, val finite: Boolean)
 
@@ -411,7 +423,7 @@ class MediaLibrarySessionCallback
             isForPlayback: Boolean,
         ): ListenableFuture<MediaSession.MediaItemsWithStartPosition> =
             scope.future {
-                val player = mediaSession.player
+                val player = mediaSession.queuePlayer
                 val currentItems = List(player.mediaItemCount) { index -> player.getMediaItemAt(index) }
                 val persistedItems =
                     withContext(Dispatchers.IO) {
@@ -726,7 +738,25 @@ class MediaLibrarySessionCallback
                     if (resolvedParentId == MusicService.ROOT && isAndroidAuto(browser)) {
                         hydrateHomeForAuto()
                     }
-                    val items =
+                    val items = withPlayAllItem(resolvedParentId, browseChildren(session, resolvedParentId))
+                    LibraryResult.ofItemList(items.paged(page, pageSize), params)
+                } catch (cancellation: CancellationException) {
+                    throw cancellation
+                } catch (error: Throwable) {
+                    libraryError(error, params, session, browser)
+                }
+            }
+
+        /**
+         * The children of one browse node, exactly as the tree defines them.
+         *
+         * Shared by [onGetChildren] and by the recursive "Play all" collection, which walks the same
+         * tree the car shows so that playing a folder queues exactly what the folder lists.
+         */
+        private suspend fun browseChildren(
+            session: MediaSession,
+            resolvedParentId: String,
+        ): List<MediaItem> =
                     when (resolvedParentId) {
                         MusicService.ROOT -> {
                             configuredAutoFolders().map { folder ->
@@ -965,7 +995,8 @@ class MediaLibrarySessionCallback
 
                         MusicService.ARTIST -> {
                             database.artistsByCreateDateAsc().first().map { artist ->
-                                browsableMediaItem(
+                                // An artist holds only songs, so selecting one plays them.
+                                queueMediaItem(
                                     "${MusicService.ARTIST}/${artist.id}",
                                     artist.artist.name,
                                     context.resources.getQuantityString(
@@ -975,6 +1006,7 @@ class MediaLibrarySessionCallback
                                     ),
                                     artist.artist.thumbnailUrl?.toUri(),
                                     MediaMetadata.MEDIA_TYPE_ARTIST,
+                                    browsable = false,
                                 )
                             }
                         }
@@ -1117,14 +1149,6 @@ class MediaLibrarySessionCallback
                         }
                     }
 
-                    LibraryResult.ofItemList(items.paged(page, pageSize), params)
-                } catch (cancellation: CancellationException) {
-                    throw cancellation
-                } catch (error: Throwable) {
-                    libraryError(error, params, session, browser)
-                }
-            }
-
         override fun onGetItem(
             session: MediaLibrarySession,
             browser: MediaSession.ControllerInfo,
@@ -1152,6 +1176,10 @@ class MediaLibrarySessionCallback
                         )
                     }
 
+                    resolvedMediaId.pathSegments().lastOrNull() == AUTO_ACTION_PLAY_ALL -> {
+                        LibraryResult.ofItem(playAllMediaItem(resolvedMediaId.substringBeforeLast('/')), null)
+                    }
+
                     resolvedMediaId.startsWith("$AUTO_FOLDER_PREFIX/") &&
                         resolvedMediaId.pathSegments().lastOrNull() in AUTO_FOLDER_ACTIONS -> {
                         LibraryResult.ofItem(
@@ -1159,7 +1187,7 @@ class MediaLibrarySessionCallback
                                 resolvedMediaId,
                                 context.getString(R.string.play),
                                 null,
-                                drawableUri(R.drawable.shuffle),
+                                drawableUri(R.drawable.play),
                                 MediaMetadata.MEDIA_TYPE_PLAYLIST,
                                 browsable = false,
                             ),
@@ -1555,7 +1583,7 @@ class MediaLibrarySessionCallback
                     resolvedMediaId.startsWith("${MusicService.ARTIST}/") -> {
                         database.artist(resolvedMediaId.removePrefix("${MusicService.ARTIST}/")).first()?.let { artist ->
                             LibraryResult.ofItem(
-                                browsableMediaItem(
+                                queueMediaItem(
                                     "${MusicService.ARTIST}/${artist.id}",
                                     artist.title,
                                     context.resources.getQuantityString(
@@ -1565,6 +1593,7 @@ class MediaLibrarySessionCallback
                                     ),
                                     artist.thumbnailUrl?.toUri(),
                                     MediaMetadata.MEDIA_TYPE_ARTIST,
+                                    browsable = false,
                                 ),
                                 null,
                             )
@@ -1654,6 +1683,16 @@ class MediaLibrarySessionCallback
                 // A folder entry carries its destination's media ID, so only a stale tree cached by
                 // the car still asks to play a folder-scoped one.
                 val resolvedMediaId = autoFolderItemRedirect(firstItem.mediaId) ?: firstItem.mediaId
+                if (resolvedMediaId.pathSegments().lastOrNull() == AUTO_ACTION_PLAY_ALL) {
+                    // "Play" row of a folder that mixes songs with sub-folders or playlists: queue
+                    // every song it holds, sub-items included, in the order listed, from the first.
+                    val songs = collectPlayAllSongs(mediaSession, resolvedMediaId.substringBeforeLast('/'))
+                    if (songs.isEmpty()) return@future defaultResult
+                    withContext(Dispatchers.Main.immediate) {
+                        mediaSession.player.shuffleModeEnabled = false
+                    }
+                    return@future MediaSession.MediaItemsWithStartPosition(songs, 0, 0L)
+                }
                 val path = resolvedMediaId.split("/").filter { it.isNotBlank() }
                 when (path.firstOrNull()) {
                     AUTO_FOLDER_PREFIX -> {
@@ -1810,8 +1849,9 @@ class MediaLibrarySessionCallback
                     }
 
                     MusicService.ARTIST -> {
-                        val songId = path.getOrNull(2) ?: return@future defaultResult
-                        val artistId = path.getOrNull(1) ?: return@future defaultResult
+                        // Without a song the artist itself was selected: play all of it from the top.
+                        val songId = path.getOrNull(2)
+                        val artistId = path.getOrNull(1)?.let(AutoMediaId::decode) ?: return@future defaultResult
                         val songs = database.artistSongsByCreateDateAsc(artistId).first()
                         MediaSession.MediaItemsWithStartPosition(
                             songs.map { it.toMediaItem() },
@@ -1822,7 +1862,7 @@ class MediaLibrarySessionCallback
 
                     MusicService.ALBUM -> {
                         val songId = path.getOrNull(2)
-                        val albumId = path.getOrNull(1) ?: return@future defaultResult
+                        val albumId = path.getOrNull(1)?.let(AutoMediaId::decode) ?: return@future defaultResult
                         val albumWithSongs =
                             database.albumWithSongs(albumId).first() ?: return@future defaultResult
                         MediaSession.MediaItemsWithStartPosition(
@@ -1990,7 +2030,7 @@ class MediaLibrarySessionCallback
         }
 
         private suspend fun playlistChildren(
-            session: MediaLibrarySession,
+            session: MediaSession,
             parentId: String,
         ): List<MediaItem> {
             val path = parentId.pathSegments()
@@ -2348,6 +2388,7 @@ class MediaLibrarySessionCallback
                             ),
                             playlist.thumbnails.firstOrNull()?.toUri(),
                             MediaMetadata.MEDIA_TYPE_PLAYLIST,
+                            browsable = false,
                         )
                     }
             val onlinePlaylists = homeOnlinePlaylists()
@@ -2375,6 +2416,7 @@ class MediaLibrarySessionCallback
                         onlinePlaylistSubtitle(playlist.id, playlist.songCountText ?: playlist.author?.name),
                         playlist.thumbnail?.toUri(),
                         MediaMetadata.MEDIA_TYPE_PLAYLIST,
+                        browsable = false,
                     )
                 }
         }
@@ -2567,58 +2609,66 @@ class MediaLibrarySessionCallback
                                 .build(),
                         ).build()
 
+                // Albums, artists and playlists hold only songs, so selecting one plays it straight
+                // away instead of opening a song list first.
                 HomeSnapshotItemType.LOCAL_ALBUM ->
-                    browsableMediaItem(
+                    queueMediaItem(
                         "${MusicService.ALBUM}/${AutoMediaId.encode(id)}",
                         title,
                         subtitle,
                         artwork,
                         MediaMetadata.MEDIA_TYPE_ALBUM,
+                        browsable = false,
                     )
 
                 HomeSnapshotItemType.LOCAL_ARTIST ->
-                    browsableMediaItem(
+                    queueMediaItem(
                         "${MusicService.ARTIST}/${AutoMediaId.encode(id)}",
                         title,
                         subtitle,
                         artwork,
                         MediaMetadata.MEDIA_TYPE_ARTIST,
+                        browsable = false,
                     )
 
                 HomeSnapshotItemType.LOCAL_PLAYLIST ->
-                    browsableMediaItem(
+                    queueMediaItem(
                         "${MusicService.PLAYLIST}/${AutoMediaId.encode(id)}",
                         title,
                         subtitle,
                         artwork,
                         MediaMetadata.MEDIA_TYPE_PLAYLIST,
+                        browsable = false,
                     )
 
                 HomeSnapshotItemType.ONLINE_PLAYLIST ->
-                    browsableMediaItem(
+                    queueMediaItem(
                         "${MusicService.ONLINE_PLAYLIST}/${AutoMediaId.encode(id)}",
                         onlinePlaylistTitle(id, title),
                         onlinePlaylistSubtitle(id, subtitle),
                         artwork,
                         MediaMetadata.MEDIA_TYPE_PLAYLIST,
+                        browsable = false,
                     )
 
                 HomeSnapshotItemType.ONLINE_ALBUM ->
-                    browsableMediaItem(
+                    queueMediaItem(
                         "${MusicService.ONLINE_ALBUM}/${AutoMediaId.encode(id)}",
                         title,
                         subtitle,
                         artwork,
                         MediaMetadata.MEDIA_TYPE_ALBUM,
+                        browsable = false,
                     )
 
                 HomeSnapshotItemType.ONLINE_ARTIST ->
-                    browsableMediaItem(
+                    queueMediaItem(
                         "${MusicService.ONLINE_ARTIST}/${AutoMediaId.encode(id)}",
                         title,
                         subtitle,
                         artwork,
                         MediaMetadata.MEDIA_TYPE_ARTIST,
+                        browsable = false,
                     )
             }
         }
@@ -2825,20 +2875,22 @@ class MediaLibrarySessionCallback
                 when (pin.type) {
                     SpeedDialPinType.SONG -> songsById[pin.id]?.toMediaItem(parentId)
 
+                    // Album, artist and playlist pins hold only songs: selecting one plays it.
                     SpeedDialPinType.ALBUM ->
                         database.album(pin.id).first()?.let { album ->
-                            browsableMediaItem(
+                            queueMediaItem(
                                 "${MusicService.ALBUM}/${album.id}",
                                 album.title,
                                 album.artists.joinToString { it.name },
                                 album.thumbnailUrl?.toUri(),
                                 MediaMetadata.MEDIA_TYPE_ALBUM,
+                                browsable = false,
                             )
                         }
 
                     SpeedDialPinType.ARTIST ->
                         database.artist(pin.id).first()?.let { artist ->
-                            browsableMediaItem(
+                            queueMediaItem(
                                 "${MusicService.ARTIST}/${artist.id}",
                                 artist.title,
                                 context.resources.getQuantityString(
@@ -2848,6 +2900,7 @@ class MediaLibrarySessionCallback
                                 ),
                                 artist.thumbnailUrl?.toUri(),
                                 MediaMetadata.MEDIA_TYPE_ARTIST,
+                                browsable = false,
                             )
                         }
 
@@ -2863,6 +2916,7 @@ class MediaLibrarySessionCallback
                                 ),
                                 playlist.thumbnails.firstOrNull()?.toUri(),
                                 MediaMetadata.MEDIA_TYPE_PLAYLIST,
+                                browsable = false,
                             )
                         }
                 }
@@ -2887,7 +2941,10 @@ class MediaLibrarySessionCallback
                 .orEmpty()
                 .filterIsInstance<PlaylistItem>()
                 .filterNot { it.id == "SE" }
-                .distinctBy { it.id }
+                .distinctAccountPlaylists(
+                    likedMoreTitle = context.getString(R.string.liked_more_songs),
+                    likedMorePlaylistId = context.dataStore[LikedMorePlaylistBrowseIdKey],
+                )
                 .take(AUTO_BROWSE_LIMIT)
                 .map { playlist ->
                     queueMediaItem(
@@ -2896,6 +2953,8 @@ class MediaLibrarySessionCallback
                         onlinePlaylistSubtitle(playlist.id, playlist.songCountText ?: playlist.author?.name),
                         playlist.thumbnail?.toUri(),
                         MediaMetadata.MEDIA_TYPE_PLAYLIST,
+                        // A playlist holds only songs, so selecting it plays it.
+                        browsable = false,
                     )
                 }
 
@@ -2982,6 +3041,7 @@ class MediaLibrarySessionCallback
                             onlinePlaylistSubtitle(item.id, item.songCountText ?: item.author?.name),
                             item.thumbnail?.toUri(),
                             MediaMetadata.MEDIA_TYPE_PLAYLIST,
+                            browsable = false,
                         )
 
                     // Albums and artists have no online browse destination in the car tree, so
@@ -3041,12 +3101,13 @@ class MediaLibrarySessionCallback
                     val snapshotItem = homeSnapshot().autoHomeSections().flatMap { it.items.asSequence() }
                         .firstOrNull { it.type == HomeSnapshotItemType.ONLINE_PLAYLIST && it.id.removePrefix("VL") == id }
                     val playlist = if (snapshotItem == null) YouTube.playlist(id).getOrNull()?.playlist else null
-                    browsableMediaItem(
+                    queueMediaItem(
                         "${MusicService.ONLINE_PLAYLIST}/$playlistId",
                         onlinePlaylistTitle(id, snapshotItem?.title ?: playlist?.title ?: id),
                         onlinePlaylistSubtitle(id, snapshotItem?.subtitle ?: playlist?.songCountText ?: playlist?.author?.name),
                         (snapshotItem?.thumbnailUrl ?: playlist?.thumbnail)?.toUri(),
                         MediaMetadata.MEDIA_TYPE_PLAYLIST,
+                        browsable = false,
                     )
                 }
 
@@ -3167,6 +3228,7 @@ class MediaLibrarySessionCallback
 
         private suspend fun MediaSession.currentMediaItemsWithStartPosition(): MediaSession.MediaItemsWithStartPosition =
             withContext(Dispatchers.Main.immediate) {
+                val player = queuePlayer
                 MediaSession.MediaItemsWithStartPosition(
                     List(player.mediaItemCount) { index -> player.getMediaItemAt(index) },
                     player.currentMediaItemIndex.coerceAtLeast(0),
@@ -3315,11 +3377,135 @@ class MediaLibrarySessionCallback
                     "$parentId/$AUTO_FOLDER_ACTION_PLAY",
                     context.getString(R.string.play),
                     null,
-                    drawableUri(R.drawable.shuffle),
+                    drawableUri(R.drawable.play),
                     MediaMetadata.MEDIA_TYPE_PLAYLIST,
                     browsable = false,
                 )
             return listOf(playItem) + childItems
+        }
+
+        /** The "Play" row that queues everything a browse node holds, sub-items included. */
+        private fun playAllMediaItem(parentId: String): MediaItem =
+            queueMediaItem(
+                "$parentId/$AUTO_ACTION_PLAY_ALL",
+                context.getString(R.string.play),
+                null,
+                drawableUri(R.drawable.play),
+                MediaMetadata.MEDIA_TYPE_PLAYLIST,
+                browsable = false,
+            )
+
+        /** A row that triggers an action (play, shuffle, sort, add) rather than listing content. */
+        private fun MediaItem.isAutoActionItem(): Boolean = mediaId.substringAfterLast('/') in AUTO_ACTION_SEGMENTS
+
+        /** A single song row, as opposed to a folder, playlist, album or artist. */
+        private fun MediaItem.isSongLeaf(): Boolean =
+            mediaMetadata.mediaType == MediaMetadata.MEDIA_TYPE_MUSIC && mediaMetadata.isBrowsable != true
+
+        /**
+         * Puts a "Play" row first in a node that does not hold only songs: one that lists
+         * sub-folders, playlists, albums or artists, alone or mixed with songs.
+         *
+         * A node holding only songs needs no such row, since selecting it in its parent already
+         * plays it. The root and the custom folders are left alone: the top-level folders are not
+         * collections to play as a whole, and custom folders carry their own Play row.
+         */
+        private fun withPlayAllItem(
+            parentId: String,
+            children: List<MediaItem>,
+        ): List<MediaItem> {
+            if (parentId == MusicService.ROOT || parentId.startsWith("$AUTO_FOLDER_PREFIX/")) return children
+            // A sort menu or a shuffled list is reached through an action and is not a collection.
+            if (parentId.pathSegments().any { it in AUTO_ACTION_SEGMENTS }) return children
+            val entries = children.filterNot { it.isAutoActionItem() }
+            if (entries.none { !it.isSongLeaf() }) return children
+            return listOf(playAllMediaItem(parentId)) + children
+        }
+
+        /**
+         * Every song reachable from one browse node, in the order the car lists it: its own songs
+         * and, depth-first, the songs of each sub-folder, playlist, album or artist it holds.
+         *
+         * The walk goes through [browseChildren], the same tree the car shows, so the queue matches
+         * what the folder lists. It is bounded in depth, size and time so a large tree (Home with
+         * its online playlists) still starts playing promptly; songs are de-duplicated.
+         */
+        private suspend fun collectPlayAllSongs(
+            session: MediaSession,
+            parentId: String,
+        ): List<MediaItem> {
+            val songIds = LinkedHashSet<String>()
+            val visited = HashSet<String>()
+            val deadline = System.currentTimeMillis() + AUTO_PLAY_ALL_TIME_BUDGET_MS
+
+            suspend fun walk(
+                nodeId: String,
+                depth: Int,
+            ) {
+                if (songIds.size >= AUTO_PLAY_ALL_LIMIT || !visited.add(nodeId)) return
+                if (depth > 0 && System.currentTimeMillis() > deadline) return
+                val children =
+                    try {
+                        browseChildren(session, nodeId)
+                    } catch (cancellation: CancellationException) {
+                        throw cancellation
+                    } catch (error: Throwable) {
+                        // One unreachable sub-item (e.g. an online playlist while offline) must not
+                        // stop the rest of the folder from playing.
+                        Timber.tag(TAG).w(error, "Play all: could not open %s", nodeId)
+                        emptyList()
+                    }
+                for (child in children) {
+                    if (songIds.size >= AUTO_PLAY_ALL_LIMIT) return
+                    if (child.isAutoActionItem()) continue
+                    if (child.isSongLeaf()) {
+                        songIds += child.playAllSongId(nodeId)
+                    } else if (depth < AUTO_PLAY_ALL_MAX_DEPTH) {
+                        walk(child.mediaId, depth + 1)
+                    }
+                }
+            }
+
+            walk(parentId, 0)
+            return resolvePlayAllSongs(songIds.toList())
+        }
+
+        /** The bare song id behind a song row, whichever node published it. */
+        private fun MediaItem.playAllSongId(nodeId: String): String =
+            if (mediaId.startsWith("$nodeId/")) {
+                songIdentity(nodeId)
+            } else {
+                AutoMediaId.decode(mediaId.substringAfterLast('/'))
+            }
+
+        /**
+         * Turns song ids into playable items, keeping their order. The library and the online
+         * cache filled while browsing answer most of them; the rest are looked up online in
+         * batches, and a song that cannot be resolved is dropped rather than queued broken.
+         */
+        private suspend fun resolvePlayAllSongs(ids: List<String>): List<MediaItem> {
+            val resolved = HashMap<String, MediaItem>()
+            songsByIds(ids).forEach { song -> resolved[song.id] = song.toMediaItem() }
+            ids.forEach { id ->
+                if (id !in resolved) onlineSearchItemCache[id]?.let { resolved[id] = it }
+            }
+            ids
+                .filter { it !in resolved && !it.isLocalMediaId() }
+                .chunked(AUTO_PLAY_ALL_LOOKUP_BATCH)
+                .forEach { chunk ->
+                    YouTube
+                        .queue(chunk)
+                        .getOrElse { error ->
+                            if (error is CancellationException) throw error
+                            null
+                        }.orEmpty()
+                        .forEach { songItem ->
+                            val item = songItem.toMediaItem()
+                            onlineSearchItemCache[songItem.id] = item
+                            resolved[songItem.id] = item
+                        }
+                }
+            return ids.mapNotNull(resolved::get)
         }
 
         /** Whether an auto-folder item key resolves to a concrete list of songs that can be shuffled. */
@@ -4010,6 +4196,32 @@ class MediaLibrarySessionCallback
             private val AUTO_FOLDER_ACTIONS = setOf(AUTO_FOLDER_ACTION_PLAY, AUTO_FOLDER_ACTION_SHUFFLE)
             private const val PLAYLIST_ACTION_SORT = "_sort"
             private const val PLAYLIST_ACTION_ADD_CURRENT_SONG = "_add_current_song"
+
+            /** Media-ID action token for playing, in order, everything a browse node holds. */
+            private const val AUTO_ACTION_PLAY_ALL = "_play_all"
+
+            /** Every action token; rows ending in one trigger an action instead of listing content. */
+            private val AUTO_ACTION_SEGMENTS =
+                setOf(
+                    PLAYLIST_ACTION_SHUFFLE,
+                    PLAYLIST_ACTION_SORT,
+                    PLAYLIST_ACTION_ADD_CURRENT_SONG,
+                    AUTO_FOLDER_ACTION_PLAY,
+                    AUTO_FOLDER_ACTION_SHUFFLE,
+                    AUTO_ACTION_PLAY_ALL,
+                )
+
+            /** Upper bound on the songs a "Play" row queues. */
+            private const val AUTO_PLAY_ALL_LIMIT = 500
+
+            /** How many levels of sub-items a "Play" row descends into. */
+            private const val AUTO_PLAY_ALL_MAX_DEPTH = 3
+
+            /** Past this, no further sub-items are opened, so playback starts promptly. */
+            private const val AUTO_PLAY_ALL_TIME_BUDGET_MS = 15_000L
+
+            /** Song ids per online lookup when resolving a "Play" queue. */
+            private const val AUTO_PLAY_ALL_LOOKUP_BATCH = 50
             private const val SORT_ORDER_ASC = "asc"
             private const val SORT_ORDER_DESC = "desc"
             private val AUTO_QUEUE_SONG_ROOTS =

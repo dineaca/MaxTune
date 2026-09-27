@@ -69,7 +69,11 @@ class BackupArchiveRepository
                 val includeAccount = BackupArchiveCategory.ACCOUNT in categories
                 val includeLibrary = BackupArchiveCategory.LIBRARY in categories
                 val includeDownloads = BackupArchiveCategory.DOWNLOADS in categories
-                val settingsExcludedKeys = if (includeAccount) emptySet() else ACCOUNT_PREFERENCE_KEYS
+                val includeHome = BackupArchiveCategory.HOME in categories
+                // Home screen items travel in their own entry, so they are only in the archive when
+                // that category is picked, independently of the app settings.
+                val settingsExcludedKeys =
+                    (if (includeAccount) emptySet() else ACCOUNT_PREFERENCE_KEYS) + HOME_PREFERENCE_KEYS
                 val dbFile = context.getDatabasePath(InternalDatabase.DB_NAME)
                 val dbFiles =
                     if (includeLibrary) {
@@ -83,6 +87,7 @@ class BackupArchiveRepository
 
                 val totalUnits =
                     (if (includeSettings) 1 else 0) +
+                        (if (includeHome) 1 else 0) +
                         (if (includeDownloads) 1 else 0) +
                         (if (includeLibrary) 1 else 0) +
                         dbFiles.size
@@ -119,7 +124,17 @@ class BackupArchiveRepository
                     if (includeSettings) {
                         emit(BackupArchiveStep.EXPORT_SETTINGS, indeterminate = true)
                         zipStream.putNextEntry(ZipEntry(SETTINGS_XML_FILENAME))
-                        writeSettingsToXml(zipStream, settingsExcludedKeys)
+                        writeSettingsToXml(zipStream) { name -> name !in settingsExcludedKeys }
+                        zipStream.closeEntry()
+                        completedUnits++
+                    }
+
+                    if (includeHome) {
+                        // The Home feed as last drawn (shelves with their playlists and items), the
+                        // catalogue of shelves it offered and the Speed dial pins.
+                        emit(BackupArchiveStep.EXPORT_SETTINGS, HOME_XML_FILENAME, indeterminate = true)
+                        zipStream.putNextEntry(ZipEntry(HOME_XML_FILENAME))
+                        writeSettingsToXml(zipStream) { name -> name in HOME_PREFERENCE_KEYS }
                         zipStream.closeEntry()
                         completedUnits++
                     }
@@ -229,7 +244,7 @@ class BackupArchiveRepository
 
         private suspend fun writeSettingsToXml(
             outputStream: OutputStream,
-            excludedKeyNames: Set<String>,
+            includeKey: (String) -> Boolean,
         ) {
             val preferences =
                 context.dataStore.data
@@ -243,7 +258,7 @@ class BackupArchiveRepository
 
             preferences.forEach { (key, value) ->
                 if (
-                    key.name !in excludedKeyNames &&
+                    includeKey(key.name) &&
                     key.name !in ScheduledBackupRepository.NON_PORTABLE_PREFERENCE_KEYS &&
                     // The selected error log folder is device-bound and must not travel in a backup.
                     key.name !in ErrorLogArchiveRepository.NON_PORTABLE_PREFERENCE_KEYS
@@ -288,7 +303,19 @@ class BackupArchiveRepository
 
         companion object {
             const val SETTINGS_XML_FILENAME = "settings.xml"
+            const val HOME_XML_FILENAME = "home.xml"
             private const val BUFFER_SIZE = 64 * 1024
+
+            /**
+             * Preferences holding the Home screen items: the feed snapshot (every shelf with its
+             * playlists and items), the catalogue of shelves it offered, and the Speed dial pins.
+             */
+            val HOME_PREFERENCE_KEYS: Set<String> =
+                setOf(
+                    "homeContentSnapshot",
+                    "homeSectionCatalog",
+                    "speedDialSongIds",
+                )
 
             val ACCOUNT_PREFERENCE_KEYS: Set<String> =
                 setOf(
@@ -332,4 +359,5 @@ enum class BackupArchiveCategory {
     ACCOUNT,
     SETTINGS,
     DOWNLOADS,
+    HOME,
 }

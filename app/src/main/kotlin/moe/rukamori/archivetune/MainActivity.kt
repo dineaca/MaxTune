@@ -2897,6 +2897,7 @@ class MainActivity : ComponentActivity() {
                                 BackupCategory.ACCOUNT -> R.string.backup_category_account
                                 BackupCategory.SETTINGS -> R.string.backup_category_settings
                                 BackupCategory.DOWNLOADS -> R.string.backup_category_downloads
+                                BackupCategory.HOME -> R.string.backup_category_home
                             }
                         val descRes =
                             when (category) {
@@ -2904,6 +2905,7 @@ class MainActivity : ComponentActivity() {
                                 BackupCategory.ACCOUNT -> R.string.backup_category_account_desc
                                 BackupCategory.SETTINGS -> R.string.backup_category_settings_desc
                                 BackupCategory.DOWNLOADS -> R.string.backup_category_downloads_desc
+                                BackupCategory.HOME -> R.string.backup_category_home_desc
                             }
                         Surface(
                             modifier = Modifier.fillMaxWidth(),

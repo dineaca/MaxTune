@@ -278,6 +278,7 @@ fun HomeTopMixGridItem(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     onPlay: (() -> Unit)? = null,
+    fillMaxWidth: Boolean = false,
 ) {
     // A collage needs four covers; with fewer, the first cover fills the tile instead.
     val artwork =
@@ -287,10 +288,12 @@ fun HomeTopMixGridItem(
     GridItem(
         title = title,
         subtitle = subtitle,
+        fillMaxWidth = fillMaxWidth,
         thumbnailContent = {
             PlaylistThumbnail(
                 thumbnails = artwork,
-                size = GridThumbnailHeight,
+                // In a grid cell the tile takes the cell's width, so the artwork follows it.
+                size = if (fillMaxWidth) maxWidth else GridThumbnailHeight,
                 placeHolder = {
                     Icon(
                         painter = painterResource(R.drawable.mix),

@@ -39,6 +39,7 @@ import moe.rukamori.archivetune.constants.HideVideoKey
 import moe.rukamori.archivetune.constants.HomeSectionCatalogKey
 import moe.rukamori.archivetune.constants.HomeSectionDescriptor
 import moe.rukamori.archivetune.constants.InnerTubeCookieKey
+import moe.rukamori.archivetune.constants.LikedMorePlaylistBrowseIdKey
 import moe.rukamori.archivetune.constants.serializeHomeSectionCatalog
 import moe.rukamori.archivetune.constants.QuickPicks
 import moe.rukamori.archivetune.constants.QuickPicksKey
@@ -78,6 +79,7 @@ import moe.rukamori.archivetune.utils.SavedAccount
 import moe.rukamori.archivetune.utils.SpeedDialPinType
 import moe.rukamori.archivetune.utils.SyncUtils
 import moe.rukamori.archivetune.utils.dataStore
+import moe.rukamori.archivetune.utils.distinctAccountPlaylists
 import moe.rukamori.archivetune.utils.get
 import moe.rukamori.archivetune.utils.parseSpeedDialPins
 import moe.rukamori.archivetune.utils.reportException
@@ -852,9 +854,15 @@ class HomeViewModel
                     .onSuccess {
                         if (!isCurrentAccountRefresh(refreshGeneration)) return@onSuccess
                         val lists =
-                            it.items.filterIsInstance<PlaylistItem>().filterNot { playlist ->
-                                playlist.id == "SE"
-                            }
+                            it.items
+                                .filterIsInstance<PlaylistItem>()
+                                .filterNot { playlist -> playlist.id == "SE" }
+                                // One tile per playlist: the account can list the same playlist under
+                                // both id forms and hold several "Liked more songs" mirrors.
+                                .distinctAccountPlaylists(
+                                    likedMoreTitle = context.getString(R.string.liked_more_songs),
+                                    likedMorePlaylistId = context.dataStore[LikedMorePlaylistBrowseIdKey],
+                                )
                         accountPlaylists.value = lists
                     }.onFailure { error ->
                         if (error is CancellationException) throw error

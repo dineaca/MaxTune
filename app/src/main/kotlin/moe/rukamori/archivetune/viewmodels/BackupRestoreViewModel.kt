@@ -92,6 +92,7 @@ enum class BackupCategory {
     ACCOUNT,
     SETTINGS,
     DOWNLOADS,
+    HOME,
 }
 
 data class BackupValidationResult(
@@ -582,6 +583,7 @@ class BackupRestoreViewModel
                         val includeAccount = BackupCategory.ACCOUNT in categories
                         val includeLibrary = BackupCategory.LIBRARY in categories
                         val includeDownloads = BackupCategory.DOWNLOADS in categories
+                        val includeHome = BackupCategory.HOME in categories
                         val settingsExcludedKeys = if (includeAccount) emptySet() else ACCOUNT_PREF_KEYS
                         emitProgress(
                             title = title,
@@ -607,6 +609,7 @@ class BackupRestoreViewModel
                         val restoreEntries =
                             entryNames.filter { name ->
                                 (includeSettings && (name == SETTINGS_XML_FILENAME || name == SETTINGS_FILENAME)) ||
+                                    (includeHome && name == HOME_XML_FILENAME) ||
                                     (includeDownloads && name == RestoredDownloadsRepository.DOWNLOADED_SONGS_BACKUP_ENTRY) ||
                                     (
                                         includeLibrary && (
@@ -664,6 +667,11 @@ class BackupRestoreViewModel
                                             SETTINGS_XML_FILENAME -> {
                                                 emit(context.getString(R.string.restore_step_restoring_settings), indeterminate = true)
                                                 restoreSettingsFromXml(context, zip, settingsExcludedKeys)
+                                            }
+
+                                            HOME_XML_FILENAME -> {
+                                                emit(context.getString(R.string.restore_step_restoring_file, name), indeterminate = true)
+                                                restoreSettingsFromXml(context, zip)
                                             }
 
                                             SETTINGS_FILENAME -> {
@@ -1037,6 +1045,9 @@ class BackupRestoreViewModel
                             categories.add(BackupCategory.LIBRARY)
                             categories.add(BackupCategory.DOWNLOADS)
                         }
+                        if (HOME_XML_FILENAME in entryNames) {
+                            categories.add(BackupCategory.HOME)
+                        }
                         if (categories.isEmpty()) {
                             return@withContext BackupValidationResult(
                                 isValid = false,
@@ -1063,6 +1074,7 @@ class BackupRestoreViewModel
         companion object {
             const val SETTINGS_FILENAME = "settings.preferences_pb"
             const val SETTINGS_XML_FILENAME = BackupArchiveRepository.SETTINGS_XML_FILENAME
+            const val HOME_XML_FILENAME = BackupArchiveRepository.HOME_XML_FILENAME
 
             val ACCOUNT_PREF_KEYS: Set<String> = BackupArchiveRepository.ACCOUNT_PREFERENCE_KEYS
         }

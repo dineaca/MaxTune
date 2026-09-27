@@ -9,6 +9,7 @@
 
 package moe.rukamori.archivetune.ui.screens
 
+import android.widget.Toast
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -39,6 +40,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -78,6 +80,7 @@ import moe.rukamori.archivetune.ui.menu.YouTubePlaylistMenu
 import moe.rukamori.archivetune.ui.menu.YouTubeSongMenu
 import moe.rukamori.archivetune.ui.utils.backToMain
 import moe.rukamori.archivetune.ui.utils.HeaderDownloadItem
+import moe.rukamori.archivetune.utils.collectYtSongsInBatches
 import moe.rukamori.archivetune.utils.collectYtSongsRecursively
 import moe.rukamori.archivetune.viewmodels.YouTubeBrowseViewModel
 
@@ -110,6 +113,9 @@ fun YouTubeBrowseScreen(
                 .distinctBy { it.id }
         }
     val songsOnly = remember(allItems) { allItems.isNotEmpty() && allItems.all { it is SongItem } }
+    val context = LocalContext.current
+    val loadingQueueMessage = stringResource(R.string.loading_songs_into_queue)
+    val noResultsMessage = stringResource(R.string.no_results_found)
     // A browse page acts as a folder: playing it plays its own songs plus, recursively, the songs
     // of the sub-playlists/albums it lists. A songs-only page plays directly, like a playlist.
     val playAll: (shuffle: Boolean) -> Unit = { shuffle ->
@@ -122,15 +128,23 @@ fun YouTubeBrowseScreen(
                 ),
             )
         } else {
+            // Pages of sub-playlists such as "Mixed for you" hold dynamic mixes without a fixed
+            // track list. Collecting every one of them before starting left the play button
+            // silent for a long time (or for good when the page was left first), so the queue is
+            // started with the first container that resolves and the rest is appended as it loads.
             coroutineScope.launch {
-                val queueItems = collectYtSongsRecursively(allItems)
-                if (queueItems.isNotEmpty()) {
-                    playerConnection.playQueue(
-                        ListQueue(
-                            title = browseTitle,
-                            items = if (shuffle) queueItems.shuffled() else queueItems,
-                        ),
-                    )
+                Toast.makeText(context, loadingQueueMessage, Toast.LENGTH_SHORT).show()
+                var started = false
+                collectYtSongsInBatches(allItems, shuffle) { batch, isFirst ->
+                    if (isFirst) {
+                        playerConnection.playQueue(ListQueue(title = browseTitle, items = batch))
+                    } else {
+                        playerConnection.addToQueue(batch)
+                    }
+                    started = true
+                }
+                if (!started) {
+                    Toast.makeText(context, noResultsMessage, Toast.LENGTH_SHORT).show()
                 }
             }
         }

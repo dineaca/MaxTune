@@ -382,7 +382,10 @@ class MusicService :
             androidAutoFocusRecoveryJob?.cancel()
             handleAndroidAutoDisconnected()
         }
-        if (wasConnected != androidAutoProjectionConnected) refreshPlaybackButtonsForAndroidAuto()
+        if (wasConnected != androidAutoProjectionConnected) {
+            refreshPlaybackButtonsForAndroidAuto()
+            updateSessionQueueView()
+        }
     }
     private var wasPlayingBeforeAudioFocusLoss = false
     private var audioFocusLevel = AUDIO_FOCUS_BEHAVIOR_DEFAULT
@@ -818,6 +821,12 @@ class MusicService :
         private set
     private lateinit var castPlaybackRepository: CastPlaybackRepository
     private lateinit var mediaSession: MediaLibrarySession
+
+    /**
+     * The session's view of [player] while a car is connected: the queue published from the playing
+     * song onwards, so Android Auto's Queue opens on the current song. Created on first use.
+     */
+    private var carQueuePlayer: PlayOrderQueuePlayer? = null
 
     private var isAudioEffectSessionOpened = false
     private var openedAudioSessionId: Int? = null
@@ -1380,7 +1389,11 @@ class MusicService :
                 androidAutoBrowserConnected = true
                 handleAndroidAutoConnected()
                 refreshPlaybackButtonsForAndroidAuto()
+                updateSessionQueueView()
             }
+            // Session-side reads of the whole queue (resumption, "add current song") need the real
+            // queue, not the car's view of it that starts at the playing song.
+            sessionQueuePlayer = { player }
             onAndroidAutoDisconnected = ::handleAndroidAutoBrowserDisconnected
             onAutoControllerConnected = { session, controller ->
                 lastPublishedAutoCustomLayout?.let { publishAutoCustomLayout(session, controller, it) }
@@ -3673,6 +3686,34 @@ class MusicService :
         androidAutoFocusRecoveryJob?.cancel()
         if (!androidAutoProjectionConnected) handleAndroidAutoDisconnected()
         refreshPlaybackButtonsForAndroidAuto()
+        updateSessionQueueView()
+    }
+
+    /**
+     * Publishes the queue to session controllers from the playing song onwards while a car is
+     * connected, and as it is otherwise.
+     *
+     * Android Auto opens its Queue at the top of the list and does not scroll to the playing song,
+     * so with the plain queue the current song was out of view whenever earlier songs had played,
+     * and stayed so after moving on to the next one. The reordered view is limited to the time a
+     * car is connected, so the phone-only session keeps publishing the player unchanged.
+     */
+    private fun updateSessionQueueView() {
+        if (!::mediaSession.isInitialized || !::player.isInitialized) return
+        val carConnected = androidAutoProjectionConnected || androidAutoBrowserConnected
+        val target: Player =
+            if (carConnected) {
+                carQueuePlayer ?: PlayOrderQueuePlayer(player).also { carQueuePlayer = it }
+            } else {
+                player
+            }
+        if (mediaSession.player === target) return
+        try {
+            mediaSession.player = target
+        } catch (error: RuntimeException) {
+            // Keep the session on whatever player it has rather than failing the connection.
+            reportException(error)
+        }
     }
 
     private fun ensureAudioFocusForActivePlayback(): Boolean {
