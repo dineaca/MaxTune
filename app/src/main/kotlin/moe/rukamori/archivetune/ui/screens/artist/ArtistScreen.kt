@@ -93,7 +93,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import coil3.compose.AsyncImage
 import com.valentinilk.shimmer.shimmer
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.withContext
 import moe.rukamori.archivetune.LocalDatabase
 import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
 import moe.rukamori.archivetune.LocalPlayerConnection
@@ -109,6 +111,7 @@ import moe.rukamori.archivetune.constants.HideExplicitKey
 import moe.rukamori.archivetune.db.entities.ArtistEntity
 import moe.rukamori.archivetune.extensions.toMediaItem
 import moe.rukamori.archivetune.extensions.togglePlayPause
+import moe.rukamori.archivetune.innertube.YouTube
 import moe.rukamori.archivetune.innertube.models.AlbumItem
 import moe.rukamori.archivetune.innertube.models.AlbumReleaseType
 import moe.rukamori.archivetune.innertube.models.ArtistItem
@@ -122,6 +125,7 @@ import moe.rukamori.archivetune.models.toMediaMetadata
 import moe.rukamori.archivetune.playback.queues.ListQueue
 import moe.rukamori.archivetune.playback.queues.YouTubeQueue
 import moe.rukamori.archivetune.ui.component.AlbumGridItem
+import moe.rukamori.archivetune.ui.component.CollectionDownloadActions
 import moe.rukamori.archivetune.ui.component.HideOnScrollFAB
 import moe.rukamori.archivetune.ui.component.IconButton
 import moe.rukamori.archivetune.ui.component.LocalMenuState
@@ -141,6 +145,7 @@ import moe.rukamori.archivetune.ui.menu.YouTubeAlbumMenu
 import moe.rukamori.archivetune.ui.menu.YouTubeArtistMenu
 import moe.rukamori.archivetune.ui.menu.YouTubePlaylistMenu
 import moe.rukamori.archivetune.ui.menu.YouTubeSongMenu
+import moe.rukamori.archivetune.ui.utils.HeaderDownloadItem
 import moe.rukamori.archivetune.ui.utils.YtimgResizePolicy
 import moe.rukamori.archivetune.ui.utils.backToMain
 import moe.rukamori.archivetune.ui.utils.formatCompactCount
@@ -581,6 +586,23 @@ fun ArtistScreen(
                                                     YouTubeQueue(endpoint),
                                                 )
                                             }
+                                        }
+                                    },
+                                navController = navController,
+                                collectDownloadSongs =
+                                    if (showLocal) {
+                                        val songs = librarySongs
+                                        if (songs.isEmpty()) {
+                                            null
+                                        } else {
+                                            suspend { songs.map { HeaderDownloadItem(it.id, it.song.title) } }
+                                        }
+                                    } else {
+                                        val page = artistPage
+                                        if (page == null || isArtistBlocked) {
+                                            null
+                                        } else {
+                                            suspend { collectArtistRemoteSongs(page) }
                                         }
                                     },
                                 modifier = Modifier.padding(top = 12.dp),
@@ -1184,6 +1206,8 @@ private fun ArtistPrimaryActions(
     onPlay: () -> Unit,
     onToggleSubscription: () -> Unit,
     onRadio: (() -> Unit)?,
+    navController: NavController,
+    collectDownloadSongs: (suspend () -> List<HeaderDownloadItem>)?,
     modifier: Modifier = Modifier,
 ) {
     MediaDetailPrimaryActions(
@@ -1196,6 +1220,9 @@ private fun ArtistPrimaryActions(
         onPlay = if (canPlay) onPlay else null,
         onToggleAdd = onToggleSubscription,
         additionalActions = { actionColor ->
+            collectDownloadSongs?.let { collectSongs ->
+                CollectionDownloadActions(navController, actionColor, collectSongs)
+            }
             onRadio?.let { radio ->
                 MediaDetailIconAction(
                     icon = R.drawable.radio,
@@ -1208,6 +1235,44 @@ private fun ArtistPrimaryActions(
         modifier = modifier,
     )
 }
+
+/**
+ * Songs reachable from a remote artist page for "Download all": the full songs shelf (its
+ * "see all" page plus continuations), falling back to the shelf preview and then to the artist's
+ * play queue. Failed fetches contribute nothing instead of aborting the collection.
+ */
+private suspend fun collectArtistRemoteSongs(artistPage: ArtistPage): List<HeaderDownloadItem> =
+    withContext(Dispatchers.IO) {
+        val songsSection =
+            artistPage.sections.firstOrNull { section ->
+                section.items.isNotEmpty() && section.items.all { it is SongItem }
+            }
+        val songs = mutableListOf<SongItem>()
+        songsSection?.moreEndpoint?.let { endpoint ->
+            YouTube.artistItems(endpoint).getOrNull()?.let { page ->
+                songs += page.items.filterIsInstance<SongItem>()
+                var continuation = page.continuation
+                var fetchedPages = 0
+                while (continuation != null && fetchedPages < ArtistDownloadMaxContinuations) {
+                    val nextPage = YouTube.artistItemsContinuation(continuation).getOrNull() ?: break
+                    songs += nextPage.items.filterIsInstance<SongItem>()
+                    continuation = nextPage.continuation
+                    fetchedPages++
+                }
+            }
+        }
+        if (songs.isEmpty()) {
+            songs += songsSection?.items?.filterIsInstance<SongItem>().orEmpty()
+        }
+        if (songs.isEmpty()) {
+            artistPage.artist.playEndpoint?.let { endpoint ->
+                songs += YouTube.next(endpoint).getOrNull()?.items.orEmpty()
+            }
+        }
+        songs.distinctBy { it.id }.map { HeaderDownloadItem(it.id, it.title) }
+    }
+
+private const val ArtistDownloadMaxContinuations = 20
 
 @Composable
 private fun ArtistNewReleaseSection(

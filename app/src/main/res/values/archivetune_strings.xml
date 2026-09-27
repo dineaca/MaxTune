@@ -829,7 +829,7 @@
     <string name="android_auto_button_radio">Radio</string>
     <string name="android_auto_button_continuous">Continuous playlist</string>
     <string name="home_section_similar_recommendations">Similar to ..</string>
-    <string name="home_section_library_top_mixes">Top mixes for You</string>
+    <string name="home_section_library_top_mixes">Top mixes for you</string>
     <string name="android_auto_display_settings">Display settings</string>
     <string name="android_auto_display_style">Display style</string>
     <string name="android_auto_style_tile">Shown as tile item</string>

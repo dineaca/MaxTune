@@ -82,11 +82,15 @@ import moe.rukamori.archivetune.constants.AppBarHeight
 import moe.rukamori.archivetune.constants.HideExplicitKey
 import moe.rukamori.archivetune.db.entities.Album
 import moe.rukamori.archivetune.extensions.togglePlayPause
+import moe.rukamori.archivetune.innertube.models.WatchEndpoint
+import moe.rukamori.archivetune.models.toMediaMetadata
 import moe.rukamori.archivetune.playback.queues.LocalAlbumRadio
+import moe.rukamori.archivetune.playback.queues.YouTubeQueue
 import moe.rukamori.archivetune.ui.component.IconButton
 import moe.rukamori.archivetune.ui.component.LocalMenuState
 import moe.rukamori.archivetune.ui.component.MediaDetailAction
 import moe.rukamori.archivetune.ui.component.MediaDetailHero
+import moe.rukamori.archivetune.ui.component.MediaDetailIconAction
 import moe.rukamori.archivetune.ui.component.MediaDetailStatePanel
 import moe.rukamori.archivetune.ui.component.NavigationTitle
 import moe.rukamori.archivetune.ui.component.SongListItem
@@ -392,6 +396,26 @@ fun AlbumScreen(
                                         progress = globalProgress,
                                         paused = globalPaused,
                                         icon = R.drawable.list,
+                                    )
+                                }
+
+                                if (!albumWithSongs.album.isLocal) {
+                                    MediaDetailIconAction(
+                                        icon = R.drawable.radio,
+                                        contentDescription = R.string.start_radio,
+                                        contentColor = contentColor,
+                                        onClick = {
+                                            val playlistId = albumWithSongs.album.playlistId
+                                            if (playlistId != null) {
+                                                playerConnection.playQueue(
+                                                    YouTubeQueue(WatchEndpoint(playlistId = "RDAMPL$playlistId")),
+                                                )
+                                            } else {
+                                                playerConnection.playQueue(
+                                                    YouTubeQueue.radio(albumWithSongs.songs.first().toMediaMetadata()),
+                                                )
+                                            }
+                                        },
                                     )
                                 }
                             }
