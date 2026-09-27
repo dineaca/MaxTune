@@ -73,14 +73,16 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.google.common.collect.ImmutableList
 import moe.rukamori.archivetune.R
+import moe.rukamori.archivetune.RestoreBackupFileActivity
 import moe.rukamori.archivetune.onboarding.OnboardingCommunityActionUiModel
 import moe.rukamori.archivetune.onboarding.OnboardingEvent
-import moe.rukamori.archivetune.onboarding.OnboardingLoginBenefitUiModel
 import moe.rukamori.archivetune.onboarding.OnboardingPageId
 import moe.rukamori.archivetune.onboarding.OnboardingPermissionAction
 import moe.rukamori.archivetune.onboarding.OnboardingPermissionStatus
 import moe.rukamori.archivetune.onboarding.OnboardingPermissionUiModel
 import moe.rukamori.archivetune.onboarding.OnboardingScreenState
+import moe.rukamori.archivetune.onboarding.OnboardingSyncOption
+import moe.rukamori.archivetune.onboarding.OnboardingSyncOptionUiModel
 import moe.rukamori.archivetune.onboarding.OnboardingUiState
 import moe.rukamori.archivetune.onboarding.OnboardingViewModel
 
@@ -99,6 +101,20 @@ fun OnboardingRoute(
     val settingsLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
             viewModel.onPermissionResult()
+        }
+    // The chosen backup is handed to RestoreBackupFileActivity, the same flow used when a backup file
+    // is opened from outside the app: it validates the file, offers the categories, restores and restarts.
+    val restoreBackupLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            if (uri != null) {
+                runCatching {
+                    context.startActivity(
+                        Intent(context, RestoreBackupFileActivity::class.java)
+                            .setData(uri)
+                            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION),
+                    )
+                }
+            }
         }
 
     LaunchedEffect(context, viewModel) {
@@ -119,6 +135,12 @@ fun OnboardingRoute(
 
                 OnboardingEvent.OpenLogin -> onLoginRequested()
 
+                OnboardingEvent.PickBackupToRestore -> {
+                    runCatching {
+                        restoreBackupLauncher.launch(arrayOf("application/octet-stream", "application/zip"))
+                    }
+                }
+
                 is OnboardingEvent.OpenUri -> {
                     runCatching {
                         context.startActivity(Intent(Intent.ACTION_VIEW, event.url.toUri()))
@@ -134,6 +156,7 @@ fun OnboardingRoute(
         onBack = viewModel::onBack,
         onComplete = viewModel::complete,
         onLogin = viewModel::onLogin,
+        onRestoreBackup = viewModel::onRestoreBackup,
         onPermissionAction = viewModel::onPermissionAction,
         onCommunityAction = viewModel::onCommunityAction,
         modifier = modifier,
@@ -150,6 +173,7 @@ fun OnboardingScreen(
     onPermissionAction: (OnboardingPermissionAction) -> Unit,
     onCommunityAction: (OnboardingCommunityActionUiModel) -> Unit,
     modifier: Modifier = Modifier,
+    onRestoreBackup: () -> Unit = {},
 ) {
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -186,6 +210,7 @@ fun OnboardingScreen(
                     onNext = onNext,
                     onBack = onBack,
                     onLogin = onLogin,
+                    onRestoreBackup = onRestoreBackup,
                     onPermissionAction = onPermissionAction,
                     onCommunityAction = onCommunityAction,
                     contentPadding = padding,
@@ -253,6 +278,7 @@ private fun OnboardingSuccessContent(
     onNext: () -> Unit,
     onBack: () -> Unit,
     onLogin: () -> Unit,
+    onRestoreBackup: () -> Unit,
     onPermissionAction: (OnboardingPermissionAction) -> Unit,
     onCommunityAction: (OnboardingCommunityActionUiModel) -> Unit,
     contentPadding: PaddingValues,
@@ -305,6 +331,7 @@ private fun OnboardingSuccessContent(
                     onBack = onBack,
                     onNext = onNext,
                     onLogin = onLogin,
+                    onRestoreBackup = onRestoreBackup,
                 )
             }
 
@@ -329,8 +356,18 @@ private fun LoginPage(
     onBack: () -> Unit,
     onNext: () -> Unit,
     onLogin: () -> Unit,
+    onRestoreBackup: () -> Unit,
 ) {
     val page = uiState.pages[pageIndex]
+    val onSyncOption: (OnboardingSyncOption) -> Unit =
+        remember(onLogin, onRestoreBackup) {
+            { option ->
+                when (option) {
+                    OnboardingSyncOption.LOGIN -> onLogin()
+                    OnboardingSyncOption.RESTORE_BACKUP -> onRestoreBackup()
+                }
+            }
+        }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -376,16 +413,16 @@ private fun LoginPage(
                         }
                     }
                     Text(
-                        text = stringResource(R.string.onboarding_login_optional),
+                        text = stringResource(R.string.onboarding_sync_optional),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             }
         }
-        item(key = "login-benefits-title", contentType = "benefits-title") {
+        item(key = "sync-options-title", contentType = "sync-options-title") {
             Text(
-                text = stringResource(R.string.onboarding_login_benefits_title),
+                text = stringResource(R.string.onboarding_sync_options_title),
                 modifier =
                     Modifier
                         .widthIn(max = OnboardingContentMaxWidth)
@@ -396,21 +433,20 @@ private fun LoginPage(
             )
         }
         itemsIndexed(
-            items = uiState.loginBenefits,
-            key = { _, item -> item.id },
-            contentType = { _, item -> "login-benefit-${item.id}" },
-        ) { index, benefit ->
-            LoginBenefitRow(
-                benefit = benefit,
+            items = uiState.syncOptions,
+            key = { _, item -> item.id.name },
+            contentType = { _, item -> "sync-option-${item.id.name}" },
+        ) { index, option ->
+            SyncOptionRow(
+                option = option,
                 index = index,
-                count = uiState.loginBenefits.size,
-                onLogin = onLogin,
+                count = uiState.syncOptions.size,
+                onSelect = onSyncOption,
             )
         }
         item(key = "login-actions", contentType = "actions") {
             LoginActions(
                 onBack = onBack,
-                onLogin = onLogin,
                 onSkip = onNext,
             )
         }
@@ -419,13 +455,13 @@ private fun LoginPage(
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun LoginBenefitRow(
-    benefit: OnboardingLoginBenefitUiModel,
+private fun SyncOptionRow(
+    option: OnboardingSyncOptionUiModel,
     index: Int,
     count: Int,
-    onLogin: () -> Unit,
+    onSelect: (OnboardingSyncOption) -> Unit,
 ) {
-    val onClick = remember(onLogin) { { onLogin() } }
+    val onClick = remember(option.id, onSelect) { { onSelect(option.id) } }
 
     SegmentedListItem(
         onClick = onClick,
@@ -446,7 +482,7 @@ private fun LoginBenefitRow(
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
-                        painter = painterResource(benefit.iconResId),
+                        painter = painterResource(option.iconResId),
                         contentDescription = null,
                         modifier = Modifier.size(24.dp),
                     )
@@ -455,7 +491,7 @@ private fun LoginBenefitRow(
         },
         supportingContent = {
             Text(
-                text = stringResource(benefit.descriptionResId),
+                text = stringResource(option.descriptionResId),
                 style = MaterialTheme.typography.bodyMedium,
             )
         },
@@ -468,7 +504,7 @@ private fun LoginBenefitRow(
         },
     ) {
         Text(
-            text = stringResource(benefit.titleResId),
+            text = stringResource(option.titleResId),
             style = MaterialTheme.typography.titleMedium,
         )
     }
@@ -477,7 +513,6 @@ private fun LoginBenefitRow(
 @Composable
 private fun LoginActions(
     onBack: () -> Unit,
-    onLogin: () -> Unit,
     onSkip: () -> Unit,
 ) {
     Column(
@@ -489,23 +524,6 @@ private fun LoginActions(
                 .padding(top = 28.dp, bottom = 8.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Button(
-            onClick = onLogin,
-            modifier = Modifier.fillMaxWidth(),
-            contentPadding = OnboardingActionButtonPadding,
-        ) {
-            Icon(
-                painter = painterResource(R.drawable.login),
-                contentDescription = null,
-                modifier = Modifier.size(20.dp),
-            )
-            Spacer(modifier = Modifier.size(8.dp))
-            Text(
-                text = stringResource(R.string.login),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-            )
-        }
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(12.dp),

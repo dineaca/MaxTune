@@ -55,7 +55,7 @@
     <string name="cached_songs">Cached songs</string>
     <string name="local_files">Local Files</string>
     <string name="local_songs">Local songs</string>
-    <string name="manage_downloaded_songs">Manage downloaded songs</string>
+    <string name="manage_downloaded_songs">Manage downloads</string>
     <string name="manage_cached_songs">Manage cached songs</string>
     <string name="downloaded_desc">Downloaded</string>
     <string name="instant_playback">Instant playback</string>
@@ -1015,7 +1015,7 @@
     <string name="onboarding_permissions_title">Review permissions</string>
     <string name="onboarding_permissions_subtitle">Grant only what you want now. You can continue and allow permissions later.</string>
     <string name="onboarding_login_title">Sync your listening</string>
-    <string name="onboarding_login_subtitle">Log in to sync your library and history across devices and get more reliable playback.</string>
+    <string name="onboarding_login_subtitle">Log in to your YouTube account or restore a backup to bring your library, playlists and history with you.</string>
     <string name="onboarding_login_optional">Optional. You can log in later from Settings.</string>
     <string name="onboarding_login_benefits_title">Your account helps MaxTune</string>
     <string name="onboarding_login_library_title">Sync your library</string>
@@ -1025,6 +1025,12 @@
     <string name="onboarding_login_playback_title">Better playback</string>
     <string name="onboarding_login_playback_desc">Use your account context for a more dependable playback experience.</string>
     <string name="onboarding_login_skip">Skip for now</string>
+    <string name="onboarding_sync_optional">Both choices are optional. You can log in or restore a backup later from Settings.</string>
+    <string name="onboarding_sync_options_title">Choose how to get started</string>
+    <string name="onboarding_sync_login_title">Log in to your YouTube account</string>
+    <string name="onboarding_sync_login_desc">Sync your YouTube Music library, playlists and listening history across devices and get more reliable playback.</string>
+    <string name="onboarding_sync_restore_title">Select backup to restore</string>
+    <string name="onboarding_sync_restore_desc">Restore your library, playlists, downloads and settings from a MaxTune backup file. The app restarts once the restore is done.</string>
     <string name="onboarding_community_title">Stay connected</string>
     <string name="onboarding_community_subtitle">Follow development, report issues, or support MaxTune.</string>
     <string name="onboarding_finish">Start listening</string>

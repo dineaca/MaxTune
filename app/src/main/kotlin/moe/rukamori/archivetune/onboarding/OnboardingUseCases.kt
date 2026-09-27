@@ -45,8 +45,15 @@ class BuildOnboardingUiStateUseCase
                 variantLabelResId = variantLabelResId(),
                 versionName = BuildConfig.VERSION_NAME,
                 pages = pages,
-                permissions = ImmutableList.copyOf(data.permissions.map { it.toUiModel() }),
-                loginBenefits = loginBenefits,
+                // Only permissions the user has to grant explicitly (runtime permissions and special
+                // access); install-time grants and features unavailable on this device are not listed.
+                permissions =
+                    ImmutableList.copyOf(
+                        data.permissions
+                            .filter { it.requiresExplicitGrant() }
+                            .map { it.toUiModel() },
+                    ),
+                syncOptions = syncOptions,
                 communityActions = communityActions,
             )
 
@@ -55,6 +62,17 @@ class BuildOnboardingUiStateUseCase
                 R.string.onboarding_gms_variant
             } else {
                 R.string.onboarding_foss_variant
+            }
+
+        private fun OnboardingPermissionData.requiresExplicitGrant(): Boolean =
+            when (status) {
+                OnboardingPermissionStatus.ALLOWED,
+                OnboardingPermissionStatus.NEEDS_ACTION,
+                -> true
+
+                OnboardingPermissionStatus.ALLOWED_BY_INSTALL,
+                OnboardingPermissionStatus.UNAVAILABLE,
+                -> false
             }
 
         private fun OnboardingPermissionData.toUiModel(): OnboardingPermissionUiModel =
@@ -198,25 +216,19 @@ class BuildOnboardingUiStateUseCase
                     ),
                 )
 
-            val loginBenefits =
+            val syncOptions =
                 ImmutableList.of(
-                    OnboardingLoginBenefitUiModel(
-                        id = "library",
-                        titleResId = R.string.onboarding_login_library_title,
-                        descriptionResId = R.string.onboarding_login_library_desc,
-                        iconResId = R.drawable.library_music,
+                    OnboardingSyncOptionUiModel(
+                        id = OnboardingSyncOption.LOGIN,
+                        titleResId = R.string.onboarding_sync_login_title,
+                        descriptionResId = R.string.onboarding_sync_login_desc,
+                        iconResId = R.drawable.login,
                     ),
-                    OnboardingLoginBenefitUiModel(
-                        id = "history",
-                        titleResId = R.string.onboarding_login_history_title,
-                        descriptionResId = R.string.onboarding_login_history_desc,
-                        iconResId = R.drawable.history,
-                    ),
-                    OnboardingLoginBenefitUiModel(
-                        id = "playback",
-                        titleResId = R.string.onboarding_login_playback_title,
-                        descriptionResId = R.string.onboarding_login_playback_desc,
-                        iconResId = R.drawable.bolt,
+                    OnboardingSyncOptionUiModel(
+                        id = OnboardingSyncOption.RESTORE_BACKUP,
+                        titleResId = R.string.onboarding_sync_restore_title,
+                        descriptionResId = R.string.onboarding_sync_restore_desc,
+                        iconResId = R.drawable.restore,
                     ),
                 )
 

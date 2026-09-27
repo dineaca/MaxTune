@@ -1381,6 +1381,7 @@ private fun BackupOptionsDialog(
 
     DefaultDialog(
         onDismiss = onDismiss,
+        contentScrollable = true,
         title = { Text(title) },
         buttons = {
             TextButton(onClick = onDismiss, shapes = ButtonDefaults.shapes()) {
@@ -1449,20 +1450,18 @@ private fun BackupOptionsDialog(
                         modifier = Modifier.weight(1f),
                         verticalArrangement = Arrangement.spacedBy(2.dp),
                     ) {
+                        // Titles and descriptions wrap onto as many lines as they need instead of being
+                        // cut off; the dialog body scrolls when the list outgrows the screen.
                         Text(
                             text = stringResource(labelRes),
                             style = MaterialTheme.typography.bodyLarge,
                             fontWeight = FontWeight.Medium,
                             color = MaterialTheme.colorScheme.onSurface,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
                         )
                         Text(
                             text = stringResource(descRes),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                     Checkbox(

@@ -34,9 +34,6 @@ import moe.rukamori.archivetune.constants.deserializePlaybackButtonsOrder
 import moe.rukamori.archivetune.ui.component.IconButton
 import moe.rukamori.archivetune.ui.utils.backToMain
 
-/** The media (and lock screen) notification only surfaces this many custom action buttons. */
-private const val MediaPlayerButtonsMaxActive = 2
-
 @Composable
 fun AndroidAutoPlaybackButtonsSettings(navController: NavController) {
     Scaffold(
@@ -115,9 +112,8 @@ fun MediaPlaybackButtonsSettings(navController: NavController) {
             titleResFor = ::autoPlaybackButtonTitleRes,
             iconResFor = ::autoPlaybackButtonIconRes,
             deserializeOrder = ::deserializePlaybackButtonsOrder,
-            // The media notification only surfaces two custom actions, so keep the activated set in
-            // step with what actually appears on the player.
-            maxVisible = MediaPlayerButtonsMaxActive,
+            // No cap on the activated set: every enabled button is published to the media session.
+            // How many the system notification shows at once depends on the Android version / OEM.
         )
     }
 }

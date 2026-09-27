@@ -595,25 +595,9 @@ class MainActivity : ComponentActivity() {
                 // example playlists that only mirrored YouTube) are filled from the backup's manifest.
                 playlistBackup.applyPendingRestore()
 
-                if (
-                    BuildConfig.UPDATER_AVAILABLE &&
-                    System.currentTimeMillis() - Updater.lastCheckTime > 1.days.inWholeMilliseconds
-                ) {
-                    val channelString = withContext(Dispatchers.IO) { dataStore.data.first()[UpdateChannelKey] }
-                    val actualChannel = UpdateChannel.fromStoredName(channelString, defaultUpdateChannel)
-                    if (actualChannel != UpdateChannel.ARTIFACT) {
-                        val versionResult =
-                            when (actualChannel) {
-                                UpdateChannel.STABLE -> Updater.getLatestVersionName()
-                            }
-                        versionResult.onSuccess {
-                            if (Updater.isUpdateAvailable(it, BuildConfig.VERSION_NAME)) {
-                                latestUpdateChannel = actualChannel
-                                latestVersionName = it
-                            }
-                        }
-                    }
-                }
+                // No automatic update check on startup: updates are checked only when the user asks for
+                // it in Settings -> Updates. The call below only runs the opt-in update notifications
+                // (off by default) and cancels their background work when they are disabled.
                 moe.rukamori.archivetune.utils.UpdateNotificationManager
                     .checkForUpdates(this@MainActivity)
             }
@@ -2888,7 +2872,8 @@ class MainActivity : ComponentActivity() {
             icon = { Icon(painterResource(R.drawable.restore), null) },
             title = { Text(stringResource(R.string.restore_options_title)) },
             text = {
-                Column {
+                // Scrolls when the wrapped category list outgrows the screen.
+                Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                     BackupCategory.entries.forEach { category ->
                         val isChecked = category in selected
                         val labelRes =
@@ -2924,21 +2909,18 @@ class MainActivity : ComponentActivity() {
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                             ) {
+                                // Titles and descriptions wrap onto as many lines as they need.
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
                                         text = stringResource(labelRes),
                                         style = MaterialTheme.typography.bodyLarge,
                                         fontWeight = FontWeight.Medium,
                                         color = MaterialTheme.colorScheme.onSurface,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
                                     )
                                     Text(
                                         text = stringResource(descRes),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        maxLines = 2,
-                                        overflow = TextOverflow.Ellipsis,
                                     )
                                 }
                                 androidx.compose.material3.Checkbox(

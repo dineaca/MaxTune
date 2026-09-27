@@ -97,7 +97,6 @@ import moe.rukamori.archivetune.ui.screens.settings.autoTopLevelTitleRes
 import moe.rukamori.archivetune.constants.HideExplicitKey
 import moe.rukamori.archivetune.constants.HideVideoKey
 import moe.rukamori.archivetune.constants.HomeSectionKeys
-import moe.rukamori.archivetune.constants.LikedMorePlaylistBrowseIdKey
 import moe.rukamori.archivetune.constants.LikedMoreSongsKey
 import moe.rukamori.archivetune.constants.MediaSessionConstants
 import moe.rukamori.archivetune.constants.MyTopFilter
@@ -2941,10 +2940,7 @@ class MediaLibrarySessionCallback
                 .orEmpty()
                 .filterIsInstance<PlaylistItem>()
                 .filterNot { it.id == "SE" }
-                .distinctAccountPlaylists(
-                    likedMoreTitle = context.getString(R.string.liked_more_songs),
-                    likedMorePlaylistId = context.dataStore[LikedMorePlaylistBrowseIdKey],
-                )
+                .distinctAccountPlaylists()
                 .take(AUTO_BROWSE_LIMIT)
                 .map { playlist ->
                     queueMediaItem(

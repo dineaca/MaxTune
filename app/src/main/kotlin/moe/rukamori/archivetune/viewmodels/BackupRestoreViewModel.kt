@@ -39,7 +39,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import moe.rukamori.archivetune.MainActivity
+import moe.rukamori.archivetune.AppRestarter
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.constants.RedownloadOnRestoreKey
 import moe.rukamori.archivetune.backup.BackupArchiveCategory
@@ -78,7 +78,6 @@ import java.time.format.FormatStyle
 import java.util.Locale
 import javax.inject.Inject
 import kotlin.math.roundToInt
-import kotlin.system.exitProcess
 
 data class BackupRestoreProgressUi(
     val title: String,
@@ -741,8 +740,9 @@ class BackupRestoreViewModel
                             }
 
                             _backupRestoreProgress.value = null
-                            context.startActivity(Intent(context, MainActivity::class.java))
-                            exitProcess(0)
+                            // Relaunch in a fresh process (so the restored database and settings are
+                            // loaded) instead of only exiting, which left the app closed.
+                            AppRestarter.restart(context)
                         }
                     } catch (cancellation: CancellationException) {
                         throw cancellation

@@ -44,7 +44,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -190,6 +189,9 @@ private fun RestoreOptionsDialog(
 ) {
     DefaultDialog(
         onDismiss = onDismiss,
+        // Titles and descriptions wrap onto as many lines as they need; the body scrolls when the
+        // list outgrows the screen.
+        contentScrollable = true,
         title = { Text(title) },
         buttons = {
             TextButton(onClick = onDismiss, shapes = ButtonDefaults.shapes()) {
@@ -290,8 +292,6 @@ private fun RestoreOptionsDialog(
                                 } else {
                                     MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
                                 },
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
                         )
                         Text(
                             text = stringResource(descRes),
@@ -302,8 +302,6 @@ private fun RestoreOptionsDialog(
                                 } else {
                                     MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
                                 },
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                     Checkbox(

@@ -96,6 +96,12 @@ class OnboardingViewModel
             }
         }
 
+        fun onRestoreBackup() {
+            viewModelScope.launch {
+                mutableEvents.emit(OnboardingEvent.PickBackupToRestore)
+            }
+        }
+
         fun onLoginCompleted() {
             val success = screenState.value as? OnboardingScreenState.Success ?: return
             val currentPageIndex = success.uiState.currentPage

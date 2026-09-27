@@ -125,6 +125,8 @@ class App :
             Timber.plant(Timber.DebugTree())
             return
         }
+        // The short-lived process that only relaunches the app after a backup restore needs no start-up work.
+        if (currentProcessName()?.endsWith(AppRestartActivity.PROCESS_SUFFIX) == true) return
         BotGuardTokenGenerator.initialize(this)
         PreferenceStore.start(this)
         LeakCanaryController.initialize(this)

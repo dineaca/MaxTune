@@ -482,8 +482,8 @@ private fun DownloadPager(
             sections = if (inProgress) progressSections else downloadedSections,
             inProgress = inProgress,
             query = query,
-            // Shown on both tabs so a paused restore is visible as soon as Manage downloads opens.
-            restoredQueue = restoredQueue.takeIf { query.isBlank() },
+            // The restored-backup queue is pending download work, so it belongs to the In progress tab only.
+            restoredQueue = restoredQueue.takeIf { inProgress && query.isBlank() },
             contentPadding = contentPadding,
             onOpenEntry = onOpenEntry,
             onPauseEntry = onPauseEntry,

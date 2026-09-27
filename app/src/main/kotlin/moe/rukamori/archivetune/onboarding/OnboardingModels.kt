@@ -34,7 +34,7 @@ data class OnboardingUiState(
     val versionName: String,
     val pages: ImmutableList<OnboardingPageUiModel>,
     val permissions: ImmutableList<OnboardingPermissionUiModel>,
-    val loginBenefits: ImmutableList<OnboardingLoginBenefitUiModel>,
+    val syncOptions: ImmutableList<OnboardingSyncOptionUiModel>,
     val communityActions: ImmutableList<OnboardingCommunityActionUiModel>,
 )
 
@@ -53,9 +53,15 @@ enum class OnboardingPageId {
     COMMUNITY,
 }
 
+/** The optional choices offered on the "Sync your listening" page. */
+enum class OnboardingSyncOption {
+    LOGIN,
+    RESTORE_BACKUP,
+}
+
 @Immutable
-data class OnboardingLoginBenefitUiModel(
-    val id: String,
+data class OnboardingSyncOptionUiModel(
+    val id: OnboardingSyncOption,
     @StringRes val titleResId: Int,
     @StringRes val descriptionResId: Int,
     @DrawableRes val iconResId: Int,
@@ -127,6 +133,8 @@ sealed interface OnboardingEvent {
     data object OpenInstallPackagesSettings : OnboardingEvent
 
     data object OpenLogin : OnboardingEvent
+
+    data object PickBackupToRestore : OnboardingEvent
 
     data class OpenUri(
         val url: String,
