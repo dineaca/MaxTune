@@ -985,7 +985,7 @@
     <string name="playlist_suggestion_source_title">عنوان قائمة التشغيل</string>
     <string name="playlist_suggestion_source_content">محتوى قائمة التشغيل</string>
     <string name="playlist_suggestion_source_both">عنوان ومحتوى قائمة التشغيل</string>
-    <string name="music_together">MaxTune Music Together</string>
+    <string name="music_together">Music Together</string>
     <string name="together_display_name">الاسم المعروض</string>
     <string name="together_display_name_placeholder">اسمك</string>
     <string name="together_port">منفذ الجلسة</string>
@@ -1055,7 +1055,7 @@
     <string name="together_activity_error">خطأ: %1$s</string>
     <string name="got_it">فهمت</string>
     <string name="together_dont_show_again">عدم إظهار هذا مرة أخرى</string>
-    <string name="together_welcome_title">مرحبًا بك في MaxTune Music Together</string>
+    <string name="together_welcome_title">مرحبًا بك في Music Together</string>
     <string name="together_welcome_body">تتيح خدمة Music Together لعدة أجهزة مشاركة جلسة مباشرة مع قائمة انتظار وتشغيل متزامنين.</string>
     <string name="together_welcome_host_title">استضافة جلسة</string>
     <string name="together_welcome_host_body">انقر على بدء الجلسة، ثم شارك رابط الجلسة. أبقِ MaxTune مفتوحًا في الخلفية أثناء الاستضافة.</string>

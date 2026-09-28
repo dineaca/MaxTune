@@ -36,6 +36,7 @@ class SpotifyLibraryViewModel
         init {
             viewModelScope.launch(Dispatchers.IO) {
                 repository.restoreCachedPlaylists()
+                repository.syncOnStartIfEnabled()
             }
         }
 

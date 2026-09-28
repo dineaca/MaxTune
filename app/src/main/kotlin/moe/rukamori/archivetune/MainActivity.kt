@@ -360,6 +360,11 @@ class MainActivity : ComponentActivity() {
             ) {
                 isMusicServiceBound = true
                 if (service is MusicBinder) {
+                    // onStop() unbinds without onServiceDisconnected() being called, so the
+                    // connection from the previous onStart() is still registered as a player
+                    // listener. Dispose it before replacing it; otherwise every return to the app
+                    // leaks one more listener and each one reports the same playback error.
+                    playerConnection?.dispose()
                     playerConnection =
                         PlayerConnection(this@MainActivity, service, database, lifecycleScope)
                     playPendingDeepLinkQueueIfReady()
@@ -498,8 +503,9 @@ class MainActivity : ComponentActivity() {
             playerConnection?.service?.stopAndClearPlayback(clearPersistentState = true)
             safeUnbindMusicService()
             stopService(Intent(this, MusicService::class.java))
-            playerConnection = null
         }
+        playerConnection?.dispose()
+        playerConnection = null
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {

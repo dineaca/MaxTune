@@ -26,6 +26,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavController
 import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
 import moe.rukamori.archivetune.R
+import moe.rukamori.archivetune.constants.AutoShowPlayAllItemKey
 import moe.rukamori.archivetune.constants.StopMusicOnAndroidAutoDisconnectKey
 import moe.rukamori.archivetune.ui.component.IconButton
 import moe.rukamori.archivetune.ui.component.PreferenceEntry
@@ -41,6 +42,11 @@ fun AndroidAutoSettings(navController: NavController) {
         rememberPreference(
             StopMusicOnAndroidAutoDisconnectKey,
             defaultValue = false,
+        )
+    val (showPlayAll, onShowPlayAllChange) =
+        rememberPreference(
+            AutoShowPlayAllItemKey,
+            defaultValue = true,
         )
 
     Scaffold(
@@ -79,6 +85,15 @@ fun AndroidAutoSettings(navController: NavController) {
                         icon = { Icon(painterResource(R.drawable.directions_car), null) },
                         checked = stopMusicOnDisconnect,
                         onCheckedChange = onStopMusicOnDisconnectChange,
+                    )
+                }
+                item {
+                    SwitchPreference(
+                        title = { Text(stringResource(R.string.android_auto_show_play_all)) },
+                        description = stringResource(R.string.android_auto_show_play_all_desc),
+                        icon = { Icon(painterResource(R.drawable.play), null) },
+                        checked = showPlayAll,
+                        onCheckedChange = onShowPlayAllChange,
                     )
                 }
                 item {

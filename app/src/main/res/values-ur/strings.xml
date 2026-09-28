@@ -943,7 +943,7 @@
     <string name="playlist_suggestion_source_title">مجموعہ گیت کا نام</string>
     <string name="playlist_suggestion_source_content">مجموعہ گیت کا مواد</string>
     <string name="playlist_suggestion_source_both">مجموعہ گیت کا مواد و نام</string>
-    <string name="music_together">MaxTune Music Together</string>
+    <string name="music_together">Music Together</string>
     <string name="together_display_name">نمودار نام</string>
     <string name="together_display_name_placeholder">آپکا نام</string>
     <string name="together_port">سشن کی بندرگاہ</string>
@@ -1013,7 +1013,7 @@
     <string name="together_activity_error">‫تحریف: %1$s</string>
     <string name="got_it">ٹھیک ہے</string>
     <string name="together_dont_show_again">اس کو دوبارہ نہ دکھایا جائے</string>
-    <string name="together_welcome_title">‫MaxTune Music Together میں خوش آمدید‬</string>
+    <string name="together_welcome_title">‫Music Together میں خوش آمدید‬</string>
     <string name="together_activity_playback_state_changed">%1$s نے نشر کا ڈھنگ تبدیل کیا</string>
     <string name="together_welcome_body">‫Music Together متعدد آلات کو لائو سشن اشتراک کرنے دیتا ہے جس میں ہم آہنگ قطار اور نشر ہوتی ہے۔</string>
     <string name="together_welcome_host_title">سشن میزبان کریں</string>

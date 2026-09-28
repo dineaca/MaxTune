@@ -7,6 +7,7 @@
 
 package moe.rukamori.archivetune.constants
 
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 
@@ -60,6 +61,11 @@ val AutoPlaylistsFolderOrderKey = stringPreferencesKey("autoPlaylistsFolderOrder
 val AutoPlaylistsFolderHiddenKey = stringSetPreferencesKey("autoPlaylistsFolderHidden")
 val AutoPlaybackButtonsOrderKey = stringPreferencesKey("autoPlaybackButtonsOrder")
 val AutoPlaybackButtonsHiddenKey = stringSetPreferencesKey("autoPlaybackButtonsHidden")
+
+/** When false, the "Play" row is omitted from mixed nodes (nodes that have sub-playlists, albums,
+ *  artists or other sub-folders alongside or instead of bare songs). Default true to keep the
+ *  existing behaviour. */
+val AutoShowPlayAllItemKey = booleanPreferencesKey("autoShowPlayAllItem")
 
 // Buttons shown on the media (and lock screen) notification. Same button set and behaviour as the
 // Android Auto playback buttons, but ordered/hidden independently.

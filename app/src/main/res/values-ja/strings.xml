@@ -944,7 +944,7 @@
     <string name="playlist_suggestion_source_title">プレイリストのタイトル</string>
     <string name="playlist_suggestion_source_content">プレイリストの内容</string>
     <string name="playlist_suggestion_source_both">プレイリストのタイトルと内容</string>
-    <string name="music_together">アーカイブ一緒に音楽をチューニング</string>
+    <string name="music_together">Music Together</string>
     <string name="together_display_name">表示名</string>
     <string name="together_display_name_placeholder">あなたの名前</string>
     <string name="together_port">セッションポート</string>
@@ -1015,7 +1015,7 @@
     <string name="together_activity_error">Error: %1$s</string>
     <string name="got_it">分かりました</string>
     <string name="together_dont_show_again">これを二度と表示しないでください</string>
-    <string name="together_welcome_title">MaxTune Music Together へようこそ</string>
+    <string name="together_welcome_title">Music Together へようこそ</string>
     <string name="together_welcome_body">Music Together を使用すると、複数のデバイスが同期されたキューと再生を使用してライブ セッションを共有できます。</string>
     <string name="together_welcome_host_title">セッションを主催する</string>
     <string name="together_welcome_host_body">[セッションの開始] をタップし、セッション リンクを共有します。ホスティング中は、MaxTune をバックグラウンドで開いたままにしてください。</string>

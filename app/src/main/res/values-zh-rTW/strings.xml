@@ -816,7 +816,7 @@
     <string name="playlist_suggestion_source_title">播放清單標題</string>
     <string name="playlist_suggestion_source_content">播放清單內容</string>
     <string name="playlist_suggestion_source_both">播放清單標題與內容</string>
-    <string name="music_together">MaxTune 音樂共賞</string>
+    <string name="music_together">音樂共賞</string>
     <string name="together_display_name">顯示名稱</string>
     <string name="together_display_name_placeholder">您的姓名</string>
     <string name="together_port">連接埠</string>
@@ -887,7 +887,7 @@
     <string name="together_activity_error">錯誤：%1$s</string>
     <string name="got_it">了解</string>
     <string name="together_dont_show_again">不要再次顯示</string>
-    <string name="together_welcome_title">歡迎來到 MaxTune 音樂共賞</string>
+    <string name="together_welcome_title">歡迎來到 音樂共賞</string>
     <string name="together_welcome_body">音樂共賞讓多台裝置能同步播放與管理播放清單，共享即時的音樂體驗。</string>
     <string name="together_welcome_host_title">建立房間</string>
     <string name="together_welcome_host_body">點擊\"建立房間\"，然後分享會話連結。主持期間，請保持 MaxTune 在後台運行。</string>

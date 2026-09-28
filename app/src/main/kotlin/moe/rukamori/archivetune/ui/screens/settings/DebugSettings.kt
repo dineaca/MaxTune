@@ -108,6 +108,12 @@ fun DebugSettings(navController: NavController) {
             defaultValue = false,
         )
 
+    val (showBitrateInLists, onShowBitrateInListsChange) =
+        rememberPreference(
+            key = booleanPreferencesKey("show_bitrate_in_lists"),
+            defaultValue = true,
+        )
+
     val leakCanaryPreference =
         if (BuildConfig.LEAK_CANARY_TOGGLE_AVAILABLE) {
             rememberPreference(
@@ -183,6 +189,17 @@ fun DebugSettings(navController: NavController) {
                         icon = { Icon(painterResource(R.drawable.graphic_eq), null) },
                         checked = showCodecOnPlayer,
                         onCheckedChange = onShowCodecOnPlayerChange,
+                    )
+                }
+
+                item {
+                    SwitchPreference(
+                        title = { Text(stringResource(R.string.show_bitrate_in_lists)) },
+                        description = stringResource(R.string.description_show_bitrate_in_lists),
+                        icon = { Icon(painterResource(R.drawable.graphic_eq), null) },
+                        checked = showBitrateInLists,
+                        onCheckedChange = onShowBitrateInListsChange,
+                        isEnabled = showCodecOnPlayer,
                     )
                 }
 

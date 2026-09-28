@@ -114,6 +114,7 @@ import moe.rukamori.archivetune.constants.GridThumbnailCornerRadius
 import moe.rukamori.archivetune.constants.GridThumbnailHeight
 import moe.rukamori.archivetune.constants.ListItemHeight
 import moe.rukamori.archivetune.constants.ListThumbnailSize
+import moe.rukamori.archivetune.constants.ShowBitrateInListsKey
 import moe.rukamori.archivetune.constants.ShowCodecOnPlayerKey
 import moe.rukamori.archivetune.constants.SwipeToSongKey
 import moe.rukamori.archivetune.constants.ThumbnailCornerRadius
@@ -160,6 +161,7 @@ inline fun ListItem(
     crossinline trailingContent: @Composable RowScope.() -> Unit = {},
     isActive: Boolean = false,
     showActiveContainer: Boolean = true,
+    noinline supportingContent: (@Composable () -> Unit)? = null,
 ) {
     val titleColor =
         if (isActive) {
@@ -221,6 +223,11 @@ inline fun ListItem(
                     ) { subtitle() }
                 }
             }
+            if (supportingContent != null) {
+                CompositionLocalProvider(LocalContentColor provides subtitleContentColor) {
+                    supportingContent()
+                }
+            }
         }
         CompositionLocalProvider(LocalContentColor provides trailingContentColor) {
             trailingContent()
@@ -238,11 +245,31 @@ fun ListItem(
     trailingContent: @Composable RowScope.() -> Unit = {},
     isActive: Boolean = false,
     showActiveContainer: Boolean = true,
+    supportingText: String? = null,
 ) = ListItem(
     title = title,
     modifier = modifier,
     isActive = isActive,
     showActiveContainer = showActiveContainer,
+    supportingContent =
+        if (supportingText.isNullOrBlank()) {
+            null
+        } else {
+            {
+                Text(
+                    text = supportingText,
+                    color =
+                        if (isActive) {
+                            MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.7f)
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        },
+                    style = MaterialTheme.typography.bodySmall,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        },
     subtitle = {
         badges()
         if (!subtitle.isNullOrEmpty()) {
@@ -366,19 +393,22 @@ private fun SongSourceIcon(isLocal: Boolean) {
 
 /**
  * Bitrate label for a song whose format is already stored (it was played, cached or downloaded),
- * or null when the "display codec" option is off or no bitrate is known yet.
+ * or null when the "display codec" option or the "show bitrate in song lists" option is off, or
+ * no bitrate is known yet. Song lists render it on its own line below the artist and duration.
  */
 @Composable
 fun storedBitrateText(format: FormatEntity?): String? {
-    val showBitrate by rememberPreference(ShowCodecOnPlayerKey, defaultValue = false)
-    return if (showBitrate) format?.formattedBitrate() else null
+    val showCodec by rememberPreference(ShowCodecOnPlayerKey, defaultValue = false)
+    val showInLists by rememberPreference(ShowBitrateInListsKey, defaultValue = true)
+    return if (showCodec && showInLists) format?.formattedBitrate() else null
 }
 
 /** Same as [storedBitrateText] but looks the stored format up by song id. */
 @Composable
 fun storedBitrateText(songId: String): String? {
-    val showBitrate by rememberPreference(ShowCodecOnPlayerKey, defaultValue = false)
-    if (!showBitrate) return null
+    val showCodec by rememberPreference(ShowCodecOnPlayerKey, defaultValue = false)
+    val showInLists by rememberPreference(ShowBitrateInListsKey, defaultValue = true)
+    if (!showCodec || !showInLists) return null
     val database = LocalDatabase.current
     val format by remember(songId) { database.format(songId) }.collectAsState(initial = null)
     return format?.formattedBitrate()
@@ -435,8 +465,8 @@ fun SongListItem(
                     song.artists.joinToString { it.name },
                     makeTimeString(song.song.duration * 1000L),
                     viewCountText,
-                    bitrateText,
                 ),
+            supportingText = bitrateText,
             badges = badges,
             thumbnailContent = {
                 ItemThumbnail(
@@ -505,18 +535,29 @@ fun SongGridItem(
         )
     },
     subtitle = {
-        Text(
-            text =
-                joinByBullet(
-                    song.artists.joinToString { it.name },
-                    makeTimeString(song.song.duration * 1000L),
-                    storedBitrateText(song.format),
-                ),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.secondary,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-        )
+        val bitrateText = storedBitrateText(song.format)
+        Column {
+            Text(
+                text =
+                    joinByBullet(
+                        song.artists.joinToString { it.name },
+                        makeTimeString(song.song.duration * 1000L),
+                    ),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.secondary,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            if (bitrateText != null) {
+                Text(
+                    text = bitrateText,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.secondary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
     },
     badges = badges,
     thumbnailContent = {
@@ -1354,8 +1395,8 @@ fun MediaMetadataListItem(
             joinByBullet(
                 mediaMetadata.artists.joinToString { it.name },
                 makeTimeString(mediaMetadata.duration * 1000L),
-                bitrateText,
             ),
+        supportingText = bitrateText,
         thumbnailContent = {
             ItemThumbnail(
                 thumbnailUrl = mediaMetadata.thumbnailUrl,
@@ -1427,7 +1468,6 @@ fun YouTubeListItem(
                             item.artists.joinToString { it.name },
                             makeTimeString(item.duration?.times(1000L)),
                             viewCountText,
-                            songBitrateText,
                         )
                     }
 
@@ -1447,6 +1487,7 @@ fun YouTubeListItem(
 
                     is EpisodeItem -> joinByBullet(item.podcast?.name, item.dateText, item.durationText)
                 },
+            supportingText = songBitrateText,
             badges = badges,
             thumbnailContent = {
                 ItemThumbnail(
@@ -1541,7 +1582,6 @@ fun YouTubeGridItem(
                         joinByBullet(
                             item.artists.joinToString { it.name },
                             makeTimeString(item.duration?.times(1000L)),
-                            storedBitrateText(item.id),
                         )
                     }
                     is AlbumItem -> joinByBullet(item.artists?.joinToString { it.name }, item.year?.toString())
@@ -1550,14 +1590,26 @@ fun YouTubeGridItem(
                     is PodcastItem -> item.author?.name
                     is EpisodeItem -> joinByBullet(item.podcast?.name, item.dateText, item.durationText)
                 }
-            if (subtitle != null) {
-                Text(
-                    text = subtitle,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.secondary,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
+            val bitrateText = if (item is SongItem) storedBitrateText(item.id) else null
+            Column {
+                if (subtitle != null) {
+                    Text(
+                        text = subtitle,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.secondary,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                if (bitrateText != null) {
+                    Text(
+                        text = bitrateText,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.secondary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
         },
         badges = badges,

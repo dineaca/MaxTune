@@ -554,7 +554,7 @@
     <string name="allow">Дозволити</string>
     <string name="you_might_like">Вам може сподобатися</string>
     <string name="refresh_suggestions">Оновити пропозиції</string>
-    <string name="music_together">MaxTune Музика разом</string>
+    <string name="music_together">Музика разом</string>
     <string name="together_display_name">Ім\'я для відображення</string>
     <string name="together_display_name_placeholder">Ваше ім\'я</string>
     <string name="together_port">Порт сесії</string>
@@ -599,7 +599,7 @@
     <string name="together_error_state">Помилка</string>
     <string name="got_it">Got it</string>
     <string name="together_dont_show_again">Більше не показувати</string>
-    <string name="together_welcome_title">Ласкаво просимо до MaxTune Музика разом</string>
+    <string name="together_welcome_title">Ласкаво просимо до Музика разом</string>
     <string name="together_welcome_body">Музика разом дозволяє кільком пристроям одночасно брати участь у сеансі в режимі реального часу завдяки синхронізованому списку відтворення та відтворенню.</string>
     <string name="together_welcome_host_title">Провести сесію</string>
     <string name="together_welcome_host_body">Натисніть «Почати сеанс», а потім поділіться посиланням на сеанс. Під час проведення сеансу залиште MaxTune відкритим у фоновому режимі.</string>

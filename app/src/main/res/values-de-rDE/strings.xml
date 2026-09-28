@@ -960,9 +960,9 @@
     <string name="onboarding_welcome_subtitle">Richte die Wiedergabe und lokale Musik ein und aktualisiere die Berechtigungen bevor du mit dem Hören beginnst.</string>
     <string name="onboarding_permission_notifications_desc">Wiedergabesteuerung und Musikaktivitäten im Benachrichtigungscenter anzeigen.</string>
     <string name="onboarding_permission_bluetooth_connect_desc">Verbinde mit Bluetooth-Audiogeräten in der Nähe für die Wiedergabe.</string>
-    <string name="music_together">MaxTune Music Together</string>
+    <string name="music_together">Music Together</string>
     <string name="together_activity_playback_state_changed">%1$s änderte den Wiedergabestatus</string>
-    <string name="together_welcome_title">Willkommen bei MaxTune Music Together</string>
+    <string name="together_welcome_title">Willkommen bei Music Together</string>
     <string name="eq_presets_description">Beginne ausgehend von einem geräteangepassten Sound</string>
     <string name="no_matching_downloads">Keine passenden Downloads</string>
     <string name="search_downloads">Downloads durchsuchen</string>

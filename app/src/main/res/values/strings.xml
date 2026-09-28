@@ -1087,7 +1087,7 @@
     <string name="playlist_suggestion_source_title">Playlist title</string>
     <string name="playlist_suggestion_source_content">Playlist content</string>
     <string name="playlist_suggestion_source_both">Playlist title and content</string>
-    <string name="music_together">MaxTune Music Together</string>
+    <string name="music_together">Music Together</string>
     <string name="together_display_name">Display name</string>
     <string name="together_display_name_placeholder">Your name</string>
     <string name="together_port">Session port</string>
@@ -1158,7 +1158,7 @@
     <string name="together_activity_error">Error: %1$s</string>
     <string name="got_it">Got it</string>
     <string name="together_dont_show_again">Don\'t show this again</string>
-    <string name="together_welcome_title">Welcome to MaxTune Music Together</string>
+    <string name="together_welcome_title">Welcome to Music Together</string>
     <string name="together_welcome_body">Music Together lets multiple devices share a live session with a synced queue and playback.</string>
     <string name="together_welcome_host_title">Host a session</string>
     <string name="together_welcome_host_body">Tap Start session, then share the session link. Keep MaxTune open in the background while hosting.</string>
@@ -1201,4 +1201,8 @@
     <string name="scheduled_backup_load_failed">Scheduled backup settings could not be loaded</string>
     <string name="scheduled_backup_update_failed">Scheduled backup settings could not be saved</string>
     <string name="gatekeeper_connection_blocked">Connection blocked by ArchiveTune Remote. This app could not be verified as an official ArchiveTune build. Install an official build from https://github.com/rukamori/ArchiveTune or https://t.me/ArchiveTuneGC.</string>
+    <string name="android_auto_show_play_all">Show \"Play\" entry</string>
+    <string name="android_auto_show_play_all_desc">Show a \"Play\" button at the top of browse nodes that contain a mix of sub-folders and songs</string>
+    <string name="show_bitrate_in_lists">Show bitrate in song lists</string>
+    <string name="description_show_bitrate_in_lists">Show the stored bitrate on its own line below the artist and duration in song lists (requires Display codec on player)</string>
 </resources>

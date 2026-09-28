@@ -38,6 +38,9 @@ val SwipeToSongKey = booleanPreferencesKey("SwipeToSong")
 // Shows the player codec info and, in every song list, the stored bitrate of songs that
 // were already played, cached or downloaded.
 val ShowCodecOnPlayerKey = booleanPreferencesKey("show_codec_on_player")
+// Song lists only (not the player): shows the stored bitrate on its own line below the
+// artist and duration. Has effect only while ShowCodecOnPlayerKey is enabled.
+val ShowBitrateInListsKey = booleanPreferencesKey("show_bitrate_in_lists")
 val PlayerDesignStyleKey = stringPreferencesKey("playerDesignStyle")
 val ShowPlayerVolumeBarKey = booleanPreferencesKey("showPlayerVolumeBar")
 val HidePlayerThumbnailKey = booleanPreferencesKey("hidePlayerThumbnail")
@@ -894,6 +897,7 @@ val SpotifyAccountNameKey = stringPreferencesKey("spotify_account_name")
 val SpotifyAccountAvatarUrlKey = stringPreferencesKey("spotify_account_avatar_url")
 val ShowSpotifyPlaylistsKey = booleanPreferencesKey("show_spotify_playlists")
 val SpotifyLibraryPlaylistsCacheKey = stringPreferencesKey("spotify_library_playlists_cache")
+val SpotifySyncOnStartKey = booleanPreferencesKey("spotify_sync_on_start")
 
 val WebClientPoTokenEnabledKey = booleanPreferencesKey("webClientPoTokenEnabled")
 val PoTokenGvsKey = stringPreferencesKey("poTokenGvs")

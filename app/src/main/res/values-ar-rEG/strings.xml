@@ -846,7 +846,7 @@
     <string name="playlist_suggestion_source_title">عنوان البلاي ليست</string>
     <string name="playlist_suggestion_source_content">محتوى البلاي ليست</string>
     <string name="playlist_suggestion_source_both">عنوان ومحتوى البلاي ليست</string>
-    <string name="music_together">جلسات استماع MaxTune المشتركة</string>
+    <string name="music_together">جلسات الاستماع المشتركة</string>
     <string name="together_display_name">الاسم المستعار</string>
     <string name="together_display_name_placeholder">اسمك</string>
     <string name="together_port">منفذ الجلسة</string>
@@ -917,7 +917,7 @@
     <string name="together_activity_error">خطأ: %1$s</string>
     <string name="got_it">فهمت</string>
     <string name="together_dont_show_again">متظهرش ده تاني</string>
-    <string name="together_welcome_title">مرحباً بك في جلسات MaxTune المشتركة</string>
+    <string name="together_welcome_title">مرحباً بك في جلسات الاستماع المشتركة</string>
     <string name="together_welcome_body">جلسات الاستماع المشتركة بتخلي كذا جهاز يشاركوا جلسة تشغيل مباشرة مع طابور وتشغيل متزامن.</string>
     <string name="together_welcome_host_title">استضافة جلسة</string>
     <string name="together_welcome_host_body">دوس على بدء الجلسة، وبعدين شارك الرابط. خلي MaxTune شغال في الخلفية وإنت مستضيف الجلسة.</string>

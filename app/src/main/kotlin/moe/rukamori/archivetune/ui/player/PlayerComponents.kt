@@ -1178,7 +1178,7 @@ fun PlayerPlaybackControls(
                             painter =
                                 painterResource(
                                     when (repeatMode) {
-                                        Player.REPEAT_MODE_OFF, Player.REPEAT_MODE_ALL -> R.drawable.repeat
+                                        Player.REPEAT_MODE_ALL -> R.drawable.repeat_on
                                         Player.REPEAT_MODE_ONE -> R.drawable.repeat_one
                                         else -> R.drawable.repeat
                                     },
@@ -1394,6 +1394,7 @@ fun PlayerPlaybackControls(
                                     painter =
                                         painterResource(
                                             when (repeatMode) {
+                                                Player.REPEAT_MODE_ALL -> R.drawable.repeat_on
                                                 Player.REPEAT_MODE_ONE -> R.drawable.repeat_one
                                                 else -> R.drawable.repeat
                                             },
@@ -1424,9 +1425,9 @@ fun PlayerPlaybackControls(
                     ResizableIconButton(
                         icon =
                             when (repeatMode) {
-                                Player.REPEAT_MODE_OFF, Player.REPEAT_MODE_ALL -> R.drawable.repeat
+                                Player.REPEAT_MODE_ALL -> R.drawable.repeat_on
                                 Player.REPEAT_MODE_ONE -> R.drawable.repeat_one
-                                else -> throw IllegalStateException()
+                                else -> R.drawable.repeat
                             },
                         color = textBackgroundColor,
                         modifier =
@@ -1759,6 +1760,7 @@ fun PlayerPlaybackControls(
                                 painter =
                                     painterResource(
                                         when (repeatMode) {
+                                            Player.REPEAT_MODE_ALL -> R.drawable.repeat_on
                                             Player.REPEAT_MODE_ONE -> R.drawable.repeat_one
                                             else -> R.drawable.repeat
                                         },
@@ -3848,8 +3850,13 @@ private fun V9BottomToggleRow(
             val repeatActive = repeatMode != Player.REPEAT_MODE_OFF
             val repeatIcon = when (repeatMode) {
                 Player.REPEAT_MODE_ONE -> R.drawable.repeat_one
-                Player.REPEAT_MODE_ALL -> R.drawable.repeat
+                Player.REPEAT_MODE_ALL -> R.drawable.repeat_on
                 else -> R.drawable.repeat
+            }
+            val repeatContentDesc = when (repeatMode) {
+                Player.REPEAT_MODE_ONE -> stringResource(R.string.repeat_mode_one)
+                Player.REPEAT_MODE_ALL -> stringResource(R.string.repeat_mode_all)
+                else -> stringResource(R.string.repeat_mode_off)
             }
             ToggleSegmentButton(
                 modifier = commonModifier,
@@ -3861,7 +3868,7 @@ private fun V9BottomToggleRow(
                 inactiveContentColor = textColor.copy(alpha = 0.6f),
                 onClick = onRepeatClick,
                 iconId = repeatIcon,
-                contentDesc = stringResource(R.string.repeat_mode_all)
+                contentDesc = repeatContentDesc
             )
 
             ToggleSegmentButton(

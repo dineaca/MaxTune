@@ -7,6 +7,7 @@
 
 package moe.rukamori.archivetune.utils
 
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import moe.rukamori.archivetune.errorlog.ErrorLogBuffer
@@ -67,6 +68,8 @@ class GlobalLogTree : Timber.DebugTree() {
         t: Throwable?,
     ) {
         try {
+            // Coroutine cancellation is normal flow control, not an error worth archiving.
+            if (t is CancellationException) return
             // Timber has already included the throwable's stack trace in message; appending `t`
             // again is what made every archived entry contain the same details twice.
             GlobalLog.append(priority, tag, message)

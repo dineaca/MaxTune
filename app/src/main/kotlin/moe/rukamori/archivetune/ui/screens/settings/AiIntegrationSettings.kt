@@ -249,14 +249,29 @@ private fun AiIntegrationSettingsContent(
                     onValueSelected = onProviderSelected,
                     // Providers already set up (API key and model, plus endpoint for custom) are
                     // marked, so it is clear which ones can be switched to right away.
+                    // An error icon is shown when the last request to a provider failed.
                     valueTrailingContent = { provider, selected ->
-                        if (provider in model.configuredProviders) {
-                            Icon(
-                                painter = painterResource(R.drawable.check_circle),
-                                contentDescription = stringResource(R.string.ai_provider_configured),
-                                tint = if (selected) LocalContentColor.current else MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(24.dp),
-                            )
+                        val hasFailed = provider in model.failedProviders
+                        val isConfigured = provider in model.configuredProviders
+                        if (hasFailed || isConfigured) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                if (hasFailed) {
+                                    Icon(
+                                        painter = painterResource(R.drawable.error),
+                                        contentDescription = stringResource(R.string.ai_provider_last_error),
+                                        tint = MaterialTheme.colorScheme.error,
+                                        modifier = Modifier.size(24.dp),
+                                    )
+                                }
+                                if (isConfigured) {
+                                    Icon(
+                                        painter = painterResource(R.drawable.check_circle),
+                                        contentDescription = stringResource(R.string.ai_provider_configured),
+                                        tint = if (selected) LocalContentColor.current else MaterialTheme.colorScheme.primary,
+                                        modifier = Modifier.size(24.dp),
+                                    )
+                                }
+                            }
                         }
                     },
                     // The selected provider is already highlighted; a selection check next to the

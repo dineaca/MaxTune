@@ -27,6 +27,7 @@ import moe.rukamori.archivetune.constants.SpotifyAccessTokenKey
 import moe.rukamori.archivetune.constants.SpotifyAccountAvatarUrlKey
 import moe.rukamori.archivetune.constants.SpotifyAccountNameKey
 import moe.rukamori.archivetune.constants.SpotifyLibraryPlaylistsCacheKey
+import moe.rukamori.archivetune.constants.SpotifySyncOnStartKey
 import moe.rukamori.archivetune.constants.SpotifySpDcKey
 import moe.rukamori.archivetune.constants.SpotifySpKeyKey
 import moe.rukamori.archivetune.spotify.models.SpotifyPlaylist
@@ -54,6 +55,21 @@ class SpotifyLibraryRepository
         val errorMessage: StateFlow<String?> = _errorMessage.asStateFlow()
 
         private val tokenRefreshMutex = Mutex()
+
+        /**
+         * Calls [refreshPlaylists] when the user has enabled "Sync on app start" and is logged in.
+         * Safe to call even when the preference is off or the user is not authenticated — it
+         * returns immediately without setting an error message in those cases.
+         */
+        suspend fun syncOnStartIfEnabled() {
+            withContext(Dispatchers.IO) {
+                val prefs = context.dataStore.data.first()
+                if (prefs[SpotifySyncOnStartKey] != true) return@withContext
+                val spDc = prefs[SpotifySpDcKey].orEmpty()
+                if (spDc.isBlank()) return@withContext
+                refreshPlaylists()
+            }
+        }
 
         suspend fun restoreCachedPlaylists() {
             withContext(Dispatchers.IO) {

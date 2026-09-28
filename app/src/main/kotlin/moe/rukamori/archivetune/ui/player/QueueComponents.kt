@@ -724,7 +724,7 @@ fun QueueCollapsedContentV2(
                         painterResource(
                             id =
                                 when (repeatMode) {
-                                    Player.REPEAT_MODE_OFF, Player.REPEAT_MODE_ALL -> R.drawable.repeat
+                                    Player.REPEAT_MODE_ALL -> R.drawable.repeat_on
                                     Player.REPEAT_MODE_ONE -> R.drawable.repeat_one
                                     else -> R.drawable.repeat
                                 },
@@ -1536,6 +1536,7 @@ fun QueueCollapsedContentV9(
                         painter =
                             painterResource(
                                 when (repeatMode) {
+                                    Player.REPEAT_MODE_ALL -> R.drawable.repeat_on
                                     Player.REPEAT_MODE_ONE -> R.drawable.repeat_one
                                     else -> R.drawable.repeat
                                 },

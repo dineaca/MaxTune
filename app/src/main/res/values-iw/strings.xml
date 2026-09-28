@@ -754,7 +754,7 @@
     <string name="playlist_suggestion_source_title">כותרת הפלייליסט</string>
     <string name="playlist_suggestion_source_content">תוכן הפלייליסט</string>
     <string name="playlist_suggestion_source_both">שם ותוכן הפלייליסט</string>
-    <string name="music_together">MaxTune ביחד</string>
+    <string name="music_together">מוזיקה ביחד</string>
     <string name="together_display_name">שם תצוגה</string>
     <string name="together_display_name_placeholder">השם שלך</string>
     <string name="together_port">פורט סשן</string>
@@ -799,7 +799,7 @@
     <string name="together_error_state">שגיאה</string>
     <string name="got_it">הבנתי</string>
     <string name="together_dont_show_again">אל תציג את זה שוב</string>
-    <string name="together_welcome_title">ברוכים הבאים ל-MaxTune ביחד</string>
+    <string name="together_welcome_title">ברוכים הבאים למוזיקה ביחד</string>
     <string name="together_welcome_body">Music Together מאפשר למספר מכשירים לשתף סשן חי עם תור מסונכרן והשמעה.</string>
     <string name="together_welcome_host_title">אירוח סשן</string>
     <string name="together_welcome_host_body">הקישו על התחל סשן, לאחר מכן שתפו את קישור הסשן. השאירו את MaxTune פתוח ברקע בזמן האירוח.</string>

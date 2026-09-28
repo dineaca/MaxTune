@@ -873,20 +873,29 @@ private fun RankedSongItem(
             }
         },
         supportingContent = {
-            Text(
-                text =
-                    joinByBullet(
-                        pluralStringResource(
-                            R.plurals.n_time,
-                            song.songCountListened,
-                            song.songCountListened,
+            val bitrateText = storedBitrateText(song.id)
+            Column {
+                Text(
+                    text =
+                        joinByBullet(
+                            pluralStringResource(
+                                R.plurals.n_time,
+                                song.songCountListened,
+                                song.songCountListened,
+                            ),
+                            makeTimeString(song.timeListened),
                         ),
-                        makeTimeString(song.timeListened),
-                        storedBitrateText(song.id),
-                    ),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                if (bitrateText != null) {
+                    Text(
+                        text = bitrateText,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
         },
     ) {
         Text(

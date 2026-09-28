@@ -41,9 +41,21 @@ import javax.inject.Inject
 
 private const val TopMixCountLimit = 5
 private const val TopMixCandidateLimit = 100
-private const val TopMixSongsPerMix = 50
 private const val TopMixPromptCandidateLimit = 80
-private const val TopMixResponseTokenLimit = 8192
+
+// Default (small/unknown model): 50 songs, 8192 token budget.
+private const val TopMixSongsPerMixDefault = 50
+private const val TopMixResponseTokenLimitDefault = 8192
+
+// Medium model (maxOutputTokens >= 8 000): 75 songs, 16 384 token budget.
+private const val TopMixSongsPerMixMedium = 75
+private const val TopMixResponseTokenLimitMedium = 16384
+
+// Large model (maxOutputTokens >= 32 000): 100 songs, 32 768 token budget.
+private const val TopMixSongsPerMixLarge = 100
+private const val TopMixResponseTokenLimitLarge = 32768
+
+
 
 class RefreshLibraryTopMixesUseCase
     @Inject
@@ -115,10 +127,35 @@ class RefreshLibraryTopMixesUseCase
                 .first()[AiApiValidationStatusKey]
                 .toEnum(AiApiValidationStatus.UNKNOWN) == AiApiValidationStatus.FAILED
 
+        /**
+         * Returns the per-mix song cap that fits the model's output-token budget.
+         * Larger models can generate longer, richer playlists; unknown/small models fall back to the
+         * safe default so the token cap cannot be exceeded.
+         */
+        private fun effectiveSongsPerMix(config: AiServiceConfig): Int {
+            val limit = config.maxOutputTokens?.takeIf { it > 0 } ?: return TopMixSongsPerMixDefault
+            return when {
+                limit >= 32000 -> TopMixSongsPerMixLarge
+                limit >= 8000 -> TopMixSongsPerMixMedium
+                else -> TopMixSongsPerMixDefault
+            }
+        }
+
+        private fun effectiveTokenLimit(config: AiServiceConfig): Int {
+            val limit = config.maxOutputTokens?.takeIf { it > 0 } ?: return TopMixResponseTokenLimitDefault
+            return when {
+                limit >= 32000 -> TopMixResponseTokenLimitLarge
+                limit >= 8000 -> TopMixResponseTokenLimitMedium
+                else -> TopMixResponseTokenLimitDefault
+            }
+        }
+
         private suspend fun requestAiMixes(
             config: AiServiceConfig,
             candidates: List<ValidatedTopMixSong>,
         ): List<GeneratedLibraryTopMix> {
+            val songsPerMix = effectiveSongsPerMix(config)
+            val tokenLimit = effectiveTokenLimit(config)
             val candidateById = candidates.associateBy { it.id }
             val candidatePayload =
                 JSONArray().apply {
@@ -143,10 +180,10 @@ class RefreshLibraryTopMixesUseCase
                         Build up to $TopMixCountLimit personal mixes based on this history.
                         Each mix should have a distinct musical identity, style, mood, or theme.
                         While some overlap of songs between different mixes is fine and expected for your favorite tracks, the mixes should be substantially different from one another.
-                        Select at most $TopMixSongsPerMix songs per mix, avoid duplicate songs inside a single mix, and prioritize transition flow and genre coherence.
+                        Select at most $songsPerMix songs per mix, avoid duplicate songs inside a single mix, and prioritize transition flow and genre coherence.
                         Do not force every candidate song to be used if it doesn't fit any theme. Prioritize quality over quantity.
                         
-                        For each mix, in addition to selecting relevant songs from the candidates, you MUST recommend 3 to 5 top tracks from similar artists of the same genre for each selected candidate song in this mix (e.g. if a mix contains 3 candidate songs, recommend 9 to 15 similar songs; if it contains only 1 candidate, recommend 3 to 5 similar songs). The total songs (candidates + recommended) in each mix must not exceed $TopMixSongsPerMix. Make sure the recommendations are from similar artists of the same genre that are not in the candidates list.
+                        For each mix, in addition to selecting relevant songs from the candidates, you MUST recommend 3 to 5 top tracks from similar artists of the same genre for each selected candidate song in this mix (e.g. if a mix contains 3 candidate songs, recommend 9 to 15 similar songs; if it contains only 1 candidate, recommend 3 to 5 similar songs). The total songs (candidates + recommended) in each mix must not exceed $songsPerMix. Make sure the recommendations are from similar artists of the same genre that are not in the candidates list.
                         
                         Return JSON only matching this schema: {"mixes":[{"title":"Descriptive Mix Title","description":"Vibrant and appealing description of the vibe and genre","songIds":["id"],"recommendations":[{"title":"Song Title","artist":"Artist Name"}]}]}.
                         Every title must contain the word "Mix" (e.g. "90s Grunge Mix", "Late Night Vibes Mix", "Synthwave Drive Mix").
@@ -155,27 +192,29 @@ class RefreshLibraryTopMixesUseCase
                         JSONObject()
                             .put("basis", "recent listening history")
                             .put("maxMixes", TopMixCountLimit)
-                            .put("maxSongsPerMix", TopMixSongsPerMix)
+                            .put("maxSongsPerMix", songsPerMix)
                             .put("candidates", candidatePayload)
                             .toString(),
                     temperature = 0.35,
-                    // The prompt asks for up to TopMixCountLimit * TopMixSongsPerMix entries, and a
+                    // The prompt asks for up to TopMixCountLimit * songsPerMix entries, and a
                     // recommendation object alone costs roughly 25 tokens, so 4096 truncated the
                     // reply well before the model was done. Truncated JSON is not an error here: it
                     // parses partially and silently yields fewer, smaller mixes. The cap only bounds
                     // generation, so raising it costs nothing on replies that were already short.
-                    maxTokens = TopMixResponseTokenLimit,
+                    maxTokens = tokenLimit,
                     responseSchema = AiResponseSchemas.topMixes(),
                 )
             return parseGeneratedMixes(
                 response = response,
                 candidateById = candidateById,
+                songsPerMix = songsPerMix,
             )
         }
 
         private suspend fun parseGeneratedMixes(
             response: String,
             candidateById: Map<String, ValidatedTopMixSong>,
+            songsPerMix: Int = TopMixSongsPerMixDefault,
         ): List<GeneratedLibraryTopMix> {
             val json = JSONObject(response.substringAfter('{').substringBeforeLast('}').let { "{$it}" })
             val mixes = json.optJSONArray("mixes") ?: JSONArray()
@@ -255,7 +294,7 @@ class RefreshLibraryTopMixesUseCase
                     val selected =
                         (candidatesList + recommendedList)
                             .distinctBy { it.id }
-                            .take(TopMixSongsPerMix)
+                            .take(songsPerMix)
 
                     if (selected.isEmpty()) continue
 

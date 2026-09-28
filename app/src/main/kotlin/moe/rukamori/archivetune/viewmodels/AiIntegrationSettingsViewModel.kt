@@ -101,6 +101,11 @@ data class AiIntegrationSettingsUiModel(
     val apiTestError: String? = null,
     /** Providers already set up (key, model, endpoint where needed); marked in the provider list. */
     val configuredProviders: Set<AiProvider> = emptySet(),
+    /**
+     * Providers whose last AI request failed. The error icon is shown next to them in the provider
+     * list until a subsequent successful call clears the record.
+     */
+    val failedProviders: Map<AiProvider, String> = emptyMap(),
 ) {
     /** Auto-switching has nothing to switch from while AI is turned off with "none (disabled)". */
     val canAutoSwitch: Boolean
@@ -478,6 +483,7 @@ private fun AiIntegrationSettingsData.toUiModel(
         errorMessage = transient.errorMessage,
         apiTestError = transient.apiTestError,
         configuredProviders = configuredProviders,
+        failedProviders = lastErrorPerProvider,
         editor = transient.editor,
         modelPicker =
             AiModelPickerUiModel(

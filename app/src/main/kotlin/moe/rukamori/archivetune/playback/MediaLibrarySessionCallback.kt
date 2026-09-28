@@ -68,6 +68,7 @@ import moe.rukamori.archivetune.constants.AutoFolderChild
 import moe.rukamori.archivetune.constants.AutoHomeChildHiddenKey
 import moe.rukamori.archivetune.constants.AutoHomeChildOrderKey
 import moe.rukamori.archivetune.constants.AutoItemKeys
+import moe.rukamori.archivetune.constants.AutoShowPlayAllItemKey
 import moe.rukamori.archivetune.constants.AutoTopLevelEntry
 import moe.rukamori.archivetune.constants.deserializeAutoCustomFolders
 import moe.rukamori.archivetune.constants.deserializeAutoHomeChildOrder
@@ -737,7 +738,8 @@ class MediaLibrarySessionCallback
                     if (resolvedParentId == MusicService.ROOT && isAndroidAuto(browser)) {
                         hydrateHomeForAuto()
                     }
-                    val items = withPlayAllItem(resolvedParentId, browseChildren(session, resolvedParentId))
+                    val showPlayAll = context.dataStore.get(AutoShowPlayAllItemKey, true)
+                    val items = withPlayAllItem(resolvedParentId, browseChildren(session, resolvedParentId), showPlayAll)
                     LibraryResult.ofItemList(items.paged(page, pageSize), params)
                 } catch (cancellation: CancellationException) {
                     throw cancellation
@@ -3409,7 +3411,9 @@ class MediaLibrarySessionCallback
         private fun withPlayAllItem(
             parentId: String,
             children: List<MediaItem>,
+            showPlayAll: Boolean = true,
         ): List<MediaItem> {
+            if (!showPlayAll) return children
             if (parentId == MusicService.ROOT || parentId.startsWith("$AUTO_FOLDER_PREFIX/")) return children
             // A sort menu or a shuffled list is reached through an action and is not a collection.
             if (parentId.pathSegments().any { it in AUTO_ACTION_SEGMENTS }) return children

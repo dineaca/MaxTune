@@ -74,6 +74,19 @@ fun IntegrationScreen(navController: NavController) {
                 .verticalScroll(rememberScrollState())
                 .padding(bottom = SettingsDimensions.ScreenBottomPadding),
         ) {
+            PreferenceGroup(title = stringResource(R.string.music_services)) {
+                item {
+                    PreferenceEntry(
+                        title = { Text(stringResource(R.string.spotify_settings)) },
+                        description = stringResource(R.string.spotify_not_connected),
+                        icon = { Icon(painterResource(R.drawable.spotify_icon), null) },
+                        onClick = {
+                            navController.navigate("settings/spotify")
+                        },
+                    )
+                }
+            }
+
             PreferenceGroup(title = stringResource(R.string.general)) {
                 item {
                     PreferenceEntry(
@@ -81,6 +94,16 @@ fun IntegrationScreen(navController: NavController) {
                         icon = { Icon(painterResource(R.drawable.discord), null) },
                         onClick = {
                             navController.navigate("settings/discord")
+                        },
+                    )
+                }
+
+                item {
+                    PreferenceEntry(
+                        title = { Text(stringResource(R.string.music_together)) },
+                        icon = { Icon(painterResource(R.drawable.fire), null) },
+                        onClick = {
+                            navController.navigate("settings/music_together")
                         },
                     )
                 }

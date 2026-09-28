@@ -954,7 +954,7 @@
     <string name="playlist_suggestion_source_title">Título da lista de reprodução</string>
     <string name="playlist_suggestion_source_content">Conteúdo da lista de reprodução</string>
     <string name="playlist_suggestion_source_both">Título e conteúdo da lista de reprodução</string>
-    <string name="music_together">MaxTune Music Together</string>
+    <string name="music_together">Music Together</string>
     <string name="together_display_name">Nome em exibição</string>
     <string name="together_display_name_placeholder">O teu nome</string>
     <string name="together_port">Porta da sessão</string>
@@ -1025,7 +1025,7 @@
     <string name="together_activity_error">Erro: %1$s</string>
     <string name="got_it">Entendido</string>
     <string name="together_dont_show_again">Não mostrar novamente</string>
-    <string name="together_welcome_title">Bem-vindo ao MaxTune Music Together</string>
+    <string name="together_welcome_title">Bem-vindo ao Music Together</string>
     <string name="together_welcome_body">O Music Together permite que vários dispositivos compartilhem uma sessão em direto com fila e reproduções sincronizadas.</string>
     <string name="together_welcome_host_title">Hospedar uma sessão</string>
     <string name="together_welcome_host_body">Carrega em Iniciar sessão e partilha o link da sessão. Mantém o MaxTune aberto em segundo plano enquanto hospedas.</string>

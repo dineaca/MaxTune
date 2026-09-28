@@ -9,6 +9,7 @@ package moe.rukamori.archivetune.utils
 
 import android.content.Context
 import android.content.res.Configuration
+import kotlinx.coroutines.CancellationException
 import timber.log.Timber
 import java.util.Locale
 
@@ -19,6 +20,9 @@ private const val APP_PACKAGE_PREFIX = "moe.rukamori.archivetune"
  * archive. Printing the stack trace alone left every one of these call sites invisible to both.
  */
 fun reportException(throwable: Throwable) {
+    // Normal coroutine cancellation is not an error; logging it as one fills the error archive
+    // with noise and makes real failures harder to spot.
+    if (throwable is CancellationException) return
     Timber.tag(throwable.originTag()).e(throwable, "Reported exception")
 }
 

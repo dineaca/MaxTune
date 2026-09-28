@@ -195,6 +195,27 @@ fun ContentSettings(
             }
         }
 
+        PreferenceGroup(title = stringResource(R.string.playlists)) {
+            item {
+                PreferenceEntry(
+                    title = { Text(stringResource(R.string.hidden_playlists)) },
+                    description = stringResource(R.string.hidden_playlists_description),
+                    icon = { Icon(painterResource(R.drawable.visibility_off), null) },
+                    onClick = { navController.navigate("settings/hidden_playlists") },
+                )
+            }
+
+            item {
+                EditTextPreference(
+                    title = { Text(stringResource(R.string.top_length)) },
+                    icon = { Icon(painterResource(R.drawable.trending_up), null) },
+                    value = lengthTop,
+                    isInputValid = { it.toIntOrNull()?.let { num -> num > 0 } == true },
+                    onValueChange = onLengthTopChange,
+                )
+            }
+        }
+
         AiContentFilterPreferences(
             state = aiContentFilterState,
             onEnabledChange = viewModel::setAiContentFilterEnabled,
@@ -220,16 +241,6 @@ fun ContentSettings(
         }
 
         PreferenceGroup(title = stringResource(R.string.misc)) {
-            item {
-                EditTextPreference(
-                    title = { Text(stringResource(R.string.top_length)) },
-                    icon = { Icon(painterResource(R.drawable.trending_up), null) },
-                    value = lengthTop,
-                    isInputValid = { it.toIntOrNull()?.let { num -> num > 0 } == true },
-                    onValueChange = onLengthTopChange,
-                )
-            }
-
             item {
                 ListPreference(
                     title = { Text(stringResource(R.string.set_quick_picks)) },

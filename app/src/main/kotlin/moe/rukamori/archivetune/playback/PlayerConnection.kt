@@ -45,6 +45,7 @@ import moe.rukamori.archivetune.playback.queues.Queue
 import moe.rukamori.archivetune.canvas.CanvasPlaybackRequest
 import moe.rukamori.archivetune.utils.isLocalMediaId
 import moe.rukamori.archivetune.utils.reportException
+import timber.log.Timber
 import java.util.Locale
 
 internal enum class CanvasArtworkRefetchResult {
@@ -97,6 +98,10 @@ class PlayerConnection(
 
     val error = MutableStateFlow<PlaybackException?>(null)
     private var dismissedPlaybackError: PlaybackException? = null
+
+    // Deduplication state: skip reporting the same root-cause error within a short window.
+    private var lastReportedErrorKey: String? = null
+    private var lastReportedErrorTimeMs: Long = 0L
     val waitingForNetworkConnection = service.waitingForNetworkConnection
     val queueRestoreCompleted = service.queueRestoreCompleted
 
@@ -371,7 +376,29 @@ class PlayerConnection(
 
     override fun onPlayerErrorChanged(playbackError: PlaybackException?) {
         if (playbackError != null) {
-            reportException(playbackError)
+            // Deduplicate: ExoPlayer may call onPlayerError several times within milliseconds
+            // for the same unresolvable item (e.g. unavailable content retried per-chunk).
+            // Use root-cause type+message as identity key; suppress repeats within 2 seconds.
+            val rootCause = generateSequence(playbackError as Throwable) { it.cause }.lastOrNull()
+            val errorKey = "${rootCause?.javaClass?.name}:${rootCause?.message?.take(120)}"
+            val now = System.currentTimeMillis()
+            // A song YouTube reports as unavailable is an expected content condition, not an app
+            // failure: MusicService marks it with ERROR_CODE_CONTENT_UNAVAILABLE and handles it
+            // (drops it from the queue or skips/stops). Log it as a warning instead of an error.
+            val isContentUnavailable =
+                generateSequence(playbackError as Throwable) { it.cause }
+                    .take(16)
+                    .any { cause ->
+                        cause is PlaybackException &&
+                            cause.errorCode == MusicService.ERROR_CODE_CONTENT_UNAVAILABLE
+                    }
+            if (isContentUnavailable) {
+                Timber.tag("PlayerConnection").w("Unavailable content: %s", rootCause?.message)
+            } else if (errorKey != lastReportedErrorKey || now - lastReportedErrorTimeMs > 2_000L) {
+                lastReportedErrorKey = errorKey
+                lastReportedErrorTimeMs = now
+                reportException(playbackError)
+            }
         }
         updatePlaybackError(playbackError)
     }

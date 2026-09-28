@@ -687,6 +687,11 @@
     <string name="spotify_reload_playlist">Reload Playlist</string>
     <string name="spotify_reload_playlist_desc">Refresh Spotify playlists from your account.</string>
     <string name="spotify_no_tracks">No Spotify tracks found.</string>
+    <string name="spotify_sync_on_start">Sync playlists on app start</string>
+    <string name="spotify_sync_on_start_desc">Automatically refresh Spotify playlists when the app opens.</string>
+    <string name="spotify_settings">Spotify</string>
+    <string name="music_services">Music services</string>
+    <string name="ai_provider_last_error">Last request failed</string>
     <string name="login_success">Logged in successfully</string>
     <string name="ai_integration">AI Integration</string>
     <string name="ai_integration_desc">Configure AI translation and personalized user automates.</string>

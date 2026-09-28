@@ -58,7 +58,10 @@ class ScheduledBackupScheduler
             }
             schedule(settings, keepExisting = true)
             val period = settings.frequency.period() ?: return
-            val lastRun = lastSuccessfulRunAtMillis ?: return
+            // Treat a missing last-run timestamp (backup has never succeeded) the same as an
+            // epoch-zero run: it is always "overdue", so the catch-up fires on the next app start
+            // rather than waiting until the next 2 AM window.
+            val lastRun = lastSuccessfulRunAtMillis ?: 0L
             val overdueAfter = period.plus(OVERDUE_GRACE)
             if (System.currentTimeMillis() - lastRun > overdueAfter.toMillis()) {
                 workManager.enqueueUniqueWork(

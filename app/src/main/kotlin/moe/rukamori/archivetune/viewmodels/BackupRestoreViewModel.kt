@@ -87,11 +87,11 @@ data class BackupRestoreProgressUi(
 )
 
 enum class BackupCategory {
-    LIBRARY,
     ACCOUNT,
     SETTINGS,
-    DOWNLOADS,
     HOME,
+    LIBRARY,
+    DOWNLOADS,
 }
 
 data class BackupValidationResult(

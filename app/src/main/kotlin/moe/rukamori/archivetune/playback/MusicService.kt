@@ -277,6 +277,8 @@ import moe.rukamori.archivetune.utils.NetworkConnectivityObserver
 import moe.rukamori.archivetune.utils.StreamClientUtils
 import moe.rukamori.archivetune.utils.SyncUtils
 import moe.rukamori.archivetune.utils.YTPlayerUtils
+import moe.rukamori.archivetune.morideobfuscator.youtubei.YoutubeiException
+import moe.rukamori.archivetune.morideobfuscator.youtubei.YoutubeiFailureKind
 import moe.rukamori.archivetune.utils.dataStore
 import moe.rukamori.archivetune.constants.effectivePlaybackButtonsOrder
 import moe.rukamori.archivetune.utils.enumPreference
@@ -3237,6 +3239,9 @@ class MusicService :
 
         val incomingPosition = incomingPlayer.currentPosition.coerceAtLeast(0L)
         val shouldContinuePlayback = crossfadePlaybackRequested
+        // A crossfade into the same item is the "repeat one" replay. It is a seek within the same
+        // item, so no MEDIA_ITEM_TRANSITION_REASON_REPEAT is emitted for it.
+        val isSingleRepeatHandoff = player.currentMediaItemIndex == targetIndex
 
         var handoffCompleted = false
         try {
@@ -3278,6 +3283,7 @@ class MusicService :
             }
             currentMediaMetadata.value = player.getMediaItemAt(targetIndex).metadata
             handoffCompleted = true
+            if (isSingleRepeatHandoff) consumeSingleRepeat()
         } finally {
             if (!handoffCompleted) {
                 crossfadeHandoffInProgress = false
@@ -7525,6 +7531,10 @@ class MusicService :
             lastCrossTrackSeekWasBackward = false
         }
 
+        if (reason == Player.MEDIA_ITEM_TRANSITION_REASON_REPEAT) {
+            consumeSingleRepeat()
+        }
+
         if (sleepTimer.pauseWhenSongEnd) {
             pauseFromSleepTimer()
             return
@@ -8127,6 +8137,16 @@ class MusicService :
         }
     }
 
+    /**
+     * "Repeat one" replays the current song a single time. Once that replay has started, repeat is
+     * switched off so that playback continues with the rest of the queue when the song ends.
+     */
+    private fun consumeSingleRepeat() {
+        if (player.repeatMode != REPEAT_MODE_ONE) return
+        if (isTogetherGuestSession()) return
+        player.repeatMode = REPEAT_MODE_OFF
+    }
+
     override fun onRepeatModeChanged(repeatMode: Int) {
         updateNotification()
         val joined = togetherSessionState.value as? moe.rukamori.archivetune.together.TogetherSessionState.Joined
@@ -8192,6 +8212,54 @@ class MusicService :
             }
         }
         if (player.currentMediaItem?.mediaId != currentMediaId || player.playerError !== error) return
+
+        // Content is permanently unavailable (deleted, geo-blocked, age-restricted without login,
+        // or no playable format).  Skip immediately – no retry is useful.
+        // The resolver's PlaybackException reaches onPlayerError wrapped in an ExoPlaybackException
+        // ("Source error") via Loader.UnexpectedLoaderException, so the outer error code is a generic
+        // IO code: inspect the whole cause chain rather than only the top-level code.
+        val isContentUnavailable =
+            generateSequence(error as Throwable) { it.cause }
+                .take(16)
+                .any { cause ->
+                    (cause is PlaybackException &&
+                        cause.errorCode == ERROR_CODE_CONTENT_UNAVAILABLE) ||
+                        (cause is YoutubeiException &&
+                            (cause.kind == YoutubeiFailureKind.UNAVAILABLE ||
+                                cause.kind == YoutubeiFailureKind.NO_FORMAT))
+                }
+        val unavailableMediaId = lastUnavailableMediaId
+        lastUnavailableMediaId = null
+        if (isContentUnavailable &&
+            unavailableMediaId != null &&
+            unavailableMediaId != currentMediaId &&
+            !isTogetherGuestSession()
+        ) {
+            // The unavailable stream belongs to an upcoming queue item that ExoPlayer was buffering
+            // ahead; the current song itself is fine. Drop the unplayable item(s) from the queue and
+            // resume the current song where it stopped instead of stopping/skipping it.
+            val currentIndex = player.currentMediaItemIndex
+            val upcomingIndices =
+                (0 until player.mediaItemCount).filter { index ->
+                    index != currentIndex && player.getMediaItemAt(index).mediaId == unavailableMediaId
+                }
+            if (upcomingIndices.isNotEmpty()) {
+                Timber.tag("MusicService").i(
+                    "Removing unavailable upcoming item %s and resuming %s",
+                    unavailableMediaId,
+                    currentMediaId,
+                )
+                upcomingIndices.sortedDescending().forEach { index -> player.removeMediaItem(index) }
+                if (preparePlaybackFromSnapshot(recoverySnapshot)) return
+            }
+        }
+        if (!isLocalMedia && !isFullyDownloadedMedia && isContentUnavailable) {
+            // No retry can help, so skip the whole recovery chain; still honour the user's
+            // "skip to next on error" choice instead of always skipping.
+            Timber.tag("MusicService").i("Unavailable content, not retrying: %s", currentMediaId)
+            if (dataStore.get(AutoSkipNextOnErrorKey, false)) skipOnError() else stopOnError()
+            return
+        }
 
         if (!isLocalMedia && isCacheCorruptionError(error, hasAnyCachedData)) {
             if (!isNetworkCurrentlyConnected()) {
@@ -8738,6 +8806,13 @@ class MusicService :
             .build()
     }
 
+    // Media id whose stream the resolver last reported as unavailable. ExoPlayer buffers the next
+    // queue item while the current one is still playing, and a prepare failure of that upcoming
+    // item is raised as an error of the *playing* item; this lets handlePlaybackError tell the two
+    // apart. Written on the loader thread, read on the main thread.
+    @Volatile
+    private var lastUnavailableMediaId: String? = null
+
     private fun resolvePlaybackDataSpec(
         dataSpec: DataSpec,
         consumer: StreamResolutionConsumer = StreamResolutionConsumer.FOREGROUND,
@@ -8815,6 +8890,21 @@ class MusicService :
 
                     throwable is PlaybackException -> {
                         throw throwable
+                    }
+
+                    // Content permanently unavailable or no playable format: wrap in a
+                    // PlaybackException tagged ERROR_CODE_CONTENT_UNAVAILABLE so handlePlaybackError
+                    // can skip the item immediately without triggering the cache-corruption
+                    // or network-retry paths.
+                    throwable is YoutubeiException &&
+                        (throwable.kind == YoutubeiFailureKind.UNAVAILABLE ||
+                            throwable.kind == YoutubeiFailureKind.NO_FORMAT) -> {
+                        lastUnavailableMediaId = mediaId
+                        throw PlaybackException(
+                            throwable.message ?: getString(R.string.error_no_stream),
+                            throwable,
+                            ERROR_CODE_CONTENT_UNAVAILABLE,
+                        )
                     }
 
                     throwable.isNetworkConnectionFailure() -> {
@@ -9757,6 +9847,12 @@ class MusicService :
             startInForegroundRequired: Boolean,
             hasResumablePlayback: Boolean,
         ): Boolean = startInForegroundRequired || hasResumablePlayback
+
+        /**
+         * App-defined [PlaybackException] error code for content that is permanently unavailable
+         * (deleted, geo-blocked, no playable format). Uses Media3's reserved custom-code range.
+         */
+        const val ERROR_CODE_CONTENT_UNAVAILABLE = PlaybackException.CUSTOM_ERROR_CODE_BASE + 1
 
         const val ROOT = "root"
         const val HOME = "home"

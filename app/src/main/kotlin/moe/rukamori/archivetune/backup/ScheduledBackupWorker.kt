@@ -49,7 +49,8 @@ class ScheduledBackupWorker(
             throw cancellation
         } catch (security: SecurityException) {
             reportException(security)
-            Result.failure()
+            // Retry: storage may be temporarily unmounted or the system still bootstrapping.
+            if (runAttemptCount < MAX_RUN_ATTEMPTS) Result.retry() else Result.failure()
         } catch (exception: Exception) {
             reportException(exception)
             if (runAttemptCount < MAX_RUN_ATTEMPTS) Result.retry() else Result.failure()

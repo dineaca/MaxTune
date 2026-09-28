@@ -414,30 +414,13 @@ fun AccountSettings(
                             subtitle = stringResource(R.string.account_integrations_summary),
                             onClick = { navController.navigate("settings/integration") },
                             index = 0,
-                            count = 2,
-                        )
-
-                        ExpressiveActionRow(
-                            icon = painterResource(R.drawable.fire),
-                            title = stringResource(R.string.music_together),
-                            onClick = { navController.navigate("settings/music_together") },
-                            index = 1,
-                            count = 2,
+                            count = 1,
                         )
                     }
                 }
 
                 item {
                     ExpressiveSectionCard(title = miscLabel) {
-                        ExpressiveActionRow(
-                            icon = painterResource(R.drawable.visibility_off),
-                            title = stringResource(R.string.hidden_playlists),
-                            subtitle = stringResource(R.string.hidden_playlists_description),
-                            onClick = { navController.navigate("settings/hidden_playlists") },
-                            index = 0,
-                            count = 2,
-                        )
-
                         ExpressiveActionRow(
                             icon = painterResource(R.drawable.token),
                             title = tokenActionTitle,
@@ -452,8 +435,8 @@ fun AccountSettings(
                                     showTokenEditor = true
                                 }
                             },
-                            index = 1,
-                            count = 2,
+                            index = 0,
+                            count = 1,
                         )
                     }
                 }
