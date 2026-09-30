@@ -1070,8 +1070,6 @@
     <string name="enable_betterlyrics_portato">Activer BetterLyrics Portato</string>
     <string name="remove_download_confirm">Êtes-vous sûr de vouloir supprimer cet élément téléchargé ? Cette action ne peut pas être annulée.</string>
     <string name="remove_download_section_confirm">Êtes-vous sûr de vouloir supprimer tous les fichiers téléchargés dans cette section ? Cette action ne peut pas être annulée.</string>
-    <string name="onboarding_login_title">Synchronisez votre écoute</string>
-    <string name="onboarding_login_subtitle">Connectez-vous pour synchroniser votre bibliothèque et votre historique sur tous vos appareils et bénéficier d\'une lecture plus fiable.</string>
     <string name="onboarding_login_optional">Facultatif. Vous pouvez vous connecter ultérieurement depuis les Paramètres.</string>
     <string name="onboarding_login_benefits_title">Votre compte contribue au fonctionnement d\'MaxTune</string>
     <string name="onboarding_login_library_title">Synchronisez votre bibliothèque</string>

@@ -420,6 +420,30 @@ class HomeViewModel
          * briefly tell the car that shelves the phone is about to draw do not exist, and a car
          * reading it at that moment would cache the gap.
          */
+        /**
+         * The app's library collections as the car sees them in "From your library": virtual
+         * playlists the Android Auto tree resolves itself (see `MediaLibrarySessionCallback`).
+         */
+        private suspend fun libraryCollectionSnapshotItems(): List<moe.rukamori.archivetune.home.HomeSnapshotItem> {
+            val likedMoreEnabled =
+                context.dataStore.data.first()[moe.rukamori.archivetune.constants.LikedMoreSongsKey] == true
+            fun collection(
+                id: String,
+                titleRes: Int,
+            ) = moe.rukamori.archivetune.home.HomeSnapshotItem(
+                type = moe.rukamori.archivetune.home.HomeSnapshotItemType.LOCAL_PLAYLIST,
+                id = id,
+                title = context.getString(titleRes),
+            )
+            return buildList {
+                add(collection(PlaylistEntity.LIKED_PLAYLIST_ID, R.string.liked_songs))
+                if (likedMoreEnabled) add(collection(PlaylistEntity.LIKED_MORE_PLAYLIST_ID, R.string.liked_more_songs))
+                add(collection(PlaylistEntity.DOWNLOADED_PLAYLIST_ID, R.string.downloaded_songs))
+                add(collection(PlaylistEntity.CACHED_PLAYLIST_ID, R.string.cached_songs))
+                add(collection(PlaylistEntity.LOCAL_FILES_PLAYLIST_ID, R.string.local_songs))
+            }
+        }
+
         private fun publishHomeContentSnapshot() {
             viewModelScope.launch(Dispatchers.IO) {
                 val quickPicksLabel = context.getString(R.string.quick_picks)
@@ -432,6 +456,7 @@ class HomeViewModel
                             uiState = state.uiState,
                             quickPicksLabel = quickPicksLabel,
                             reservedTitles = reservedTitles,
+                            libraryCollections = libraryCollectionSnapshotItems(),
                         )
                     }.filter { it.isNotEmpty() }
                     .distinctUntilChanged()

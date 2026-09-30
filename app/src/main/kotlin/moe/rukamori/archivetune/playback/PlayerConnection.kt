@@ -37,6 +37,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.withContext
 import moe.rukamori.archivetune.db.MusicDatabase
 import moe.rukamori.archivetune.extensions.currentMetadata
+import moe.rukamori.archivetune.extensions.REPEAT_MODE_SONG_INFINITE
 import moe.rukamori.archivetune.extensions.getCurrentQueueIndex
 import moe.rukamori.archivetune.extensions.getQueueWindows
 import moe.rukamori.archivetune.models.MediaMetadata
@@ -126,7 +127,14 @@ class PlayerConnection(
         currentWindowIndex.value = player.getCurrentQueueIndex()
         currentMediaItemIndex.value = player.currentMediaItemIndex
         shuffleModeEnabled.value = player.shuffleModeEnabled
-        repeatMode.value = player.repeatMode
+        repeatMode.value = displayRepeatMode(player.repeatMode, service.repeatSongInfinitely.value)
+        // "Repeat once" -> "repeat infinitely" keeps the player in REPEAT_MODE_ONE, so it reaches the
+        // UI only through the service flag.
+        scope.launch(Dispatchers.Main.immediate) {
+            service.repeatSongInfinitely.collect { songInfinitely ->
+                repeatMode.value = displayRepeatMode(player.repeatMode, songInfinitely)
+            }
+        }
         if (player.mediaItemCount > 0 && service.currentMediaMetadata.value == null) {
             service.currentMediaMetadata.value = player.currentMetadata
         }
@@ -370,8 +378,18 @@ class PlayerConnection(
     }
 
     override fun onRepeatModeChanged(mode: Int) {
-        repeatMode.value = mode
+        repeatMode.value = displayRepeatMode(mode, service.repeatSongInfinitely.value)
         updateCanSkipPreviousAndNext()
+    }
+
+    private fun displayRepeatMode(
+        mode: Int,
+        songInfinitely: Boolean,
+    ): Int = if (mode == Player.REPEAT_MODE_ONE && songInfinitely) REPEAT_MODE_SONG_INFINITE else mode
+
+    /** Repeat button cycle: off -> repeat song once -> repeat song infinitely -> off. */
+    fun cycleRepeatMode() {
+        service.cycleRepeatMode()
     }
 
     override fun onPlayerErrorChanged(playbackError: PlaybackException?) {

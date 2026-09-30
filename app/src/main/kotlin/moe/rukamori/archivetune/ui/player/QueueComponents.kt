@@ -81,6 +81,8 @@ import moe.rukamori.archivetune.db.entities.containerLabel
 import moe.rukamori.archivetune.db.entities.formattedBitrate
 import moe.rukamori.archivetune.db.entities.formattedFileSize
 import moe.rukamori.archivetune.db.entities.formattedSampleRate
+import moe.rukamori.archivetune.extensions.repeatModeIconRes
+import moe.rukamori.archivetune.extensions.repeatModeLabelRes
 import moe.rukamori.archivetune.models.ActiveOutputDevice
 import moe.rukamori.archivetune.models.MediaMetadata
 import moe.rukamori.archivetune.ui.component.ActionPromptDialog
@@ -348,11 +350,7 @@ fun CurrentSongHeader(
                 Icon(
                     painter =
                         painterResource(
-                            when (repeatMode) {
-                                Player.REPEAT_MODE_ONE -> R.drawable.repeat_one_on
-                                Player.REPEAT_MODE_ALL -> R.drawable.repeat_on
-                                else -> R.drawable.repeat
-                            },
+                            repeatModeIconRes(repeatMode),
                         ),
                     contentDescription = null,
                     modifier = Modifier.size(22.dp),
@@ -723,11 +721,7 @@ fun QueueCollapsedContentV2(
                     painter =
                         painterResource(
                             id =
-                                when (repeatMode) {
-                                    Player.REPEAT_MODE_ALL -> R.drawable.repeat_on
-                                    Player.REPEAT_MODE_ONE -> R.drawable.repeat_one
-                                    else -> R.drawable.repeat
-                                },
+                                repeatModeIconRes(repeatMode, R.drawable.repeat_one),
                         ),
                     contentDescription = null,
                     modifier =
@@ -1535,20 +1529,9 @@ fun QueueCollapsedContentV9(
                     Icon(
                         painter =
                             painterResource(
-                                when (repeatMode) {
-                                    Player.REPEAT_MODE_ALL -> R.drawable.repeat_on
-                                    Player.REPEAT_MODE_ONE -> R.drawable.repeat_one
-                                    else -> R.drawable.repeat
-                                },
+                                repeatModeIconRes(repeatMode, R.drawable.repeat_one),
                             ),
-                        contentDescription =
-                            stringResource(
-                                when (repeatMode) {
-                                    Player.REPEAT_MODE_ONE -> R.string.repeat_mode_one
-                                    Player.REPEAT_MODE_ALL -> R.string.repeat_mode_all
-                                    else -> R.string.repeat_mode_off
-                                },
-                            ),
+                        contentDescription = stringResource(repeatModeLabelRes(repeatMode)),
                         modifier = Modifier.size(26.dp),
                     )
                 }

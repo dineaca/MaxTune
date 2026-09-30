@@ -119,8 +119,6 @@ class ManageDownloadsUseCase
 
         fun resumeRestoredQueue() = restoredDownloads.resume()
 
-        suspend fun skipRestoredQueue() = restoredDownloads.skip()
-
         private fun RestoredQueueStatus.toUiModel(): RestoredDownloadQueueUiModel =
             RestoredDownloadQueueUiModel(
                 totalCount = totalCount,

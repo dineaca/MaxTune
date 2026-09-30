@@ -84,6 +84,19 @@ fun isDuplicateHomeShelfTitle(
 /** Comparison form for shelf and entry labels: case and surrounding space are not distinguishing. */
 fun String.normalizedShelfTitle(): String = trim().lowercase()
 
+/**
+ * True for YouTube Music's "From your library" shelf. It only holds what the account has on YouTube
+ * Music, so Home and Android Auto add the app's own library collections (downloads, cache, liked…)
+ * to it. Recognised by its library browse endpoint, with the English title as a fallback for feeds
+ * that omit the endpoint.
+ */
+fun HomePage.Section.isFromYourLibraryShelf(): Boolean {
+    val browseId = endpoint?.browseId.orEmpty()
+    return browseId.startsWith("FEmusic_library", ignoreCase = true) ||
+        browseId.startsWith("FEmusic_liked", ignoreCase = true) ||
+        title.normalizedShelfTitle() == "from your library"
+}
+
 @StringRes
 fun homeSectionTitleRes(key: String): Int? =
     when (key) {
@@ -141,9 +154,6 @@ fun homeSectionEntries(
         }
         if (uiState.keepListening.isNotEmpty()) {
             add(builtIn(HomeSectionKeys.KEEP_LISTENING))
-        }
-        if (uiState.accountPlaylists.isNotEmpty()) {
-            add(builtIn(HomeSectionKeys.ACCOUNT_PLAYLISTS))
         }
         if (uiState.forgottenFavorites.isNotEmpty()) {
             add(builtIn(HomeSectionKeys.FORGOTTEN_FAVORITES))
@@ -213,6 +223,8 @@ fun homeContentSnapshot(
     uiState: HomeUiState,
     quickPicksLabel: String,
     reservedTitles: Set<String>,
+    /** The app's own library collections, listed first in the "From your library" shelf. */
+    libraryCollections: List<HomeSnapshotItem> = emptyList(),
 ): List<HomeSnapshotSection> {
     val entries = homeSectionEntries(uiState, quickPicksLabel, reservedTitles)
     return entries.mapNotNull { entry ->
@@ -233,7 +245,12 @@ fun homeContentSnapshot(
                 children = children,
             )
         } else {
-            val items = uiState.sectionItems(entry)
+            val items =
+                if (entry.remoteSection?.isFromYourLibraryShelf() == true) {
+                    libraryCollections + uiState.sectionItems(entry)
+                } else {
+                    uiState.sectionItems(entry)
+                }
             // A shelf with nothing the car can address opens onto an empty list.
             if (items.isEmpty()) null else HomeSnapshotSection(entry.key, entry.remoteTitle, items)
         }

@@ -277,32 +277,108 @@ class SyncUtils
         private suspend fun resolveLikedMorePlaylistId(): String? {
             val title = context.getString(R.string.liked_more_songs)
             val storedId = likedMorePlaylistId()
-            if (storedId != null && YouTube.playlist(storedId).isSuccess) return storedId
+            fun String.normalizedPlaylistId() = removePrefix("VL")
 
+            // The account list is read on every sync (not only when the remembered id stopped
+            // working): it is what reveals duplicates, which earlier versions could create when the
+            // remembered playlist failed to load once (an empty playlist, a network hiccup) and a
+            // freshly created one had not yet shown up in the account list.
             val accountPlaylists =
                 YouTube
                     .library("FEmusic_liked_playlists")
                     .completed()
                     .getOrElse { error ->
                         Timber.w(error, "Liked more sync: could not list account playlists")
-                        return null
+                        // Without the list nothing can be created safely; the remembered id is still
+                        // fine to use.
+                        return storedId
                     }.items
                     .filterIsInstance<PlaylistItem>()
-            val adopted =
-                accountPlaylists
-                    .firstOrNull { storedId != null && it.id.removePrefix("VL") == storedId.removePrefix("VL") }
-                    ?: accountPlaylists.firstOrNull { it.isEditable && it.title.equals(title, ignoreCase = true) }
+            val sameTitle =
+                accountPlaylists.filter { it.isEditable && it.title.equals(title, ignoreCase = true) }
+            val stored =
+                storedId?.let { id ->
+                    accountPlaylists.firstOrNull { it.id.normalizedPlaylistId() == id.normalizedPlaylistId() }
+                }
+
             val playlistId =
-                adopted?.id
-                    ?: YouTube
-                        .createPlaylist(title)
-                        .getOrNull()
-                        ?.takeIf { it.isNotBlank() }
-                    ?: return null
+                when {
+                    stored != null -> stored.id
+                    // Not listed yet (the account list lags behind a recent creation) but it opens.
+                    storedId != null && YouTube.playlist(storedId).isSuccess -> storedId
+                    sameTitle.isNotEmpty() -> sameTitle.first().id
+                    else ->
+                        YouTube
+                            .createPlaylist(title)
+                            .getOrNull()
+                            ?.takeIf { it.isNotBlank() }
+                            ?: return null
+                }
             if (playlistId != storedId) {
                 context.dataStore.edit { it[LikedMorePlaylistBrowseIdKey] = playlistId }
             }
+
+            val duplicates =
+                sameTitle.filter { it.id.normalizedPlaylistId() != playlistId.normalizedPlaylistId() }
+            if (duplicates.isNotEmpty()) mergeLikedMoreDuplicates(playlistId, duplicates)
             return playlistId
+        }
+
+        /**
+         * Folds automatically created duplicate "Liked more songs" playlists into [targetId]: songs
+         * missing from the target are added to it, and a duplicate is deleted only once all of its
+         * songs are safely in the target, so nothing the user liked is lost.
+         */
+        private suspend fun mergeLikedMoreDuplicates(
+            targetId: String,
+            duplicates: List<PlaylistItem>,
+        ) {
+            val targetSongIds =
+                YouTube
+                    .playlist(targetId)
+                    .completed()
+                    .getOrElse { error ->
+                        Timber.w(error, "Liked more sync: could not load $targetId to merge duplicates")
+                        return
+                    }.songs
+                    .mapTo(HashSet()) { it.id }
+            duplicates.forEach { duplicate ->
+                val duplicateSongs =
+                    YouTube
+                        .playlist(duplicate.id)
+                        .completed()
+                        .getOrElse { error ->
+                            Timber.w(error, "Liked more sync: could not load duplicate ${duplicate.id}")
+                            return@forEach
+                        }.songs
+                var allMerged = true
+                duplicateSongs
+                    .map { it.id }
+                    .distinct()
+                    .filterNot { it in targetSongIds }
+                    .forEach { songId ->
+                        if (YouTube.addToPlaylist(targetId, songId).isSuccess) {
+                            targetSongIds += songId
+                        } else {
+                            allMerged = false
+                        }
+                    }
+                if (allMerged) {
+                    YouTube
+                        .deletePlaylist(duplicate.id.removePrefix("VL"))
+                        .onSuccess {
+                            Timber.i("Liked more sync: removed duplicate playlist ${duplicate.id}")
+                            // Drop the local copy too, so the library does not keep listing it until
+                            // the next playlist sync.
+                            runCatching {
+                                database.deletePlaylistById(duplicate.id)
+                                database.deletePlaylistById(duplicate.id.removePrefix("VL"))
+                            }
+                        }.onFailure { error ->
+                            Timber.w(error, "Liked more sync: could not delete duplicate ${duplicate.id}")
+                        }
+                }
+            }
         }
 
         /**
@@ -435,9 +511,12 @@ class SyncUtils
                         )
                     pendingSongLikes[song.id] = pending
 
+                    // Optimistic: the local state is written before the YouTube round trip, so the
+                    // heart (player, notification, Android Auto) reacts immediately instead of after
+                    // the network call. It is rolled back if YouTube rejects the change.
+                    val updatedSong = persistSongLike(song)
                     try {
                         YouTube.likeVideo(song.id, song.liked).getOrThrow()
-                        val updatedSong = persistSongLike(song)
                         pendingSongLikes.replace(
                             song.id,
                             pending,
@@ -449,10 +528,15 @@ class SyncUtils
                         Result.success(updatedSong)
                     } catch (error: CancellationException) {
                         pendingSongLikes.remove(song.id, pending)
+                        kotlinx.coroutines.withContext(kotlinx.coroutines.NonCancellable) {
+                            runCatching { persistSongLike(currentSong) }
+                        }
                         throw error
                     } catch (error: Exception) {
                         pendingSongLikes.remove(song.id, pending)
                         Timber.w(error, "likeSong: Failed to sync like for ${song.id}")
+                        runCatching { persistSongLike(currentSong) }
+                            .onFailure { rollbackError -> Timber.w(rollbackError, "likeSong: rollback failed for ${song.id}") }
                         Result.failure(error)
                     }
                 } catch (error: CancellationException) {

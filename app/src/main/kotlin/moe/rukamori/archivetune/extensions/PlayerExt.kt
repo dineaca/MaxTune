@@ -7,6 +7,8 @@
 
 package moe.rukamori.archivetune.extensions
 
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
@@ -14,6 +16,7 @@ import androidx.media3.common.Player.REPEAT_MODE_ALL
 import androidx.media3.common.Player.REPEAT_MODE_OFF
 import androidx.media3.common.Player.REPEAT_MODE_ONE
 import androidx.media3.common.Timeline
+import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.models.MediaMetadata
 import java.util.ArrayDeque
 
@@ -37,6 +40,33 @@ fun Player.toggleRepeatMode() {
             else -> throw IllegalStateException()
         }
 }
+
+/**
+ * Display-only repeat state for "repeat the current song infinitely". The player itself is in
+ * [REPEAT_MODE_ONE] for this and for "repeat once"; MusicService keeps the flag telling them apart.
+ */
+const val REPEAT_MODE_SONG_INFINITE = 100
+
+/** Icon for a display repeat state (a player repeat mode or [REPEAT_MODE_SONG_INFINITE]). */
+@DrawableRes
+fun repeatModeIconRes(
+    displayRepeatMode: Int,
+    repeatOnceIconRes: Int = R.drawable.repeat_one_on,
+): Int =
+    when (displayRepeatMode) {
+        REPEAT_MODE_ONE -> repeatOnceIconRes
+        REPEAT_MODE_SONG_INFINITE, REPEAT_MODE_ALL -> R.drawable.repeat_on
+        else -> R.drawable.repeat
+    }
+
+/** Label for a display repeat state (a player repeat mode or [REPEAT_MODE_SONG_INFINITE]). */
+@StringRes
+fun repeatModeLabelRes(displayRepeatMode: Int): Int =
+    when (displayRepeatMode) {
+        REPEAT_MODE_ONE, REPEAT_MODE_SONG_INFINITE -> R.string.repeat_mode_one
+        REPEAT_MODE_ALL -> R.string.repeat_mode_all
+        else -> R.string.repeat_mode_off
+    }
 
 fun Player.getQueueWindows(): List<Timeline.Window> {
     val timeline = currentTimeline

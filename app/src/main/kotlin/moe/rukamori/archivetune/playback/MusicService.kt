@@ -156,6 +156,7 @@ import moe.rukamori.archivetune.constants.CacheNextTrackKey
 import moe.rukamori.archivetune.constants.AutoPlaybackButton
 import moe.rukamori.archivetune.constants.AutoPlaybackButtonsHiddenKey
 import moe.rukamori.archivetune.constants.AutoPlaybackButtonsOrderKey
+import moe.rukamori.archivetune.constants.MaxMediaPlaybackButtons
 import moe.rukamori.archivetune.constants.PlayerPlaybackButtonsHiddenKey
 import moe.rukamori.archivetune.constants.PlayerPlaybackButtonsOrderKey
 import moe.rukamori.archivetune.constants.AutoSkipNextOnErrorKey
@@ -224,6 +225,7 @@ import moe.rukamori.archivetune.db.entities.Song
 import moe.rukamori.archivetune.db.entities.SongEntity
 import moe.rukamori.archivetune.di.DownloadCache
 import moe.rukamori.archivetune.di.PlayerCache
+import moe.rukamori.archivetune.extensions.REPEAT_MODE_SONG_INFINITE
 import moe.rukamori.archivetune.extensions.SilentHandler
 import moe.rukamori.archivetune.extensions.collect
 import moe.rukamori.archivetune.extensions.collectLatest
@@ -234,6 +236,8 @@ import moe.rukamori.archivetune.extensions.getQueueWindows
 import moe.rukamori.archivetune.extensions.mediaItems
 import moe.rukamori.archivetune.extensions.metadata
 import moe.rukamori.archivetune.extensions.move
+import moe.rukamori.archivetune.extensions.repeatModeIconRes
+import moe.rukamori.archivetune.extensions.repeatModeLabelRes
 import moe.rukamori.archivetune.extensions.setOffloadEnabled
 import moe.rukamori.archivetune.extensions.toContinuationQueue
 import moe.rukamori.archivetune.extensions.toMediaItem
@@ -462,6 +466,12 @@ class MusicService :
     )
     private val remotePlaybackTrackingUrlCache = ConcurrentHashMap<String, String>()
     private val cacheBypassMediaIds = ConcurrentHashMap.newKeySet<String>()
+
+    /**
+     * Last stream URL resolved per media id, so a playback failure can be archived with the URL
+     * that failed (the resolved URL never reaches the MediaItem, which keeps the original id URI).
+     */
+    private val lastResolvedStreamUrls = ConcurrentHashMap<String, String>()
 
     /**
      * Media IDs (scoped by auth fingerprint) for which a premium max-quality re-check has already
@@ -1386,6 +1396,7 @@ class MusicService :
             toggleLike = ::toggleLike
             toggleStartRadio = ::toggleStartRadio
             toggleInfiniteQueue = ::toggleInfiniteQueue
+            toggleRepeatMode = ::cycleRepeatMode
             toggleLibrary = ::toggleLibrary
             onAndroidAutoConnected = {
                 androidAutoBrowserConnected = true
@@ -4450,23 +4461,9 @@ class MusicService :
                     AutoPlaybackButton.REPEAT ->
                         CommandButton
                             .Builder()
-                            .setDisplayName(
-                                getString(
-                                    when (player.repeatMode) {
-                                        REPEAT_MODE_OFF -> R.string.repeat_mode_off
-                                        REPEAT_MODE_ONE -> R.string.repeat_mode_one
-                                        REPEAT_MODE_ALL -> R.string.repeat_mode_all
-                                        else -> R.string.repeat_mode_off
-                                    },
-                                ),
-                            ).setIconResId(
-                                when (player.repeatMode) {
-                                    REPEAT_MODE_OFF -> R.drawable.repeat
-                                    REPEAT_MODE_ONE -> R.drawable.repeat_one_on
-                                    REPEAT_MODE_ALL -> R.drawable.repeat_on
-                                    else -> R.drawable.repeat
-                                },
-                            ).setSessionCommand(CommandToggleRepeatMode)
+                            .setDisplayName(getString(repeatModeLabelRes(displayRepeatMode())))
+                            .setIconResId(repeatModeIconRes(displayRepeatMode()))
+                            .setSessionCommand(CommandToggleRepeatMode)
                             .build()
 
                     AutoPlaybackButton.SHUFFLE ->
@@ -4524,7 +4521,8 @@ class MusicService :
                 buttonsFor(
                     orderStr = buttonsSettings.playerOrder,
                     hidden = buttonsSettings.playerHidden,
-                )
+                    // Also enforced here: a layout saved before the cap existed may enable more.
+                ).take(MaxMediaPlaybackButtons)
             val autoLayout =
                 buttonsFor(
                     orderStr = buttonsSettings.autoOrder,
@@ -6749,6 +6747,7 @@ class MusicService :
                 // Captured across the transaction so the "Liked more songs" YouTube playlist can be
                 // updated after the local like state has been committed.
                 var likedMoreSyncSong: SongEntity? = null
+                var previousSong: SongEntity? = null
                 val result =
                     toggleLikeMutex.withLock {
                         val requestedSong =
@@ -6762,6 +6761,7 @@ class MusicService :
                                             getSongById(mediaMetadata.id)
                                         }
                                         ?: return@withTransaction null
+                                previousSong = currentSongEntity.song
                                 val wasLikedMore = currentSongEntity.song.likedMore
                                 val newSong =
                                     if (likedMoreEnabled) {
@@ -6779,6 +6779,15 @@ class MusicService :
                             } ?: return@withLock null
                         syncUtils.likeSong(requestedSong)
                     } ?: return@launch
+
+                if (result.isFailure) {
+                    // likeSong already rolled the liked state back; undo the "liked more" part too
+                    // so the heart returns to exactly where it was.
+                    previousSong?.let { previous ->
+                        database.updateSongLikedMore(previous.id, previous.likedMore, previous.likedMoreDate)
+                    }
+                    likedMoreSyncSong = null
+                }
 
                 // Mirror the change to the account's "Liked more songs" playlist off the like path.
                 likedMoreSyncSong?.let { syncSong ->
@@ -8143,11 +8152,50 @@ class MusicService :
      */
     private fun consumeSingleRepeat() {
         if (player.repeatMode != REPEAT_MODE_ONE) return
+        // "Repeat infinitely" is the same player mode, but it must keep looping the song.
+        if (repeatSongInfinitely.value) return
         if (isTogetherGuestSession()) return
         player.repeatMode = REPEAT_MODE_OFF
     }
 
+    /**
+     * True while the current song loops forever. The player is in [REPEAT_MODE_ONE] for both
+     * "repeat once" and "repeat infinitely"; only this flag tells them apart.
+     */
+    val repeatSongInfinitely = MutableStateFlow(false)
+
+    /** Repeat state as shown to the user; see [REPEAT_MODE_SONG_INFINITE]. */
+    fun displayRepeatMode(): Int =
+        if (player.repeatMode == REPEAT_MODE_ONE && repeatSongInfinitely.value) {
+            REPEAT_MODE_SONG_INFINITE
+        } else {
+            player.repeatMode
+        }
+
+    /** Repeat button cycle: off -> repeat song once -> repeat song infinitely -> off. */
+    fun cycleRepeatMode() {
+        when {
+            player.repeatMode == REPEAT_MODE_OFF -> {
+                repeatSongInfinitely.value = false
+                player.repeatMode = REPEAT_MODE_ONE
+            }
+
+            player.repeatMode == REPEAT_MODE_ONE && !repeatSongInfinitely.value -> {
+                // The player mode does not change, so no onRepeatModeChanged follows: refresh the
+                // media controls (notification, Android Auto) explicitly.
+                repeatSongInfinitely.value = true
+                updateNotification()
+            }
+
+            else -> {
+                repeatSongInfinitely.value = false
+                player.repeatMode = REPEAT_MODE_OFF
+            }
+        }
+    }
+
     override fun onRepeatModeChanged(repeatMode: Int) {
+        if (repeatMode != REPEAT_MODE_ONE) repeatSongInfinitely.value = false
         updateNotification()
         val joined = togetherSessionState.value as? moe.rukamori.archivetune.together.TogetherSessionState.Joined
         if (joined?.role is moe.rukamori.archivetune.together.TogetherRole.Guest) {
@@ -8183,10 +8231,44 @@ class MusicService :
 
     override fun onPlayerError(error: PlaybackException) {
         super.onPlayerError(error)
+        logPlaybackFailure(error)
         val snapshot = capturePlaybackRecoverySnapshot() ?: return
         playbackErrorRecoveryJob?.cancel()
         playbackErrorRecoveryJob = scope.launch {
             handlePlaybackError(error, snapshot)
+        }
+    }
+
+    /**
+     * Archives a playback failure together with the stream URL that failed. Logged at error level
+     * under the MusicService tag, which the error log files as a playback error.
+     */
+    private fun logPlaybackFailure(error: PlaybackException) {
+        runCatching {
+            val mediaItem = player.currentMediaItem
+            val mediaId = mediaItem?.mediaId
+            // The HTTP failure carries the exact request URL; otherwise fall back to the URL the
+            // resolver produced for this item, then to the item's own URI (local files).
+            val failedRequestUrl =
+                generateSequence(error as Throwable) { it.cause }
+                    .take(16)
+                    .filterIsInstance<HttpDataSource.HttpDataSourceException>()
+                    .firstOrNull()
+                    ?.dataSpec
+                    ?.uri
+                    ?.toString()
+            val streamUrl =
+                failedRequestUrl
+                    ?: mediaId?.let(lastResolvedStreamUrls::get)
+                    ?: mediaItem?.localConfiguration?.uri?.toString()
+            Timber.tag("MusicService").e(
+                error,
+                "Playback error for %s (%s, code %d); stream URL: %s",
+                mediaId ?: "unknown",
+                error.errorCodeName,
+                error.errorCode,
+                streamUrl ?: "not resolved",
+            )
         }
     }
 
@@ -9011,6 +9093,7 @@ class MusicService :
         scope.launch(Dispatchers.IO) { recoverSong(mediaId, nonNullPlayback) }
 
         val streamUrl = nonNullPlayback.streamUrl
+        lastResolvedStreamUrls[mediaId] = streamUrl
 
         val resolvedDataSpec =
             dataSpec

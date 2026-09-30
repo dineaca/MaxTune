@@ -83,6 +83,8 @@ import moe.rukamori.archivetune.library.ObserveLibraryTopMixesUseCase
 import moe.rukamori.archivetune.library.RefreshLibraryTopMixesResult
 import moe.rukamori.archivetune.library.RefreshLibraryTopMixesUseCase
 import moe.rukamori.archivetune.library.TopMixGenerationFailure
+import moe.rukamori.archivetune.library.TopMixRefreshProgress
+import moe.rukamori.archivetune.library.TopMixRefreshStep
 import moe.rukamori.archivetune.models.MediaMetadata
 import moe.rukamori.archivetune.models.toMediaMetadata
 import moe.rukamori.archivetune.playback.DownloadUtil
@@ -497,6 +499,10 @@ class LibraryMixViewModel
         private val _isRefreshing = MutableStateFlow(false)
         val isRefreshing = _isRefreshing.asStateFlow()
         private val _isTopMixRefreshing = MutableStateFlow(false)
+
+        /** What the running refresh is doing, or null when no refresh is running. */
+        private val _topMixRefreshStatus = MutableStateFlow<TopMixRefreshStatusUi?>(null)
+        val topMixRefreshStatus = _topMixRefreshStatus.asStateFlow()
         private val _topMixInitialError = MutableStateFlow<String?>(null)
         private val _topMixEvents = MutableSharedFlow<String>()
         val topMixEvents = _topMixEvents.asSharedFlow()
@@ -644,11 +650,20 @@ class LibraryMixViewModel
             viewModelScope.launch(Dispatchers.IO) {
                 _isTopMixRefreshing.value = true
                 _topMixInitialError.value = null
+                _topMixRefreshStatus.value =
+                    TopMixRefreshProgress(TopMixRefreshStep.READING_HISTORY).toStatusUi()
                 val hasVisibleMixes = observedTopMixes.value.orEmpty().isNotEmpty()
                 try {
-                    when (val result = refreshLibraryTopMixes()) {
+                    val result =
+                        refreshLibraryTopMixes { progress ->
+                            _topMixRefreshStatus.value = progress.toStatusUi()
+                        }
+                    when (result) {
                         RefreshLibraryTopMixesResult.Success -> {
                             _topMixInitialError.value = null
+                            if (!isInitialGeneration) {
+                                _topMixEvents.emit(context.getString(R.string.library_top_mixes_updated))
+                            }
                         }
 
                         is RefreshLibraryTopMixesResult.Failure -> {
@@ -680,8 +695,35 @@ class LibraryMixViewModel
                     }
                 } finally {
                     _isTopMixRefreshing.value = false
+                    _topMixRefreshStatus.value = null
                 }
             }
+        }
+
+        private fun TopMixRefreshProgress.toStatusUi(): TopMixRefreshStatusUi {
+            val hasCounts = total > 0
+            val text =
+                when (step) {
+                    TopMixRefreshStep.READING_HISTORY ->
+                        context.getString(R.string.library_top_mixes_step_reading)
+
+                    TopMixRefreshStep.VERIFYING_SONGS ->
+                        context.getString(R.string.library_top_mixes_step_verifying, current, total)
+
+                    TopMixRefreshStep.GENERATING ->
+                        context.getString(R.string.library_top_mixes_step_generating)
+
+                    TopMixRefreshStep.MATCHING_RECOMMENDATIONS ->
+                        context.getString(R.string.library_top_mixes_step_matching, current, total)
+
+                    TopMixRefreshStep.SAVING ->
+                        context.getString(R.string.library_top_mixes_step_saving)
+                }
+            return TopMixRefreshStatusUi(
+                text = text,
+                // Stages without a count (the AI call above all) have no knowable duration.
+                progress = if (hasCounts) (current.toFloat() / total).coerceIn(0f, 1f) else null,
+            )
         }
 
         private fun TopMixGenerationFailure.toTopMixMessage(cause: Throwable?): String =
@@ -795,6 +837,17 @@ class LibraryMixViewModel
             }
         }
     }
+
+/**
+ * Progress of a running top mixes refresh.
+ *
+ * @param progress fraction done for stages with a known size, or null while waiting on the AI.
+ */
+@Immutable
+data class TopMixRefreshStatusUi(
+    val text: String,
+    val progress: Float?,
+)
 
 @Immutable
 sealed interface LibraryTopMixesUiState {

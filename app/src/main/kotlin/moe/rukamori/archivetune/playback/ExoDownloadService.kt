@@ -9,7 +9,6 @@ package moe.rukamori.archivetune.playback
 
 import android.app.ForegroundServiceStartNotAllowedException
 import android.app.Notification
-import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.graphics.drawable.Icon
@@ -141,20 +140,7 @@ class ExoDownloadService :
                         ).build(),
                 )
         }
-        return builder
-            .addAction(
-                Notification.Action
-                    .Builder(
-                        Icon.createWithResource(this, R.drawable.close),
-                        getString(android.R.string.cancel),
-                        PendingIntent.getService(
-                            this,
-                            0,
-                            Intent(this, ExoDownloadService::class.java).setAction(REMOVE_ALL_PENDING_DOWNLOADS),
-                            PendingIntent.FLAG_IMMUTABLE,
-                        ),
-                    ).build(),
-            ).build()
+        return builder.build()
     }
 
     /**

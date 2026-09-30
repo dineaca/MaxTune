@@ -79,6 +79,7 @@ import moe.rukamori.archivetune.constants.HomeSectionHiddenKey
 import moe.rukamori.archivetune.constants.visibleHomeSections
 import moe.rukamori.archivetune.home.HomeSectionEntry
 import moe.rukamori.archivetune.home.homeSectionEntries
+import moe.rukamori.archivetune.home.isFromYourLibraryShelf
 import moe.rukamori.archivetune.home.reservedHomeSectionTitles
 import moe.rukamori.archivetune.utils.dataStore
 import moe.rukamori.archivetune.utils.get
@@ -745,6 +746,20 @@ private fun HomeContent(
                                 sectionKey = sectionKey,
                             )
                         }
+                        // YouTube Music's "From your library" only knows the account's online
+                        // library; the app's own collections (downloads, cache, device files…)
+                        // are listed first so the shelf covers the whole library.
+                        if (section.isFromYourLibraryShelf()) {
+                            item(
+                                key = "home_remote_library_collections_$sectionKey",
+                                contentType = "library_collections",
+                            ) {
+                                HomeLibraryCollectionsRow(
+                                    navController = navController,
+                                    modifier = Modifier.animateItem(),
+                                )
+                            }
+                        }
                         item(
                             key = "home_remote_$sectionKey",
                             contentType = "media_shelf",
@@ -785,6 +800,55 @@ private fun HomeContent(
                     }
                 }
             }
+        }
+    }
+}
+
+/** Shortcuts to the app's library collections, shown in the "From your library" shelf. */
+@Composable
+private fun HomeLibraryCollectionsRow(
+    navController: NavController,
+    modifier: Modifier = Modifier,
+) {
+    val likedMoreEnabled by rememberSeededPreference(moe.rukamori.archivetune.constants.LikedMoreSongsKey, false)
+    val collections =
+        remember(likedMoreEnabled) {
+            buildList {
+                add(moe.rukamori.archivetune.constants.LibraryShortcut.LIKED to "auto_playlist/liked")
+                if (likedMoreEnabled) {
+                    add(moe.rukamori.archivetune.constants.LibraryShortcut.LIKED_MORE to "auto_playlist/liked_more")
+                }
+                add(moe.rukamori.archivetune.constants.LibraryShortcut.DOWNLOADED to "auto_playlist/downloaded")
+                add(moe.rukamori.archivetune.constants.LibraryShortcut.CACHED to "cache_playlist/cached")
+                add(moe.rukamori.archivetune.constants.LibraryShortcut.LOCAL to "auto_playlist/local")
+            }
+        }
+    androidx.compose.foundation.lazy.LazyRow(
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp),
+        horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
+        modifier = modifier.fillMaxWidth().padding(bottom = 8.dp),
+    ) {
+        items(collections.size, key = { index -> collections[index].first.name }) { index ->
+            val (shortcut, route) = collections[index]
+            androidx.compose.material3.FilterChip(
+                selected = false,
+                onClick = { navController.navigate(route) },
+                label = {
+                    androidx.compose.material3.Text(
+                        stringResource(moe.rukamori.archivetune.ui.screens.library.libraryShortcutTitleRes(shortcut)),
+                    )
+                },
+                leadingIcon = {
+                    androidx.compose.material3.Icon(
+                        painter =
+                            androidx.compose.ui.res.painterResource(
+                                moe.rukamori.archivetune.ui.screens.library.libraryShortcutIconRes(shortcut),
+                            ),
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp),
+                    )
+                },
+            )
         }
     }
 }

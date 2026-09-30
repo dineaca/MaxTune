@@ -18,6 +18,7 @@ import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.sync.Mutex
@@ -96,7 +97,62 @@ class ScheduledBackupRepository
         suspend fun recordSuccessfulRun(atMillis: Long) {
             context.dataStore.edit { preferences ->
                 preferences[LAST_SUCCESSFUL_RUN_KEY] = atMillis
+                preferences.remove(LAST_FAILURE_AT_KEY)
+                preferences.remove(LAST_FAILURE_MESSAGE_KEY)
             }
+        }
+
+        suspend fun recordFailedRun(
+            atMillis: Long,
+            message: String,
+        ) {
+            context.dataStore.edit { preferences ->
+                preferences[LAST_FAILURE_AT_KEY] = atMillis
+                preferences[LAST_FAILURE_MESSAGE_KEY] = message
+            }
+        }
+
+        fun observeRunStatus(): Flow<ScheduledBackupRunStatus> =
+            context.dataStore.data
+                .map { preferences ->
+                    ScheduledBackupRunStatus(
+                        lastSuccessAtMillis = preferences[LAST_SUCCESSFUL_RUN_KEY],
+                        lastFailureAtMillis = preferences[LAST_FAILURE_AT_KEY],
+                        lastFailureMessage = preferences[LAST_FAILURE_MESSAGE_KEY],
+                    )
+                }.distinctUntilChanged()
+
+        /**
+         * Checks that [uri] can still be written to: the persisted write grant must exist and the
+         * folder itself must still resolve. Performs I/O; call it off the main thread.
+         */
+        fun directoryStatus(uri: Uri?): ScheduledBackupDirectoryStatus {
+            if (uri == null) return ScheduledBackupDirectoryStatus.NOT_SET
+            val hasWriteGrant =
+                context.contentResolver.persistedUriPermissions.any { permission ->
+                    permission.uri == uri && permission.isWritePermission
+                }
+            if (!hasWriteGrant) return ScheduledBackupDirectoryStatus.NO_PERMISSION
+            val exists =
+                try {
+                    val documentUri =
+                        DocumentsContract.buildDocumentUriUsingTree(uri, DocumentsContract.getTreeDocumentId(uri))
+                    context.contentResolver
+                        .query(
+                            documentUri,
+                            arrayOf(DocumentsContract.Document.COLUMN_DOCUMENT_ID),
+                            null,
+                            null,
+                            null,
+                        )?.use { cursor -> cursor.moveToFirst() } == true
+                } catch (security: SecurityException) {
+                    return ScheduledBackupDirectoryStatus.NO_PERMISSION
+                } catch (failure: Exception) {
+                    // Providers throw FileNotFoundException/IllegalArgumentException for a deleted
+                    // folder or an unmounted volume.
+                    false
+                }
+            return if (exists) ScheduledBackupDirectoryStatus.OK else ScheduledBackupDirectoryStatus.MISSING
         }
 
         suspend fun updateDirectory(uri: Uri): ScheduledBackupSettings =
@@ -143,6 +199,8 @@ class ScheduledBackupRepository
             private val DIRECTORY_NAME_KEY = stringPreferencesKey("scheduledBackupDirectoryName")
             private val OVERWRITE_KEY = booleanPreferencesKey("scheduledBackupOverwriteExisting")
             private val LAST_SUCCESSFUL_RUN_KEY = longPreferencesKey("scheduledBackupLastSuccessfulRunAt")
+            private val LAST_FAILURE_AT_KEY = longPreferencesKey("scheduledBackupLastFailureAt")
+            private val LAST_FAILURE_MESSAGE_KEY = stringPreferencesKey("scheduledBackupLastFailureMessage")
 
             val NON_PORTABLE_PREFERENCE_KEYS: Set<String> =
                 setOf(
@@ -150,6 +208,8 @@ class ScheduledBackupRepository
                     DIRECTORY_URI_KEY.name,
                     DIRECTORY_NAME_KEY.name,
                     LAST_SUCCESSFUL_RUN_KEY.name,
+                    LAST_FAILURE_AT_KEY.name,
+                    LAST_FAILURE_MESSAGE_KEY.name,
                 )
 
             private fun androidx.datastore.preferences.core.Preferences.toScheduledBackupSettings(): ScheduledBackupSettings =

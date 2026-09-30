@@ -241,6 +241,12 @@
             </intent-filter>
         </service>
 
+        <!-- Scheduled backups run as a foreground (dataSync) WorkManager job in every flavour. -->
+        <service
+            android:name="androidx.work.impl.foreground.SystemForegroundService"
+            android:foregroundServiceType="dataSync"
+            tools:node="merge" />
+
         <receiver
             android:name=".downloads.RestoredDownloadsActionReceiver"
             android:exported="false" />

@@ -111,7 +111,6 @@ import moe.rukamori.archivetune.db.entities.PlaylistSong
 import moe.rukamori.archivetune.db.entities.Song
 import moe.rukamori.archivetune.extensions.metadata
 import moe.rukamori.archivetune.extensions.toMediaItem
-import moe.rukamori.archivetune.extensions.toggleRepeatMode
 import moe.rukamori.archivetune.innertube.YouTube
 import moe.rukamori.archivetune.innertube.models.PlaylistItem
 import moe.rukamori.archivetune.innertube.models.AlbumItem
@@ -168,6 +167,7 @@ class MediaLibrarySessionCallback
         var toggleStartRadio: () -> Unit = {}
         var toggleLibrary: () -> Unit = {}
         var toggleInfiniteQueue: () -> Unit = {}
+        var toggleRepeatMode: () -> Unit = {}
         var onAndroidAutoConnected: () -> Unit = {}
         var onAndroidAutoDisconnected: () -> Unit = {}
         var onAutoControllerConnected: (MediaSession, MediaSession.ControllerInfo) -> Unit = { _, _ -> }
@@ -491,7 +491,7 @@ class MediaLibrarySessionCallback
                 }
 
                 MediaSessionConstants.ACTION_TOGGLE_REPEAT_MODE -> {
-                    session.player.toggleRepeatMode()
+                    toggleRepeatMode()
                 }
                 else -> return super.onCustomCommand(session, controller, customCommand, args)
             }
@@ -2226,6 +2226,30 @@ class MediaLibrarySessionCallback
                     )
                 }
 
+                PlaylistEntity.CACHED_PLAYLIST_ID -> {
+                    val count = cachedOnlySongs().size
+                    queueMediaItem(
+                        "${MusicService.PLAYLIST}/$playlistId",
+                        context.getString(R.string.cached_songs),
+                        context.resources.getQuantityString(R.plurals.n_song, count, count),
+                        drawableUri(R.drawable.cached),
+                        MediaMetadata.MEDIA_TYPE_PLAYLIST,
+                        browsable = false,
+                    )
+                }
+
+                PlaylistEntity.LOCAL_FILES_PLAYLIST_ID -> {
+                    val count = localFileSongs().size
+                    queueMediaItem(
+                        "${MusicService.PLAYLIST}/$playlistId",
+                        context.getString(R.string.local_songs),
+                        context.resources.getQuantityString(R.plurals.n_song, count, count),
+                        drawableUri(R.drawable.storage),
+                        MediaMetadata.MEDIA_TYPE_PLAYLIST,
+                        browsable = false,
+                    )
+                }
+
                 else -> {
                     database.playlist(playlistId).first()?.let { playlist ->
                         queueMediaItem(
@@ -2270,6 +2294,11 @@ class MediaLibrarySessionCallback
                 PlaylistEntity.DOWNLOADED_PLAYLIST_ID -> {
                     sortDownloadedSongs(downloadedSongs().first(), sortOption)
                 }
+
+                // Reached from the "From your library" Home shelf, which lists these collections.
+                PlaylistEntity.CACHED_PLAYLIST_ID -> cachedOnlySongs()
+
+                PlaylistEntity.LOCAL_FILES_PLAYLIST_ID -> localFileSongs()
 
                 else -> {
                     database
@@ -2588,7 +2617,17 @@ class MediaLibrarySessionCallback
         }
 
         private fun HomeSnapshotItem.toMediaItem(parentId: String): MediaItem {
-            val artwork = thumbnailUrl?.toUri()
+            // The library collections added to "From your library" have no cover; use their icons.
+            val artwork =
+                thumbnailUrl?.toUri()
+                    ?: when (id) {
+                        PlaylistEntity.LIKED_PLAYLIST_ID -> drawableUri(R.drawable.favorite)
+                        PlaylistEntity.LIKED_MORE_PLAYLIST_ID -> drawableUri(R.drawable.favorite_add)
+                        PlaylistEntity.DOWNLOADED_PLAYLIST_ID -> drawableUri(R.drawable.download)
+                        PlaylistEntity.CACHED_PLAYLIST_ID -> drawableUri(R.drawable.cached)
+                        PlaylistEntity.LOCAL_FILES_PLAYLIST_ID -> drawableUri(R.drawable.storage)
+                        else -> null
+                    }
             return when (type) {
                 HomeSnapshotItemType.LOCAL_SONG,
                 HomeSnapshotItemType.ONLINE_SONG,

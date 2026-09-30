@@ -47,9 +47,13 @@ import moe.rukamori.archivetune.backup.BackupArchiveRepository
 import moe.rukamori.archivetune.backup.BackupOperationCoordinator
 import moe.rukamori.archivetune.backup.BackupArchiveStep
 import moe.rukamori.archivetune.backup.CreateBackupUseCase
+import moe.rukamori.archivetune.backup.CheckScheduledBackupDirectoryUseCase
+import moe.rukamori.archivetune.backup.ObserveScheduledBackupRunStatusUseCase
 import moe.rukamori.archivetune.backup.ObserveScheduledBackupSettingsUseCase
 import moe.rukamori.archivetune.backup.PlaylistBackupRepository
+import moe.rukamori.archivetune.backup.ScheduledBackupDirectoryStatus
 import moe.rukamori.archivetune.backup.ScheduledBackupFrequency
+import moe.rukamori.archivetune.backup.ScheduledBackupRunStatus
 import moe.rukamori.archivetune.backup.ScheduledBackupSettings
 import moe.rukamori.archivetune.backup.UpdateScheduledBackupUseCase
 import moe.rukamori.archivetune.downloads.RestoredDownloadsRepository
@@ -66,6 +70,7 @@ import moe.rukamori.archivetune.playlistexport.ExportPlaylistAsCsvUseCase
 import moe.rukamori.archivetune.playlistexport.ExportablePlaylist
 import moe.rukamori.archivetune.playlistexport.ObserveExportablePlaylistsUseCase
 import moe.rukamori.archivetune.utils.dataStore
+import moe.rukamori.archivetune.utils.readableTreePath
 import moe.rukamori.archivetune.utils.reportException
 import org.xmlpull.v1.XmlPullParser
 import java.io.FileOutputStream
@@ -124,7 +129,16 @@ data class ScheduledBackupUiData(
     val directoryName: String?,
     val overwriteExisting: Boolean,
     val showCustomDatePicker: Boolean,
-)
+    /** Readable path of the backup location, e.g. `/storage/emulated/0/Backups`. */
+    val directoryPath: String? = null,
+    val directoryStatus: ScheduledBackupDirectoryStatus = ScheduledBackupDirectoryStatus.NOT_SET,
+    val lastSuccessLabel: String? = null,
+    val lastFailureLabel: String? = null,
+    val lastFailureMessage: String? = null,
+) {
+    /** Scheduled backups can only be switched on once the location is writable. */
+    val canEnable: Boolean get() = directoryStatus == ScheduledBackupDirectoryStatus.OK
+}
 
 sealed interface ExportPlaylistScreenState {
     data object Loading : ExportPlaylistScreenState
@@ -254,6 +268,8 @@ class BackupRestoreViewModel
         private val createBackupUseCase: CreateBackupUseCase,
         private val backupOperationCoordinator: BackupOperationCoordinator,
         observeScheduledBackupSettings: ObserveScheduledBackupSettingsUseCase,
+        observeScheduledBackupRunStatus: ObserveScheduledBackupRunStatusUseCase,
+        private val checkScheduledBackupDirectory: CheckScheduledBackupDirectoryUseCase,
         private val updateScheduledBackup: UpdateScheduledBackupUseCase,
         private val observeExportablePlaylists: ObserveExportablePlaylistsUseCase,
         private val exportPlaylistAsCsv: ExportPlaylistAsCsvUseCase,
@@ -286,6 +302,9 @@ class BackupRestoreViewModel
         private var exportPlaylistListJob: Job? = null
         private var exportPlaylistJob: Job? = null
 
+        private var scheduledBackupDirectoryStatus = ScheduledBackupDirectoryStatus.NOT_SET
+        private var scheduledBackupRunStatus = ScheduledBackupRunStatus()
+
         init {
             viewModelScope.launch {
                 observeScheduledBackupSettings()
@@ -294,10 +313,42 @@ class BackupRestoreViewModel
                             ScheduledBackupScreenState.Error(R.string.scheduled_backup_load_failed)
                     }.collect { settings ->
                         scheduledBackupSettings = settings
+                        scheduledBackupDirectoryStatus = checkDirectory(settings)
+                        publishScheduledBackupState()
+                    }
+            }
+            viewModelScope.launch {
+                observeScheduledBackupRunStatus()
+                    .catch { reportException(it) }
+                    .collect { status ->
+                        scheduledBackupRunStatus = status
                         publishScheduledBackupState()
                     }
             }
             observeExportPlaylists()
+        }
+
+        private suspend fun checkDirectory(settings: ScheduledBackupSettings?): ScheduledBackupDirectoryStatus =
+            withContext(Dispatchers.IO) {
+                runCatching { checkScheduledBackupDirectory(settings?.directoryUri) }
+                    .getOrElse { failure ->
+                        reportException(failure)
+                        ScheduledBackupDirectoryStatus.MISSING
+                    }
+            }
+
+        /**
+         * Re-checks the backup location. It is not observable (the folder can be deleted or its
+         * permission revoked outside the app), so the screen calls this whenever it is resumed.
+         */
+        fun refreshScheduledBackupDirectory() {
+            viewModelScope.launch {
+                val status = checkDirectory(scheduledBackupSettings)
+                if (status != scheduledBackupDirectoryStatus) {
+                    scheduledBackupDirectoryStatus = status
+                    publishScheduledBackupState()
+                }
+            }
         }
 
         fun onExportPlaylistClick() {
@@ -480,6 +531,10 @@ class BackupRestoreViewModel
         }
 
         fun onScheduledBackupEnabledChanged(enabled: Boolean) {
+            if (enabled && scheduledBackupDirectoryStatus != ScheduledBackupDirectoryStatus.OK) {
+                _scheduledBackupEvent.tryEmit(R.string.scheduled_backup_requires_location)
+                return
+            }
             updateScheduledBackup { updateScheduledBackup.setEnabled(enabled) }
         }
 
@@ -525,6 +580,7 @@ class BackupRestoreViewModel
                     try {
                         val settings = withContext(Dispatchers.IO) { update() }
                         scheduledBackupSettings = settings
+                        scheduledBackupDirectoryStatus = checkDirectory(settings)
                         publishScheduledBackupState(settings)
                         successMessageRes?.let { _scheduledBackupEvent.emit(it) }
                     } catch (cancellation: CancellationException) {
@@ -564,9 +620,24 @@ class BackupRestoreViewModel
                         directoryName = resolved.directoryName,
                         overwriteExisting = resolved.overwriteExisting,
                         showCustomDatePicker = showCustomDatePicker,
+                        directoryPath = resolved.directoryUri?.readableTreePath(resolved.directoryName),
+                        directoryStatus = scheduledBackupDirectoryStatus,
+                        lastSuccessLabel = scheduledBackupRunStatus.lastSuccessAtMillis?.let(::formatRunTime),
+                        lastFailureLabel = scheduledBackupRunStatus.lastFailureAtMillis?.let(::formatRunTime),
+                        lastFailureMessage = scheduledBackupRunStatus.lastFailureMessage,
                     ),
                 )
         }
+
+        private fun formatRunTime(epochMillis: Long): String =
+            java.time.Instant
+                .ofEpochMilli(epochMillis)
+                .atZone(java.time.ZoneId.systemDefault())
+                .format(
+                    java.time.format.DateTimeFormatter
+                        .ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT)
+                        .withLocale(Locale.getDefault()),
+                )
 
         fun restore(
             context: Context,

@@ -19,6 +19,23 @@ class ObserveScheduledBackupSettingsUseCase
         operator fun invoke(): Flow<ScheduledBackupSettings?> = repository.observeSettings()
     }
 
+class ObserveScheduledBackupRunStatusUseCase
+    @Inject
+    constructor(
+        private val repository: ScheduledBackupRepository,
+    ) {
+        operator fun invoke(): Flow<ScheduledBackupRunStatus> = repository.observeRunStatus()
+    }
+
+/** Checks whether the backup location can be written to. Performs I/O. */
+class CheckScheduledBackupDirectoryUseCase
+    @Inject
+    constructor(
+        private val repository: ScheduledBackupRepository,
+    ) {
+        operator fun invoke(uri: Uri?): ScheduledBackupDirectoryStatus = repository.directoryStatus(uri)
+    }
+
 class UpdateScheduledBackupUseCase
     @Inject
     constructor(

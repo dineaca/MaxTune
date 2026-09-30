@@ -7,10 +7,16 @@
 
 package moe.rukamori.archivetune.backup
 
+import android.app.NotificationChannel
+import android.app.NotificationManager
 import android.content.Context
+import android.content.pm.ServiceInfo
 import android.net.Uri
+import android.os.Build
 import android.provider.DocumentsContract
+import androidx.core.app.NotificationCompat
 import androidx.work.CoroutineWorker
+import androidx.work.ForegroundInfo
 import androidx.work.WorkerParameters
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
@@ -32,28 +38,93 @@ class ScheduledBackupWorker(
                 applicationContext,
                 ScheduledBackupWorkerEntryPoint::class.java,
             )
-        val settings = dependencies.repository().getSettings() ?: return Result.success()
+        val repository = dependencies.repository()
+        val settings = repository.getSettings() ?: return Result.success()
         if (!settings.enabled || settings.directoryUri == null) return Result.success()
+
+        // The periodic run and the catch-up run started on app launch can fire close together;
+        // one backup is enough.
+        val lastSuccess = repository.getLastSuccessfulRunAt()
+        if (lastSuccess != null && System.currentTimeMillis() - lastSuccess < DUPLICATE_RUN_WINDOW_MS) {
+            return Result.success()
+        }
+
+        when (repository.directoryStatus(settings.directoryUri)) {
+            ScheduledBackupDirectoryStatus.NO_PERMISSION,
+            ScheduledBackupDirectoryStatus.MISSING,
+            -> {
+                // Retrying cannot help: the user has to choose the location again. Recorded so the
+                // settings screen shows why no backup was made.
+                repository.recordFailedRun(
+                    System.currentTimeMillis(),
+                    applicationContext.getString(R.string.scheduled_backup_location_unavailable),
+                )
+                return Result.failure()
+            }
+
+            ScheduledBackupDirectoryStatus.NOT_SET,
+            ScheduledBackupDirectoryStatus.OK,
+            -> Unit
+        }
+
+        // A backup can take a while on a large library; as a foreground job it is neither killed by
+        // the OEM battery manager nor cut off by WorkManager's execution limit. Starting a
+        // foreground service from the background is not always allowed (Android 12+), in which case
+        // the backup still runs as a regular job.
+        runCatching { setForeground(getForegroundInfo()) }
+            .onFailure { failure -> if (failure is CancellationException) throw failure }
 
         // The next runs are scheduled by WorkManager itself (periodic work), so a failed run no
         // longer ends the schedule: it only skips this one.
         return try {
-            val destination = createDestination(settings)
-            dependencies.createBackupUseCase()(
-                uri = destination,
-                categories = BackupArchiveCategory.entries.toSet(),
-            )
-            dependencies.repository().recordSuccessfulRun(System.currentTimeMillis())
+            dependencies.backupOperationCoordinator().withLock {
+                val destination = createDestination(settings)
+                dependencies.createBackupUseCase()(
+                    uri = destination,
+                    categories = BackupArchiveCategory.entries.toSet(),
+                )
+            }
+            repository.recordSuccessfulRun(System.currentTimeMillis())
             Result.success()
         } catch (cancellation: CancellationException) {
             throw cancellation
-        } catch (security: SecurityException) {
-            reportException(security)
-            // Retry: storage may be temporarily unmounted or the system still bootstrapping.
-            if (runAttemptCount < MAX_RUN_ATTEMPTS) Result.retry() else Result.failure()
         } catch (exception: Exception) {
+            // SecurityException included: storage may be temporarily unmounted or the system still
+            // bootstrapping, so it is retried like any other failure.
             reportException(exception)
+            repository.recordFailedRun(
+                System.currentTimeMillis(),
+                exception.message?.takeIf(String::isNotBlank) ?: exception.javaClass.simpleName,
+            )
             if (runAttemptCount < MAX_RUN_ATTEMPTS) Result.retry() else Result.failure()
+        }
+    }
+
+    override suspend fun getForegroundInfo(): ForegroundInfo {
+        val manager = applicationContext.getSystemService(NotificationManager::class.java)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            manager.createNotificationChannel(
+                NotificationChannel(
+                    NOTIFICATION_CHANNEL_ID,
+                    applicationContext.getString(R.string.scheduled_backup),
+                    NotificationManager.IMPORTANCE_LOW,
+                ),
+            )
+        }
+        val notification =
+            NotificationCompat
+                .Builder(applicationContext, NOTIFICATION_CHANNEL_ID)
+                .setSmallIcon(R.drawable.backup)
+                .setContentTitle(applicationContext.getString(R.string.scheduled_backup))
+                .setContentText(applicationContext.getString(R.string.backup_in_progress))
+                .setOngoing(true)
+                .setSilent(true)
+                .setProgress(0, 0, true)
+                .build()
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            ForegroundInfo(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
+        } else {
+            ForegroundInfo(NOTIFICATION_ID, notification)
         }
     }
 
@@ -118,6 +189,9 @@ class ScheduledBackupWorker(
     companion object {
         private const val BACKUP_MIME_TYPE = "application/octet-stream"
         private const val MAX_RUN_ATTEMPTS = 5
+        private const val DUPLICATE_RUN_WINDOW_MS = 60L * 60L * 1000L
+        private const val NOTIFICATION_CHANNEL_ID = "scheduled_backup"
+        private const val NOTIFICATION_ID = 2109
         private val FILE_TIMESTAMP_FORMATTER = DateTimeFormatter.ofPattern("yyyyMMddHHmmss")
     }
 }
@@ -128,4 +202,6 @@ interface ScheduledBackupWorkerEntryPoint {
     fun repository(): ScheduledBackupRepository
 
     fun createBackupUseCase(): CreateBackupUseCase
+
+    fun backupOperationCoordinator(): BackupOperationCoordinator
 }

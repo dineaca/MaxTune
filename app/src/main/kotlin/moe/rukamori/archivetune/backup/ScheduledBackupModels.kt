@@ -24,3 +24,22 @@ data class ScheduledBackupSettings(
     val directoryName: String? = null,
     val overwriteExisting: Boolean = false,
 )
+
+/** Whether the chosen backup location can currently be written to. */
+enum class ScheduledBackupDirectoryStatus {
+    NOT_SET,
+    OK,
+
+    /** The persisted write permission is gone (app reinstalled, permission revoked). */
+    NO_PERMISSION,
+
+    /** The folder no longer exists or its storage is not mounted. */
+    MISSING,
+}
+
+/** Outcome of the automatic backups, so the settings can show whether they actually run. */
+data class ScheduledBackupRunStatus(
+    val lastSuccessAtMillis: Long? = null,
+    val lastFailureAtMillis: Long? = null,
+    val lastFailureMessage: String? = null,
+)

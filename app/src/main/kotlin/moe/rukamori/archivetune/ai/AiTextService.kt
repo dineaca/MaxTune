@@ -25,6 +25,8 @@ import java.util.concurrent.TimeUnit
 class AiServiceException(
     message: String,
     cause: Throwable? = null,
+    /** HTTP status of the rejected request, when the failure came from the provider. */
+    val status: Int? = null,
 ) : Exception(message, cause)
 
 object AiTextService {
@@ -202,8 +204,8 @@ object AiTextService {
             }
 
             AiProvider.CUSTOM -> {
-                completeOpenAiCompatible(
-                    endpoint = AiEndpointResolver.chatCompletionsUrl(config.customEndpoint),
+                completeCustom(
+                    endpoint = config.customEndpoint,
                     apiKey = config.apiKey,
                     model = model,
                     systemPrompt = systemPrompt,
@@ -250,11 +252,8 @@ object AiTextService {
             -> fetchOpenAiModels(modelsEndpointFor(config.provider), config.apiKey)
             AiProvider.GEMINI -> fetchGeminiModels(config.apiKey)
             AiProvider.ANTHROPIC -> fetchAnthropicModels(config.apiKey)
-            AiProvider.CUSTOM ->
-                fetchOpenAiModels(
-                    endpoint = AiEndpointResolver.modelsUrl(config.customEndpoint),
-                    apiKey = config.apiKey,
-                )
+            AiProvider.CUSTOM -> fetchCustomModels(config.customEndpoint, config.apiKey)
+
 
             AiProvider.NONE -> emptyList()
         }
@@ -401,6 +400,10 @@ object AiTextService {
         temperature: Double,
         maxTokens: Int,
         responseSchema: AiResponseSchema?,
+        endpoint: String = AnthropicEndpoint,
+        // Anthropic-compatible routers accept the key as a bearer token as well; api.anthropic.com
+        // only takes x-api-key, so the extra header is sent to custom endpoints alone.
+        bearerAuth: Boolean = false,
     ): String {
         suspend fun send(plan: AiRequestPlan): AiHttpResult {
             val body =
@@ -416,8 +419,9 @@ object AiTextService {
                         ),
                     ).toString()
             val response =
-                client.post(AnthropicEndpoint) {
+                client.post(endpoint) {
                     header("x-api-key", apiKey.trim())
+                    if (bearerAuth) header("Authorization", "Bearer ${apiKey.trim()}")
                     header("anthropic-version", AnthropicVersion)
                     header("Accept", ContentType.Application.Json.toString())
                     contentType(ContentType.Application.Json)
@@ -441,7 +445,8 @@ object AiTextService {
 
     private suspend fun fetchAnthropicModels(apiKey: String): List<AiModelOption> {
         val response =
-            client.get(AnthropicModelsEndpoint) {
+            // The listing is paginated with 20 entries by default, which cut newer models off.
+            client.get("$AnthropicModelsEndpoint?limit=1000") {
                 header("x-api-key", apiKey.trim())
                 header("anthropic-version", AnthropicVersion)
                 header("Accept", ContentType.Application.Json.toString())
@@ -510,14 +515,106 @@ object AiTextService {
             AiProvider.NONE -> throw AiServiceException("AI provider is disabled")
         }
 
+    /**
+     * A custom endpoint may be a router that publishes two catalogs: the OpenAI-compatible one at
+     * `/models`, and an Anthropic-compatible one (`/models?compat=anthropic`) that is the only place
+     * its Claude models are listed — Routera does exactly this. The second catalog is best effort:
+     * servers without it either ignore the parameter (duplicates collapse by id) or reject it.
+     */
+    private suspend fun fetchCustomModels(
+        endpoint: String,
+        apiKey: String,
+    ): List<AiModelOption> {
+        val openAiModels = fetchOpenAiModels(AiEndpointResolver.modelsUrl(endpoint), apiKey)
+        val openAiIds = openAiModels.mapTo(HashSet()) { it.id }
+        val anthropicModels =
+            try {
+                fetchOpenAiModels(
+                    endpoint = AiEndpointResolver.anthropicModelsUrl(endpoint),
+                    apiKey = apiKey,
+                    anthropicCompat = true,
+                )
+            } catch (cancellation: kotlinx.coroutines.CancellationException) {
+                throw cancellation
+            } catch (failure: Exception) {
+                Timber.tag(AiLogTag).d(failure, "Custom endpoint has no Anthropic-compatible catalog")
+                emptyList()
+            }
+        val anthropicOnly = anthropicModels.filterNot { it.id in openAiIds }
+        customAnthropicModels.addAll(anthropicOnly.map { it.id })
+        return (openAiModels + anthropicOnly).distinctBy { it.id }.sortedBy { it.id }
+    }
+
+    /**
+     * Ids a custom endpoint serves only through its Anthropic Messages route, learned from the
+     * Anthropic-compatible catalog or from a successful fallback, so later requests go there directly.
+     */
+    private val customAnthropicModels: MutableSet<String> =
+        java.util.concurrent.ConcurrentHashMap.newKeySet()
+
+    private suspend fun completeCustom(
+        endpoint: String,
+        apiKey: String,
+        model: String,
+        systemPrompt: String,
+        userPrompt: String,
+        temperature: Double,
+        maxTokens: Int,
+        responseSchema: AiResponseSchema?,
+    ): String {
+        suspend fun viaAnthropic(): String =
+            completeAnthropic(
+                apiKey = apiKey,
+                model = model,
+                systemPrompt = systemPrompt,
+                userPrompt = userPrompt,
+                temperature = temperature,
+                maxTokens = maxTokens,
+                responseSchema = responseSchema,
+                endpoint = AiEndpointResolver.anthropicMessagesUrl(endpoint),
+                bearerAuth = true,
+            )
+
+        if (model in customAnthropicModels) return viaAnthropic()
+        return try {
+            completeOpenAiCompatible(
+                endpoint = AiEndpointResolver.chatCompletionsUrl(endpoint),
+                apiKey = apiKey,
+                model = model,
+                systemPrompt = systemPrompt,
+                userPrompt = userPrompt,
+                temperature = temperature,
+                maxTokens = maxTokens,
+                responseSchema = responseSchema,
+            )
+        } catch (openAiFailure: AiServiceException) {
+            // Only a request-shaped rejection (e.g. unknown model) can be fixed by switching API
+            // format; authentication, quota and server errors are returned as they are.
+            if (openAiFailure.status?.let { it in parameterRejectionStatuses } != true) throw openAiFailure
+            try {
+                viaAnthropic().also { customAnthropicModels.add(model) }
+            } catch (cancellation: kotlinx.coroutines.CancellationException) {
+                throw cancellation
+            } catch (anthropicFailure: Exception) {
+                openAiFailure.addSuppressed(anthropicFailure)
+                throw openAiFailure
+            }
+        }
+    }
+
     private suspend fun fetchOpenAiModels(
         endpoint: String,
         apiKey: String,
+        anthropicCompat: Boolean = false,
     ): List<AiModelOption> {
         val response =
             client.get(endpoint) {
                 header("Authorization", "Bearer ${apiKey.trim()}")
                 header("Accept", ContentType.Application.Json.toString())
+                if (anthropicCompat) {
+                    header("x-api-key", apiKey.trim())
+                    header("anthropic-version", AnthropicVersion)
+                }
             }
         val raw = response.bodyAsText()
         if (response.status.value !in 200..299) throw apiException(response.status.value, raw)
@@ -536,7 +633,11 @@ object AiTextService {
                         .firstNotNullOfOrNull { key -> obj.optString(key).takeIf { it.isNotBlank() } }
                         ?: continue
                 if (!obj.supportsTextGeneration()) continue
-                val displayName = obj.optString("name").takeIf { it.isNotBlank() } ?: id
+                // Anthropic-style catalogs name the label "display_name".
+                val displayName =
+                    listOf("name", "display_name")
+                        .firstNotNullOfOrNull { key -> obj.optString(key).takeIf { it.isNotBlank() } }
+                        ?: id
                 add(
                     AiModelOption(
                         id = id,
@@ -598,10 +699,26 @@ object AiTextService {
     }
 
     private suspend fun fetchGeminiModels(apiKey: String): List<AiModelOption> {
-        val response = client.get("$GeminiBaseEndpoint/models?key=${apiKey.trim()}")
-        val raw = response.bodyAsText()
-        if (response.status.value !in 200..299) throw apiException(response.status.value, raw)
-        val models = JSONObject(raw).optJSONArray("models") ?: return emptyList()
+        // The listing is paginated (50 per page by default), so follow nextPageToken to the end.
+        val models = JSONArray()
+        var pageToken: String? = null
+        var pages = 0
+        do {
+            val url =
+                buildString {
+                    append("$GeminiBaseEndpoint/models?key=${apiKey.trim()}&pageSize=1000")
+                    pageToken?.let { append("&pageToken=").append(java.net.URLEncoder.encode(it, "UTF-8")) }
+                }
+            val response = client.get(url)
+            val raw = response.bodyAsText()
+            if (response.status.value !in 200..299) throw apiException(response.status.value, raw)
+            val page = JSONObject(raw)
+            page.optJSONArray("models")?.let { pageModels ->
+                for (index in 0 until pageModels.length()) models.put(pageModels.opt(index))
+            }
+            pageToken = page.optString("nextPageToken").takeIf { it.isNotBlank() }
+            pages++
+        } while (pageToken != null && pages < 20)
         return buildList {
             for (i in 0 until models.length()) {
                 val obj = models.optJSONObject(i) ?: continue
@@ -634,7 +751,7 @@ object AiTextService {
                 // Not truncated: the provider's own wording is the only actionable part of the
                 // failure, and it is what ends up in the error log file.
                 ?: raw.ifBlank { "HTTP $status" }
-        return AiServiceException("AI API failed ($status): $message")
+        return AiServiceException("AI API failed ($status): $message", status = status)
     }
 
     /**

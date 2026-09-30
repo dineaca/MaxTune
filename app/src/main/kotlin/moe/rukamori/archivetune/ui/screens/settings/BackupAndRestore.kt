@@ -83,6 +83,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.google.common.collect.ImmutableList
@@ -90,6 +92,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
 import moe.rukamori.archivetune.R
+import moe.rukamori.archivetune.backup.ScheduledBackupDirectoryStatus
 import moe.rukamori.archivetune.backup.ScheduledBackupFrequency
 import moe.rukamori.archivetune.constants.ImportSourcePriorityKey
 import moe.rukamori.archivetune.db.entities.Song
@@ -161,6 +164,11 @@ fun BackupAndRestore(
         viewModel.backupEvent.collect { message ->
             snackbarHostState.showSnackbar(message)
         }
+    }
+
+    // The backup location can lose its permission or disappear while the screen is in background.
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        viewModel.refreshScheduledBackupDirectory()
     }
 
     LaunchedEffect(Unit) {
@@ -296,13 +304,20 @@ fun BackupAndRestore(
                     }
                 }
 
-            ScheduledBackupSection(
+            val scheduledBackupControlsEnabled = scheduledBackupState !is ScheduledBackupScreenState.Loading
+
+            BackupGeneralSection(
                 data = scheduledBackupData,
-                enabled = scheduledBackupState !is ScheduledBackupScreenState.Loading,
-                onEnabledChanged = viewModel::onScheduledBackupEnabledChanged,
-                onFrequencySelected = viewModel::onScheduledBackupFrequencySelected,
+                enabled = scheduledBackupControlsEnabled,
                 onDirectoryClick = { backupDirectoryLauncher.launch(null) },
                 onOverwriteChanged = viewModel::onScheduledBackupOverwriteChanged,
+            )
+
+            ScheduledBackupSection(
+                data = scheduledBackupData,
+                enabled = scheduledBackupControlsEnabled,
+                onEnabledChanged = viewModel::onScheduledBackupEnabledChanged,
+                onFrequencySelected = viewModel::onScheduledBackupFrequencySelected,
             )
 
             GoogleDriveBackupSection(
@@ -324,16 +339,39 @@ fun BackupAndRestore(
                 },
             )
 
-            PreferenceGroup(title = stringResource(R.string.internal_service)) {
+            PreferenceGroup(title = stringResource(R.string.action_backup)) {
                 item {
                     PreferenceEntry(
-                        title = { Text(stringResource(R.string.action_backup)) },
+                        title = { Text(stringResource(R.string.backup_now)) },
                         description = stringResource(R.string.backup_create_backup_desc),
                         icon = { Icon(painterResource(R.drawable.backup), null) },
                         onClick = { showBackupOptionsDialog = true },
                     )
                 }
 
+                item {
+                    val exportState = exportPlaylistState
+                    PreferenceEntry(
+                        title = { Text(stringResource(R.string.export_playlist_csv)) },
+                        description =
+                            stringResource(
+                                when (exportState) {
+                                    ExportPlaylistScreenState.Loading -> R.string.export_playlist_loading
+                                    ExportPlaylistScreenState.Empty -> R.string.export_playlist_empty
+                                    is ExportPlaylistScreenState.Error -> exportState.messageRes
+                                    is ExportPlaylistScreenState.Success -> R.string.export_playlist_csv_description
+                                },
+                            ),
+                        icon = { Icon(painterResource(R.drawable.download), null) },
+                        onClick = viewModel::onExportPlaylistClick,
+                        isEnabled =
+                            exportState !is ExportPlaylistScreenState.Loading &&
+                                (exportState as? ExportPlaylistScreenState.Success)?.isExporting != true,
+                    )
+                }
+            }
+
+            PreferenceGroup(title = stringResource(R.string.action_restore)) {
                 item {
                     PreferenceEntry(
                         title = { Text(stringResource(R.string.action_restore)) },
@@ -387,27 +425,6 @@ fun BackupAndRestore(
                         description = stringResource(R.string.import_csv_format),
                         icon = { Icon(painterResource(R.drawable.playlist_add), null) },
                         onClick = { importPlaylistFromCsv.launch(CSV_MIME_TYPES) },
-                    )
-                }
-
-                item {
-                    val exportState = exportPlaylistState
-                    PreferenceEntry(
-                        title = { Text(stringResource(R.string.export_playlist_csv)) },
-                        description =
-                            stringResource(
-                                when (exportState) {
-                                    ExportPlaylistScreenState.Loading -> R.string.export_playlist_loading
-                                    ExportPlaylistScreenState.Empty -> R.string.export_playlist_empty
-                                    is ExportPlaylistScreenState.Error -> exportState.messageRes
-                                    is ExportPlaylistScreenState.Success -> R.string.export_playlist_csv_description
-                                },
-                            ),
-                        icon = { Icon(painterResource(R.drawable.download), null) },
-                        onClick = viewModel::onExportPlaylistClick,
-                        isEnabled =
-                            exportState !is ExportPlaylistScreenState.Loading &&
-                                (exportState as? ExportPlaylistScreenState.Success)?.isExporting != true,
                     )
                 }
             }
@@ -632,31 +649,102 @@ private fun ExportPlaylistItem(
     }
 }
 
+/** Backup location and overwrite behaviour, shared by the scheduled backups. */
+@Composable
+private fun BackupGeneralSection(
+    data: ScheduledBackupUiData,
+    enabled: Boolean,
+    onDirectoryClick: () -> Unit,
+    onOverwriteChanged: (Boolean) -> Unit,
+) {
+    PreferenceGroup(title = stringResource(R.string.general)) {
+        item {
+            val locationLabel = data.directoryPath ?: data.directoryName.orEmpty()
+            val hasLocationError =
+                data.directoryStatus == ScheduledBackupDirectoryStatus.NO_PERMISSION ||
+                    data.directoryStatus == ScheduledBackupDirectoryStatus.MISSING
+            PreferenceEntry(
+                title = { Text(stringResource(R.string.scheduled_backup_directory)) },
+                description =
+                    when (data.directoryStatus) {
+                        ScheduledBackupDirectoryStatus.NOT_SET ->
+                            stringResource(R.string.scheduled_backup_directory_description)
+
+                        ScheduledBackupDirectoryStatus.OK -> locationLabel
+
+                        ScheduledBackupDirectoryStatus.NO_PERMISSION ->
+                            stringResource(R.string.scheduled_backup_location_no_permission, locationLabel)
+
+                        ScheduledBackupDirectoryStatus.MISSING ->
+                            stringResource(R.string.scheduled_backup_location_missing, locationLabel)
+                    },
+                icon = {
+                    if (hasLocationError) {
+                        Icon(
+                            painter = painterResource(R.drawable.error),
+                            contentDescription = stringResource(R.string.scheduled_backup_location_error),
+                            tint = MaterialTheme.colorScheme.error,
+                        )
+                    } else {
+                        Icon(painterResource(R.drawable.snippet_folder), contentDescription = null)
+                    }
+                },
+                onClick = onDirectoryClick,
+                isEnabled = enabled,
+            )
+        }
+
+        item {
+            SwitchPreference(
+                title = { Text(stringResource(R.string.scheduled_backup_overwrite)) },
+                description = stringResource(R.string.scheduled_backup_overwrite_description),
+                icon = { Icon(painterResource(R.drawable.backup), contentDescription = null) },
+                checked = data.overwriteExisting,
+                onCheckedChange = onOverwriteChanged,
+                // Configurable at any time, also before a folder is chosen; it applies to the next
+                // scheduled backup.
+                isEnabled = enabled,
+            )
+        }
+    }
+}
+
 @Composable
 private fun ScheduledBackupSection(
     data: ScheduledBackupUiData,
     enabled: Boolean,
     onEnabledChanged: (Boolean) -> Unit,
     onFrequencySelected: (ScheduledBackupFrequency) -> Unit,
-    onDirectoryClick: () -> Unit,
-    onOverwriteChanged: (Boolean) -> Unit,
 ) {
     PreferenceGroup(title = stringResource(R.string.scheduled_backup)) {
         item {
             SwitchPreference(
                 title = { Text(stringResource(R.string.scheduled_backup_enabled)) },
                 description =
-                    stringResource(
-                        if (data.enabled) {
-                            R.string.scheduled_backup_enabled_description
-                        } else {
-                            R.string.scheduled_backup_disabled_description
-                        },
-                    ),
+                    when {
+                        // Why no backup was made is the most useful thing to show here.
+                        data.enabled && data.lastFailureLabel != null && data.lastFailureMessage != null ->
+                            stringResource(
+                                R.string.scheduled_backup_last_failure,
+                                data.lastFailureLabel,
+                                data.lastFailureMessage,
+                            )
+
+                        !data.enabled && !data.canEnable ->
+                            stringResource(R.string.scheduled_backup_requires_location)
+
+                        data.enabled && data.lastSuccessLabel != null ->
+                            stringResource(R.string.scheduled_backup_last_success, data.lastSuccessLabel)
+
+                        data.enabled -> stringResource(R.string.scheduled_backup_enabled_description)
+
+                        else -> stringResource(R.string.scheduled_backup_disabled_description)
+                    },
                 icon = { Icon(painterResource(R.drawable.repeat_on), contentDescription = null) },
                 checked = data.enabled,
                 onCheckedChange = onEnabledChanged,
-                isEnabled = enabled,
+                // Turning it on needs a writable location; turning it off is always possible.
+                isEnabled = enabled && (data.enabled || data.canEnable),
             )
         }
 
@@ -673,31 +761,6 @@ private fun ScheduledBackupSection(
                 selectedValue = data.frequency,
                 valueText = { frequency -> stringResource(frequency.labelRes) },
                 onValueSelected = onFrequencySelected,
-                isEnabled = enabled,
-            )
-        }
-
-        item {
-            PreferenceEntry(
-                title = { Text(stringResource(R.string.scheduled_backup_directory)) },
-                description =
-                    data.directoryName
-                        ?: stringResource(R.string.scheduled_backup_directory_description),
-                icon = { Icon(painterResource(R.drawable.snippet_folder), contentDescription = null) },
-                onClick = onDirectoryClick,
-                isEnabled = enabled,
-            )
-        }
-
-        item {
-            SwitchPreference(
-                title = { Text(stringResource(R.string.scheduled_backup_overwrite)) },
-                description = stringResource(R.string.scheduled_backup_overwrite_description),
-                icon = { Icon(painterResource(R.drawable.backup), contentDescription = null) },
-                checked = data.overwriteExisting,
-                onCheckedChange = onOverwriteChanged,
-                // Configurable at any time, also before a folder is chosen; it applies to the next
-                // scheduled backup.
                 isEnabled = enabled,
             )
         }

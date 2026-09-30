@@ -161,7 +161,7 @@ fun DebugSettings(navController: NavController) {
                     ).verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            PreferenceGroup(title = stringResource(R.string.experimental_features)) {
+            PreferenceGroup(title = stringResource(R.string.general)) {
                 item {
                     PreferenceEntry(
                         title = { Text(stringResource(R.string.error_log_settings)) },

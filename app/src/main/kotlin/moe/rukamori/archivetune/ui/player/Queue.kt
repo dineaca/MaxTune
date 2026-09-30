@@ -111,7 +111,6 @@ import moe.rukamori.archivetune.db.entities.PlaylistSongMap
 import moe.rukamori.archivetune.extensions.metadata
 import moe.rukamori.archivetune.extensions.move
 import moe.rukamori.archivetune.extensions.togglePlayPause
-import moe.rukamori.archivetune.extensions.toggleRepeatMode
 import moe.rukamori.archivetune.models.MediaMetadata
 import moe.rukamori.archivetune.ui.component.BottomSheet
 import moe.rukamori.archivetune.ui.component.BottomSheetState
@@ -438,7 +437,7 @@ fun Queue(
                             }
                         },
                         onShowLyrics = onShowLyrics,
-                        onRepeatModeClick = { playerConnection.player.toggleRepeatMode() },
+                        onRepeatModeClick = { playerConnection.cycleRepeatMode() },
                         onMenuClick = {
                             menuState.show {
                                 PlayerMenu(
@@ -607,7 +606,7 @@ fun Queue(
                         onShuffleClick = {
                             playerConnection.player.shuffleModeEnabled = !shuffleModeEnabled
                         },
-                        onRepeatModeClick = { playerConnection.player.toggleRepeatMode() },
+                        onRepeatModeClick = { playerConnection.cycleRepeatMode() },
                         onMenuClick = {
                             menuState.show {
                                 PlayerMenu(
@@ -899,7 +898,7 @@ fun Queue(
                             playerConnection.service.onInfiniteQueueDisabled()
                         }
                     },
-                    onRepeatClick = { playerConnection.player.toggleRepeatMode() },
+                    onRepeatClick = { playerConnection.cycleRepeatMode() },
                     onShuffleClick = {
                         coroutineScope.launch(Dispatchers.Main) {
                             playerConnection.player.shuffleModeEnabled = !playerConnection.player.shuffleModeEnabled

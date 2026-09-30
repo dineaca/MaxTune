@@ -28,6 +28,7 @@ import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.constants.AutoPlaybackButton
 import moe.rukamori.archivetune.constants.AutoPlaybackButtonsHiddenKey
 import moe.rukamori.archivetune.constants.AutoPlaybackButtonsOrderKey
+import moe.rukamori.archivetune.constants.MaxMediaPlaybackButtons
 import moe.rukamori.archivetune.constants.PlayerPlaybackButtonsHiddenKey
 import moe.rukamori.archivetune.constants.PlayerPlaybackButtonsOrderKey
 import moe.rukamori.archivetune.constants.deserializePlaybackButtonsOrder
@@ -112,8 +113,7 @@ fun MediaPlaybackButtonsSettings(navController: NavController) {
             titleResFor = ::autoPlaybackButtonTitleRes,
             iconResFor = ::autoPlaybackButtonIconRes,
             deserializeOrder = ::deserializePlaybackButtonsOrder,
-            // No cap on the activated set: every enabled button is published to the media session.
-            // How many the system notification shows at once depends on the Android version / OEM.
+            maxVisible = MaxMediaPlaybackButtons,
         )
     }
 }

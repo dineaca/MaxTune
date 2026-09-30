@@ -188,7 +188,6 @@ fun DownloadLibraryScreen(
         onDismissRemoveConfirmation = viewModel::dismissRemoveConfirmation,
         onPauseRestoredQueue = viewModel::pauseRestoredQueue,
         onResumeRestoredQueue = viewModel::resumeRestoredQueue,
-        onSkipRestoredQueue = viewModel::skipRestoredQueue,
         sortChain = sortChain,
         onSortChainChange = onSortChainChange,
         onToggleEntrySelection = viewModel::toggleSelection,
@@ -223,7 +222,6 @@ private fun DownloadLibraryScreenContent(
     onDismissRemoveConfirmation: () -> Unit,
     onPauseRestoredQueue: () -> Unit,
     onResumeRestoredQueue: () -> Unit,
-    onSkipRestoredQueue: () -> Unit,
     sortChain: List<StoredSongSortKey>,
     onSortChainChange: (List<StoredSongSortKey>) -> Unit,
     onToggleEntrySelection: (DownloadEntryUiModel) -> Unit,
@@ -448,7 +446,6 @@ private fun DownloadLibraryScreenContent(
                     onRequestRemoveSection = onRequestRemoveSection,
                     onPauseRestoredQueue = onPauseRestoredQueue,
                     onResumeRestoredQueue = onResumeRestoredQueue,
-                    onSkipRestoredQueue = onSkipRestoredQueue,
                 )
             }
 
@@ -475,7 +472,6 @@ private fun DownloadLibraryScreenContent(
                     onRequestRemoveSection = onRequestRemoveSection,
                     onPauseRestoredQueue = onPauseRestoredQueue,
                     onResumeRestoredQueue = onResumeRestoredQueue,
-                    onSkipRestoredQueue = onSkipRestoredQueue,
                 )
             }
         }
@@ -567,7 +563,6 @@ private fun DownloadPager(
     onRequestRemoveSection: (DownloadSectionUiModel) -> Unit,
     onPauseRestoredQueue: () -> Unit,
     onResumeRestoredQueue: () -> Unit,
-    onSkipRestoredQueue: () -> Unit,
 ) {
     HorizontalPager(
         state = pagerState,
@@ -599,7 +594,6 @@ private fun DownloadPager(
             onRequestRemoveSection = onRequestRemoveSection,
             onPauseRestoredQueue = onPauseRestoredQueue,
             onResumeRestoredQueue = onResumeRestoredQueue,
-            onSkipRestoredQueue = onSkipRestoredQueue,
         )
     }
 }
@@ -626,7 +620,6 @@ private fun DownloadSections(
     onRequestRemoveSection: (DownloadSectionUiModel) -> Unit,
     onPauseRestoredQueue: () -> Unit,
     onResumeRestoredQueue: () -> Unit,
-    onSkipRestoredQueue: () -> Unit,
 ) {
     var expandedItemIds by remember { mutableStateOf(emptySet<String>()) }
     val haptic = LocalHapticFeedback.current
@@ -689,7 +682,6 @@ private fun DownloadSections(
                     queue = restoredQueue,
                     onPause = onPauseRestoredQueue,
                     onResume = onResumeRestoredQueue,
-                    onSkip = onSkipRestoredQueue,
                     modifier = Modifier.fillMaxWidth().widthIn(max = 840.dp).animateItem(),
                 )
             }
@@ -792,7 +784,6 @@ private fun RestoredDownloadQueueCard(
     queue: RestoredDownloadQueueUiModel,
     onPause: () -> Unit,
     onResume: () -> Unit,
-    onSkip: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val downloading = queue.mode == RestoredQueueMode.RESUMED
@@ -890,21 +881,6 @@ private fun RestoredDownloadQueueCard(
             horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            // Skipping is offered until the queue is skipped; after that only resuming is left.
-            if (queue.mode != RestoredQueueMode.SKIPPED) {
-                TextButton(onClick = onSkip) {
-                    Icon(
-                        painter = painterResource(R.drawable.block),
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp),
-                    )
-                    Spacer(Modifier.size(8.dp))
-                    Text(
-                        text = stringResource(R.string.restored_downloads_skip_action),
-                        maxLines = 1,
-                    )
-                }
-            }
             FilledTonalButton(onClick = if (downloading) onPause else onResume) {
                 Icon(
                     painter = painterResource(if (downloading) R.drawable.pause else R.drawable.play),

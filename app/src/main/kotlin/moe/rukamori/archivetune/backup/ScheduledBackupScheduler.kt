@@ -189,7 +189,11 @@ class ScheduledBackupScheduler
             private const val MINIMUM_DELAY_MS = 1_000L
             private const val BACKOFF_MINUTES = 15L
 
-            /** Extra time after a missed period before a backup is run on app start. */
-            private val OVERDUE_GRACE: Duration = Duration.ofHours(6)
+            /**
+             * Extra time after a missed period before a backup is run on app start. Kept short: OEM
+             * battery managers often drop the periodic run, and a 6 hour grace meant a daily backup
+             * that was skipped overnight was not caught up when the app was opened in the morning.
+             */
+            private val OVERDUE_GRACE: Duration = Duration.ofHours(1)
         }
     }

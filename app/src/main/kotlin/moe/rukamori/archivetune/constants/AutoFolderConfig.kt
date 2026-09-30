@@ -408,18 +408,22 @@ fun List<HomeSnapshotSection>.autoHomeSections(): Sequence<HomeSnapshotSection> 
  * Applies to built-in shelves as well as remote ones: "Your YouTube playlists" is built-in but only
  * has content while signed in, and Android Auto offering a shelf the phone does not show is the
  * mismatch this exists to prevent. An empty [keys] means the feed has not reported yet — filtering
- * then would empty the car's Home folder, so the stored tree is passed through untouched.
+ * then would empty the car's Home folder, so the stored tree is passed through untouched apart from
+ * the shelves in [RemovedHomeShelfKeys], which are never shown.
  */
 fun List<AutoCustomFolder>.withCurrentHomeSections(
     keys: List<String>,
     rootKeys: List<String> = autoHomeRootKeys(keys),
 ): List<AutoCustomFolder> {
-    if (keys.isEmpty()) return this
+    if (keys.isEmpty()) return withoutRemovedHomeShelves()
     // "Top mixes for you" is an always-available Home shelf backed by the AI mix generator rather
     // than the InnerTube home feed, so it never appears in [keys]. Keep it addressable in the car and
     // exempt from the feed-parity filter that would otherwise drop it.
-    val effectiveRootKeys = (listOf(HomeSectionKeys.LIBRARY_TOP_MIXES) + rootKeys).distinct()
-    val availableKeys = (keys + effectiveRootKeys).toHashSet()
+    val effectiveRootKeys =
+        (listOf(HomeSectionKeys.LIBRARY_TOP_MIXES) + rootKeys)
+            .filterNot { it in RemovedHomeShelfKeys }
+            .distinct()
+    val availableKeys = (keys.filterNot { it in RemovedHomeShelfKeys } + effectiveRootKeys).toHashSet()
     fun AutoFolderChild.Item.isAbsent(): Boolean = isHomeShelfKey(key) && key !in availableKeys
     return withAvailableHomeSections(effectiveRootKeys).map { folder ->
         folder.copy(
@@ -435,3 +439,24 @@ fun List<AutoCustomFolder>.withCurrentHomeSections(
         )
     }
 }
+
+/**
+ * Home shelves that are no longer offered on Home or in Android Auto. "Your YouTube playlists" was
+ * removed; configurations saved before that may still name it, so it is filtered out on read.
+ */
+private val RemovedHomeShelfKeys = setOf(HomeSectionKeys.ACCOUNT_PLAYLISTS)
+
+private fun List<AutoCustomFolder>.withoutRemovedHomeShelves(): List<AutoCustomFolder> =
+    map { folder ->
+        folder.copy(
+            children =
+                folder.children.mapNotNull { child ->
+                    when (child) {
+                        is AutoFolderChild.Item -> child.takeUnless { it.key in RemovedHomeShelfKeys }
+
+                        is AutoFolderChild.SubFolder ->
+                            child.copy(items = child.items.filterNot { it.key in RemovedHomeShelfKeys })
+                    }
+                },
+        )
+    }

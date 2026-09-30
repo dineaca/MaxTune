@@ -51,6 +51,12 @@ data class PlaylistEntity(
         const val LIKED_PLAYLIST_ID = "LP_LIKED"
         const val LIKED_MORE_PLAYLIST_ID = "LP_LIKED_MORE"
         const val DOWNLOADED_PLAYLIST_ID = "LP_DOWNLOADED"
+
+        // Virtual playlists over the cache and the device's own files. Like the ids above they
+        // contain '_', which generatePlaylistId() never produces, so they cannot clash with a real
+        // playlist.
+        const val CACHED_PLAYLIST_ID = "LP_CACHED"
+        const val LOCAL_FILES_PLAYLIST_ID = "LP_LOCAL_FILES"
         private const val LOCAL_CUSTOM_COVER_PREFIX = "content://"
         private const val REMOTE_CUSTOM_COVER_MARKER = "studio_square_thumbnail"
 

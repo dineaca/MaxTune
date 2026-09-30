@@ -152,7 +152,8 @@ import moe.rukamori.archivetune.constants.SliderStyle
 import moe.rukamori.archivetune.db.entities.FormatEntity
 import moe.rukamori.archivetune.db.entities.codecLabel
 import moe.rukamori.archivetune.extensions.togglePlayPause
-import moe.rukamori.archivetune.extensions.toggleRepeatMode
+import moe.rukamori.archivetune.extensions.repeatModeIconRes
+import moe.rukamori.archivetune.extensions.repeatModeLabelRes
 import moe.rukamori.archivetune.models.MediaMetadata
 import moe.rukamori.archivetune.playback.PlayerConnection
 import moe.rukamori.archivetune.ui.component.BottomSheetPageState
@@ -1170,18 +1171,14 @@ fun PlayerPlaybackControls(
                                             android.view.HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING,
                                         )
                                     }
-                                    playerConnection.player.toggleRepeatMode()
+                                    playerConnection.cycleRepeatMode()
                                 },
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
                             painter =
                                 painterResource(
-                                    when (repeatMode) {
-                                        Player.REPEAT_MODE_ALL -> R.drawable.repeat_on
-                                        Player.REPEAT_MODE_ONE -> R.drawable.repeat_one
-                                        else -> R.drawable.repeat
-                                    },
+                                    repeatModeIconRes(repeatMode, R.drawable.repeat_one),
                                 ),
                             contentDescription = null,
                             tint =
@@ -1377,7 +1374,7 @@ fun PlayerPlaybackControls(
                                         android.view.HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING,
                                     )
                                 }
-                                playerConnection.player.toggleRepeatMode()
+                                playerConnection.cycleRepeatMode()
                             },
                             shape = RoundedCornerShape(smallRadius),
                             color =
@@ -1393,11 +1390,7 @@ fun PlayerPlaybackControls(
                                 Icon(
                                     painter =
                                         painterResource(
-                                            when (repeatMode) {
-                                                Player.REPEAT_MODE_ALL -> R.drawable.repeat_on
-                                                Player.REPEAT_MODE_ONE -> R.drawable.repeat_one
-                                                else -> R.drawable.repeat
-                                            },
+                                            repeatModeIconRes(repeatMode, R.drawable.repeat_one),
                                         ),
                                     contentDescription = null,
                                     tint =
@@ -1424,11 +1417,7 @@ fun PlayerPlaybackControls(
                 Box(modifier = Modifier.weight(1f)) {
                     ResizableIconButton(
                         icon =
-                            when (repeatMode) {
-                                Player.REPEAT_MODE_ALL -> R.drawable.repeat_on
-                                Player.REPEAT_MODE_ONE -> R.drawable.repeat_one
-                                else -> R.drawable.repeat
-                            },
+                            repeatModeIconRes(repeatMode, R.drawable.repeat_one),
                         color = textBackgroundColor,
                         modifier =
                             Modifier
@@ -1443,7 +1432,7 @@ fun PlayerPlaybackControls(
                                     android.view.HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING,
                                 )
                             }
-                            playerConnection.player.toggleRepeatMode()
+                            playerConnection.cycleRepeatMode()
                         },
                     )
                 }
@@ -1741,7 +1730,7 @@ fun PlayerPlaybackControls(
                                     android.view.HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING,
                                 )
                             }
-                            playerConnection.player.toggleRepeatMode()
+                            playerConnection.cycleRepeatMode()
                         },
                         shape = RoundedCornerShape(50),
                         color =
@@ -1759,11 +1748,7 @@ fun PlayerPlaybackControls(
                             Icon(
                                 painter =
                                     painterResource(
-                                        when (repeatMode) {
-                                            Player.REPEAT_MODE_ALL -> R.drawable.repeat_on
-                                            Player.REPEAT_MODE_ONE -> R.drawable.repeat_one
-                                            else -> R.drawable.repeat
-                                        },
+                                        repeatModeIconRes(repeatMode, R.drawable.repeat_one),
                                     ),
                                 contentDescription = null,
                                 tint =
@@ -3102,13 +3087,7 @@ fun V9PlayerContent(
         playerConnection.player.shuffleModeEnabled = !shuffleModeEnabled
     }
     val onRepeatClick = {
-        playerConnection.player.repeatMode =
-            when (repeatMode) {
-                Player.REPEAT_MODE_OFF -> Player.REPEAT_MODE_ALL
-                Player.REPEAT_MODE_ALL -> Player.REPEAT_MODE_ONE
-                Player.REPEAT_MODE_ONE -> Player.REPEAT_MODE_OFF
-                else -> Player.REPEAT_MODE_OFF
-            }
+        playerConnection.cycleRepeatMode()
     }
     val onMenuClick = {
         menuState.show {
@@ -3848,16 +3827,8 @@ private fun V9BottomToggleRow(
             )
 
             val repeatActive = repeatMode != Player.REPEAT_MODE_OFF
-            val repeatIcon = when (repeatMode) {
-                Player.REPEAT_MODE_ONE -> R.drawable.repeat_one
-                Player.REPEAT_MODE_ALL -> R.drawable.repeat_on
-                else -> R.drawable.repeat
-            }
-            val repeatContentDesc = when (repeatMode) {
-                Player.REPEAT_MODE_ONE -> stringResource(R.string.repeat_mode_one)
-                Player.REPEAT_MODE_ALL -> stringResource(R.string.repeat_mode_all)
-                else -> stringResource(R.string.repeat_mode_off)
-            }
+            val repeatIcon = repeatModeIconRes(repeatMode, R.drawable.repeat_one)
+            val repeatContentDesc = stringResource(repeatModeLabelRes(repeatMode))
             ToggleSegmentButton(
                 modifier = commonModifier,
                 active = repeatActive,

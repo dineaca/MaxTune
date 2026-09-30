@@ -72,6 +72,9 @@ val AutoShowPlayAllItemKey = booleanPreferencesKey("autoShowPlayAllItem")
 val PlayerPlaybackButtonsOrderKey = stringPreferencesKey("playerPlaybackButtonsOrder")
 val PlayerPlaybackButtonsHiddenKey = stringSetPreferencesKey("playerPlaybackButtonsHidden")
 
+/** At most this many media (and lock screen) notification buttons can be active at once. */
+const val MaxMediaPlaybackButtons = 2
+
 /**
  * Playback-buttons order with a like-first guarantee: orders persisted before the like button
  * became configurable do not mention LIKE, and it must surface as the first entry rather than be

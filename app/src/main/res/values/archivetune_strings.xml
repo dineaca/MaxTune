@@ -676,6 +676,8 @@
     <string name="spotify_available_count">%1$d playlists available</string>
     <string name="spotify_connected_as">Connected as %1$s</string>
     <string name="spotify_not_connected">Spotify is not connected</string>
+    <string name="spotify_status_not_connected">Not connected</string>
+    <string name="spotify_status_connected">Connected</string>
     <string name="spotify_login_title">Spotify login</string>
     <string name="spotify_loading_library">Loading Spotify library</string>
     <string name="spotify_no_sources">No Spotify playlists found</string>
@@ -872,6 +874,7 @@
     <string name="restored_downloads_resume_action">Resume</string>
     <string name="restored_downloads_pause_action">Pause</string>
     <string name="restored_downloads_skip_action">Skip</string>
+    <string name="restored_downloads_skipped_toast">You can resume later the downloading of the songs from the \'Settings > Storage -> Manage downloads\'.</string>
     <plurals name="restored_downloads_skipped">
         <item quantity="one">Skipped — 1 song not downloaded</item>
         <item quantity="other">Skipped — %d songs not downloaded</item>

@@ -64,17 +64,25 @@ class RefreshLibraryTopMixesUseCase
         private val repository: LibraryTopMixRepository,
         private val aiSettingsRepository: AiIntegrationSettingsRepository,
     ) {
-        suspend operator fun invoke(): RefreshLibraryTopMixesResult {
+        /**
+         * @param onProgress reports each stage as it starts (with counts for the long-running
+         *   ones), so the UI can show what the refresh is doing instead of an endless spinner.
+         */
+        suspend operator fun invoke(
+            onProgress: (TopMixRefreshProgress) -> Unit = {},
+        ): RefreshLibraryTopMixesResult {
             val config = readAiConfig()
             if (!config.canCallApi || isAiValidationFailed()) {
                 return RefreshLibraryTopMixesResult.Failure(TopMixGenerationFailure.AI_NOT_CONFIGURED)
             }
 
+            onProgress(TopMixRefreshProgress(TopMixRefreshStep.READING_HISTORY))
+            val recentSongs = repository.recentSongsForTopMixes(TopMixCandidateLimit)
             val candidates =
-                repository
-                    .recentSongsForTopMixes(TopMixCandidateLimit)
-                    .validateWithYtm()
-                    .take(TopMixPromptCandidateLimit)
+                recentSongs
+                    .validateWithYtm { verified, total ->
+                        onProgress(TopMixRefreshProgress(TopMixRefreshStep.VERIFYING_SONGS, verified, total))
+                    }.take(TopMixPromptCandidateLimit)
             if (candidates.isEmpty()) {
                 return RefreshLibraryTopMixesResult.Failure(TopMixGenerationFailure.NO_RECENT_HISTORY)
             }
@@ -84,11 +92,13 @@ class RefreshLibraryTopMixesUseCase
                 // user enabled auto-switch; otherwise it behaves exactly like a single direct call.
                 val mixes =
                     aiSettingsRepository.withProviderFallback { fallbackConfig ->
-                        requestAiMixes(config = fallbackConfig, candidates = candidates)
+                        onProgress(TopMixRefreshProgress(TopMixRefreshStep.GENERATING))
+                        requestAiMixes(config = fallbackConfig, candidates = candidates, onProgress = onProgress)
                     }
                 if (mixes.isEmpty()) {
                     RefreshLibraryTopMixesResult.Failure(TopMixGenerationFailure.NO_VALID_MIXES)
                 } else {
+                    onProgress(TopMixRefreshProgress(TopMixRefreshStep.SAVING))
                     repository.replaceTopMixes(mixes)
                     RefreshLibraryTopMixesResult.Success
                 }
@@ -153,6 +163,7 @@ class RefreshLibraryTopMixesUseCase
         private suspend fun requestAiMixes(
             config: AiServiceConfig,
             candidates: List<ValidatedTopMixSong>,
+            onProgress: (TopMixRefreshProgress) -> Unit,
         ): List<GeneratedLibraryTopMix> {
             val songsPerMix = effectiveSongsPerMix(config)
             val tokenLimit = effectiveTokenLimit(config)
@@ -208,6 +219,7 @@ class RefreshLibraryTopMixesUseCase
                 response = response,
                 candidateById = candidateById,
                 songsPerMix = songsPerMix,
+                onProgress = onProgress,
             )
         }
 
@@ -215,6 +227,7 @@ class RefreshLibraryTopMixesUseCase
             response: String,
             candidateById: Map<String, ValidatedTopMixSong>,
             songsPerMix: Int = TopMixSongsPerMixDefault,
+            onProgress: (TopMixRefreshProgress) -> Unit = {},
         ): List<GeneratedLibraryTopMix> {
             val json = JSONObject(response.substringAfter('{').substringBeforeLast('}').let { "{$it}" })
             val mixes = json.optJSONArray("mixes") ?: JSONArray()
@@ -235,30 +248,25 @@ class RefreshLibraryTopMixesUseCase
                     }
                 }.distinct()
 
+            val resolvedCount = java.util.concurrent.atomic.AtomicInteger(0)
+            if (recQueries.isNotEmpty()) {
+                onProgress(TopMixRefreshProgress(TopMixRefreshStep.MATCHING_RECOMMENDATIONS, 0, recQueries.size))
+            }
             val resolvedRecommendations =
                 kotlinx.coroutines.coroutineScope {
                     recQueries
                         .map { (title, artist) ->
                             async(kotlinx.coroutines.Dispatchers.IO) {
-                                val query = "$artist $title"
-                                val songs =
-                                    YouTube
-                                        .search(query, YouTube.SearchFilter.FILTER_SONG)
-                                        .getOrNull()
-                                        ?.items
-                                        .orEmpty()
-                                        .filterIsInstance<SongItem>()
-
-                                val match =
-                                    songs.firstOrNull { song ->
-                                        song.title.contains(title, ignoreCase = true) &&
-                                            song.artists.any { it.name.contains(artist, ignoreCase = true) }
-                                    } ?: songs.firstOrNull()
-
-                                if (match != null) {
-                                    (title to artist) to ValidatedTopMixSong(match)
-                                } else {
-                                    null
+                                try {
+                                    resolveRecommendation(title, artist)
+                                } finally {
+                                    onProgress(
+                                        TopMixRefreshProgress(
+                                            TopMixRefreshStep.MATCHING_RECOMMENDATIONS,
+                                            resolvedCount.incrementAndGet(),
+                                            recQueries.size,
+                                        ),
+                                    )
                                 }
                             }
                         }.awaitAll()
@@ -266,7 +274,42 @@ class RefreshLibraryTopMixesUseCase
                         .toMap()
                 }
 
-            return buildList {
+            return buildMixes(
+                mixes = mixes,
+                candidateById = candidateById,
+                resolvedRecommendations = resolvedRecommendations,
+                songsPerMix = songsPerMix,
+            )
+        }
+
+        private suspend fun resolveRecommendation(
+            title: String,
+            artist: String,
+        ): Pair<Pair<String, String>, ValidatedTopMixSong>? {
+            val songs =
+                YouTube
+                    .search("$artist $title", YouTube.SearchFilter.FILTER_SONG)
+                    .getOrNull()
+                    ?.items
+                    .orEmpty()
+                    .filterIsInstance<SongItem>()
+
+            val match =
+                songs.firstOrNull { song ->
+                    song.title.contains(title, ignoreCase = true) &&
+                        song.artists.any { it.name.contains(artist, ignoreCase = true) }
+                } ?: songs.firstOrNull()
+
+            return match?.let { (title to artist) to ValidatedTopMixSong(it) }
+        }
+
+        private fun buildMixes(
+            mixes: JSONArray,
+            candidateById: Map<String, ValidatedTopMixSong>,
+            resolvedRecommendations: Map<Pair<String, String>, ValidatedTopMixSong>,
+            songsPerMix: Int,
+        ): List<GeneratedLibraryTopMix> =
+            buildList {
                 for (index in 0 until mixes.length()) {
                     if (size >= TopMixCountLimit) break
                     val mixJson = mixes.optJSONObject(index) ?: continue
@@ -308,8 +351,23 @@ class RefreshLibraryTopMixesUseCase
                     )
                 }
             }
-        }
     }
+
+/** Stages of a top mixes refresh, reported while it runs. */
+enum class TopMixRefreshStep {
+    READING_HISTORY,
+    VERIFYING_SONGS,
+    GENERATING,
+    MATCHING_RECOMMENDATIONS,
+    SAVING,
+}
+
+/** Current stage of a refresh; [current]/[total] are set for the stages that process a list. */
+data class TopMixRefreshProgress(
+    val step: TopMixRefreshStep,
+    val current: Int = 0,
+    val total: Int = 0,
+)
 
 sealed interface RefreshLibraryTopMixesResult {
     data object Success : RefreshLibraryTopMixesResult
@@ -342,14 +400,16 @@ private data class ValidatedTopMixSong(
         get() = ytmSong.toMediaMetadata()
 }
 
-private suspend fun List<Song>.validateWithYtm(): List<ValidatedTopMixSong> {
+private suspend fun List<Song>.validateWithYtm(onProgress: (verified: Int, total: Int) -> Unit = { _, _ -> }): List<ValidatedTopMixSong> {
     val localSongs = distinctBy { it.id }
+    onProgress(0, localSongs.size)
     return buildList {
-        localSongs.forEach { song ->
+        localSongs.forEachIndexed { index, song ->
             val validatedSong = song.validateWithYtm()
             if (validatedSong != null) {
                 add(validatedSong)
             }
+            onProgress(index + 1, localSongs.size)
         }
     }
 }

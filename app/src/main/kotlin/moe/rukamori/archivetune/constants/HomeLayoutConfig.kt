@@ -45,7 +45,6 @@ object HomeSectionKeys {
             QUICK_PICKS,
             SPEED_DIAL,
             KEEP_LISTENING,
-            ACCOUNT_PLAYLISTS,
             FORGOTTEN_FAVORITES,
             SIMILAR_RECOMMENDATIONS,
         )

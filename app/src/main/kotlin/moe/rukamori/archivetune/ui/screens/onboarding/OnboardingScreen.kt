@@ -375,66 +375,16 @@ private fun LoginPage(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
     ) {
-        item(key = page.id.name, contentType = "header") {
+        item(key = "page-header-${page.id.name}", contentType = "header") {
             ExpressivePageHeader(
                 iconResId = page.iconResId,
                 titleResId = page.titleResId,
                 subtitleResId = page.subtitleResId,
             )
         }
-        item(key = "login-optional", contentType = "optional") {
-            Surface(
-                modifier =
-                    Modifier
-                        .widthIn(max = OnboardingContentMaxWidth)
-                        .fillMaxWidth(),
-                shape = MaterialTheme.shapes.extraLarge,
-                color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                contentColor = MaterialTheme.colorScheme.onSurface,
-                tonalElevation = 1.dp,
-            ) {
-                Row(
-                    modifier = Modifier.padding(20.dp),
-                    horizontalArrangement = Arrangement.spacedBy(16.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Surface(
-                        modifier = Modifier.size(72.dp),
-                        shape = MaterialShapes.Sunny.toShape(0),
-                        color = MaterialTheme.colorScheme.primary,
-                        contentColor = MaterialTheme.colorScheme.onPrimary,
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Icon(
-                                painter = painterResource(R.drawable.account),
-                                contentDescription = null,
-                                modifier = Modifier.size(34.dp),
-                            )
-                        }
-                    }
-                    Text(
-                        text = stringResource(R.string.onboarding_sync_optional),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
-        }
-        item(key = "sync-options-title", contentType = "sync-options-title") {
-            Text(
-                text = stringResource(R.string.onboarding_sync_options_title),
-                modifier =
-                    Modifier
-                        .widthIn(max = OnboardingContentMaxWidth)
-                        .fillMaxWidth(),
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onBackground,
-            )
-        }
         itemsIndexed(
             items = uiState.syncOptions,
-            key = { _, item -> item.id.name },
+            key = { _, item -> "sync-option-${item.id.name}" },
             contentType = { _, item -> "sync-option-${item.id.name}" },
         ) { index, option ->
             SyncOptionRow(
@@ -705,7 +655,7 @@ private fun PermissionsPage(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
     ) {
-        item(key = page.id.name, contentType = "header") {
+        item(key = "page-header-${page.id.name}", contentType = "header") {
             ExpressivePageHeader(
                 iconResId = page.iconResId,
                 titleResId = page.titleResId,
@@ -714,7 +664,7 @@ private fun PermissionsPage(
         }
         itemsIndexed(
             items = uiState.permissions,
-            key = { _, item -> item.id.name },
+            key = { _, item -> "permission-${item.id.name}" },
             contentType = { _, item -> "permission-${item.id.name}" },
         ) { index, item ->
             PermissionRow(
@@ -752,7 +702,7 @@ private fun CommunityPage(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
     ) {
-        item(key = page.id.name, contentType = "header") {
+        item(key = "page-header-${page.id.name}", contentType = "header") {
             ExpressivePageHeader(
                 iconResId = page.iconResId,
                 titleResId = page.titleResId,
@@ -871,11 +821,13 @@ private fun LargePageTitle(
             fontWeight = FontWeight.SemiBold,
             fontStyle = FontStyle.Italic,
         )
-        Text(
-            text = stringResource(subtitleResId),
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        if (subtitleResId != 0) {
+            Text(
+                text = stringResource(subtitleResId),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
 }
 

@@ -339,8 +339,6 @@ class DownloadLibraryViewModel
 
         fun resumeRestoredQueue() = runRestoredQueueAction { manageDownloads.resumeRestoredQueue() }
 
-        fun skipRestoredQueue() = runRestoredQueueAction { manageDownloads.skipRestoredQueue() }
-
         private fun runRestoredQueueAction(action: suspend () -> Unit) {
             actionJobs.remove(RESTORED_QUEUE_ACTION_KEY)?.cancel()
             // Stays on the main thread: resuming starts the download service in the foreground.

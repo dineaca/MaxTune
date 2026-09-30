@@ -205,7 +205,7 @@ class BuildOnboardingUiStateUseCase
                     OnboardingPageUiModel(
                         id = OnboardingPageId.LOGIN,
                         titleResId = R.string.onboarding_login_title,
-                        subtitleResId = R.string.onboarding_login_subtitle,
+                        subtitleResId = 0,
                         iconResId = R.drawable.login,
                     ),
                     OnboardingPageUiModel(
