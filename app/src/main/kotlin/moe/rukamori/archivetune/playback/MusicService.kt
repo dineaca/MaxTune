@@ -10,6 +10,7 @@
 package moe.rukamori.archivetune.playback
 
 import android.app.ActivityManager
+import android.app.ForegroundServiceStartNotAllowedException
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -903,6 +904,13 @@ class MusicService :
     @Volatile
     private var hasCalledStartForeground = false
 
+    // Set when Android refused to promote the service, e.g. Android 15 forbids a mediaPlayback
+    // foreground service while the process runs on behalf of BOOT_COMPLETED (media resumption binds
+    // the service at boot and the restored, paused queue asks for its notification). A paused queue
+    // does not need the foreground state, so it is only retried once playback is requested.
+    @Volatile
+    private var foregroundStartBlocked = false
+
     val togetherSessionState =
         MutableStateFlow<moe.rukamori.archivetune.together.TogetherSessionState>(
             moe.rukamori.archivetune.together.TogetherSessionState.Idle,
@@ -1126,6 +1134,7 @@ class MusicService :
 
     private fun ensureStartedAsForeground() {
         if (hasCalledStartForeground) return
+        if (foregroundStartBlocked && !(::player.isInitialized && player.playWhenReady)) return
 
         val notification =
             try {
@@ -1164,8 +1173,20 @@ class MusicService :
                 startForeground(NOTIFICATION_ID, notification)
             }
             hasCalledStartForeground = true
+            foregroundStartBlocked = false
         } catch (e: Exception) {
-            reportException(e)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+                e is ForegroundServiceStartNotAllowedException
+            ) {
+                // An expected platform restriction, not an app failure: logged once per episode
+                // instead of once per player event, notification update and start command.
+                if (!foregroundStartBlocked) {
+                    Timber.tag(TAG).w("Foreground playback service not allowed yet: %s", e.message)
+                }
+                foregroundStartBlocked = true
+            } else {
+                reportException(e)
+            }
         }
     }
 
@@ -4343,6 +4364,9 @@ class MusicService :
         val requestProfile = StreamClientUtils.resolveRequestProfile(failedUrl)
         val failedExpiredUrl = YTPlayerUtils.isExpiredOrNearExpiredStreamUrl(failedUrl)
 
+        if (!failedExpiredUrl) {
+            resolveAudioStream.reportStreamRejected(mediaId, failedUrl, responseException.responseCode)
+        }
         resolveAudioStream.invalidate(mediaId)
         YTPlayerUtils.invalidateCachedStreamUrls(mediaId)
         if (!failedExpiredUrl && requestProfile.clientKey.isNotEmpty()) {
@@ -8239,6 +8263,17 @@ class MusicService :
         }
     }
 
+    private fun PlaybackException.isContentUnavailable(): Boolean =
+        generateSequence(this as Throwable) { it.cause }
+            .take(16)
+            .any { cause ->
+                (cause is PlaybackException &&
+                    cause.errorCode == ERROR_CODE_CONTENT_UNAVAILABLE) ||
+                    (cause is YoutubeiException &&
+                        (cause.kind == YoutubeiFailureKind.UNAVAILABLE ||
+                            cause.kind == YoutubeiFailureKind.NO_FORMAT))
+            }
+
     /**
      * Archives a playback failure together with the stream URL that failed. Logged at error level
      * under the MusicService tag, which the error log files as a playback error.
@@ -8257,6 +8292,19 @@ class MusicService :
                     ?.dataSpec
                     ?.uri
                     ?.toString()
+            if (error.isContentUnavailable()) {
+                // Deleted, private or region-blocked on YouTube: the item is skipped and nothing in
+                // the app can make it playable, so this is not recorded as a playback error.
+                Timber.tag("MusicService").w(
+                    "Skipping unavailable content %s: %s",
+                    mediaId ?: "unknown",
+                    generateSequence(error as Throwable) { it.cause }
+                        .take(16)
+                        .lastOrNull { !it.message.isNullOrBlank() }
+                        ?.message ?: error.errorCodeName,
+                )
+                return@runCatching
+            }
             val streamUrl =
                 failedRequestUrl
                     ?: mediaId?.let(lastResolvedStreamUrls::get)
@@ -8300,16 +8348,7 @@ class MusicService :
         // The resolver's PlaybackException reaches onPlayerError wrapped in an ExoPlaybackException
         // ("Source error") via Loader.UnexpectedLoaderException, so the outer error code is a generic
         // IO code: inspect the whole cause chain rather than only the top-level code.
-        val isContentUnavailable =
-            generateSequence(error as Throwable) { it.cause }
-                .take(16)
-                .any { cause ->
-                    (cause is PlaybackException &&
-                        cause.errorCode == ERROR_CODE_CONTENT_UNAVAILABLE) ||
-                        (cause is YoutubeiException &&
-                            (cause.kind == YoutubeiFailureKind.UNAVAILABLE ||
-                                cause.kind == YoutubeiFailureKind.NO_FORMAT))
-                }
+        val isContentUnavailable = error.isContentUnavailable()
         val unavailableMediaId = lastUnavailableMediaId
         lastUnavailableMediaId = null
         if (isContentUnavailable &&
@@ -9903,7 +9942,9 @@ class MusicService :
         if (!shouldShowNotification) return
 
         ensureStartedAsForeground()
-        runCatching { super.onUpdateNotification(session, true) }
+        // While Android refuses the foreground state the notification is still posted, just not as
+        // a foreground one; asking Media3 for it would only repeat the refused promotion.
+        runCatching { super.onUpdateNotification(session, hasCalledStartForeground || !foregroundStartBlocked) }
             .onFailure { reportException(it) }
     }
 

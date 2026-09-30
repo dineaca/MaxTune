@@ -55,6 +55,8 @@ import moe.rukamori.archivetune.di.DownloadCache
 import moe.rukamori.archivetune.di.PlayerCache
 import moe.rukamori.archivetune.downloads.DownloadedArtworkRepository
 import moe.rukamori.archivetune.innertube.YouTube
+import moe.rukamori.archivetune.morideobfuscator.youtubei.YoutubeiException
+import moe.rukamori.archivetune.morideobfuscator.youtubei.YoutubeiFailureKind
 import moe.rukamori.archivetune.playback.stream.AudioStreamRequest
 import moe.rukamori.archivetune.playback.stream.ResolveAudioStreamUseCase
 import moe.rukamori.archivetune.playback.stream.ResolvedAudioStream
@@ -157,7 +159,7 @@ class DownloadUtil
             DataSource.Factory {
                 InvalidatingDataSource(
                     upstream = resolvedNetworkDataSourceFactory.createDataSource(),
-                    onFailure = ::invalidateResolvedStream,
+                    onFailure = ::handleNetworkStreamFailure,
                 )
             }
 
@@ -230,14 +232,23 @@ class DownloadUtil
                             } else if (download.state == Download.STATE_FAILED) {
                                 playbackCacheReuseIds.remove(download.request.id)
                                 invalidateResolvedStream(download.request.id)
-                                Timber.tag(TAG).e(
-                                    "Download failed for %s (reason=%d, bytes=%d, contentLength=%d, cause=%s)",
-                                    download.request.id,
-                                    download.failureReason,
-                                    download.bytesDownloaded,
-                                    download.contentLength,
-                                    finalException.sanitizedCauseChain(),
-                                )
+                                if (finalException.isContentUnavailable()) {
+                                    // Deleted, private or region-blocked on YouTube: no retry or app
+                                    // change can download it, so it is not recorded as an error.
+                                    Timber.tag(TAG).w(
+                                        "Download skipped for %s: content is unavailable on YouTube",
+                                        download.request.id,
+                                    )
+                                } else {
+                                    Timber.tag(TAG).e(
+                                        "Download failed for %s (reason=%d, bytes=%d, contentLength=%d, cause=%s)",
+                                        download.request.id,
+                                        download.failureReason,
+                                        download.bytesDownloaded,
+                                        download.contentLength,
+                                        finalException.sanitizedCauseChain(),
+                                    )
+                                }
                             }
                             updateNextDownloadPreload(downloadManager)
                         }
@@ -311,6 +322,30 @@ class DownloadUtil
 
         private fun invalidateResolvedStream(mediaId: String) =
             resolveAudioStream.invalidate(mediaId, StreamPurpose.DOWNLOAD)
+
+        /**
+         * A refused stream URL is reported so the download's automatic retry resolves it through a
+         * client googlevideo serves; any other failure only drops the cached resolution.
+         */
+        private fun handleNetworkStreamFailure(
+            mediaId: String,
+            failure: IOException,
+        ) {
+            val rejection =
+                generateSequence(failure as Throwable) { it.cause }
+                    .take(8)
+                    .filterIsInstance<HttpDataSource.InvalidResponseCodeException>()
+                    .firstOrNull()
+            if (rejection != null) {
+                resolveAudioStream.reportStreamRejected(
+                    mediaId = mediaId,
+                    url = rejection.dataSpec.uri.toString(),
+                    httpStatus = rejection.responseCode,
+                )
+            } else {
+                invalidateResolvedStream(mediaId)
+            }
+        }
 
         private fun resetDownloadContent(mediaId: String) {
             downloadCache.removeResource(mediaId)
@@ -613,7 +648,7 @@ class DownloadUtil
 
         private class InvalidatingDataSource(
             private val upstream: DataSource,
-            private val onFailure: (String) -> Unit,
+            private val onFailure: (mediaId: String, failure: IOException) -> Unit,
         ) : DataSource {
             private var mediaId: String? = null
             private var invalidated = false
@@ -629,7 +664,7 @@ class DownloadUtil
                 return try {
                     upstream.open(dataSpec).also { bytesRemaining = it }
                 } catch (exception: IOException) {
-                    invalidateOnce()
+                    invalidateOnce(exception)
                     throw exception
                 }
             }
@@ -649,7 +684,7 @@ class DownloadUtil
                     }
                     bytesRead
                 } catch (exception: IOException) {
-                    invalidateOnce()
+                    invalidateOnce(exception)
                     throw exception
                 }
 
@@ -661,7 +696,7 @@ class DownloadUtil
                 try {
                     upstream.close()
                 } catch (exception: IOException) {
-                    invalidateOnce()
+                    invalidateOnce(exception)
                     throw exception
                 } finally {
                     mediaId = null
@@ -669,10 +704,10 @@ class DownloadUtil
                 }
             }
 
-            private fun invalidateOnce() {
+            private fun invalidateOnce(failure: IOException) {
                 if (invalidated) return
                 invalidated = true
-                mediaId?.let(onFailure)
+                mediaId?.let { id -> onFailure(id, failure) }
             }
         }
 
@@ -747,6 +782,15 @@ class DownloadUtil
                         throwable.javaClass.simpleName.ifBlank { throwable.javaClass.name }
                     }
                 }.ifBlank { "unknown" }
+
+        private fun Throwable?.isContentUnavailable(): Boolean =
+            generateSequence(this) { throwable -> throwable.cause }
+                .take(MAX_LOGGED_CAUSE_DEPTH)
+                .any { throwable ->
+                    throwable is YoutubeiException &&
+                        (throwable.kind == YoutubeiFailureKind.UNAVAILABLE ||
+                            throwable.kind == YoutubeiFailureKind.NO_FORMAT)
+                }
 
         companion object {
             private const val TAG = "DownloadUtil"

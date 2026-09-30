@@ -311,6 +311,21 @@ class ResolveAudioStreamUseCase
             cache.entries.removeIf { it.value.url == url }
         }
 
+        /**
+         * Reports that googlevideo answered [url] with [httpStatus]. Drops every cached resolution
+         * of [mediaId] and lets the repository steer the next resolution away from a client whose
+         * streams are being refused.
+         */
+        fun reportStreamRejected(
+            mediaId: String,
+            url: String,
+            httpStatus: Int,
+        ) {
+            youtubeiRepository.reportStreamRejected(mediaId, url, httpStatus)
+            invalidateUrl(url)
+            invalidate(mediaId)
+        }
+
         fun peek(request: AudioStreamRequest): ResolvedAudioStream? {
             val key = request.cacheKey()
             val resolved = cache[key] ?: return null

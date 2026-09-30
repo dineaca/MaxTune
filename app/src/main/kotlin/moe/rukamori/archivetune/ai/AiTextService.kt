@@ -280,7 +280,7 @@ object AiTextService {
                 JSONObject()
                     .put("model", model)
                     .put("messages", messages)
-                    .put("temperature", temperature)
+                    .apply { if (plan.includeTemperature) put("temperature", temperature) }
                     .put(tokenField, plan.maxTokens)
                     .apply { plan.schema?.let { put("response_format", it.toOpenAiResponseFormat()) } }
                     .toString()
@@ -294,16 +294,52 @@ object AiTextService {
             return AiHttpResult(response.status.value, response.bodyAsText())
         }
 
-        val result = negotiate(model, AiRequestPlan(responseSchema, maxTokens)) { plan -> send(plan) }
+        var negotiation = negotiate(model, AiRequestPlan(responseSchema, maxTokens)) { plan -> send(plan) }
+        var choice = negotiation.readOpenAiChoice()
+        var content = choice.readChoiceContent()
+        if (content == null && negotiation.plan.schema != null) {
+            // Some gateways accept `response_format` for models that cannot honour it and answer
+            // with an empty message instead of an error. The prompt already asks for the same JSON,
+            // so the request is replayed once without the schema.
+            Timber.tag(AiLogTag).w(
+                "Model %s returned no content with a response schema (finish_reason=%s); retrying without it",
+                model,
+                choice.optString("finish_reason"),
+            )
+            negotiation = negotiate(model, negotiation.plan.copy(schema = null)) { plan -> send(plan) }
+            choice = negotiation.readOpenAiChoice()
+            content = choice.readChoiceContent()
+        }
+        return content ?: throw choice.emptyChoiceException(negotiation.plan.maxTokens)
+    }
+
+    private fun AiNegotiation.readOpenAiChoice(): JSONObject {
         if (result.status !in 200..299) throw apiException(result.status, result.raw)
-        val choice =
-            runCatching { JSONObject(result.raw) }
-                .getOrNull()
-                ?.optJSONArray("choices")
-                ?.optJSONObject(0)
-                ?: throw AiServiceException("AI API returned an unreadable response")
-        val content = choice.readChoiceContent()
-        return content ?: throw AiServiceException("AI API returned an empty response")
+        return runCatching { JSONObject(result.raw) }
+            .getOrNull()
+            ?.optJSONArray("choices")
+            ?.optJSONObject(0)
+            ?: throw AiServiceException("AI API returned an unreadable response")
+    }
+
+    /** Names the reason a choice carried no text, so the error log says what to change. */
+    private fun JSONObject.emptyChoiceException(maxTokens: Int): AiServiceException {
+        val message = optJSONObject("message") ?: optJSONObject("delta")
+        val refusal = message?.takeUnless { it.isNull("refusal") }?.optString("refusal")?.takeIf { it.isNotBlank() }
+        val finishReason = optString("finish_reason").takeIf { it.isNotBlank() && it != "null" }
+        val detail =
+            when {
+                refusal != null -> "the model refused: $refusal"
+                finishReason == "length" ->
+                    "the model spent its whole output budget ($maxTokens tokens) before answering; " +
+                        "choose a non-reasoning model or one with a larger output limit"
+                finishReason == "content_filter" -> "the provider's content filter blocked the answer"
+                finishReason != null -> "finish_reason=$finishReason"
+                else -> null
+            }
+        return AiServiceException(
+            if (detail == null) "AI API returned an empty response" else "AI API returned an empty response: $detail",
+        )
     }
 
     /**
@@ -341,7 +377,7 @@ object AiTextService {
         suspend fun send(plan: AiRequestPlan): AiHttpResult {
             val generationConfig =
                 JSONObject()
-                    .put("temperature", temperature)
+                    .apply { if (plan.includeTemperature) put("temperature", temperature) }
                     .put("maxOutputTokens", plan.maxTokens)
                     .apply {
                         plan.schema?.let {
@@ -371,7 +407,7 @@ object AiTextService {
             return AiHttpResult(response.status.value, response.bodyAsText())
         }
 
-        val result = negotiate(model, AiRequestPlan(responseSchema, maxTokens)) { plan -> send(plan) }
+        val result = negotiate(model, AiRequestPlan(responseSchema, maxTokens)) { plan -> send(plan) }.result
         if (result.status !in 200..299) throw apiException(result.status, result.raw)
         val content =
             JSONObject(result.raw)
@@ -410,7 +446,7 @@ object AiTextService {
                 JSONObject()
                     .put("model", model)
                     .put("max_tokens", plan.maxTokens)
-                    .put("temperature", temperature)
+                    .apply { if (plan.includeTemperature) put("temperature", temperature) }
                     .put("system", systemPrompt)
                     .put(
                         "messages",
@@ -432,15 +468,32 @@ object AiTextService {
 
         // The schema is not sent (see kdoc), but it stays in the plan so negotiate() can still shrink
         // an oversized token budget the same way it does for every other provider.
-        val result = negotiate(model, AiRequestPlan(responseSchema, maxTokens)) { plan -> send(plan) }
+        val result = negotiate(model, AiRequestPlan(responseSchema, maxTokens)) { plan -> send(plan) }.result
         if (result.status !in 200..299) throw apiException(result.status, result.raw)
-        val parts = JSONObject(result.raw).optJSONArray("content")
+        val json = JSONObject(result.raw)
+        val parts = json.optJSONArray("content")
+        // Only `text` blocks are the answer; `thinking` blocks of reasoning models are skipped.
         val content =
             (0 until (parts?.length() ?: 0))
-                .mapNotNull { index -> parts?.optJSONObject(index)?.optString("text")?.takeIf { it.isNotBlank() } }
-                .joinToString("\n")
+                .mapNotNull { index ->
+                    parts?.optJSONObject(index)
+                        ?.takeIf { it.optString("type", "text") == "text" }
+                        ?.optString("text")
+                        ?.takeIf { it.isNotBlank() }
+                }.joinToString("\n")
                 .takeIf { it.isNotBlank() }
-        return content ?: throw AiServiceException("AI API returned an empty response")
+        if (content != null) return content
+        val stopReason = json.optString("stop_reason").takeIf { it.isNotBlank() && it != "null" }
+        throw AiServiceException(
+            when (stopReason) {
+                null -> "AI API returned an empty response"
+                "max_tokens" ->
+                    "AI API returned an empty response: the model spent its whole output budget " +
+                        "(${maxTokens} tokens) before answering; choose a model with a larger output limit"
+                "refusal" -> "AI API returned an empty response: the model refused to answer"
+                else -> "AI API returned an empty response: stop_reason=$stopReason"
+            },
+        )
     }
 
     private suspend fun fetchAnthropicModels(apiKey: String): List<AiModelOption> {
@@ -769,26 +822,36 @@ object AiTextService {
         model: String,
         initialPlan: AiRequestPlan,
         send: suspend (AiRequestPlan) -> AiHttpResult,
-    ): AiHttpResult {
-        var plan = initialPlan
+    ): AiNegotiation {
+        var plan =
+            if (model in temperatureRejectingModels) initialPlan.copy(includeTemperature = false) else initialPlan
         var result = send(plan)
         var attempts = 0
         while (result.status !in 200..299 && attempts < MaxNegotiationRetries) {
-            val next = plan.degradedFor(result) ?: return result
+            val next = plan.degradedFor(result) ?: return AiNegotiation(result, plan)
+            if (plan.includeTemperature && !next.includeTemperature) temperatureRejectingModels += model
             Timber.tag(AiLogTag).w(
-                "Model %s rejected a request parameter (HTTP %d); retrying with schema=%b maxTokens=%d field=%s",
+                "Model %s rejected a request parameter (HTTP %d); retrying with schema=%b maxTokens=%d field=%s temperature=%b",
                 model,
                 result.status,
                 next.schema != null,
                 next.maxTokens,
                 if (next.useLegacyMaxTokensField) "max_tokens" else "max_completion_tokens",
+                next.includeTemperature,
             )
             plan = next
             result = send(plan)
             attempts++
         }
-        return result
+        return AiNegotiation(result, plan)
     }
+
+    /**
+     * Models that rejected an explicit temperature, so later requests leave it out up front instead
+     * of paying for a rejected round trip every time.
+     */
+    private val temperatureRejectingModels: MutableSet<String> =
+        java.util.concurrent.ConcurrentHashMap.newKeySet()
 
     /**
      * Chooses the single parameter to give up on, or `null` when the failure is not about a
@@ -800,6 +863,10 @@ object AiTextService {
         val body = result.raw.lowercase()
         return when {
             schema != null && schemaRejectionMarkers.any(body::contains) -> copy(schema = null)
+
+            // e.g. Anthropic: "`temperature` may only be set to 1 when thinking is enabled", OpenAI:
+            // "Unsupported parameter: 'temperature'". Leaving it out selects the model default.
+            includeTemperature && body.contains("temperature") -> copy(includeTemperature = false)
 
             // Newer OpenAI models reject `max_tokens` and name the replacement in the error, so the
             // budget is fine and only the field needs renaming. Checked before the size reduction
@@ -891,4 +958,15 @@ private data class AiRequestPlan(
     val schema: AiResponseSchema?,
     val maxTokens: Int,
     val useLegacyMaxTokensField: Boolean = true,
+    /**
+     * Reasoning models only accept their default sampling temperature: Anthropic rejects any other
+     * value while (adaptive) thinking is on, and OpenAI's reasoning models reject the field outright.
+     */
+    val includeTemperature: Boolean = true,
+)
+
+/** The accepted (or finally rejected) response together with the plan that produced it. */
+private data class AiNegotiation(
+    val result: AiHttpResult,
+    val plan: AiRequestPlan,
 )

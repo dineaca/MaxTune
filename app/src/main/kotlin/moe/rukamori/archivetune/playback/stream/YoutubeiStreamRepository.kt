@@ -8,13 +8,12 @@
 package moe.rukamori.archivetune.playback.stream
 
 import android.content.Context
+import android.os.SystemClock
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.withTimeoutOrNull
 import moe.rukamori.archivetune.constants.AudioQuality
 import moe.rukamori.archivetune.innertube.NetworkGatekeeper
 import moe.rukamori.archivetune.innertube.YouTube
-import moe.rukamori.archivetune.innertube.models.YouTubeClient.Companion.WEB_REMIX
 import moe.rukamori.archivetune.innertube.utils.hasCompleteYouTubeLoginCookies
 import moe.rukamori.archivetune.morideobfuscator.youtubei.YoutubeiAudioQuality
 import moe.rukamori.archivetune.morideobfuscator.youtubei.YoutubeiException
@@ -24,8 +23,11 @@ import moe.rukamori.archivetune.morideobfuscator.youtubei.YoutubeiResolutionPrio
 import moe.rukamori.archivetune.morideobfuscator.youtubei.YoutubeiResolver
 import moe.rukamori.archivetune.morideobfuscator.youtubei.YoutubeiStreamRequest
 import moe.rukamori.archivetune.utils.YTPlayerUtils
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import timber.log.Timber
 import java.util.TimeZone
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicInteger
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -48,6 +50,47 @@ class YoutubeiStreamRepository
                     interceptors = listOf(NetworkGatekeeper),
                 )
             }
+
+        // Media ids whose WEB_REMIX stream googlevideo rejected. The bundle then resolves them
+        // through WEB_CREATOR, whose streams are served, instead of repeating the rejected client.
+        private val musicClientRejectedMediaIds = ConcurrentHashMap.newKeySet<String>()
+        private val musicClientRejections = AtomicInteger(0)
+
+        @Volatile
+        private var musicClientDisabledUntilElapsedMs = 0L
+
+        /**
+         * Records that googlevideo refused a resolved stream URL. Only a 403 on a WEB_REMIX URL is
+         * acted on: that client is skipped for [mediaId] from now on, and for every track for a
+         * cool-down period once rejections repeat, so playback and downloads fall back to the
+         * standard client instead of retrying a stream that is refused every time.
+         */
+        fun reportStreamRejected(
+            mediaId: String,
+            url: String,
+            httpStatus: Int,
+        ) {
+            if (httpStatus != HTTP_FORBIDDEN) return
+            val client = url.toHttpUrlOrNull()?.queryParameter("c") ?: return
+            if (!client.equals(MUSIC_CLIENT_URL_NAME, ignoreCase = true)) return
+            if (musicClientRejectedMediaIds.size >= MAX_TRACKED_REJECTED_MEDIA_IDS) {
+                musicClientRejectedMediaIds.clear()
+            }
+            musicClientRejectedMediaIds += mediaId
+            if (musicClientRejections.incrementAndGet() >= MUSIC_CLIENT_REJECTION_LIMIT) {
+                musicClientRejections.set(0)
+                musicClientDisabledUntilElapsedMs =
+                    SystemClock.elapsedRealtime() + MUSIC_CLIENT_COOL_DOWN_MILLIS
+                Timber.tag("YoutubeiResolver").w(
+                    "WEB_REMIX streams are being rejected; using WEB_CREATOR for the next %d min",
+                    MUSIC_CLIENT_COOL_DOWN_MILLIS / 60_000L,
+                )
+            }
+        }
+
+        private fun shouldAvoidMusicClient(mediaId: String): Boolean =
+            mediaId in musicClientRejectedMediaIds ||
+                SystemClock.elapsedRealtime() < musicClientDisabledUntilElapsedMs
 
         override suspend fun resolve(request: AudioStreamRequest): ResolvedAudioStream =
             resolve(
@@ -73,6 +116,7 @@ class YoutubeiStreamRepository
             }
 
             val locale = YouTube.locale
+            val avoidMusicClient = shouldAvoidMusicClient(request.mediaId)
             val resolved =
                 try {
                     resolver.resolve(
@@ -95,6 +139,7 @@ class YoutubeiStreamRepository
                                 language = locale.hl,
                                 location = locale.gl,
                                 timezone = TimeZone.getDefault().id,
+                                avoidMusicClient = avoidMusicClient,
                             ),
                         priority = priority.toYoutubeiPriority(),
                         videoPoTokenProvider = { replacementMediaId ->
@@ -134,7 +179,12 @@ class YoutubeiStreamRepository
                     throw failure
                 }
 
-            val fallback = ResolvedAudioStream(
+            // The bundle already resolves Max quality through WEB_REMIX when a premium itag (141/774)
+            // exists and falls back to WEB_CREATOR otherwise, so its stream is final. A second,
+            // NewPipe-deciphered WEB_REMIX lookup used to replace it here: NewPipe cannot transform
+            // the `n` parameter of the current player, so those URLs were refused with HTTP 403, and
+            // it also "upgraded" to the same itag 251 by comparing peak against average bitrate.
+            return ResolvedAudioStream(
                 url = resolved.url,
                 requestHeaders = resolved.requestHeaders,
                 formatId = resolved.formatId,
@@ -153,61 +203,6 @@ class YoutubeiStreamRepository
                 loudnessDb = resolved.loudnessDb,
                 perceptualLoudnessDb = resolved.perceptualLoudnessDb,
                 playbackTrackingUrl = resolved.playbackTrackingUrl,
-            )
-            val wantsMaximumQuality = request.quality == AudioQuality.HIGHEST ||
-                request.quality == AudioQuality.AUTO && !request.networkMetered
-            if (!wantsMaximumQuality || !authState.hasLoginCookie || request.pinnedFormatId != null) return fallback
-            // The youtubei runtime resolves max-quality requests through WEB_REMIX itself, so a
-            // premium (>160 kbps) stream needs no second lookup here. This legacy upgrade only
-            // remains as a fallback while the resolver returns a standard <=160 kbps stream.
-            if (fallback.formatId in PREMIUM_AUDIO_ITAGS || fallback.bitrate > PREMIUM_BITRATE_FLOOR_BPS) {
-                return fallback
-            }
-
-            // WEB_CREATOR can succeed with only standard audio; check Music before accepting it for Max.
-            val upgrade = try {
-                withTimeoutOrNull(PREMIUM_UPGRADE_TIMEOUT_MILLIS) {
-                    YTPlayerUtils.findPremiumPlaybackUpgrade(
-                        videoId = request.mediaId,
-                        playlistId = request.playlistId,
-                        authState = authState,
-                        minimumBitrate = fallback.bitrate,
-                        fallbackDurationSeconds = fallback.durationSeconds,
-                    )
-                }
-            } catch (cancellation: CancellationException) {
-                throw cancellation
-            } catch (failure: Exception) {
-                Timber.tag("YoutubeiResolver").d(failure, "Premium Music lookup failed; retaining resolved audio")
-                null
-            } ?: return fallback
-            val format = upgrade.format
-            Timber.tag("YoutubeiResolver").i(
-                "Max audio upgraded via WEB_REMIX: %d -> %d bps (itag %d)",
-                fallback.bitrate,
-                format.bitrate,
-                format.itag,
-            )
-            return fallback.copy(
-                url = upgrade.streamUrl,
-                requestHeaders = mapOf(
-                    "User-Agent" to WEB_REMIX.userAgent,
-                    "Origin" to WEB_REMIX.requestOrigin(),
-                    "Referer" to WEB_REMIX.requestReferer(),
-                ),
-                formatId = format.itag,
-                mimeType = format.mimeType.substringBefore(';'),
-                codecs = Regex("""codecs="([^"]+)"""").find(format.mimeType)?.groupValues?.get(1).orEmpty(),
-                bitrate = format.averageBitrate?.takeIf { it > 0 } ?: format.bitrate,
-                sampleRate = format.audioSampleRate,
-                contentLength = format.contentLength ?: 0L,
-                expiresAtMs = System.currentTimeMillis() + upgrade.streamExpiresInSeconds * 1000L,
-                runtimeVersion = null,
-                title = upgrade.videoDetails?.title ?: fallback.title,
-                durationSeconds = upgrade.videoDetails?.lengthSeconds?.toIntOrNull() ?: fallback.durationSeconds,
-                loudnessDb = format.loudnessDb ?: upgrade.audioConfig?.loudnessDb,
-                perceptualLoudnessDb = upgrade.audioConfig?.perceptualLoudnessDb,
-                playbackTrackingUrl = upgrade.playbackTracking?.videostatsPlaybackUrl?.baseUrl,
             )
         }
 
@@ -246,15 +241,14 @@ internal enum class StreamResolutionPriority {
     BACKGROUND,
 }
 
-/**
- * Budget for the WEB_REMIX premium (>160 kbps) upgrade lookup. The first lookup of a session may
- * mint a WEB GVS PoToken through a cold BotGuard WebView bootstrap, which alone can exceed the
- * previous 8 s budget and silently strand playback on the standard ~128-160 kbps stream.
- */
-private const val PREMIUM_UPGRADE_TIMEOUT_MILLIS = 15_000L
+private const val HTTP_FORBIDDEN = 403
 
-/** YouTube Music Premium audio itags (256 kbps AAC / ~290 kbps Opus). */
-private val PREMIUM_AUDIO_ITAGS = setOf(141, 774)
+/** Value of the `c` query parameter on googlevideo URLs issued to the WEB_REMIX client. */
+private const val MUSIC_CLIENT_URL_NAME = "WEB_REMIX"
 
-/** Streams above this bitrate are already premium-grade; no upgrade lookup can beat them. */
-private const val PREMIUM_BITRATE_FLOOR_BPS = 200_000
+/** Rejected WEB_REMIX streams (any tracks) after which that client is paused for all tracks. */
+private const val MUSIC_CLIENT_REJECTION_LIMIT = 2
+
+private const val MUSIC_CLIENT_COOL_DOWN_MILLIS = 30L * 60L * 1000L
+
+private const val MAX_TRACKED_REJECTED_MEDIA_IDS = 512

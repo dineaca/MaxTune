@@ -1,12 +1,12 @@
 [submodule "core"]
 	path = core
-	url = https://github.com/rukamori/core.git
+	url = https://github.com/dineaca/core.git
 [submodule "lyrics"]
 	path = lyrics
-	url = https://github.com/rukamori/lyrics.git
+	url = https://github.com/dineaca/lyrics.git
 [submodule "IconPack"]
 	path = IconPack
-	url = https://github.com/rukamori/IconPack
+	url = https://github.com/dineaca/IconPack.git
 [submodule "morideobfuscator"]
 	path = morideobfuscator
-	url = https://github.com/rukamori/morideobfuscator.git
+	url = https://github.com/dineaca/morideobfuscator.git
