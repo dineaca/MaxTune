@@ -25,7 +25,9 @@ import moe.rukamori.archivetune.podcast.LoadPodcastUseCase
 import moe.rukamori.archivetune.podcast.PodcastAction
 import moe.rukamori.archivetune.podcast.PodcastEvent
 import moe.rukamori.archivetune.podcast.PodcastPlaybackRequest
+import moe.rukamori.archivetune.podcast.PodcastRepository
 import moe.rukamori.archivetune.podcast.PodcastScreenState
+import moe.rukamori.archivetune.podcast.PodcastUiState
 import moe.rukamori.archivetune.utils.reportException
 import javax.inject.Inject
 
@@ -36,6 +38,7 @@ class PodcastViewModel
         savedStateHandle: SavedStateHandle,
         private val loadPodcast: LoadPodcastUseCase,
         private val loadPodcastContinuation: LoadPodcastContinuationUseCase,
+        private val podcastRepository: PodcastRepository,
     ) : ViewModel() {
         private val browseId = Uri.decode(savedStateHandle.get<String>("browseId").orEmpty()).trim()
         private val _screenState = MutableStateFlow<PodcastScreenState>(PodcastScreenState.Loading)
@@ -45,6 +48,7 @@ class PodcastViewModel
         private var continuation: String? = null
         private var loadJob: Job? = null
         private var paginationJob: Job? = null
+        private var saveJob: Job? = null
 
         init {
             load()
@@ -55,8 +59,37 @@ class PodcastViewModel
                 PodcastAction.Retry -> load()
                 PodcastAction.LoadMore -> loadMore()
                 PodcastAction.PlayAll -> playAll()
+                PodcastAction.ToggleSaved -> toggleSaved()
                 is PodcastAction.PlayEpisode -> playEpisode(action.episodeId)
             }
+        }
+
+        /**
+         * Saves or removes the show in the YouTube Music library. The button flips immediately and
+         * is rolled back with a message when YouTube rejects the change (e.g. while logged out).
+         */
+        private fun toggleSaved() {
+            if (saveJob?.isActive == true) return
+            val current = _screenState.value as? PodcastScreenState.Success ?: return
+            val playlistId = current.uiState.playlistId ?: return
+            val target = !current.uiState.isSaved
+            updateSuccess { it.copy(isSaved = target, isSavingChange = true) }
+            saveJob =
+                viewModelScope.launch {
+                    podcastRepository
+                        .setSaved(playlistId, target)
+                        .onSuccess { updateSuccess { it.copy(isSavingChange = false) } }
+                        .onFailure { throwable ->
+                            reportException(throwable)
+                            updateSuccess { it.copy(isSaved = !target, isSavingChange = false) }
+                            eventChannel.send(PodcastEvent.ShowMessage(R.string.error_unknown))
+                        }
+                }
+        }
+
+        private inline fun updateSuccess(transform: (PodcastUiState) -> PodcastUiState) {
+            val latest = _screenState.value as? PodcastScreenState.Success ?: return
+            _screenState.value = latest.copy(uiState = transform(latest.uiState))
         }
 
         private fun load() {

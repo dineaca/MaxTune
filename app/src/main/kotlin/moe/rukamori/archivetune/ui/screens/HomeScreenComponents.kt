@@ -212,6 +212,8 @@ fun HomeSectionHeader(
     showArrow: Boolean = onClick != null,
     /** When set, replaces the trailing arrow with this text (e.g. "See all"). */
     actionText: String? = null,
+    /** When set, a play button before the arrow plays the whole shelf. */
+    onPlay: (() -> Unit)? = null,
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -245,6 +247,15 @@ fun HomeSectionHeader(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
+        }
+        if (onPlay != null) {
+            IconButton(onClick = onPlay) {
+                Icon(
+                    painter = painterResource(R.drawable.play),
+                    contentDescription = stringResource(R.string.play_all),
+                    tint = MaterialTheme.colorScheme.primary,
+                )
+            }
         }
         if (actionText != null) {
             Text(
@@ -1642,6 +1653,19 @@ fun HomePageSectionContent(
                 .asPaddingValues(),
         modifier = modifier,
     ) {
+        // Featured cards (a highlighted playlist with its own play/shuffle/radio actions) lead the
+        // shelf; their songs follow as regular tiles.
+        items(
+            items = section.featuredCards,
+            key = { card -> "featured_card_${card.id}" },
+            contentType = { "featured_card" },
+        ) { card ->
+            HomeFeaturedCard(
+                card = card,
+                onOpen = { navController.navigate("online_playlist/${card.id}") },
+                onPlayEndpoint = { endpoint -> playerConnection.playQueue(YouTubeQueue(endpoint)) },
+            )
+        }
         items(
             items = section.items,
             key = { it.id },
@@ -1661,6 +1685,79 @@ fun HomePageSectionContent(
         }
     }
 }
+
+/**
+ * A YouTube Music featured card: large artwork with the playlist's title and subtitle, opening the
+ * playlist on tap, plus the play, shuffle and radio actions YouTube Music attaches to the card.
+ */
+@Composable
+private fun HomeFeaturedCard(
+    card: HomePage.Section.FeaturedCard,
+    onOpen: () -> Unit,
+    onPlayEndpoint: (WatchEndpoint) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Surface(
+        onClick = onOpen,
+        shape = RoundedCornerShape(GridThumbnailCornerRadius),
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        modifier =
+            modifier
+                .padding(horizontal = 6.dp)
+                .width(FeaturedCardWidth),
+    ) {
+        Column {
+            AsyncImage(
+                model = card.thumbnail,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .aspectRatio(1f),
+            )
+            Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
+                Text(
+                    text = card.title,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                card.subtitle?.let { subtitle ->
+                    Text(
+                        text = subtitle,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+            val actions =
+                listOfNotNull(
+                    card.playEndpoint?.let { Triple(it, R.drawable.play, R.string.play) },
+                    card.shuffleEndpoint?.let { Triple(it, R.drawable.shuffle, R.string.shuffle) },
+                    card.radioEndpoint?.let { Triple(it, R.drawable.radio, R.string.start_radio) },
+                )
+            if (actions.isNotEmpty()) {
+                Row(modifier = Modifier.padding(start = 4.dp, end = 4.dp, bottom = 4.dp)) {
+                    actions.forEach { (endpoint, iconRes, labelRes) ->
+                        IconButton(onClick = { onPlayEndpoint(endpoint) }) {
+                            Icon(
+                                painter = painterResource(iconRes),
+                                contentDescription = stringResource(labelRes),
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+private val FeaturedCardWidth = 200.dp
 
 // ============== Helper Composables ==============
 
@@ -1986,10 +2083,18 @@ fun HomePageSectionTitle(
     navController: NavController,
     modifier: Modifier = Modifier,
     sectionKey: String? = null,
+    playerConnection: PlayerConnection? = null,
 ) {
     HomeSectionHeader(
         title = section.title,
         label = section.label,
+        // YouTube Music's own "Play all" for the shelf, when it provides one.
+        onPlay =
+            section.playEndpoint?.let { endpoint ->
+                playerConnection?.let { connection ->
+                    { connection.playQueue(YouTubeQueue(endpoint)) }
+                }
+            },
         thumbnail =
             section.thumbnail?.let { thumbnailUrl ->
                 {

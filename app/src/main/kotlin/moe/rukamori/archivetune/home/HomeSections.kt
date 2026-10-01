@@ -205,7 +205,11 @@ fun mergeRemoteHomeSections(sections: List<HomePage.Section>): List<HomePage.Sec
         } else {
             val existing = merged[existingIndex]
             merged[existingIndex] =
-                existing.copy(items = (existing.items + section.items).distinctBy { it.id })
+                existing.copy(
+                    items = (existing.items + section.items).distinctBy { it.id },
+                    featuredCards = (existing.featuredCards + section.featuredCards).distinctBy { it.id },
+                    playEndpoint = existing.playEndpoint ?: section.playEndpoint,
+                )
         }
     }
     return merged

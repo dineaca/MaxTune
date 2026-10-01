@@ -46,6 +46,7 @@
     <string name="filter_playlists">Playlists</string>
     <string name="filter_community_playlists">Community playlists</string>
     <string name="filter_featured_playlists">Featured playlists</string>
+    <string name="filter_podcasts">Podcasts</string>
     <string name="no_results_found">No results found</string>
     <string name="top_results">Top Results</string>
     <string name="most_played_badge">MOST PLAYED</string>

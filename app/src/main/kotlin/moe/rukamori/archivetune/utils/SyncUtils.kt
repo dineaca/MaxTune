@@ -283,7 +283,7 @@ class SyncUtils
             // working): it is what reveals duplicates, which earlier versions could create when the
             // remembered playlist failed to load once (an empty playlist, a network hiccup) and a
             // freshly created one had not yet shown up in the account list.
-            val accountPlaylists =
+            val accountPage =
                 YouTube
                     .library("FEmusic_liked_playlists")
                     .completed()
@@ -292,8 +292,18 @@ class SyncUtils
                         // Without the list nothing can be created safely; the remembered id is still
                         // fine to use.
                         return storedId
-                    }.items
-                    .filterIsInstance<PlaylistItem>()
+                    }
+            val accountPlaylists = accountPage.items.filterIsInstance<PlaylistItem>()
+            if (!accountPage.isComplete) {
+                // A partial list can miss the existing playlist, and creating one then makes a
+                // duplicate. Use what is known; create or merge only from a complete list.
+                Timber.w("Liked more sync: account playlist list is incomplete; not creating or merging")
+                return storedId
+                    ?: accountPlaylists
+                        .firstOrNull { it.isEditable && it.title.equals(title, ignoreCase = true) }
+                        ?.id
+                        ?.also { id -> context.dataStore.edit { it[LikedMorePlaylistBrowseIdKey] = id } }
+            }
             val sameTitle =
                 accountPlaylists.filter { it.isEditable && it.title.equals(title, ignoreCase = true) }
             val stored =
@@ -333,24 +343,34 @@ class SyncUtils
             targetId: String,
             duplicates: List<PlaylistItem>,
         ) {
-            val targetSongIds =
+            val targetPage =
                 YouTube
                     .playlist(targetId)
                     .completed()
                     .getOrElse { error ->
                         Timber.w(error, "Liked more sync: could not load $targetId to merge duplicates")
                         return
-                    }.songs
-                    .mapTo(HashSet()) { it.id }
+                    }
+            if (!targetPage.isComplete) {
+                Timber.w("Liked more sync: $targetId loaded only partially; merging duplicates later")
+                return
+            }
+            val targetSongIds = targetPage.songs.mapTo(HashSet()) { it.id }
             duplicates.forEach { duplicate ->
-                val duplicateSongs =
+                val duplicatePage =
                     YouTube
                         .playlist(duplicate.id)
                         .completed()
                         .getOrElse { error ->
                             Timber.w(error, "Liked more sync: could not load duplicate ${duplicate.id}")
                             return@forEach
-                        }.songs
+                        }
+                // Deleting a duplicate whose songs were only partly read would lose the rest.
+                if (!duplicatePage.isComplete) {
+                    Timber.w("Liked more sync: duplicate ${duplicate.id} loaded only partially; kept")
+                    return@forEach
+                }
+                val duplicateSongs = duplicatePage.songs
                 var allMerged = true
                 duplicateSongs
                     .map { it.id }
@@ -410,15 +430,21 @@ class SyncUtils
         private suspend fun syncLikedMoreSongsLocked() {
             val gen = syncGeneration.get()
             val playlistId = resolveLikedMorePlaylistId() ?: return
-            val remoteSongs =
+            val remotePage =
                 YouTube
                     .playlist(playlistId)
                     .completed()
                     .getOrElse { error ->
                         Timber.w(error, "Liked more sync: could not load playlist $playlistId")
                         return
-                    }.songs
-                    .distinctBy { it.id }
+                    }
+            // Two-way sync reads a missing song as a removal (or as a local addition to upload), so
+            // it must only run against the whole playlist.
+            if (!remotePage.isComplete) {
+                Timber.w("Liked more sync: playlist $playlistId loaded only partially; skipping this sync")
+                return
+            }
+            val remoteSongs = remotePage.songs.distinctBy { it.id }
             if (!isSyncStillEnabled(gen)) return
             val remoteById = remoteSongs.associateBy { it.id }
             val remoteIds = remoteById.keys
@@ -655,7 +681,12 @@ class SyncUtils
                                 .mapNotNull { song ->
                                     song.likedDate?.let { likedDate -> song.id to likedDate }
                                 }.toMap()
-                        if (authoritative) {
+                        // Removing likes missing from a partially loaded list would unlike songs
+                        // that are still liked on YouTube.
+                        if (!page.isComplete) {
+                            Timber.w("syncLikedSongs: liked songs loaded only partially; not removing stale likes")
+                        }
+                        if (authoritative && page.isComplete) {
                             val localLikedSongs = database.likedSongsByNameAsc().first()
                             if (!isSyncStillEnabled(gen)) return@onSuccess
                             val staleLikedSongs =
@@ -741,9 +772,13 @@ class SyncUtils
                         val localSongs = database.songsByNameAsc().first()
 
                         if (!isSyncStillEnabled(gen)) return@onSuccess
+                        if (!page.isComplete) {
+                            Timber.w("syncLibrarySongs: library loaded only partially; not removing stale songs")
+                        }
                         val staleLibrarySongs =
                             localSongs
                                 .asSequence()
+                                .filter { page.isComplete }
                                 .filter { !authoritative || !it.song.isLocal }
                                 .filterNot { it.id in remoteIds }
                                 .filterNot { it.id in pendingLikes }
@@ -813,9 +848,13 @@ class SyncUtils
                         val localAlbums = database.albumsLikedByNameAsc().first()
 
                         if (!isSyncStillEnabled(gen)) return@onSuccess
+                        if (!page.isComplete) {
+                            Timber.w("syncLikedAlbums: albums loaded only partially; not removing stale albums")
+                        }
                         val staleAlbums =
                             localAlbums
                                 .asSequence()
+                                .filter { page.isComplete }
                                 .filter { !authoritative || !it.album.isLocal }
                                 .filterNot { it.id in remoteIds }
                                 .map { it.album.localToggleLike() }
@@ -885,9 +924,13 @@ class SyncUtils
                         val localArtists = database.artistsBookmarkedByNameAsc().first()
 
                         if (!isSyncStillEnabled(gen)) return@onSuccess
+                        if (!page.isComplete) {
+                            Timber.w("syncArtistsSubscriptions: artists loaded only partially; not removing stale artists")
+                        }
                         val staleArtists =
                             localArtists
                                 .asSequence()
+                                .filter { page.isComplete }
                                 .filter { !authoritative || !it.artist.isLocal }
                                 .filterNot { it.id in remoteIds }
                                 .map { it.artist.copy(bookmarkedAt = null, lastUpdateTime = now) }
@@ -993,9 +1036,13 @@ class SyncUtils
                         val now = LocalDateTime.now()
                         val remoteLikedIds = remotePlaylists.map { it.id }.toSet()
 
+                        if (!page.isComplete) {
+                            Timber.w("syncSavedPlaylists: playlists loaded only partially; not removing stale playlists")
+                        }
                         val stalePlaylists =
                             localPlaylists
                                 .asSequence()
+                                .filter { page.isComplete }
                                 .map { it.playlist }
                                 .filter { it.browseId != null }
                                 .filter { it.browseId !in remoteLikedIds }
@@ -1178,7 +1225,7 @@ class SyncUtils
             Timber.d("syncPlaylist: Fetched ${songs.size} songs from remote")
 
             if (songs.isEmpty()) {
-                if (authoritative) {
+                if (authoritative && page.isComplete) {
                     database.withTransaction {
                         if (!isSyncStillEnabled(gen)) return@withTransaction
                         database.clearPlaylist(playlistId)
@@ -1206,7 +1253,17 @@ class SyncUtils
                     emptyList()
                 }
 
-            if (remoteIds == localIds) {
+            // The local copy is rewritten from the remote list below, so a partially loaded list
+            // would truncate it. Keep the local order then (only refresh song metadata), unless the
+            // local copy is still empty and the partial list is all there is.
+            val keepLocalOrder = !page.isComplete && localIds.isNotEmpty()
+            if (!page.isComplete) {
+                Timber.w(
+                    "syncPlaylist: $browseId loaded only partially (${remoteIds.size} songs); %s",
+                    if (keepLocalOrder) "keeping the local song list" else "saving the songs loaded so far",
+                )
+            }
+            if (remoteIds == localIds || keepLocalOrder) {
                 database.withTransaction {
                     songs.forEach { song ->
                         val existingSong = getSongByIdBlocking(song.id)
@@ -1217,7 +1274,7 @@ class SyncUtils
                         }
                     }
                 }
-                Timber.d("syncPlaylist: Local and remote are in sync, no changes needed")
+                Timber.d("syncPlaylist: Local song list kept; song metadata refreshed")
                 onProgress(remoteIds.size, remoteIds.size)
                 return@coroutineScope
             }

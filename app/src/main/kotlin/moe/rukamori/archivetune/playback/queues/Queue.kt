@@ -21,6 +21,12 @@ interface Queue {
 
     fun hasNextPage(): Boolean
 
+    /**
+     * True when [nextPage] starts with the item that already ends the queue (YouTube watch-next
+     * continuations do), so the auto-load path skips it instead of queueing it twice.
+     */
+    fun nextPageRepeatsLastItem(): Boolean = true
+
     suspend fun nextPage(): List<MediaItem>
 
     data class Status(

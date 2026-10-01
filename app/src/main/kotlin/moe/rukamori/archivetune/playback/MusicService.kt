@@ -7635,15 +7635,16 @@ class MusicService :
             player.repeatMode == REPEAT_MODE_OFF
         ) {
             scope.launch(SilentHandler) {
+                val queue = currentQueue
                 val mediaItems =
-                    currentQueue
+                    queue
                         .nextPage()
                         .filterPlaybackContent(
                             hideExplicit = dataStore.get(HideExplicitKey, false),
                             hideVideo = dataStore.get(HideVideoKey, false),
                         )
                 if (player.playbackState != STATE_IDLE) {
-                    player.addMediaItems(mediaItems.drop(1))
+                    player.addMediaItems(if (queue.nextPageRepeatsLastItem()) mediaItems.drop(1) else mediaItems)
                 } else {
                     requestDiscordSync(
                         reason = "player_idle_after_queue_extension",

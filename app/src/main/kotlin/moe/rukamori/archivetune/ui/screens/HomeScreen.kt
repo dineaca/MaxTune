@@ -744,6 +744,7 @@ private fun HomeContent(
                                 navController = navController,
                                 modifier = Modifier.animateItem(),
                                 sectionKey = sectionKey,
+                                playerConnection = playerConnection,
                             )
                         }
                         // YouTube Music's "From your library" only knows the account's online

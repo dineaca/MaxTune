@@ -68,6 +68,7 @@ import moe.rukamori.archivetune.innertube.YouTube.SearchFilter.Companion.FILTER_
 import moe.rukamori.archivetune.innertube.YouTube.SearchFilter.Companion.FILTER_ARTIST
 import moe.rukamori.archivetune.innertube.YouTube.SearchFilter.Companion.FILTER_COMMUNITY_PLAYLIST
 import moe.rukamori.archivetune.innertube.YouTube.SearchFilter.Companion.FILTER_FEATURED_PLAYLIST
+import moe.rukamori.archivetune.innertube.YouTube.SearchFilter.Companion.FILTER_PODCAST
 import moe.rukamori.archivetune.innertube.YouTube.SearchFilter.Companion.FILTER_SONG
 import moe.rukamori.archivetune.innertube.YouTube.SearchFilter.Companion.FILTER_VIDEO
 import moe.rukamori.archivetune.innertube.models.AlbumItem
@@ -136,6 +137,7 @@ fun OnlineSearchResult(
                 FILTER_ARTIST to stringResource(R.string.filter_artists),
                 FILTER_COMMUNITY_PLAYLIST to stringResource(R.string.filter_community_playlists),
                 FILTER_FEATURED_PLAYLIST to stringResource(R.string.filter_featured_playlists),
+                FILTER_PODCAST to stringResource(R.string.filter_podcasts),
             ).forEach { (sectionFilter, sectionTitle) ->
                 viewModel.viewStateMap[sectionFilter.value]
                     ?.items
@@ -154,6 +156,7 @@ fun OnlineSearchResult(
                 FILTER_ARTIST,
                 FILTER_COMMUNITY_PLAYLIST,
                 FILTER_FEATURED_PLAYLIST,
+                FILTER_PODCAST,
             ).all { viewModel.viewStateMap.containsKey(it.value) }
 
     LaunchedEffect(lazyListState) {
@@ -304,6 +307,7 @@ fun OnlineSearchResult(
                         FILTER_ARTIST to stringResource(R.string.filter_artists),
                         FILTER_COMMUNITY_PLAYLIST to stringResource(R.string.filter_community_playlists),
                         FILTER_FEATURED_PLAYLIST to stringResource(R.string.filter_featured_playlists),
+                        FILTER_PODCAST to stringResource(R.string.filter_podcasts),
                     ),
                 currentValue = searchFilter,
                 onValueUpdate = {
@@ -323,6 +327,7 @@ fun OnlineSearchResult(
                         FILTER_ARTIST to R.drawable.person,
                         FILTER_COMMUNITY_PLAYLIST to R.drawable.queue_music,
                         FILTER_FEATURED_PLAYLIST to R.drawable.playlist_play,
+                        FILTER_PODCAST to R.drawable.mic,
                     ),
             )
         }

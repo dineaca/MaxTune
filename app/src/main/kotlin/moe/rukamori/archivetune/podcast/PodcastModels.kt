@@ -38,6 +38,11 @@ data class PodcastUiState(
     val episodes: ImmutableList<PodcastEpisodeUiModel>,
     val isLoadingMore: Boolean,
     val canLoadMore: Boolean,
+    /** Playlist id YouTube Music saves the show under; null when the show cannot be saved. */
+    val playlistId: String? = null,
+    /** Whether the show is saved in the account's YouTube Music library. */
+    val isSaved: Boolean = false,
+    val isSavingChange: Boolean = false,
 )
 
 @Immutable
@@ -65,6 +70,8 @@ sealed interface PodcastAction {
     data object LoadMore : PodcastAction
 
     data object PlayAll : PodcastAction
+
+    data object ToggleSaved : PodcastAction
 
     data class PlayEpisode(
         val episodeId: String,

@@ -96,10 +96,11 @@ import moe.rukamori.archivetune.db.entities.PlaylistSongMap
 import moe.rukamori.archivetune.extensions.metadata
 import moe.rukamori.archivetune.extensions.toMediaItem
 import moe.rukamori.archivetune.extensions.togglePlayPause
+import moe.rukamori.archivetune.innertube.models.PlaylistItem
 import moe.rukamori.archivetune.innertube.models.SongItem
-import moe.rukamori.archivetune.innertube.models.WatchEndpoint
 import moe.rukamori.archivetune.models.toMediaMetadata
 import moe.rukamori.archivetune.playback.queues.ListQueue
+import moe.rukamori.archivetune.playback.queues.YouTubePlaylistQueue
 import moe.rukamori.archivetune.playback.queues.YouTubeQueue
 import moe.rukamori.archivetune.ui.component.DraggableScrollbar
 import moe.rukamori.archivetune.ui.component.ExpressivePullToRefreshBox
@@ -415,15 +416,10 @@ fun OnlinePlaylistScreen(
                                 addContentDescription = R.string.add_to_library,
                                 removeContentDescription = R.string.remove_from_library,
                                 onShuffle =
-                                    playlist.shuffleEndpoint?.let { shuffleEndpoint ->
-                                        {
-                                            playerConnection.playQueue(
-                                                YouTubeQueue.playlist(shuffleEndpoint),
-                                            )
-                                        }
-                                    } ?: songs.takeIf { it.isNotEmpty() }?.let { loadedSongs ->
-                                        // Some playlists (e.g. "Liked songs") come without a shuffle
-                                        // endpoint; shuffle them locally instead of hiding the button.
+                                    songs.takeIf { it.isNotEmpty() }?.let { loadedSongs ->
+                                        // Shuffle the loaded playlist locally: YouTube's shuffle queue can
+                                        // hold only one song for personal playlists, and some playlists
+                                        // (e.g. "Liked songs") have no shuffle endpoint at all.
                                         {
                                             if (viewModel.continuation == null) {
                                                 playerConnection.playQueue(
@@ -438,51 +434,46 @@ fun OnlinePlaylistScreen(
                                             } else {
                                                 // Not fully loaded: start the whole playlist from a random
                                                 // loaded song and let the player shuffle the rest.
-                                                val startSong = loadedSongs.random()
                                                 playerConnection.playQueue(
-                                                    YouTubeQueue.playlist(
-                                                        endpoint =
-                                                            startSong.toPlaylistPlaybackEndpoint(
-                                                                playlistId = playlist.id,
-                                                                playlistPlayParams = null,
-                                                            ),
-                                                        preloadItem = startSong.toMediaMetadata(),
+                                                    playlist.toPlaylistQueue(
+                                                        songs = loadedSongs,
+                                                        startIndex = loadedSongs.indices.random(),
+                                                        continuation = viewModel.continuation,
                                                     ),
                                                 )
                                                 playerConnection.player.setShuffleModeEnabled(true)
                                             }
                                         }
+                                    } ?: playlist.shuffleEndpoint?.let { shuffleEndpoint ->
+                                        {
+                                            playerConnection.playQueue(
+                                                YouTubeQueue.playlist(shuffleEndpoint),
+                                            )
+                                        }
                                     },
                                 onPlay =
-                                    playlist.playEndpoint?.let { playEndpoint ->
+                                    fallbackPlaySong?.let {
+                                        {
+                                            // Queue the loaded songs (the rest of the playlist follows
+                                            // page by page) instead of relying on YouTube's watch-next
+                                            // queue, which can hold only the first song for personal
+                                            // playlists such as Liked songs or "Mixed for you" mixes.
+                                            playerConnection.playQueue(
+                                                playlist.toPlaylistQueue(
+                                                    songs = songs,
+                                                    startIndex =
+                                                        songs
+                                                            .indexOfFirst { song -> !hideExplicit || !song.explicit }
+                                                            .coerceAtLeast(0),
+                                                    continuation = viewModel.continuation,
+                                                ),
+                                            )
+                                        }
+                                    } ?: playlist.playEndpoint?.let { playEndpoint ->
                                         {
                                             playerConnection.playQueue(
                                                 YouTubeQueue.playlist(playEndpoint),
                                             )
-                                        }
-                                    } ?: fallbackPlaySong?.let { firstSong ->
-                                        {
-                                            if (viewModel.continuation == null && songs.isNotEmpty()) {
-                                                // Fully loaded: queue every song locally so the rest
-                                                // of the playlist always follows the first one.
-                                                playerConnection.playQueue(
-                                                    ListQueue(
-                                                        title = playlist.title,
-                                                        items = songs.map { it.toMediaMetadata().toMediaItem() },
-                                                    ),
-                                                )
-                                            } else {
-                                                playerConnection.playQueue(
-                                                    YouTubeQueue.playlist(
-                                                        endpoint =
-                                                            firstSong.toPlaylistPlaybackEndpoint(
-                                                                playlistId = playlist.id,
-                                                                playlistPlayParams = null,
-                                                            ),
-                                                        preloadItem = firstSong.toMediaMetadata(),
-                                                    ),
-                                                )
-                                            }
                                         }
                                     },
                                 onToggleAdd =
@@ -736,29 +727,16 @@ fun OnlinePlaylistScreen(
                                             if (!selection) {
                                                 if (song.item.second.id == mediaMetadata?.id) {
                                                     playerConnection.player.togglePlayPause()
-                                                } else if (viewModel.continuation == null) {
-                                                    // Fully loaded: queue the whole playlist locally so
-                                                    // the remaining songs always follow the tapped one,
-                                                    // even when the remote watch endpoint yields nothing.
-                                                    playerConnection.playQueue(
-                                                        ListQueue(
-                                                            title = playlist.title,
-                                                            items = songs.map { it.toMediaMetadata().toMediaItem() },
-                                                            startIndex = song.item.first,
-                                                        ),
-                                                    )
                                                 } else {
+                                                    // Queue the whole playlist around the tapped song (the
+                                                    // not-yet-loaded rest follows page by page), so the
+                                                    // remaining songs always follow it even when YouTube's
+                                                    // watch-next queue yields only the tapped song.
                                                     playerConnection.playQueue(
-                                                        YouTubeQueue.playlist(
-                                                            endpoint =
-                                                                song.item.second
-                                                                    .toPlaylistPlaybackEndpoint(
-                                                                        playlistId = playlist.id,
-                                                                        playlistPlayParams =
-                                                                            playlist.playEndpoint
-                                                                                ?.params,
-                                                                    ),
-                                                            preloadItem = song.item.second.toMediaMetadata(),
+                                                        playlist.toPlaylistQueue(
+                                                            songs = songs,
+                                                            startIndex = song.item.first,
+                                                            continuation = viewModel.continuation,
                                                         ),
                                                     )
                                                 }
@@ -1004,15 +982,14 @@ fun OnlinePlaylistScreen(
     }
 }
 
-private fun SongItem.toPlaylistPlaybackEndpoint(
-    playlistId: String,
-    playlistPlayParams: String?,
-): WatchEndpoint {
-    val baseEndpoint = endpoint ?: WatchEndpoint(videoId = id)
-    return baseEndpoint.copy(
-        videoId = baseEndpoint.videoId ?: id,
-        playlistId = baseEndpoint.playlistId ?: playlistId,
-        playlistSetVideoId = baseEndpoint.playlistSetVideoId ?: setVideoId,
-        params = baseEndpoint.params ?: playlistPlayParams,
-    )
-}
+private fun PlaylistItem.toPlaylistQueue(
+    songs: List<SongItem>,
+    startIndex: Int,
+    continuation: String?,
+) = YouTubePlaylistQueue(
+    playlistId = id,
+    title = title,
+    songs = songs.map { it.toMediaMetadata() },
+    startIndex = startIndex,
+    continuation = continuation,
+)

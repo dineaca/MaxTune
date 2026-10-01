@@ -53,6 +53,8 @@ class LoadPodcastUseCase
                             episodes = ImmutableList.copyOf(episodes),
                             isLoadingMore = false,
                             canLoadMore = !page.continuation.isNullOrBlank(),
+                            playlistId = page.podcast.playlistId?.takeIf(String::isNotBlank),
+                            isSaved = page.isSaved,
                         ),
                     continuation = page.continuation?.takeIf(String::isNotBlank),
                 )

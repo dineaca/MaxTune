@@ -87,6 +87,7 @@ fun PodcastScreen(
     val onRetry = remember(viewModel) { { viewModel.onAction(PodcastAction.Retry) } }
     val onLoadMore = remember(viewModel) { { viewModel.onAction(PodcastAction.LoadMore) } }
     val onPlayAll = remember(viewModel) { { viewModel.onAction(PodcastAction.PlayAll) } }
+    val onToggleSaved = remember(viewModel) { { viewModel.onAction(PodcastAction.ToggleSaved) } }
     val onPlayEpisode = remember(viewModel) { { id: String -> viewModel.onAction(PodcastAction.PlayEpisode(id)) } }
     val onBack: () -> Unit = remember(navController) { { navController.navigateUp() } }
 
@@ -122,6 +123,7 @@ fun PodcastScreen(
         onRetry = onRetry,
         onLoadMore = onLoadMore,
         onPlayAll = onPlayAll,
+        onToggleSaved = onToggleSaved,
         onPlayEpisode = onPlayEpisode,
     )
 }
@@ -134,6 +136,7 @@ private fun PodcastScreenContent(
     onRetry: () -> Unit,
     onLoadMore: () -> Unit,
     onPlayAll: () -> Unit,
+    onToggleSaved: () -> Unit,
     onPlayEpisode: (String) -> Unit,
 ) {
     Box(modifier = Modifier.fillMaxSize()) {
@@ -167,6 +170,7 @@ private fun PodcastScreenContent(
                     uiState = state.uiState,
                     onLoadMore = onLoadMore,
                     onPlayAll = onPlayAll,
+                    onToggleSaved = onToggleSaved,
                     onPlayEpisode = onPlayEpisode,
                 )
             }
@@ -192,6 +196,7 @@ private fun PodcastSuccessContent(
     uiState: PodcastUiState,
     onLoadMore: () -> Unit,
     onPlayAll: () -> Unit,
+    onToggleSaved: () -> Unit,
     onPlayEpisode: (String) -> Unit,
 ) {
     val listState = rememberLazyListState()
@@ -223,12 +228,19 @@ private fun PodcastSuccessContent(
                 subtitle = subtitle,
                 metadata = stringResource(R.string.episodes),
                 description = null,
-                isAdded = false,
+                isAdded = uiState.isSaved,
                 addContentDescription = R.string.add_to_library,
                 removeContentDescription = R.string.remove_from_library,
                 onShuffle = null,
                 onPlay = onPlayAll,
-                onToggleAdd = null,
+                // Only shows that YouTube Music can save get the button; taps are ignored while a
+                // previous change is still being sent.
+                onToggleAdd =
+                    if (uiState.playlistId != null) {
+                        { if (!uiState.isSavingChange) onToggleSaved() }
+                    } else {
+                        null
+                    },
             )
         }
 

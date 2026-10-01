@@ -29,6 +29,23 @@ class PodcastRepository
                 }
             }
 
+        /** Saves or removes the show in the account's YouTube Music library. */
+        suspend fun setSaved(
+            playlistId: String,
+            saved: Boolean,
+        ): Result<Unit> =
+            withContext(Dispatchers.IO) {
+                try {
+                    YouTube
+                        .likePlaylist(playlistId, saved)
+                        .also { result -> result.rethrowCancellation() }
+                        .map { }
+                } catch (throwable: Throwable) {
+                    if (throwable is CancellationException) throw throwable
+                    Result.failure(throwable)
+                }
+            }
+
         suspend fun loadContinuation(continuation: String): Result<PodcastPage.Continuation> =
             withContext(Dispatchers.IO) {
                 try {
