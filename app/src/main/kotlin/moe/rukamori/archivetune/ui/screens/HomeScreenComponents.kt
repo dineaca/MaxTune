@@ -1464,55 +1464,50 @@ fun ForgottenFavoritesSection(
     modifier: Modifier = Modifier,
 ) {
     val distinctForgottenFavorites = remember(forgottenFavorites) { forgottenFavorites.distinctBy { it.id } }
-    val gridHeight =
-        GridThumbnailHeight +
-            with(LocalDensity.current) {
-                MaterialTheme.typography.bodyLarge.lineHeight
-                    .toDp() * 2 +
-                    MaterialTheme.typography.bodyMedium.lineHeight
-                        .toDp() * 2
+    if (distinctForgottenFavorites.isEmpty()) return
+
+    // Songs-only shelf: same compact multi-row list grid as Quick picks instead of large tiles.
+    BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
+        val widthFactor = if (maxWidth * 0.475f >= 320.dp) 0.475f else 0.9f
+        val itemWidth = maxWidth * widthFactor
+        val rows = min(4, distinctForgottenFavorites.size)
+        val snapLayoutInfoProvider =
+            remember(lazyGridState, widthFactor) {
+                buildSnapLayoutInfoProvider(
+                    lazyGridState = lazyGridState,
+                    positionInLayout = { layoutSize, itemSize ->
+                        layoutSize * widthFactor / 2f - itemSize / 2f
+                    },
+                )
             }
 
-    LazyHorizontalGrid(
-        state = lazyGridState,
-        rows = GridCells.Fixed(1),
-        contentPadding =
-            WindowInsets.systemBars
-                .only(WindowInsetsSides.Horizontal)
-                .asPaddingValues(),
-        modifier =
-            modifier
-                .fillMaxWidth()
-                .height(gridHeight),
-    ) {
-        items(
-            items = distinctForgottenFavorites,
-            key = { it.id },
-            contentType = { "forgotten_favorite_song" },
-        ) { song ->
-            SongGridItem(
-                song = song,
-                isActive = song.id == mediaMetadata?.id,
-                isPlaying = isPlaying,
-                modifier =
-                    Modifier
-                        .focusable()
-                        .combinedClickable(
+        LazyHorizontalGrid(
+            state = lazyGridState,
+            rows = GridCells.Fixed(rows),
+            flingBehavior = rememberSnapFlingBehavior(snapLayoutInfoProvider),
+            contentPadding =
+                WindowInsets.systemBars
+                    .only(WindowInsetsSides.Horizontal)
+                    .asPaddingValues(),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .height(ListItemHeight * rows),
+        ) {
+            items(
+                items = distinctForgottenFavorites,
+                key = { it.id },
+                contentType = { "forgotten_favorite_song" },
+            ) { song ->
+                SongListItem(
+                    song = song,
+                    showInLibraryIcon = true,
+                    isActive = song.id == mediaMetadata?.id,
+                    isPlaying = isPlaying,
+                    isSwipeable = false,
+                    trailingContent = {
+                        IconButton(
                             onClick = {
-                                if (song.id == mediaMetadata?.id) {
-                                    playerConnection.player.togglePlayPause()
-                                } else {
-                                    playerConnection.playQueue(
-                                        if (song.song.isLocal) {
-                                            ListQueue(items = listOf(song.toMediaItem()))
-                                        } else {
-                                            YouTubeQueue.radio(song.toMediaMetadata())
-                                        },
-                                    )
-                                }
-                            },
-                            onLongClick = {
-                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                                 menuState.show {
                                     SongMenu(
                                         originalSong = song,
@@ -1521,10 +1516,159 @@ fun ForgottenFavoritesSection(
                                     )
                                 }
                             },
-                        ),
-            )
+                        ) {
+                            Icon(
+                                painter = painterResource(R.drawable.more_vert),
+                                contentDescription = null,
+                            )
+                        }
+                    },
+                    modifier =
+                        Modifier
+                            .width(itemWidth)
+                            .focusable()
+                            .combinedClickable(
+                                onClick = {
+                                    if (song.id == mediaMetadata?.id) {
+                                        playerConnection.player.togglePlayPause()
+                                    } else {
+                                        playerConnection.playQueue(
+                                            if (song.song.isLocal) {
+                                                ListQueue(items = listOf(song.toMediaItem()))
+                                            } else {
+                                                YouTubeQueue.radio(song.toMediaMetadata())
+                                            },
+                                        )
+                                    }
+                                },
+                                onLongClick = {
+                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                    menuState.show {
+                                        SongMenu(
+                                            originalSong = song,
+                                            navController = navController,
+                                            onDismiss = menuState::dismiss,
+                                        )
+                                    }
+                                },
+                            ),
+                )
+            }
         }
     }
+}
+
+/**
+ * Compact multi-row list grid for remote shelves that hold only songs, matching the Quick picks
+ * list layout instead of large square tiles.
+ */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun RemoteSongListGrid(
+    songs: List<SongItem>,
+    mediaMetadata: MediaMetadata?,
+    isPlaying: Boolean,
+    navController: NavController,
+    playerConnection: PlayerConnection,
+    menuState: MenuState,
+    haptic: HapticFeedback,
+    contentTypeTag: String,
+    modifier: Modifier = Modifier,
+) {
+    if (songs.isEmpty()) return
+    BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
+        val widthFactor = if (maxWidth * 0.475f >= 320.dp) 0.475f else 0.9f
+        val itemWidth = maxWidth * widthFactor
+        val rows = min(4, songs.size)
+        val lazyGridState = rememberLazyGridState()
+        val snapLayoutInfoProvider =
+            remember(lazyGridState, widthFactor) {
+                buildSnapLayoutInfoProvider(
+                    lazyGridState = lazyGridState,
+                    positionInLayout = { layoutSize, itemSize ->
+                        layoutSize * widthFactor / 2f - itemSize / 2f
+                    },
+                )
+            }
+        LazyHorizontalGrid(
+            state = lazyGridState,
+            rows = GridCells.Fixed(rows),
+            flingBehavior = rememberSnapFlingBehavior(snapLayoutInfoProvider),
+            contentPadding =
+                WindowInsets.systemBars
+                    .only(WindowInsetsSides.Horizontal)
+                    .asPaddingValues(),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .height(ListItemHeight * rows),
+        ) {
+            items(
+                items = songs,
+                key = SongItem::id,
+                contentType = { contentTypeTag },
+            ) { song ->
+                YouTubeListItem(
+                    item = song,
+                    isActive = song.id == mediaMetadata?.id,
+                    isPlaying = isPlaying,
+                    isSwipeable = false,
+                    trailingContent = {
+                        IconButton(
+                            onClick = {
+                                menuState.show {
+                                    YouTubeSongMenu(
+                                        song = song,
+                                        navController = navController,
+                                        onDismiss = menuState::dismiss,
+                                    )
+                                }
+                            },
+                        ) {
+                            Icon(
+                                painter = painterResource(R.drawable.more_vert),
+                                contentDescription = null,
+                            )
+                        }
+                    },
+                    modifier =
+                        Modifier
+                            .width(itemWidth)
+                            .focusable()
+                            .combinedClickable(
+                                onClick = {
+                                    if (song.id == mediaMetadata?.id) {
+                                        playerConnection.player.togglePlayPause()
+                                    } else {
+                                        playerConnection.playQueue(
+                                            YouTubeQueue(
+                                                song.endpoint ?: WatchEndpoint(videoId = song.id),
+                                                song.toMediaMetadata(),
+                                            ),
+                                        )
+                                    }
+                                },
+                                onLongClick = {
+                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                    menuState.show {
+                                        YouTubeSongMenu(
+                                            song = song,
+                                            navController = navController,
+                                            onDismiss = menuState::dismiss,
+                                        )
+                                    }
+                                },
+                            ),
+                )
+            }
+        }
+    }
+}
+
+/** Returns the shelf's items as songs when every item is a song, otherwise null. */
+private fun List<YTItem>.asSongsOnlyOrNull(): List<SongItem>? {
+    if (isEmpty() || any { it !is SongItem }) return null
+    return filterIsInstance<SongItem>().distinctBy(SongItem::id)
 }
 
 /**
@@ -1587,6 +1731,22 @@ fun SimilarRecommendationsSection(
     scope: CoroutineScope,
     modifier: Modifier = Modifier,
 ) {
+    val songsOnly = remember(recommendation.items) { recommendation.items.asSongsOnlyOrNull() }
+    if (songsOnly != null) {
+        RemoteSongListGrid(
+            songs = songsOnly,
+            mediaMetadata = mediaMetadata,
+            isPlaying = isPlaying,
+            navController = navController,
+            playerConnection = playerConnection,
+            menuState = menuState,
+            haptic = haptic,
+            contentTypeTag = "similar_recommendation_song",
+            modifier = modifier,
+        )
+        return
+    }
+
     LazyRow(
         contentPadding =
             WindowInsets.systemBars
@@ -1630,6 +1790,26 @@ fun HomePageSectionContent(
     onOpenRemoteItem: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    // Shelves holding only songs (e.g. "Your daily discover") use the Quick picks list layout.
+    val songsOnly =
+        remember(section.items, section.featuredCards) {
+            if (section.featuredCards.isEmpty()) section.items.asSongsOnlyOrNull() else null
+        }
+    if (songsOnly != null) {
+        RemoteSongListGrid(
+            songs = songsOnly,
+            mediaMetadata = mediaMetadata,
+            isPlaying = isPlaying,
+            navController = navController,
+            playerConnection = playerConnection,
+            menuState = menuState,
+            haptic = haptic,
+            contentTypeTag = "remote_shelf_song",
+            modifier = modifier,
+        )
+        return
+    }
+
     LazyRow(
         contentPadding =
             WindowInsets.systemBars
