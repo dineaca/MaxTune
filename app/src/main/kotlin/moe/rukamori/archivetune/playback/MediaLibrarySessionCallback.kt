@@ -99,6 +99,7 @@ import moe.rukamori.archivetune.constants.HideExplicitKey
 import moe.rukamori.archivetune.constants.HideVideoKey
 import moe.rukamori.archivetune.constants.HomeSectionKeys
 import moe.rukamori.archivetune.constants.LikedMoreSongsKey
+import moe.rukamori.archivetune.constants.PermanentShuffleKey
 import moe.rukamori.archivetune.constants.MediaSessionConstants
 import moe.rukamori.archivetune.constants.MyTopFilter
 import moe.rukamori.archivetune.constants.PlaylistSongSortType
@@ -1687,9 +1688,15 @@ class MediaLibrarySessionCallback
                 if (resolvedMediaId.pathSegments().lastOrNull() == AUTO_ACTION_PLAY_ALL) {
                     // "Play" row of a folder that mixes songs with sub-folders or playlists: queue
                     // every song it holds, sub-items included, in the order listed, from the first.
-                    val songs = collectPlayAllSongs(mediaSession, resolvedMediaId.substringBeforeLast('/'))
+                    // With "Permanent shuffle" on, the collected songs are shuffled instead, like
+                    // every queue started in the app.
+                    val songs =
+                        collectPlayAllSongs(mediaSession, resolvedMediaId.substringBeforeLast('/'))
+                            .let { if (permanentShuffleEnabled()) it.shuffled() else it }
                     if (songs.isEmpty()) return@future defaultResult
                     withContext(Dispatchers.Main.immediate) {
+                        // The queue is already in play order; a player shuffle on top would make
+                        // the car's queue differ from what plays.
                         mediaSession.player.shuffleModeEnabled = false
                     }
                     return@future MediaSession.MediaItemsWithStartPosition(songs, 0, 0L)
@@ -1704,7 +1711,12 @@ class MediaLibrarySessionCallback
                         // auto_folder/<folderId>/<action>
                         //   or auto_folder/<folderId>/<subId>/<action>
                         val subId = if (path.size >= 4) path.getOrNull(2) else null
-                        val songs = autoFolderSongs(folderId, subId)
+                        // "Shuffle" always shuffles; "Play" keeps the listed order unless
+                        // "Permanent shuffle" is on.
+                        val shuffle = action == AUTO_FOLDER_ACTION_SHUFFLE || permanentShuffleEnabled()
+                        val songs =
+                            autoFolderSongs(folderId, subId)
+                                .let { if (shuffle) it.shuffled() else it }
                         if (songs.isEmpty()) return@future defaultResult
                         withContext(Dispatchers.Main.immediate) {
                             // The queue is already randomized; a second player shuffle would make
@@ -1853,7 +1865,9 @@ class MediaLibrarySessionCallback
                         // Without a song the artist itself was selected: play all of it from the top.
                         val songId = path.getOrNull(2)
                         val artistId = path.getOrNull(1)?.let(AutoMediaId::decode) ?: return@future defaultResult
-                        val songs = database.artistSongsByCreateDateAsc(artistId).first()
+                        val songs =
+                            database.artistSongsByCreateDateAsc(artistId).first()
+                                .let { if (songId == null && permanentShuffleEnabled()) it.shuffled() else it }
                         MediaSession.MediaItemsWithStartPosition(
                             songs.map { it.toMediaItem() },
                             songs.indexOfFirst { it.id == songId }.takeIf { it != -1 } ?: 0,
@@ -1866,9 +1880,12 @@ class MediaLibrarySessionCallback
                         val albumId = path.getOrNull(1)?.let(AutoMediaId::decode) ?: return@future defaultResult
                         val albumWithSongs =
                             database.albumWithSongs(albumId).first() ?: return@future defaultResult
+                        val albumSongs =
+                            albumWithSongs.songs
+                                .let { if (songId == null && permanentShuffleEnabled()) it.shuffled() else it }
                         MediaSession.MediaItemsWithStartPosition(
-                            albumWithSongs.songs.map { it.toMediaItem() },
-                            albumWithSongs.songs.indexOfFirst { it.id == songId }.takeIf { it != -1 }
+                            albumSongs.map { it.toMediaItem() },
+                            albumSongs.indexOfFirst { it.id == songId }.takeIf { it != -1 }
                                 ?: 0,
                             startPositionMs,
                         )
@@ -1896,14 +1913,18 @@ class MediaLibrarySessionCallback
                                 action == PLAYLIST_ACTION_SHUFFLE -> path.getOrNull(3)
                                 else -> path.getOrNull(2)
                             }
+                        // Selecting the playlist itself (no song picked) follows "Permanent shuffle".
+                        val shuffle =
+                            action == PLAYLIST_ACTION_SHUFFLE ||
+                                (selectedSongId == null && sortOption == null && permanentShuffleEnabled())
                         val songs =
                             playlistSongs(
                                 playlistId = playlistId,
                                 sortOption = sortOption,
                             ).let { songs ->
-                                if (action == PLAYLIST_ACTION_SHUFFLE) songs.shuffled() else songs
+                                if (shuffle) songs.shuffled() else songs
                             }
-                        if (action == PLAYLIST_ACTION_SHUFFLE) {
+                        if (shuffle) {
                             withContext(Dispatchers.Main.immediate) {
                                 mediaSession.player.shuffleModeEnabled = false
                             }
@@ -1922,11 +1943,15 @@ class MediaLibrarySessionCallback
                         val action = path.getOrNull(2)
                         val selectedSongId =
                             if (action == PLAYLIST_ACTION_SHUFFLE) path.getOrNull(3) else path.getOrNull(2)
+                        // Selecting the playlist itself (no song picked) follows "Permanent shuffle".
+                        val shuffle =
+                            action == PLAYLIST_ACTION_SHUFFLE ||
+                                (selectedSongId == null && permanentShuffleEnabled())
                         val songs =
                             onlinePlaylistSongs(playlistId).let { songs ->
-                                if (action == PLAYLIST_ACTION_SHUFFLE) songs.shuffled() else songs
+                                if (shuffle) songs.shuffled() else songs
                             }
-                        if (action == PLAYLIST_ACTION_SHUFFLE) {
+                        if (shuffle) {
                             withContext(Dispatchers.Main.immediate) {
                                 mediaSession.player.shuffleModeEnabled = false
                             }
@@ -3815,6 +3840,9 @@ class MediaLibrarySessionCallback
 
         private fun autoSubFolderTitle(subFolder: AutoFolderChild.SubFolder): String =
             subFolder.title.ifBlank { context.getString(R.string.custom) }
+
+        /** "Permanent shuffle": every queue started from the car is shuffled, as in the app. */
+        private fun permanentShuffleEnabled(): Boolean = context.dataStore.get(PermanentShuffleKey, false)
 
         private fun drawableUri(
             @DrawableRes id: Int,

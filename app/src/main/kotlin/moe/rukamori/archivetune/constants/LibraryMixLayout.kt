@@ -60,6 +60,22 @@ fun String?.toLibraryShortcutOrder(): List<LibraryShortcut> = parseEnumOrder(thi
 fun List<LibraryShortcut>.toLibraryShortcutPreference(): String = distinct().joinToString(",") { it.name }
 
 /**
+ * The Library shortcuts the user has enabled, in their configured order: the same list the Library
+ * page shows. Home's "From your library" and the Android Auto shelf of the same name follow it too.
+ */
+fun visibleLibraryShortcuts(
+    orderPreference: String?,
+    hidden: Set<String>,
+    likedMoreSongsEnabled: Boolean,
+): List<LibraryShortcut> =
+    orderPreference
+        .toLibraryShortcutOrder()
+        .filter { shortcut ->
+            shortcut.name !in hidden &&
+                (shortcut != LibraryShortcut.LIKED_MORE || likedMoreSongsEnabled)
+        }
+
+/**
  * Saved entries first, in their saved order; entries missing from [saved] (new ones, or none saved
  * yet) follow in their default order. Unknown names are ignored.
  */

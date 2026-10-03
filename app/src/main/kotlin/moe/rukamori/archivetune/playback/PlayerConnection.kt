@@ -332,7 +332,7 @@ class PlayerConnection(
             service.requestTogetherControl(moe.rukamori.archivetune.together.ControlAction.SkipPrevious)
             return
         }
-        player.seekToPrevious()
+        service.seekToPreviousWithPolicy()
         player.prepare()
         player.playWhenReady = true
     }

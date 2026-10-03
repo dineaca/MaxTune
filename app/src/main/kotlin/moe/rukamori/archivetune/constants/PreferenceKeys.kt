@@ -348,6 +348,12 @@ enum class PlayerStreamClient {
 val PersistentQueueKey = booleanPreferencesKey("persistentQueue")
 val PreloadNextSongKey = booleanPreferencesKey("preloadNextSong")
 val PermanentShuffleKey = booleanPreferencesKey("permanentShuffle")
+
+/**
+ * Share (percent) of the current song after which "previous" restarts it instead of going to the
+ * previous song. 0 = always go to the previous song when there is one.
+ */
+val PreviousRestartThresholdPercentKey = intPreferencesKey("previousRestartThresholdPercent")
 val SkipSilenceKey = booleanPreferencesKey("skipSilence")
 val AudioNormalizationKey = booleanPreferencesKey("audioNormalization")
 val AudioOffload = booleanPreferencesKey("audioOffload")

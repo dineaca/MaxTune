@@ -91,6 +91,8 @@ import coil3.request.ImageRequest
 import coil3.request.crossfade
 import coil3.size.Size
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
+import moe.rukamori.archivetune.utils.collectYtSongsInBatches
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.constants.GridThumbnailHeight
 import moe.rukamori.archivetune.constants.ListItemHeight
@@ -2025,10 +2027,48 @@ fun SimilarRecommendationsTitle(
     recommendation: SimilarRecommendation,
     navController: NavController,
     modifier: Modifier = Modifier,
+    playerConnection: PlayerConnection? = null,
+    scope: CoroutineScope? = null,
 ) {
+    val context = LocalContext.current
+    val loadingQueueMessage = stringResource(R.string.loading_songs_into_queue)
+    val noResultsMessage = stringResource(R.string.no_results_found)
+    // Same "Play all" button as the other shelves: the shelf's songs first, then the songs of its
+    // playlists and albums, fed into the queue in batches so playback starts right away.
+    val onPlay: (() -> Unit)? =
+        if (playerConnection != null && scope != null && recommendation.items.isNotEmpty()) {
+            {
+                scope.launch {
+                    val hasContainers = recommendation.items.any { it is PlaylistItem || it is AlbumItem }
+                    if (hasContainers) {
+                        android.widget.Toast
+                            .makeText(context, loadingQueueMessage, android.widget.Toast.LENGTH_SHORT)
+                            .show()
+                    }
+                    var started = false
+                    val queueTitle = "${context.getString(R.string.similar_to)} ${recommendation.title.title}"
+                    collectYtSongsInBatches(recommendation.items, shuffle = false) { batch, isFirst ->
+                        if (isFirst) {
+                            playerConnection.playQueue(ListQueue(title = queueTitle, items = batch))
+                        } else {
+                            playerConnection.addToQueue(batch)
+                        }
+                        started = true
+                    }
+                    if (!started) {
+                        android.widget.Toast
+                            .makeText(context, noResultsMessage, android.widget.Toast.LENGTH_SHORT)
+                            .show()
+                    }
+                }
+            }
+        } else {
+            null
+        }
     HomeSectionHeader(
         label = stringResource(R.string.similar_to),
         title = recommendation.title.title,
+        onPlay = onPlay,
         thumbnail =
             recommendation.title.thumbnailUrl?.let { thumbnailUrl ->
                 {
@@ -2084,7 +2124,13 @@ fun HomePageSectionTitle(
     modifier: Modifier = Modifier,
     sectionKey: String? = null,
     playerConnection: PlayerConnection? = null,
+    /** Open the shelf's own page (when [sectionKey] is known) even if YouTube offers a browse page. */
+    openShelfPage: Boolean = false,
 ) {
+    val shelfPageClick: (() -> Unit)? =
+        sectionKey?.let { key ->
+            { navController.navigate("home_section/${android.net.Uri.encode(key)}") }
+        }
     HomeSectionHeader(
         title = section.title,
         label = section.label,
@@ -2115,7 +2161,7 @@ fun HomePageSectionTitle(
                 }
             },
         onClick =
-            section.endpoint?.browseId?.let { browseId ->
+            shelfPageClick?.takeIf { openShelfPage } ?: section.endpoint?.browseId?.let { browseId ->
                 {
                     when {
                         browseId == "FEmusic_moods_and_genres" -> navController.navigate(Screens.MoodAndGenres.route)
@@ -2127,11 +2173,10 @@ fun HomePageSectionTitle(
                         )
                     }
                 }
-            } ?: sectionKey?.let { key ->
+            }
                 // No remote "more" endpoint: open the shelf's own items on a dedicated page so the
                 // arrow never does nothing.
-                { navController.navigate("home_section/${android.net.Uri.encode(key)}") }
-            },
+                ?: shelfPageClick,
         showArrow = true,
         modifier = modifier,
     )

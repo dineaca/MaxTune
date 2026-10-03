@@ -424,23 +424,64 @@ class HomeViewModel
          * The app's library collections as the car sees them in "From your library": virtual
          * playlists the Android Auto tree resolves itself (see `MediaLibrarySessionCallback`).
          */
-        private suspend fun libraryCollectionSnapshotItems(): List<moe.rukamori.archivetune.home.HomeSnapshotItem> {
-            val likedMoreEnabled =
-                context.dataStore.data.first()[moe.rukamori.archivetune.constants.LikedMoreSongsKey] == true
-            fun collection(
-                id: String,
-                titleRes: Int,
-            ) = moe.rukamori.archivetune.home.HomeSnapshotItem(
-                type = moe.rukamori.archivetune.home.HomeSnapshotItemType.LOCAL_PLAYLIST,
-                id = id,
-                title = context.getString(titleRes),
-            )
-            return buildList {
-                add(collection(PlaylistEntity.LIKED_PLAYLIST_ID, R.string.liked_songs))
-                if (likedMoreEnabled) add(collection(PlaylistEntity.LIKED_MORE_PLAYLIST_ID, R.string.liked_more_songs))
-                add(collection(PlaylistEntity.DOWNLOADED_PLAYLIST_ID, R.string.downloaded_songs))
-                add(collection(PlaylistEntity.CACHED_PLAYLIST_ID, R.string.cached_songs))
-                add(collection(PlaylistEntity.LOCAL_FILES_PLAYLIST_ID, R.string.local_songs))
+        /**
+         * The enabled Library shortcuts in their configured order (Settings > Library items), then
+         * every saved playlist of the library, so the car's shelf lists the whole library and stays
+         * current when a shortcut is toggled or a playlist is added without waiting for a feed refresh.
+         */
+        private fun libraryCollectionSnapshotItems(): Flow<List<moe.rukamori.archivetune.home.HomeSnapshotItem>> {
+            val shortcuts =
+                context.dataStore.data
+                    .map { preferences ->
+                        moe.rukamori.archivetune.constants.visibleLibraryShortcuts(
+                            orderPreference = preferences[moe.rukamori.archivetune.constants.LibraryShortcutOrderKey],
+                            hidden = preferences[moe.rukamori.archivetune.constants.LibraryShortcutHiddenKey].orEmpty(),
+                            likedMoreSongsEnabled = preferences[moe.rukamori.archivetune.constants.LikedMoreSongsKey] == true,
+                        )
+                    }.distinctUntilChanged()
+            val playlists =
+                database
+                    .playlists(moe.rukamori.archivetune.constants.PlaylistSortType.CUSTOM, descending = false)
+                    .map { list -> list.map { Triple(it.id, it.playlist.name, it.thumbnails.firstOrNull()) } }
+                    .distinctUntilChanged()
+            return combine(shortcuts, playlists) { visibleShortcuts, savedPlaylists ->
+                fun collection(
+                    id: String,
+                    titleRes: Int,
+                ) = moe.rukamori.archivetune.home.HomeSnapshotItem(
+                    type = moe.rukamori.archivetune.home.HomeSnapshotItemType.LOCAL_PLAYLIST,
+                    id = id,
+                    title = context.getString(titleRes),
+                )
+                buildList {
+                    visibleShortcuts.forEach { shortcut ->
+                        when (shortcut) {
+                            moe.rukamori.archivetune.constants.LibraryShortcut.LIKED ->
+                                add(collection(PlaylistEntity.LIKED_PLAYLIST_ID, R.string.liked_songs))
+                            moe.rukamori.archivetune.constants.LibraryShortcut.LIKED_MORE ->
+                                add(collection(PlaylistEntity.LIKED_MORE_PLAYLIST_ID, R.string.liked_more_songs))
+                            moe.rukamori.archivetune.constants.LibraryShortcut.DOWNLOADED ->
+                                add(collection(PlaylistEntity.DOWNLOADED_PLAYLIST_ID, R.string.downloaded_songs))
+                            moe.rukamori.archivetune.constants.LibraryShortcut.CACHED ->
+                                add(collection(PlaylistEntity.CACHED_PLAYLIST_ID, R.string.cached_songs))
+                            moe.rukamori.archivetune.constants.LibraryShortcut.LOCAL ->
+                                add(collection(PlaylistEntity.LOCAL_FILES_PLAYLIST_ID, R.string.local_songs))
+                            // "My Top" is a ranking computed on the Library page; the car tree has no
+                            // playlist for it.
+                            moe.rukamori.archivetune.constants.LibraryShortcut.MY_TOP -> Unit
+                        }
+                    }
+                    savedPlaylists.forEach { (id, name, thumbnail) ->
+                        add(
+                            moe.rukamori.archivetune.home.HomeSnapshotItem(
+                                type = moe.rukamori.archivetune.home.HomeSnapshotItemType.LOCAL_PLAYLIST,
+                                id = id,
+                                title = name,
+                                thumbnailUrl = thumbnail,
+                            ),
+                        )
+                    }
+                }
             }
         }
 
@@ -451,12 +492,12 @@ class HomeViewModel
                 screenState
                     .filterIsInstance<HomeScreenState.Success>()
                     .filterNot { it.uiState.isRefreshing }
-                    .map { state ->
+                    .combine(libraryCollectionSnapshotItems()) { state, libraryCollections ->
                         homeContentSnapshot(
                             uiState = state.uiState,
                             quickPicksLabel = quickPicksLabel,
                             reservedTitles = reservedTitles,
-                            libraryCollections = libraryCollectionSnapshotItems(),
+                            libraryCollections = libraryCollections,
                         )
                     }.filter { it.isNotEmpty() }
                     .distinctUntilChanged()

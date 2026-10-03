@@ -84,6 +84,112 @@ fun ContentCustomizationSettings(
                     dragModifier = Modifier, showVisibilityToggle = false, showDragHandle = false,
                 )
             }
+            item(key = "home_top_bar") {
+                ReorderRow(
+                    key = "content_home_top_bar", title = stringResource(R.string.customize_content_home_top_bar),
+                    iconRes = R.drawable.more_horiz, thumbnailUrl = null, hidden = false,
+                    configurable = true,
+                    onConfigure = { navController.navigate("settings/content_customization/home_top_bar") },
+                    onRowClick = { navController.navigate("settings/content_customization/home_top_bar") },
+                    onVisibilityChange = {},
+                    dragModifier = Modifier, showVisibilityToggle = false, showDragHandle = false,
+                )
+            }
+        }
+    }
+}
+
+@androidx.annotation.StringRes
+private fun homeTopBarActionTitleRes(action: HomeTopBarAction): Int =
+    when (action) {
+        HomeTopBarAction.HISTORY -> R.string.history
+        HomeTopBarAction.NEWS -> R.string.news
+        HomeTopBarAction.NEW_RELEASES -> R.string.new_releases
+    }
+
+@androidx.annotation.DrawableRes
+private fun homeTopBarActionIconRes(action: HomeTopBarAction): Int =
+    when (action) {
+        HomeTopBarAction.HISTORY -> R.drawable.history
+        HomeTopBarAction.NEWS -> R.drawable.newspaper
+        HomeTopBarAction.NEW_RELEASES -> R.drawable.new_release
+    }
+
+/**
+ * Home top bar editor: reorder and show/hide the History, News and New releases buttons (Settings
+ * always stays, last), and show/hide the floating "…" button of the Home screen.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ContentCustomizationHomeTopBarSettings(
+    navController: NavController,
+) {
+    val (actionOrder, setActionOrder) = rememberPreference(HomeTopBarActionOrderKey, "")
+    val (hiddenActions, setHiddenActions) = rememberPreference(HomeTopBarActionHiddenKey, emptySet<String>())
+    val (showOverflowFab, setShowOverflowFab) = rememberPreference(ShowHomeOverflowFabKey, true)
+    val storedActions = remember(actionOrder) { actionOrder.toHomeTopBarActionOrder() }
+    // Reordered locally during a drag and persisted when it ends; see ContentCustomizationLibrarySettings.
+    var actions by remember { mutableStateOf(storedActions) }
+    var pendingOrder by remember { mutableStateOf(false) }
+    val listState = rememberLazyListState()
+    val reorderState = rememberReorderableLazyListState(listState) { from, to ->
+        val fromIndex = actions.indexOfFirst { "top_bar:${it.name}" == from.key }
+        val toIndex = actions.indexOfFirst { "top_bar:${it.name}" == to.key }
+        if (fromIndex >= 0 && toIndex >= 0) {
+            actions = actions.toMutableList().apply { add(toIndex, removeAt(fromIndex)) }
+            pendingOrder = true
+        }
+    }
+    LaunchedEffect(storedActions) {
+        if (!pendingOrder && !reorderState.isAnyItemDragging) actions = storedActions
+    }
+    LaunchedEffect(reorderState.isAnyItemDragging) {
+        if (!reorderState.isAnyItemDragging && pendingOrder) {
+            setActionOrder(actions.toHomeTopBarActionPreference())
+            pendingOrder = false
+        }
+    }
+    Scaffold(
+        topBar = { TopAppBar(title = { Text(stringResource(R.string.customize_content_home_top_bar)) }, navigationIcon = {
+            IconButton(onClick = navController::navigateUp) { Icon(painterResource(R.drawable.arrow_back), null) }
+        }) },
+        contentWindowInsets = LocalPlayerAwareWindowInsets.current,
+    ) { padding ->
+        LazyColumn(Modifier.fillMaxSize().padding(padding), state = listState, contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            item(key = "__hint__") { ReorderHint(R.string.android_auto_reorder_hint) }
+            items(actions, key = { "top_bar:${it.name}" }) { action ->
+                ReorderableItem(reorderState, key = "top_bar:${action.name}") {
+                    ReorderRow(
+                        key = "top_bar:${action.name}",
+                        title = stringResource(homeTopBarActionTitleRes(action)),
+                        iconRes = homeTopBarActionIconRes(action),
+                        thumbnailUrl = null,
+                        hidden = action.name in hiddenActions,
+                        configurable = false,
+                        onConfigure = {},
+                        onVisibilityChange = { visible ->
+                            setHiddenActions(if (visible) hiddenActions - action.name else hiddenActions + action.name)
+                        },
+                        dragModifier = Modifier.draggableHandle(),
+                    )
+                }
+            }
+            item(key = "__fab_spacer__") { Spacer(Modifier.height(8.dp)) }
+            item(key = "home_overflow_fab") {
+                // A fixed control rather than a top bar button, so it has a switch but no handle.
+                ReorderRow(
+                    key = "home_overflow_fab",
+                    title = stringResource(R.string.customize_content_home_overflow_fab),
+                    iconRes = R.drawable.more_horiz,
+                    thumbnailUrl = null,
+                    hidden = !showOverflowFab,
+                    configurable = false,
+                    onConfigure = {},
+                    onVisibilityChange = setShowOverflowFab,
+                    dragModifier = Modifier,
+                    showDragHandle = false,
+                )
+            }
         }
     }
 }

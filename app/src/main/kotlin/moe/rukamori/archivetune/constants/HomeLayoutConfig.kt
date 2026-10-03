@@ -7,6 +7,7 @@
 
 package moe.rukamori.archivetune.constants
 
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import org.json.JSONArray
@@ -76,6 +77,31 @@ object HomeSectionKeys {
 // preference; it must not be added to BackupArchiveRepository.NON_PORTABLE_PREFERENCE_KEYS.
 val HomeSectionOrderKey = stringPreferencesKey("homeSectionOrder")
 val HomeSectionHiddenKey = stringSetPreferencesKey("homeSectionHidden")
+
+/** Shortcut buttons of the Home top bar (before Settings, which always stays), in default order. */
+enum class HomeTopBarAction {
+    HISTORY,
+    NEWS,
+    NEW_RELEASES,
+}
+
+val HomeTopBarActionOrderKey = stringPreferencesKey("homeTopBarActionOrder")
+val HomeTopBarActionHiddenKey = stringSetPreferencesKey("homeTopBarActionHidden")
+
+/** Whether the floating "…" button (music recognition, Music Together, shuffle) shows on Home. */
+val ShowHomeOverflowFabKey = booleanPreferencesKey("showHomeOverflowFab")
+
+/** Saved actions first, in their saved order; actions not saved yet follow in default order. */
+fun String?.toHomeTopBarActionOrder(): List<HomeTopBarAction> {
+    val parsed =
+        orEmpty()
+            .split(",")
+            .mapNotNull { name -> HomeTopBarAction.entries.firstOrNull { it.name == name.trim() } }
+            .distinct()
+    return parsed + HomeTopBarAction.entries.filterNot(parsed::contains)
+}
+
+fun List<HomeTopBarAction>.toHomeTopBarActionPreference(): String = distinct().joinToString(",") { it.name }
 
 /**
  * Snapshot of the shelves the Home feed last rendered, persisted so that surfaces without access to

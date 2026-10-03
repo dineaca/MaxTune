@@ -48,7 +48,18 @@ import moe.rukamori.archivetune.LocalPlayerConnection
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.constants.GridThumbnailHeight
 import moe.rukamori.archivetune.constants.HomeSectionKeys
+import moe.rukamori.archivetune.constants.LibraryShortcut
+import moe.rukamori.archivetune.constants.LibraryShortcutHiddenKey
+import moe.rukamori.archivetune.constants.LibraryShortcutOrderKey
+import moe.rukamori.archivetune.constants.LikedMoreSongsKey
 import moe.rukamori.archivetune.constants.QuickPicks
+import moe.rukamori.archivetune.constants.TopSize
+import moe.rukamori.archivetune.constants.visibleLibraryShortcuts
+import moe.rukamori.archivetune.home.isFromYourLibraryShelf
+import moe.rukamori.archivetune.ui.screens.library.libraryShortcutIconRes
+import moe.rukamori.archivetune.ui.screens.library.libraryShortcutTitleRes
+import moe.rukamori.archivetune.utils.rememberPreference
+import androidx.compose.foundation.layout.height
 import moe.rukamori.archivetune.db.entities.Song
 import moe.rukamori.archivetune.extensions.toMediaItem
 import moe.rukamori.archivetune.extensions.togglePlayPause
@@ -143,6 +154,21 @@ fun HomeSectionScreen(
                     uiState.accountPlaylists.distinctBy { it.id }
 
                 else -> entry?.remoteSection?.items.orEmpty().distinctBy { it.id }
+            }
+        }
+    // "From your library" lists the app's own library items first, exactly as the Library tab's
+    // shortcuts are configured (Settings > Library items): same order, same enabled set.
+    val isLibraryShelf = entry?.remoteSection?.isFromYourLibraryShelf() == true
+    val (shortcutOrderPreference) = rememberPreference(LibraryShortcutOrderKey, "")
+    val (hiddenShortcuts) = rememberPreference(LibraryShortcutHiddenKey, emptySet<String>())
+    val (likedMoreSongsEnabled) = rememberPreference(LikedMoreSongsKey, false)
+    val (topSize) = rememberPreference(TopSize, "50")
+    val libraryShortcuts =
+        remember(isLibraryShelf, shortcutOrderPreference, hiddenShortcuts, likedMoreSongsEnabled) {
+            if (isLibraryShelf) {
+                visibleLibraryShortcuts(shortcutOrderPreference, hiddenShortcuts, likedMoreSongsEnabled)
+            } else {
+                emptyList()
             }
         }
     val ytSongs = remember(ytItems) { ytItems.filterIsInstance<SongItem>() }
@@ -256,6 +282,53 @@ fun HomeSectionScreen(
                                 .map { HeaderDownloadItem(it.mediaId, it.mediaMetadata.title?.toString().orEmpty()) }
                         }
                     },
+                )
+            }
+        }
+
+        if (libraryShortcuts.isNotEmpty()) {
+            if (queueItems.isEmpty() && otherItems.isEmpty()) {
+                item(key = "library_title_spacer", span = { GridItemSpan(maxLineSpan) }) {
+                    // No hero header to push the list below the top app bar.
+                    androidx.compose.foundation.layout.Spacer(
+                        Modifier.height(systemBarsTopPadding + 64.dp),
+                    )
+                }
+            }
+            item(key = "library_items_title", span = { GridItemSpan(maxLineSpan) }) {
+                NavigationTitle(stringResource(R.string.home_library_items))
+            }
+            items(
+                items = libraryShortcuts,
+                key = { "library_shortcut_${it.name}" },
+                span = { GridItemSpan(maxLineSpan) },
+                contentType = { "library_shortcut" },
+            ) { shortcut ->
+                val shortcutTitle =
+                    if (shortcut == LibraryShortcut.MY_TOP) {
+                        "${stringResource(R.string.my_top)} $topSize"
+                    } else {
+                        stringResource(libraryShortcutTitleRes(shortcut))
+                    }
+                androidx.compose.material3.ListItem(
+                    headlineContent = { Text(shortcutTitle) },
+                    leadingContent = {
+                        Icon(
+                            painter = painterResource(libraryShortcutIconRes(shortcut)),
+                            contentDescription = null,
+                        )
+                    },
+                    trailingContent = {
+                        Icon(
+                            painter = painterResource(R.drawable.arrow_forward),
+                            contentDescription = null,
+                        )
+                    },
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .clickable { navController.navigate(libraryShortcutRoute(shortcut, topSize)) }
+                            .animateItem(),
                 )
             }
         }
@@ -454,7 +527,7 @@ fun HomeSectionScreen(
         ytItemGroup(R.string.artists, artistItems)
         ytItemGroup(R.string.podcast, miscItems)
 
-        if (queueItems.isEmpty() && otherItems.isEmpty()) {
+        if (queueItems.isEmpty() && otherItems.isEmpty() && libraryShortcuts.isEmpty()) {
             item(key = "empty", span = { GridItemSpan(maxLineSpan) }) {
                 EmptyPlaceholder(
                     icon = R.drawable.music_note,
@@ -477,3 +550,17 @@ fun HomeSectionScreen(
         scrollBehavior = scrollBehavior,
     )
 }
+
+/** Destination of a Library shortcut, the same one its card on the Library tab opens. */
+private fun libraryShortcutRoute(
+    shortcut: LibraryShortcut,
+    topSize: String,
+): String =
+    when (shortcut) {
+        LibraryShortcut.LIKED -> "auto_playlist/liked"
+        LibraryShortcut.LIKED_MORE -> "auto_playlist/liked_more"
+        LibraryShortcut.DOWNLOADED -> "auto_playlist/downloaded"
+        LibraryShortcut.CACHED -> "cache_playlist/cached"
+        LibraryShortcut.LOCAL -> "auto_playlist/local"
+        LibraryShortcut.MY_TOP -> "top_playlist/$topSize"
+    }

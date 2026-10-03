@@ -35,6 +35,7 @@ import moe.rukamori.archivetune.models.toMediaMetadata
 import moe.rukamori.archivetune.repository.LibraryTopMixRepository
 import moe.rukamori.archivetune.utils.dataStore
 import org.json.JSONArray
+import org.json.JSONException
 import org.json.JSONObject
 import java.util.Locale
 import javax.inject.Inject
@@ -229,7 +230,7 @@ class RefreshLibraryTopMixesUseCase
             songsPerMix: Int = TopMixSongsPerMixDefault,
             onProgress: (TopMixRefreshProgress) -> Unit = {},
         ): List<GeneratedLibraryTopMix> {
-            val json = JSONObject(response.substringAfter('{').substringBeforeLast('}').let { "{$it}" })
+            val json = parseTolerantJsonObject(response)
             val mixes = json.optJSONArray("mixes") ?: JSONArray()
 
             val recQueries =
@@ -466,6 +467,64 @@ private fun List<moe.rukamori.archivetune.innertube.models.Artist>.matchesAnyLoc
                 (remoteArtist.length > 3 && localArtist.contains(remoteArtist))
         }
     }
+}
+
+/**
+ * Parses the first JSON object in an AI reply. When the reply was cut off by the output-token cap
+ * (or the model simply stopped early), the text is cut back to the last fully closed value and the
+ * still-open objects/arrays are closed, so complete mixes and partially filled ones survive instead
+ * of the whole refresh failing with "Unterminated array".
+ */
+private fun parseTolerantJsonObject(response: String): JSONObject {
+    val start = response.indexOf('{')
+    if (start < 0) throw JSONException("AI response contains no JSON object")
+    val end = response.lastIndexOf('}')
+    if (end > start) {
+        try {
+            return JSONObject(response.substring(start, end + 1))
+        } catch (_: JSONException) {
+            // Fall through to the truncation repair below.
+        }
+    }
+    val repaired =
+        repairTruncatedJson(response.substring(start))
+            ?: throw JSONException("AI response JSON is truncated beyond recovery")
+    return JSONObject(repaired)
+}
+
+private fun repairTruncatedJson(text: String): String? {
+    val stack = ArrayList<Char>()
+    var inString = false
+    var escaped = false
+    var lastSafeEnd = -1
+    var lastSafeClosers = ""
+    for (i in text.indices) {
+        val c = text[i]
+        if (inString) {
+            when {
+                escaped -> escaped = false
+                c == '\\' -> escaped = true
+                c == '"' -> inString = false
+            }
+            continue
+        }
+        when (c) {
+            '"' -> inString = true
+            '{', '[' -> stack.add(c)
+            '}', ']' -> {
+                if (stack.isEmpty()) return null
+                stack.removeAt(stack.lastIndex)
+                if (stack.isEmpty()) return text.substring(0, i + 1)
+                lastSafeEnd = i
+                lastSafeClosers =
+                    buildString {
+                        for (j in stack.indices.reversed()) append(if (stack[j] == '{') '}' else ']')
+                    }
+            }
+        }
+    }
+    if (lastSafeEnd < 0) return null
+    return text.substring(0, lastSafeEnd + 1) + lastSafeClosers
 }
 
 private fun JSONArray?.toStringList(): List<String> =

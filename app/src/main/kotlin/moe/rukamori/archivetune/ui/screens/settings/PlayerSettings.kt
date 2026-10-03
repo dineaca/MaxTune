@@ -93,6 +93,10 @@ import moe.rukamori.archivetune.constants.MaxSongCacheSizeKey
 import moe.rukamori.archivetune.constants.PauseOnDeviceMuteKey
 import moe.rukamori.archivetune.constants.PermanentShuffleKey
 import moe.rukamori.archivetune.constants.PersistentQueueKey
+import moe.rukamori.archivetune.constants.PreviousRestartThresholdPercentKey
+import moe.rukamori.archivetune.playback.PREVIOUS_RESTART_THRESHOLD_DISABLED
+import moe.rukamori.archivetune.playback.PREVIOUS_RESTART_THRESHOLD_MAX
+import moe.rukamori.archivetune.playback.PREVIOUS_RESTART_THRESHOLD_MIN
 import moe.rukamori.archivetune.constants.SeekExtraSeconds
 import moe.rukamori.archivetune.constants.SkipSilenceKey
 import moe.rukamori.archivetune.constants.StopMusicOnTaskClearKey
@@ -232,6 +236,12 @@ fun PlayerSettings(navController: NavController) {
         rememberPreference(
             SeekExtraSeconds,
             defaultValue = false,
+        )
+
+    val (previousRestartThreshold, onPreviousRestartThresholdChange) =
+        rememberPreference(
+            PreviousRestartThresholdPercentKey,
+            defaultValue = PREVIOUS_RESTART_THRESHOLD_DISABLED,
         )
 
     val (autoDownloadOnLike, onAutoDownloadOnLikeChange) =
@@ -413,17 +423,30 @@ fun PlayerSettings(navController: NavController) {
         ) {
             PreferenceGroup(title = stringResource(R.string.player)) {
                 item {
-                    EnumListPreference(
+                    // Named after the YouTube account tier each choice is meant for, with the most
+                    // the app can fetch for it: YouTube caps accounts without Premium at 160 kbps
+                    // server side, whatever is selected here.
+                    ListPreference(
                         title = { Text(stringResource(R.string.audio_quality)) },
+                        description = stringResource(R.string.audio_quality_account_note),
                         icon = { Icon(painterResource(R.drawable.graphic_eq), null) },
                         selectedValue = audioQuality,
+                        values = listOf(AudioQuality.AUTO, AudioQuality.LOW, AudioQuality.HIGH, AudioQuality.HIGHEST),
                         onValueSelected = onAudioQualityChange,
                         valueText = {
                             when (it) {
-                                AudioQuality.HIGHEST -> stringResource(R.string.audio_quality_max)
-                                AudioQuality.HIGH -> stringResource(R.string.audio_quality_high)
+                                AudioQuality.HIGHEST -> stringResource(R.string.audio_quality_premium)
+                                AudioQuality.HIGH -> stringResource(R.string.audio_quality_standard)
                                 AudioQuality.AUTO -> stringResource(R.string.audio_quality_auto)
-                                AudioQuality.LOW -> stringResource(R.string.audio_quality_low)
+                                AudioQuality.LOW -> stringResource(R.string.audio_quality_data_saver)
+                            }
+                        },
+                        valueDescription = {
+                            when (it) {
+                                AudioQuality.HIGHEST -> stringResource(R.string.audio_quality_premium_desc)
+                                AudioQuality.HIGH -> stringResource(R.string.audio_quality_standard_desc)
+                                AudioQuality.AUTO -> stringResource(R.string.audio_quality_auto_desc)
+                                AudioQuality.LOW -> stringResource(R.string.audio_quality_data_saver_desc)
                             }
                         },
                     )
@@ -665,6 +688,30 @@ fun PlayerSettings(navController: NavController) {
                         icon = { Icon(painterResource(R.drawable.arrow_forward), null) },
                         checked = seekExtraSeconds,
                         onCheckedChange = onSeekExtraSeconds,
+                    )
+                }
+
+                item {
+                    val itemContext = LocalContext.current
+                    val disabledLabel = stringResource(R.string.previous_restart_threshold_disabled)
+                    val thresholdText =
+                        remember(itemContext, disabledLabel) {
+                            { value: Int ->
+                                if (value == PREVIOUS_RESTART_THRESHOLD_DISABLED) {
+                                    disabledLabel
+                                } else {
+                                    itemContext.getString(R.string.previous_restart_threshold_value, value)
+                                }
+                            }
+                        }
+                    NumberPickerPreference(
+                        title = { Text(stringResource(R.string.previous_restart_threshold)) },
+                        icon = { Icon(painterResource(R.drawable.skip_previous), null) },
+                        value = previousRestartThreshold,
+                        onValueChange = onPreviousRestartThresholdChange,
+                        minValue = PREVIOUS_RESTART_THRESHOLD_MIN,
+                        maxValue = PREVIOUS_RESTART_THRESHOLD_MAX,
+                        valueText = thresholdText,
                     )
                 }
 

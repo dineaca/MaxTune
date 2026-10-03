@@ -63,6 +63,10 @@
     <string name="on_device">On device</string>
     <string name="recently_played">Recently Played</string>
     <string name="top_mixes">Top mixes for you</string>
+    <string name="home_library_items">Library items</string>
+    <string name="customize_content_home_top_bar">Home top bar</string>
+    <string name="customize_content_home_overflow_fab">Floating \"…\" button</string>
+
     <string name="download_all_songs">Download all songs</string>
     <string name="download_all_songs_confirm">Download all songs in this item and its sub-items?</string>
     <string name="view_downloads">View downloads</string>
@@ -590,6 +594,14 @@
     <string name="audio_quality_auto">Auto</string>
     <string name="audio_quality_high">High</string>
     <string name="audio_quality_low">Low</string>
+    <string name="audio_quality_data_saver">Data saver (up to ~70 kbps)</string>
+    <string name="audio_quality_standard">Standard account (up to 160 kbps)</string>
+    <string name="audio_quality_premium">Premium account (up to 256 kbps)</string>
+    <string name="audio_quality_account_note">YouTube serves at most 160 kbps to accounts without YouTube Music Premium, whatever is selected</string>
+    <string name="audio_quality_auto_desc">Premium quality (up to 256 kbps) on Wi-Fi and other unmetered networks, Standard quality (up to 160 kbps) on mobile data</string>
+    <string name="audio_quality_data_saver_desc">Lowest bitrate stream, about 50–70 kbps (Opus or AAC). Saves data on any account</string>
+    <string name="audio_quality_standard_desc">Best stream available to every account: up to 160 kbps Opus (128 kbps AAC). Choose this for a free YouTube account</string>
+    <string name="audio_quality_premium_desc">Best stream YouTube serves: up to 256 kbps Opus or AAC with YouTube Music Premium. Without Premium it falls back to 160 kbps</string>
     <string name="low_data_mode_title">Low Data Mode</string>
     <string name="low_data_mode_description">Reduces mobile data usage by using low-quality streams and disabling playback cache and canvas on metered networks</string>
     <string name="preload_next_song_title">Preload Mode</string>

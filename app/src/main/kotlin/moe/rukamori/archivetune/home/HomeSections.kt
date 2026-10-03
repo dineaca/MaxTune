@@ -251,7 +251,17 @@ fun homeContentSnapshot(
         } else {
             val items =
                 if (entry.remoteSection?.isFromYourLibraryShelf() == true) {
-                    libraryCollections + uiState.sectionItems(entry)
+                    // A playlist saved in the app is listed once, under its library entry, rather
+                    // than again as the online copy YouTube Music puts on the shelf.
+                    val libraryTitles =
+                        libraryCollections
+                            .filter { it.type == HomeSnapshotItemType.LOCAL_PLAYLIST }
+                            .mapTo(HashSet()) { it.title.normalizedShelfTitle() }
+                    libraryCollections +
+                        uiState.sectionItems(entry).filterNot { item ->
+                            item.type == HomeSnapshotItemType.ONLINE_PLAYLIST &&
+                                item.title.normalizedShelfTitle() in libraryTitles
+                        }
                 } else {
                     uiState.sectionItems(entry)
                 }

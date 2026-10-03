@@ -106,6 +106,7 @@ import moe.rukamori.archivetune.constants.ShowSpotifyPlaylistsKey
 import moe.rukamori.archivetune.constants.SongSortType
 import moe.rukamori.archivetune.constants.toLibraryMixSectionOrder
 import moe.rukamori.archivetune.constants.toLibraryShortcutOrder
+import moe.rukamori.archivetune.constants.visibleLibraryShortcuts
 import moe.rukamori.archivetune.extensions.toMediaItem
 import moe.rukamori.archivetune.playback.queues.ListQueue
 import moe.rukamori.archivetune.spotify.SpotifyLibraryViewModel
@@ -263,12 +264,7 @@ fun LibraryMixScreen(
         }
     val visibleShortcuts =
         remember(shortcutOrderPreference, hiddenShortcuts, likedMoreSongsEnabled) {
-            shortcutOrderPreference
-                .toLibraryShortcutOrder()
-                .filter { shortcut ->
-                    shortcut.name !in hiddenShortcuts &&
-                        (shortcut != LibraryShortcut.LIKED_MORE || likedMoreSongsEnabled)
-                }
+            visibleLibraryShortcuts(shortcutOrderPreference, hiddenShortcuts, likedMoreSongsEnabled)
         }
 
     val filteredPlaylistIds by database

@@ -302,6 +302,7 @@ import moe.rukamori.archivetune.utils.get
 import moe.rukamori.archivetune.utils.isLowRamDevice
 import moe.rukamori.archivetune.utils.rememberEnumPreference
 import moe.rukamori.archivetune.utils.rememberPreference
+import moe.rukamori.archivetune.constants.toHomeTopBarActionOrder
 import moe.rukamori.archivetune.utils.reportException
 import moe.rukamori.archivetune.utils.setAppLocale
 import moe.rukamori.archivetune.viewmodels.BackupCategory
@@ -899,6 +900,18 @@ class MainActivity : ComponentActivity() {
                     val allYtItems by homeViewModel.allYtItems.collectAsState()
                     val networkBannerState by networkBannerViewModel.bannerState.collectAsStateWithLifecycle()
                     val hasUnreadNews by newsViewModel.hasUnreadNews.collectAsStateWithLifecycle()
+                    val (homeTopBarActionOrder) =
+                        rememberPreference(moe.rukamori.archivetune.constants.HomeTopBarActionOrderKey, "")
+                    val (hiddenHomeTopBarActions) =
+                        rememberPreference(moe.rukamori.archivetune.constants.HomeTopBarActionHiddenKey, emptySet<String>())
+                    val visibleHomeTopBarActions =
+                        remember(homeTopBarActionOrder, hiddenHomeTopBarActions) {
+                            homeTopBarActionOrder
+                                .toHomeTopBarActionOrder()
+                                .filterNot { it.name in hiddenHomeTopBarActions }
+                        }
+                    val (showHomeOverflowFabPreference) =
+                        rememberPreference(moe.rukamori.archivetune.constants.ShowHomeOverflowFabKey, true)
                     val navBackStackEntry by navController.currentBackStackEntryAsState()
                     val (previousTab) = rememberSaveable { mutableStateOf("home") }
                     val currentRoute = navBackStackEntry?.destination?.route
@@ -1038,7 +1051,8 @@ class MainActivity : ComponentActivity() {
                         )
                     var homeOverflowMenuExpanded by rememberSaveable { mutableStateOf(false) }
                     val showHomeOverflowFab =
-                        shouldShowHomeShuffleButton &&
+                        showHomeOverflowFabPreference &&
+                            shouldShowHomeShuffleButton &&
                             !useRail &&
                             (playerBottomSheetState.isDismissed || playerBottomSheetState.isCollapsed)
 
@@ -1794,6 +1808,13 @@ class MainActivity : ComponentActivity() {
                                                     }
                                                 },
                                                 actions = {
+                                                    // History, News and New releases follow the order and
+                                                    // visibility chosen under Customize content > Home top
+                                                    // bar; Settings always stays last.
+                                                    visibleHomeTopBarActions.forEach { topBarAction ->
+                                                    androidx.compose.runtime.key(topBarAction) {
+                                                    when (topBarAction) {
+                                                    moe.rukamori.archivetune.constants.HomeTopBarAction.HISTORY ->
                                                     TranslucentTopAppBarIconButton(
                                                         onClick = { navController.navigate("history") },
                                                     ) {
@@ -1802,6 +1823,7 @@ class MainActivity : ComponentActivity() {
                                                             contentDescription = stringResource(R.string.history),
                                                         )
                                                     }
+                                                    moe.rukamori.archivetune.constants.HomeTopBarAction.NEWS ->
                                                     TooltipBox(
                                                         positionProvider =
                                                             if (hasUnreadNews) {
@@ -1839,6 +1861,7 @@ class MainActivity : ComponentActivity() {
                                                             }
                                                         }
                                                     }
+                                                    moe.rukamori.archivetune.constants.HomeTopBarAction.NEW_RELEASES ->
                                                     TranslucentTopAppBarIconButton(
                                                         onClick = { navController.navigate("new_release") },
                                                     ) {
@@ -1846,6 +1869,9 @@ class MainActivity : ComponentActivity() {
                                                             painter = painterResource(R.drawable.new_release),
                                                             contentDescription = stringResource(R.string.new_release_albums),
                                                         )
+                                                    }
+                                                    }
+                                                    }
                                                     }
                                                     TranslucentTopAppBarIconButton(
                                                         onClick = { navController.navigate("settings") },

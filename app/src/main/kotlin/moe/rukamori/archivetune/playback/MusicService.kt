@@ -203,6 +203,7 @@ import moe.rukamori.archivetune.constants.AudioFocusBehaviorKey
 import moe.rukamori.archivetune.constants.AudioFocusResumeAfterCallKey
 import moe.rukamori.archivetune.constants.AudioFocusBehavior
 import moe.rukamori.archivetune.constants.PermanentShuffleKey
+import moe.rukamori.archivetune.constants.PreviousRestartThresholdPercentKey
 import moe.rukamori.archivetune.constants.PersistentQueueKey
 import moe.rukamori.archivetune.constants.PlayerVolumeKey
 import moe.rukamori.archivetune.constants.RepeatModeKey
@@ -287,6 +288,7 @@ import moe.rukamori.archivetune.morideobfuscator.youtubei.YoutubeiFailureKind
 import moe.rukamori.archivetune.utils.dataStore
 import moe.rukamori.archivetune.constants.effectivePlaybackButtonsOrder
 import moe.rukamori.archivetune.utils.enumPreference
+import moe.rukamori.archivetune.utils.preference
 import moe.rukamori.archivetune.utils.get
 import moe.rukamori.archivetune.utils.getAsync
 import moe.rukamori.archivetune.utils.isLocalMediaId
@@ -840,6 +842,26 @@ class MusicService :
      * song onwards, so Android Auto's Queue opens on the current song. Created on first use.
      */
     private var carQueuePlayer: PlayOrderQueuePlayer? = null
+
+    /**
+     * The session's view of [player] while no car is connected: identical to it except that
+     * "previous" from controllers (notification, Bluetooth, Android Auto) follows the in-app rule.
+     */
+    private var sessionPlayer: PreviousPolicyPlayer? = null
+
+    private val previousRestartThresholdPercent by preference(
+        this,
+        PreviousRestartThresholdPercentKey,
+        PREVIOUS_RESTART_THRESHOLD_DISABLED,
+    )
+
+    /** "Previous" as the in-app buttons, widgets and remote controls perform it. */
+    fun seekToPreviousWithPolicy() {
+        player.seekToPreviousWithRestartThreshold(previousRestartThresholdPercent)
+    }
+
+    private fun sessionPlayer(): Player =
+        sessionPlayer ?: PreviousPolicyPlayer(player) { previousRestartThresholdPercent }.also { sessionPlayer = it }
 
     private var isAudioEffectSessionOpened = false
     private var openedAudioSessionId: Int? = null
@@ -1439,7 +1461,7 @@ class MusicService :
         }
         mediaSession =
             MediaLibrarySession
-                .Builder(this, player, mediaLibrarySessionCallback)
+                .Builder(this, sessionPlayer(), mediaLibrarySessionCallback)
                 .setSessionActivity(
                     PendingIntent.getActivity(
                         this,
@@ -3741,9 +3763,9 @@ class MusicService :
         val carConnected = androidAutoProjectionConnected || androidAutoBrowserConnected
         val target: Player =
             if (carConnected) {
-                carQueuePlayer ?: PlayOrderQueuePlayer(player).also { carQueuePlayer = it }
+                carQueuePlayer ?: PlayOrderQueuePlayer(sessionPlayer()).also { carQueuePlayer = it }
             } else {
-                player
+                sessionPlayer()
             }
         if (mediaSession.player === target) return
         try {
@@ -6315,7 +6337,7 @@ class MusicService :
 
                 moe.rukamori.archivetune.together.ControlAction.SkipPrevious -> {
                     if (player.hasPreviousMediaItem()) {
-                        player.seekToPrevious()
+                        seekToPreviousWithPolicy()
                         player.prepare()
                         player.playWhenReady = true
                     }
@@ -9920,8 +9942,8 @@ class MusicService :
             }
 
             "moe.rukamori.archivetune.WIDGET_SKIP_PREV" -> {
-                if (player.hasPreviousMediaItem()) {
-                    player.seekToPrevious()
+                if (player.mediaItemCount > 0) {
+                    seekToPreviousWithPolicy()
                     player.prepare()
                     player.play()
                 }

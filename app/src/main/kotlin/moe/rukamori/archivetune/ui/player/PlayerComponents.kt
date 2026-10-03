@@ -4553,7 +4553,7 @@ fun V10PlayerContent(
                 field = field,
                 canSkipPrevious = canSkipPrevious,
                 canSkipNext = canSkipNext,
-                onSkipPrevious = { playerConnection.player.seekToPrevious() },
+                onSkipPrevious = { playerConnection.seekToPrevious() },
                 onSkipNext = { playerConnection.player.seekToNext() }
             )
         }
