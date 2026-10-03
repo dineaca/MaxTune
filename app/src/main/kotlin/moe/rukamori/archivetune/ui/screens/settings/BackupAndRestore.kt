@@ -1,4 +1,4 @@
-﻿/*
+/*
  * ArchiveTune (2026)
  * © Rukamori — github.com/rukamori
  * GPL-3.0 License | Contributors: see git history
@@ -306,39 +306,6 @@ fun BackupAndRestore(
 
             val scheduledBackupControlsEnabled = scheduledBackupState !is ScheduledBackupScreenState.Loading
 
-            BackupGeneralSection(
-                data = scheduledBackupData,
-                enabled = scheduledBackupControlsEnabled,
-                onDirectoryClick = { backupDirectoryLauncher.launch(null) },
-                onOverwriteChanged = viewModel::onScheduledBackupOverwriteChanged,
-            )
-
-            ScheduledBackupSection(
-                data = scheduledBackupData,
-                enabled = scheduledBackupControlsEnabled,
-                onEnabledChanged = viewModel::onScheduledBackupEnabledChanged,
-                onFrequencySelected = viewModel::onScheduledBackupFrequencySelected,
-            )
-
-            GoogleDriveBackupSection(
-                enabled = backupRestoreProgress == null && !showRestoreOptionsDialog && !showBackupOptionsDialog,
-                onRestoreReady = remember(viewModel, context) {
-                    { uri ->
-                        coroutineScope.launch {
-                            val result = viewModel.validateBackup(context, uri)
-                            if (result.isValid) {
-                                pendingRestoreCategories = result.availableCategories
-                                pendingRestoreUri = uri
-                                showRestoreOptionsDialog = true
-                            } else {
-                                restoreValidationErrorMessage = result.errorMessage ?: context.getString(R.string.restore_corrupted)
-                                showRestoreValidationError = true
-                            }
-                        }
-                    }
-                },
-            )
-
             PreferenceGroup(title = stringResource(R.string.action_backup)) {
                 item {
                     PreferenceEntry(
@@ -371,7 +338,7 @@ fun BackupAndRestore(
                 }
             }
 
-            PreferenceGroup(title = stringResource(R.string.action_restore)) {
+            PreferenceGroup(title = stringResource(R.string.settings_group_restore_import)) {
                 item {
                     PreferenceEntry(
                         title = { Text(stringResource(R.string.action_restore)) },
@@ -412,7 +379,7 @@ fun BackupAndRestore(
 
                 item {
                     PreferenceEntry(
-                        title = { Text(stringResource(R.string.import_online)) },
+                        title = { Text(stringResource(R.string.import_m3u_playlist)) },
                         description = stringResource(R.string.import_m3u_format),
                         icon = { Icon(painterResource(R.drawable.playlist_import), null) },
                         onClick = { importM3uLauncherOnline.launch(arrayOf("audio/*")) },
@@ -421,7 +388,7 @@ fun BackupAndRestore(
 
                 item {
                     PreferenceEntry(
-                        title = { Text(stringResource(R.string.import_csv)) },
+                        title = { Text(stringResource(R.string.import_csv_playlist)) },
                         description = stringResource(R.string.import_csv_format),
                         icon = { Icon(painterResource(R.drawable.playlist_add), null) },
                         onClick = { importPlaylistFromCsv.launch(CSV_MIME_TYPES) },
@@ -429,6 +396,38 @@ fun BackupAndRestore(
                 }
             }
 
+            BackupGeneralSection(
+                data = scheduledBackupData,
+                enabled = scheduledBackupControlsEnabled,
+                onDirectoryClick = { backupDirectoryLauncher.launch(null) },
+                onOverwriteChanged = viewModel::onScheduledBackupOverwriteChanged,
+            )
+
+            ScheduledBackupSection(
+                data = scheduledBackupData,
+                enabled = scheduledBackupControlsEnabled,
+                onEnabledChanged = viewModel::onScheduledBackupEnabledChanged,
+                onFrequencySelected = viewModel::onScheduledBackupFrequencySelected,
+            )
+
+            GoogleDriveBackupSection(
+                enabled = backupRestoreProgress == null && !showRestoreOptionsDialog && !showBackupOptionsDialog,
+                onRestoreReady = remember(viewModel, context) {
+                    { uri ->
+                        coroutineScope.launch {
+                            val result = viewModel.validateBackup(context, uri)
+                            if (result.isValid) {
+                                pendingRestoreCategories = result.availableCategories
+                                pendingRestoreUri = uri
+                                showRestoreOptionsDialog = true
+                            } else {
+                                restoreValidationErrorMessage = result.errorMessage ?: context.getString(R.string.restore_corrupted)
+                                showRestoreValidationError = true
+                            }
+                        }
+                    }
+                },
+            )
         }
     }
 
@@ -657,7 +656,7 @@ private fun BackupGeneralSection(
     onDirectoryClick: () -> Unit,
     onOverwriteChanged: (Boolean) -> Unit,
 ) {
-    PreferenceGroup(title = stringResource(R.string.general)) {
+    PreferenceGroup(title = stringResource(R.string.scheduled_backup)) {
         item {
             val locationLabel = data.directoryPath ?: data.directoryName.orEmpty()
             val hasLocationError =
@@ -716,7 +715,8 @@ private fun ScheduledBackupSection(
     onEnabledChanged: (Boolean) -> Unit,
     onFrequencySelected: (ScheduledBackupFrequency) -> Unit,
 ) {
-    PreferenceGroup(title = stringResource(R.string.scheduled_backup)) {
+    // Continues the "Scheduled backup" group started by BackupGeneralSection.
+    PreferenceGroup {
         item {
             SwitchPreference(
                 title = { Text(stringResource(R.string.scheduled_backup_enabled)) },

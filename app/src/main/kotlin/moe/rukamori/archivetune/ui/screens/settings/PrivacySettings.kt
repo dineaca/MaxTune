@@ -41,13 +41,15 @@ import moe.rukamori.archivetune.LocalDatabase
 import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.constants.DisableScreenshotKey
-import moe.rukamori.archivetune.constants.EnableHapticFeedbackKey
+import moe.rukamori.archivetune.constants.HISTORY_DURATION_DEFAULT
+import moe.rukamori.archivetune.constants.HistoryDuration
 import moe.rukamori.archivetune.constants.PauseListenHistoryKey
 import moe.rukamori.archivetune.constants.PauseSearchHistoryKey
 import moe.rukamori.archivetune.ui.component.DefaultDialog
 import moe.rukamori.archivetune.ui.component.IconButton
 import moe.rukamori.archivetune.ui.component.PreferenceEntry
 import moe.rukamori.archivetune.ui.component.PreferenceGroup
+import moe.rukamori.archivetune.ui.component.SliderPreference
 import moe.rukamori.archivetune.ui.component.SwitchPreference
 import moe.rukamori.archivetune.ui.utils.backToMain
 import moe.rukamori.archivetune.utils.rememberPreference
@@ -81,10 +83,10 @@ fun PrivacySettings(
             key = DisableScreenshotKey,
             defaultValue = false,
         )
-    val (enableHapticFeedback, onEnableHapticFeedbackChange) =
+    val (historyDuration, onHistoryDurationChange) =
         rememberPreference(
-            key = EnableHapticFeedbackKey,
-            defaultValue = true,
+            key = HistoryDuration,
+            defaultValue = HISTORY_DURATION_DEFAULT,
         )
 
     var showClearListenHistoryDialog by remember {
@@ -164,7 +166,7 @@ fun PrivacySettings(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.settings_behavior_title)) },
+                title = { Text(stringResource(R.string.settings_privacy_history_title)) },
                 navigationIcon = {
                     IconButton(
                         onClick = navController::navigateUp,
@@ -195,6 +197,15 @@ fun PrivacySettings(
                         icon = { Icon(painterResource(R.drawable.history), null) },
                         checked = pauseListenHistory,
                         onCheckedChange = onPauseListenHistoryChange,
+                    )
+                }
+
+                item {
+                    SliderPreference(
+                        title = { Text(stringResource(R.string.history_duration_count_after)) },
+                        icon = { Icon(painterResource(R.drawable.history), null) },
+                        value = historyDuration,
+                        onValueChange = onHistoryDurationChange,
                     )
                 }
 
@@ -234,17 +245,7 @@ fun PrivacySettings(
                 }
             }
 
-            PreferenceGroup(title = stringResource(R.string.misc)) {
-                item {
-                    SwitchPreference(
-                        title = { Text(stringResource(R.string.haptics)) },
-                        description = stringResource(R.string.haptics_desc),
-                        icon = { Icon(painterResource(R.drawable.vibration), null) },
-                        checked = enableHapticFeedback,
-                        onCheckedChange = onEnableHapticFeedbackChange,
-                    )
-                }
-
+            PreferenceGroup(title = stringResource(R.string.settings_group_security)) {
                 item {
                     SwitchPreference(
                         title = { Text(stringResource(R.string.disable_screenshot)) },

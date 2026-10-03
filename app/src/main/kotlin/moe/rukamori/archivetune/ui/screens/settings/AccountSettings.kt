@@ -145,8 +145,8 @@ fun AccountSettings(
     val scrollBehavior = appBarScrollBehavior()
 
     val accountLabel = stringResource(R.string.account)
-    val generalLabel = stringResource(R.string.general)
-    val miscLabel = stringResource(R.string.misc)
+    val generalLabel = stringResource(R.string.settings_group_sync)
+    val miscLabel = stringResource(R.string.settings_group_advanced)
     val loginLabel = stringResource(R.string.login)
     val tokenDescription = stringResource(R.string.token_adv_login_description)
 

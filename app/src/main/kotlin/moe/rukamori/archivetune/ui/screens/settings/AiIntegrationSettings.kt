@@ -466,7 +466,7 @@ private fun AiIntegrationSettingsContent(
 @Composable
 private fun AiIntegrationTopAppBar(navController: NavController) {
     TopAppBar(
-        title = { Text(stringResource(R.string.ai_integration)) },
+        title = { Text(stringResource(R.string.settings_ai_features_title)) },
         navigationIcon = {
             IconButton(
                 onClick = navController::navigateUp,

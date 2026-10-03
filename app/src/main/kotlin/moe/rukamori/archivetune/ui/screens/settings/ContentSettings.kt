@@ -29,7 +29,9 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -43,7 +45,7 @@ import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.constants.*
 import moe.rukamori.archivetune.innertube.YouTube
-import moe.rukamori.archivetune.ui.component.EditTextPreference
+import moe.rukamori.archivetune.ui.component.ArtistSeparatorsDialog
 import moe.rukamori.archivetune.ui.component.IconButton
 import moe.rukamori.archivetune.ui.component.ListPreference
 import moe.rukamori.archivetune.ui.component.PreferenceEntry
@@ -92,8 +94,19 @@ fun ContentSettings(
         )
     val (hideExplicit, onHideExplicitChange) = rememberPreference(key = HideExplicitKey, defaultValue = false)
     val (hideVideo, onHideVideoChange) = rememberPreference(key = HideVideoKey, defaultValue = false)
-    val (lengthTop, onLengthTopChange) = rememberPreference(key = TopSize, defaultValue = "50")
-    val (quickPicks, onQuickPicksChange) = rememberEnumPreference(key = QuickPicksKey, defaultValue = QuickPicks.QUICK_PICKS)
+    val (artistSeparators, onArtistSeparatorsChange) = rememberPreference(key = ArtistSeparatorsKey, defaultValue = ",;/&")
+    var showArtistSeparatorsDialog by remember { mutableStateOf(false) }
+
+    if (showArtistSeparatorsDialog) {
+        ArtistSeparatorsDialog(
+            currentSeparators = artistSeparators,
+            onDismiss = { showArtistSeparatorsDialog = false },
+            onSave = { newSeparators ->
+                onArtistSeparatorsChange(newSeparators)
+                showArtistSeparatorsDialog = false
+            },
+        )
+    }
 
     Column(
         Modifier
@@ -101,7 +114,23 @@ fun ContentSettings(
             .verticalScroll(rememberScrollState())
             .padding(bottom = SettingsDimensions.ScreenBottomPadding),
     ) {
-        PreferenceGroup(title = stringResource(R.string.general)) {
+        PreferenceGroup(title = stringResource(R.string.app_language)) {
+            item {
+                SwitchPreference(
+                    title = { Text(stringResource(R.string.use_device_language)) },
+                    icon = { Icon(painterResource(R.drawable.language), null) },
+                    checked = useSystemLanguage,
+                    onCheckedChange = { checked ->
+                        onUseSystemLanguageChange(checked)
+                        val newLocale = if (checked) Locale.getDefault() else Locale.ENGLISH
+                        setAppLocale(context, newLocale)
+                        (context as? android.app.Activity)?.recreate()
+                    },
+                )
+            }
+        }
+
+        PreferenceGroup(title = stringResource(R.string.settings_group_content_region)) {
             item {
                 ListPreference(
                     title = { Text(stringResource(R.string.content_language)) },
@@ -153,7 +182,37 @@ fun ContentSettings(
                     },
                 )
             }
+        }
 
+        PreferenceGroup(title = stringResource(R.string.settings_group_filters)) {
+            item {
+                SwitchPreference(
+                    title = { Text(stringResource(R.string.hide_explicit)) },
+                    icon = { Icon(painterResource(R.drawable.explicit), null) },
+                    checked = hideExplicit,
+                    onCheckedChange = onHideExplicitChange,
+                )
+            }
+
+            item {
+                SwitchPreference(
+                    title = { Text(stringResource(R.string.hide_video)) },
+                    icon = { Icon(painterResource(R.drawable.slow_motion_video), null) },
+                    checked = hideVideo,
+                    onCheckedChange = onHideVideoChange,
+                )
+            }
+        }
+
+        AiContentFilterPreferences(
+            state = aiContentFilterState,
+            onEnabledChange = viewModel::setAiContentFilterEnabled,
+            onIncludeModerateChange = viewModel::setAiContentFilterIncludeModerate,
+            onRefresh = viewModel::refreshAiContentFilter,
+            onOpenSource = viewModel::openAiContentFilterSource,
+        )
+
+        PreferenceGroup(title = stringResource(R.string.settings_group_recommendations)) {
             item {
                 ListPreference(
                     title = { Text(stringResource(R.string.you_might_like_source)) },
@@ -175,93 +234,22 @@ fun ContentSettings(
                     onValueSelected = onPlaylistSuggestionSourceChange,
                 )
             }
-
-            item {
-                SwitchPreference(
-                    title = { Text(stringResource(R.string.hide_explicit)) },
-                    icon = { Icon(painterResource(R.drawable.explicit), null) },
-                    checked = hideExplicit,
-                    onCheckedChange = onHideExplicitChange,
-                )
-            }
-
-            item {
-                SwitchPreference(
-                    title = { Text(stringResource(R.string.hide_video)) },
-                    icon = { Icon(painterResource(R.drawable.slow_motion_video), null) },
-                    checked = hideVideo,
-                    onCheckedChange = onHideVideoChange,
-                )
-            }
         }
 
-        PreferenceGroup(title = stringResource(R.string.playlists)) {
+        PreferenceGroup(title = stringResource(R.string.settings_group_artist_names)) {
             item {
                 PreferenceEntry(
-                    title = { Text(stringResource(R.string.hidden_playlists)) },
-                    description = stringResource(R.string.hidden_playlists_description),
-                    icon = { Icon(painterResource(R.drawable.visibility_off), null) },
-                    onClick = { navController.navigate("settings/hidden_playlists") },
-                )
-            }
-
-            item {
-                EditTextPreference(
-                    title = { Text(stringResource(R.string.top_length)) },
-                    icon = { Icon(painterResource(R.drawable.trending_up), null) },
-                    value = lengthTop,
-                    isInputValid = { it.toIntOrNull()?.let { num -> num > 0 } == true },
-                    onValueChange = onLengthTopChange,
-                )
-            }
-        }
-
-        AiContentFilterPreferences(
-            state = aiContentFilterState,
-            onEnabledChange = viewModel::setAiContentFilterEnabled,
-            onIncludeModerateChange = viewModel::setAiContentFilterIncludeModerate,
-            onRefresh = viewModel::refreshAiContentFilter,
-            onOpenSource = viewModel::openAiContentFilterSource,
-        )
-
-        PreferenceGroup(title = stringResource(R.string.app_language)) {
-            item {
-                SwitchPreference(
-                    title = { Text(stringResource(R.string.use_system_language)) },
-                    icon = { Icon(painterResource(R.drawable.language), null) },
-                    checked = useSystemLanguage,
-                    onCheckedChange = { checked ->
-                        onUseSystemLanguageChange(checked)
-                        val newLocale = if (checked) Locale.getDefault() else Locale.ENGLISH
-                        setAppLocale(context, newLocale)
-                        (context as? android.app.Activity)?.recreate()
-                    },
-                )
-            }
-        }
-
-        PreferenceGroup(title = stringResource(R.string.misc)) {
-            item {
-                ListPreference(
-                    title = { Text(stringResource(R.string.set_quick_picks)) },
-                    icon = { Icon(painterResource(R.drawable.home_outlined), null) },
-                    selectedValue = quickPicks,
-                    values = listOf(QuickPicks.QUICK_PICKS, QuickPicks.LAST_LISTEN, QuickPicks.DONT_SHOW),
-                    valueText = {
-                        when (it) {
-                            QuickPicks.QUICK_PICKS -> stringResource(R.string.quick_picks)
-                            QuickPicks.LAST_LISTEN -> stringResource(R.string.last_song_listened)
-                            QuickPicks.DONT_SHOW -> stringResource(R.string.dont_show)
-                        }
-                    },
-                    onValueSelected = onQuickPicksChange,
+                    title = { Text(stringResource(R.string.artist_separators_short)) },
+                    description = artistSeparators.map { "\"$it\"" }.joinToString("  "),
+                    icon = { Icon(painterResource(R.drawable.artist), null) },
+                    onClick = { showArtistSeparatorsDialog = true },
                 )
             }
         }
     }
 
     TopAppBar(
-        title = { Text(stringResource(R.string.content)) },
+        title = { Text(stringResource(R.string.settings_content_language_title)) },
         navigationIcon = {
             IconButton(
                 onClick = navController::navigateUp,

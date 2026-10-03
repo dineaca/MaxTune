@@ -39,16 +39,20 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SheetState
+import androidx.compose.material3.Slider
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -57,6 +61,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -72,6 +77,18 @@ import kotlinx.coroutines.withContext
 import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
 import moe.rukamori.archivetune.LocalPlayerConnection
 import moe.rukamori.archivetune.R
+import moe.rukamori.archivetune.constants.AUTO_DOWNLOAD_ON_REPEAT_PERCENTAGE_DEFAULT
+import moe.rukamori.archivetune.constants.AUTO_DOWNLOAD_ON_REPEAT_PERCENTAGE_MAX
+import moe.rukamori.archivetune.constants.AUTO_DOWNLOAD_ON_REPEAT_PERCENTAGE_MIN
+import moe.rukamori.archivetune.constants.AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_DEFAULT
+import moe.rukamori.archivetune.constants.AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_MAX
+import moe.rukamori.archivetune.constants.AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_MIN
+import moe.rukamori.archivetune.constants.AutoDownloadOnLikeKey
+import moe.rukamori.archivetune.constants.AutoDownloadOnRepeatKey
+import moe.rukamori.archivetune.constants.AutoDownloadOnRepeatPercentageKey
+import moe.rukamori.archivetune.constants.AutoDownloadOnRepeatPlayCountKey
+import moe.rukamori.archivetune.constants.ExternalDownloaderEnabledKey
+import moe.rukamori.archivetune.constants.ExternalDownloaderPackageKey
 import moe.rukamori.archivetune.constants.MaxImageCacheSizeKey
 import moe.rukamori.archivetune.constants.MaxSongCacheSizeKey
 import moe.rukamori.archivetune.constants.SmartTrimmerKey
@@ -81,11 +98,13 @@ import moe.rukamori.archivetune.storage.StorageFolderKind
 import moe.rukamori.archivetune.storage.StorageLocationKind
 import moe.rukamori.archivetune.storage.StorageLocationRepository
 import moe.rukamori.archivetune.ui.component.ActionPromptDialog
+import moe.rukamori.archivetune.ui.component.DefaultDialog
 import moe.rukamori.archivetune.ui.component.IconButton
 import moe.rukamori.archivetune.ui.component.ListPreference
 import moe.rukamori.archivetune.ui.component.PreferenceEntry
 import moe.rukamori.archivetune.ui.component.PreferenceGroup
 import moe.rukamori.archivetune.ui.component.SwitchPreference
+import moe.rukamori.archivetune.ui.component.TextFieldDialog
 import moe.rukamori.archivetune.ui.utils.backToMain
 import moe.rukamori.archivetune.ui.utils.formatFileSize
 import moe.rukamori.archivetune.utils.rememberPreference
@@ -98,6 +117,7 @@ import moe.rukamori.archivetune.viewmodels.StorageMigrationUiModel
 import moe.rukamori.archivetune.viewmodels.StorageMigrationUiPhase
 import moe.rukamori.archivetune.viewmodels.StorageSettingsScreenState
 import moe.rukamori.archivetune.viewmodels.StorageSettingsViewModel
+import kotlin.math.roundToInt
 
 @OptIn(ExperimentalCoilApi::class, ExperimentalMaterial3Api::class)
 @Composable
@@ -158,6 +178,69 @@ fun StorageSettings(
             key = MaxSongCacheSizeKey,
             defaultValue = 1024,
         )
+    val (autoDownloadOnLike, onAutoDownloadOnLikeChange) =
+        rememberPreference(
+            AutoDownloadOnLikeKey,
+            defaultValue = false,
+        )
+    val (autoDownloadOnRepeat, onAutoDownloadOnRepeatChange) =
+        rememberPreference(
+            AutoDownloadOnRepeatKey,
+            defaultValue = false,
+        )
+    val (autoDownloadOnRepeatPercentage, onAutoDownloadOnRepeatPercentageChange) =
+        rememberPreference(
+            AutoDownloadOnRepeatPercentageKey,
+            defaultValue = AUTO_DOWNLOAD_ON_REPEAT_PERCENTAGE_DEFAULT,
+        )
+    val (autoDownloadOnRepeatPlayCount, onAutoDownloadOnRepeatPlayCountChange) =
+        rememberPreference(
+            AutoDownloadOnRepeatPlayCountKey,
+            defaultValue = AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_DEFAULT,
+        )
+    val (externalDownloaderEnabled, onExternalDownloaderEnabledChange) =
+        rememberPreference(
+            ExternalDownloaderEnabledKey,
+            defaultValue = false,
+        )
+    val (externalDownloaderPackage, onExternalDownloaderPackageChange) =
+        rememberPreference(
+            ExternalDownloaderPackageKey,
+            defaultValue = "",
+        )
+    var showExternalDownloaderPackageDialog by remember { mutableStateOf(false) }
+    var showAutoDownloadOnRepeatDialog by remember { mutableStateOf(false) }
+
+    if (showExternalDownloaderPackageDialog) {
+        TextFieldDialog(
+            initialTextFieldValue =
+                androidx.compose.ui.text.input
+                    .TextFieldValue(externalDownloaderPackage),
+            onDone = { pkg ->
+                onExternalDownloaderPackageChange(pkg.trim())
+                showExternalDownloaderPackageDialog = false
+            },
+            onDismiss = { showExternalDownloaderPackageDialog = false },
+            singleLine = true,
+            maxLines = 1,
+        )
+    }
+
+    if (showAutoDownloadOnRepeatDialog) {
+        AutoDownloadOnRepeatDialog(
+            enabled = autoDownloadOnRepeat,
+            percentage = autoDownloadOnRepeatPercentage,
+            playCount = autoDownloadOnRepeatPlayCount,
+            onConfirm = { enabled, percentage, playCount ->
+                onAutoDownloadOnRepeatPercentageChange(percentage)
+                onAutoDownloadOnRepeatPlayCountChange(playCount)
+                onAutoDownloadOnRepeatChange(enabled)
+                showAutoDownloadOnRepeatDialog = false
+            },
+            onDismiss = { showAutoDownloadOnRepeatDialog = false },
+        )
+    }
+
     var clearCacheDialog by remember { mutableStateOf(false) }
     var clearDownloads by remember { mutableStateOf(false) }
     var clearImageCacheDialog by remember { mutableStateOf(false) }
@@ -249,7 +332,7 @@ fun StorageSettings(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.storage)) },
+                title = { Text(stringResource(R.string.settings_storage_downloads_title)) },
                 navigationIcon = {
                     IconButton(
                         onClick = navController::navigateUp,
@@ -295,7 +378,7 @@ fun StorageSettings(
                 onSelectFolder = viewModel::openStorageLocationPicker,
             )
 
-            PreferenceGroup(title = stringResource(R.string.downloaded_songs)) {
+            PreferenceGroup(title = stringResource(R.string.downloads)) {
                 item {
                     PreferenceEntry(
                         title = { Text(stringResource(R.string.manage_downloaded_songs)) },
@@ -306,6 +389,34 @@ fun StorageSettings(
                             )
                         },
                         onClick = { navController.navigate("auto_playlist/downloaded?tab=manage") },
+                    )
+                }
+                item {
+                    SwitchPreference(
+                        title = { Text(stringResource(R.string.auto_download_on_like)) },
+                        description = stringResource(R.string.auto_download_on_like_desc),
+                        icon = { Icon(painterResource(R.drawable.download), null) },
+                        checked = autoDownloadOnLike,
+                        onCheckedChange = onAutoDownloadOnLikeChange,
+                    )
+                }
+
+                item {
+                    PreferenceEntry(
+                        title = { Text(stringResource(R.string.auto_download_on_repeat)) },
+                        description =
+                            if (autoDownloadOnRepeat) {
+                                pluralStringResource(
+                                    R.plurals.auto_download_on_repeat_summary,
+                                    autoDownloadOnRepeatPlayCount,
+                                    autoDownloadOnRepeatPercentage,
+                                    autoDownloadOnRepeatPlayCount,
+                                )
+                            } else {
+                                stringResource(R.string.auto_download_on_repeat_off)
+                            },
+                        icon = { Icon(painterResource(R.drawable.download), null) },
+                        onClick = { showAutoDownloadOnRepeatDialog = true },
                     )
                 }
                 item {
@@ -338,7 +449,29 @@ fun StorageSettings(
                 )
             }
 
-            PreferenceGroup(title = stringResource(R.string.cached_songs)) {
+            PreferenceGroup(title = stringResource(R.string.external_downloader)) {
+                item {
+                    SwitchPreference(
+                        title = { Text(stringResource(R.string.external_downloader)) },
+                        description = stringResource(R.string.external_downloader_desc),
+                        icon = { Icon(painterResource(R.drawable.download), null) },
+                        checked = externalDownloaderEnabled,
+                        onCheckedChange = onExternalDownloaderEnabledChange,
+                    )
+                }
+
+                item {
+                    PreferenceEntry(
+                        title = { Text(stringResource(R.string.external_downloader_package)) },
+                        description = externalDownloaderPackage.ifEmpty { stringResource(R.string.external_downloader_package_desc) },
+                        icon = { Icon(painterResource(R.drawable.integration), null) },
+                        onClick = { showExternalDownloaderPackageDialog = true },
+                        isEnabled = externalDownloaderEnabled,
+                    )
+                }
+            }
+
+            PreferenceGroup(title = stringResource(R.string.settings_group_song_cache)) {
                 item {
                     PreferenceEntry(
                         title = { Text(stringResource(R.string.manage_cached_songs)) },
@@ -408,7 +541,7 @@ fun StorageSettings(
                 )
             }
 
-            PreferenceGroup(title = stringResource(R.string.image_cache)) {
+            PreferenceGroup(title = stringResource(R.string.settings_group_image_cache)) {
                 item {
                     ListPreference(
                         title = { Text(stringResource(R.string.max_image_cache_size)) },
@@ -505,7 +638,7 @@ private fun StorageFolderSection(
     onSmartTrimmerChange: (Boolean) -> Unit,
     onSelectFolder: () -> Unit,
 ) {
-    PreferenceGroup(title = stringResource(R.string.storage_folder)) {
+    PreferenceGroup(title = stringResource(R.string.settings_group_storage_location)) {
         when (state) {
             StorageSettingsScreenState.Loading -> {
                 item {
@@ -854,3 +987,111 @@ private const val StorageRefreshIntervalMillis = 500L
 private const val CacheSizeBytesPerMegabyte = 1024L * 1024L
 
 private fun cacheSizeMegabytesToBytes(sizeMegabytes: Int): Long = sizeMegabytes.toLong().coerceAtLeast(0L) * CacheSizeBytesPerMegabyte
+
+@Composable
+private fun AutoDownloadOnRepeatDialog(
+    enabled: Boolean,
+    percentage: Int,
+    playCount: Int,
+    onConfirm: (enabled: Boolean, percentage: Int, playCount: Int) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    var draftEnabled by remember { mutableStateOf(enabled) }
+    var draftPercentage by remember {
+        mutableFloatStateOf(
+            percentage.coerceIn(AUTO_DOWNLOAD_ON_REPEAT_PERCENTAGE_MIN, AUTO_DOWNLOAD_ON_REPEAT_PERCENTAGE_MAX).toFloat(),
+        )
+    }
+    var draftPlayCount by remember {
+        mutableFloatStateOf(
+            playCount.coerceIn(AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_MIN, AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_MAX).toFloat(),
+        )
+    }
+    val roundedPercentage =
+        draftPercentage.roundToInt().coerceIn(AUTO_DOWNLOAD_ON_REPEAT_PERCENTAGE_MIN, AUTO_DOWNLOAD_ON_REPEAT_PERCENTAGE_MAX)
+    val roundedPlayCount =
+        draftPlayCount.roundToInt().coerceIn(AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_MIN, AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_MAX)
+
+    DefaultDialog(
+        onDismiss = onDismiss,
+        title = { Text(stringResource(R.string.auto_download_on_repeat)) },
+        horizontalAlignment = Alignment.Start,
+        contentScrollable = true,
+        buttons = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.cancel))
+            }
+            TextButton(onClick = { onConfirm(draftEnabled, roundedPercentage, roundedPlayCount) }) {
+                Text(stringResource(android.R.string.ok))
+            }
+        },
+    ) {
+        Text(
+            text = stringResource(R.string.auto_download_on_repeat_desc),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+
+        Spacer(Modifier.height(16.dp))
+
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .clickable { draftEnabled = !draftEnabled }
+                    .padding(vertical = 8.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.auto_download_on_repeat_enabled),
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier.weight(1f),
+            )
+            Spacer(Modifier.width(16.dp))
+            Switch(
+                checked = draftEnabled,
+                onCheckedChange = { draftEnabled = it },
+            )
+        }
+
+        if (draftEnabled) {
+            Spacer(Modifier.height(16.dp))
+            Text(
+                text = stringResource(R.string.auto_download_on_repeat_percentage),
+                style = MaterialTheme.typography.titleSmall,
+            )
+            Text(
+                text = stringResource(R.string.percentage_format, roundedPercentage),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            Slider(
+                value = draftPercentage,
+                onValueChange = { draftPercentage = it },
+                valueRange =
+                    AUTO_DOWNLOAD_ON_REPEAT_PERCENTAGE_MIN.toFloat()..AUTO_DOWNLOAD_ON_REPEAT_PERCENTAGE_MAX.toFloat(),
+                steps = AUTO_DOWNLOAD_ON_REPEAT_PERCENTAGE_MAX - AUTO_DOWNLOAD_ON_REPEAT_PERCENTAGE_MIN - 1,
+                modifier = Modifier.fillMaxWidth(),
+            )
+
+            Spacer(Modifier.height(16.dp))
+            Text(
+                text = stringResource(R.string.auto_download_on_repeat_play_count),
+                style = MaterialTheme.typography.titleSmall,
+            )
+            Text(
+                text = pluralStringResource(R.plurals.auto_download_on_repeat_plays, roundedPlayCount, roundedPlayCount),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            Slider(
+                value = draftPlayCount,
+                onValueChange = { draftPlayCount = it },
+                valueRange =
+                    AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_MIN.toFloat()..AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_MAX.toFloat(),
+                steps = AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_MAX - AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_MIN - 1,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+    }
+}

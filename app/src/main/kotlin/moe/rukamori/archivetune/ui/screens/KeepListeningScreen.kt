@@ -48,6 +48,7 @@ import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
 import moe.rukamori.archivetune.LocalPlayerConnection
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.constants.GridThumbnailHeight
+import moe.rukamori.archivetune.constants.PermanentShuffleKey
 import moe.rukamori.archivetune.db.entities.Album
 import moe.rukamori.archivetune.db.entities.Artist
 import moe.rukamori.archivetune.db.entities.LocalItem
@@ -64,6 +65,7 @@ import moe.rukamori.archivetune.ui.component.NavigationTitle
 import moe.rukamori.archivetune.ui.utils.backToMain
 import moe.rukamori.archivetune.ui.utils.HeaderDownloadItem
 import moe.rukamori.archivetune.utils.collectLocalSongsRecursively
+import moe.rukamori.archivetune.utils.rememberPreference
 import moe.rukamori.archivetune.viewmodels.HomeViewModel
 
 /**
@@ -87,6 +89,7 @@ fun KeepListeningScreen(
     val menuState = LocalMenuState.current
     val haptic = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
+    val (permanentShuffle) = rememberPreference(PermanentShuffleKey, false)
 
     val screenState by viewModel.screenState.collectAsStateWithLifecycle()
     val isPlaying by playerConnection.isPlaying.collectAsStateWithLifecycle()
@@ -151,8 +154,9 @@ fun KeepListeningScreen(
                     isAdded = false,
                     addContentDescription = R.string.add_to_queue,
                     removeContentDescription = R.string.remove_from_queue,
-                    onShuffle = { playAll(true) },
-                    onPlay = { playAll(false) },
+                    // No Shuffle button: Play follows the Permanent shuffle setting instead.
+                    onShuffle = null,
+                    onPlay = { playAll(permanentShuffle) },
                     onToggleAdd = null,
                     additionalPrimaryActions = { contentColor ->
                         CollectionDownloadActions(navController, contentColor) {

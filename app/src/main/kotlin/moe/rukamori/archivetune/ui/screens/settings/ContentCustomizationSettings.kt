@@ -117,7 +117,7 @@ private fun homeTopBarActionIconRes(action: HomeTopBarAction): Int =
 
 /**
  * Home top bar editor: reorder and show/hide the History, News and New releases buttons (Settings
- * always stays, last), and show/hide the floating "…" button of the Home screen.
+ * always stays, last). The floating "…" button of the Home screen is a switch in Home & Library.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -126,7 +126,6 @@ fun ContentCustomizationHomeTopBarSettings(
 ) {
     val (actionOrder, setActionOrder) = rememberPreference(HomeTopBarActionOrderKey, "")
     val (hiddenActions, setHiddenActions) = rememberPreference(HomeTopBarActionHiddenKey, emptySet<String>())
-    val (showOverflowFab, setShowOverflowFab) = rememberPreference(ShowHomeOverflowFabKey, true)
     val storedActions = remember(actionOrder) { actionOrder.toHomeTopBarActionOrder() }
     // Reordered locally during a drag and persisted when it ends; see ContentCustomizationLibrarySettings.
     var actions by remember { mutableStateOf(storedActions) }
@@ -174,22 +173,6 @@ fun ContentCustomizationHomeTopBarSettings(
                     )
                 }
             }
-            item(key = "__fab_spacer__") { Spacer(Modifier.height(8.dp)) }
-            item(key = "home_overflow_fab") {
-                // A fixed control rather than a top bar button, so it has a switch but no handle.
-                ReorderRow(
-                    key = "home_overflow_fab",
-                    title = stringResource(R.string.customize_content_home_overflow_fab),
-                    iconRes = R.drawable.more_horiz,
-                    thumbnailUrl = null,
-                    hidden = !showOverflowFab,
-                    configurable = false,
-                    onConfigure = {},
-                    onVisibilityChange = setShowOverflowFab,
-                    dragModifier = Modifier,
-                    showDragHandle = false,
-                )
-            }
         }
     }
 }
@@ -225,7 +208,7 @@ fun ContentCustomizationHomeSettings(
         }
     }
     Scaffold(
-        topBar = { TopAppBar(title = { Text(stringResource(R.string.customize_content_home_tab)) }, navigationIcon = {
+        topBar = { TopAppBar(title = { Text(stringResource(R.string.home_shelves)) }, navigationIcon = {
             IconButton(onClick = navController::navigateUp) { Icon(painterResource(R.drawable.arrow_back), null) }
         }) },
         contentWindowInsets = LocalPlayerAwareWindowInsets.current,
@@ -298,7 +281,7 @@ fun ContentCustomizationLibrarySettings(
     }
     val openLibrarySections: () -> Unit = { navController.navigate("settings/content_customization/library_sections") }
     Scaffold(
-        topBar = { TopAppBar(title = { Text(stringResource(R.string.customize_content_library_tab)) }, navigationIcon = {
+        topBar = { TopAppBar(title = { Text(stringResource(R.string.library_tabs_and_sections)) }, navigationIcon = {
             IconButton(onClick = navController::navigateUp) { Icon(painterResource(R.drawable.arrow_back), null) }
         }) },
         contentWindowInsets = LocalPlayerAwareWindowInsets.current,
@@ -425,7 +408,8 @@ fun ContentCustomizationLibrarySectionsSettings(
         contentWindowInsets = LocalPlayerAwareWindowInsets.current,
     ) { padding ->
         LazyColumn(Modifier.fillMaxSize().padding(padding), state = listState, contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            item(key = "__hint__") { ReorderHint(R.string.library_sections_reorder_hint) }
+            // No explanatory hint: the "Shortcuts" and "Sections" headers and the pinned Most played
+            // row show the ordering rules.
 
             // 1. Most played: pinned first, so it has a switch but no drag handle.
             item(key = LibraryMixSection.MOST_PLAYED.reorderKey()) {

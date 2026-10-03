@@ -94,7 +94,7 @@ fun DiscordExperimental(navController: NavController) {
     Scaffold { inner ->
         Column(Modifier.fillMaxSize()) {
             TopAppBar(
-                title = { Text(stringResource(R.string.experiment_settings)) },
+                title = { Text(stringResource(R.string.advanced_rich_presence)) },
                 navigationIcon = {
                     IconButton(onClick = navController::navigateUp) {
                         Icon(painterResource(R.drawable.arrow_back), contentDescription = null)

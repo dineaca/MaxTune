@@ -288,7 +288,7 @@ fun AodCustomizedScreen(navController: NavController) {
             LargeFlexibleTopAppBar(
                 title = {
                     Text(
-                        text = stringResource(R.string.aod_customize_title),
+                        text = stringResource(R.string.always_on_display),
                         fontWeight = FontWeight.Bold,
                     )
                 },

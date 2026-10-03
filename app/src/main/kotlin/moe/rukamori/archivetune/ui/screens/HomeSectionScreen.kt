@@ -41,8 +41,13 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.media3.common.MediaItem
 import androidx.navigation.NavController
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import moe.rukamori.archivetune.LocalDatabase
 import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
 import moe.rukamori.archivetune.LocalPlayerConnection
 import moe.rukamori.archivetune.R
@@ -51,7 +56,9 @@ import moe.rukamori.archivetune.constants.HomeSectionKeys
 import moe.rukamori.archivetune.constants.LibraryShortcut
 import moe.rukamori.archivetune.constants.LibraryShortcutHiddenKey
 import moe.rukamori.archivetune.constants.LibraryShortcutOrderKey
+import moe.rukamori.archivetune.constants.LikedMorePlaylistBrowseIdKey
 import moe.rukamori.archivetune.constants.LikedMoreSongsKey
+import moe.rukamori.archivetune.constants.PermanentShuffleKey
 import moe.rukamori.archivetune.constants.QuickPicks
 import moe.rukamori.archivetune.constants.TopSize
 import moe.rukamori.archivetune.constants.visibleLibraryShortcuts
@@ -59,8 +66,10 @@ import moe.rukamori.archivetune.home.isFromYourLibraryShelf
 import moe.rukamori.archivetune.ui.screens.library.libraryShortcutIconRes
 import moe.rukamori.archivetune.ui.screens.library.libraryShortcutTitleRes
 import moe.rukamori.archivetune.utils.rememberPreference
-import androidx.compose.foundation.layout.height
+import moe.rukamori.archivetune.db.entities.PlaylistEntity
+import moe.rukamori.archivetune.db.entities.PlaylistSongMap
 import moe.rukamori.archivetune.db.entities.Song
+import moe.rukamori.archivetune.extensions.metadata
 import moe.rukamori.archivetune.extensions.toMediaItem
 import moe.rukamori.archivetune.extensions.togglePlayPause
 import moe.rukamori.archivetune.home.HomeScreenState
@@ -74,6 +83,7 @@ import moe.rukamori.archivetune.innertube.models.PlaylistItem
 import moe.rukamori.archivetune.innertube.models.PodcastItem
 import moe.rukamori.archivetune.innertube.models.SongItem
 import moe.rukamori.archivetune.innertube.models.YTItem
+import moe.rukamori.archivetune.models.SimilarRecommendation
 import moe.rukamori.archivetune.models.toMediaMetadata
 import moe.rukamori.archivetune.playback.queues.ListQueue
 import moe.rukamori.archivetune.ui.component.EmptyPlaceholder
@@ -93,14 +103,26 @@ import moe.rukamori.archivetune.ui.utils.HeaderDownloadItem
 import moe.rukamori.archivetune.utils.collectYtSongsRecursively
 import moe.rukamori.archivetune.utils.collectYtSongsInBatches
 import moe.rukamori.archivetune.viewmodels.HomeViewModel
+import java.time.LocalDateTime
+
+/** Key of a "Similar to …" shelf's own page, reached from the shelf header's arrow. */
+fun similarRecommendationSectionKey(recommendation: SimilarRecommendation): String =
+    "$SIMILAR_SECTION_KEY_PREFIX${recommendation.title.id}"
+
+private const val SIMILAR_SECTION_KEY_PREFIX = "${HomeSectionKeys.SIMILAR_RECOMMENDATIONS}:"
 
 /**
  * Dedicated page for a Home shelf, reached from the shelf header's arrow.
  *
  * Reuses the shared [HomeViewModel] so the items match what Home already loaded, with no extra
- * fetch (the same pattern as [KeepListeningScreen]). Song shelves — Quick picks in particular —
- * render as a playlist page with a play/shuffle button bar and enqueue the whole list; other
- * shelves lay their items out as a grid of tiles opening their own detail pages.
+ * fetch (the same pattern as [KeepListeningScreen]). Every shelf page has the same look: a hero with
+ * Download all, Play and View downloads, then the shelf's content split into groups (Library items,
+ * Songs, Playlists, Albums, …).
+ *
+ * - Play queues every song of every group, sub-playlists and albums included, in order or shuffled
+ *   according to the Permanent shuffle setting.
+ * - Tapping a song queues only the songs of its own group, starting with it; Permanent shuffle then
+ *   shuffles the rest as for any new queue.
  */
 @Composable
 fun HomeSectionScreen(
@@ -110,6 +132,7 @@ fun HomeSectionScreen(
     sectionKey: String,
 ) {
     val playerConnection = LocalPlayerConnection.current ?: return
+    val database = LocalDatabase.current
     val menuState = LocalMenuState.current
     val haptic = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
@@ -118,21 +141,35 @@ fun HomeSectionScreen(
     val screenState by viewModel.screenState.collectAsStateWithLifecycle()
     val isPlaying by playerConnection.isPlaying.collectAsStateWithLifecycle()
     val mediaMetadata by playerConnection.mediaMetadata.collectAsStateWithLifecycle()
+    val (permanentShuffle) = rememberPreference(PermanentShuffleKey, false)
 
     val uiState = (screenState as? HomeScreenState.Success)?.uiState
     val quickPicksLabel = stringResource(R.string.quick_picks)
+    val similarToLabel = stringResource(R.string.similar_to)
 
     val isQuickPicks = sectionKey == HomeSectionKeys.QUICK_PICKS
-    val localSongs: List<Song> =
-        remember(uiState, isQuickPicks) {
-            if (isQuickPicks && uiState != null && uiState.quickPicksMode == QuickPicks.LAST_LISTEN) {
-                uiState.quickPicks.distinctBy { it.id }
+    val isForgottenFavorites = sectionKey == HomeSectionKeys.FORGOTTEN_FAVORITES
+    val similarRecommendation: SimilarRecommendation? =
+        remember(uiState, sectionKey) {
+            if (sectionKey.startsWith(SIMILAR_SECTION_KEY_PREFIX)) {
+                uiState?.similarRecommendations?.firstOrNull { recommendation ->
+                    similarRecommendationSectionKey(recommendation) == sectionKey
+                }
             } else {
-                emptyList()
+                null
+            }
+        }
+    val localSongs: List<Song> =
+        remember(uiState, isQuickPicks, isForgottenFavorites) {
+            when {
+                uiState == null -> emptyList()
+                isQuickPicks && uiState.quickPicksMode == QuickPicks.LAST_LISTEN -> uiState.quickPicks.distinctBy { it.id }
+                isForgottenFavorites -> uiState.forgottenFavorites.distinctBy { it.id }
+                else -> emptyList()
             }
         }
     val entry =
-        if (uiState != null && !isQuickPicks) {
+        if (uiState != null && !isQuickPicks && similarRecommendation == null) {
             homeSectionEntries(
                 uiState,
                 quickPicksLabel,
@@ -142,7 +179,7 @@ fun HomeSectionScreen(
             null
         }
     val ytItems: List<YTItem> =
-        remember(uiState, entry, isQuickPicks) {
+        remember(uiState, entry, isQuickPicks, similarRecommendation) {
             when {
                 isQuickPicks && uiState != null && uiState.quickPicksMode == QuickPicks.QUICK_PICKS ->
                     uiState.remoteQuickPicks?.items.orEmpty().distinctBy { it.id }
@@ -153,6 +190,8 @@ fun HomeSectionScreen(
                 sectionKey == HomeSectionKeys.ACCOUNT_PLAYLISTS && uiState != null ->
                     uiState.accountPlaylists.distinctBy { it.id }
 
+                similarRecommendation != null -> similarRecommendation.items.distinctBy { it.id }
+
                 else -> entry?.remoteSection?.items.orEmpty().distinctBy { it.id }
             }
         }
@@ -162,7 +201,9 @@ fun HomeSectionScreen(
     val (shortcutOrderPreference) = rememberPreference(LibraryShortcutOrderKey, "")
     val (hiddenShortcuts) = rememberPreference(LibraryShortcutHiddenKey, emptySet<String>())
     val (likedMoreSongsEnabled) = rememberPreference(LikedMoreSongsKey, false)
+    val (likedMorePlaylistBrowseId) = rememberPreference(LikedMorePlaylistBrowseIdKey, "")
     val (topSize) = rememberPreference(TopSize, "50")
+    val likedMoreSongsTitle = stringResource(R.string.liked_more_songs)
     val libraryShortcuts =
         remember(isLibraryShelf, shortcutOrderPreference, hiddenShortcuts, likedMoreSongsEnabled) {
             if (isLibraryShelf) {
@@ -172,7 +213,15 @@ fun HomeSectionScreen(
             }
         }
     val ytSongs = remember(ytItems) { ytItems.filterIsInstance<SongItem>() }
-    val otherItems = remember(ytItems) { ytItems.filterNot { it is SongItem } }
+    val otherItems =
+        remember(ytItems, isLibraryShelf, likedMorePlaylistBrowseId, likedMoreSongsTitle) {
+            ytItems.filterNot { item ->
+                item is SongItem ||
+                    // The account's "Liked more songs" playlist is the online copy of the Library
+                    // item of the same name, which the Library items group already lists.
+                    (isLibraryShelf && item is PlaylistItem && item.isLikedMorePlaylist(likedMorePlaylistBrowseId, likedMoreSongsTitle))
+            }
+        }
     val playlistItems = remember(otherItems) { otherItems.filterIsInstance<PlaylistItem>() }
     val albumItems = remember(otherItems) { otherItems.filterIsInstance<AlbumItem>() }
     val artistItems = remember(otherItems) { otherItems.filterIsInstance<ArtistItem>() }
@@ -182,13 +231,15 @@ fun HomeSectionScreen(
         }
 
     val title =
-        if (isQuickPicks) {
-            quickPicksLabel
-        } else {
-            entry?.remoteTitle
-                ?: (entry?.titleRes ?: homeSectionTitleRes(sectionKey))?.let { stringResource(it) }.orEmpty()
+        when {
+            isQuickPicks -> quickPicksLabel
+            similarRecommendation != null -> "$similarToLabel ${similarRecommendation.title.title}"
+            else ->
+                entry?.remoteTitle
+                    ?: (entry?.titleRes ?: homeSectionTitleRes(sectionKey))?.let { stringResource(it) }.orEmpty()
         }
 
+    // The "Songs" group: tapping one of them queues exactly this list.
     val queueItems =
         remember(localSongs, ytSongs) {
             if (localSongs.isNotEmpty()) {
@@ -200,45 +251,94 @@ fun HomeSectionScreen(
 
     val systemBarsTopPadding = WindowInsets.systemBars.asPaddingValues().calculateTopPadding()
 
-    // Mixed content (songs alongside sub-playlists/albums/…) plays recursively: the shelf's own
-    // songs plus everything inside its sub-items. A songs-only shelf keeps the direct queue.
     val hasSubContainers = otherItems.isNotEmpty()
     val loadingQueueMessage = stringResource(R.string.loading_songs_into_queue)
     val noResultsMessage = stringResource(R.string.no_results_found)
-    val playRecursively: (shuffle: Boolean) -> Unit = { shuffle ->
-        if (!hasSubContainers) {
-            playerConnection.playQueue(
-                ListQueue(
-                    title = title,
-                    items = if (shuffle) queueItems.shuffled() else queueItems,
-                ),
-            )
-        } else {
-            // Shelves of sub-playlists (e.g. "Mixed for you", "Your YouTube playlists") hold dynamic
-            // playlists with no fixed track list. Fetch them one at a time and fill the queue in
-            // batches: start playback as soon as the first playlist resolves, then append the rest
-            // in the background so a large shelf feels fast and keeps growing.
-            scope.launch {
+    val topSizeValue = topSize.toIntOrNull() ?: 50
+    // Play: every song of every group, recursively (the Library items' songs, the shelf's own songs,
+    // then the songs inside its playlists and albums). Sub-playlists are fetched one at a time and
+    // appended as they arrive, so playback starts with the first batch.
+    val playAll: () -> Unit = {
+        val shuffle = permanentShuffle
+        scope.launch {
+            val needsLoading = hasSubContainers || libraryShortcuts.isNotEmpty()
+            if (needsLoading) {
                 Toast.makeText(context, loadingQueueMessage, Toast.LENGTH_SHORT).show()
-                var started = false
-                collectYtSongsInBatches(ytItems, shuffle) { batch, isFirst ->
-                    if (isFirst) {
-                        playerConnection.playQueue(ListQueue(title = title, items = batch))
-                    } else {
-                        playerConnection.addToQueue(batch)
-                    }
-                    started = true
-                }
+            }
+            val seen = HashSet<String>()
+            var started = false
+            suspend fun emit(candidates: List<MediaItem>) {
+                val batch = candidates.filter { seen.add(it.mediaId) }
+                if (batch.isEmpty()) return
+                val ordered = if (shuffle) batch.shuffled() else batch
                 if (!started) {
-                    Toast.makeText(context, noResultsMessage, Toast.LENGTH_SHORT).show()
+                    playerConnection.playQueue(ListQueue(title = title, items = ordered))
+                } else {
+                    playerConnection.addToQueue(ordered)
                 }
+                started = true
+            }
+
+            val librarySongs =
+                if (libraryShortcuts.isNotEmpty()) {
+                    viewModel.libraryShortcutSongs(libraryShortcuts, topSizeValue)
+                } else {
+                    emptyList()
+                }
+            emit(librarySongs + queueItems)
+            if (hasSubContainers) {
+                collectYtSongsInBatches(otherItems, shuffle) { batch, _ -> emit(batch) }
+            }
+            if (!started) {
+                Toast.makeText(context, noResultsMessage, Toast.LENGTH_SHORT).show()
             }
         }
     }
 
-    // Group headers only make sense when more than one kind of content is listed.
+    // "Similar to …" shelves can be saved to the library as an app playlist of the same name.
+    val savedSimilarPlaylist by remember(similarRecommendation, title) {
+        if (similarRecommendation != null) database.localPlaylistEntityByName(title) else flowOf(null)
+    }.collectAsStateWithLifecycle(initialValue = null)
+    val toggleSimilarInLibrary: (() -> Unit)? =
+        if (similarRecommendation != null) {
+            {
+                val saved = savedSimilarPlaylist
+                if (saved != null) {
+                    database.query { delete(saved) }
+                } else {
+                    scope.launch {
+                        Toast.makeText(context, loadingQueueMessage, Toast.LENGTH_SHORT).show()
+                        val songs = withContext(Dispatchers.IO) { collectYtSongsRecursively(ytItems) }
+                        val songMetadata = songs.mapNotNull { it.metadata }
+                        if (songMetadata.isEmpty()) {
+                            Toast.makeText(context, noResultsMessage, Toast.LENGTH_SHORT).show()
+                            return@launch
+                        }
+                        val playlist = PlaylistEntity(name = title, bookmarkedAt = LocalDateTime.now())
+                        database.transaction {
+                            insert(playlist)
+                            songMetadata.forEachIndexed { index, metadata ->
+                                insert(metadata)
+                                insert(
+                                    PlaylistSongMap(
+                                        playlistId = playlist.id,
+                                        songId = metadata.id,
+                                        position = index,
+                                    ),
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            null
+        }
+
+    // Group headers are shown whenever more than one group is listed; Library items always has one.
     val nonEmptyGroupCount =
         listOf(
+            libraryShortcuts.isNotEmpty(),
             queueItems.isNotEmpty(),
             playlistItems.isNotEmpty(),
             albumItems.isNotEmpty(),
@@ -246,38 +346,38 @@ fun HomeSectionScreen(
             miscItems.isNotEmpty(),
         ).count { it }
     val showGroupTitles = nonEmptyGroupCount > 1
+    val hasContent = queueItems.isNotEmpty() || otherItems.isNotEmpty() || libraryShortcuts.isNotEmpty()
 
     LazyVerticalGrid(
         columns = GridCells.Adaptive(minSize = GridThumbnailHeight + 24.dp),
         contentPadding = LocalPlayerAwareWindowInsets.current.asPaddingValues(),
     ) {
-        if (queueItems.isNotEmpty() || otherItems.isNotEmpty()) {
+        if (hasContent) {
             item(key = "header", span = { GridItemSpan(maxLineSpan) }) {
                 MediaDetailHero(
                     title = title,
                     thumbnailUrl =
                         localSongs.firstOrNull()?.song?.thumbnailUrl
+                            ?: similarRecommendation?.title?.thumbnailUrl
                             ?: ytSongs.firstOrNull()?.thumbnail
                             ?: otherItems.firstOrNull()?.thumbnail,
                     fallbackIcon = R.drawable.music_note,
                     systemBarsTopPadding = systemBarsTopPadding,
                     metadata =
-                        if (queueItems.isNotEmpty() && !hasSubContainers) {
+                        if (queueItems.isNotEmpty() && !hasSubContainers && libraryShortcuts.isEmpty()) {
                             pluralStringResource(R.plurals.n_song, queueItems.size, queueItems.size)
                         } else {
                             null
                         },
-                    isAdded = false,
-                    addContentDescription = R.string.add_to_queue,
-                    removeContentDescription = R.string.remove_from_queue,
-                    // Every shelf page (Quick picks, "Mixed for you", "Your YouTube playlists", …)
-                    // offers both play-in-order and shuffle, like a playlist page.
-                    onShuffle = { playRecursively(true) },
-                    onPlay = { playRecursively(false) },
-                    onToggleAdd = null,
+                    isAdded = savedSimilarPlaylist != null,
+                    addContentDescription = R.string.add_to_library,
+                    removeContentDescription = R.string.remove_from_library,
+                    onShuffle = null,
+                    onPlay = playAll,
+                    onToggleAdd = toggleSimilarInLibrary,
                     additionalPrimaryActions = { contentColor ->
                         CollectionDownloadActions(navController, contentColor) {
-                            (localSongs.map { it.toMediaItem() } + collectYtSongsRecursively(ytItems))
+                            (localSongs.map { it.toMediaItem() } + collectYtSongsRecursively(ytSongs + otherItems))
                                 .distinctBy { it.mediaId }
                                 .map { HeaderDownloadItem(it.mediaId, it.mediaMetadata.title?.toString().orEmpty()) }
                         }
@@ -287,14 +387,6 @@ fun HomeSectionScreen(
         }
 
         if (libraryShortcuts.isNotEmpty()) {
-            if (queueItems.isEmpty() && otherItems.isEmpty()) {
-                item(key = "library_title_spacer", span = { GridItemSpan(maxLineSpan) }) {
-                    // No hero header to push the list below the top app bar.
-                    androidx.compose.foundation.layout.Spacer(
-                        Modifier.height(systemBarsTopPadding + 64.dp),
-                    )
-                }
-            }
             item(key = "library_items_title", span = { GridItemSpan(maxLineSpan) }) {
                 NavigationTitle(stringResource(R.string.home_library_items))
             }
@@ -527,7 +619,7 @@ fun HomeSectionScreen(
         ytItemGroup(R.string.artists, artistItems)
         ytItemGroup(R.string.podcast, miscItems)
 
-        if (queueItems.isEmpty() && otherItems.isEmpty() && libraryShortcuts.isEmpty()) {
+        if (!hasContent) {
             item(key = "empty", span = { GridItemSpan(maxLineSpan) }) {
                 EmptyPlaceholder(
                     icon = R.drawable.music_note,
@@ -549,6 +641,17 @@ fun HomeSectionScreen(
         },
         scrollBehavior = scrollBehavior,
     )
+}
+
+/** Whether this playlist is the account's online copy of "Liked more songs". */
+private fun PlaylistItem.isLikedMorePlaylist(
+    likedMoreBrowseId: String,
+    likedMoreTitle: String,
+): Boolean {
+    val normalizedId = id.removePrefix("VL")
+    val normalizedLikedMoreId = likedMoreBrowseId.removePrefix("VL")
+    return (normalizedLikedMoreId.isNotBlank() && normalizedId == normalizedLikedMoreId) ||
+        title.equals(likedMoreTitle, ignoreCase = true)
 }
 
 /** Destination of a Library shortcut, the same one its card on the Library tab opens. */

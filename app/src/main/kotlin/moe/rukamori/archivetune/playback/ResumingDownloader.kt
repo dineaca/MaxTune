@@ -52,3 +52,12 @@ internal class ResumingDownloader(
 }
 
 internal class DownloadContentChangedException : IOException("Download audio content changed")
+
+/**
+ * YouTube reports the download's video as unavailable. It is not an [IOException], so DownloadManager
+ * fails the download at once instead of retrying a request whose answer cannot change.
+ */
+internal class DownloadContentUnavailableException(
+    mediaId: String,
+    cause: Throwable,
+) : IllegalStateException("$mediaId is unavailable on YouTube", cause)

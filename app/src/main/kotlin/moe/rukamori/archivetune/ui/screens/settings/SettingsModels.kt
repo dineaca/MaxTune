@@ -22,7 +22,8 @@ data class SettingsProfileState(
 
 @Immutable
 data class SettingsGroup(
-    val title: String,
+    /** Section label shown above the group on the Settings root; null for an untitled group. */
+    val title: String?,
     val items: List<SettingsItem>,
 )
 

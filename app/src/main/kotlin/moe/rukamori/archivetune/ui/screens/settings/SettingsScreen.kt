@@ -231,6 +231,21 @@ fun SettingsScreen(
                     }
                 }
 
+                group.title?.let { title ->
+                    item(
+                        key = "settings_group_title_$groupIndex",
+                        contentType = "settings_group_title",
+                    ) {
+                        SettingsSectionLabel(
+                            text = title,
+                            modifier =
+                                Modifier
+                                    .padding(horizontal = SettingsDimensions.SegmentedGroupHorizontalPadding)
+                                    .padding(bottom = 2.dp),
+                        )
+                    }
+                }
+
                 itemsIndexed(
                     items = group.items,
                     key = { _, item -> item.key },

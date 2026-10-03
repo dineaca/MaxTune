@@ -54,7 +54,6 @@ import moe.rukamori.archivetune.db.entities.SongEntity
 import moe.rukamori.archivetune.di.DownloadCache
 import moe.rukamori.archivetune.di.PlayerCache
 import moe.rukamori.archivetune.downloads.DownloadedArtworkRepository
-import moe.rukamori.archivetune.innertube.PlaybackAuthState
 import moe.rukamori.archivetune.innertube.YouTube
 import moe.rukamori.archivetune.morideobfuscator.youtubei.YoutubeiException
 import moe.rukamori.archivetune.morideobfuscator.youtubei.YoutubeiFailureKind
@@ -234,14 +233,11 @@ class DownloadUtil
                                 playbackCacheReuseIds.remove(download.request.id)
                                 invalidateResolvedStream(download.request.id)
                                 if (finalException.isContentUnavailable()) {
-                                    // Deleted, private, region-blocked or without a direct audio
-                                    // format, for the account and anonymously. Recorded in the error
-                                    // log with YouTube's reason so a song that cannot be downloaded
-                                    // can be told apart from an app failure.
-                                    Timber.tag(TAG).e(
-                                        "Download failed for %s: content is unavailable on YouTube (%s)",
+                                    // Deleted, private or region-blocked on YouTube: no retry or app
+                                    // change can download it, so it is not recorded as an error.
+                                    Timber.tag(TAG).w(
+                                        "Download skipped for %s: content is unavailable on YouTube",
                                         download.request.id,
-                                        finalException.contentUnavailableReason(),
                                     )
                                 } else {
                                     Timber.tag(TAG).e(
@@ -367,7 +363,20 @@ class DownloadUtil
         private fun resolveDownloadDataSpec(dataSpec: DataSpec): DataSpec {
             val mediaId = dataSpec.key ?: throw IOException("Download has no media id")
             val request = createDownloadStreamRequest(mediaId)
-            val resolved = resolveDownloadStream(request)
+            val resolved =
+                try {
+                    resolveAudioStream.resolveBlocking(request)
+                } catch (exception: YTPlayerUtils.BotDetectionPlaybackException) {
+                    throw IOException("Download stream token resolution failed", exception)
+                } catch (exception: YTPlayerUtils.BadStreamPlayerResponseException) {
+                    throw IOException("Download stream response was invalid", exception)
+                } catch (exception: IOException) {
+                    // YouTube reports the video itself as unavailable (deleted, private or blocked).
+                    // Retrying cannot change that, so the download fails at once instead of being
+                    // retried by DownloadManager, which only retries IOExceptions.
+                    if (exception.isUnavailableVideo()) throw DownloadContentUnavailableException(mediaId, exception)
+                    throw exception
+                }
             val metadata = downloadCache.getContentMetadata(mediaId)
             val previousLength =
                 metadata.get(DOWNLOAD_CONTENT_LENGTH_METADATA_KEY, -1L)
@@ -393,66 +402,6 @@ class DownloadUtil
             persistPlaybackMetadata(mediaId, resolved)
             return dataSpec.withResolvedStream(resolved)
         }
-
-        /**
-         * Resolves the download's stream. Two kinds of failure used to make some songs impossible
-         * to download:
-         *
-         * - The logged-in client reports a track it cannot serve (unavailable, no direct audio
-         *   format, or a sign-in/confirmation demand), although the same track is served to the
-         *   anonymous client. The download then retries once without the account, so it gets the
-         *   standard-quality stream instead of failing.
-         * - Resolution failures that are not [IOException]s (login-context, bot-detection and other
-         *   [IllegalStateException]s) ended the download at once, skipping DownloadManager's retries.
-         *   They are wrapped so a transient token or session problem is retried like a network error.
-         */
-        private fun resolveDownloadStream(request: AudioStreamRequest): ResolvedAudioStream {
-            val failure =
-                try {
-                    return resolveAudioStream.resolveBlocking(request)
-                } catch (exception: IOException) {
-                    exception
-                } catch (exception: RuntimeException) {
-                    exception
-                }
-            if (request.authState.hasLoginCookie && failure.isAccountSpecificFailure()) {
-                Timber.tag(TAG).w(
-                    "Logged-in stream unavailable for %s (%s); retrying the download without the account",
-                    request.mediaId,
-                    failure.sanitizedCauseChain(),
-                )
-                val anonymousRequest =
-                    request.copy(
-                        authState = PlaybackAuthState(visitorData = request.authState.visitorData),
-                        // The anonymous client only offers standard itags; a pinned premium itag
-                        // would only be reported as a format change.
-                        pinnedFormatId = request.pinnedFormatId?.takeUnless { it in PREMIUM_AUDIO_ITAGS },
-                    )
-                try {
-                    return resolveAudioStream.resolveBlocking(anonymousRequest)
-                } catch (fallbackFailure: IOException) {
-                    fallbackFailure.addSuppressed(failure)
-                    throw fallbackFailure
-                } catch (fallbackFailure: RuntimeException) {
-                    throw IOException("Download stream resolution failed", fallbackFailure).apply {
-                        addSuppressed(failure)
-                    }
-                }
-            }
-            when (failure) {
-                is IOException -> throw failure
-                is YTPlayerUtils.BotDetectionPlaybackException ->
-                    throw IOException("Download stream token resolution failed", failure)
-                is YTPlayerUtils.BadStreamPlayerResponseException ->
-                    throw IOException("Download stream response was invalid", failure)
-                else -> throw IOException("Download stream resolution failed", failure)
-            }
-        }
-
-        private fun Throwable.isAccountSpecificFailure(): Boolean =
-            isContentUnavailable() ||
-                this is YTPlayerUtils.LoginRequiredForPlaybackException ||
-                this is YTPlayerUtils.InvalidPlaybackLoginContextException
 
         private fun Download.toProgressSnapshot(): Download {
             val progressSnapshot =
@@ -845,24 +794,26 @@ class DownloadUtil
                 .take(MAX_LOGGED_CAUSE_DEPTH)
                 .any { throwable ->
                     throwable is YoutubeiException &&
-                        (throwable.kind == YoutubeiFailureKind.UNAVAILABLE ||
-                            throwable.kind == YoutubeiFailureKind.NO_FORMAT)
+                            (throwable.kind == YoutubeiFailureKind.UNAVAILABLE ||
+                                throwable.kind == YoutubeiFailureKind.NO_FORMAT)
                 }
 
-        private fun Throwable?.contentUnavailableReason(): String =
+        private fun Throwable.isUnavailableVideo(): Boolean =
             generateSequence(this) { throwable -> throwable.cause }
                 .take(MAX_LOGGED_CAUSE_DEPTH)
-                .filterIsInstance<YoutubeiException>()
-                .firstOrNull()
-                ?.let { failure -> "${failure.kind}: ${failure.message.orEmpty().take(MAX_LOGGED_REASON_LENGTH)}" }
-                ?: "unknown"
+                .any { throwable -> throwable is YoutubeiException && throwable.kind == YoutubeiFailureKind.UNAVAILABLE }
 
         companion object {
-            private const val TAG = "DownloadUtil"
-            private const val MAX_LOGGED_REASON_LENGTH = 200
+            /**
+             * Whether a download failed because YouTube reports its video as unavailable. Such a
+             * download fails without retries, and retrying it later fails the same way.
+             */
+            fun isUnavailableOnYouTube(failure: Throwable?): Boolean =
+                generateSequence(failure) { throwable -> throwable.cause }
+                    .take(MAX_LOGGED_CAUSE_DEPTH)
+                    .any { throwable -> throwable is DownloadContentUnavailableException }
 
-            /** Itags only served to YouTube Music Premium accounts (256 kbps AAC, ~290 kbps Opus). */
-            private val PREMIUM_AUDIO_ITAGS = setOf(141, 774)
+            private const val TAG = "DownloadUtil"
             private const val DOWNLOAD_FORMAT_ID_METADATA_KEY = "archivetune_download_format_id"
             private const val DOWNLOAD_CONTENT_LENGTH_METADATA_KEY = "archivetune_download_content_length"
             private const val MAX_PARALLEL_DOWNLOADS = 3

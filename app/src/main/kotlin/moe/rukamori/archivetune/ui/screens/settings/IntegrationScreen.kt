@@ -73,7 +73,7 @@ fun IntegrationScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.integration)) },
+                title = { Text(stringResource(R.string.settings_connected_services_title)) },
                 navigationIcon = {
                     IconButton(
                         onClick = navController::navigateUp,
@@ -97,31 +97,9 @@ fun IntegrationScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(bottom = SettingsDimensions.ScreenBottomPadding),
         ) {
-            PreferenceGroup(title = stringResource(R.string.general)) {
-                item {
-                    PreferenceEntry(
-                        title = { Text(stringResource(R.string.discord_integration)) },
-                        icon = { Icon(painterResource(R.drawable.discord), null) },
-                        onClick = {
-                            navController.navigate("settings/discord")
-                        },
-                    )
-                }
-
-                item {
-                    PreferenceEntry(
-                        title = { Text(stringResource(R.string.music_together)) },
-                        icon = { Icon(painterResource(R.drawable.fire), null) },
-                        onClick = {
-                            navController.navigate("settings/music_together")
-                        },
-                    )
-                }
-            }
-
             // Spotify is configured in place: the entry itself starts the connection, and once
             // connected its options are listed here instead of on a separate page.
-            PreferenceGroup(title = stringResource(R.string.music_services)) {
+            PreferenceGroup(title = stringResource(R.string.settings_group_spotify)) {
                 spotifyAccountPreferences(
                     state = spotifyState,
                     showPlaylists = showSpotifyPlaylists,
@@ -157,19 +135,27 @@ fun IntegrationScreen(
 
                 item {
                     PreferenceEntry(
-                        title = {
-                            Text(
-                                if (listenBrainzToken.isBlank()) {
-                                    stringResource(
-                                        R.string.set_listenbrainz_token,
-                                    )
-                                } else {
-                                    stringResource(R.string.edit_listenbrainz_token)
-                                },
-                            )
-                        },
+                        title = { Text(stringResource(R.string.listenbrainz_token)) },
+                        description =
+                            if (listenBrainzToken.isBlank()) {
+                                stringResource(R.string.set_listenbrainz_token)
+                            } else {
+                                stringResource(R.string.edit_listenbrainz_token)
+                            },
                         icon = { Icon(painterResource(R.drawable.token), null) },
                         onClick = { showListenBrainzTokenEditor.value = true },
+                    )
+                }
+            }
+
+            PreferenceGroup(title = stringResource(R.string.discord)) {
+                item {
+                    PreferenceEntry(
+                        title = { Text(stringResource(R.string.discord_integration)) },
+                        icon = { Icon(painterResource(R.drawable.discord), null) },
+                        onClick = {
+                            navController.navigate("settings/discord")
+                        },
                     )
                 }
             }

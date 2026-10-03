@@ -154,7 +154,7 @@ fun InternetSettings(navController: NavController) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.internet)) },
+                title = { Text(stringResource(R.string.settings_network_title)) },
                 navigationIcon = {
                     IconButton(
                         onClick = navController::navigateUp,

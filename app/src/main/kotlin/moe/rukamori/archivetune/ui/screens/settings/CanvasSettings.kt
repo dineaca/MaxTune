@@ -99,7 +99,7 @@ private fun CanvasSettingsContent(
         modifier = modifier,
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.archivetune_canvas)) },
+                title = { Text(stringResource(R.string.canvas_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(painterResource(R.drawable.arrow_back), stringResource(R.string.back_button_desc))

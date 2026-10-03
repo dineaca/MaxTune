@@ -12,6 +12,7 @@ import androidx.compose.runtime.Immutable
 import androidx.datastore.preferences.core.edit
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.media3.exoplayer.offline.Download
 import com.google.common.collect.ImmutableList
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -25,6 +26,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.supervisorScope
+import kotlinx.coroutines.withContext
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.aicontentfilter.FilterAiContentUseCase
 import moe.rukamori.archivetune.aicontentfilter.LoadAiContentFilterPolicyUseCase
@@ -39,6 +41,9 @@ import moe.rukamori.archivetune.constants.HideVideoKey
 import moe.rukamori.archivetune.constants.HomeSectionCatalogKey
 import moe.rukamori.archivetune.constants.HomeSectionDescriptor
 import moe.rukamori.archivetune.constants.InnerTubeCookieKey
+import moe.rukamori.archivetune.constants.LibraryShortcut
+import moe.rukamori.archivetune.constants.MyTopFilter
+import moe.rukamori.archivetune.constants.SongSortType
 import moe.rukamori.archivetune.constants.serializeHomeSectionCatalog
 import moe.rukamori.archivetune.constants.QuickPicks
 import moe.rukamori.archivetune.constants.QuickPicksKey
@@ -48,6 +53,7 @@ import moe.rukamori.archivetune.db.MusicDatabase
 import moe.rukamori.archivetune.db.entities.*
 import moe.rukamori.archivetune.extensions.filterBlockedArtists
 import moe.rukamori.archivetune.extensions.toEnum
+import moe.rukamori.archivetune.extensions.toMediaItem
 import moe.rukamori.archivetune.home.HomeAction
 import moe.rukamori.archivetune.home.HomeContentSnapshotKey
 import moe.rukamori.archivetune.home.HomeEvent
@@ -73,6 +79,7 @@ import moe.rukamori.archivetune.innertube.utils.completed
 import moe.rukamori.archivetune.innertube.utils.hasYouTubeLoginCookie
 import moe.rukamori.archivetune.models.SimilarRecommendation
 import moe.rukamori.archivetune.models.toMediaMetadata
+import moe.rukamori.archivetune.playback.DownloadUtil
 import moe.rukamori.archivetune.podcast.PodcastPlaybackRequest
 import moe.rukamori.archivetune.utils.SavedAccount
 import moe.rukamori.archivetune.utils.SpeedDialPinType
@@ -86,6 +93,9 @@ import moe.rukamori.archivetune.utils.toPlaybackAuthState
 import timber.log.Timber
 import java.util.concurrent.atomic.AtomicLong
 import javax.inject.Inject
+
+/** SQLite's limit on bound variables: id lists are queried in chunks of this size. */
+private const val SONGS_BY_ID_BATCH_SIZE = 900
 
 sealed interface AccountChannelsState {
     data object Loading : AccountChannelsState
@@ -211,6 +221,7 @@ class HomeViewModel
         private val loadAiContentFilterPolicy: LoadAiContentFilterPolicyUseCase,
         private val filterAiContent: FilterAiContentUseCase,
         private val loadPersonalizedQuickPicksUseCase: LoadPersonalizedQuickPicksUseCase,
+        private val downloadUtil: DownloadUtil,
     ) : ViewModel() {
         private val isRefreshing = MutableStateFlow(false)
         private val isLoading = MutableStateFlow(false)
@@ -482,6 +493,68 @@ class HomeViewModel
                         )
                     }
                 }
+            }
+        }
+
+        /**
+         * The songs of the given Library items, in that order and without duplicates. Playing the
+         * expanded "From your library" shelf queues them along with the shelf's playlists.
+         */
+        suspend fun libraryShortcutSongs(
+            shortcuts: List<LibraryShortcut>,
+            topSize: Int,
+        ): List<androidx.media3.common.MediaItem> =
+            withContext(Dispatchers.IO) {
+                shortcuts
+                    .flatMap { shortcut ->
+                        try {
+                            when (shortcut) {
+                                LibraryShortcut.LIKED ->
+                                    database.likedSongs(SongSortType.CREATE_DATE, descending = true).first()
+
+                                LibraryShortcut.LIKED_MORE ->
+                                    database.likedMoreSongs(SongSortType.CREATE_DATE, descending = true).first()
+
+                                LibraryShortcut.DOWNLOADED -> {
+                                    val downloadedIds =
+                                        downloadUtil.downloads.value
+                                            .filterValues { it.state == Download.STATE_COMPLETED }
+                                            .keys
+                                            .toList()
+                                    songsByIds(downloadedIds)
+                                }
+
+                                LibraryShortcut.CACHED -> cachedOnlySongs()
+
+                                LibraryShortcut.LOCAL -> database.localSongs().first()
+
+                                LibraryShortcut.MY_TOP ->
+                                    database
+                                        .mostPlayedSongs(MyTopFilter.ALL_TIME.toTimeMillis(), limit = topSize)
+                                        .first()
+                            }
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (e: Exception) {
+                            Timber.w(e, "Could not read the songs of library item %s", shortcut)
+                            emptyList()
+                        }
+                    }.distinctBy { it.id }
+                    .map { it.toMediaItem() }
+            }
+
+        private suspend fun songsByIds(ids: List<String>): List<Song> =
+            ids.chunked(SONGS_BY_ID_BATCH_SIZE).flatMap { chunk -> database.getSongsByIds(chunk) }
+
+        /** Songs held only in the playback cache, as the Cached songs screen lists them. */
+        private suspend fun cachedOnlySongs(): List<Song> {
+            val playerCacheIds = runCatching { downloadUtil.playerCache.keys.toSet() }.getOrDefault(emptySet())
+            val downloadCacheIds = runCatching { downloadUtil.downloadCache.keys.toSet() }.getOrDefault(emptySet())
+            val cacheOnlyIds = (playerCacheIds - downloadCacheIds).map(String::trim).filter(String::isNotBlank)
+            if (cacheOnlyIds.isEmpty()) return emptyList()
+            return songsByIds(cacheOnlyIds).filter { song ->
+                val contentLength = song.format?.contentLength ?: return@filter false
+                runCatching { downloadUtil.playerCache.isCached(song.id, 0, contentLength) }.getOrDefault(false)
             }
         }
 

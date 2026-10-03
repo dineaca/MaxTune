@@ -157,12 +157,19 @@ class ExoDownloadService :
             finalException: Exception?,
         ) {
             if (download.state == Download.STATE_FAILED) {
+                val title = Util.fromUtf8Bytes(download.request.data)
+                val message =
+                    if (DownloadUtil.isUnavailableOnYouTube(finalException)) {
+                        context.getString(R.string.download_failed_unavailable_on_youtube, title)
+                    } else {
+                        title
+                    }
                 val notification =
                     notificationHelper.buildDownloadFailedNotification(
                         context,
                         R.drawable.error,
                         null,
-                        Util.fromUtf8Bytes(download.request.data),
+                        message,
                     )
                 NotificationUtil.setNotification(context, nextNotificationId++, notification)
             }

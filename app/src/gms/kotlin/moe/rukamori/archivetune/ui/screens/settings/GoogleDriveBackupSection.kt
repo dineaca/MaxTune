@@ -198,7 +198,7 @@ private fun GoogleDriveBackupContent(
         }
         item {
             PreferenceEntry(
-                title = { Text(stringResource(R.string.scheduled_backup_frequency)) },
+                title = { Text(stringResource(R.string.drive_backup_schedule)) },
                 description = stringResource(data.frequency.labelRes),
                 icon = { Icon(painterResource(R.drawable.calendar_today), contentDescription = null) },
                 onClick = actions.showFrequency,

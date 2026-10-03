@@ -133,7 +133,7 @@ fun DebugSettings(navController: NavController) {
                 title = {
                     Column {
                         Text(
-                            text = stringResource(R.string.experiment_settings),
+                            text = stringResource(R.string.settings_developer_options_title),
                             style = MaterialTheme.typography.titleLarge,
                         )
                     }

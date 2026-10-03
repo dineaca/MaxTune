@@ -58,6 +58,9 @@ import moe.rukamori.archivetune.ui.screens.search.SearchScreen
 import moe.rukamori.archivetune.ui.screens.settings.AboutScreen
 import moe.rukamori.archivetune.ui.screens.settings.AndroidAutoLayoutSettings
 import moe.rukamori.archivetune.ui.screens.settings.AutoHomeShelfEditor
+import moe.rukamori.archivetune.ui.screens.settings.AutoPauseSettings
+import moe.rukamori.archivetune.ui.screens.settings.HomeLibrarySettings
+import moe.rukamori.archivetune.ui.screens.settings.PlayerScreenSettings
 import moe.rukamori.archivetune.ui.screens.settings.AndroidAutoPlaybackButtonsSettings
 import moe.rukamori.archivetune.ui.screens.settings.AndroidAutoSettings
 import moe.rukamori.archivetune.ui.screens.settings.AndroidAutoSubEntrySettings
@@ -494,6 +497,15 @@ fun NavGraphBuilder.navigationBuilder(
     }
     composable("settings/player") {
         PlayerSettings(navController)
+    }
+    composable("settings/player_screen") {
+        PlayerScreenSettings(navController)
+    }
+    composable("settings/home_library") {
+        HomeLibrarySettings(navController)
+    }
+    composable("settings/auto_pause") {
+        AutoPauseSettings(navController)
     }
     composable("settings/canvas") {
         CanvasSettings(navController)

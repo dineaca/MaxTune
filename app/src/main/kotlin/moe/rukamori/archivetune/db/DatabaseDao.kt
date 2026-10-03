@@ -1517,6 +1517,10 @@ interface DatabaseDao {
     @Query("SELECT * FROM playlist WHERE browseId = :browseId LIMIT 1")
     fun playlistEntityByBrowseId(browseId: String): PlaylistEntity?
 
+    /** The app-only playlist (no YouTube counterpart) with exactly this name, if any. */
+    @Query("SELECT * FROM playlist WHERE name = :name AND browseId IS NULL ORDER BY rowId LIMIT 1")
+    fun localPlaylistEntityByName(name: String): Flow<PlaylistEntity?>
+
     /** Every playlist row, including ones not bookmarked into the library; used by backups. */
     @Transaction
     @Query(

@@ -51,7 +51,7 @@ fun ThumbnailCornerRadiusSelectorButton(
 
     PreferenceEntry(
         modifier = modifier,
-        title = { Text(text = stringResource(id = R.string.custom_radius)) },
+        title = { Text(text = stringResource(id = R.string.artwork_corner_radius)) },
         description = stringResource(id = R.string.corner_radius, thumbnailCornerRadius.roundToInt()),
         icon = {
             Icon(

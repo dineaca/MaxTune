@@ -337,18 +337,9 @@ fun SettingsGroupCard(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier) {
-        Text(
-            text = group.title.uppercase(),
-            style = MaterialTheme.typography.labelSmall,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            letterSpacing = MaterialTheme.typography.labelSmall.letterSpacing * 1.2f,
-            modifier =
-                Modifier.padding(
-                    horizontal = SettingsDimensions.SectionHeaderHorizontalPadding,
-                    vertical = SettingsDimensions.SectionHeaderBottomPadding,
-                ),
-        )
+        group.title?.let { title ->
+            SettingsSectionLabel(text = title)
+        }
 
         Card(
             shape = RoundedCornerShape(SettingsDimensions.GroupCardCornerRadius),

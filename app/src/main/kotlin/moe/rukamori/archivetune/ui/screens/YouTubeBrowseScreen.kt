@@ -54,6 +54,7 @@ import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
 import moe.rukamori.archivetune.LocalPlayerConnection
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.constants.GridThumbnailHeight
+import moe.rukamori.archivetune.constants.PermanentShuffleKey
 import moe.rukamori.archivetune.extensions.togglePlayPause
 import moe.rukamori.archivetune.innertube.models.AlbumItem
 import moe.rukamori.archivetune.innertube.models.ArtistItem
@@ -82,6 +83,7 @@ import moe.rukamori.archivetune.ui.utils.backToMain
 import moe.rukamori.archivetune.ui.utils.HeaderDownloadItem
 import moe.rukamori.archivetune.utils.collectYtSongsInBatches
 import moe.rukamori.archivetune.utils.collectYtSongsRecursively
+import moe.rukamori.archivetune.utils.rememberPreference
 import moe.rukamori.archivetune.viewmodels.YouTubeBrowseViewModel
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
@@ -102,6 +104,7 @@ fun YouTubeBrowseScreen(
     val hasError by viewModel.hasError.collectAsState()
 
     val coroutineScope = rememberCoroutineScope()
+    val (permanentShuffle) = rememberPreference(PermanentShuffleKey, false)
 
     val browseTitle = browseResult?.title?.takeIf { it.isNotBlank() } ?: fallbackTitle.orEmpty()
     val allItems =
@@ -211,8 +214,9 @@ fun YouTubeBrowseScreen(
                     isAdded = false,
                     addContentDescription = R.string.add_to_queue,
                     removeContentDescription = R.string.remove_from_queue,
-                    onShuffle = if (browseTitle.equals("Mixed for you", ignoreCase = true)) null else { { playAll(true) } },
-                    onPlay = { playAll(false) },
+                    // No Shuffle button: Play follows the Permanent shuffle setting instead.
+                    onShuffle = null,
+                    onPlay = { playAll(permanentShuffle) },
                     onToggleAdd = null,
                     additionalPrimaryActions = { contentColor ->
                         CollectionDownloadActions(navController, contentColor) {

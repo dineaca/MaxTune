@@ -83,7 +83,7 @@ fun MediaPlaybackButtonsSettings(navController: NavController) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.media_playback_buttons)) },
+                title = { Text(stringResource(R.string.notification_buttons)) },
                 navigationIcon = {
                     IconButton(
                         onClick = navController::navigateUp,

@@ -77,13 +77,14 @@ class ScheduledBackupWorker(
         // The next runs are scheduled by WorkManager itself (periodic work), so a failed run no
         // longer ends the schedule: it only skips this one.
         return try {
-            dependencies.backupOperationCoordinator().withLock {
-                val destination = createDestination(settings)
-                dependencies.createBackupUseCase()(
-                    uri = destination,
-                    categories = BackupArchiveCategory.entries.toSet(),
-                )
-            }
+            // createBackup already serialises itself through BackupOperationCoordinator. Its Mutex is
+            // not reentrant, so taking the lock here as well suspended the worker forever and left the
+            // foreground notification on screen.
+            val destination = createDestination(settings)
+            dependencies.createBackupUseCase()(
+                uri = destination,
+                categories = BackupArchiveCategory.entries.toSet(),
+            )
             repository.recordSuccessfulRun(System.currentTimeMillis())
             Result.success()
         } catch (cancellation: CancellationException) {
@@ -202,6 +203,4 @@ interface ScheduledBackupWorkerEntryPoint {
     fun repository(): ScheduledBackupRepository
 
     fun createBackupUseCase(): CreateBackupUseCase
-
-    fun backupOperationCoordinator(): BackupOperationCoordinator
 }

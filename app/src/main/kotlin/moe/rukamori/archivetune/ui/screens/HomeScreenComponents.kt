@@ -1448,7 +1448,7 @@ private fun KeepListeningTiles(
 }
 
 /**
- * Forgotten Favorites section - horizontal grid of songs
+ * Forgotten Favorites section - a single row of song tiles, the same look as the other shelves.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -1456,22 +1456,26 @@ fun ForgottenFavoritesSection(
     forgottenFavorites: List<Song>,
     mediaMetadata: MediaMetadata?,
     isPlaying: Boolean,
-    horizontalLazyGridItemWidth: Dp,
     lazyGridState: LazyGridState,
-    snapLayoutInfoProvider: SnapLayoutInfoProvider,
     navController: NavController,
     playerConnection: PlayerConnection,
     menuState: MenuState,
     haptic: HapticFeedback,
     modifier: Modifier = Modifier,
 ) {
-    val rows = min(4, forgottenFavorites.size)
     val distinctForgottenFavorites = remember(forgottenFavorites) { forgottenFavorites.distinctBy { it.id } }
+    val gridHeight =
+        GridThumbnailHeight +
+            with(LocalDensity.current) {
+                MaterialTheme.typography.bodyLarge.lineHeight
+                    .toDp() * 2 +
+                    MaterialTheme.typography.bodyMedium.lineHeight
+                        .toDp() * 2
+            }
 
     LazyHorizontalGrid(
         state = lazyGridState,
-        rows = GridCells.Fixed(rows),
-        flingBehavior = rememberSnapFlingBehavior(snapLayoutInfoProvider),
+        rows = GridCells.Fixed(1),
         contentPadding =
             WindowInsets.systemBars
                 .only(WindowInsetsSides.Horizontal)
@@ -1479,41 +1483,19 @@ fun ForgottenFavoritesSection(
         modifier =
             modifier
                 .fillMaxWidth()
-                .height(ListItemHeight * rows),
+                .height(gridHeight),
     ) {
         items(
             items = distinctForgottenFavorites,
             key = { it.id },
             contentType = { "forgotten_favorite_song" },
         ) { song ->
-            SongListItem(
+            SongGridItem(
                 song = song,
-                showInLibraryIcon = true,
                 isActive = song.id == mediaMetadata?.id,
                 isPlaying = isPlaying,
-                isSwipeable = false,
-                trailingContent = {
-                    IconButton(
-                        onClick = {
-                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                            menuState.show {
-                                SongMenu(
-                                    originalSong = song,
-                                    navController = navController,
-                                    onDismiss = menuState::dismiss,
-                                )
-                            }
-                        },
-                    ) {
-                        Icon(
-                            painter = painterResource(R.drawable.more_vert),
-                            contentDescription = null,
-                        )
-                    }
-                },
                 modifier =
                     Modifier
-                        .width(horizontalLazyGridItemWidth)
                         .focusable()
                         .combinedClickable(
                             onClick = {
@@ -2030,45 +2012,11 @@ fun SimilarRecommendationsTitle(
     playerConnection: PlayerConnection? = null,
     scope: CoroutineScope? = null,
 ) {
-    val context = LocalContext.current
-    val loadingQueueMessage = stringResource(R.string.loading_songs_into_queue)
-    val noResultsMessage = stringResource(R.string.no_results_found)
-    // Same "Play all" button as the other shelves: the shelf's songs first, then the songs of its
-    // playlists and albums, fed into the queue in batches so playback starts right away.
-    val onPlay: (() -> Unit)? =
-        if (playerConnection != null && scope != null && recommendation.items.isNotEmpty()) {
-            {
-                scope.launch {
-                    val hasContainers = recommendation.items.any { it is PlaylistItem || it is AlbumItem }
-                    if (hasContainers) {
-                        android.widget.Toast
-                            .makeText(context, loadingQueueMessage, android.widget.Toast.LENGTH_SHORT)
-                            .show()
-                    }
-                    var started = false
-                    val queueTitle = "${context.getString(R.string.similar_to)} ${recommendation.title.title}"
-                    collectYtSongsInBatches(recommendation.items, shuffle = false) { batch, isFirst ->
-                        if (isFirst) {
-                            playerConnection.playQueue(ListQueue(title = queueTitle, items = batch))
-                        } else {
-                            playerConnection.addToQueue(batch)
-                        }
-                        started = true
-                    }
-                    if (!started) {
-                        android.widget.Toast
-                            .makeText(context, noResultsMessage, android.widget.Toast.LENGTH_SHORT)
-                            .show()
-                    }
-                }
-            }
-        } else {
-            null
-        }
+    // No play button on Home: the arrow opens the shelf's own page, which carries Download all,
+    // Play, Add to library and View downloads like the other shelf pages.
     HomeSectionHeader(
         label = stringResource(R.string.similar_to),
         title = recommendation.title.title,
-        onPlay = onPlay,
         thumbnail =
             recommendation.title.thumbnailUrl?.let { thumbnailUrl ->
                 {
@@ -2089,26 +2037,9 @@ fun SimilarRecommendationsTitle(
                 }
             },
         onClick = {
-            when (recommendation.title) {
-                is Song -> {
-                    navController.navigate("album/${recommendation.title.album!!.id}")
-                }
-
-                is Album -> {
-                    navController.navigate("album/${recommendation.title.id}")
-                }
-
-                is Artist -> {
-                    navController.navigate("artist/${recommendation.title.id}")
-                }
-
-                is Playlist -> {
-                    val playlist = recommendation.title as Playlist
-                    playlist.playlist.browseId?.let { browseId ->
-                        navController.navigate("online_playlist/$browseId")
-                    } ?: navController.navigate("local_playlist/${playlist.id}")
-                }
-            }
+            navController.navigate(
+                "home_section/${android.net.Uri.encode(similarRecommendationSectionKey(recommendation))}",
+            )
         },
         modifier = modifier,
     )

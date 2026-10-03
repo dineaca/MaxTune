@@ -410,7 +410,7 @@ fun DiscordSettings(navController: NavController) {
                         onDismissRequest = { threeDotMenuExpanded = false },
                     ) {
                         DropdownMenuItem(
-                            text = { Text(stringResource(R.string.experiment_settings)) },
+                            text = { Text(stringResource(R.string.advanced_rich_presence)) },
                             onClick = {
                                 threeDotMenuExpanded = false
                                 navController.navigate("settings/discord/experimental")

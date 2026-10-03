@@ -126,7 +126,7 @@ class RestoredDownloadsRepository
                 ) {
                     when (download.state) {
                         Download.STATE_COMPLETED -> onSongDownloaded(downloadManager, download.request.id)
-                        Download.STATE_FAILED -> onSongFailed(downloadManager, download)
+                        Download.STATE_FAILED -> onSongFailed(downloadManager, download, finalException)
                     }
                 }
 
@@ -330,12 +330,20 @@ class RestoredDownloadsRepository
         private fun onSongFailed(
             manager: DownloadManager,
             download: Download,
+            finalException: Exception?,
         ) {
             ensureLoaded()
             val songId = download.request.id
             synchronized(lock) {
                 val title = handedOff.remove(songId) ?: return
-                failed[songId] = title
+                if (DownloadUtil.isUnavailableOnYouTube(finalException)) {
+                    // Unavailable on YouTube: every resume would retry it and fail again, leaving the
+                    // queue paused on it for good. It leaves the queue; its failed download stays in
+                    // Manage downloads, where it can still be retried.
+                    totalCount = (totalCount - 1).coerceAtLeast(0)
+                } else {
+                    failed[songId] = title
+                }
             }
             persist()
             refill(manager)

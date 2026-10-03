@@ -50,7 +50,7 @@ fun LyricsAnimationSettings(navController: NavController) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(text = stringResource(R.string.lyrics_animation_style)) },
+                title = { Text(text = stringResource(R.string.lyrics_animation_title)) },
                 navigationIcon = {
                     IconButton(
                         onClick = navController::navigateUp,

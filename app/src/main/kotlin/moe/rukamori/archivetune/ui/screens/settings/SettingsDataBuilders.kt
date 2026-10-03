@@ -61,35 +61,25 @@ fun buildSettingsGroups(
             route = "settings/appearance",
             onClick = { navController.navigate("settings/appearance") },
         )
-    val playback =
+    val playerScreen =
         SettingsItem(
-            key = "playback",
+            key = "player_screen",
             icon = painterResource(R.drawable.music_note),
-            title = stringResource(R.string.settings_playback_title),
-            subtitle = stringResource(R.string.settings_playback_subtitle),
+            title = stringResource(R.string.settings_player_screen_title),
+            subtitle = stringResource(R.string.settings_player_screen_subtitle),
             accentColor = MaterialTheme.colorScheme.tertiary,
-            route = "settings/player",
-            onClick = { navController.navigate("settings/player") },
+            route = "settings/player_screen",
+            onClick = { navController.navigate("settings/player_screen") },
         )
-    val androidAuto =
+    val homeLibrary =
         SettingsItem(
-            key = "android_auto",
-            icon = painterResource(R.drawable.directions_car),
-            title = stringResource(R.string.android_auto),
-            subtitle = stringResource(R.string.android_auto_customize_layout_desc),
+            key = "home_library",
+            icon = painterResource(R.drawable.library_music),
+            title = stringResource(R.string.settings_home_library_title),
+            subtitle = stringResource(R.string.settings_home_library_subtitle),
             accentColor = MaterialTheme.colorScheme.primary,
-            route = "settings/android_auto",
-            onClick = { navController.navigate("settings/android_auto") },
-        )
-    val canvas =
-        SettingsItem(
-            key = "canvas",
-            icon = painterResource(R.drawable.motion_photos_on),
-            title = stringResource(R.string.archivetune_canvas),
-            subtitle = stringResource(R.string.canvas_settings_subtitle),
-            accentColor = MaterialTheme.colorScheme.tertiary,
-            route = "settings/canvas",
-            onClick = { navController.navigate("settings/canvas") },
+            route = "settings/home_library",
+            onClick = { navController.navigate("settings/home_library") },
         )
     val lyrics =
         SettingsItem(
@@ -101,31 +91,61 @@ fun buildSettingsGroups(
             route = "settings/lyrics",
             onClick = { navController.navigate("settings/lyrics") },
         )
+    val playback =
+        SettingsItem(
+            key = "playback",
+            icon = painterResource(R.drawable.graphic_eq),
+            title = stringResource(R.string.settings_playback_audio_title),
+            subtitle = stringResource(R.string.settings_playback_subtitle),
+            accentColor = MaterialTheme.colorScheme.tertiary,
+            route = "settings/player",
+            onClick = { navController.navigate("settings/player") },
+        )
+    val autoPause =
+        SettingsItem(
+            key = "auto_pause",
+            icon = painterResource(R.drawable.pause),
+            title = stringResource(R.string.settings_auto_pause_title),
+            subtitle = stringResource(R.string.settings_auto_pause_subtitle),
+            accentColor = MaterialTheme.colorScheme.tertiary,
+            route = "settings/auto_pause",
+            onClick = { navController.navigate("settings/auto_pause") },
+        )
+    val androidAuto =
+        SettingsItem(
+            key = "android_auto",
+            icon = painterResource(R.drawable.directions_car),
+            title = stringResource(R.string.android_auto),
+            subtitle = stringResource(R.string.settings_android_auto_subtitle),
+            accentColor = MaterialTheme.colorScheme.primary,
+            route = "settings/android_auto",
+            onClick = { navController.navigate("settings/android_auto") },
+        )
+    val musicTogether =
+        SettingsItem(
+            key = "music_together",
+            icon = painterResource(R.drawable.fire),
+            title = stringResource(R.string.music_together),
+            subtitle = stringResource(R.string.settings_music_together_subtitle),
+            accentColor = MaterialTheme.colorScheme.secondary,
+            route = "settings/music_together",
+            onClick = { navController.navigate("settings/music_together") },
+        )
     val content =
         SettingsItem(
             key = "content",
             icon = painterResource(R.drawable.language),
-            title = stringResource(R.string.content),
+            title = stringResource(R.string.settings_content_language_title),
             subtitle = stringResource(R.string.settings_content_subtitle),
             accentColor = MaterialTheme.colorScheme.primary,
             route = "settings/content",
             onClick = { navController.navigate("settings/content") },
         )
-    val behavior =
-        SettingsItem(
-            key = "behavior",
-            icon = painterResource(R.drawable.swipe),
-            title = stringResource(R.string.settings_behavior_title),
-            subtitle = stringResource(R.string.settings_behavior_subtitle),
-            accentColor = MaterialTheme.colorScheme.primary,
-            route = "settings/privacy",
-            onClick = { navController.navigate("settings/privacy") },
-        )
     val integration =
         SettingsItem(
             key = "integration",
-            icon = painterResource(R.drawable.auto_awesome),
-            title = stringResource(R.string.integration),
+            icon = painterResource(R.drawable.integration),
+            title = stringResource(R.string.settings_connected_services_title),
             subtitle = stringResource(R.string.settings_integration_subtitle),
             accentColor = MaterialTheme.colorScheme.secondary,
             route = "settings/integration",
@@ -135,27 +155,27 @@ fun buildSettingsGroups(
         SettingsItem(
             key = "ai_integration",
             icon = painterResource(R.drawable.ai),
-            title = stringResource(R.string.ai_integration),
-            subtitle = stringResource(R.string.ai_integration_desc),
+            title = stringResource(R.string.settings_ai_features_title),
+            subtitle = stringResource(R.string.settings_ai_subtitle),
             accentColor = MaterialTheme.colorScheme.secondary,
             route = "settings/ai_integration",
             onClick = { navController.navigate("settings/ai_integration") },
         )
-    val internet =
+    val privacy =
         SettingsItem(
-            key = "internet",
-            icon = painterResource(R.drawable.wifi_proxy),
-            title = stringResource(R.string.internet),
-            subtitle = stringResource(R.string.settings_internet_subtitle),
-            accentColor = MaterialTheme.colorScheme.tertiary,
-            route = "settings/internet",
-            onClick = { navController.navigate("settings/internet") },
+            key = "behavior",
+            icon = painterResource(R.drawable.security),
+            title = stringResource(R.string.settings_privacy_history_title),
+            subtitle = stringResource(R.string.settings_behavior_subtitle),
+            accentColor = MaterialTheme.colorScheme.primary,
+            route = "settings/privacy",
+            onClick = { navController.navigate("settings/privacy") },
         )
     val storage =
         SettingsItem(
             key = "storage",
             icon = painterResource(R.drawable.storage),
-            title = stringResource(R.string.storage),
+            title = stringResource(R.string.settings_storage_downloads_title),
             subtitle = stringResource(R.string.settings_storage_subtitle),
             accentColor = MaterialTheme.colorScheme.primary,
             route = "settings/storage",
@@ -171,15 +191,15 @@ fun buildSettingsGroups(
             route = "settings/backup_restore",
             onClick = { navController.navigate("settings/backup_restore") },
         )
-    val developerOptions =
+    val network =
         SettingsItem(
-            key = "developer_options",
-            icon = painterResource(R.drawable.experiment),
-            title = stringResource(R.string.settings_developer_options_title),
-            subtitle = stringResource(R.string.settings_developer_options_subtitle),
+            key = "internet",
+            icon = painterResource(R.drawable.wifi_proxy),
+            title = stringResource(R.string.settings_network_title),
+            subtitle = stringResource(R.string.settings_internet_subtitle),
             accentColor = MaterialTheme.colorScheme.tertiary,
-            route = "settings/misc",
-            onClick = { navController.navigate("settings/misc") },
+            route = "settings/internet",
+            onClick = { navController.navigate("settings/internet") },
         )
     val defaultLinks =
         if (isAndroid12OrLater) {
@@ -253,6 +273,16 @@ fun buildSettingsGroups(
         } else {
             null
         }
+    val developerOptions =
+        SettingsItem(
+            key = "developer_options",
+            icon = painterResource(R.drawable.experiment),
+            title = stringResource(R.string.settings_developer_options_title),
+            subtitle = stringResource(R.string.settings_developer_options_subtitle),
+            accentColor = MaterialTheme.colorScheme.tertiary,
+            route = "settings/misc",
+            onClick = { navController.navigate("settings/misc") },
+        )
     val about =
         SettingsItem(
             key = "about",
@@ -265,29 +295,34 @@ fun buildSettingsGroups(
         )
 
     return listOf(
+        // The account block opens the list without a section label.
         SettingsGroup(
-            title = stringResource(R.string.settings),
+            title = null,
             items = listOf(account, stats),
         ),
         SettingsGroup(
-            title = stringResource(R.string.settings_section_player_content),
-            items = listOf(appearance, playback, androidAuto, canvas, lyrics, content, behavior),
+            title = stringResource(R.string.settings_section_look_feel),
+            items = listOf(appearance, playerScreen, homeLibrary, lyrics),
         ),
         SettingsGroup(
-            title = stringResource(R.string.integration),
-            items = listOf(integration, aiIntegration, internet),
+            title = stringResource(R.string.settings_section_listening),
+            items = listOf(playback, autoPause, androidAuto, musicTogether),
         ),
         SettingsGroup(
-            title = stringResource(R.string.storage),
-            items = listOf(storage, backupRestore),
+            title = stringResource(R.string.settings_section_content_services),
+            items = listOf(content, integration, aiIntegration),
         ),
         SettingsGroup(
-            title = stringResource(R.string.about),
+            title = stringResource(R.string.settings_section_data_privacy),
+            items = listOf(privacy, storage, backupRestore, network),
+        ),
+        SettingsGroup(
+            title = stringResource(R.string.settings_section_system),
             items =
                 buildList {
-                    add(developerOptions)
                     defaultLinks?.let(::add)
                     updates?.let(::add)
+                    add(developerOptions)
                     add(about)
                 },
         ),

@@ -465,6 +465,15 @@ fun LyricsSettings(
 
         PreferenceGroup(title = stringResource(R.string.providers)) {
             item {
+                PreferenceEntry(
+                    title = { Text(stringResource(R.string.provider_priority)) },
+                    description = providerOrder.firstOrNull()?.displayName(),
+                    icon = { Icon(painterResource(R.drawable.lyrics), null) },
+                    onClick = { showProviderOrderDialog = true },
+                )
+            }
+
+            item {
                 SwitchPreference(
                     title = { Text(stringResource(R.string.enable_betterlyrics)) },
                     icon = { Icon(painterResource(R.drawable.lyrics), null) },
@@ -544,7 +553,9 @@ fun LyricsSettings(
                     onCheckedChange = onEnablePaxsenixLyricsChange,
                 )
             }
+        }
 
+        PreferenceGroup(title = stringResource(R.string.settings_group_paxsenix)) {
             item(visible = enablePaxsenixLyrics) {
                 PreferenceEntry(
                     title = { Text(stringResource(R.string.paxsenix_api_key)) },
@@ -591,15 +602,6 @@ fun LyricsSettings(
                     icon = { Icon(painterResource(R.drawable.lyrics), null) },
                     checked = enablePaxsenixMusixmatchLyrics,
                     onCheckedChange = onEnablePaxsenixMusixmatchLyricsChange,
-                )
-            }
-
-            item {
-                PreferenceEntry(
-                    title = { Text(stringResource(R.string.set_first_lyrics_provider)) },
-                    description = providerOrder.firstOrNull()?.displayName(),
-                    icon = { Icon(painterResource(R.drawable.lyrics), null) },
-                    onClick = { showProviderOrderDialog = true },
                 )
             }
         }
