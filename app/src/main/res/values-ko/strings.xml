@@ -24,7 +24,6 @@
     <string name="yesterday">어제</string>
     <string name="this_week">이번 주</string>
     <string name="last_week">지난주</string>
-    <string name="most_played_songs">가장 많이 재생한 곡</string>
     <string name="search">검색</string>
     <string name="search_yt_music">YouTube Music 검색</string>
     <string name="search_library">보관함 검색</string>
@@ -105,7 +104,6 @@
     <string name="sort_by_name">이름순</string>
     <string name="sort_by_artist">아티스트순</string>
     <string name="sort_by_play_time">재생 시간순</string>
-    <string name="sort_by_most_played">가장 많이 재생한 순</string>
     <string name="sort_by_custom">사용자 지정 정렬</string>
     <string name="sort_order_ascending">오름차순 정렬</string>
     <string name="sort_order_descending">내림차순 정렬</string>
@@ -695,6 +693,7 @@
     <string name="low_data_mode_title">데이터 절약 모드</string>
     <string name="artist_subtitle">아티스트</string>
     <string name="most_played_sort">가장 많이 재생한 곡</string>
+    <string name="most_played_album">가장 많이 재생한 곡</string>
     <string name="discord_image_album_artwork">앨범 아트워크</string>
     <string name="downloaded_desc">오프라임 저장 완료</string>
     <string name="discord_activity_type_playing_label">재생 중</string>

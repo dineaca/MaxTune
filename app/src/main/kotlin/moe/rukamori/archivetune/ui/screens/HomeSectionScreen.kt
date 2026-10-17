@@ -405,7 +405,7 @@ fun HomeSectionScreen(
             ) { shortcut ->
                 val shortcutTitle =
                     if (shortcut == LibraryShortcut.MY_TOP) {
-                        "${stringResource(R.string.my_top)} $topSize"
+                        stringResource(R.string.top_songs_n, topSizeValue)
                     } else {
                         stringResource(libraryShortcutTitleRes(shortcut))
                     }

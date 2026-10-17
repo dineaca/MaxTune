@@ -18,6 +18,7 @@
     <string name="liked">الأغاني المفضلة</string>
     <string name="offline">تم تنزيلها</string>
     <string name="my_top">الأفضل بالنسبة لي</string>
+    <string name="top_songs_n">الأفضل بالنسبة لي %1$d</string>
     <string name="cached_playlist">الأغاني المخزنة مؤقتًا</string>
     <string name="sync_playlist">مزامنة قائمة التشغيل</string>
     <string name="sync_disabled">المزامنة غير مفعلة</string>

@@ -24,7 +24,6 @@
     <string name="yesterday">昨天</string>
     <string name="this_week">本週</string>
     <string name="last_week">上週</string>
-    <string name="most_played_songs">最常播放</string>
     <string name="search">搜尋</string>
     <string name="search_yt_music">在YouTube Music上搜尋</string>
     <string name="search_library">搜尋媒體庫</string>
@@ -70,6 +69,7 @@
     <string name="sort_z_to_a">Z → A</string>
     <string name="sort_artist">藝人</string>
     <string name="most_played_sort">最常播放</string>
+    <string name="most_played_album">最常播放</string>
     <string name="recently_added">最近新增</string>
     <string name="sort_descending">遞減</string>
     <string name="sort_ascending">遞增</string>
@@ -209,7 +209,6 @@
     <string name="sort_by_name">名稱</string>
     <string name="sort_by_artist">藝人</string>
     <string name="sort_by_play_time">播放時間</string>
-    <string name="sort_by_most_played">最常播放</string>
     <string name="sort_by_custom">自訂排序</string>
     <string name="sort_order_ascending">遞增</string>
     <string name="sort_order_descending">遞減</string>

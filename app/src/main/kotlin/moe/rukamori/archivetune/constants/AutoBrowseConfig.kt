@@ -28,6 +28,9 @@ enum class AutoTopLevelEntry(
     QUICK_PICKS("quick_picks"),
     RECENT("recent"),
     LIKED("liked"),
+
+    /** "Liked more songs"; listed only while [isLikedMoreSongsOffered]. */
+    LIKED_MORE("liked_more"),
     DOWNLOADED("downloaded"),
     CACHED("cached"),
     LOCAL("local"),

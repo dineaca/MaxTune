@@ -500,7 +500,7 @@ class HomeViewModel
                                 add(collection(PlaylistEntity.CACHED_PLAYLIST_ID, R.string.cached_songs))
                             moe.rukamori.archivetune.constants.LibraryShortcut.LOCAL ->
                                 add(collection(PlaylistEntity.LOCAL_FILES_PLAYLIST_ID, R.string.local_songs))
-                            // "My Top" is a ranking computed on the Library page; the car tree has no
+                            // "Top songs" is a ranking computed on the Library page; the car tree has no
                             // playlist for it.
                             moe.rukamori.archivetune.constants.LibraryShortcut.MY_TOP -> Unit
                         }

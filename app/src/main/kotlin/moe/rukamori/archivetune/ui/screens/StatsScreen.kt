@@ -399,7 +399,7 @@ fun StatsScreen(
                         onShuffle = {
                             playerConnection?.playQueue(
                                 ListQueue(
-                                    title = context.getString(R.string.most_played_songs),
+                                    title = context.getString(R.string.stats_top_songs),
                                     items = mostPlayedSongs.map { it.toMediaMetadata().toMediaItem() }.shuffled(),
                                 ),
                             )

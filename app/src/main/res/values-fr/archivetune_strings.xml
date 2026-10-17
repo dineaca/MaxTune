@@ -18,6 +18,7 @@
     <string name="liked">Favoris</string>
     <string name="offline">Téléchargés</string>
     <string name="my_top">Mon Top</string>
+    <string name="top_songs_n">Mon Top %1$d</string>
     <string name="cached_playlist">En Cache</string>
     <string name="sync_playlist">Synchroniser la Playlist</string>
     <string name="sync_disabled">Synchronisation désactivée</string>

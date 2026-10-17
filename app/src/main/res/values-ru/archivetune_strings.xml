@@ -18,6 +18,7 @@
     <string name="liked">Понравившиеся</string>
     <string name="offline">Скачанные</string>
     <string name="my_top">Мой топ</string>
+    <string name="top_songs_n">Мой топ %1$d</string>
     <string name="cached_playlist">Кешированные</string>
     <string name="sync_playlist">Синхронизировать плейлист</string>
     <string name="sync_disabled">Синхронизация отключена</string>

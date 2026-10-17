@@ -23,7 +23,6 @@
     <string name="yesterday">אתמול</string>
     <string name="this_week">השבוע הזה</string>
     <string name="last_week">שבוע שעבר</string>
-    <string name="most_played_songs">השירים המושמעים ביותר</string>
     <string name="search">חיפוש</string>
     <string name="search_yt_music">חיפוש ב- YouTube Music</string>
     <string name="search_library">חיפוש בספרייה</string>
@@ -60,6 +59,7 @@
     <string name="sort_z_to_a">ת ← א</string>
     <string name="sort_artist">אמן</string>
     <string name="most_played_sort">המושמעים ביותר</string>
+    <string name="most_played_album">המושמעים ביותר</string>
     <string name="recently_added">נוסף לאחרונה</string>
     <string name="sort_descending">מיון בסדר יורד</string>
     <string name="sort_ascending">מיון בסדר עולה</string>
@@ -325,7 +325,6 @@
     <string name="palette_forest_green">ירוק יער</string>
     <string name="stream_bypass_proxy_desc">השתמש בכתובת ה-IP הישירה שלך להשמעת הזרם כדי למנוע אי-התאמה בכתובות ה-IP</string>
     <string name="external_downloader_not_installed">אפליקציית הורדה חיצונית לא מותקנת</string>
-    <string name="sort_by_most_played">הכי מושמע</string>
     <string name="archivetune_canvas">קנבס MaxTune</string>
     <string name="slider_style_wavy">גלי</string>
     <string name="more">עוד</string>

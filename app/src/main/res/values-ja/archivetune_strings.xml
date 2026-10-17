@@ -238,6 +238,7 @@
     <string name="liked">気に入った</string>
     <string name="offline">ダウンロード済み</string>
     <string name="my_top">私のトップ</string>
+    <string name="top_songs_n">私のトップ %1$d</string>
     <string name="cached_playlist">キャッシュされた</string>
     <string name="sync_playlist">プレイリストを同期する</string>
     <string name="playlist_sync_progress_step">%1$d/%2$d 曲</string>

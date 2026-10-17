@@ -237,9 +237,10 @@
     <string name="continuous">Continuous</string>
     <string name="liked">Liked</string>
     <string name="offline">Downloaded</string>
-    <string name="my_top">My Top</string>
+    <string name="my_top">Top songs</string>
+    <string name="top_songs_n">Top %1$d songs</string>
     <string name="library_section_shortcuts">Shortcuts</string>
-    <string name="library_sections_reorder_hint">Most played always comes first and the shortcuts second. Shortcuts can be reordered only among themselves; the sections below them among themselves. Use the switch to show or hide an entry.</string>
+    <string name="library_sections_reorder_hint">Most played album always comes first and the shortcuts second. Shortcuts can be reordered only among themselves; the sections below them among themselves. Use the switch to show or hide an entry.</string>
     <string name="cached_playlist">Cached songs</string>
     <string name="sync_playlist">Sync playlist</string>
     <string name="playlist_sync_progress_step">%1$d/%2$d Songs</string>
@@ -474,7 +475,7 @@
     <string name="past_week">Past week</string>
     <string name="past_month">Past month</string>
     <string name="past_year">Past year</string>
-    <string name="top_length">My Top list length</string>
+    <string name="top_length">Top songs list length</string>
     <string name="history_duration">History duration</string>
     <string name="history_duration_desc">Minimum playback time to count a song as listened</string>
     <string name="history_duration_seconds">%1$s s</string>

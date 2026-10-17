@@ -25,7 +25,6 @@
     <string name="yesterday">کل</string>
     <string name="this_week">اس ہفتے</string>
     <string name="last_week">پچھلے ہفتے</string>
-    <string name="most_played_songs">زیادہ بجائے گئے گیت</string>
     <string name="search">تلاش کریں</string>
     <string name="search_yt_music">یوٹیوب میوسک پر تلاش کریں</string>
     <string name="search_library">فہرست میں تلاش کریں</string>
@@ -71,6 +70,7 @@
     <string name="sort_z_to_a">ے تا ا</string>
     <string name="sort_artist">کلاکار</string>
     <string name="most_played_sort">سب سے زیادہ سنا گیا</string>
+    <string name="most_played_album">سب سے زیادہ سنا گیا</string>
     <string name="recently_added">حالیہ جامع</string>
     <string name="sort_descending">گھٹتی ہوئ</string>
     <string name="sort_ascending">بڑھتی ہوئ</string>
@@ -211,7 +211,6 @@
     <string name="sort_by_name">نام</string>
     <string name="sort_by_artist">کلاکار</string>
     <string name="sort_by_play_time">سننے کا وقت</string>
-    <string name="sort_by_most_played">سب سے زیادہ سنا گیا</string>
     <string name="sort_by_custom">حسب ضرورت تربیب</string>
     <string name="sort_order_ascending">بڑھتی</string>
     <string name="sort_order_descending">گھٹتی</string>

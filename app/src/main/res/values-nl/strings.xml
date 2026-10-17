@@ -25,7 +25,6 @@
     <string name="yesterday">Gisteren</string>
     <string name="this_week">Deze week</string>
     <string name="last_week">Vorige week</string>
-    <string name="most_played_songs">Meest beluisterde nummers</string>
     <string name="search">Zoeken</string>
     <string name="search_yt_music">Zoeken op YouTube Music</string>
     <string name="search_library">Zoek in bibliotheek</string>
@@ -71,6 +70,7 @@
     <string name="sort_z_to_a">Z → A</string>
     <string name="sort_artist">Artiesten</string>
     <string name="most_played_sort">Meest afgespeeld</string>
+    <string name="most_played_album">Meest afgespeeld</string>
     <string name="recently_added">Onlangs toegevoegd</string>
     <string name="sort_descending">Aflopend sorteren</string>
     <string name="sort_ascending">Oplopend sorteren</string>
@@ -211,7 +211,6 @@
     <string name="sort_by_name">Naam</string>
     <string name="sort_by_artist">Artiest</string>
     <string name="sort_by_play_time">Luistertijd</string>
-    <string name="sort_by_most_played">Meest afgespeeld</string>
     <string name="sort_by_custom">Eigen volgorde</string>
     <string name="sort_order_ascending">Oplopend</string>
     <string name="sort_order_descending">Aflopend</string>

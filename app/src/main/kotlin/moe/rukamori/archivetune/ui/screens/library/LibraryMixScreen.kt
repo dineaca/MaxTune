@@ -143,7 +143,7 @@ import moe.rukamori.archivetune.viewmodels.MostPlayedAlbumUiState
 @StringRes
 fun libraryMixSectionTitleRes(section: LibraryMixSection): Int =
     when (section) {
-        LibraryMixSection.MOST_PLAYED -> R.string.most_played_sort
+        LibraryMixSection.MOST_PLAYED -> R.string.most_played_album
         LibraryMixSection.SHORTCUTS -> R.string.library_section_shortcuts
         LibraryMixSection.RECENTLY_PLAYED -> R.string.recently_played
         LibraryMixSection.YOUR_PLAYLISTS -> R.string.your_playlists
@@ -165,8 +165,8 @@ fun libraryMixSectionIconRes(section: LibraryMixSection): Int =
     }
 
 /**
- * Title of a shortcut card. [LibraryShortcut.MY_TOP] resolves to the bare "My Top" label; callers
- * append the configured size, as the card does ("My Top 50").
+ * Title of a shortcut card. [LibraryShortcut.MY_TOP] resolves to the bare "Top songs" label; callers
+ * that show the configured size use [R.string.top_songs_n] instead ("Top 50 songs").
  */
 @StringRes
 fun libraryShortcutTitleRes(shortcut: LibraryShortcut): Int =
@@ -236,8 +236,7 @@ fun LibraryMixScreen(
         .albums(AlbumSortType.CREATE_DATE, descending = true)
         .collectAsState(initial = emptyList())
     val topSize by viewModel.topValue.collectAsStateWithLifecycle(initialValue = "50")
-    val myTopTitle = stringResource(R.string.my_top)
-    val topPlaylistTitle = remember(myTopTitle, topSize) { "$myTopTitle $topSize" }
+    val topPlaylistTitle = stringResource(R.string.top_songs_n, topSize.toIntOrNull() ?: 50)
     val topPlaylistSongs by remember(topSize) {
         database.mostPlayedSongs(0, topSize.toIntOrNull() ?: 50)
     }.collectAsState(initial = emptyList())

@@ -30,7 +30,6 @@
     <string name="yesterday">Kemarin</string>
     <string name="this_week">Minggu ini</string>
     <string name="last_week">Minggu lalu</string>
-    <string name="most_played_songs">Lagu yang paling banyak diputar</string>
     <string name="search">Cari</string>
     <string name="search_yt_music">Telusuri YouTube Music</string>
     <string name="search_library">Cari pustaka</string>
@@ -76,6 +75,7 @@
     <string name="sort_z_to_a">Z → A</string>
     <string name="sort_artist">Artis</string>
     <string name="most_played_sort">Sering diputar</string>
+    <string name="most_played_album">Sering diputar</string>
     <string name="recently_added">Baru ditambahkan</string>
     <string name="sort_descending">Urutkan menurun</string>
     <string name="sort_ascending">Urutkan menaik</string>
@@ -224,7 +224,6 @@
     <string name="sort_by_name">Nama</string>
     <string name="sort_by_artist">Artis</string>
     <string name="sort_by_play_time">Waktu putar</string>
-    <string name="sort_by_most_played">Sering diputar</string>
     <string name="sort_by_custom">Urutan kustom</string>
     <string name="sort_order_ascending">Menaik</string>
     <string name="sort_order_descending">Menurun</string>

@@ -167,6 +167,7 @@
     <string name="liked">אהבתי</string>
     <string name="offline">הורד</string>
     <string name="my_top">המובילים שלי</string>
+    <string name="top_songs_n">המובילים שלי %1$d</string>
     <string name="cached_playlist">שמורים במטמון</string>
     <string name="sync_playlist">סנכרון פלייליסט</string>
     <string name="playlist_sync_progress_step">%1$d/%2$d שירים</string>

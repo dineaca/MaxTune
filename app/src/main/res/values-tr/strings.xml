@@ -24,7 +24,6 @@
     <string name="yesterday">Dün</string>
     <string name="this_week">Bu hafta</string>
     <string name="last_week">Geçen hafta</string>
-    <string name="most_played_songs">En çok çalınan şarkılar</string>
     <string name="search">Ara</string>
     <string name="search_yt_music">YouTube Müzik\'te ara</string>
     <string name="search_library">Kütüphanede ara</string>
@@ -499,6 +498,7 @@
     <string name="sort_z_to_a">Z → A</string>
     <string name="sort_artist">Sanatçı</string>
     <string name="most_played_sort">En çok oynatılan</string>
+    <string name="most_played_album">En çok oynatılan</string>
     <string name="recently_added">Yakında eklenenler</string>
     <string name="sort_descending">Azalana göre sırala</string>
     <string name="sort_ascending">Artan sırayla sırala</string>

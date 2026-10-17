@@ -405,7 +405,7 @@ fun ContentCustomizationLibrarySectionsSettings(
         remember(shortcuts, likedMoreSongsOffered) {
             shortcuts.filter { it != LibraryShortcut.LIKED_MORE || likedMoreSongsOffered }
         }
-    val myTopTitle = stringResource(R.string.my_top)
+    val topSongsTitle = stringResource(R.string.top_songs_n, topSize.toIntOrNull() ?: 50)
 
     Scaffold(
         topBar = { TopAppBar(title = { Text(stringResource(R.string.filter_library)) }, navigationIcon = {
@@ -431,7 +431,7 @@ fun ContentCustomizationLibrarySectionsSettings(
                                     key = shortcut.reorderKey(),
                                     title =
                                         if (shortcut == LibraryShortcut.MY_TOP) {
-                                            "$myTopTitle $topSize"
+                                            topSongsTitle
                                         } else {
                                             stringResource(libraryShortcutTitleRes(shortcut))
                                         },

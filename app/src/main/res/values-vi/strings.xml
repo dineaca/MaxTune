@@ -23,7 +23,6 @@
     <string name="yesterday">Hôm qua</string>
     <string name="this_week">Tuần này</string>
     <string name="last_week">Tuần trước</string>
-    <string name="most_played_songs">Bài hát được phát nhiều nhất</string>
     <string name="search">Tìm kiếm</string>
     <string name="search_yt_music">Tìm kiếm trên YouTube Music</string>
     <string name="search_library">Tìm kiếm trong thư viện</string>
@@ -59,6 +58,7 @@
     <string name="sort_z_to_a">Z → A</string>
     <string name="sort_artist">Nghệ sĩ</string>
     <string name="most_played_sort">Phát nhiều nhất</string>
+    <string name="most_played_album">Phát nhiều nhất</string>
     <string name="recently_added">Mới thêm gần đây</string>
     <string name="sort_descending">Sắp xếp giảm dần</string>
     <string name="sort_ascending">Sắp xếp tăng dần</string>
@@ -641,7 +641,6 @@
     <string name="music_recognition">Nhận diện âm nhạc</string>
     <string name="pin_to_speed_dial">Ghim vào Speed Dial</string>
     <string name="remove_from_speed_dial">Xóa khỏi Speed Dial</string>
-    <string name="sort_by_most_played">Phát nhiều nhất</string>
     <string name="no_matching_playlists">Không tìm thấy danh sách phát phù hợp</string>
     <string name="blur_intensity">Cường độ mờ</string>
     <string name="blur_intensity_value">%1$d dp</string>

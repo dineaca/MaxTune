@@ -31,7 +31,6 @@
     <string name="yesterday">Yesterday</string>
     <string name="this_week">This week</string>
     <string name="last_week">Last week</string>
-    <string name="most_played_songs">Most played songs</string>
     <string name="search">Search</string>
     <string name="search_yt_music">Search YouTube Music</string>
     <string name="search_library">Search library</string>
@@ -95,6 +94,7 @@
     <string name="sort_z_to_a">Z \u2192 A</string>
     <string name="sort_artist">Artist</string>
     <string name="most_played_sort">Most played</string>
+    <string name="most_played_album">Most played album</string>
     <string name="recently_added">Recently added</string>
     <string name="sort_descending">Sort descending</string>
     <string name="sort_ascending">Sort ascending</string>
@@ -245,7 +245,6 @@
     <string name="sort_by_name">Name</string>
     <string name="sort_by_artist">Artist</string>
     <string name="sort_by_play_time">Play time</string>
-    <string name="sort_by_most_played">Most played</string>
     <string name="sort_by_custom">Custom order</string>
     <string name="sort_order_ascending">Ascending</string>
     <string name="sort_order_descending">Descending</string>

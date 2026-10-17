@@ -27,7 +27,6 @@
     <string name="yesterday">Včera</string>
     <string name="this_week">Tento týden</string>
     <string name="last_week">Minulý týden</string>
-    <string name="most_played_songs">Nejhranější skladby</string>
     <string name="search">Vyhledat</string>
     <string name="search_yt_music">Vyledat v YouTube Music</string>
     <string name="search_library">Vyhledat v knihovně</string>
@@ -73,6 +72,7 @@
     <string name="sort_z_to_a">Z → A</string>
     <string name="sort_artist">Interpret</string>
     <string name="most_played_sort">Nejhranější</string>
+    <string name="most_played_album">Nejhranější</string>
     <string name="recently_added">Nedávno přidané</string>
     <string name="sort_descending">Seřadit sestupně</string>
     <string name="sort_ascending">Seřadit vzestupně</string>

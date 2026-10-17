@@ -17,6 +17,7 @@
     <string name="liked">Meeldivaks märgitud</string>
     <string name="offline">Allalaaditud</string>
     <string name="my_top">Minu lemmikud</string>
+    <string name="top_songs_n">Minu lemmikud %1$d</string>
     <string name="cached_playlist">Puhverdatud</string>
     <string name="sync_playlist">Sünkrooni esitusloend</string>
     <string name="sync_disabled">Sünkroonimine pole kasutusel</string>

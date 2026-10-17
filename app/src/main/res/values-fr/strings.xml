@@ -25,7 +25,6 @@
     <string name="yesterday">Hier</string>
     <string name="this_week">Cette semaine</string>
     <string name="last_week">La semaine dernière</string>
-    <string name="most_played_songs">Titres les plus joués</string>
     <string name="search">Rechercher</string>
     <string name="search_yt_music">Rechercher sur YouTube Music</string>
     <string name="search_library">Rechercher dans la bibliothèque</string>
@@ -584,7 +583,6 @@
     <string name="music_recognition">Reconnaissance Musicale</string>
     <string name="pin_to_speed_dial">Épingler à l\'Accès Rapide</string>
     <string name="remove_from_speed_dial">Retirer de l\'Accès Rapide</string>
-    <string name="sort_by_most_played">Les plus joués</string>
     <string name="no_matching_playlists">Aucune playlist correspondante</string>
     <string name="blur_intensity">Intensité du flou</string>
     <string name="blur_intensity_value">%1$d dp</string>
@@ -709,6 +707,7 @@
     <string name="low_data_mode_title">Mode faible consommation de données</string>
     <string name="artist_subtitle">Artiste</string>
     <string name="most_played_sort">Les plus joués</string>
+    <string name="most_played_album">Les plus joués</string>
     <string name="discord_image_album_artwork">Pochette d\'album</string>
     <string name="haptics_desc">Activer le retour haptique sur les éléments interactifs</string>
     <string name="discord_activity_type_playing_label">Lecture</string>

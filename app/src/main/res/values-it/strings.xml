@@ -23,7 +23,6 @@
     <string name="yesterday">Ieri</string>
     <string name="this_week">Questa settimana</string>
     <string name="last_week">La settimana scorsa</string>
-    <string name="most_played_songs">Canzoni più suonate</string>
     <string name="search">Cerca</string>
     <string name="search_yt_music">Cerca su YouTube Musica...</string>
     <string name="search_library">Cerca nella libreria…</string>
@@ -481,7 +480,8 @@
     <string name="pitch">Tono</string>
     <string name="pitch_mode_semitones_short">st</string>
     <string name="pitch_mode_multiplier_short">x</string>
-    <string name="sort_by_most_played">Più riproduzioni</string>
+    <string name="most_played_sort">Più riproduzioni</string>
+    <string name="most_played_album">Più riproduzioni</string>
     <string name="sort_order_ascending">Crescente</string>
     <string name="sort_order_descending">Decrescente</string>
     <string name="no_matching_playlists">Nessuna playlist corrispondente</string>

@@ -977,6 +977,7 @@ internal fun autoTopLevelTitleRes(entry: AutoTopLevelEntry): Int =
         AutoTopLevelEntry.QUICK_PICKS -> R.string.quick_picks
         AutoTopLevelEntry.RECENT -> R.string.recently_played
         AutoTopLevelEntry.LIKED -> R.string.liked_songs
+        AutoTopLevelEntry.LIKED_MORE -> R.string.liked_more_songs
         AutoTopLevelEntry.DOWNLOADED -> R.string.downloaded_songs
         AutoTopLevelEntry.CACHED -> R.string.cached_playlist
         AutoTopLevelEntry.LOCAL -> R.string.local_files
@@ -995,6 +996,7 @@ internal fun autoTopLevelIconRes(entry: AutoTopLevelEntry): Int =
         AutoTopLevelEntry.QUICK_PICKS -> R.drawable.playlist_play
         AutoTopLevelEntry.RECENT -> R.drawable.history
         AutoTopLevelEntry.LIKED -> R.drawable.favorite
+        AutoTopLevelEntry.LIKED_MORE -> R.drawable.favorite_add
         AutoTopLevelEntry.DOWNLOADED -> R.drawable.download
         AutoTopLevelEntry.CACHED -> R.drawable.cached
         AutoTopLevelEntry.LOCAL -> R.drawable.storage

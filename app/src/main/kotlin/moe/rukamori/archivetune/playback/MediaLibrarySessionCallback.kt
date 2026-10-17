@@ -3598,6 +3598,7 @@ class MediaLibrarySessionCallback
             }
             return when (AutoItemKeys.topLevelEntry(key)) {
                 AutoTopLevelEntry.LIKED,
+                AutoTopLevelEntry.LIKED_MORE,
                 AutoTopLevelEntry.DOWNLOADED,
                 AutoTopLevelEntry.CACHED,
                 AutoTopLevelEntry.LOCAL,
@@ -3670,6 +3671,9 @@ class MediaLibrarySessionCallback
             return when (AutoItemKeys.topLevelEntry(key)) {
                 AutoTopLevelEntry.LIKED ->
                     database.likedSongs(SongSortType.CREATE_DATE, descending = true).first()
+
+                AutoTopLevelEntry.LIKED_MORE ->
+                    database.likedMoreSongs(SongSortType.CREATE_DATE, descending = true).first()
 
                 AutoTopLevelEntry.DOWNLOADED -> downloadedSongs().first()
                 AutoTopLevelEntry.CACHED -> cachedOnlySongs()
@@ -3755,6 +3759,8 @@ class MediaLibrarySessionCallback
                     AutoTopLevelEntry.QUICK_PICKS -> MusicService.QUICK_PICKS
                     AutoTopLevelEntry.RECENT -> MusicService.RECENT
                     AutoTopLevelEntry.LIKED -> MusicService.LIKED
+                    // Same entry the Playlists folder lists, so it plays through the playlist path.
+                    AutoTopLevelEntry.LIKED_MORE -> "${MusicService.PLAYLIST}/${PlaylistEntity.LIKED_MORE_PLAYLIST_ID}"
                     AutoTopLevelEntry.DOWNLOADED -> MusicService.DOWNLOADED
                     AutoTopLevelEntry.CACHED -> MusicService.CACHED
                     AutoTopLevelEntry.LOCAL -> MusicService.LOCAL
@@ -3782,6 +3788,15 @@ class MediaLibrarySessionCallback
          */
         private suspend fun autoItem(child: AutoFolderChild.Item): MediaItem? {
             val key = child.key
+            // "Liked more songs" is listed under the same rule as everywhere else in the app.
+            if (AutoItemKeys.topLevelEntry(key) == AutoTopLevelEntry.LIKED_MORE &&
+                !isLikedMoreSongsOffered(
+                    settingEnabled = context.dataStore.get(LikedMoreSongsKey, false),
+                    songCount = database.likedMoreSongsCount().first(),
+                )
+            ) {
+                return null
+            }
             val target = autoItemTargetId(key) ?: return null
             val playlist = AutoItemKeys.playlistId(key)?.let { database.getPlaylistById(it) }
             if (AutoItemKeys.playlistId(key) != null && playlist == null) return null

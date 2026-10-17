@@ -167,6 +167,7 @@
     <string name="liked">المفضلة</string>
     <string name="offline">المنزلة</string>
     <string name="my_top">قائمتي المفضلة</string>
+    <string name="top_songs_n">قائمتي المفضلة %1$d</string>
     <string name="cached_playlist">المخزنة مؤقتاً</string>
     <string name="sync_playlist">مزامنة البلاي ليست</string>
     <string name="playlist_sync_progress_step">%1$d/%2$d تراكات</string>

@@ -18,6 +18,7 @@
     <string name="liked">Beğendim</string>
     <string name="offline">İndirildi</string>
     <string name="my_top">Üstüm</string>
+    <string name="top_songs_n">Üstüm %1$d</string>
     <string name="cached_playlist">Önbelleğe alındı</string>
     <string name="sync_playlist">Çalma listesini senkronize et</string>
     <string name="sync_disabled">Senkronizasyon devre dışı</string>

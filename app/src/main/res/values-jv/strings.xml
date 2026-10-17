@@ -24,7 +24,6 @@
     <string name="yesterday">Wingi</string>
     <string name="this_week">Minggu iki</string>
     <string name="last_week">Minggu wingi</string>
-    <string name="most_played_songs">Lagu yang paling banyak diputer</string>
     <string name="search">Golek</string>
     <string name="search_yt_music">Telusuri YouTube Music</string>
     <string name="search_library">Golek pustaka</string>
@@ -108,7 +107,8 @@
     <string name="sort_by_name">Nama</string>
     <string name="sort_by_artist">Artis</string>
     <string name="sort_by_play_time">Waktu bermain</string>
-    <string name="sort_by_most_played">Paling banyak diputer</string>
+    <string name="most_played_sort">Paling banyak diputer</string>
+    <string name="most_played_album">Paling banyak diputer</string>
     <string name="sort_by_custom">Urutan kustom</string>
     <string name="sort_order_ascending">Menaik</string>
     <string name="sort_order_descending">Menurun</string>

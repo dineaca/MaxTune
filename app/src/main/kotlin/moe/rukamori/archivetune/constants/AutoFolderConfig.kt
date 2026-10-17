@@ -331,7 +331,53 @@ fun List<AutoCustomFolder>.withHomeFolder(
     val home =
         firstOrNull { it.isHome }
             ?: defaultAutoCustomFolders(homeTitle, libraryTitle).first { it.isHome }
-    return listOf(home) + filterNot { it.isHome }
+    return (listOf(home) + filterNot { it.isHome }).withAddedLibraryEntries()
+}
+
+/**
+ * Library destinations introduced after trees were already being saved. A stored tree predates them,
+ * so without this they would only be reachable through "Add item".
+ */
+private val AddedLibraryEntries = listOf(AutoTopLevelEntry.LIKED_MORE)
+
+/**
+ * Puts each of [AddedLibraryEntries] that is absent from the entire tree into the Library folder,
+ * right after the entry it follows in [AutoTopLevelEntry] when that entry sits there, else last.
+ * An entry the user moved elsewhere is left where it is, as for Home shelves.
+ */
+private fun List<AutoCustomFolder>.withAddedLibraryEntries(): List<AutoCustomFolder> {
+    if (none { it.id == AutoCustomFolder.LIBRARY_FOLDER_ID }) return this
+    val existingKeys =
+        flatMap { folder ->
+            folder.children.flatMap { child ->
+                when (child) {
+                    is AutoFolderChild.Item -> listOf(child.key)
+                    is AutoFolderChild.SubFolder -> child.items.map { it.key }
+                }
+            }
+        }.toHashSet()
+    val missing = AddedLibraryEntries.filterNot { AutoItemKeys.topLevel(it) in existingKeys }
+    if (missing.isEmpty()) return this
+
+    return map { folder ->
+        if (folder.id != AutoCustomFolder.LIBRARY_FOLDER_ID) return@map folder
+        val children = folder.children.toMutableList()
+        val usedIds = children.map { it.id }.toHashSet()
+        missing.forEach { entry ->
+            // Deterministic: the tree is reconciled on every read and only saved on the next edit, so
+            // the id has to be the same each time for the editor and the car to agree on it.
+            val id =
+                generateSequence(0) { it + 1 }
+                    .map { n -> if (n == 0) "default_${entry.entryName}" else "default_${entry.entryName}_$n" }
+                    .first { it !in usedIds }
+            usedIds += id
+            val item = AutoFolderChild.Item(id = id, key = AutoItemKeys.topLevel(entry))
+            val previousKey = AutoTopLevelEntry.entries.getOrNull(entry.ordinal - 1)?.let(AutoItemKeys::topLevel)
+            val anchor = children.indexOfFirst { it is AutoFolderChild.Item && it.key == previousKey }
+            if (anchor >= 0) children.add(anchor + 1, item) else children.add(item)
+        }
+        folder.copy(children = children)
+    }
 }
 
 /**

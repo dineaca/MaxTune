@@ -17,7 +17,6 @@
     <string name="yesterday">Tegnap</string>
     <string name="this_week">E héten</string>
     <string name="last_week">Elöző hét(en)</string>
-    <string name="most_played_songs">Legtöbbet lejátszott számok</string>
     <string name="search">Keresés</string>
     <string name="search_yt_music">Keresés YouTube Music-on</string>
     <string name="filter_downloaded">Letöltve</string>
@@ -58,6 +57,7 @@
     <string name="sort_z_to_a">Z → A</string>
     <string name="sort_artist">Előadó</string>
     <string name="most_played_sort">Legtöbbet lejátszott</string>
+    <string name="most_played_album">Legtöbbet lejátszott</string>
     <string name="recently_added">Mostanában hozzá adott</string>
     <string name="sort_descending">Rendezés lefelé</string>
     <string name="sort_ascending">Rendezés felfelé</string>

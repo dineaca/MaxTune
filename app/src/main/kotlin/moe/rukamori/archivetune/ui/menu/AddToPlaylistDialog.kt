@@ -462,7 +462,7 @@ fun AddToPlaylistDialog(
                                         onClick = { sortOption = AddToPlaylistSortOption.RECENTLY_CREATED },
                                     )
                                     AddToPlaylistSortChip(
-                                        label = stringResource(R.string.sort_by_most_played),
+                                        label = stringResource(R.string.most_played_sort),
                                         selected = sortOption == AddToPlaylistSortOption.MOST_PLAYED,
                                         onClick = { sortOption = AddToPlaylistSortOption.MOST_PLAYED },
                                     )

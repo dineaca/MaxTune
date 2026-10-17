@@ -18,6 +18,7 @@
     <string name="liked">Disukai</string>
     <string name="offline">Dimuat turun</string>
     <string name="my_top">Teratas saya</string>
+    <string name="top_songs_n">Teratas saya %1$d</string>
     <string name="cached_playlist">Simpanan sementara</string>
     <string name="sync_playlist">Kemasa kinikan senarai main</string>
     <string name="sync_disabled">Kemasa kinikan ditutup</string>

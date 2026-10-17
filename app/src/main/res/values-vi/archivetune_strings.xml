@@ -18,6 +18,7 @@
     <string name="liked">Đã thích</string>
     <string name="offline">Đã tải xuống</string>
     <string name="my_top">Nghe nhiều nhất</string>
+    <string name="top_songs_n">Nghe nhiều nhất %1$d</string>
     <string name="cached_playlist">Đã lưu vào bộ đệm</string>
     <string name="sync_playlist">Đồng bộ danh sách phát</string>
     <string name="sync_disabled">Đã tắt đồng bộ</string>

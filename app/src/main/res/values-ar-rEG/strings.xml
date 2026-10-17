@@ -25,7 +25,6 @@
     <string name="yesterday">امبارح</string>
     <string name="this_week">الأسبوع ده</string>
     <string name="last_week">الأسبوع اللي فات</string>
-    <string name="most_played_songs">أكتر أغاني شغلتها</string>
     <string name="search">البحث</string>
     <string name="search_yt_music">دور في يوتيوب ميوزك</string>
     <string name="search_library">دور في المكتبة</string>
@@ -156,6 +155,7 @@
     <string name="sort_z_to_a">ي ← أ</string>
     <string name="sort_artist">الفنان</string>
     <string name="most_played_sort">أكتر تشغيلاً</string>
+    <string name="most_played_album">أكتر تشغيلاً</string>
     <string name="recently_added">المتضافة جديد</string>
     <string name="sort_descending">ترتيب تنازلي</string>
     <string name="sort_ascending">ترتيب تصاعدي</string>
@@ -264,7 +264,6 @@
     <string name="sort_by_name">الاسم</string>
     <string name="sort_by_artist">الفنان</string>
     <string name="sort_by_play_time">وقت التشغيل</string>
-    <string name="sort_by_most_played">أكتر تشغيلاً</string>
     <string name="sort_by_custom">ترتيب مخصص</string>
     <string name="sort_order_ascending">تصاعدي</string>
     <string name="sort_order_descending">تنازلي</string>

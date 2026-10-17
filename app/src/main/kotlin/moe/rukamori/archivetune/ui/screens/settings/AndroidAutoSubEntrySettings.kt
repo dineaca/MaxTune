@@ -21,6 +21,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -31,11 +32,16 @@ import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.constants.AutoPlaylistsFolderHiddenKey
 import moe.rukamori.archivetune.constants.AutoPlaylistsFolderOrderKey
 import moe.rukamori.archivetune.constants.AutoTopLevelEntry
+import moe.rukamori.archivetune.constants.LikedMorePlaylistBrowseIdKey
+import moe.rukamori.archivetune.constants.LikedMoreSongsKey
 import moe.rukamori.archivetune.constants.PlaylistSortType
+import moe.rukamori.archivetune.constants.isLikedMoreAccountPlaylist
+import moe.rukamori.archivetune.constants.isLikedMoreSongsOffered
 import moe.rukamori.archivetune.db.entities.PlaylistEntity
 import moe.rukamori.archivetune.home.normalizedShelfTitle
 import moe.rukamori.archivetune.ui.component.IconButton
 import moe.rukamori.archivetune.ui.utils.backToMain
+import moe.rukamori.archivetune.utils.rememberPreference
 
 @Composable
 fun AndroidAutoSubEntrySettings(
@@ -84,7 +90,13 @@ fun AndroidAutoSubEntrySettings(
                     .playlists(PlaylistSortType.CUSTOM, descending = false)
                     .collectAsState(initial = emptyList())
 
+                val (likedMoreSongsEnabled) = rememberPreference(LikedMoreSongsKey, false)
+                val likedMoreSongsCount by remember(database) { database.likedMoreSongsCount() }.collectAsState(initial = 0)
+                val likedMoreOffered = isLikedMoreSongsOffered(likedMoreSongsEnabled, likedMoreSongsCount)
+                val (likedMoreAccountPlaylistId) = rememberPreference(LikedMorePlaylistBrowseIdKey, "")
+
                 val likedTitle = stringResource(R.string.liked_songs)
+                val likedMoreTitle = stringResource(R.string.liked_more_songs)
                 val downloadedTitle = stringResource(R.string.downloaded_songs)
                 val items =
                     buildList {
@@ -95,6 +107,16 @@ fun AndroidAutoSubEntrySettings(
                                 iconRes = R.drawable.favorite,
                             ),
                         )
+                        // Same entries, in the same order, as the car's Playlists folder.
+                        if (likedMoreOffered) {
+                            add(
+                                AutoBrowseStringItem(
+                                    key = PlaylistEntity.LIKED_MORE_PLAYLIST_ID,
+                                    title = likedMoreTitle,
+                                    iconRes = R.drawable.favorite_add,
+                                ),
+                            )
+                        }
                         add(
                             AutoBrowseStringItem(
                                 key = PlaylistEntity.DOWNLOADED_PLAYLIST_ID,
@@ -102,7 +124,12 @@ fun AndroidAutoSubEntrySettings(
                                 iconRes = R.drawable.download,
                             ),
                         )
-                        libraryPlaylists.forEach { playlist ->
+                        libraryPlaylists
+                            .filter { playlist ->
+                                // The account copy of "Liked more songs" goes with the entry above.
+                                likedMoreOffered ||
+                                    !isLikedMoreAccountPlaylist(playlist.playlist.browseId, likedMoreAccountPlaylistId)
+                            }.forEach { playlist ->
                             add(
                                 AutoBrowseStringItem(
                                     key = playlist.id,

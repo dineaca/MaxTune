@@ -154,6 +154,7 @@
     <string name="liked">Disukai</string>
     <string name="offline">Diunduh</string>
     <string name="my_top">Teratas Saya</string>
+    <string name="top_songs_n">Teratas Saya %1$d</string>
     <string name="cached_playlist">Tersimpan di Cache</string>
     <string name="sync_playlist">Sinkronkan playlist</string>
     <string name="sync_disabled">Sinkronisasi dinonaktifkan</string>

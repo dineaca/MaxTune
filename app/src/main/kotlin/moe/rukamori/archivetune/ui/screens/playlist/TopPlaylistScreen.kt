@@ -139,7 +139,7 @@ fun TopPlaylistScreen(
     }
 
     val sortType by viewModel.topPeriod.collectAsState()
-    val name = stringResource(R.string.my_top) + " $maxSize"
+    val name = stringResource(R.string.top_songs_n, maxSize.toIntOrNull() ?: 50)
 
     val filteredSongs =
         remember(wrappedSongs, query) {

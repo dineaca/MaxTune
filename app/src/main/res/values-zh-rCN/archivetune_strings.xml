@@ -18,6 +18,7 @@
     <string name="liked">我的喜爱</string>
     <string name="offline">已下载</string>
     <string name="my_top">我的排行榜</string>
+    <string name="top_songs_n">我的排行榜 %1$d</string>
     <string name="cached_playlist">已缓存</string>
     <string name="sync_playlist">同步播放列表</string>
     <string name="sync_disabled">同步被禁用</string>

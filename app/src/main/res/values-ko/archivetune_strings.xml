@@ -83,6 +83,7 @@
     <string name="liked">좋아요 한 곡</string>
     <string name="offline">오프라인 저장됨</string>
     <string name="my_top">내가 많이 들은 곡</string>
+    <string name="top_songs_n">내가 많이 들은 곡 %1$d</string>
     <string name="cached_playlist">캐시됨</string>
     <string name="sync_playlist">재생목록 동기화</string>
     <string name="sync_disabled">동기화 비활성화됨</string>

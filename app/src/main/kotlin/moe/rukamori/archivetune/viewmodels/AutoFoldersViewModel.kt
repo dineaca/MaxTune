@@ -17,6 +17,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -32,7 +33,9 @@ import moe.rukamori.archivetune.constants.autoSimilarSections
 import moe.rukamori.archivetune.constants.autoHomeSections
 import moe.rukamori.archivetune.constants.HomeSectionCatalogKey
 import moe.rukamori.archivetune.constants.HomeSectionKeys
+import moe.rukamori.archivetune.constants.LikedMoreSongsKey
 import moe.rukamori.archivetune.constants.PlaylistSortType
+import moe.rukamori.archivetune.constants.isLikedMoreSongsOffered
 import moe.rukamori.archivetune.constants.defaultAutoCustomFolders
 import moe.rukamori.archivetune.constants.deserializeAutoCustomFolders
 import moe.rukamori.archivetune.constants.deserializeHomeSectionCatalog
@@ -82,6 +85,16 @@ class AutoFoldersViewModel
         @ApplicationContext private val context: Context,
         private val database: MusicDatabase,
     ) : ViewModel() {
+        /** "Liked more songs" is listed under the same rule as everywhere else in the app. */
+        private val likedMoreSongsOffered =
+            combine(
+                context.dataStore.data.map { it[LikedMoreSongsKey] ?: false },
+                database.likedMoreSongsCount(),
+            ) { enabled, count -> isLikedMoreSongsOffered(enabled, count) }
+                .distinctUntilChanged()
+
+        private val likedMoreSongsKey = AutoItemKeys.topLevel(AutoTopLevelEntry.LIKED_MORE)
+
         private val storedFolders =
             context.dataStore.data.map { preferences ->
                 val catalog = deserializeHomeSectionCatalog(preferences[HomeSectionCatalogKey])
@@ -100,7 +113,8 @@ class AutoFoldersViewModel
             combine(
                 context.dataStore.data,
                 database.playlists(PlaylistSortType.CUSTOM, descending = false),
-            ) { preferences, playlists ->
+                likedMoreSongsOffered,
+            ) { preferences, playlists, likedMoreOffered ->
                 val catalog = deserializeHomeSectionCatalog(preferences[HomeSectionCatalogKey])
                 val snapshot = deserializeHomeContentSnapshot(preferences[HomeContentSnapshotKey])
                 fun sectionItem(section: HomeSnapshotSection): AutoPlaceableItem = AutoPlaceableItem(
@@ -175,6 +189,7 @@ class AutoFoldersViewModel
                     // which is the same content as the Home shelf of that name.
                     AutoTopLevelEntry.entries
                         .filterNot { it == AutoTopLevelEntry.HOME || it == AutoTopLevelEntry.QUICK_PICKS }
+                        .filterNot { it == AutoTopLevelEntry.LIKED_MORE && !likedMoreOffered }
                         .forEach { entry ->
                             add(
                                 AutoPlaceableItem(
@@ -201,8 +216,13 @@ class AutoFoldersViewModel
             }
 
         val state: StateFlow<AutoFoldersState> =
-            combine(storedFolders, availableItems) { folders, available ->
-                AutoFoldersState(folders = folders, available = available)
+            combine(storedFolders, availableItems, likedMoreSongsOffered) { folders, available, likedMoreOffered ->
+                AutoFoldersState(
+                    // Display only: edits are applied to the stored tree (see [update]), so the entry
+                    // keeps its place and settings while it is not offered.
+                    folders = if (likedMoreOffered) folders else folders.withoutKey(likedMoreSongsKey),
+                    available = available,
+                )
             }.stateIn(
                 scope = viewModelScope,
                 started = SharingStarted.WhileSubscribed(5_000),
@@ -390,9 +410,31 @@ class AutoFoldersViewModel
             folder.withChildren(subFolderId) { children ->
                 val byId = children.associateBy { it.id }
                 val known = order.toHashSet()
-                order.mapNotNull(byId::get) + children.filterNot { it.id in known }
+                // A child the editor did not list (one not offered right now) stays right after the
+                // sibling it followed, rather than being pushed to the end by an unrelated drag.
+                val result = order.mapNotNull(byId::get).toMutableList()
+                children.forEachIndexed { index, child ->
+                    if (child.id in known) return@forEachIndexed
+                    val previousId = children.getOrNull(index - 1)?.id
+                    val anchor = result.indexOfFirst { it.id == previousId }
+                    result.add(anchor + 1, child)
+                }
+                result
             }
         }
+
+        private fun List<AutoCustomFolder>.withoutKey(key: String): List<AutoCustomFolder> =
+            map { folder ->
+                folder.copy(
+                    children =
+                        folder.children.mapNotNull { child ->
+                            when (child) {
+                                is AutoFolderChild.Item -> child.takeUnless { it.key == key }
+                                is AutoFolderChild.SubFolder -> child.copy(items = child.items.filterNot { it.key == key })
+                            }
+                        },
+                )
+            }
 
         /**
          * Relocates a child between folders — including in and out of Home, which is what makes the

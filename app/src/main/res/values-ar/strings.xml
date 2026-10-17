@@ -28,7 +28,6 @@
     <string name="yesterday">أمس</string>
     <string name="this_week">هذا الأسبوع</string>
     <string name="last_week">الأسبوع الماضي</string>
-    <string name="most_played_songs">الأغاني الأكثر استماعاً</string>
     <string name="search">البحث</string>
     <string name="search_yt_music">البحث في YouTube Music</string>
     <string name="search_library">ابحث في المكتبة</string>
@@ -482,7 +481,6 @@
     <string name="open_with_downloader">الفتح عن طريق أداة التحميل</string>
     <string name="external_downloader_not_installed">تطبيق التنزيل الخارجي غير مثبت</string>
     <string name="external_downloader_not_configured">لم يتم إعداد أداة تنزيل خارجية. يمكنك تعيينها من خلال: الإعدادات ← المشغّل.</string>
-    <string name="sort_by_most_played">الأكثر تشغيلًا</string>
     <string name="no_matching_playlists">لم يتم العثور على قائمة تشغيل متطابقة</string>
     <string name="blur_intensity">مستوى التمويه</string>
     <string name="blur_intensity_value">%1$d dp</string>
@@ -516,6 +514,7 @@
     <string name="sort_z_to_a">ي ← أ</string>
     <string name="sort_artist">الفنان</string>
     <string name="most_played_sort">الأكثر تشغيلًا</string>
+    <string name="most_played_album">الأكثر تشغيلًا</string>
     <string name="recently_added">المضافة مؤخرًا</string>
     <string name="sort_descending">فرز تنازلي</string>
     <string name="sort_ascending">فرز تصاعدي</string>

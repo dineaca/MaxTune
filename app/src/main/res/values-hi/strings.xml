@@ -25,7 +25,6 @@
     <string name="yesterday">बीता हुआ कल</string>
     <string name="this_week">इस सप्ताह</string>
     <string name="last_week">पिछले सप्ताह</string>
-    <string name="most_played_songs">सबसे ज्यादा बजने वाले गाने</string>
     <string name="search">ढूंढ़े</string>
     <string name="search_yt_music">YouTube संगीत ढुंढे…</string>
     <string name="search_library">लाइब्रेरी खोजें…</string>
@@ -73,6 +72,7 @@
     <string name="oldest_first">सबसे पुराने पहले</string>
     <string name="sort_artist">कलाकार</string>
     <string name="most_played_sort">सर्वाधिक सुने गए</string>
+    <string name="most_played_album">सर्वाधिक सुने गए</string>
     <string name="recently_added">हाल ही में जोड़े गए</string>
     <string name="sort_descending">अवरोही क्रम में क्रमित करें</string>
     <string name="sort_ascending">आरोही क्रम में क्रमित करें</string>

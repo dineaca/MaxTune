@@ -24,7 +24,6 @@
     <string name="yesterday">昨日</string>
     <string name="this_week">今週</string>
     <string name="last_week">先週</string>
-    <string name="most_played_songs">最も再生された曲</string>
     <string name="search">検索</string>
     <string name="search_yt_music">YouTube 音楽を検索</string>
     <string name="search_library">ライブラリを検索する</string>
@@ -70,6 +69,7 @@
     <string name="sort_z_to_a">Z\u2192A</string>
     <string name="sort_artist">アーティスト</string>
     <string name="most_played_sort">最もプレイされた</string>
+    <string name="most_played_album">最もプレイされた</string>
     <string name="recently_added">最近追加された</string>
     <string name="sort_descending">降順で並べ替え</string>
     <string name="sort_ascending">昇順に並べ替えます</string>
@@ -219,7 +219,6 @@
     <string name="sort_by_name">名前</string>
     <string name="sort_by_artist">アーティスト</string>
     <string name="sort_by_play_time">プレイ時間</string>
-    <string name="sort_by_most_played">最もプレイされた</string>
     <string name="sort_by_custom">カスタムオーダー</string>
     <string name="sort_order_ascending">昇順</string>
     <string name="sort_order_descending">降順</string>

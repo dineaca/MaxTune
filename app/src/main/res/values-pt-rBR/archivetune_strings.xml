@@ -168,6 +168,7 @@
     <string name="liked">Curtidas</string>
     <string name="offline">Baixadas</string>
     <string name="my_top">Meu top</string>
+    <string name="top_songs_n">Meu top %1$d</string>
     <string name="cached_playlist">Em cache</string>
     <string name="sync_playlist">Sincronizar playlist</string>
     <string name="playlist_sync_progress_step">%1$d/%2$d músicas</string>

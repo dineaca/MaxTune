@@ -24,7 +24,6 @@
     <string name="yesterday">Ayer</string>
     <string name="this_week">Esta semana</string>
     <string name="last_week">Última semana</string>
-    <string name="most_played_songs">Canciones más escuchadas</string>
     <string name="search">Buscar</string>
     <string name="search_yt_music">Buscar en YouTube Music</string>
     <string name="search_library">Buscar en la biblioteca</string>
@@ -576,7 +575,6 @@
     <string name="music_recognition">Reconocimiento musical</string>
     <string name="pin_to_speed_dial">Añadir a marcación rápida</string>
     <string name="remove_from_speed_dial">Eliminar de los contactos de marcación rápida</string>
-    <string name="sort_by_most_played">Los más escuchados</string>
     <string name="no_matching_playlists">No hay listas de reproducción que coincidan</string>
     <string name="blur_intensity">Intensidad del desenfoque</string>
     <string name="blur_intensity_value">%1$d dp</string>
@@ -671,6 +669,7 @@
     <string name="sort_z_to_a">Z ↄ1�7 A</string>
     <string name="sort_artist">Artista</string>
     <string name="most_played_sort">Los más escuchados</string>
+    <string name="most_played_album">Los más escuchados</string>
     <string name="recently_added">Añadido recientemente</string>
     <string name="sort_descending">Ordenar de forma descendente</string>
     <string name="sort_ascending">Ordenar de forma ascendente</string>

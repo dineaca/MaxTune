@@ -25,7 +25,6 @@
     <string name="yesterday">دیروز</string>
     <string name="this_week">این هفته</string>
     <string name="last_week">هفته قبل</string>
-    <string name="most_played_songs">ترانه‌های بیشتر پخش شده</string>
     <string name="search">جستجو</string>
     <string name="search_yt_music">جستجوی YouTube Music</string>
     <string name="search_library">جستجو کتابخانه</string>
@@ -71,6 +70,7 @@
     <string name="sort_z_to_a">Z → A</string>
     <string name="sort_artist">هنرمند</string>
     <string name="most_played_sort">بیشترین پخش</string>
+    <string name="most_played_album">بیشترین پخش</string>
     <string name="recently_added">اخیرا اضافه شده</string>
     <string name="sort_descending">مرتب سازی نزولی</string>
     <string name="sort_ascending">مرتب سازی صعودی</string>

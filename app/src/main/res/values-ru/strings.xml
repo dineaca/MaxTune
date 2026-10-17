@@ -26,7 +26,6 @@
     <string name="yesterday">Вчера</string>
     <string name="this_week">На этой неделе</string>
     <string name="last_week">На последней неделе</string>
-    <string name="most_played_songs">Самые прослушиваемые песни</string>
     <string name="search">Поиск</string>
     <string name="search_yt_music">Поиск на YouTube Music…</string>
     <string name="search_library">Поиск в библиотеке…</string>
@@ -596,7 +595,8 @@
     <string name="remove_from_speed_dial">Убрать с быстрого набора</string>
     <string name="removed_song_from_queue">\"%s\" убрано из очереди</string>
     <string name="removed_n_songs_from_queue">%d песен убрано из очереди</string>
-    <string name="sort_by_most_played">Наиболее прослушиваемые</string>
+    <string name="most_played_sort">Наиболее прослушиваемые</string>
+    <string name="most_played_album">Наиболее прослушиваемые</string>
     <string name="sort_order_ascending">По возрастанию</string>
     <string name="sort_order_descending">По убыванию</string>
     <string name="no_matching_playlists">Нет подходящих плейлистов</string>

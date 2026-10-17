@@ -24,7 +24,6 @@
     <string name="yesterday">Gestern</string>
     <string name="this_week">Diese Woche</string>
     <string name="last_week">Letzte Woche</string>
-    <string name="most_played_songs">Meistgespielte Songs</string>
     <string name="search">Suche</string>
     <string name="search_yt_music">YouTube Music durchsuchen</string>
     <string name="search_library">Bibliothek durchsuchen</string>
@@ -460,6 +459,7 @@
     <string name="sort_z_to_a">Z → A</string>
     <string name="sort_artist">Künstler</string>
     <string name="most_played_sort">Meistgespielt</string>
+    <string name="most_played_album">Meistgespielt</string>
     <string name="recently_added">Kürzlich hinzugefügt</string>
     <string name="sort_descending">Absteigend sortieren</string>
     <string name="sort_ascending">Aufsteigend sortieren</string>
@@ -516,7 +516,6 @@
     <string name="widget_previous">Vorheriger</string>
     <string name="widget_tap_to_open">Tippe, um MaxTune zu öffnen</string>
     <string name="removed_n_songs_from_queue">%d Songs aus der Warteschlange entfernt</string>
-    <string name="sort_by_most_played">Meistgespielt</string>
     <string name="slider_style_wavy">Wellig</string>
     <string name="slider_style_thick">Dick</string>
     <string name="slider_style_circular">Rund</string>

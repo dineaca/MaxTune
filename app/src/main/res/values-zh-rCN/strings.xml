@@ -58,7 +58,6 @@
     <string name="remove_download">移除下载</string>
     <string name="import_playlist">导入播放列表</string>
     <string name="stats">统计数据</string>
-    <string name="most_played_songs">最多播放的歌曲</string>
     <string name="import_failed">重要错误</string>
     <string name="update_button">更新</string>
     <string name="add_to_playlist">添加到播放列表</string>
@@ -595,6 +594,7 @@
     <string name="oldest_first">最早优先</string>
     <string name="sort_artist">艺人</string>
     <string name="most_played_sort">最常播放</string>
+    <string name="most_played_album">最常播放</string>
     <string name="recently_added">最近添加</string>
     <string name="sort_descending">降序</string>
     <string name="sort_ascending">升序</string>
@@ -681,7 +681,6 @@
     <string name="removed_song_from_queue">已从播放队列中移除“%s”</string>
     <string name="removed_n_songs_from_queue">已从播放队列中移除 %d 首歌曲</string>
     <string name="aod_mode">熄屏显示模式</string>
-    <string name="sort_by_most_played">最常播放</string>
     <string name="sort_order_ascending">升序</string>
     <string name="sort_order_descending">降序</string>
     <string name="no_matching_playlists">未找到匹配的歌单</string>
