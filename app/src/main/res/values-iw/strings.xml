@@ -867,8 +867,6 @@
     <string name="onboarding_welcome_subtitle">הגדר השמעה, מוזיקה מקומית ועדכון הרשאות לפני שתתחיל להאזין.</string>
     <string name="onboarding_permissions_title">בדיקת הרשאות</string>
     <string name="onboarding_permissions_subtitle">הענק רק את מה שאתה רוצה כעת. תוכל להמשיך ולאפשר הרשאות מאוחר יותר.</string>
-    <string name="onboarding_community_title">הישארו מחוברים</string>
-    <string name="onboarding_community_subtitle">עקבו אחר הפיתוח, דווחו על בעיות או תמכו ב-MaxTune.</string>
     <string name="onboarding_finish">התחל להאזין</string>
     <string name="onboarding_gms_variant">מהדורת GMS</string>
     <string name="onboarding_foss_variant">מהדורת FOSS</string>
@@ -892,11 +890,6 @@
     <string name="onboarding_permission_app_installation_desc">התקן עדכוני APK שהורדת מ-MaxTune.</string>
     <string name="onboarding_permission_bluetooth_scan_title">סריקת Bluetooth</string>
     <string name="onboarding_permission_bluetooth_scan_desc">גלה שידור ומכשירי הפעלה בקרבת מקום.</string>
-    <string name="onboarding_community_github_desc">סמנו את המאגר בכוכב ועקוב אחר גרסאות.</string>
-    <string name="onboarding_community_discord_title">הצטרף ל-Discord</string>
-    <string name="onboarding_community_telegram_title">הצטרף לטלגרם</string>
-    <string name="onboarding_community_telegram_desc">שוחחו בצ\'אט עם הקהילה וקבלו עדכונים.</string>
-    <string name="onboarding_community_donate_desc">תמיכה בפיתוח מתמשך.</string>
     <string name="together_current_playback">השמעה נוכחית</string>
     <string name="together_playback_empty">שום דבר לא מתנגן</string>
     <string name="together_playback_playing">מנגן</string>

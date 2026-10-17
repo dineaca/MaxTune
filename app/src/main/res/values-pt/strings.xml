@@ -915,8 +915,6 @@
     <string name="onboarding_welcome_subtitle">Configura a reprodução, músicas locais e permissões de atualização antes de começar a ouvir.</string>
     <string name="onboarding_permissions_title">Rever permissões</string>
     <string name="onboarding_permissions_subtitle">Concede apenas o que desejas agora. Podes continuar e depois ativar as permissões.</string>
-    <string name="onboarding_community_title">Mantém-te conectado</string>
-    <string name="onboarding_community_subtitle">Acompanha o desenvolvimento, expõe problemas ou apoia o MaxTune.</string>
     <string name="onboarding_finish">Começar a ouvir</string>
     <string name="onboarding_gms_variant">Edição GMS</string>
     <string name="onboarding_foss_variant">Edição FOSS</string>
@@ -942,11 +940,6 @@
     <string name="onboarding_permission_app_installation_desc">Instalar atualizações APK transferidas pelo MaxTune.</string>
     <string name="onboarding_permission_bluetooth_scan_title">Pesquisa Bluetooth</string>
     <string name="onboarding_permission_bluetooth_scan_desc">Descobrir dispositivos Cast e de reprodução próximos.</string>
-    <string name="onboarding_community_github_desc">Dá uma estrela no repositório e acompanha as versões.</string>
-    <string name="onboarding_community_discord_title">Entrar no Discord</string>
-    <string name="onboarding_community_telegram_title">Entrar no Telegram</string>
-    <string name="onboarding_community_telegram_desc">Conversa com a comunidade e recebe atualizações.</string>
-    <string name="onboarding_community_donate_desc">Apoiar o desenvolvimento decorrente.</string>
     <string name="you_might_like">Poderás gostar</string>
     <string name="refresh_suggestions">Atualizar sugestões</string>
     <string name="you_might_like_source">Fonte das recomendações das listas de reprodução</string>

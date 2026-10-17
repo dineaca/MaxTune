@@ -826,7 +826,6 @@
     <string name="updates_no_commits">Keine aktuellen Commits gefunden</string>
     <string name="check_for_update">Auf Update überprüfen</string>
     <string name="download_complete">Herunterladen abgeschlossen</string>
-    <string name="onboarding_community_title">Bleibe verbunden</string>
     <string name="onboarding_gms_variant">GMS-Edition</string>
     <string name="onboarding_foss_variant">FOSS-Edition</string>
     <string name="onboarding_permission_device_audio_capture_title">Musikerkennung auf dem Gerät</string>
@@ -952,7 +951,6 @@
     <string name="download_speed">%1$s/s</string>
     <string name="download_progress_summary">%1$d%% · %2$s/s</string>
     <string name="download_action_failed">Download konnte nicht aktualisiert werden</string>
-    <string name="onboarding_community_subtitle">Folge der Entwicklung, melde Probleme oder unterstütze MaxTune.</string>
     <string name="onboarding_permission_app_installation_title">App-Installation</string>
     <string name="onboarding_permission_app_installation_desc">Installiere heruntergeladene APK-Updates von MaxTune.</string>
     <string name="source">Quelle</string>
@@ -965,8 +963,6 @@
     <string name="eq_presets_description">Beginne ausgehend von einem geräteangepassten Sound</string>
     <string name="no_matching_downloads">Keine passenden Downloads</string>
     <string name="search_downloads">Downloads durchsuchen</string>
-    <string name="onboarding_community_discord_title">Discord beitreten</string>
-    <string name="onboarding_community_telegram_title">Telegram beitreten</string>
     <string name="you_might_like_source">Playlistempfehlungsquelle</string>
     <string name="together_participants_empty_body">Leute, die dieser Sitzung beitreten, werden hier auftauchen.</string>
     <string name="together_activity_log_subtitle">Sitzungs- und Wiedergabeereignisse</string>
@@ -986,8 +982,6 @@
     <string name="together_playback_empty">Nichts spielt</string>
     <string name="together_hosting">Hoste Sitzung</string>
     <string name="together_token_missing">Online-Sitzungen sind in diesem Build nicht verfügbar</string>
-    <string name="onboarding_community_telegram_desc">Chatte mit der Community und bekomme Updates.</string>
-    <string name="onboarding_community_donate_desc">Unterstütze die weitere Entwicklung.</string>
     <string name="onboarding_permission_bluetooth_scan_desc">Entdecke die Übertragung und Wiedergabegeräte in der Nähe.</string>
     <string name="no_downloads_in_progress">Keine Downloads aktiv</string>
     <string name="download_in_progress">Aktiv</string>

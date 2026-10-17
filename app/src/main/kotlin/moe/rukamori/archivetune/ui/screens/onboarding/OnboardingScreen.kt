@@ -71,10 +71,8 @@ import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.google.common.collect.ImmutableList
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.RestoreBackupFileActivity
-import moe.rukamori.archivetune.onboarding.OnboardingCommunityActionUiModel
 import moe.rukamori.archivetune.onboarding.OnboardingEvent
 import moe.rukamori.archivetune.onboarding.OnboardingPageId
 import moe.rukamori.archivetune.onboarding.OnboardingPermissionAction
@@ -140,12 +138,6 @@ fun OnboardingRoute(
                         restoreBackupLauncher.launch(arrayOf("application/octet-stream", "application/zip"))
                     }
                 }
-
-                is OnboardingEvent.OpenUri -> {
-                    runCatching {
-                        context.startActivity(Intent(Intent.ACTION_VIEW, event.url.toUri()))
-                    }
-                }
             }
         }
     }
@@ -158,7 +150,6 @@ fun OnboardingRoute(
         onLogin = viewModel::onLogin,
         onRestoreBackup = viewModel::onRestoreBackup,
         onPermissionAction = viewModel::onPermissionAction,
-        onCommunityAction = viewModel::onCommunityAction,
         modifier = modifier,
     )
 }
@@ -171,7 +162,6 @@ fun OnboardingScreen(
     onComplete: () -> Unit,
     onLogin: () -> Unit,
     onPermissionAction: (OnboardingPermissionAction) -> Unit,
-    onCommunityAction: (OnboardingCommunityActionUiModel) -> Unit,
     modifier: Modifier = Modifier,
     onRestoreBackup: () -> Unit = {},
 ) {
@@ -212,7 +202,6 @@ fun OnboardingScreen(
                     onLogin = onLogin,
                     onRestoreBackup = onRestoreBackup,
                     onPermissionAction = onPermissionAction,
-                    onCommunityAction = onCommunityAction,
                     contentPadding = padding,
                 )
             }
@@ -280,7 +269,6 @@ private fun OnboardingSuccessContent(
     onLogin: () -> Unit,
     onRestoreBackup: () -> Unit,
     onPermissionAction: (OnboardingPermissionAction) -> Unit,
-    onCommunityAction: (OnboardingCommunityActionUiModel) -> Unit,
     contentPadding: PaddingValues,
 ) {
     val pagerState =
@@ -332,16 +320,6 @@ private fun OnboardingSuccessContent(
                     onNext = onNext,
                     onLogin = onLogin,
                     onRestoreBackup = onRestoreBackup,
-                )
-            }
-
-            OnboardingPageId.COMMUNITY -> {
-                CommunityPage(
-                    uiState = uiState,
-                    pageIndex = pageIndex,
-                    onBack = onBack,
-                    onNext = onNext,
-                    onCommunityAction = onCommunityAction,
                 )
             }
         }
@@ -687,96 +665,6 @@ private fun PermissionsPage(
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun CommunityPage(
-    uiState: OnboardingUiState,
-    pageIndex: Int,
-    onBack: () -> Unit,
-    onNext: () -> Unit,
-    onCommunityAction: (OnboardingCommunityActionUiModel) -> Unit,
-) {
-    val page = uiState.pages[pageIndex]
-
-    LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = OnboardingPagePadding,
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
-    ) {
-        item(key = "page-header-${page.id.name}", contentType = "header") {
-            ExpressivePageHeader(
-                iconResId = page.iconResId,
-                titleResId = page.titleResId,
-                subtitleResId = page.subtitleResId,
-            )
-        }
-        item(key = "community-spotlight", contentType = "spotlight") {
-            CommunitySpotlight(actions = uiState.communityActions)
-        }
-        itemsIndexed(
-            items = uiState.communityActions,
-            key = { _, item -> item.id },
-            contentType = { _, item -> "community-${item.id}" },
-        ) { index, item ->
-            CommunityRow(
-                action = item,
-                index = index,
-                count = uiState.communityActions.size,
-                onCommunityAction = onCommunityAction,
-            )
-        }
-        item(key = "community-actions", contentType = "actions") {
-            OnboardingInlineActions(
-                currentPage = pageIndex,
-                pageCount = uiState.pages.size,
-                onBack = onBack,
-                onNext = onNext,
-            )
-        }
-    }
-}
-
-@Composable
-private fun CommunitySpotlight(actions: ImmutableList<OnboardingCommunityActionUiModel>) {
-    Surface(
-        modifier =
-            Modifier
-                .widthIn(max = OnboardingContentMaxWidth)
-                .fillMaxWidth()
-                .padding(bottom = 14.dp),
-        shape = MaterialTheme.shapes.extraLarge,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-        contentColor = MaterialTheme.colorScheme.onSurface,
-        tonalElevation = 1.dp,
-    ) {
-        Row(
-            modifier = Modifier.padding(18.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            actions.forEach { action ->
-                Surface(
-                    modifier =
-                        Modifier
-                            .weight(1f)
-                            .aspectRatio(1f),
-                    shape = MaterialTheme.shapes.large,
-                    color = MaterialTheme.colorScheme.primary,
-                    contentColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-                ) {
-                    Box(contentAlignment = Alignment.Center) {
-                        Icon(
-                            painter = painterResource(action.iconResId),
-                            contentDescription = null,
-                            modifier = Modifier.size(30.dp),
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
-
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
 private fun ExpressivePageHeader(
     iconResId: Int,
     titleResId: Int,
@@ -942,63 +830,6 @@ private fun PermissionStatusAction(
                 style = MaterialTheme.typography.labelMedium,
             )
         }
-    }
-}
-
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-private fun CommunityRow(
-    action: OnboardingCommunityActionUiModel,
-    index: Int,
-    count: Int,
-    onCommunityAction: (OnboardingCommunityActionUiModel) -> Unit,
-) {
-    val onClick = remember(action, onCommunityAction) { { onCommunityAction(action) } }
-
-    SegmentedListItem(
-        onClick = onClick,
-        shapes = ListItemDefaults.segmentedShapes(index = index, count = count),
-        modifier =
-            Modifier
-                .widthIn(max = OnboardingContentMaxWidth)
-                .fillMaxWidth()
-                .heightIn(min = 88.dp),
-        colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
-        leadingContent = {
-            Surface(
-                modifier = Modifier.size(56.dp),
-                shape = MaterialTheme.shapes.large,
-                color = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        painter = painterResource(action.iconResId),
-                        contentDescription = null,
-                        modifier = Modifier.size(24.dp),
-                    )
-                }
-            }
-        },
-        supportingContent = {
-            Text(
-                text = stringResource(action.descriptionResId),
-                style = MaterialTheme.typography.bodyMedium,
-            )
-        },
-        trailingContent = {
-            Icon(
-                painter = painterResource(R.drawable.arrow_forward),
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        },
-    ) {
-        Text(
-            text = stringResource(action.titleResId),
-            style = MaterialTheme.typography.titleMedium,
-        )
     }
 }
 

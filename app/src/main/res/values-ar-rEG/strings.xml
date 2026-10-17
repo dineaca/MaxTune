@@ -809,8 +809,6 @@
     <string name="onboarding_welcome_subtitle">ظبّط التشغيل، المزيكا المحلية، وصلاحيات التحديثات قبل ما تبدأ تسمع.</string>
     <string name="onboarding_permissions_title">راجِع الصلاحيات</string>
     <string name="onboarding_permissions_subtitle">ادينا الصلاحيات اللي عايزها دلوقتي بس. تقدر تكمل وتفعل الباقي بعدين.</string>
-    <string name="onboarding_community_title">خليك متابع معانا</string>
-    <string name="onboarding_community_subtitle">تابع التحديثات، بلغ عن أي مشكلة، أو ادعم MaxTune.</string>
     <string name="onboarding_finish">ابدأ اسمع</string>
     <string name="onboarding_gms_variant">نسخة خدمات جوجل (GMS)</string>
     <string name="onboarding_foss_variant">نسخة المصدر المفتوح (FOSS)</string>
@@ -834,11 +832,6 @@
     <string name="onboarding_permission_app_installation_desc">تثبيت تحديثات APK اللي هتنزلها من جوه MaxTune.</string>
     <string name="onboarding_permission_bluetooth_scan_title">البحث عن بلوتوث</string>
     <string name="onboarding_permission_bluetooth_scan_desc">اكتشاف أجهزة البث وأجهزة التشغيل اللي جنبك.</string>
-    <string name="onboarding_community_github_desc">اعمل نجمة للمشروع وتابع الإصدارات الجديدة.</string>
-    <string name="onboarding_community_discord_title">انضم لديسكورد</string>
-    <string name="onboarding_community_telegram_title">انضم لتليجرام</string>
-    <string name="onboarding_community_telegram_desc">دردش مع المجتمع وتابع التحديثات.</string>
-    <string name="onboarding_community_donate_desc">ادعم استمرار تطوير التطبيق.</string>
     <string name="you_might_like">حاجات هتعجبك</string>
     <string name="refresh_suggestions">تحديث المقترحات</string>
     <string name="you_might_like_source">مصدر ترشيحات البلاي ليست</string>

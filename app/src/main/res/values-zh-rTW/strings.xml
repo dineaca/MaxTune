@@ -779,8 +779,6 @@
     <string name="onboarding_welcome_subtitle">在開始收聽之前，請先設定播放、本機音樂及更新權限。</string>
     <string name="onboarding_permissions_title">查看權限</string>
     <string name="onboarding_permissions_subtitle">目前僅授予您希望授予的權限，您以後可以繼續並授予更多權限。</string>
-    <string name="onboarding_community_title">保持聯繫</string>
-    <string name="onboarding_community_subtitle">專注於開發動態、報告問題或支援 MaxTune。</string>
     <string name="onboarding_finish">開始聆聽</string>
     <string name="onboarding_gms_variant">GMS 版本</string>
     <string name="onboarding_foss_variant">FOSS 版本</string>
@@ -804,11 +802,6 @@
     <string name="onboarding_permission_app_installation_desc">安裝從 MaxTune 下載的 APK 更新。</string>
     <string name="onboarding_permission_bluetooth_scan_title">藍牙掃描權限</string>
     <string name="onboarding_permission_bluetooth_scan_desc">尋找 Cast 和附近的播放裝置。</string>
-    <string name="onboarding_community_github_desc">給倉庫星星並關注發布動態。</string>
-    <string name="onboarding_community_discord_title">加入 Discord</string>
-    <string name="onboarding_community_telegram_title">加入 Telegram</string>
-    <string name="onboarding_community_telegram_desc">與社區交流並獲取最新動態。</string>
-    <string name="onboarding_community_donate_desc">支援持續開發。</string>
     <string name="you_might_like">您可能喜歡</string>
     <string name="refresh_suggestions">刷新建議</string>
     <string name="you_might_like_source">播放清單推薦來源</string>

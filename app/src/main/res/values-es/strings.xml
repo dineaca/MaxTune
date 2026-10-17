@@ -900,8 +900,6 @@
     <string name="onboarding_welcome_subtitle">Configura la reproducción, la música local y los permisos de actualización antes de empezar a escuchar.</string>
     <string name="onboarding_permissions_title">Revisar permisos</string>
     <string name="onboarding_permissions_subtitle">Concede solo lo que quieras ahora. Puedes seguir adelante y conceder los permisos más adelante.</string>
-    <string name="onboarding_community_title">Mantente conectado</string>
-    <string name="onboarding_community_subtitle">Sigue el desarrollo, informa de problemas o colabora con MaxTune.</string>
     <string name="onboarding_finish">Empieza a escuchar</string>
     <string name="onboarding_gms_variant">Edición GMS</string>
     <string name="onboarding_foss_variant">Edición FOSS</string>
@@ -927,11 +925,6 @@
     <string name="onboarding_permission_app_installation_desc">Instala las actualizaciones APK descargadas desde MaxTune.</string>
     <string name="onboarding_permission_bluetooth_scan_title">Búsqueda de dispositivos Bluetooth</string>
     <string name="onboarding_permission_bluetooth_scan_desc">Descubre dispositivos de reproducción y transmisión cercanos.</string>
-    <string name="onboarding_community_github_desc">Agrega el repositorio a tus favoritos y sigue sus versiones.</string>
-    <string name="onboarding_community_discord_title">Únete a Discord</string>
-    <string name="onboarding_community_telegram_title">Únete a Telegram</string>
-    <string name="onboarding_community_telegram_desc">Chatea con la comunidad y recibe actualizaciones.</string>
-    <string name="onboarding_community_donate_desc">Apoyar el desarrollo continuo.</string>
     <string name="together_current_playback">Reproducción actual</string>
     <string name="together_playback_empty">No se está reproduciendo nada</string>
     <string name="together_playback_playing">Reproduciendo</string>

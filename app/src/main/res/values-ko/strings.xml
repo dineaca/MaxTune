@@ -841,8 +841,6 @@
     <string name="onboarding_welcome_subtitle">당신만의 특별한 음악 보관함을 함께 완성해 보세요.</string>
     <string name="onboarding_permissions_title">필수 권한 설정</string>
     <string name="onboarding_permissions_subtitle">끊김 없는 음악 감상 환경을 구축하기 위해 아래의 권한 허용이 필요합니다.</string>
-    <string name="onboarding_community_title">커뮤니티 및 후원</string>
-    <string name="onboarding_community_subtitle">개발진 및 유저들과 소통하고 프로젝트를 후원하여 성장을 지지해 주세요.</string>
     <string name="onboarding_finish">시작하기</string>
     <string name="onboarding_gms_variant">Google 모바일 서비스(GMS) 빌드</string>
     <string name="onboarding_foss_variant">FOSS(오픈소스 전용) 빌드</string>
@@ -866,11 +864,6 @@
     <string name="onboarding_permission_app_installation_desc">앱 내부에서 최신 업데이트 패키지 파일을 직접 다운로드하여 설치할 수 있도록 지원합니다.</string>
     <string name="onboarding_permission_bluetooth_scan_title">블루투스 기기 탐색 권한</string>
     <string name="onboarding_permission_bluetooth_scan_desc">주변에 사용 가능한 블루투스 오디오 디바이스를 검색하는 데 필수적입니다.</string>
-    <string name="onboarding_community_github_desc">버그 제보 및 원하시는 새로운 기능 제안을 위해 GitHub를 방문해 보세요.</string>
-    <string name="onboarding_community_discord_title">공식 Discord 커뮤니티</string>
-    <string name="onboarding_community_telegram_title">공식 Telegram 채널</string>
-    <string name="onboarding_community_telegram_desc">신규 릴리즈 알림 및 최신 주요 개발 현황 소식을 실시간으로 빠르게 받아보세요.</string>
-    <string name="onboarding_community_donate_desc">지속적인 프로젝트 유지보수 및 발전을 위해 소중한 따뜻한 힘을 보태주세요.</string>
     <string name="together_current_playback">현재 재생 중</string>
     <string name="together_playback_empty">재생 중인 곡 없음</string>
     <string name="together_playback_playing">재생 중</string>

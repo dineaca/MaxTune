@@ -946,8 +946,6 @@
     <string name="onboarding_welcome_subtitle">قم بإعداد التشغيل والموسيقى المحلية وأذونات التحديث قبل البدء في الاستماع.</string>
     <string name="onboarding_permissions_title">مراجعة الأذونات</string>
     <string name="onboarding_permissions_subtitle">امنح فقط ما تريده الآن. يمكنك المتابعة والسماح بالأذونات لاحقًا.</string>
-    <string name="onboarding_community_title">ابقَ على اتصال</string>
-    <string name="onboarding_community_subtitle">تابع التطوير، وأبلغ عن المشاكل، أو ادعم MaxTune.</string>
     <string name="onboarding_finish">ابدأ الاستماع</string>
     <string name="onboarding_gms_variant">نسخة GMS</string>
     <string name="onboarding_foss_variant">نسخة FOSS</string>
@@ -973,11 +971,6 @@
     <string name="onboarding_permission_app_installation_desc">تثبيت تحديثات APK المحملة من MaxTune.</string>
     <string name="onboarding_permission_bluetooth_scan_title">مسح البلوتوث</string>
     <string name="onboarding_permission_bluetooth_scan_desc">اكتشاف أجهزة الإرسال والتشغيل القريبة.</string>
-    <string name="onboarding_community_github_desc">ضع نجمة للمستودع وتابع الإصدارات.</string>
-    <string name="onboarding_community_discord_title">الانضمام إلى Discord</string>
-    <string name="onboarding_community_telegram_title">الانضمام إلى Telegram</string>
-    <string name="onboarding_community_telegram_desc">الدردشة مع المجتمع والحصول على التحديثات.</string>
-    <string name="onboarding_community_donate_desc">دعم التطوير المستمر.</string>
     <string name="you_might_like">قد يعجبك</string>
     <string name="refresh_suggestions">تحديث الاقتراحات</string>
     <string name="you_might_like_source">مصدر توصية قائمة التشغيل</string>

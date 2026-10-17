@@ -905,8 +905,6 @@
     <string name="onboarding_welcome_subtitle">聴き始める前に、再生、ローカル音楽、およびアクセス許可の更新を設定します。</string>
     <string name="onboarding_permissions_title">権限の確認</string>
     <string name="onboarding_permissions_subtitle">今あなたが望むものだけを与えてください。続行して、後で権限を許可することもできます。</string>
-    <string name="onboarding_community_title">つながりを保つ</string>
-    <string name="onboarding_community_subtitle">開発をフォローし、問題を報告し、MaxTune をサポートします。</string>
     <string name="onboarding_finish">聞き始める</string>
     <string name="onboarding_gms_variant">GMS版</string>
     <string name="onboarding_foss_variant">FOSS編</string>
@@ -932,11 +930,6 @@
     <string name="onboarding_permission_app_installation_desc">MaxTune からダウンロードした APK アップデートをインストールします。</string>
     <string name="onboarding_permission_bluetooth_scan_title">Bluetoothスキャン</string>
     <string name="onboarding_permission_bluetooth_scan_desc">Cast および近くの再生デバイスを検出します。</string>
-    <string name="onboarding_community_github_desc">リポジトリにスターを付けてリリースをフォローします。</string>
-    <string name="onboarding_community_discord_title">Discordに参加する</string>
-    <string name="onboarding_community_telegram_title">テレグラムに参加する</string>
-    <string name="onboarding_community_telegram_desc">コミュニティとチャットして最新情報を入手してください。</string>
-    <string name="onboarding_community_donate_desc">継続的な開発をサポートします。</string>
     <string name="you_might_like">あなたは好きかもしれません</string>
     <string name="refresh_suggestions">提案を更新する</string>
     <string name="you_might_like_source">プレイリストの推奨ソース</string>

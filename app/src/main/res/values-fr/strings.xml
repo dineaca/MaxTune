@@ -891,8 +891,6 @@
     <string name="onboarding_welcome_subtitle">Configurez la lecture, la musique locale et les autorisations de mise à jour avant de commencer à écouter.</string>
     <string name="onboarding_permissions_title">Vérifier les autorisations</string>
     <string name="onboarding_permissions_subtitle">N\'accordez que les autorisations dont vous avez besoin pour l\'instant. Vous pourrez toujours en accorder d\'autres ultérieurement.</string>
-    <string name="onboarding_community_title">Restez connecté</string>
-    <string name="onboarding_community_subtitle">Suivez l\'évolution du projet, signalez des problèmes ou soutenez MaxTune.</string>
     <string name="onboarding_finish">Commencez à écouter</string>
     <string name="onboarding_gms_variant">Édition GMS</string>
     <string name="onboarding_foss_variant">Édition FOSS</string>
@@ -900,11 +898,6 @@
     <string name="onboarding_permission_app_installation_desc">Installez les mises à jour APK téléchargées depuis MaxTune.</string>
     <string name="onboarding_permission_bluetooth_scan_title">Recherche de Bluetooth</string>
     <string name="onboarding_permission_bluetooth_scan_desc">Découvrez les appareils de diffusion et les appareils de lecture à proximité.</string>
-    <string name="onboarding_community_github_desc">Ajoutez le dépôt à vos favoris et suivez ses versions.</string>
-    <string name="onboarding_community_discord_title">Rejoindre Discord</string>
-    <string name="onboarding_community_telegram_title">Rejoindre Telegram</string>
-    <string name="onboarding_community_telegram_desc">Discutez avec la communauté et restez informé des dernières actualités.</string>
-    <string name="onboarding_community_donate_desc">Soutenez le développement continu.</string>
     <string name="unsaved_account_dialog_text">Votre compte actuel n\'a pas encore été enregistré. Souhaitez-vous l\'enregistrer avant d\'ajouter un autre compte ?</string>
     <string name="unsaved_account_dialog_cancel">Annuler la connexion</string>
     <string name="unsaved_account_dialog_save_yes">Oui, enregistrer le compte actuel</string>

@@ -885,8 +885,6 @@
     <string name="onboarding_welcome_subtitle">Thiết lập phát nhạc, nhạc cục bộ và cập nhật quyền trước khi bắt đầu nghe.</string>
     <string name="onboarding_permissions_title">Xem lại quyền</string>
     <string name="onboarding_permissions_subtitle">Chỉ cấp những gì bạn muốn ngay bây giờ. Bạn có thể cấp quyền sau.</string>
-    <string name="onboarding_community_title">Giữ kết nối</string>
-    <string name="onboarding_community_subtitle">Theo dõi phát triển, báo lỗi hoặc hỗ trợ MaxTune.</string>
     <string name="onboarding_finish">Bắt đầu nghe</string>
     <string name="onboarding_gms_variant">Bản GMS</string>
     <string name="onboarding_foss_variant">Bản FOSS</string>
@@ -910,11 +908,6 @@
     <string name="onboarding_permission_app_installation_desc">Cài đặt bản cập nhật APK đã tải từ MaxTune.</string>
     <string name="onboarding_permission_bluetooth_scan_title">Quét Bluetooth</string>
     <string name="onboarding_permission_bluetooth_scan_desc">Khám phá thiết bị Cast và phát lại gần đó.</string>
-    <string name="onboarding_community_github_desc">Đánh dấu sao kho lưu trữ và theo dõi các bản phát hành.</string>
-    <string name="onboarding_community_discord_title">Tham gia Discord</string>
-    <string name="onboarding_community_telegram_title">Tham gia Telegram</string>
-    <string name="onboarding_community_telegram_desc">Trò chuyện với cộng đồng và nhận cập nhật.</string>
-    <string name="onboarding_community_donate_desc">Hỗ trợ phát triển liên tục.</string>
     <string name="together_room_closed_inactivity_notification">Phòng bị đóng vì không có ai tham gia trong 10 phút</string>
     <string name="show_player_volume_bar">Hiện thanh âm lượng</string>
     <string name="player_volume_bar_v7_v8_only">Chỉ khả dụng với kiểu trình phát V7 và V8</string>

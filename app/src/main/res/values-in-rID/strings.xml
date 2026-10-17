@@ -933,8 +933,6 @@
     <string name="onboarding_login_playback_title">Pemutaran yang lebih baik</string>
     <string name="onboarding_login_playback_desc">Gunakan konteks akun Anda untuk pengalaman pemutaran yang lebih andal.</string>
     <string name="onboarding_login_skip">Lewati untuk sekarang</string>
-    <string name="onboarding_community_title">Tetap terhubung</string>
-    <string name="onboarding_community_subtitle">Ikuti perkembangan, laporkan masalah, atau dukung MaxTune.</string>
     <string name="onboarding_finish">Mulai mendengarkan</string>
     <string name="onboarding_gms_variant">Edisi GMS</string>
     <string name="onboarding_foss_variant">Edisi FOSS</string>
@@ -960,11 +958,6 @@
     <string name="onboarding_permission_app_installation_desc">Instal pembaruan APK yang diunduh dari MaxTune.</string>
     <string name="onboarding_permission_bluetooth_scan_title">Pemindaian Bluetooth</string>
     <string name="onboarding_permission_bluetooth_scan_desc">Temukan Cast dan perangkat pemutaran terdekat.</string>
-    <string name="onboarding_community_github_desc">Beri bintang pada repositori dan ikuti rilisnya.</string>
-    <string name="onboarding_community_discord_title">Gabung Discord</string>
-    <string name="onboarding_community_telegram_title">Gabung Telegram</string>
-    <string name="onboarding_community_telegram_desc">Berinteraksi dengan komunitas dan dapatkan informasi terbaru.</string>
-    <string name="onboarding_community_donate_desc">Dukung pengembangan yang berlangsung.</string>
     <string name="you_might_like">Anda mungkin menyukai</string>
     <string name="refresh_suggestions">Segarkan saran</string>
     <string name="you_might_like_source">Sumber rekomendasi playlist</string>
