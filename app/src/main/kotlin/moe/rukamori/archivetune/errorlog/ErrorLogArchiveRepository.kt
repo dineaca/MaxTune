@@ -136,7 +136,27 @@ class ErrorLogArchiveRepository
             withContext(Dispatchers.IO) {
                 dao.insertAll(records)
                 dao.trimToNewest(MAX_STORED_ENTRIES)
-                dao.deleteBefore(LocalDate.now().minusDays(LOCAL_RETENTION_DAYS).toString())
+                val retentionDays =
+                    if (archiveDirectoryUri() != null) LOCAL_RETENTION_DAYS else UNARCHIVED_RETENTION_DAYS
+                pruneOlderThan(retentionDays)
+            }
+        }
+
+        /** The archive folder, or null when none is chosen or its write permission is gone. */
+        private suspend fun archiveDirectoryUri(): Uri? =
+            context.dataStore.data
+                .first()[ErrorLogDirectoryUriKey]
+                ?.takeIf(String::isNotBlank)
+                ?.let(Uri::parse)
+                ?.takeIf(::hasPersistedWriteAccess)
+
+        /**
+         * Drops days older than [days]. Without a reachable archive folder nothing ever moves the
+         * records out of the database, so they are only kept for [UNARCHIVED_RETENTION_DAYS].
+         */
+        private suspend fun pruneOlderThan(days: Long) {
+            withContext(Dispatchers.IO) {
+                dao.deleteBefore(LocalDate.now().minusDays(days).toString())
             }
         }
 
@@ -200,21 +220,34 @@ class ErrorLogArchiveRepository
          * Copies stored days into the configured folder and drops every day that was written
          * successfully. Today is still being appended to, so it is skipped unless [includeToday] is
          * set by an explicit user request.
+         *
+         * The automatic daily export skips days with fewer than [MIN_ENTRIES_PER_DAILY_FILE]
+         * records, so the folder does not fill up with near-empty files. Those days stay in the
+         * database until they age out. An explicit export from settings writes every day.
          */
         suspend fun exportStoredLogs(
             includeToday: Boolean = false,
             ignoreAutoExportPreference: Boolean = false,
         ): ErrorLogExportResult {
             val preferences = context.dataStore.data.first()
-            val autoExportEnabled = preferences[ErrorLogAutoExportKey] ?: true
-            if (!ignoreAutoExportPreference && !autoExportEnabled) return ErrorLogExportResult(0, 0, 0)
 
             val storedUri =
                 preferences[ErrorLogDirectoryUriKey]
                     ?.takeIf(String::isNotBlank)
                     ?.let(Uri::parse)
-                    ?: return ErrorLogExportResult(0, 0, 0)
-            if (!hasPersistedWriteAccess(storedUri)) return ErrorLogExportResult(0, 0, 0)
+                    ?.takeIf(::hasPersistedWriteAccess)
+            if (storedUri == null) {
+                // No folder, or its permission was revoked: nothing will ever export these
+                // records, so the database is kept short instead of growing without bound.
+                pruneOlderThan(UNARCHIVED_RETENTION_DAYS)
+                return ErrorLogExportResult(0, 0, 0)
+            }
+
+            val autoExportEnabled = preferences[ErrorLogAutoExportKey] ?: true
+            if (!ignoreAutoExportPreference && !autoExportEnabled) return ErrorLogExportResult(0, 0, 0)
+
+            val isDailyExport = !includeToday && !ignoreAutoExportPreference
+            val minimumEntries = if (isDailyExport) MIN_ENTRIES_PER_DAILY_FILE else 1
 
             return exportLock.withLock {
                 withContext(Dispatchers.IO) {
@@ -230,7 +263,7 @@ class ErrorLogArchiveRepository
                     var failedDays = 0
                     days.forEach { day ->
                         val records = dao.recordsForDay(day)
-                        if (records.isEmpty()) return@forEach
+                        if (records.size < minimumEntries) return@forEach
                         val fileName = nextArchiveFileName(day, existingNames)
                         if (writeToArchive(storedUri, fileName, buildArchiveContent(records))) {
                             existingNames += fileName
@@ -243,6 +276,11 @@ class ErrorLogArchiveRepository
                     }
                     if (exportedDays > 0 || failedDays > 0) {
                         archiveRevision.value++
+                    }
+                    if (failedDays > 0 && exportedDays == 0) {
+                        // The folder is set but could not be written (storage removed, provider
+                        // gone): treat it as unavailable so the database still stays bounded.
+                        pruneOlderThan(UNARCHIVED_RETENTION_DAYS)
                     }
                     ErrorLogExportResult(exportedDays, exportedEntries, failedDays)
                 }
@@ -391,6 +429,12 @@ class ErrorLogArchiveRepository
             private const val LOG_MIME_TYPE = "text/plain"
             private const val PENDING_CRASH_FILE_NAME = "pending_error_log_crashes.txt"
             private const val LOCAL_RETENTION_DAYS = 14L
+
+            /** Retention while no archive folder is set or it cannot be written. */
+            private const val UNARCHIVED_RETENTION_DAYS = 3L
+
+            /** A day needs at least this many records before the daily export writes it to a file. */
+            private const val MIN_ENTRIES_PER_DAILY_FILE = 10
             private const val MAX_STORED_ENTRIES = 5_000
 
             /** The selected folder is device-bound and must not travel inside a backup. */

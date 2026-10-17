@@ -12,6 +12,7 @@ import android.os.SystemClock
 import androidx.datastore.preferences.core.edit
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -76,6 +77,7 @@ class SyncUtils
     constructor(
         private val database: MusicDatabase,
         @ApplicationContext private val context: Context,
+        private val pendingYouTubeSync: PendingYouTubeSyncStore,
     ) {
         private val syncScope = CoroutineScope(Dispatchers.IO)
         private val syncEnabled = MutableStateFlow(true)
@@ -89,7 +91,30 @@ class SyncUtils
         private val songLikeMutationMutexes = Array(SONG_LIKE_MUTATION_STRIPE_COUNT) { Mutex() }
         private val pendingSongLikes = ConcurrentHashMap<String, PendingSongLike>()
 
+        // Completed once likes queued while offline are restored into [pendingSongLikes], so a sync
+        // that starts early cannot revert them before they reached YouTube.
+        private val queuedSongLikesRestored = CompletableDeferred<Unit>()
+
         init {
+            syncScope.launch {
+                try {
+                    pendingYouTubeSync.queuedSongLikes().forEach { queued ->
+                        pendingSongLikes.putIfAbsent(
+                            queued.songId,
+                            PendingSongLike(liked = queued.liked, expiresAtElapsedRealtime = Long.MAX_VALUE),
+                        )
+                    }
+                    // Picks up whatever an earlier run could not send, e.g. if the app was closed before
+                    // a connection came back.
+                    if (pendingYouTubeSync.hasPendingChanges()) {
+                        pendingYouTubeSync.scheduleSync()
+                    }
+                } catch (error: Exception) {
+                    Timber.w(error, "Could not restore queued YouTube changes")
+                } finally {
+                    queuedSongLikesRestored.complete(Unit)
+                }
+            }
             syncScope.launch {
                 context.dataStore.data
                     .map { it[YtmSyncKey] ?: true }
@@ -121,6 +146,12 @@ class SyncUtils
                     if (!isYtmSyncEnabled()) {
                         Timber.w("Skipping full sync - sync disabled")
                         return@withContext
+                    }
+
+                    // Likes made while offline go out first, so the liked-songs sync below already sees
+                    // them on YouTube instead of only being held back by the pending protection.
+                    if (context.isNetworkConnected()) {
+                        flushQueuedSongLikes()
                     }
 
                     supervisorScope {
@@ -515,8 +546,11 @@ class SyncUtils
             }
         }
 
+        private fun songLikeMutationMutex(songId: String): Mutex =
+            songLikeMutationMutexes[(songId.hashCode() and Int.MAX_VALUE) % SONG_LIKE_MUTATION_STRIPE_COUNT]
+
         suspend fun likeSong(song: SongEntity): Result<SongEntity> {
-            val mutationMutex = songLikeMutationMutexes[(song.id.hashCode() and Int.MAX_VALUE) % SONG_LIKE_MUTATION_STRIPE_COUNT]
+            val mutationMutex = songLikeMutationMutex(song.id)
             return mutationMutex.withLock {
                 try {
                     val currentSong =
@@ -528,6 +562,11 @@ class SyncUtils
                     val shouldSyncRemote = !song.isLocal && isLoggedIn() && isYtmSyncEnabled()
                     if (!shouldSyncRemote) {
                         return@withLock Result.success(persistSongLike(song))
+                    }
+
+                    // Offline: the change is kept and sent to YouTube once a connection is back.
+                    if (!context.isNetworkConnected()) {
+                        return@withLock Result.success(queueSongLike(song))
                     }
 
                     val pending =
@@ -551,6 +590,8 @@ class SyncUtils
                                     SystemClock.elapsedRealtime() + PENDING_SONG_LIKE_RETENTION_MILLIS,
                             ),
                         )
+                        // Sent directly, so a state still queued from an offline period is outdated.
+                        pendingYouTubeSync.removeQueuedSongLike(song.id)
                         Result.success(updatedSong)
                     } catch (error: CancellationException) {
                         pendingSongLikes.remove(song.id, pending)
@@ -559,6 +600,12 @@ class SyncUtils
                         }
                         throw error
                     } catch (error: Exception) {
+                        if (error.isLikelyNetworkFailure() || !context.isNetworkConnected()) {
+                            // The connection dropped: keep the local change and send it later instead
+                            // of rolling it back.
+                            Timber.i(error, "likeSong: no connection, queued like for ${song.id}")
+                            return@withLock Result.success(queueSongLike(song))
+                        }
                         pendingSongLikes.remove(song.id, pending)
                         Timber.w(error, "likeSong: Failed to sync like for ${song.id}")
                         runCatching { persistSongLike(currentSong) }
@@ -572,6 +619,81 @@ class SyncUtils
                     Result.failure(error)
                 }
             }
+        }
+
+        /** Must be called with the song's mutation mutex held. */
+        private suspend fun queueSongLike(song: SongEntity): SongEntity {
+            pendingSongLikes[song.id] = PendingSongLike(liked = song.liked, expiresAtElapsedRealtime = Long.MAX_VALUE)
+            val updatedSong = persistSongLike(song)
+            pendingYouTubeSync.queueSongLike(song.id, song.liked)
+            return updatedSong
+        }
+
+        /**
+         * Sends likes that were changed while offline. Each song is handled under its mutation mutex,
+         * so a like changed again meanwhile is never overwritten by the older queued state.
+         */
+        suspend fun flushQueuedSongLikes(): PendingSyncOutcome {
+            queuedSongLikesRestored.await()
+            val queued = pendingYouTubeSync.queuedSongLikes()
+            if (queued.isEmpty()) return PendingSyncOutcome.DONE
+            // Kept until an account is signed in and sync is enabled again.
+            if (!isLoggedIn() || !isYtmSyncEnabled()) return PendingSyncOutcome.DONE
+            val accountId = pendingYouTubeSync.currentAccountId()
+
+            for (entry in queued) {
+                val outcome =
+                    songLikeMutationMutex(entry.songId).withLock {
+                        flushQueuedSongLike(entry.songId, accountId)
+                    }
+                if (outcome == PendingSyncOutcome.RETRY) return PendingSyncOutcome.RETRY
+            }
+            return if (pendingYouTubeSync.queuedSongLikes().isEmpty()) PendingSyncOutcome.DONE else PendingSyncOutcome.RETRY
+        }
+
+        private suspend fun flushQueuedSongLike(
+            songId: String,
+            accountId: String?,
+        ): PendingSyncOutcome {
+            // Re-read under the lock: the song may have been sent directly or changed again.
+            val entry = pendingYouTubeSync.queuedSongLike(songId) ?: return PendingSyncOutcome.DONE
+            if (entry.accountId != null && accountId != null && entry.accountId != accountId) {
+                Timber.d("flushQueuedSongLikes: dropping like for $songId made with another account")
+                pendingYouTubeSync.removeQueuedSongLike(songId)
+                releaseQueuedSongLike(songId, entry.liked)
+                return PendingSyncOutcome.DONE
+            }
+
+            val result = YouTube.likeVideo(songId, entry.liked)
+            val error = result.exceptionOrNull()
+            if (error == null) {
+                pendingYouTubeSync.removeQueuedSongLike(songId)
+                pendingSongLikes[songId] =
+                    PendingSongLike(
+                        liked = entry.liked,
+                        expiresAtElapsedRealtime = SystemClock.elapsedRealtime() + PENDING_SONG_LIKE_RETENTION_MILLIS,
+                    )
+                return PendingSyncOutcome.DONE
+            }
+            if (error is CancellationException) throw error
+            if (error.isLikelyNetworkFailure() || !context.isNetworkConnected()) {
+                return PendingSyncOutcome.RETRY
+            }
+            Timber.w(error, "flushQueuedSongLikes: YouTube rejected queued like for $songId")
+            if (pendingYouTubeSync.recordSongLikeFailure(songId)) {
+                releaseQueuedSongLike(songId, entry.liked)
+            }
+            return PendingSyncOutcome.DONE
+        }
+
+        /** Lifts the sync protection of a queued like that will not be sent any more. */
+        private fun releaseQueuedSongLike(
+            songId: String,
+            liked: Boolean,
+        ) {
+            pendingSongLikes[songId]
+                ?.takeIf { it.liked == liked && it.expiresAtElapsedRealtime == Long.MAX_VALUE }
+                ?.let { pendingSongLikes.remove(songId, it) }
         }
 
         suspend fun likeSongs(songs: Collection<SongEntity>): Set<String> =
@@ -660,6 +782,7 @@ class SyncUtils
                     Timber.w("Skipping syncLikedSongs - sync disabled")
                     return@coroutineScope
                 }
+                queuedSongLikesRestored.await()
                 val gen = syncGeneration.get()
                 YouTube
                     .playlist("LM")
@@ -755,6 +878,7 @@ class SyncUtils
                     Timber.w("Skipping syncLibrarySongs - sync disabled")
                     return@coroutineScope
                 }
+                queuedSongLikesRestored.await()
                 val gen = syncGeneration.get()
                 YouTube
                     .library("FEmusic_liked_videos")

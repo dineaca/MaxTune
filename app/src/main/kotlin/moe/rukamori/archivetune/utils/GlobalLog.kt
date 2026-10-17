@@ -70,10 +70,19 @@ class GlobalLogTree : Timber.DebugTree() {
         try {
             // Coroutine cancellation is normal flow control, not an error worth archiving.
             if (t is CancellationException) return
+            // A host that cannot be resolved or reached means the device is offline (or the
+            // network is down), not that the app failed. Every request made while offline used to
+            // archive one such "error", burying real failures, so they are kept as warnings.
+            val effectivePriority =
+                if (priority >= android.util.Log.ERROR && t?.isConnectivityFailure() == true) {
+                    android.util.Log.WARN
+                } else {
+                    priority
+                }
             // Timber has already included the throwable's stack trace in message; appending `t`
             // again is what made every archived entry contain the same details twice.
-            GlobalLog.append(priority, tag, message)
-            ErrorLogBuffer.offer(priority, tag, message)
+            GlobalLog.append(effectivePriority, tag, message)
+            ErrorLogBuffer.offer(effectivePriority, tag, message)
         } catch (_: Exception) {
             // swallow
         }

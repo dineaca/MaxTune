@@ -1540,8 +1540,9 @@ object YTPlayerUtils {
             .getSignatureTimestamp(videoId)
             .onSuccess { Timber.tag(logTag).i("Signature timestamp obtained: $it") }
             .onFailure {
+                // Logging at error level already archives the failure; also passing it to
+                // reportException recorded every failure twice.
                 Timber.tag(logTag).e(it, "Failed to get signature timestamp")
-                reportException(it)
             }.getOrNull()
     }
 

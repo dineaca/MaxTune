@@ -27,6 +27,20 @@ fun reportException(throwable: Throwable) {
 }
 
 /**
+ * True when [this] or one of its causes means the device could not reach the network at all: the
+ * host name did not resolve or no connection could be opened. These are expected while offline and
+ * are not app failures, so they are kept out of the error archive.
+ */
+fun Throwable.isConnectivityFailure(): Boolean =
+    generateSequence(this) { it.cause }
+        .take(16)
+        .any { cause ->
+            cause is java.net.UnknownHostException ||
+                cause is java.net.ConnectException ||
+                cause is java.net.NoRouteToHostException
+        }
+
+/**
  * Names the reporting site from the first app frame in the stack, because that tag is what the
  * error archive classifies the entry by.
  */

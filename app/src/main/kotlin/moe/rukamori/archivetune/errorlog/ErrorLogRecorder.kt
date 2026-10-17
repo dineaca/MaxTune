@@ -110,6 +110,7 @@ class ErrorLogRecorder
             val entries =
                 exits
                     .filter { exit -> exit.reason in ABNORMAL_EXIT_REASONS }
+                    .filterNot { exit -> exit.isRoutineLowMemoryKill() }
                     .sortedBy { exit -> exit.timestamp }
                     .mapNotNull { exit ->
                         val details = exit.readDetails()
@@ -121,6 +122,19 @@ class ErrorLogRecorder
                     }
             repository.append(entries)
         }
+
+        /**
+         * A low-memory kill the system makes as part of normal process management: the app was
+         * cached in the background (nothing playing, no visible UI), or the process was a helper such
+         * as the WebView sandbox rather than the app itself. Neither is a failure the app can act on.
+         * A kill of the app's own process while it was in use (e.g. playing in the foreground
+         * service) is still archived.
+         */
+        @RequiresApi(Build.VERSION_CODES.R)
+        private fun ApplicationExitInfo.isRoutineLowMemoryKill(): Boolean =
+            reason == ApplicationExitInfo.REASON_LOW_MEMORY &&
+                (processName != context.packageName ||
+                    importance >= ActivityManager.RunningAppProcessInfo.IMPORTANCE_CACHED)
 
         /**
          * What the platform kept about the ending: the start of the ANR trace, or, from Android 12,

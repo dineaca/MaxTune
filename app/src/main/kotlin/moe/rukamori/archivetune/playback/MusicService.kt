@@ -280,6 +280,7 @@ import moe.rukamori.archivetune.ui.screens.settings.DiscordPresenceManager
 import moe.rukamori.archivetune.ui.screens.settings.ListenBrainzManager
 import moe.rukamori.archivetune.utils.CoilBitmapLoader
 import moe.rukamori.archivetune.utils.NetworkConnectivityObserver
+import moe.rukamori.archivetune.utils.PendingYouTubeSyncStore
 import moe.rukamori.archivetune.utils.StreamClientUtils
 import moe.rukamori.archivetune.utils.SyncUtils
 import moe.rukamori.archivetune.utils.YTPlayerUtils
@@ -336,6 +337,9 @@ class MusicService :
 
     @Inject
     lateinit var syncUtils: SyncUtils
+
+    @Inject
+    lateinit var pendingYouTubeSync: PendingYouTubeSyncStore
 
     @Inject
     lateinit var mediaLibrarySessionCallback: MediaLibrarySessionCallback
@@ -808,6 +812,9 @@ class MusicService :
         var current: Throwable? = this
         while (current != null) {
             if (current is ConnectException || current is UnknownHostException) return true
+            // The youtubei.js worker reports a failed fetch as a NETWORK failure without a Java
+            // cause, so offline resolution used to surface as an "unknown" playback error.
+            if (current is YoutubeiException && current.kind == YoutubeiFailureKind.NETWORK) return true
             current = current.cause
         }
         return false
@@ -7508,6 +7515,15 @@ class MusicService :
         ) {
             return false
         }
+        // Offline, every step below (signature timestamp, PoToken minting in the BotGuard WebView,
+        // the player request, the tracking ping) fails on DNS. It used to run twice per played
+        // song, waking the WebView each time for nothing. The play is queued instead and sent to the
+        // account history once a connection is back.
+        if (!isNetworkCurrentlyConnected()) {
+            return queueRemotePlaybackHistory(mediaId)
+        }
+
+        var failedOnConnection = false
 
         suspend fun registerTracking(playbackTrackingUrl: String): Boolean =
             YouTube
@@ -7517,6 +7533,9 @@ class MusicService :
                 ).onFailure { throwable ->
                     if (throwable is CancellationException) {
                         throw throwable
+                    }
+                    if (throwable.isTransientNetworkFailure()) {
+                        failedOnConnection = true
                     }
                     Timber.tag("MusicService").w(
                         throwable,
@@ -7555,6 +7574,9 @@ class MusicService :
                     }
 
                     else -> {
+                        if (throwable.isTransientNetworkFailure()) {
+                            failedOnConnection = true
+                        }
                         Timber.tag("MusicService").w(
                             throwable,
                             "Failed to refresh remote playback tracking for %s",
@@ -7568,10 +7590,40 @@ class MusicService :
         val refreshedPlaybackTrackingUrl = remotePlaybackTracking?.remotePlaybackTrackingUrl()
         if (refreshedPlaybackTrackingUrl != null) {
             remotePlaybackTrackingUrlCache[mediaId] = refreshedPlaybackTrackingUrl
-            return registerTracking(refreshedPlaybackTrackingUrl)
+            if (registerTracking(refreshedPlaybackTrackingUrl)) {
+                return true
+            }
+        }
+
+        // The connection dropped during the attempt: queue the play rather than losing it.
+        if (failedOnConnection || !isNetworkCurrentlyConnected()) {
+            return queueRemotePlaybackHistory(mediaId)
         }
 
         return false
+    }
+
+    /**
+     * Keeps a play that could not reach YouTube for later; see [PendingYouTubeSyncStore]. Returns
+     * true once it is queued, so the play counts as handed over and is not attempted (and queued) a
+     * second time when the playback stats arrive.
+     */
+    private suspend fun queueRemotePlaybackHistory(mediaId: String): Boolean {
+        return try {
+            // Without an account there is no history to add the play to.
+            if (!pendingYouTubeSync.isLoggedIn()) {
+                Timber.tag("MusicService").d("Signed out; not queueing remote playback history for %s", mediaId)
+                return false
+            }
+            pendingYouTubeSync.enqueuePlaybackHistory(mediaId)
+            Timber.tag("MusicService").d("No connection; queued remote playback history for %s", mediaId)
+            true
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (throwable: Throwable) {
+            reportException(throwable)
+            false
+        }
     }
 
     override fun onMediaItemTransition(
@@ -8297,6 +8349,13 @@ class MusicService :
                             cause.kind == YoutubeiFailureKind.NO_FORMAT))
             }
 
+    private fun PlaybackException.isCachedStreamMismatch(): Boolean =
+        generateSequence(this as Throwable) { it.cause }
+            .take(16)
+            .any { cause ->
+                cause is Cache.CacheException && cause.message == CACHED_STREAM_MISMATCH_MESSAGE
+            }
+
     /**
      * Archives a playback failure together with the stream URL that failed. Logged at error level
      * under the MusicService tag, which the error log files as a playback error.
@@ -8328,10 +8387,30 @@ class MusicService :
                 )
                 return@runCatching
             }
+            if (!isNetworkCurrentlyConnected() && error.isTransientNetworkFailure()) {
+                // Offline and the stream could not be fetched: handlePlaybackError waits for the
+                // network and resumes, so this is an expected state rather than a playback bug.
+                Timber.tag("MusicService").w(
+                    "Offline; waiting for network to play %s (%s)",
+                    mediaId ?: "unknown",
+                    error.errorCodeName,
+                )
+                return@runCatching
+            }
             val streamUrl =
                 failedRequestUrl
                     ?: mediaId?.let(lastResolvedStreamUrls::get)
                     ?: mediaItem?.localConfiguration?.uri?.toString()
+            if (mediaId != null && mediaId !in cacheBypassMediaIds && error.isCachedStreamMismatch()) {
+                // The partially cached audio belongs to another format than the freshly resolved
+                // stream. handlePlaybackError drops that cache once and replays from the network,
+                // so only a repeat of this failure is a real error.
+                Timber.tag("MusicService").w(
+                    "Cached audio of %s does not match the resolved stream; replaying from the network",
+                    mediaId,
+                )
+                return@runCatching
+            }
             Timber.tag("MusicService").e(
                 error,
                 "Playback error for %s (%s, code %d); stream URL: %s",
@@ -9103,7 +9182,7 @@ class MusicService :
                 (cachedContentLength != null && cachedContentLength > 0L &&
                     resolvedContentLength > 0L && cachedContentLength != resolvedContentLength))
         ) {
-            throw Cache.CacheException("Cached audio does not match the resolved stream")
+            throw Cache.CacheException(CACHED_STREAM_MISMATCH_MESSAGE)
         }
         if (mediaId !in cacheBypassMediaIds) {
             val mutations = ContentMetadataMutations()
@@ -10058,6 +10137,7 @@ class MusicService :
         private const val TOGETHER_HOST_INACTIVITY_TIMEOUT_MS = 10 * 60 * 1000L
         const val ERROR_CODE_NO_STREAM = 1000001
         private const val PLAYBACK_FORMAT_ID_METADATA_KEY = "archivetune_playback_format_id"
+        private const val CACHED_STREAM_MISMATCH_MESSAGE = "Cached audio does not match the resolved stream"
 
         /** YouTube Music Premium audio itags (256 kbps AAC / ~256+ kbps Opus); already maximal. */
         private val PREMIUM_AUDIO_ITAGS = setOf(141, 774)

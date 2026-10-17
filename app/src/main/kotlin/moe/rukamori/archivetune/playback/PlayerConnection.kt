@@ -45,7 +45,6 @@ import moe.rukamori.archivetune.playback.MusicService.MusicBinder
 import moe.rukamori.archivetune.playback.queues.Queue
 import moe.rukamori.archivetune.canvas.CanvasPlaybackRequest
 import moe.rukamori.archivetune.utils.isLocalMediaId
-import moe.rukamori.archivetune.utils.reportException
 import timber.log.Timber
 import java.util.Locale
 
@@ -415,7 +414,9 @@ class PlayerConnection(
             } else if (errorKey != lastReportedErrorKey || now - lastReportedErrorTimeMs > 2_000L) {
                 lastReportedErrorKey = errorKey
                 lastReportedErrorTimeMs = now
-                reportException(playbackError)
+                // MusicService.logPlaybackFailure archives the same error with the failing stream
+                // URL; reporting it here as well recorded every playback error twice.
+                Timber.tag("PlayerConnection").w(playbackError, "Player error")
             }
         }
         updatePlaybackError(playbackError)
