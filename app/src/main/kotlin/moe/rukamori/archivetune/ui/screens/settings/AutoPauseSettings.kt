@@ -46,6 +46,7 @@ import androidx.navigation.NavController
 import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.constants.AudioFocusBehavior
+import moe.rukamori.archivetune.constants.AUDIO_FOCUS_BEHAVIOR_DEFAULT
 import moe.rukamori.archivetune.constants.AudioFocusBehaviorKey
 import moe.rukamori.archivetune.constants.AudioFocusResumeAfterCallKey
 import moe.rukamori.archivetune.constants.AutoStartOnBluetoothKey
@@ -72,7 +73,7 @@ fun AutoPauseSettings(navController: NavController) {
     val (audioFocusBehavior, onAudioFocusBehaviorChange) =
         rememberEnumPreference(
             AudioFocusBehaviorKey,
-            defaultValue = AudioFocusBehavior.LEVEL_4,
+            defaultValue = AudioFocusBehavior.entries[AUDIO_FOCUS_BEHAVIOR_DEFAULT],
         )
     val (audioFocusResumeAfterCall, onAudioFocusResumeAfterCallChange) =
         rememberPreference(

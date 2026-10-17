@@ -35,11 +35,11 @@ val GridItemsSizeKey = stringPreferencesKey("gridItemSize")
 val SliderStyleKey = stringPreferencesKey("sliderStyle")
 val SwipeToSongKey = booleanPreferencesKey("SwipeToSong")
 
-// Shows the player codec info and, in every song list, the stored bitrate of songs that
-// were already played, cached or downloaded.
+// "Display audio details on player": shows the details chosen in AudioDetailsConfig on the player.
 val ShowCodecOnPlayerKey = booleanPreferencesKey("show_codec_on_player")
-// Song lists only (not the player): shows the stored bitrate on its own line below the
-// artist and duration. Has effect only while ShowCodecOnPlayerKey is enabled.
+// "Show audio details in song lists": shows the chosen details of songs that were already played,
+// cached or downloaded on their own line below the artist and duration. Independent of
+// ShowCodecOnPlayerKey; off until enabled.
 val ShowBitrateInListsKey = booleanPreferencesKey("show_bitrate_in_lists")
 val PlayerDesignStyleKey = stringPreferencesKey("playerDesignStyle")
 val ShowPlayerVolumeBarKey = booleanPreferencesKey("showPlayerVolumeBar")
@@ -47,7 +47,7 @@ val HidePlayerThumbnailKey = booleanPreferencesKey("hidePlayerThumbnail")
 val ArchiveTuneCanvasKey = booleanPreferencesKey("archiveTuneCanvas")
 val AudioFocusBehaviorKey = stringPreferencesKey("audioFocusBehavior")
 val AudioFocusResumeAfterCallKey = booleanPreferencesKey("audioFocusResumeAfterCall")
-const val AUDIO_FOCUS_BEHAVIOR_DEFAULT = 4
+const val AUDIO_FOCUS_BEHAVIOR_DEFAULT = 3
 
 enum class AudioFocusBehavior {
     LEVEL_0,

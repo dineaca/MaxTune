@@ -17,6 +17,9 @@ const val PREVIOUS_RESTART_THRESHOLD_DISABLED = 0
 const val PREVIOUS_RESTART_THRESHOLD_MIN = 0
 const val PREVIOUS_RESTART_THRESHOLD_MAX = 100
 
+/** Threshold used until the user picks one: restart the song once 10% of it has played. */
+const val PREVIOUS_RESTART_THRESHOLD_DEFAULT = 10
+
 /**
  * "Previous" with the app's own rule instead of ExoPlayer's fixed 3-second window:
  *

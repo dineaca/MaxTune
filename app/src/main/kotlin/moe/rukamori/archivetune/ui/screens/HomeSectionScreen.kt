@@ -29,6 +29,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -61,6 +62,7 @@ import moe.rukamori.archivetune.constants.LikedMoreSongsKey
 import moe.rukamori.archivetune.constants.PermanentShuffleKey
 import moe.rukamori.archivetune.constants.QuickPicks
 import moe.rukamori.archivetune.constants.TopSize
+import moe.rukamori.archivetune.constants.isLikedMoreSongsOffered
 import moe.rukamori.archivetune.constants.visibleLibraryShortcuts
 import moe.rukamori.archivetune.home.isFromYourLibraryShelf
 import moe.rukamori.archivetune.ui.screens.library.libraryShortcutIconRes
@@ -204,10 +206,15 @@ fun HomeSectionScreen(
     val (likedMorePlaylistBrowseId) = rememberPreference(LikedMorePlaylistBrowseIdKey, "")
     val (topSize) = rememberPreference(TopSize, "50")
     val likedMoreSongsTitle = stringResource(R.string.liked_more_songs)
+    val likedMoreSongsDatabase = LocalDatabase.current
+    val likedMoreSongsCount by remember(likedMoreSongsDatabase) {
+        likedMoreSongsDatabase.likedMoreSongsCount()
+    }.collectAsState(initial = 0)
+    val likedMoreSongsOffered = isLikedMoreSongsOffered(likedMoreSongsEnabled, likedMoreSongsCount)
     val libraryShortcuts =
-        remember(isLibraryShelf, shortcutOrderPreference, hiddenShortcuts, likedMoreSongsEnabled) {
+        remember(isLibraryShelf, shortcutOrderPreference, hiddenShortcuts, likedMoreSongsOffered) {
             if (isLibraryShelf) {
-                visibleLibraryShortcuts(shortcutOrderPreference, hiddenShortcuts, likedMoreSongsEnabled)
+                visibleLibraryShortcuts(shortcutOrderPreference, hiddenShortcuts, likedMoreSongsOffered)
             } else {
                 emptyList()
             }

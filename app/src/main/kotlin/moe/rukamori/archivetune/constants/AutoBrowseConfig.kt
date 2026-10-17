@@ -76,6 +76,16 @@ val PlayerPlaybackButtonsHiddenKey = stringSetPreferencesKey("playerPlaybackButt
 const val MaxMediaPlaybackButtons = 2
 
 /**
+ * Hidden set of [AutoPlaybackButtonsHiddenKey] and [PlayerPlaybackButtonsHiddenKey] until the user
+ * changes it: only Like and Repeat start enabled, in Android Auto and in the notification.
+ */
+val DefaultHiddenPlaybackButtons: Set<String> =
+    AutoPlaybackButton.entries
+        .filterNot { it == AutoPlaybackButton.LIKE || it == AutoPlaybackButton.REPEAT }
+        .map { it.entryName }
+        .toSet()
+
+/**
  * Playback-buttons order with a like-first guarantee: orders persisted before the like button
  * became configurable do not mention LIKE, and it must surface as the first entry rather than be
  * appended at the end like other late-added defaults.

@@ -173,7 +173,7 @@ fun HomeLibrarySettings(navController: NavController) {
                 .verticalScroll(rememberScrollState())
                 .padding(bottom = SettingsDimensions.ScreenBottomPadding),
         ) {
-            PreferenceGroup(title = stringResource(R.string.settings_group_start)) {
+            PreferenceGroup {
                 item {
                     EnumListPreference(
                         title = { Text(stringResource(R.string.default_open_tab)) },
@@ -205,7 +205,7 @@ fun HomeLibrarySettings(navController: NavController) {
                     PreferenceEntry(
                         title = { Text(stringResource(R.string.customize_content_home_top_bar)) },
                         description = stringResource(R.string.home_top_bar_desc),
-                        icon = { Icon(painterResource(R.drawable.more_horiz), null) },
+                        icon = { Icon(painterResource(R.drawable.top_bar), null) },
                         onClick = { navController.navigate("settings/content_customization/home_top_bar") },
                     )
                 }
@@ -214,7 +214,7 @@ fun HomeLibrarySettings(navController: NavController) {
                     SwitchPreference(
                         title = { Text(stringResource(R.string.customize_content_home_overflow_fab)) },
                         description = stringResource(R.string.home_overflow_fab_desc),
-                        icon = { Icon(painterResource(R.drawable.more_horiz), null) },
+                        icon = { Icon(painterResource(R.drawable.floating_button), null) },
                         checked = showOverflowFab,
                         onCheckedChange = onShowOverflowFabChange,
                     )

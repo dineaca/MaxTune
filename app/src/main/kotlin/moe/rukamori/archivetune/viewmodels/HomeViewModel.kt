@@ -441,20 +441,43 @@ class HomeViewModel
          * current when a shortcut is toggled or a playlist is added without waiting for a feed refresh.
          */
         private fun libraryCollectionSnapshotItems(): Flow<List<moe.rukamori.archivetune.home.HomeSnapshotItem>> {
+            val likedMoreSongsOffered =
+                combine(
+                    context.dataStore.data
+                        .map { it[moe.rukamori.archivetune.constants.LikedMoreSongsKey] == true }
+                        .distinctUntilChanged(),
+                    database.likedMoreSongsCount().distinctUntilChanged(),
+                ) { enabled, count ->
+                    moe.rukamori.archivetune.constants.isLikedMoreSongsOffered(enabled, count)
+                }.distinctUntilChanged()
             val shortcuts =
+                combine(context.dataStore.data, likedMoreSongsOffered) { preferences, offered ->
+                    moe.rukamori.archivetune.constants.visibleLibraryShortcuts(
+                        orderPreference = preferences[moe.rukamori.archivetune.constants.LibraryShortcutOrderKey],
+                        hidden = preferences[moe.rukamori.archivetune.constants.LibraryShortcutHiddenKey].orEmpty(),
+                        likedMoreSongsOffered = offered,
+                    )
+                }.distinctUntilChanged()
+            val likedMoreAccountPlaylistId =
                 context.dataStore.data
-                    .map { preferences ->
-                        moe.rukamori.archivetune.constants.visibleLibraryShortcuts(
-                            orderPreference = preferences[moe.rukamori.archivetune.constants.LibraryShortcutOrderKey],
-                            hidden = preferences[moe.rukamori.archivetune.constants.LibraryShortcutHiddenKey].orEmpty(),
-                            likedMoreSongsEnabled = preferences[moe.rukamori.archivetune.constants.LikedMoreSongsKey] == true,
-                        )
-                    }.distinctUntilChanged()
-            val playlists =
-                database
-                    .playlists(moe.rukamori.archivetune.constants.PlaylistSortType.CUSTOM, descending = false)
-                    .map { list -> list.map { Triple(it.id, it.playlist.name, it.thumbnails.firstOrNull()) } }
+                    .map { it[moe.rukamori.archivetune.constants.LikedMorePlaylistBrowseIdKey] }
                     .distinctUntilChanged()
+            val playlists =
+                combine(
+                    database.playlists(moe.rukamori.archivetune.constants.PlaylistSortType.CUSTOM, descending = false),
+                    likedMoreSongsOffered,
+                    likedMoreAccountPlaylistId,
+                ) { list, offered, likedMoreBrowseId ->
+                    list
+                        .filter { playlist ->
+                            // The account copy of "Liked more songs" goes with the Library item.
+                            offered ||
+                                !moe.rukamori.archivetune.constants.isLikedMoreAccountPlaylist(
+                                    playlist.playlist.browseId,
+                                    likedMoreBrowseId,
+                                )
+                        }.map { Triple(it.id, it.playlist.name, it.thumbnails.firstOrNull()) }
+                }.distinctUntilChanged()
             return combine(shortcuts, playlists) { visibleShortcuts, savedPlaylists ->
                 fun collection(
                     id: String,
@@ -677,8 +700,14 @@ class HomeViewModel
             updateAllLocalItems()
         }
 
-        private suspend fun loadSpeedDialItems() {
-            val pins = parseSpeedDialPins(context.dataStore.get(SpeedDialSongIdsKey, ""))
+        /**
+         * @param rawPins the stored pins. The preference observer passes the value it just received:
+         * reading it back through `dataStore.get` returns PreferenceStore's cached copy, which a
+         * separate collector updates and which can still hold the value from before the change, so
+         * a newly pinned item stayed missing until the next full Home reload.
+         */
+        private suspend fun loadSpeedDialItems(rawPins: String = context.dataStore.get(SpeedDialSongIdsKey, "")) {
+            val pins = parseSpeedDialPins(rawPins)
             if (pins.isEmpty()) {
                 speedDialItems.value = emptyList()
                 return
@@ -1238,8 +1267,8 @@ class HomeViewModel
                 context.dataStore.data
                     .map { it[SpeedDialSongIdsKey].orEmpty() }
                     .distinctUntilChanged()
-                    .collect {
-                        loadSpeedDialItems()
+                    .collectLatest { rawPins ->
+                        loadSpeedDialItems(rawPins)
                     }
             }
 

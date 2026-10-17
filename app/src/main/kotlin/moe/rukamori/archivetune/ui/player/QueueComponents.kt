@@ -74,13 +74,13 @@ import androidx.compose.ui.unit.sp
 import androidx.media3.common.Player
 import coil3.compose.AsyncImage
 import moe.rukamori.archivetune.R
+import moe.rukamori.archivetune.constants.DefaultHiddenPlayerAudioDetails
 import moe.rukamori.archivetune.constants.EnableHapticFeedbackKey
+import moe.rukamori.archivetune.constants.PlayerAudioDetailsHiddenKey
+import moe.rukamori.archivetune.constants.PlayerAudioDetailsOrderKey
+import moe.rukamori.archivetune.constants.audioDetailsText
+import moe.rukamori.archivetune.constants.effectiveAudioDetails
 import moe.rukamori.archivetune.db.entities.FormatEntity
-import moe.rukamori.archivetune.db.entities.autoRateDisplay
-import moe.rukamori.archivetune.db.entities.containerLabel
-import moe.rukamori.archivetune.db.entities.formattedBitrate
-import moe.rukamori.archivetune.db.entities.formattedFileSize
-import moe.rukamori.archivetune.db.entities.formattedSampleRate
 import moe.rukamori.archivetune.extensions.repeatModeIconRes
 import moe.rukamori.archivetune.extensions.repeatModeLabelRes
 import moe.rukamori.archivetune.models.ActiveOutputDevice
@@ -480,16 +480,20 @@ fun SleepTimerDialog(
 }
 
 /**
- * Codec information row displayed when showCodecOnPlayer is enabled.
+ * Audio details row displayed while "Display audio details on player" is enabled: the details
+ * chosen for the player in Developer options, in their chosen order. Shows nothing when none of
+ * them is known for [format].
  */
 @Composable
 fun CodecInfoRow(
-    codec: String,
-    bitrate: String?,
-    fileSize: String,
+    format: FormatEntity,
     textColor: Color,
     modifier: Modifier = Modifier,
 ) {
+    val orderStr by rememberPreference(PlayerAudioDetailsOrderKey, defaultValue = "")
+    val hidden by rememberPreference(PlayerAudioDetailsHiddenKey, defaultValue = DefaultHiddenPlayerAudioDetails)
+    val details = remember(orderStr, hidden) { effectiveAudioDetails(orderStr, hidden) }
+    val text = remember(format, details) { format.audioDetailsText(details) } ?: return
     Row(
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
@@ -499,18 +503,7 @@ fun CodecInfoRow(
                 .padding(start = 30.dp, end = 30.dp, top = 6.dp, bottom = 2.dp),
     ) {
         Text(
-            text =
-                buildString {
-                    append(codec)
-                    if (!bitrate.isNullOrBlank()) {
-                        append(" • ")
-                        append(bitrate)
-                    }
-                    if (fileSize.isNotEmpty()) {
-                        append(" • ")
-                        append(fileSize)
-                    }
-                },
+            text = text,
             style = MaterialTheme.typography.labelSmall,
             fontFamily = FontFamily.Monospace,
             color = textColor,
@@ -550,32 +543,8 @@ fun QueueCollapsedContentV2(
 
     Column(modifier = modifier.fillMaxWidth()) {
         if (showCodecOnPlayer && currentFormat != null) {
-            val codec =
-                currentFormat.codecs
-                    .takeIf { it.isNotBlank() }
-                    ?: currentFormat.containerLabel()
-
-            val container = currentFormat.containerLabel()
-
-            val codecLabel =
-                if (container.isNotBlank() && !codec.equals(container, ignoreCase = true)) {
-                    "$codec ($container)"
-                } else {
-                    codec
-                }
-
-            val bitrate = currentFormat.formattedBitrate()
-
-            val extraText =
-                listOfNotNull(
-                    currentFormat.formattedSampleRate(),
-                    currentFormat.formattedFileSize().takeIf { it.isNotBlank() },
-                ).joinToString(separator = " • ")
-
             CodecInfoRow(
-                codec = codecLabel,
-                bitrate = bitrate,
-                fileSize = extraText,
+                format = currentFormat,
                 textColor = textBackgroundColor.copy(alpha = 0.7f),
             )
         }
@@ -776,13 +745,8 @@ fun QueueCollapsedContentV3(
 
     Column(modifier = modifier.fillMaxWidth()) {
         if (showCodecOnPlayer && currentFormat != null) {
-            val container = currentFormat.containerLabel()
-            val bitrate = currentFormat.autoRateDisplay()
-
             CodecInfoRow(
-                codec = container,
-                bitrate = bitrate,
-                fileSize = "",
+                format = currentFormat,
                 textColor = textBackgroundColor.copy(alpha = 0.5f),
             )
         }
@@ -924,14 +888,8 @@ fun QueueCollapsedContentV1(
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
         if (showCodecOnPlayer && currentFormat != null) {
-            val container = currentFormat.containerLabel()
-            val bitrate = currentFormat.autoRateDisplay()
-            val fileSize = currentFormat.formattedFileSize()
-
             CodecInfoRow(
-                codec = container,
-                bitrate = bitrate,
-                fileSize = fileSize,
+                format = currentFormat,
                 textColor = textBackgroundColor.copy(alpha = 0.7f),
             )
         }
@@ -1071,14 +1029,8 @@ fun QueueCollapsedContentV4(
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
         if (showCodecOnPlayer && currentFormat != null) {
-            val container = currentFormat.containerLabel()
-            val bitrate = currentFormat.autoRateDisplay()
-            val fileSize = currentFormat.formattedFileSize()
-
             CodecInfoRow(
-                codec = container,
-                bitrate = bitrate,
-                fileSize = fileSize,
+                format = currentFormat,
                 textColor = textBackgroundColor.copy(alpha = 0.6f),
             )
         }
@@ -1229,14 +1181,8 @@ fun QueueCollapsedContentV7(
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
         if (showCodecOnPlayer && currentFormat != null) {
-            val container = currentFormat.containerLabel()
-            val bitrate = currentFormat.autoRateDisplay()
-            val fileSize = currentFormat.formattedFileSize()
-
             CodecInfoRow(
-                codec = container,
-                bitrate = bitrate,
-                fileSize = fileSize,
+                format = currentFormat,
                 textColor = textBackgroundColor.copy(alpha = 0.6f),
             )
         }
@@ -1418,14 +1364,8 @@ fun QueueCollapsedContentV9(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         if (showCodecOnPlayer && currentFormat != null) {
-            val container = currentFormat.containerLabel()
-            val bitrate = currentFormat.autoRateDisplay()
-            val fileSize = currentFormat.formattedFileSize()
-
             CodecInfoRow(
-                codec = container,
-                bitrate = bitrate,
-                fileSize = fileSize,
+                format = currentFormat,
                 textColor = textBackgroundColor.copy(alpha = 0.6f),
             )
         }

@@ -255,6 +255,9 @@ class PlayerConnection(
         service.playNext(items)
     }
 
+    /** See [MusicService.playNowKeepingQueue]. */
+    fun playNowKeepingQueue(item: MediaItem): Boolean = service.playNowKeepingQueue(item)
+
     fun moveQueueItemToNext(mediaItemIndex: Int) {
         service.moveQueueItemToNext(mediaItemIndex)
     }

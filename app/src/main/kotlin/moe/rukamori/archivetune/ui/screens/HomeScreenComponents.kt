@@ -888,10 +888,13 @@ fun SpeedDialSection(
         }
     val spacing = 10.dp
 
+    // Pinned songs are listed like every other songs-only shelf (see SongListShelf below); albums,
+    // artists and playlists keep their tiles, with the random tile among them.
+    val tileItems = remember(distinctSpeedDial) { distinctSpeedDial.filterNot { it is Song } }
     val tiles =
-        remember(distinctSpeedDial) {
+        remember(tileItems, speedDialSongs) {
             buildList {
-                distinctSpeedDial.forEach { localItem ->
+                tileItems.forEach { localItem ->
                     val key =
                         when (localItem) {
                             is Song -> "song_${localItem.id}"
@@ -958,7 +961,9 @@ fun SpeedDialSection(
                         }
                     add(SpeedDialTile(key = key, localItem = localItem, ytItem = ytItem))
                 }
-                add(SpeedDialTile(key = "random", localItem = null, ytItem = null))
+                if (isNotEmpty() && speedDialSongs.isNotEmpty()) {
+                    add(SpeedDialTile(key = "random", localItem = null, ytItem = null))
+                }
             }
         }
     val tilePages =
@@ -980,7 +985,7 @@ fun SpeedDialSection(
         )
 
     LaunchedEffect(tilePages.size) {
-        if (pagerState.currentPage > tilePages.lastIndex) {
+        if (tilePages.isNotEmpty() && pagerState.currentPage > tilePages.lastIndex) {
             pagerState.scrollToPage(tilePages.lastIndex.coerceAtLeast(0))
         }
     }
@@ -1006,12 +1011,28 @@ fun SpeedDialSection(
         }
     val motionScheme = MaterialTheme.motionScheme
 
+    Column(modifier = modifier.fillMaxWidth()) {
+    if (speedDialSongs.isNotEmpty()) {
+        SongListShelf(
+            songs = speedDialSongs,
+            mediaMetadata = mediaMetadata,
+            isPlaying = isPlaying,
+            lazyGridState = rememberLazyGridState(),
+            navController = navController,
+            playerConnection = playerConnection,
+            menuState = menuState,
+            haptic = haptic,
+            onSongClick = { _, index -> playSpeedDialQueue(index) },
+        )
+    }
+    if (tiles.isNotEmpty()) {
+    if (speedDialSongs.isNotEmpty()) Spacer(modifier = Modifier.height(12.dp))
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         shape = MaterialTheme.shapes.large,
         tonalElevation = 1.dp,
         modifier =
-            modifier
+            Modifier
                 .padding(horizontal = 12.dp)
                 .fillMaxWidth(),
     ) {
@@ -1202,6 +1223,8 @@ fun SpeedDialSection(
                 }
             }
         }
+    }
+    }
     }
 }
 
@@ -1463,7 +1486,49 @@ fun ForgottenFavoritesSection(
     haptic: HapticFeedback,
     modifier: Modifier = Modifier,
 ) {
-    val distinctForgottenFavorites = remember(forgottenFavorites) { forgottenFavorites.distinctBy { it.id } }
+    SongListShelf(
+        songs = forgottenFavorites,
+        mediaMetadata = mediaMetadata,
+        isPlaying = isPlaying,
+        lazyGridState = lazyGridState,
+        navController = navController,
+        playerConnection = playerConnection,
+        menuState = menuState,
+        haptic = haptic,
+        onSongClick = { song, _ ->
+            playerConnection.playQueue(
+                if (song.song.isLocal) {
+                    ListQueue(items = listOf(song.toMediaItem()))
+                } else {
+                    YouTubeQueue.radio(song.toMediaMetadata())
+                },
+            )
+        },
+        modifier = modifier,
+    )
+}
+
+/**
+ * Compact multi-row song list grid used by every songs-only shelf (Forgotten favorites, the songs of
+ * Speed dial, the songs-only sections of the Library page). Tapping the playing song toggles
+ * play/pause; tapping another one calls [onSongClick] with the song and its index in [songs] after
+ * duplicates are dropped.
+ */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+fun SongListShelf(
+    songs: List<Song>,
+    mediaMetadata: MediaMetadata?,
+    isPlaying: Boolean,
+    lazyGridState: LazyGridState,
+    navController: NavController,
+    playerConnection: PlayerConnection,
+    menuState: MenuState,
+    haptic: HapticFeedback,
+    onSongClick: (song: Song, index: Int) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val distinctForgottenFavorites = remember(songs) { songs.distinctBy { it.id } }
     if (distinctForgottenFavorites.isEmpty()) return
 
     // Songs-only shelf: same compact multi-row list grid as Quick picks instead of large tiles.
@@ -1494,11 +1559,11 @@ fun ForgottenFavoritesSection(
                     .fillMaxWidth()
                     .height(ListItemHeight * rows),
         ) {
-            items(
+            itemsIndexed(
                 items = distinctForgottenFavorites,
-                key = { it.id },
-                contentType = { "forgotten_favorite_song" },
-            ) { song ->
+                key = { _, song -> song.id },
+                contentType = { _, _ -> "song_list_shelf_song" },
+            ) { index, song ->
                 SongListItem(
                     song = song,
                     showInLibraryIcon = true,
@@ -1532,13 +1597,7 @@ fun ForgottenFavoritesSection(
                                     if (song.id == mediaMetadata?.id) {
                                         playerConnection.player.togglePlayPause()
                                     } else {
-                                        playerConnection.playQueue(
-                                            if (song.song.isLocal) {
-                                                ListQueue(items = listOf(song.toMediaItem()))
-                                            } else {
-                                                YouTubeQueue.radio(song.toMediaMetadata())
-                                            },
-                                        )
+                                        onSongClick(song, index)
                                     }
                                 },
                                 onLongClick = {

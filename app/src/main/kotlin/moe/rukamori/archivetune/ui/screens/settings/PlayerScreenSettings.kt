@@ -77,6 +77,7 @@ import moe.rukamori.archivetune.constants.SliderStyle
 import moe.rukamori.archivetune.constants.SliderStyleKey
 import moe.rukamori.archivetune.constants.SwipeSensitivityKey
 import moe.rukamori.archivetune.constants.SwipeThumbnailKey
+import moe.rukamori.archivetune.playback.PREVIOUS_RESTART_THRESHOLD_DEFAULT
 import moe.rukamori.archivetune.playback.PREVIOUS_RESTART_THRESHOLD_DISABLED
 import moe.rukamori.archivetune.playback.PREVIOUS_RESTART_THRESHOLD_MAX
 import moe.rukamori.archivetune.playback.PREVIOUS_RESTART_THRESHOLD_MIN
@@ -169,7 +170,7 @@ fun PlayerScreenSettings(navController: NavController) {
     val (previousRestartThreshold, onPreviousRestartThresholdChange) =
         rememberPreference(
             PreviousRestartThresholdPercentKey,
-            defaultValue = PREVIOUS_RESTART_THRESHOLD_DISABLED,
+            defaultValue = PREVIOUS_RESTART_THRESHOLD_DEFAULT,
         )
     val (likedMoreSongs, onLikedMoreSongsChange) =
         rememberPreference(

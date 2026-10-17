@@ -89,11 +89,13 @@ import moe.rukamori.archivetune.ui.screens.settings.IntegrationScreen
 import moe.rukamori.archivetune.ui.screens.settings.SpotifySettings
 import moe.rukamori.archivetune.ui.screens.settings.InternetSettings
 import moe.rukamori.archivetune.ui.screens.settings.LastFMSettings
+import moe.rukamori.archivetune.ui.screens.settings.ListAudioDetailsSettings
 import moe.rukamori.archivetune.ui.screens.settings.LyricsAnimationSettings
 import moe.rukamori.archivetune.ui.screens.settings.LyricsSettings
 import moe.rukamori.archivetune.ui.screens.settings.MediaPlaybackButtonsSettings
 import moe.rukamori.archivetune.ui.screens.settings.MusicTogetherScreen
 import moe.rukamori.archivetune.ui.screens.settings.PalettePickerScreen
+import moe.rukamori.archivetune.ui.screens.settings.PlayerAudioDetailsSettings
 import moe.rukamori.archivetune.ui.screens.settings.PlayerSettings
 import moe.rukamori.archivetune.ui.screens.settings.PrivacySettings
 import moe.rukamori.archivetune.ui.screens.settings.SettingsScreen
@@ -595,6 +597,12 @@ fun NavGraphBuilder.navigationBuilder(
     }
     composable("settings/misc") {
         DebugSettings(navController)
+    }
+    composable("settings/misc/player_audio_details") {
+        PlayerAudioDetailsSettings(navController)
+    }
+    composable("settings/misc/list_audio_details") {
+        ListAudioDetailsSettings(navController)
     }
     composable("settings/logcat/error_log") {
         ErrorLogSettings(navController)

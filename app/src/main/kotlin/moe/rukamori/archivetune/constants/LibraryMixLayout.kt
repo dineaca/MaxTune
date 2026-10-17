@@ -10,9 +10,7 @@ package moe.rukamori.archivetune.constants
 /**
  * Sections of the Library tab's "Library" page, in their default top-to-bottom order.
  *
- * [MOST_PLAYED] always opens the page and [SHORTCUTS] always follows it (see
- * [FixedLibraryMixSections]); the remaining sections can be reordered among themselves. Every
- * section can be hidden.
+ * Every section, the [SHORTCUTS] group included, can be reordered among the others and hidden.
  */
 enum class LibraryMixSection {
     MOST_PLAYED,
@@ -35,25 +33,49 @@ enum class LibraryShortcut {
     LOCAL,
     MY_TOP,
 
-    /** Only offered while the "Liked more songs" setting is enabled. */
+    /** Only offered while [isLikedMoreSongsOffered]. */
     LIKED_MORE,
 }
 
-/** Sections pinned to the top of the page, in this order. */
-val FixedLibraryMixSections = listOf(LibraryMixSection.MOST_PLAYED, LibraryMixSection.SHORTCUTS)
+/**
+ * Whether "Liked more songs" is listed anywhere (Library page, its editor, Home, Android Auto): while
+ * its setting is on, or once songs were added to it, so those songs never become unreachable.
+ */
+fun isLikedMoreSongsOffered(
+    settingEnabled: Boolean,
+    songCount: Int,
+): Boolean = settingEnabled || songCount > 0
 
-/** Sections the user may reorder, in their default order. */
-val ReorderableLibraryMixSections = LibraryMixSection.entries.filterNot { it in FixedLibraryMixSections }
+/**
+ * Whether a saved playlist is the account's online copy of "Liked more songs", whose id the sync
+ * stores in [LikedMorePlaylistBrowseIdKey]. It is hidden with the Library item while
+ * [isLikedMoreSongsOffered] is false.
+ */
+fun isLikedMoreAccountPlaylist(
+    browseId: String?,
+    storedLikedMoreBrowseId: String?,
+): Boolean {
+    val id = browseId?.removePrefix("VL")?.takeIf { it.isNotBlank() } ?: return false
+    val storedId = storedLikedMoreBrowseId?.removePrefix("VL")?.takeIf { it.isNotBlank() } ?: return false
+    return id == storedId
+}
 
-/** Full section order: the pinned sections first, then the saved order of the reorderable ones. */
-fun String?.toLibraryMixSectionOrder(): List<LibraryMixSection> =
-    FixedLibraryMixSections + parseEnumOrder(this, ReorderableLibraryMixSections)
+/**
+ * Sections that used to be pinned to the top of the page, in this order. Orders saved back then do
+ * not list them, so they are put back first when such an order is read.
+ */
+private val LegacyPinnedLibraryMixSections = listOf(LibraryMixSection.MOST_PLAYED, LibraryMixSection.SHORTCUTS)
 
-/** Persisted form of a section order. Pinned sections are not stored: their place never changes. */
-fun List<LibraryMixSection>.toLibraryMixSectionPreference(): String =
-    filterNot { it in FixedLibraryMixSections }
-        .distinct()
-        .joinToString(",") { it.name }
+/** Full section order: the saved order, then any section it does not list, in default order. */
+fun String?.toLibraryMixSectionOrder(): List<LibraryMixSection> {
+    val saved = parseEnumOrder(this, LibraryMixSection.entries, appendMissing = false)
+    if (saved.isEmpty()) return LibraryMixSection.entries.toList()
+    val withLegacyPinned = LegacyPinnedLibraryMixSections.filterNot(saved::contains) + saved
+    return withLegacyPinned + LibraryMixSection.entries.filterNot(withLegacyPinned::contains)
+}
+
+/** Persisted form of a section order. Every section is stored, so its place is kept. */
+fun List<LibraryMixSection>.toLibraryMixSectionPreference(): String = distinct().joinToString(",") { it.name }
 
 fun String?.toLibraryShortcutOrder(): List<LibraryShortcut> = parseEnumOrder(this, LibraryShortcut.entries)
 
@@ -66,13 +88,14 @@ fun List<LibraryShortcut>.toLibraryShortcutPreference(): String = distinct().joi
 fun visibleLibraryShortcuts(
     orderPreference: String?,
     hidden: Set<String>,
-    likedMoreSongsEnabled: Boolean,
+    /** See [isLikedMoreSongsOffered]. */
+    likedMoreSongsOffered: Boolean,
 ): List<LibraryShortcut> =
     orderPreference
         .toLibraryShortcutOrder()
         .filter { shortcut ->
             shortcut.name !in hidden &&
-                (shortcut != LibraryShortcut.LIKED_MORE || likedMoreSongsEnabled)
+                (shortcut != LibraryShortcut.LIKED_MORE || likedMoreSongsOffered)
         }
 
 /**
@@ -82,6 +105,7 @@ fun visibleLibraryShortcuts(
 private fun <T : Enum<T>> parseEnumOrder(
     saved: String?,
     defaults: List<T>,
+    appendMissing: Boolean = true,
 ): List<T> {
     val parsed =
         saved
@@ -89,5 +113,5 @@ private fun <T : Enum<T>> parseEnumOrder(
             .split(",")
             .mapNotNull { name -> defaults.firstOrNull { it.name == name.trim() } }
             .distinct()
-    return parsed + defaults.filterNot(parsed::contains)
+    return if (appendMissing) parsed + defaults.filterNot(parsed::contains) else parsed
 }

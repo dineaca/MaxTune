@@ -339,6 +339,9 @@ class MainActivity : ComponentActivity() {
     private lateinit var navController: NavHostController
     private var pendingIntent: Intent? = null
     private var pendingDeepLinkQueue: Queue? = null
+
+    /** A shared song to play at the current queue position, keeping the queue around it. */
+    private var pendingDeepLinkSong: MediaItem? = null
     private var pendingVoiceSearchQuery: String? = null
     private var pendingVoiceSearchExtras: Bundle? = null
     private var pendingAodModeRequest = false
@@ -385,8 +388,15 @@ class MainActivity : ComponentActivity() {
         }
 
     private fun playPendingDeepLinkQueueIfReady() {
-        val pending = pendingDeepLinkQueue ?: return
         val connection = playerConnection ?: return
+        pendingDeepLinkSong?.let { song ->
+            pendingDeepLinkSong = null
+            // No queue to keep (or a Together session): the song starts a queue of its own.
+            if (!connection.playNowKeepingQueue(song)) {
+                connection.playQueue(ListQueue(items = listOf(song)))
+            }
+        }
+        val pending = pendingDeepLinkQueue ?: return
         pendingDeepLinkQueue = null
         connection.playQueue(pending)
     }
@@ -2655,6 +2665,7 @@ class MainActivity : ComponentActivity() {
             }
         if (playableUris.isEmpty()) return false
 
+        pendingDeepLinkSong = null
         pendingDeepLinkQueue = ListQueue(items = playableUris.map(::toExternalAudioMediaItem))
         startMusicServiceSafely()
         playPendingDeepLinkQueueIfReady()
@@ -2792,7 +2803,9 @@ class MainActivity : ComponentActivity() {
                                             .setUri(vid)
                                             .setCustomCacheKey(vid)
                                             .build()
-                                pendingDeepLinkQueue = ListQueue(items = listOf(mediaItem))
+                                // Played at the current queue position; the queue is kept.
+                                pendingDeepLinkQueue = null
+                                pendingDeepLinkSong = mediaItem
                                 startMusicServiceSafely()
                                 playPendingDeepLinkQueueIfReady()
                             }.onFailure {
@@ -2825,6 +2838,7 @@ class MainActivity : ComponentActivity() {
                                     }
 
                                 endpoint?.let {
+                                    pendingDeepLinkSong = null
                                     pendingDeepLinkQueue = YouTubeQueue.playlist(it)
                                     startMusicServiceSafely()
                                     playPendingDeepLinkQueueIfReady()

@@ -157,6 +157,7 @@ import moe.rukamori.archivetune.constants.CacheNextTrackKey
 import moe.rukamori.archivetune.constants.AutoPlaybackButton
 import moe.rukamori.archivetune.constants.AutoPlaybackButtonsHiddenKey
 import moe.rukamori.archivetune.constants.AutoPlaybackButtonsOrderKey
+import moe.rukamori.archivetune.constants.DefaultHiddenPlaybackButtons
 import moe.rukamori.archivetune.constants.MaxMediaPlaybackButtons
 import moe.rukamori.archivetune.constants.PlayerPlaybackButtonsHiddenKey
 import moe.rukamori.archivetune.constants.PlayerPlaybackButtonsOrderKey
@@ -469,7 +470,7 @@ class MusicService :
     private val audioQuality by enumPreference(
         this,
         AudioQualityKey,
-        moe.rukamori.archivetune.constants.AudioQuality.AUTO,
+        moe.rukamori.archivetune.constants.AudioQuality.HIGH,
     )
     private val remotePlaybackTrackingUrlCache = ConcurrentHashMap<String, String>()
     private val cacheBypassMediaIds = ConcurrentHashMap.newKeySet<String>()
@@ -859,7 +860,7 @@ class MusicService :
     private val previousRestartThresholdPercent by preference(
         this,
         PreviousRestartThresholdPercentKey,
-        PREVIOUS_RESTART_THRESHOLD_DISABLED,
+        PREVIOUS_RESTART_THRESHOLD_DEFAULT,
     )
 
     /** "Previous" as the in-app buttons, widgets and remote controls perform it. */
@@ -1678,9 +1679,9 @@ class MusicService :
             .map { preferences ->
                 PlaybackButtonsSettings(
                     playerOrder = preferences[PlayerPlaybackButtonsOrderKey],
-                    playerHidden = preferences[PlayerPlaybackButtonsHiddenKey] ?: emptySet(),
+                    playerHidden = preferences[PlayerPlaybackButtonsHiddenKey] ?: DefaultHiddenPlaybackButtons,
                     autoOrder = preferences[AutoPlaybackButtonsOrderKey],
-                    autoHidden = preferences[AutoPlaybackButtonsHiddenKey] ?: emptySet(),
+                    autoHidden = preferences[AutoPlaybackButtonsHiddenKey] ?: DefaultHiddenPlaybackButtons,
                 )
             }
             .distinctUntilChanged()
@@ -4508,7 +4509,13 @@ class MusicService :
                                     else -> R.drawable.favorite_border
                                 },
                             ).setSessionCommand(CommandToggleLike)
-                            .setEnabled(currentSong.value != null)
+                            // Always enabled: Media3 leaves disabled buttons out of the platform
+                            // session's custom actions. The song's database row is briefly missing
+                            // after every skip (currentSong is null until it is read or inserted),
+                            // so a disabled Like dropped out and the other buttons shifted into its
+                            // place and back on each Next/Previous. toggleLike() works from the
+                            // current media item and inserts the song when needed.
+                            .setEnabled(true)
                             .build()
 
                     AutoPlaybackButton.REPEAT ->
@@ -4566,9 +4573,9 @@ class MusicService :
             val buttonsSettings =
                 playbackButtonsSettings ?: PlaybackButtonsSettings(
                     playerOrder = dataStore.get(PlayerPlaybackButtonsOrderKey),
-                    playerHidden = dataStore.get(PlayerPlaybackButtonsHiddenKey, emptySet()),
+                    playerHidden = dataStore.get(PlayerPlaybackButtonsHiddenKey, DefaultHiddenPlaybackButtons),
                     autoOrder = dataStore.get(AutoPlaybackButtonsOrderKey),
-                    autoHidden = dataStore.get(AutoPlaybackButtonsHiddenKey, emptySet()),
+                    autoHidden = dataStore.get(AutoPlaybackButtonsHiddenKey, DefaultHiddenPlaybackButtons),
                 )
             val customLayout =
                 buttonsFor(
@@ -5199,6 +5206,45 @@ class MusicService :
         player.addMediaItems(insertionIndex, allowedItems)
         playNextShuffleOrder?.let(localPlayer::setShuffleOrder)
         player.prepare()
+    }
+
+    /**
+     * Plays [item] right away while keeping the queue: it is inserted at the playing position (right
+     * after the current song, which stays in the history) and started, and the rest of the queue
+     * follows it. Used for songs shared to the app from other apps.
+     *
+     * @return false when there is no queue to keep or a Together session is joined, in which case
+     * the caller should start a queue of its own instead.
+     */
+    fun playNowKeepingQueue(item: MediaItem): Boolean {
+        if (togetherSessionState.value is moe.rukamori.archivetune.together.TogetherSessionState.Joined) return false
+        if (player.mediaItemCount == 0 || player.currentMediaItemIndex == C.INDEX_UNSET) return false
+        val allowedItems =
+            listOf(item)
+                .filterBlockedArtists(blockedArtistIds)
+                .filterVideo(hideMusicVideos)
+        // A blocked or hidden song is not played, exactly as when it is added with "Play next".
+        if (allowedItems.isEmpty()) return true
+        suppressAutoPlayback = false
+        cancelCrossfade(resetVolume = true, resetPauseAtEnd = true)
+        val insertionIndex = player.currentMediaItemIndex + 1
+        val playNextShuffleOrder =
+            if (player.shuffleModeEnabled) {
+                buildPlayNextShuffleOrder(
+                    currentIndex = player.currentMediaItemIndex,
+                    insertionIndex = insertionIndex,
+                    insertionCount = allowedItems.size,
+                )
+            } else {
+                null
+            }
+
+        player.addMediaItems(insertionIndex, allowedItems)
+        playNextShuffleOrder?.let(localPlayer::setShuffleOrder)
+        player.seekToDefaultPosition(insertionIndex)
+        player.prepare()
+        player.play()
+        return true
     }
 
     fun moveQueueItemToNext(mediaItemIndex: Int) {
@@ -8480,7 +8526,7 @@ class MusicService :
             // No retry can help, so skip the whole recovery chain; still honour the user's
             // "skip to next on error" choice instead of always skipping.
             Timber.tag("MusicService").i("Unavailable content, not retrying: %s", currentMediaId)
-            if (dataStore.get(AutoSkipNextOnErrorKey, false)) skipOnError() else stopOnError()
+            if (dataStore.get(AutoSkipNextOnErrorKey, true)) skipOnError() else stopOnError()
             return
         }
 
@@ -8509,7 +8555,7 @@ class MusicService :
                 player.stop()
                 if (preparePlaybackFromSnapshot(retrySnapshot)) return
             }
-            if (dataStore.get(AutoSkipNextOnErrorKey, false)) skipOnError() else stopOnError()
+            if (dataStore.get(AutoSkipNextOnErrorKey, true)) skipOnError() else stopOnError()
             return
         }
 
@@ -8587,7 +8633,7 @@ class MusicService :
             }
         }
 
-        if (dataStore.get(AutoSkipNextOnErrorKey, false)) {
+        if (dataStore.get(AutoSkipNextOnErrorKey, true)) {
             skipOnError()
         } else {
             stopOnError()

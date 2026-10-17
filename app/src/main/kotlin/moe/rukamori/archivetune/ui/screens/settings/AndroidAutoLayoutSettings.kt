@@ -405,10 +405,14 @@ internal fun <T> AutoBrowseReorderList(
     // When set, at most this many entries can be visible (not hidden) at once. Used by the media
     // player buttons screen because the media notification only surfaces a couple of custom actions.
     maxVisible: Int? = null,
+    // Hidden set used until the user changes it; must match what the consumer of [hiddenKey] assumes.
+    defaultHidden: Set<String> = emptySet(),
+    // Optional row above the reorder hint, e.g. the switch that turns the whole list on or off.
+    header: (@Composable () -> Unit)? = null,
 ) where T : Enum<T>, T : AutoBrowseEntry {
     val context = LocalContext.current
     val (orderStr, setOrderStr) = rememberPreference(orderKey, defaultValue = "")
-    val (hidden, setHidden) = rememberPreference(hiddenKey, defaultValue = emptySet())
+    val (hidden, setHidden) = rememberPreference(hiddenKey, defaultValue = defaultHidden)
     val byName = remember(defaults) { defaults.associateBy { it.entryName } }
     val persistedOrder =
         remember(orderStr, defaults) {
@@ -438,8 +442,9 @@ internal fun <T> AutoBrowseReorderList(
     val lazyListState = rememberLazyListState()
     val reorderableState =
         rememberReorderableLazyListState(lazyListState) { from, to ->
-            val fromIndex = from.index - 1
-            val toIndex = to.index - 1
+            // By key, so the rows above the entries (hint, optional header) never shift the indices.
+            val fromIndex = (from.key as? String)?.let(entries::indexOf) ?: -1
+            val toIndex = (to.key as? String)?.let(entries::indexOf) ?: -1
             if (fromIndex in entries.indices && toIndex in entries.indices) {
                 entries.add(toIndex, entries.removeAt(fromIndex))
                 setOrderStr(entries.joinToString(","))
@@ -452,6 +457,9 @@ internal fun <T> AutoBrowseReorderList(
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
+        if (header != null) {
+            item(key = "__header__") { header() }
+        }
         item(key = "__hint__") {
             ReorderHint()
         }

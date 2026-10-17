@@ -36,6 +36,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -101,7 +102,10 @@ import moe.rukamori.archivetune.constants.LibraryMixSectionOrderKey
 import moe.rukamori.archivetune.constants.LibraryShortcut
 import moe.rukamori.archivetune.constants.LibraryShortcutHiddenKey
 import moe.rukamori.archivetune.constants.LibraryShortcutOrderKey
+import moe.rukamori.archivetune.constants.LikedMorePlaylistBrowseIdKey
 import moe.rukamori.archivetune.constants.LikedMoreSongsKey
+import moe.rukamori.archivetune.constants.isLikedMoreAccountPlaylist
+import moe.rukamori.archivetune.constants.isLikedMoreSongsOffered
 import moe.rukamori.archivetune.constants.ShowSpotifyPlaylistsKey
 import moe.rukamori.archivetune.constants.SongSortType
 import moe.rukamori.archivetune.constants.toLibraryMixSectionOrder
@@ -121,6 +125,7 @@ import moe.rukamori.archivetune.ui.component.LocalMenuState
 import moe.rukamori.archivetune.ui.component.PlaylistGridItem
 import moe.rukamori.archivetune.ui.component.SongGridItem
 import moe.rukamori.archivetune.ui.menu.SongMenu
+import moe.rukamori.archivetune.ui.screens.SongListShelf
 import moe.rukamori.archivetune.ui.screens.HomeSectionHeader
 import moe.rukamori.archivetune.utils.rememberPreference
 import moe.rukamori.archivetune.viewmodels.CachePlaylistViewModel
@@ -262,9 +267,11 @@ fun LibraryMixScreen(
                 // The shortcuts section has no switch of its own: it is hidden by hiding its cards.
                 .filter { section -> section == LibraryMixSection.SHORTCUTS || section.name !in hiddenSections }
         }
+    val likedMoreSongsOffered = isLikedMoreSongsOffered(likedMoreSongsEnabled, likedMoreSongsCount)
+    val (likedMorePlaylistBrowseId) = rememberPreference(LikedMorePlaylistBrowseIdKey, "")
     val visibleShortcuts =
-        remember(shortcutOrderPreference, hiddenShortcuts, likedMoreSongsEnabled) {
-            visibleLibraryShortcuts(shortcutOrderPreference, hiddenShortcuts, likedMoreSongsEnabled)
+        remember(shortcutOrderPreference, hiddenShortcuts, likedMoreSongsOffered) {
+            visibleLibraryShortcuts(shortcutOrderPreference, hiddenShortcuts, likedMoreSongsOffered)
         }
 
     val filteredPlaylistIds by database
@@ -273,12 +280,16 @@ fun LibraryMixScreen(
         ).collectAsState(initial = emptyList())
 
     val visiblePlaylists =
-        remember(playlists, selectedTagIds, filteredPlaylistIds) {
+        remember(playlists, selectedTagIds, filteredPlaylistIds, likedMoreSongsOffered, likedMorePlaylistBrowseId) {
             playlists.filter { playlist ->
                 val name = playlist.playlist.name
                 val matchesName = !name.contains("episode", ignoreCase = true)
                 val matchesTags = selectedTagIds.isEmpty() || playlist.id in filteredPlaylistIds
-                matchesName && matchesTags
+                // The account copy of "Liked more songs" goes with the Library item it mirrors.
+                val offered =
+                    likedMoreSongsOffered ||
+                        !isLikedMoreAccountPlaylist(playlist.playlist.browseId, likedMorePlaylistBrowseId)
+                matchesName && matchesTags && offered
             }
         }
     val visibleSpotifyPlaylists =
@@ -462,38 +473,21 @@ fun LibraryMixScreen(
                                         title = stringResource(R.string.recently_played),
                                         onClick = { navController.navigate("auto_playlist/recent") },
                                     )
-                                    LazyRow(
-                                        contentPadding = PaddingValues(horizontal = 4.dp),
-                                        modifier = Modifier.fillMaxWidth(),
-                                    ) {
-                                        items(
-                                            items = recentSongs,
-                                            key = { it.id },
-                                        ) { song ->
-                                            SongGridItem(
-                                                song = song,
-                                                isActive = song.id == mediaMetadata?.id,
-                                                isPlaying = isPlaying,
-                                                modifier =
-                                                    Modifier
-                                                        .combinedClickable(
-                                                            onClick = {
-                                                                playerConnection.playQueue(ListQueue(items = listOf(song.toMediaItem())))
-                                                            },
-                                                            onLongClick = {
-                                                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                                                menuState.show {
-                                                                    SongMenu(
-                                                                        originalSong = song,
-                                                                        navController = navController,
-                                                                        onDismiss = menuState::dismiss,
-                                                                    )
-                                                                }
-                                                            },
-                                                        ),
-                                            )
-                                        }
-                                    }
+                                    // Songs-only section: the same compact multi-row song list as
+                                    // Home's "Forgotten favorites".
+                                    SongListShelf(
+                                        songs = recentSongs,
+                                        mediaMetadata = mediaMetadata,
+                                        isPlaying = isPlaying,
+                                        lazyGridState = rememberLazyGridState(),
+                                        navController = navController,
+                                        playerConnection = playerConnection,
+                                        menuState = menuState,
+                                        haptic = haptic,
+                                        onSongClick = { song, _ ->
+                                            playerConnection.playQueue(ListQueue(items = listOf(song.toMediaItem())))
+                                        },
+                                    )
                                 }
                             }
                         }
@@ -585,38 +579,20 @@ fun LibraryMixScreen(
                                         onClick = { onTabSelected(LibraryFilter.SONGS) },
                                         actionText = stringResource(R.string.see_all),
                                     )
-                                    LazyRow(
-                                        contentPadding = PaddingValues(horizontal = 4.dp),
-                                        modifier = Modifier.fillMaxWidth(),
-                                    ) {
-                                        items(
-                                            items = librarySongs.take(10),
-                                            key = { it.id },
-                                        ) { song ->
-                                            SongGridItem(
-                                                song = song,
-                                                isActive = song.id == mediaMetadata?.id,
-                                                isPlaying = isPlaying,
-                                                modifier =
-                                                    Modifier
-                                                        .combinedClickable(
-                                                            onClick = {
-                                                                playerConnection.playQueue(ListQueue(items = listOf(song.toMediaItem())))
-                                                            },
-                                                            onLongClick = {
-                                                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                                                menuState.show {
-                                                                    SongMenu(
-                                                                        originalSong = song,
-                                                                        navController = navController,
-                                                                        onDismiss = menuState::dismiss,
-                                                                    )
-                                                                }
-                                                            },
-                                                        ),
-                                            )
-                                        }
-                                    }
+                                    // Songs-only section: same layout as "Recently played" above.
+                                    SongListShelf(
+                                        songs = librarySongs.take(20),
+                                        mediaMetadata = mediaMetadata,
+                                        isPlaying = isPlaying,
+                                        lazyGridState = rememberLazyGridState(),
+                                        navController = navController,
+                                        playerConnection = playerConnection,
+                                        menuState = menuState,
+                                        haptic = haptic,
+                                        onSongClick = { song, _ ->
+                                            playerConnection.playQueue(ListQueue(items = listOf(song.toMediaItem())))
+                                        },
+                                    )
                                 }
                             }
                         }

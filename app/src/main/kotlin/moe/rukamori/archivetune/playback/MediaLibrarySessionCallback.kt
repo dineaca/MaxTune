@@ -98,7 +98,10 @@ import moe.rukamori.archivetune.ui.screens.settings.autoTopLevelTitleRes
 import moe.rukamori.archivetune.constants.HideExplicitKey
 import moe.rukamori.archivetune.constants.HideVideoKey
 import moe.rukamori.archivetune.constants.HomeSectionKeys
+import moe.rukamori.archivetune.constants.LikedMorePlaylistBrowseIdKey
 import moe.rukamori.archivetune.constants.LikedMoreSongsKey
+import moe.rukamori.archivetune.constants.isLikedMoreAccountPlaylist
+import moe.rukamori.archivetune.constants.isLikedMoreSongsOffered
 import moe.rukamori.archivetune.constants.PermanentShuffleKey
 import moe.rukamori.archivetune.constants.MediaSessionConstants
 import moe.rukamori.archivetune.constants.MyTopFilter
@@ -1031,7 +1034,13 @@ class MediaLibrarySessionCallback
                         MusicService.PLAYLIST -> {
                             val likedSongCount = database.likedSongsCount().first()
                             val downloadedSongCount = downloadUtil.downloads.value.size
-                            val likedMoreEnabled = context.dataStore.get(LikedMoreSongsKey, false)
+                            val likedMoreSongCount = database.likedMoreSongsCount().first()
+                            val likedMoreOffered =
+                                isLikedMoreSongsOffered(
+                                    settingEnabled = context.dataStore.get(LikedMoreSongsKey, false),
+                                    songCount = likedMoreSongCount,
+                                )
+                            val likedMoreAccountPlaylistId = context.dataStore.get(LikedMorePlaylistBrowseIdKey, "")
                             buildList {
                                 add(
                                     queueMediaItem(
@@ -1047,8 +1056,7 @@ class MediaLibrarySessionCallback
                                         browsable = false,
                                     ),
                                 )
-                                if (likedMoreEnabled) {
-                                    val likedMoreSongCount = database.likedMoreSongsCount().first()
+                                if (likedMoreOffered) {
                                     add(
                                         queueMediaItem(
                                             "${MusicService.PLAYLIST}/${PlaylistEntity.LIKED_MORE_PLAYLIST_ID}",
@@ -1079,7 +1087,14 @@ class MediaLibrarySessionCallback
                                     ),
                                 )
                             } +
-                                database.playlists(PlaylistSortType.CUSTOM, descending = false).first().map { playlist ->
+                                database
+                                    .playlists(PlaylistSortType.CUSTOM, descending = false)
+                                    .first()
+                                    .filter { playlist ->
+                                        // The account copy of "Liked more songs" goes with the item above.
+                                        likedMoreOffered ||
+                                            !isLikedMoreAccountPlaylist(playlist.playlist.browseId, likedMoreAccountPlaylistId)
+                                    }.map { playlist ->
                                     queueMediaItem(
                                         "${MusicService.PLAYLIST}/${playlist.id}",
                                         playlist.playlist.name,

@@ -155,7 +155,7 @@ fun PlayerSettings(navController: NavController) {
     val (audioQuality, onAudioQualityChange) =
         rememberEnumPreference(
             AudioQualityKey,
-            defaultValue = AudioQuality.AUTO,
+            defaultValue = AudioQuality.HIGH,
         )
     val (persistentQueue, onPersistentQueueChange) =
         rememberPreference(
@@ -186,7 +186,7 @@ fun PlayerSettings(navController: NavController) {
     val (autoSkipNextOnError, onAutoSkipNextOnErrorChange) =
         rememberPreference(
             AutoSkipNextOnErrorKey,
-            defaultValue = false,
+            defaultValue = true,
         )
     // Same default as the song rows that read it (Items.kt, LocalPlaylistScreen), so the switch
     // matches what swiping actually does before the user has touched it.
@@ -414,18 +414,6 @@ fun PlayerSettings(navController: NavController) {
                 }
             }
 
-            PreferenceGroup(title = stringResource(R.string.settings_group_background_playback)) {
-                item {
-                    SwitchPreference(
-                        title = { Text(stringResource(R.string.wakelock)) },
-                        description = stringResource(R.string.wakelock_desc),
-                        icon = { Icon(painterResource(R.drawable.bolt), null) },
-                        checked = wakelockEnabled,
-                        onCheckedChange = onWakelockChange,
-                    )
-                }
-            }
-
             PreferenceGroup(title = stringResource(R.string.sponsor_block_group)) {
                 sponsorBlockPreferences(
                     state = sponsorBlockSettingsState,
@@ -437,6 +425,18 @@ fun PlayerSettings(navController: NavController) {
                     onApiUrlEditorOpen = onSponsorBlockApiUrlEditorOpen,
                     onRetry = onSponsorBlockRetry,
                 )
+            }
+
+            PreferenceGroup(title = stringResource(R.string.settings_group_background_playback)) {
+                item {
+                    SwitchPreference(
+                        title = { Text(stringResource(R.string.wakelock)) },
+                        description = stringResource(R.string.wakelock_desc),
+                        icon = { Icon(painterResource(R.drawable.bolt), null) },
+                        checked = wakelockEnabled,
+                        onCheckedChange = onWakelockChange,
+                    )
+                }
             }
         }
     }

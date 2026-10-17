@@ -7,12 +7,16 @@
 
 package moe.rukamori.archivetune.ui.screens.settings
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -20,6 +24,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import android.net.Uri
+import moe.rukamori.archivetune.LocalDatabase
 import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.constants.*
@@ -87,7 +92,7 @@ fun ContentCustomizationSettings(
             item(key = "home_top_bar") {
                 ReorderRow(
                     key = "content_home_top_bar", title = stringResource(R.string.customize_content_home_top_bar),
-                    iconRes = R.drawable.more_horiz, thumbnailUrl = null, hidden = false,
+                    iconRes = R.drawable.top_bar, thumbnailUrl = null, hidden = false,
                     configurable = true,
                     onConfigure = { navController.navigate("settings/content_customization/home_top_bar") },
                     onRowClick = { navController.navigate("settings/content_customization/home_top_bar") },
@@ -323,8 +328,9 @@ private fun LibraryShortcut.reorderKey(): String = LibraryShortcutKeyPrefix + na
 /**
  * Editor for the sections of the Library tab's "Library" page (Library tab > Library).
  *
- * "Most played" is pinned first and the shortcut cards second; the cards reorder only among
- * themselves, and the sections after them only among themselves. Every entry can be switched off.
+ * Every section reorders among the others, the shortcut cards as one unnamed group moved by the
+ * handle above them; the cards themselves reorder only within that group. Every entry can be
+ * switched off.
  * What is set here is what [moe.rukamori.archivetune.ui.screens.library.LibraryMixScreen] renders.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -361,14 +367,12 @@ fun ContentCustomizationLibrarySectionsSettings(
                 }
             }
 
-            // Sections move only among the reorderable ones, never above the pinned two.
+            // Sections, the shortcut group included, move among the sections. The group's cards are
+            // rows of their own, so a dragged section passes over them without moving them apart.
             fromKey.startsWith(LibrarySectionKeyPrefix) && toKey.startsWith(LibrarySectionKeyPrefix) -> {
                 val fromIndex = sections.indexOfFirst { it.reorderKey() == fromKey }
                 val toIndex = sections.indexOfFirst { it.reorderKey() == toKey }
-                if (fromIndex >= 0 && toIndex >= 0 &&
-                    sections[fromIndex] !in FixedLibraryMixSections &&
-                    sections[toIndex] !in FixedLibraryMixSections
-                ) {
+                if (fromIndex >= 0 && toIndex >= 0) {
                     sections = sections.toMutableList().apply { add(toIndex, removeAt(fromIndex)) }
                     pendingSections = true
                 }
@@ -393,12 +397,14 @@ fun ContentCustomizationLibrarySectionsSettings(
         }
     }
 
-    // "Liked more songs" is offered only while its setting is on, as its card on the Library page.
+    // "Liked more songs" is offered under the same rule as its card on the Library page.
+    val database = LocalDatabase.current
+    val likedMoreSongsCount by remember(database) { database.likedMoreSongsCount() }.collectAsState(initial = 0)
+    val likedMoreSongsOffered = isLikedMoreSongsOffered(likedMoreSongsEnabled, likedMoreSongsCount)
     val visibleShortcuts =
-        remember(shortcuts, likedMoreSongsEnabled) {
-            shortcuts.filter { it != LibraryShortcut.LIKED_MORE || likedMoreSongsEnabled }
+        remember(shortcuts, likedMoreSongsOffered) {
+            shortcuts.filter { it != LibraryShortcut.LIKED_MORE || likedMoreSongsOffered }
         }
-    val reorderableSections = remember(sections) { sections.filterNot { it in FixedLibraryMixSections } }
     val myTopTitle = stringResource(R.string.my_top)
 
     Scaffold(
@@ -408,81 +414,92 @@ fun ContentCustomizationLibrarySectionsSettings(
         contentWindowInsets = LocalPlayerAwareWindowInsets.current,
     ) { padding ->
         LazyColumn(Modifier.fillMaxSize().padding(padding), state = listState, contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            // No explanatory hint: the "Shortcuts" and "Sections" headers and the pinned Most played
-            // row show the ordering rules.
-
-            // 1. Most played: pinned first, so it has a switch but no drag handle.
-            item(key = LibraryMixSection.MOST_PLAYED.reorderKey()) {
-                val section = LibraryMixSection.MOST_PLAYED
-                ReorderRow(
-                    key = section.reorderKey(),
-                    title = stringResource(libraryMixSectionTitleRes(section)),
-                    iconRes = libraryMixSectionIconRes(section),
-                    thumbnailUrl = null,
-                    hidden = section.name in hiddenSections,
-                    configurable = false,
-                    onConfigure = {},
-                    onVisibilityChange = { visible ->
-                        setHiddenSections(if (visible) hiddenSections - section.name else hiddenSections + section.name)
-                    },
-                    dragModifier = Modifier,
-                    showDragHandle = false,
-                )
-            }
-
-            // 2. Shortcut cards: pinned second as a group, reorderable only among themselves.
-            item(key = "__shortcuts_caption__") {
-                Text(
-                    text = stringResource(libraryMixSectionTitleRes(LibraryMixSection.SHORTCUTS)),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.padding(start = 4.dp, top = 8.dp, bottom = 2.dp),
-                )
-            }
-            items(visibleShortcuts, key = { it.reorderKey() }) { shortcut ->
-                ReorderableItem(reorderState, key = shortcut.reorderKey()) {
-                    Box(Modifier.padding(start = 16.dp)) {
-                        ReorderRow(
-                            key = shortcut.reorderKey(),
-                            title =
-                                if (shortcut == LibraryShortcut.MY_TOP) {
-                                    "$myTopTitle $topSize"
-                                } else {
-                                    stringResource(libraryShortcutTitleRes(shortcut))
+            // No explanatory hint: the drag handles show what can move.
+            for (section in sections) {
+                if (section == LibraryMixSection.SHORTCUTS) {
+                    // The shortcut cards as one unnamed group: its handle row moves the whole group
+                    // among the sections; the indented cards below it reorder only among themselves.
+                    item(key = section.reorderKey()) {
+                        ReorderableItem(reorderState, key = section.reorderKey()) {
+                            ShortcutGroupHandleRow(dragModifier = Modifier.draggableHandle())
+                        }
+                    }
+                    items(visibleShortcuts, key = { it.reorderKey() }) { shortcut ->
+                        ReorderableItem(reorderState, key = shortcut.reorderKey()) {
+                            Box(Modifier.padding(start = 16.dp)) {
+                                ReorderRow(
+                                    key = shortcut.reorderKey(),
+                                    title =
+                                        if (shortcut == LibraryShortcut.MY_TOP) {
+                                            "$myTopTitle $topSize"
+                                        } else {
+                                            stringResource(libraryShortcutTitleRes(shortcut))
+                                        },
+                                    iconRes = libraryShortcutIconRes(shortcut),
+                                    thumbnailUrl = null,
+                                    hidden = shortcut.name in hiddenShortcuts,
+                                    configurable = false,
+                                    onConfigure = {},
+                                    onVisibilityChange = { visible ->
+                                        setHiddenShortcuts(if (visible) hiddenShortcuts - shortcut.name else hiddenShortcuts + shortcut.name)
+                                    },
+                                    dragModifier = Modifier.draggableHandle(),
+                                )
+                            }
+                        }
+                    }
+                } else {
+                    item(key = section.reorderKey()) {
+                        ReorderableItem(reorderState, key = section.reorderKey()) {
+                            ReorderRow(
+                                key = section.reorderKey(),
+                                title = stringResource(libraryMixSectionTitleRes(section)),
+                                iconRes = libraryMixSectionIconRes(section),
+                                thumbnailUrl = null,
+                                hidden = section.name in hiddenSections,
+                                configurable = false,
+                                onConfigure = {},
+                                onVisibilityChange = { visible ->
+                                    setHiddenSections(if (visible) hiddenSections - section.name else hiddenSections + section.name)
                                 },
-                            iconRes = libraryShortcutIconRes(shortcut),
-                            thumbnailUrl = null,
-                            hidden = shortcut.name in hiddenShortcuts,
-                            configurable = false,
-                            onConfigure = {},
-                            onVisibilityChange = { visible ->
-                                setHiddenShortcuts(if (visible) hiddenShortcuts - shortcut.name else hiddenShortcuts + shortcut.name)
-                            },
-                            dragModifier = Modifier.draggableHandle(),
-                        )
+                                dragModifier = Modifier.draggableHandle(),
+                            )
+                        }
                     }
                 }
             }
-
-            // 3. The remaining sections, reorderable among themselves.
-            item(key = "__sections_spacer__") { Spacer(Modifier.height(8.dp)) }
-            items(reorderableSections, key = { it.reorderKey() }) { section ->
-                ReorderableItem(reorderState, key = section.reorderKey()) {
-                    ReorderRow(
-                        key = section.reorderKey(),
-                        title = stringResource(libraryMixSectionTitleRes(section)),
-                        iconRes = libraryMixSectionIconRes(section),
-                        thumbnailUrl = null,
-                        hidden = section.name in hiddenSections,
-                        configurable = false,
-                        onConfigure = {},
-                        onVisibilityChange = { visible ->
-                            setHiddenSections(if (visible) hiddenSections - section.name else hiddenSections + section.name)
-                        },
-                        dragModifier = Modifier.draggableHandle(),
-                    )
-                }
-            }
         }
+    }
+}
+
+/**
+ * Unnamed head of the shortcut card group in the Library sections editor: the group's icon and the
+ * handle that drags the whole group among the sections.
+ */
+@Composable
+private fun ShortcutGroupHandleRow(dragModifier: Modifier) {
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(12.dp))
+                .background(MaterialTheme.colorScheme.surfaceContainer)
+                .heightIn(min = 48.dp)
+                .padding(horizontal = 12.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(
+            painter = painterResource(libraryMixSectionIconRes(LibraryMixSection.SHORTCUTS)),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(24.dp),
+        )
+        Spacer(Modifier.weight(1f))
+        Icon(
+            painter = painterResource(R.drawable.drag_handle),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = dragModifier.size(24.dp),
+        )
     }
 }

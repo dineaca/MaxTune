@@ -778,6 +778,32 @@ interface DatabaseDao {
         toTimeStamp: Long? = LocalDateTime.now().toInstant(ZoneOffset.UTC).toEpochMilli(),
     ): Flow<List<Album>>
 
+    /**
+     * Album ids of the songs played since [fromTimeStamp], most listened first, taken from each
+     * song's own album id. Unlike [mostPlayedAlbums] this does not need the album's track list
+     * (song_album_map), which is only stored once the album itself has been opened or saved.
+     */
+    @Query(
+        """
+    SELECT song.albumId
+    FROM event
+             JOIN song ON event.songId = song.id
+    WHERE event.timestamp > :fromTimeStamp
+      AND song.albumId IS NOT NULL
+      AND song.albumId != ''
+    GROUP BY song.albumId
+    ORDER BY SUM(event.playTime) DESC
+    LIMIT :limit
+    """,
+    )
+    fun mostPlayedSongAlbumIds(
+        fromTimeStamp: Long,
+        limit: Int,
+    ): Flow<List<String>>
+
+    @Query("SELECT COUNT(*) FROM song_album_map WHERE albumId = :albumId")
+    suspend fun albumSongMapCount(albumId: String): Int
+
     @Transaction
     @SuppressWarnings(RoomWarnings.QUERY_MISMATCH)
     @Query(

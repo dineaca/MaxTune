@@ -20,8 +20,10 @@ import androidx.media3.exoplayer.offline.Download
 import com.google.common.collect.ImmutableList
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -60,6 +62,10 @@ import moe.rukamori.archivetune.constants.ArtistSortTypeKey
 import moe.rukamori.archivetune.constants.HideExplicitKey
 import moe.rukamori.archivetune.constants.HideVideoKey
 import moe.rukamori.archivetune.constants.LibraryFilter
+import moe.rukamori.archivetune.constants.LikedMorePlaylistBrowseIdKey
+import moe.rukamori.archivetune.constants.LikedMoreSongsKey
+import moe.rukamori.archivetune.constants.isLikedMoreAccountPlaylist
+import moe.rukamori.archivetune.constants.isLikedMoreSongsOffered
 import moe.rukamori.archivetune.constants.PlaylistSortDescendingKey
 import moe.rukamori.archivetune.constants.PlaylistSortType
 import moe.rukamori.archivetune.constants.PlaylistSortTypeKey
@@ -97,9 +103,9 @@ import java.time.Duration
 import java.time.LocalDateTime
 import java.util.Locale
 import javax.inject.Inject
-import kotlin.coroutines.cancellation.CancellationException
 
 private const val MOST_PLAYED_ALBUM_WINDOW_MILLIS = 14L * 24L * 60L * 60L * 1000L
+private const val MOST_PLAYED_ALBUM_HYDRATION_LIMIT = 3
 
 @HiltViewModel
 class LibrarySongsViewModel
@@ -421,7 +427,8 @@ class LibraryPlaylistsViewModel
                 }.distinctUntilChanged()
                 .flatMapLatest { (sortType, descending) ->
                     database.playlists(sortType, descending)
-                }.stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
+                }.withoutHiddenLikedMoreAccountPlaylist(context, database)
+                .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
 
         private val _isRefreshing = MutableStateFlow(false)
         val isRefreshing = _isRefreshing.asStateFlow()
@@ -611,7 +618,25 @@ class LibraryMixViewModel
                     emit(MostPlayedAlbumUiState.Error(context.getString(R.string.error_unknown)))
                 }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), MostPlayedAlbumUiState.Loading)
 
+        /** Albums whose track list was already fetched by this view model, so each is fetched once. */
+        private val hydratedMostPlayedAlbumIds = mutableSetOf<String>()
+
         init {
+            // The "Most played" spotlight ranks albums through their stored track list
+            // (song_album_map), which exists only for albums that were opened or saved. Songs played
+            // from search, radios or playlists carry just their album id, so the spotlight stayed
+            // empty for most listening. Fetch and store the track list of the most played albums.
+            viewModelScope.launch(Dispatchers.IO) {
+                database
+                    .mostPlayedSongAlbumIds(
+                        fromTimeStamp = System.currentTimeMillis() - MOST_PLAYED_ALBUM_WINDOW_MILLIS,
+                        limit = MOST_PLAYED_ALBUM_HYDRATION_LIMIT,
+                    ).distinctUntilChanged()
+                    .collect { albumIds ->
+                        albumIds.forEach { albumId -> hydrateMostPlayedAlbum(albumId) }
+                    }
+            }
+
             viewModelScope.launch {
                 combine(observedTopMixes, isTopMixAiAvailable) { mixes, isAiAvailable ->
                     mixes != null && mixes.isEmpty() && isAiAvailable
@@ -622,6 +647,27 @@ class LibraryMixViewModel
                             refreshTopMixesInternal(isInitialGeneration = true)
                         }
                     }
+            }
+        }
+
+        private suspend fun hydrateMostPlayedAlbum(albumId: String) {
+            if (!hydratedMostPlayedAlbumIds.add(albumId)) return
+            try {
+                if (database.albumSongMapCount(albumId) > 0) return
+                YouTube
+                    .album(albumId)
+                    .onSuccess { albumPage ->
+                        val existing = database.getAlbumEntitiesByIds(listOf(albumId)).firstOrNull()
+                        database.transaction {
+                            if (existing != null) update(existing, albumPage) else insert(albumPage)
+                        }
+                    }.onFailure { throwable ->
+                        timber.log.Timber.w(throwable, "Could not fetch most played album %s", albumId)
+                    }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                reportException(e)
             }
         }
 
@@ -924,4 +970,26 @@ class LibraryViewModel
     constructor() : ViewModel() {
         private val curScreen = mutableStateOf(LibraryFilter.LIBRARY)
         val filter: MutableState<LibraryFilter> = curScreen
+    }
+
+/**
+ * Drops the account's online copy of "Liked more songs" while that Library item is not offered
+ * ([isLikedMoreSongsOffered]): the two are listed, or hidden, together.
+ */
+private fun Flow<List<Playlist>>.withoutHiddenLikedMoreAccountPlaylist(
+    context: Context,
+    database: MusicDatabase,
+): Flow<List<Playlist>> =
+    combine(
+        this,
+        context.dataStore.data
+            .map { (it[LikedMoreSongsKey] == true) to it[LikedMorePlaylistBrowseIdKey] }
+            .distinctUntilChanged(),
+        database.likedMoreSongsCount().distinctUntilChanged(),
+    ) { playlists, (likedMoreEnabled, likedMoreBrowseId), likedMoreCount ->
+        if (isLikedMoreSongsOffered(likedMoreEnabled, likedMoreCount)) {
+            playlists
+        } else {
+            playlists.filterNot { isLikedMoreAccountPlaylist(it.playlist.browseId, likedMoreBrowseId) }
+        }
     }

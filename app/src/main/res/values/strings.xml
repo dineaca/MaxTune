@@ -61,11 +61,11 @@
     <string name="downloaded_desc">Downloaded</string>
     <string name="instant_playback">Instant playback</string>
     <string name="on_device">On device</string>
-    <string name="recently_played">Recently Played</string>
+    <string name="recently_played">Recently played</string>
     <string name="top_mixes">Top mixes for you</string>
     <string name="home_library_items">Library items</string>
-    <string name="customize_content_home_top_bar">Home top bar</string>
-    <string name="customize_content_home_overflow_fab">Floating \"…\" button</string>
+    <string name="customize_content_home_top_bar">Top bar</string>
+    <string name="customize_content_home_overflow_fab">Floating button</string>
 
     <string name="download_all_songs">Download all songs</string>
     <string name="download_all_songs_confirm">Download all songs in this item and its sub-items?</string>
@@ -600,7 +600,7 @@
     <string name="audio_quality_auto_desc">High quality on Wi-Fi.\nStandard quality on mobile data.</string>
     <string name="audio_quality_data_saver_desc">Up to 70 kbps</string>
     <string name="audio_quality_standard_desc">Up to 160 kbps</string>
-    <string name="audio_quality_premium_desc">Standard account: up to 160 kbps.\nPremium account: up to 255 kbps.</string>
+    <string name="audio_quality_premium_desc">Standard account: up to 160 kbps.\nPremium account: highest available, 270 kbps and more.</string>
     <string name="low_data_mode_title">Low Data Mode</string>
     <string name="low_data_mode_description">Reduces mobile data usage by using low-quality streams and disabling playback cache and canvas on metered networks</string>
     <string name="preload_next_song_title">Preload Mode</string>
@@ -891,7 +891,7 @@
     <string name="logout_confirm_yes">Log out</string>
     <string name="logout_confirm_no">Cancel</string>
     <string name="experiment_settings">Developer Settings</string>
-    <string name="show_discord_debug_ui">Show Debug UI</string>
+    <string name="show_discord_debug_ui">Show debug UI</string>
     <string name="enable_discord_debug_lines">Enable debug settings lines</string>
     <string name="presence_manager_running">Presence manager: running</string>
     <string name="presence_manager_stopped">Presence manager: stopped</string>
@@ -899,8 +899,8 @@
     <string name="no_logs">No Logs</string>
     <string name="show_nerd_stats">Show nerd stats</string>
     <string name="description_show_nerd_stats">Display real-time playback statistics (codec, bitrate, buffer)</string>
-    <string name="display_codec_on_player">Display Codec on Player</string>
-    <string name="description_display_codec_on_player">Show current audio codec information on the player and the bitrate of already played, cached or downloaded songs in every song list</string>
+    <string name="display_codec_on_player">Display audio details on player</string>
+    <string name="description_display_codec_on_player">Show the chosen audio details of the current song on the player. Tap to choose and order the details</string>
     <string name="nerd_stats">Nerd Stats</string>
     <string name="track_label">Track</string>
     <string name="no_track_playing">No track playing</string>
@@ -1227,6 +1227,12 @@
     <string name="gatekeeper_connection_blocked">Connection blocked by ArchiveTune Remote. This app could not be verified as an official ArchiveTune build. Install an official build from https://github.com/rukamori/ArchiveTune or https://t.me/ArchiveTuneGC.</string>
     <string name="android_auto_show_play_all">Show \"Play\" entry</string>
     <string name="android_auto_show_play_all_desc">Show a \"Play\" button at the top of browse nodes that contain a mix of sub-folders and songs</string>
-    <string name="show_bitrate_in_lists">Show bitrate in song lists</string>
-    <string name="description_show_bitrate_in_lists">Show the stored bitrate on its own line below the artist and duration in song lists (requires Display codec on player)</string>
+    <string name="show_bitrate_in_lists">Show audio details in song lists</string>
+    <string name="description_show_bitrate_in_lists">Show the chosen audio details of already played, cached or downloaded songs on their own line below the artist and duration in song lists. Tap to choose and order the details</string>
+    <string name="audio_detail_codec">Codec</string>
+    <string name="audio_detail_bitrate">Bitrate</string>
+    <string name="audio_detail_sample_rate">Sample rate</string>
+    <string name="audio_detail_file_size">File size</string>
+    <string name="audio_detail_container">Container</string>
+    <string name="audio_detail_loudness">Loudness</string>
 </resources>

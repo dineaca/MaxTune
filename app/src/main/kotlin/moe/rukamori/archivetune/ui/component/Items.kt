@@ -114,8 +114,13 @@ import moe.rukamori.archivetune.constants.GridThumbnailCornerRadius
 import moe.rukamori.archivetune.constants.GridThumbnailHeight
 import moe.rukamori.archivetune.constants.ListItemHeight
 import moe.rukamori.archivetune.constants.ListThumbnailSize
+import moe.rukamori.archivetune.constants.AudioDetail
+import moe.rukamori.archivetune.constants.DefaultHiddenListAudioDetails
+import moe.rukamori.archivetune.constants.ListAudioDetailsHiddenKey
+import moe.rukamori.archivetune.constants.ListAudioDetailsOrderKey
 import moe.rukamori.archivetune.constants.ShowBitrateInListsKey
-import moe.rukamori.archivetune.constants.ShowCodecOnPlayerKey
+import moe.rukamori.archivetune.constants.audioDetailsText
+import moe.rukamori.archivetune.constants.effectiveAudioDetails
 import moe.rukamori.archivetune.constants.SwipeToSongKey
 import moe.rukamori.archivetune.constants.ThumbnailCornerRadius
 import moe.rukamori.archivetune.db.entities.Album
@@ -123,7 +128,6 @@ import moe.rukamori.archivetune.db.entities.Artist
 import moe.rukamori.archivetune.db.entities.FormatEntity
 import moe.rukamori.archivetune.db.entities.Playlist
 import moe.rukamori.archivetune.db.entities.Song
-import moe.rukamori.archivetune.db.entities.formattedBitrate
 import moe.rukamori.archivetune.extensions.toMediaItem
 import moe.rukamori.archivetune.innertube.YouTube
 import moe.rukamori.archivetune.innertube.models.AlbumItem
@@ -392,26 +396,34 @@ private fun SongSourceIcon(isLocal: Boolean) {
 }
 
 /**
- * Bitrate label for a song whose format is already stored (it was played, cached or downloaded),
- * or null when the "display codec" option or the "show bitrate in song lists" option is off, or
- * no bitrate is known yet. Song lists render it on its own line below the artist and duration.
+ * Audio details line for a song whose format is already stored (it was played, cached or
+ * downloaded): the details chosen for song lists, in their chosen order. Null when "Show audio
+ * details in song lists" is off, or none of the chosen details is known yet. Song lists render it
+ * on its own line below the artist and duration.
  */
 @Composable
 fun storedBitrateText(format: FormatEntity?): String? {
-    val showCodec by rememberPreference(ShowCodecOnPlayerKey, defaultValue = false)
-    val showInLists by rememberPreference(ShowBitrateInListsKey, defaultValue = true)
-    return if (showCodec && showInLists) format?.formattedBitrate() else null
+    val details = rememberListAudioDetails() ?: return null
+    return format?.audioDetailsText(details)
 }
 
 /** Same as [storedBitrateText] but looks the stored format up by song id. */
 @Composable
 fun storedBitrateText(songId: String): String? {
-    val showCodec by rememberPreference(ShowCodecOnPlayerKey, defaultValue = false)
-    val showInLists by rememberPreference(ShowBitrateInListsKey, defaultValue = true)
-    if (!showCodec || !showInLists) return null
+    val details = rememberListAudioDetails() ?: return null
     val database = LocalDatabase.current
     val format by remember(songId) { database.format(songId) }.collectAsState(initial = null)
-    return format?.formattedBitrate()
+    return format?.audioDetailsText(details)
+}
+
+/** The details shown in song lists, or null while "Show audio details in song lists" is off. */
+@Composable
+private fun rememberListAudioDetails(): List<AudioDetail>? {
+    val showInLists by rememberPreference(ShowBitrateInListsKey, defaultValue = false)
+    val orderStr by rememberPreference(ListAudioDetailsOrderKey, defaultValue = "")
+    val hidden by rememberPreference(ListAudioDetailsHiddenKey, defaultValue = DefaultHiddenListAudioDetails)
+    if (!showInLists) return null
+    return remember(orderStr, hidden) { effectiveAudioDetails(orderStr, hidden) }
 }
 
 @Composable

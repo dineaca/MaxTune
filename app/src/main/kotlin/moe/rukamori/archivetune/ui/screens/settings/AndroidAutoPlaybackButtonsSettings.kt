@@ -28,6 +28,7 @@ import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.constants.AutoPlaybackButton
 import moe.rukamori.archivetune.constants.AutoPlaybackButtonsHiddenKey
 import moe.rukamori.archivetune.constants.AutoPlaybackButtonsOrderKey
+import moe.rukamori.archivetune.constants.DefaultHiddenPlaybackButtons
 import moe.rukamori.archivetune.constants.MaxMediaPlaybackButtons
 import moe.rukamori.archivetune.constants.PlayerPlaybackButtonsHiddenKey
 import moe.rukamori.archivetune.constants.PlayerPlaybackButtonsOrderKey
@@ -70,6 +71,7 @@ fun AndroidAutoPlaybackButtonsSettings(navController: NavController) {
             titleResFor = ::autoPlaybackButtonTitleRes,
             iconResFor = ::autoPlaybackButtonIconRes,
             deserializeOrder = ::deserializePlaybackButtonsOrder,
+            defaultHidden = DefaultHiddenPlaybackButtons,
         )
     }
 }
@@ -114,6 +116,7 @@ fun MediaPlaybackButtonsSettings(navController: NavController) {
             iconResFor = ::autoPlaybackButtonIconRes,
             deserializeOrder = ::deserializePlaybackButtonsOrder,
             maxVisible = MaxMediaPlaybackButtons,
+            defaultHidden = DefaultHiddenPlaybackButtons,
         )
     }
 }

@@ -46,6 +46,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -111,7 +112,7 @@ fun DebugSettings(navController: NavController) {
     val (showBitrateInLists, onShowBitrateInListsChange) =
         rememberPreference(
             key = booleanPreferencesKey("show_bitrate_in_lists"),
-            defaultValue = true,
+            defaultValue = false,
         )
 
     val leakCanaryPreference =
@@ -182,24 +183,25 @@ fun DebugSettings(navController: NavController) {
                     )
                 }
 
+                // Each opens its own screen: the on/off switch, then which audio details are shown
+                // and in what order. The two are independent of each other.
                 item {
-                    SwitchPreference(
-                        title = { Text(stringResource(R.string.display_codec_on_player)) },
-                        description = stringResource(R.string.description_display_codec_on_player),
-                        icon = { Icon(painterResource(R.drawable.graphic_eq), null) },
+                    AudioDetailsEntry(
+                        titleRes = R.string.display_codec_on_player,
+                        descriptionRes = R.string.description_display_codec_on_player,
                         checked = showCodecOnPlayer,
                         onCheckedChange = onShowCodecOnPlayerChange,
+                        onClick = { navController.navigate("settings/misc/player_audio_details") },
                     )
                 }
 
                 item {
-                    SwitchPreference(
-                        title = { Text(stringResource(R.string.show_bitrate_in_lists)) },
-                        description = stringResource(R.string.description_show_bitrate_in_lists),
-                        icon = { Icon(painterResource(R.drawable.graphic_eq), null) },
+                    AudioDetailsEntry(
+                        titleRes = R.string.show_bitrate_in_lists,
+                        descriptionRes = R.string.description_show_bitrate_in_lists,
                         checked = showBitrateInLists,
                         onCheckedChange = onShowBitrateInListsChange,
-                        isEnabled = showCodecOnPlayer,
+                        onClick = { navController.navigate("settings/misc/list_audio_details") },
                     )
                 }
 
@@ -270,6 +272,36 @@ fun DebugSettings(navController: NavController) {
             Spacer(modifier = Modifier.height(SettingsDimensions.ScreenBottomPadding))
         }
     }
+}
+
+/**
+ * Row of an audio details option: tapping it opens the screen choosing and ordering the details,
+ * the switch turns the option on or off in place.
+ */
+@Composable
+private fun AudioDetailsEntry(
+    titleRes: Int,
+    descriptionRes: Int,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    onClick: () -> Unit,
+) {
+    PreferenceEntry(
+        title = { Text(stringResource(titleRes)) },
+        description = stringResource(descriptionRes),
+        icon = { Icon(painterResource(R.drawable.graphic_eq), null) },
+        trailingContent = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    painter = painterResource(R.drawable.navigate_next),
+                    contentDescription = null,
+                )
+                Spacer(modifier = Modifier.size(8.dp))
+                Switch(checked = checked, onCheckedChange = onCheckedChange)
+            }
+        },
+        onClick = onClick,
+    )
 }
 
 @Composable
