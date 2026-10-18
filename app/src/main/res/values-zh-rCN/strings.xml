@@ -404,9 +404,9 @@
     <string name="audio_quality_standard">标准</string>
     <string name="audio_quality_premium">高</string>
     <string name="audio_quality_auto_desc">使用 Wi-Fi 时为高音质。\n使用移动数据时为标准音质。</string>
-    <string name="audio_quality_data_saver_desc">最高 70 kbps</string>
-    <string name="audio_quality_standard_desc">最高 160 kbps</string>
-    <string name="audio_quality_premium_desc">标准账号：最高 160 kbps。\nPremium 账号：可用的最高音质，270 kbps 及以上。</string>
+    <string name="audio_quality_data_saver_desc">最高约 70 kbps。</string>
+    <string name="audio_quality_standard_desc">最高约 160 kbps。</string>
+    <string name="audio_quality_premium_desc">标准账号：最高约 160 kbps。\nPremium 账号：最高约 256 kbps。</string>
     <string name="mime_type">MIME类型</string>
     <string name="lyrics_animation_style">动态歌词样式</string>
     <string name="enable_betterlyrics">启用BetterLyrics</string>

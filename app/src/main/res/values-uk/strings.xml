@@ -367,9 +367,9 @@
     <string name="audio_quality_standard">Звичайна</string>
     <string name="audio_quality_premium">Висока</string>
     <string name="audio_quality_auto_desc">Висока якість у Wi-Fi.\nЗвичайна якість у мобільній мережі.</string>
-    <string name="audio_quality_data_saver_desc">До 70 kbps</string>
-    <string name="audio_quality_standard_desc">До 160 kbps</string>
-    <string name="audio_quality_premium_desc">Звичайний акаунт: до 160 kbps.\nPremium-акаунт: найвища доступна, 270 kbps і більше.</string>
+    <string name="audio_quality_data_saver_desc">До ~70 kbps.</string>
+    <string name="audio_quality_standard_desc">До ~160 kbps.</string>
+    <string name="audio_quality_premium_desc">Звичайний акаунт: до ~160 kbps.\nPremium-акаунт: до ~256 kbps.</string>
     <string name="queue">Черга</string>
     <string name="persistent_queue">Постійна черга</string>
     <string name="persistent_queue_desc">Відновлювати останню чергу при запуску програми</string>

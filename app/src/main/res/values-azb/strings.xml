@@ -50,9 +50,9 @@
     <string name="audio_quality_standard">نورمال</string>
     <string name="audio_quality_premium">یوکسک</string>
     <string name="audio_quality_auto_desc">Wi-Fi ایله یوکسک کئیفیت.\nموبایل دیتا ایله نورمال کئیفیت.</string>
-    <string name="audio_quality_data_saver_desc">70 kbps-ه قدر</string>
-    <string name="audio_quality_standard_desc">160 kbps-ه قدر</string>
-    <string name="audio_quality_premium_desc">آدی حساب: 160 kbps-ه قدر.\nPremium حساب: مؤوجود ان یوکسک، 270 kbps و داها چوخ.</string>
+    <string name="audio_quality_data_saver_desc">~70 kbps-ه قدر.</string>
+    <string name="audio_quality_standard_desc">~160 kbps-ه قدر.</string>
+    <string name="audio_quality_premium_desc">آدی حساب: ~160 kbps-ه قدر.\nPremium حساب: ~256 kbps-ه قدر.</string>
     <string name="romanization_description">رومانیزاسیا لاتین اولمایان یازیلارداکی (مثلا یاپون، کوره، چین یا هیند) آهنگ سؤزلرینی لاتین الیفباسینا چئویریر؛ بئله‌لیکله اصل یازینی بیلمدن آهنگی فونتیک اولاراق اوخویوب اونونلا بیرلیکده اوخویا بیلرسینیز. آشاغیدا بیر یازینی آچاراق اصل حرفلرین یئرینه اونون لاتین اوخونوشونو گؤستره بیلرسینیز.</string>
     <string name="error_log_archive_folder">خطا گونلوگو یئری</string>
     <string name="error_log_archive_folder_unselected">بیر قوللوق سئچین</string>

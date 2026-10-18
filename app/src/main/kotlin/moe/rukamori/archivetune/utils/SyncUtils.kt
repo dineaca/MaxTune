@@ -903,7 +903,7 @@ class SyncUtils
                             localSongs
                                 .asSequence()
                                 .filter { page.isComplete }
-                                .filter { !authoritative || !it.song.isLocal }
+                                .filterNot { it.song.isLocal }
                                 .filterNot { it.id in remoteIds }
                                 .filterNot { it.id in pendingLikes }
                                 .map { it.song.copy(inLibrary = null) }
@@ -979,7 +979,7 @@ class SyncUtils
                             localAlbums
                                 .asSequence()
                                 .filter { page.isComplete }
-                                .filter { !authoritative || !it.album.isLocal }
+                                .filterNot { it.album.isLocal }
                                 .filterNot { it.id in remoteIds }
                                 .map { it.album.localToggleLike() }
                                 .toList()
@@ -1055,7 +1055,7 @@ class SyncUtils
                             localArtists
                                 .asSequence()
                                 .filter { page.isComplete }
-                                .filter { !authoritative || !it.artist.isLocal }
+                                .filterNot { it.artist.isLocal }
                                 .filterNot { it.id in remoteIds }
                                 .map { it.artist.copy(bookmarkedAt = null, lastUpdateTime = now) }
                                 .toList()

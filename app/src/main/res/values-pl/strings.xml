@@ -161,9 +161,9 @@
     <string name="audio_quality_standard">Normalna</string>
     <string name="audio_quality_premium">Wysoka</string>
     <string name="audio_quality_auto_desc">Wysoka jakość przez Wi-Fi.\nStandardowa jakość w sieci komórkowej.</string>
-    <string name="audio_quality_data_saver_desc">Do 70 kbps</string>
-    <string name="audio_quality_standard_desc">Do 160 kbps</string>
-    <string name="audio_quality_premium_desc">Konto standardowe: do 160 kbps.\nKonto Premium: najwyższa dostępna, 270 kbps i więcej.</string>
+    <string name="audio_quality_data_saver_desc">Do ~70 kbps.</string>
+    <string name="audio_quality_standard_desc">Do ~160 kbps.</string>
+    <string name="audio_quality_premium_desc">Konto standardowe: do ~160 kbps.\nKonto Premium: do ~256 kbps.</string>
     <string name="romanization_description">Romanizacja zapisuje teksty piosenek w pismach nielacińskich (np. japońskim, koreańskim, chińskim lub hindi) alfabetem łacińskim, dzięki czemu możesz czytać i śpiewać je fonetycznie bez znajomości oryginalnego pisma. Włącz poniżej wybrane pismo, aby zamiast oryginalnych znaków wyświetlać jego zromanizowany zapis.</string>
     <string name="error_log_archive_folder">Lokalizacja dzienników błędów</string>
     <string name="error_log_archive_folder_unselected">Wybierz folder</string>

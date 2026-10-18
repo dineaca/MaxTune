@@ -574,9 +574,9 @@
     <string name="audio_quality_standard">عادية</string>
     <string name="audio_quality_premium">عالية</string>
     <string name="audio_quality_auto_desc">جودة عالية على Wi-Fi.\nجودة عادية على بيانات الموبايل.</string>
-    <string name="audio_quality_data_saver_desc">لحد 70 kbps</string>
-    <string name="audio_quality_standard_desc">لحد 160 kbps</string>
-    <string name="audio_quality_premium_desc">حساب عادي: لحد 160 kbps.\nحساب Premium: أعلى جودة متاحة، 270 kbps وأكتر.</string>
+    <string name="audio_quality_data_saver_desc">لحد ~70 kbps.</string>
+    <string name="audio_quality_standard_desc">لحد ~160 kbps.</string>
+    <string name="audio_quality_premium_desc">حساب عادي: لحد ~160 kbps.\nحساب Premium: لحد ~256 kbps.</string>
     <string name="low_data_mode_title">وضع توفير البيانات</string>
     <string name="low_data_mode_description">بيقلل استهلاك باقة الموبايل عن طريق تشغيل الصوت بجودة منخفضة وتوقيف كاش التشغيل والخلفيات المتحركة</string>
     <string name="queue">طابور التشغيل</string>

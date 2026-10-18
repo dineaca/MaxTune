@@ -283,9 +283,9 @@
     <string name="audio_quality_standard">Normal</string>
     <string name="audio_quality_premium">Hoch</string>
     <string name="audio_quality_auto_desc">Hohe Qualität im WLAN.\nStandardqualität bei mobilen Daten.</string>
-    <string name="audio_quality_data_saver_desc">Bis zu 70 kbps</string>
-    <string name="audio_quality_standard_desc">Bis zu 160 kbps</string>
-    <string name="audio_quality_premium_desc">Standardkonto: bis zu 160 kbps.\nPremium-Konto: höchste verfügbare Qualität, 270 kbps und mehr.</string>
+    <string name="audio_quality_data_saver_desc">Bis zu ~70 kbps.</string>
+    <string name="audio_quality_standard_desc">Bis zu ~160 kbps.</string>
+    <string name="audio_quality_premium_desc">Standardkonto: bis zu ~160 kbps.\nPremium-Konto: bis zu ~256 kbps.</string>
     <string name="queue">Warteschlange</string>
     <string name="persistent_queue">Persistente Warteschlange</string>
     <string name="persistent_queue_desc">Letzte Warteschlange wiederherstellen, wenn die App gestartet wird</string>

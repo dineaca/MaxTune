@@ -118,9 +118,9 @@
     <string name="audio_quality_standard">Običajna</string>
     <string name="audio_quality_premium">Visoka</string>
     <string name="audio_quality_auto_desc">Visoka kakovost prek Wi-Fi.\nStandardna kakovost prek mobilnih podatkov.</string>
-    <string name="audio_quality_data_saver_desc">Do 70 kbps</string>
-    <string name="audio_quality_standard_desc">Do 160 kbps</string>
-    <string name="audio_quality_premium_desc">Standardni račun: do 160 kbps.\nRačun Premium: najvišja razpoložljiva, 270 kbps in več.</string>
+    <string name="audio_quality_data_saver_desc">Do ~70 kbps.</string>
+    <string name="audio_quality_standard_desc">Do ~160 kbps.</string>
+    <string name="audio_quality_premium_desc">Standardni račun: do ~160 kbps.\nRačun Premium: do ~256 kbps.</string>
     <string name="romanization_description">Romanizacija zapiše besedila skladb v nelatiničnih pisavah (na primer v japonščini, korejščini, kitajščini ali hindijščini) v latinici, da jih lahko berete in pojete po izgovorjavi, ne da bi poznali izvirno pisavo. Spodaj vklopite pisavo, da se namesto izvirnih znakov prikaže romanizirano branje.</string>
     <string name="error_log_archive_folder">Mesto dnevnika napak</string>
     <string name="error_log_archive_folder_unselected">Izberite mapo</string>

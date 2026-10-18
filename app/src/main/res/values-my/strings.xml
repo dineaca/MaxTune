@@ -47,9 +47,9 @@
     <string name="audio_quality_standard">ပုံမှန်</string>
     <string name="audio_quality_premium">မြင့်</string>
     <string name="audio_quality_auto_desc">Wi-Fi တွင် အရည်အသွေးမြင့်။\nမိုဘိုင်းဒေတာတွင် ပုံမှန်အရည်အသွေး။</string>
-    <string name="audio_quality_data_saver_desc">70 kbps အထိ</string>
-    <string name="audio_quality_standard_desc">160 kbps အထိ</string>
-    <string name="audio_quality_premium_desc">ပုံမှန်အကောင့်: 160 kbps အထိ။\nPremium အကောင့်: ရနိုင်သမျှ အမြင့်ဆုံး၊ 270 kbps နှင့် အထက်။</string>
+    <string name="audio_quality_data_saver_desc">~70 kbps အထိ။</string>
+    <string name="audio_quality_standard_desc">~160 kbps အထိ။</string>
+    <string name="audio_quality_premium_desc">ပုံမှန်အကောင့်: ~160 kbps အထိ။\nPremium အကောင့်: ~256 kbps အထိ။</string>
     <string name="romanization_description">Romanization သည် လက်တင်မဟုတ်သော စာလုံးများဖြင့် ရေးထားသည့် သီချင်းစာသားများ (ဥပမာ ဂျပန်၊ ကိုရီးယား၊ တရုတ် သို့မဟုတ် ဟိန္ဒီ) ကို လက်တင်အက္ခရာသို့ ပြောင်းရေးပေးသဖြင့် မူရင်းစာလုံးများကို မသိဘဲ အသံထွက်အတိုင်း ဖတ်ရှု၍ လိုက်ဆိုနိုင်ပါသည်။ မူရင်းစာလုံးများအစား လက်တင်ဖတ်ပုံကို ပြရန် အောက်ရှိ စာလုံးအမျိုးအစားကို ဖွင့်ပါ။</string>
     <string name="error_log_archive_folder">အမှားမှတ်တမ်း သိမ်းရာနေရာ</string>
     <string name="error_log_archive_folder_unselected">ဖိုလ်ဒါတစ်ခု ရွေးပါ</string>

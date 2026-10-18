@@ -62,9 +62,9 @@
     <string name="audio_quality_standard">عادية</string>
     <string name="audio_quality_premium">عالية</string>
     <string name="audio_quality_auto_desc">جودة عالية على Wi-Fi.\nجودة عادية على بيانات الجوال.</string>
-    <string name="audio_quality_data_saver_desc">لحد 70 kbps</string>
-    <string name="audio_quality_standard_desc">لحد 160 kbps</string>
-    <string name="audio_quality_premium_desc">الحساب العادي: لحد 160 kbps.\nحساب Premium: أعلى جودة متوفرة، 270 kbps وأكتر.</string>
+    <string name="audio_quality_data_saver_desc">لحد ~70 kbps.</string>
+    <string name="audio_quality_standard_desc">لحد ~160 kbps.</string>
+    <string name="audio_quality_premium_desc">الحساب العادي: لحد ~160 kbps.\nحساب Premium: لحد ~256 kbps.</string>
     <string name="romanization_description">الكتابة بالأحرف اللاتينية بتحوّل كلمات الأغاني من الأبجديات غير اللاتينية (متل اليابانية والكورية والصينية والهندية) لحروف لاتينية، فتقدر تقراها وتغنّيها بالنطق من دون ما تعرف الأبجدية الأصلية. فعّل أبجدية من تحت لتشوف قراءتها اللاتينية بدل الحروف الأصلية.</string>
     <string name="error_log_archive_folder">مكان سجل الأخطاء</string>
     <string name="error_log_archive_folder_unselected">اختار مجلد</string>

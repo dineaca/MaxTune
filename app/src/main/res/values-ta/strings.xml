@@ -59,9 +59,9 @@
     <string name="audio_quality_standard">இயல்பு</string>
     <string name="audio_quality_premium">அதிகம்</string>
     <string name="audio_quality_auto_desc">Wi-Fi-இல் உயர் தரம்.\nமொபைல் டேட்டாவில் இயல்பான தரம்.</string>
-    <string name="audio_quality_data_saver_desc">70 kbps வரை</string>
-    <string name="audio_quality_standard_desc">160 kbps வரை</string>
-    <string name="audio_quality_premium_desc">சாதாரணக் கணக்கு: 160 kbps வரை.\nPremium கணக்கு: கிடைக்கும் அதிகபட்சம், 270 kbps மற்றும் அதற்கு மேல்.</string>
+    <string name="audio_quality_data_saver_desc">~70 kbps வரை.</string>
+    <string name="audio_quality_standard_desc">~160 kbps வரை.</string>
+    <string name="audio_quality_premium_desc">சாதாரணக் கணக்கு: ~160 kbps வரை.\nPremium கணக்கு: ~256 kbps வரை.</string>
     <string name="romanization_description">ரோமனைசேஷன் என்பது லத்தீன் அல்லாத எழுத்துகளில் (ஜப்பானியம், கொரியம், சீனம் அல்லது இந்தி போன்றவை) உள்ள பாடல் வரிகளை லத்தீன் எழுத்துகளில் மாற்றி எழுதுகிறது. இதனால் மூல எழுத்து தெரியாமலேயே ஒலிப்பைப் படித்துப் பாடலாம். மூல எழுத்துகளுக்குப் பதிலாக ரோமனைஸ் செய்த வடிவத்தைக் காட்ட, கீழே உள்ள எழுத்துமுறையை இயக்கவும்.</string>
     <string name="error_log_archive_folder">பிழைப் பதிவு இடம்</string>
     <string name="error_log_archive_folder_unselected">கோப்புறையைத் தேர்ந்தெடுக்கவும்</string>

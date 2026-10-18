@@ -539,9 +539,9 @@
     <string name="audio_quality_standard">Normal</string>
     <string name="audio_quality_premium">Alta</string>
     <string name="audio_quality_auto_desc">Alta qualidade no Wi-Fi.\nQualidade padrão em dados móveis.</string>
-    <string name="audio_quality_data_saver_desc">Até 70 kbps</string>
-    <string name="audio_quality_standard_desc">Até 160 kbps</string>
-    <string name="audio_quality_premium_desc">Conta padrão: até 160 kbps.\nConta Premium: a maior qualidade disponível, 270 kbps ou mais.</string>
+    <string name="audio_quality_data_saver_desc">Até ~70 kbps.</string>
+    <string name="audio_quality_standard_desc">Até ~160 kbps.</string>
+    <string name="audio_quality_premium_desc">Conta padrão: até ~160 kbps.\nConta Premium: até ~256 kbps.</string>
     <string name="low_data_mode_title">Modo de baixo consumo de dados</string>
     <string name="low_data_mode_description">Reduz o uso de dados móveis usando streams de baixa qualidade e desativando o cache de reprodução e o canvas em redes limitadas</string>
     <string name="queue">Fila</string>

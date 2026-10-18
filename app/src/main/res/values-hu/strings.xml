@@ -121,9 +121,9 @@
     <string name="audio_quality_standard">Normál</string>
     <string name="audio_quality_premium">Magas</string>
     <string name="audio_quality_auto_desc">Magas minőség Wi-Fi-n.\nNormál minőség mobiladaton.</string>
-    <string name="audio_quality_data_saver_desc">Legfeljebb 70 kbps</string>
-    <string name="audio_quality_standard_desc">Legfeljebb 160 kbps</string>
-    <string name="audio_quality_premium_desc">Alap fiók: legfeljebb 160 kbps.\nPremium fiók: a legmagasabb elérhető, 270 kbps vagy több.</string>
+    <string name="audio_quality_data_saver_desc">Legfeljebb ~70 kbps.</string>
+    <string name="audio_quality_standard_desc">Legfeljebb ~160 kbps.</string>
+    <string name="audio_quality_premium_desc">Alap fiók: legfeljebb ~160 kbps.\nPremium fiók: legfeljebb ~256 kbps.</string>
     <string name="romanization_description">A romanizálás a nem latin írásrendszerű dalszövegeket (például japán, koreai, kínai vagy hindi) latin betűs átiratra írja át, így az eredeti írás ismerete nélkül is fonetikusan olvashatod és énekelheted a szöveget. Kapcsolj be lent egy írásrendszert, hogy az eredeti karakterek helyett az átírt változat jelenjen meg.</string>
     <string name="error_log_archive_folder">Hibanapló helye</string>
     <string name="error_log_archive_folder_unselected">Válassz egy mappát</string>

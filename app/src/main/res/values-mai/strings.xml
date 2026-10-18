@@ -50,9 +50,9 @@
     <string name="audio_quality_standard">सामान्य</string>
     <string name="audio_quality_premium">उच्च</string>
     <string name="audio_quality_auto_desc">Wi-Fiपर उच्च गुणवत्ता।\nमोबाइल डेटापर मानक गुणवत्ता।</string>
-    <string name="audio_quality_data_saver_desc">70 kbps धरि</string>
-    <string name="audio_quality_standard_desc">160 kbps धरि</string>
-    <string name="audio_quality_premium_desc">मानक खाता: 160 kbps धरि।\nप्रीमियम खाता: उपलब्ध सर्वोच्च, 270 kbps आ ओहिसँ बेसी।</string>
+    <string name="audio_quality_data_saver_desc">~70 kbps धरि।</string>
+    <string name="audio_quality_standard_desc">~160 kbps धरि।</string>
+    <string name="audio_quality_premium_desc">मानक खाता: ~160 kbps धरि।\nप्रीमियम खाता: ~256 kbps धरि।</string>
     <string name="romanization_description">रोमनीकरण गैर-लैटिन लिपिक (जेना जापानी, कोरियाई, चीनी वा हिन्दी) गीतक बोलकेँ लैटिन वर्णमालामे बदलि दैत अछि, जाहिसँ अहाँ मूल लिपि जनने बिना ध्वन्यात्मक रूपसँ पढ़ि आ गाबि सकी। नीचाँ कोनो लिपि चालू करू आ मूल अक्षरक बदलामे ओकर रोमनीकृत रूप देखू।</string>
     <string name="error_log_archive_folder">त्रुटि लॉगक स्थान</string>
     <string name="error_log_archive_folder_unselected">फोल्डर चुनू</string>

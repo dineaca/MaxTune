@@ -45,6 +45,7 @@ import moe.rukamori.archivetune.ui.screens.playlist.AutoPlaylistScreen
 import moe.rukamori.archivetune.ui.screens.playlist.CachePlaylistScreen
 import moe.rukamori.archivetune.ui.screens.playlist.LocalPlaylistScreen
 import moe.rukamori.archivetune.ui.screens.playlist.OnlinePlaylistScreen
+import moe.rukamori.archivetune.ui.screens.playlist.SpotifyLikedSongsScreen
 import moe.rukamori.archivetune.ui.screens.playlist.SpotifyPlaylistScreen
 import moe.rukamori.archivetune.ui.screens.playlist.TopMixPlaylistScreen
 import moe.rukamori.archivetune.ui.screens.playlist.TopPlaylistScreen
@@ -382,6 +383,9 @@ fun NavGraphBuilder.navigationBuilder(
             ),
     ) {
         SpotifyPlaylistScreen(navController, scrollBehavior)
+    }
+    composable(route = "spotify_liked_songs") {
+        SpotifyLikedSongsScreen(navController, scrollBehavior)
     }
     composable(
         route = "auto_playlist/{playlist}?tab={tab}",

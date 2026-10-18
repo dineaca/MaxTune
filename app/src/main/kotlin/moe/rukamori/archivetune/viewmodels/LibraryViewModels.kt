@@ -97,6 +97,7 @@ import moe.rukamori.archivetune.playback.DownloadUtil
 import moe.rukamori.archivetune.utils.SyncUtils
 import moe.rukamori.archivetune.utils.dataStore
 import moe.rukamori.archivetune.utils.get
+import moe.rukamori.archivetune.utils.isLocalMediaId
 import moe.rukamori.archivetune.utils.reportException
 import java.text.Collator
 import java.time.Duration
@@ -416,6 +417,7 @@ class LibraryPlaylistsViewModel
         @ApplicationContext context: Context,
         private val database: MusicDatabase,
         private val syncUtils: SyncUtils,
+        private val downloadUtil: DownloadUtil,
     ) : ViewModel() {
         val allPlaylists =
             context.dataStore.data
@@ -429,6 +431,30 @@ class LibraryPlaylistsViewModel
                     database.playlists(sortType, descending)
                 }.withoutHiddenLikedMoreAccountPlaylist(context, database)
                 .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
+
+        val downloadedPlaylistIds =
+            combine(
+                database.allPlaylistSongMapsForDownloads(),
+                downloadUtil.downloads,
+            ) { playlistSongMaps, downloads ->
+                playlistSongMaps
+                    .groupBy { it.playlistId }
+                    .mapNotNull { (playlistId, songMaps) ->
+                        val songIds =
+                            songMaps
+                                .asSequence()
+                                .map { it.songId }
+                                .filterNot { it.isLocalMediaId() }
+                                .distinct()
+                                .toList()
+                        playlistId.takeIf {
+                            songIds.isNotEmpty() &&
+                                songIds.all { songId ->
+                                    downloads[songId]?.state == Download.STATE_COMPLETED
+                                }
+                        }
+                    }.toSet()
+            }.stateIn(viewModelScope, SharingStarted.Lazily, emptySet())
 
         private val _isRefreshing = MutableStateFlow(false)
         val isRefreshing = _isRefreshing.asStateFlow()

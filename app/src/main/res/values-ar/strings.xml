@@ -335,9 +335,9 @@
     <string name="audio_quality_standard">عادية</string>
     <string name="audio_quality_premium">عالية</string>
     <string name="audio_quality_auto_desc">جودة عالية عبر Wi-Fi.\nجودة قياسية عبر بيانات الجوال.</string>
-    <string name="audio_quality_data_saver_desc">حتى 70 kbps</string>
-    <string name="audio_quality_standard_desc">حتى 160 kbps</string>
-    <string name="audio_quality_premium_desc">الحساب العادي: حتى 160 kbps.\nحساب Premium: أعلى جودة متاحة، 270 kbps وأكثر.</string>
+    <string name="audio_quality_data_saver_desc">حتى ~70 kbps.</string>
+    <string name="audio_quality_standard_desc">حتى ~160 kbps.</string>
+    <string name="audio_quality_premium_desc">الحساب العادي: حتى ~160 kbps.\nحساب Premium: حتى ~256 kbps.</string>
     <string name="queue">قائمة الانتظار</string>
     <string name="persistent_queue">قائمة انتظار دائمة</string>
     <string name="persistent_queue_desc">استعادة آخر قائمة انتظار تلقائيًا عند تشغيل التطبيق</string>

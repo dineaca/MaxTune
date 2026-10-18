@@ -376,9 +376,9 @@
     <string name="audio_quality_standard">Normal</string>
     <string name="audio_quality_premium">Dhuwur</string>
     <string name="audio_quality_auto_desc">Kualitas dhuwur nalika nganggo Wi-Fi.\nKualitas standar nalika nganggo data seluler.</string>
-    <string name="audio_quality_data_saver_desc">Nganti 70 kbps</string>
-    <string name="audio_quality_standard_desc">Nganti 160 kbps</string>
-    <string name="audio_quality_premium_desc">Akun standar: nganti 160 kbps.\nAkun Premium: paling dhuwur sing kasedhiya, 270 kbps lan luwih.</string>
+    <string name="audio_quality_data_saver_desc">Nganti ~70 kbps.</string>
+    <string name="audio_quality_standard_desc">Nganti ~160 kbps.</string>
+    <string name="audio_quality_premium_desc">Akun standar: nganti ~160 kbps.\nAkun Premium: nganti ~256 kbps.</string>
     <string name="low_data_mode_title">Mode Hemat Data</string>
     <string name="low_data_mode_description">Mengurangi penggunaan data seluler dengan menggunakan streaming berkualitas rendah serta menonaktifkan cache pemutaran dan kanvas pada jaringan terukur</string>
     <string name="queue">Antrean</string>

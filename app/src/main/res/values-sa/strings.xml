@@ -54,9 +54,9 @@
     <string name="audio_quality_standard">सामान्या</string>
     <string name="audio_quality_premium">उच्चा</string>
     <string name="audio_quality_auto_desc">Wi-Fi मध्ये उच्चगुणवत्ता।\nमोबाइल्-डेटा मध्ये मानकगुणवत्ता।</string>
-    <string name="audio_quality_data_saver_desc">70 kbps पर्यन्तम्</string>
-    <string name="audio_quality_standard_desc">160 kbps पर्यन्तम्</string>
-    <string name="audio_quality_premium_desc">मानकखाते: 160 kbps पर्यन्तम्।\nप्रीमियम्खाते: उपलब्धेषु सर्वोच्चम्, 270 kbps अधिकं च।</string>
+    <string name="audio_quality_data_saver_desc">~70 kbps पर्यन्तम्।</string>
+    <string name="audio_quality_standard_desc">~160 kbps पर्यन्तम्।</string>
+    <string name="audio_quality_premium_desc">मानकखाते: ~160 kbps पर्यन्तम्।\nप्रीमियम्खाते: ~256 kbps पर्यन्तम्।</string>
     <string name="romanization_description">रोमनीकरणं गीतपङ्क्तीः अलातिनीलिपिभ्यः (यथा जापानी, कोरियाई, चीनी, हिन्दी) लातिनीवर्णमालायां परिवर्तयति, येन मूललिपिं विना उच्चारणानुसारं पठितुं गातुं च शक्यते। मूलाक्षराणां स्थाने तस्य रोमनीकृतपाठं दर्शयितुं अधः लिपिं सक्रियं करोतु।</string>
     <string name="error_log_archive_folder">त्रुटिलेखस्थानम्</string>
     <string name="error_log_archive_folder_unselected">सञ्चिकाकोशं चिनोतु</string>

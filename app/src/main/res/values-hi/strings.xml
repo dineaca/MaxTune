@@ -56,9 +56,9 @@
     <string name="audio_quality_standard">सामान्य</string>
     <string name="audio_quality_premium">उच्च</string>
     <string name="audio_quality_auto_desc">Wi-Fi पर उच्च गुणवत्ता।\nमोबाइल डेटा पर सामान्य गुणवत्ता।</string>
-    <string name="audio_quality_data_saver_desc">अधिकतम 70 kbps तक</string>
-    <string name="audio_quality_standard_desc">अधिकतम 160 kbps तक</string>
-    <string name="audio_quality_premium_desc">स्टैंडर्ड खाता: अधिकतम 160 kbps तक।\nप्रीमियम खाता: उपलब्ध सर्वोच्च, 270 kbps और उससे अधिक।</string>
+    <string name="audio_quality_data_saver_desc">अधिकतम ~70 kbps तक।</string>
+    <string name="audio_quality_standard_desc">अधिकतम ~160 kbps तक।</string>
+    <string name="audio_quality_premium_desc">स्टैंडर्ड खाता: अधिकतम ~160 kbps तक।\nप्रीमियम खाता: अधिकतम ~256 kbps तक।</string>
     <string name="romanization_description">रोमनीकरण गैर-लैटिन लिपियों (जैसे जापानी, कोरियाई, चीनी या हिंदी) के गीतों को लैटिन वर्णमाला में बदल देता है, ताकि आप मूल लिपि जाने बिना उन्हें उच्चारण के अनुसार पढ़ और गा सकें। मूल अक्षरों की जगह रोमन पाठ दिखाने के लिए नीचे किसी लिपि को चालू करें।</string>
     <string name="error_log_archive_folder">त्रुटि लॉग का स्थान</string>
     <string name="error_log_archive_folder_unselected">फ़ोल्डर चुनें</string>

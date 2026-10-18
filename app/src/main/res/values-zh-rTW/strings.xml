@@ -515,9 +515,9 @@
     <string name="audio_quality_standard">一般</string>
     <string name="audio_quality_premium">高</string>
     <string name="audio_quality_auto_desc">使用 Wi-Fi 時為高音質。\n使用行動數據時為標準音質。</string>
-    <string name="audio_quality_data_saver_desc">最高 70 kbps</string>
-    <string name="audio_quality_standard_desc">最高 160 kbps</string>
-    <string name="audio_quality_premium_desc">標準帳戶：最高 160 kbps。\nPremium 帳戶：提供最高音質，270 kbps 以上。</string>
+    <string name="audio_quality_data_saver_desc">最高約 70 kbps。</string>
+    <string name="audio_quality_standard_desc">最高約 160 kbps。</string>
+    <string name="audio_quality_premium_desc">標準帳戶：最高約 160 kbps。\nPremium 帳戶：最高約 256 kbps。</string>
     <string name="low_data_mode_title">計量數據模式</string>
     <string name="low_data_mode_description">在按流量計費的網路上，透過使用低畫質/低音質串流媒體並停用播放快取及 Canvas 渲染，來減少行動資料消耗</string>
     <string name="queue">佇列</string>

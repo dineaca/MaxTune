@@ -487,9 +487,9 @@
     <string name="audio_quality_standard">רגילה</string>
     <string name="audio_quality_premium">גבוהה</string>
     <string name="audio_quality_auto_desc">איכות גבוהה ב-Wi-Fi.\nאיכות רגילה בנתונים ניידים.</string>
-    <string name="audio_quality_data_saver_desc">עד 70 kbps</string>
-    <string name="audio_quality_standard_desc">עד 160 kbps</string>
-    <string name="audio_quality_premium_desc">חשבון רגיל: עד 160 kbps.\nחשבון Premium: האיכות הגבוהה ביותר הזמינה, 270 kbps ויותר.</string>
+    <string name="audio_quality_data_saver_desc">עד ~70 kbps.</string>
+    <string name="audio_quality_standard_desc">עד ~160 kbps.</string>
+    <string name="audio_quality_premium_desc">חשבון רגיל: עד ~160 kbps.\nחשבון Premium: עד ~256 kbps.</string>
     <string name="max_cache_size">גודל מטמון מקסימלי</string>
     <string name="longest_duration">משך הזמן הארוך</string>
     <string name="playlist_synced">פלייליסט סונכרן</string>

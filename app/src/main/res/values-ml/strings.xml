@@ -54,9 +54,9 @@
     <string name="audio_quality_standard">സാധാരണ</string>
     <string name="audio_quality_premium">ഉയർന്നത്</string>
     <string name="audio_quality_auto_desc">Wi-Fi-യിൽ ഉയർന്ന ഗുണനിലവാരം.\nമൊബൈൽ ഡാറ്റയിൽ സാധാരണ ഗുണനിലവാരം.</string>
-    <string name="audio_quality_data_saver_desc">പരമാവധി 70 kbps</string>
-    <string name="audio_quality_standard_desc">പരമാവധി 160 kbps</string>
-    <string name="audio_quality_premium_desc">സ്റ്റാൻഡേർഡ് അക്കൗണ്ട്: പരമാവധി 160 kbps.\nപ്രീമിയം അക്കൗണ്ട്: ലഭ്യമായതിൽ ഏറ്റവും ഉയർന്നത്, 270 kbps-ഉം അതിലധികവും.</string>
+    <string name="audio_quality_data_saver_desc">പരമാവധി ~70 kbps.</string>
+    <string name="audio_quality_standard_desc">പരമാവധി ~160 kbps.</string>
+    <string name="audio_quality_premium_desc">സ്റ്റാൻഡേർഡ് അക്കൗണ്ട്: പരമാവധി ~160 kbps.\nപ്രീമിയം അക്കൗണ്ട്: പരമാവധി ~256 kbps.</string>
     <string name="romanization_description">ജാപ്പനീസ്, കൊറിയൻ, ചൈനീസ്, ഹിന്ദി പോലുള്ള ലാറ്റിൻ ഇതര ലിപികളിലെ വരികളെ ലാറ്റിൻ അക്ഷരമാലയിലേക്ക് മാറ്റി എഴുതുന്നതാണ് റോമനൈസേഷൻ. അതുവഴി മൂല ലിപി അറിയാതെ തന്നെ ഉച്ചാരണം അനുസരിച്ച് വായിക്കാനും ഒപ്പം പാടാനും കഴിയും. മൂല അക്ഷരങ്ങൾക്ക് പകരം റോമനൈസ് ചെയ്ത വായന കാണിക്കാൻ താഴെ ഒരു ലിപി ഓൺ ചെയ്യുക.</string>
     <string name="error_log_archive_folder">പിശക് ലോഗ് സ്ഥാനം</string>
     <string name="error_log_archive_folder_unselected">ഒരു ഫോൾഡർ തിരഞ്ഞെടുക്കുക</string>

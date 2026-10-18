@@ -123,9 +123,9 @@
     <string name="audio_quality_standard">عادی</string>
     <string name="audio_quality_premium">بالا</string>
     <string name="audio_quality_auto_desc">کیفیت بالا روی Wi-Fi.\nکیفیت استاندارد روی داده تلفن همراه.</string>
-    <string name="audio_quality_data_saver_desc">تا 70 kbps</string>
-    <string name="audio_quality_standard_desc">تا 160 kbps</string>
-    <string name="audio_quality_premium_desc">حساب استاندارد: تا 160 kbps.\nحساب پریمیوم: بالاترین کیفیت موجود، 270 kbps و بیشتر.</string>
+    <string name="audio_quality_data_saver_desc">تا ~70 kbps.</string>
+    <string name="audio_quality_standard_desc">تا ~160 kbps.</string>
+    <string name="audio_quality_premium_desc">حساب استاندارد: تا ~160 kbps.\nحساب پریمیوم: تا ~256 kbps.</string>
     <string name="romanization_description">رومی‌سازی، متن ترانه‌هایی را که با خطوط غیرلاتین نوشته شده‌اند (مانند ژاپنی، کره‌ای، چینی یا هندی) به الفبای لاتین تبدیل می‌کند تا بتوانید بدون دانستن خط اصلی، ترانه را آوایی بخوانید و همخوانی کنید. در زیر یک خط را روشن کنید تا خوانش رومی‌شده آن به‌جای نویسه‌های اصلی نمایش داده شود.</string>
     <string name="error_log_archive_folder">محل ذخیره گزارش خطا</string>
     <string name="error_log_archive_folder_unselected">یک پوشه انتخاب کنید</string>

@@ -289,9 +289,9 @@
     <string name="audio_quality_standard">Normale</string>
     <string name="audio_quality_premium">Alta</string>
     <string name="audio_quality_auto_desc">Qualità alta con il Wi-Fi.\nQualità standard con i dati mobili.</string>
-    <string name="audio_quality_data_saver_desc">Fino a 70 kbps</string>
-    <string name="audio_quality_standard_desc">Fino a 160 kbps</string>
-    <string name="audio_quality_premium_desc">Account standard: fino a 160 kbps.\nAccount Premium: massima qualità disponibile, 270 kbps e oltre.</string>
+    <string name="audio_quality_data_saver_desc">Fino a ~70 kbps.</string>
+    <string name="audio_quality_standard_desc">Fino a ~160 kbps.</string>
+    <string name="audio_quality_premium_desc">Account standard: fino a ~160 kbps.\nAccount Premium: fino a ~256 kbps.</string>
     <string name="queue">Coda</string>
     <string name="persistent_queue">Coda persistente</string>
     <string name="persistent_queue_desc">Ripristina l\'ultima coda all\'avvio dell\'app</string>

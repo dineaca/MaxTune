@@ -371,9 +371,9 @@
     <string name="audio_quality_standard">보통</string>
     <string name="audio_quality_premium">높음</string>
     <string name="audio_quality_auto_desc">Wi-Fi에서는 고음질입니다.\n모바일 데이터에서는 표준 음질입니다.</string>
-    <string name="audio_quality_data_saver_desc">최대 70 kbps</string>
-    <string name="audio_quality_standard_desc">최대 160 kbps</string>
-    <string name="audio_quality_premium_desc">일반 계정: 최대 160 kbps.\nPremium 계정: 사용 가능한 최고 음질, 270 kbps 이상.</string>
+    <string name="audio_quality_data_saver_desc">최대 약 70 kbps.</string>
+    <string name="audio_quality_standard_desc">최대 약 160 kbps.</string>
+    <string name="audio_quality_premium_desc">일반 계정: 최대 약 160 kbps.\nPremium 계정: 최대 약 256 kbps.</string>
     <string name="queue">다음 트랙</string>
     <string name="persistent_queue">대기열 보존</string>
     <string name="persistent_queue_desc">앱을 다시 시작할 때 이전에 듣던 대기열 상태를 그대로 복원해 둡니다.</string>

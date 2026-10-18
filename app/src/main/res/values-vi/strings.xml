@@ -388,9 +388,9 @@
     <string name="audio_quality_standard">Bình thường</string>
     <string name="audio_quality_premium">Cao</string>
     <string name="audio_quality_auto_desc">Chất lượng cao khi dùng Wi-Fi.\nChất lượng tiêu chuẩn khi dùng dữ liệu di động.</string>
-    <string name="audio_quality_data_saver_desc">Tối đa 70 kbps</string>
-    <string name="audio_quality_standard_desc">Tối đa 160 kbps</string>
-    <string name="audio_quality_premium_desc">Tài khoản tiêu chuẩn: tối đa 160 kbps.\nTài khoản Premium: cao nhất hiện có, từ 270 kbps trở lên.</string>
+    <string name="audio_quality_data_saver_desc">Tối đa ~70 kbps.</string>
+    <string name="audio_quality_standard_desc">Tối đa ~160 kbps.</string>
+    <string name="audio_quality_premium_desc">Tài khoản tiêu chuẩn: tối đa ~160 kbps.\nTài khoản Premium: tối đa ~256 kbps.</string>
     <string name="queue">Queue</string>
     <string name="persistent_queue">Queue liên tục</string>
     <string name="persistent_queue_desc">Khôi phục queue cuối cùng khi ứng dụng khởi động</string>

@@ -244,9 +244,9 @@
     <string name="audio_quality_standard">Tavaline</string>
     <string name="audio_quality_premium">Kõrge</string>
     <string name="audio_quality_auto_desc">Wi-Fi-võrgus kõrge kvaliteet.\nMobiilsides tavaline kvaliteet.</string>
-    <string name="audio_quality_data_saver_desc">Kuni 70 kbps</string>
-    <string name="audio_quality_standard_desc">Kuni 160 kbps</string>
-    <string name="audio_quality_premium_desc">Tavakonto: kuni 160 kbps.\nPremium-konto: parim saadaolev, 270 kbps ja rohkem.</string>
+    <string name="audio_quality_data_saver_desc">Kuni ~70 kbps.</string>
+    <string name="audio_quality_standard_desc">Kuni ~160 kbps.</string>
+    <string name="audio_quality_premium_desc">Tavakonto: kuni ~160 kbps.\nPremium-konto: kuni ~256 kbps.</string>
     <string name="add_symbol">Lisa sümbol</string>
     <string name="enter_symbol">Sisesta sümbol</string>
     <string name="equalizer">Ekvalaiser</string>

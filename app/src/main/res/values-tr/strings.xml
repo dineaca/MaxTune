@@ -313,9 +313,9 @@
     <string name="audio_quality_standard">Normal</string>
     <string name="audio_quality_premium">Yüksek</string>
     <string name="audio_quality_auto_desc">Wi-Fi\'de yüksek kalite.\nMobil veride standart kalite.</string>
-    <string name="audio_quality_data_saver_desc">En fazla 70 kbps</string>
-    <string name="audio_quality_standard_desc">En fazla 160 kbps</string>
-    <string name="audio_quality_premium_desc">Standart hesap: en fazla 160 kbps.\nPremium hesap: mevcut en yüksek kalite, 270 kbps ve üzeri.</string>
+    <string name="audio_quality_data_saver_desc">En fazla ~70 kbps.</string>
+    <string name="audio_quality_standard_desc">En fazla ~160 kbps.</string>
+    <string name="audio_quality_premium_desc">Standart hesap: en fazla ~160 kbps.\nPremium hesap: en fazla ~256 kbps.</string>
     <string name="queue">Sıra</string>
     <string name="persistent_queue">Kalıcı kuyruk</string>
     <string name="persistent_queue_desc">Uygulama başladığında son sıranızı geri yükleyin</string>

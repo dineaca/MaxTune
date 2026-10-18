@@ -597,9 +597,9 @@
     <string name="audio_quality_standard">Normal</string>
     <string name="audio_quality_premium">High</string>
     <string name="audio_quality_auto_desc">High quality on Wi-Fi.\nStandard quality on mobile data.</string>
-    <string name="audio_quality_data_saver_desc">Up to 70 kbps</string>
-    <string name="audio_quality_standard_desc">Up to 160 kbps</string>
-    <string name="audio_quality_premium_desc">Standard account: up to 160 kbps.\nPremium account: highest available, 270 kbps and more.</string>
+    <string name="audio_quality_data_saver_desc">Up to ~70 kbps.</string>
+    <string name="audio_quality_standard_desc">Up to ~160 kbps.</string>
+    <string name="audio_quality_premium_desc">Standard account: Up to ~160 kbps.\nPremium account: Up to ~256 kbps.</string>
     <string name="low_data_mode_title">Low Data Mode</string>
     <string name="low_data_mode_description">Reduces mobile data usage by using low-quality streams and disabling playback cache and canvas on metered networks</string>
     <string name="preload_next_song_title">Preload Mode</string>

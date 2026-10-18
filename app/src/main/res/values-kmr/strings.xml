@@ -55,9 +55,9 @@
     <string name="audio_quality_standard">Normal</string>
     <string name="audio_quality_premium">Bilind</string>
     <string name="audio_quality_auto_desc">Kalîteya bilind li ser Wi-Fi.\nKalîteya standard li ser daneya mobîl.</string>
-    <string name="audio_quality_data_saver_desc">Heta 70 kbps</string>
-    <string name="audio_quality_standard_desc">Heta 160 kbps</string>
-    <string name="audio_quality_premium_desc">Hesabê standard: heta 160 kbps.\nHesabê Premium: ya herî bilind a berdest, 270 kbps û zêdetir.</string>
+    <string name="audio_quality_data_saver_desc">Heta ~70 kbps.</string>
+    <string name="audio_quality_standard_desc">Heta ~160 kbps.</string>
+    <string name="audio_quality_premium_desc">Hesabê standard: heta ~160 kbps.\nHesabê Premium: heta ~256 kbps.</string>
     <string name="romanization_description">Romanîzasyon gotinên stranan ên bi nivîsên ne-Latînî (wekî Japonî, Koreyî, Çînî an Hindî) vediguherîne alfabeya Latînî, da ku tu bêyî zanîna nivîsa eslî bi fonetîk bixwînî û bi stranê re bistirê. Li jêr nivîsekê çalak bike da ku xwendina wê ya romanîzekirî li şûna tîpên eslî were nîşandan.</string>
     <string name="error_log_archive_folder">Cihê tomarên çewtiyê</string>
     <string name="error_log_archive_folder_unselected">Peldankekê hilbijêre</string>

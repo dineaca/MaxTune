@@ -339,9 +339,9 @@
     <string name="audio_quality_standard">Обычное</string>
     <string name="audio_quality_premium">Высокое</string>
     <string name="audio_quality_auto_desc">Высокое качество по Wi-Fi.\nОбычное качество в мобильной сети.</string>
-    <string name="audio_quality_data_saver_desc">До 70 kbps</string>
-    <string name="audio_quality_standard_desc">До 160 kbps</string>
-    <string name="audio_quality_premium_desc">Обычный аккаунт: до 160 kbps.\nPremium-аккаунт: максимально доступное, 270 kbps и выше.</string>
+    <string name="audio_quality_data_saver_desc">До ~70 kbps.</string>
+    <string name="audio_quality_standard_desc">До ~160 kbps.</string>
+    <string name="audio_quality_premium_desc">Обычный аккаунт: до ~160 kbps.\nPremium-аккаунт: до ~256 kbps.</string>
     <string name="queue">Очередь</string>
     <string name="persistent_queue">Сохранение очереди</string>
     <string name="persistent_queue_desc">Восстанавливать последнюю очередь при запуске</string>

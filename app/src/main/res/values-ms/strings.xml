@@ -51,9 +51,9 @@
     <string name="audio_quality_standard">Biasa</string>
     <string name="audio_quality_premium">Tinggi</string>
     <string name="audio_quality_auto_desc">Kualiti tinggi pada Wi-Fi.\nKualiti biasa pada data mudah alih.</string>
-    <string name="audio_quality_data_saver_desc">Sehingga 70 kbps</string>
-    <string name="audio_quality_standard_desc">Sehingga 160 kbps</string>
-    <string name="audio_quality_premium_desc">Akaun standard: sehingga 160 kbps.\nAkaun Premium: tertinggi yang ada, 270 kbps dan lebih.</string>
+    <string name="audio_quality_data_saver_desc">Sehingga ~70 kbps.</string>
+    <string name="audio_quality_standard_desc">Sehingga ~160 kbps.</string>
+    <string name="audio_quality_premium_desc">Akaun standard: sehingga ~160 kbps.\nAkaun Premium: sehingga ~256 kbps.</string>
     <string name="romanization_description">Romanisasi menulis semula lirik daripada tulisan bukan Latin (seperti Jepun, Korea, Cina atau Hindi) ke dalam abjad Latin, supaya anda boleh membaca dan menyanyi bersama secara fonetik tanpa mengetahui tulisan asal. Hidupkan satu tulisan di bawah untuk memaparkan bacaan romanisasinya menggantikan aksara asal.</string>
     <string name="error_log_archive_folder">Lokasi log ralat</string>
     <string name="error_log_archive_folder_unselected">Pilih folder</string>

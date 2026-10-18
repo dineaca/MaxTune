@@ -80,9 +80,9 @@
     <string name="audio_quality_standard">Normal</string>
     <string name="audio_quality_premium">Yüksək</string>
     <string name="audio_quality_auto_desc">Wi-Fi-da yüksək keyfiyyət.\nMobil internetdə standart keyfiyyət.</string>
-    <string name="audio_quality_data_saver_desc">70 kbps-ə qədər</string>
-    <string name="audio_quality_standard_desc">160 kbps-ə qədər</string>
-    <string name="audio_quality_premium_desc">Standart hesab: 160 kbps-ə qədər.\nPremium hesab: mövcud ən yüksək, 270 kbps və daha çox.</string>
+    <string name="audio_quality_data_saver_desc">~70 kbps-ə qədər.</string>
+    <string name="audio_quality_standard_desc">~160 kbps-ə qədər.</string>
+    <string name="audio_quality_premium_desc">Standart hesab: ~160 kbps-ə qədər.\nPremium hesab: ~256 kbps-ə qədər.</string>
     <string name="romanization_description">Romanizasiya yapon, koreya, çin və ya hind kimi qeyri-latın əlifbalı mahnı sözlərini latın əlifbasına çevirir ki, orijinal yazını bilmədən fonetik olaraq oxuya və birlikdə oxuya biləsiniz. Orijinal simvolların əvəzinə romanizasiya olunmuş oxunuşu göstərmək üçün aşağıdan əlifbanı aktiv edin.</string>
     <string name="error_log_archive_folder">Xəta jurnalının yeri</string>
     <string name="error_log_archive_folder_unselected">Qovluq seçin</string>

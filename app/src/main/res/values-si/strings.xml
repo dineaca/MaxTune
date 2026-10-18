@@ -85,9 +85,9 @@
     <string name="audio_quality_standard">සාමාන්‍ය</string>
     <string name="audio_quality_premium">ඉහළ</string>
     <string name="audio_quality_auto_desc">Wi-Fi වලදී ඉහළ ගුණාත්මකභාවය.\nමොබයිල් ඩේටා වලදී සාමාන්‍ය ගුණාත්මකභාවය.</string>
-    <string name="audio_quality_data_saver_desc">kbps 70 දක්වා</string>
-    <string name="audio_quality_standard_desc">kbps 160 දක්වා</string>
-    <string name="audio_quality_premium_desc">සාමාන්‍ය ගිණුම: kbps 160 දක්වා.\nPremium ගිණුම: තියෙන වැඩිම එක, kbps 270 සහ ඊට වැඩි.</string>
+    <string name="audio_quality_data_saver_desc">kbps ~70 දක්වා.</string>
+    <string name="audio_quality_standard_desc">kbps ~160 දක්වා.</string>
+    <string name="audio_quality_premium_desc">සාමාන්‍ය ගිණුම: kbps ~160 දක්වා.\nPremium ගිණුම: kbps ~256 දක්වා.</string>
     <string name="romanization_description">Romanization කියන්නේ ජපන්, කොරියන්, චීන හෝ හින්දි වගේ ලතින් නොවන අකුරු වලින් තියෙන පද රචනා ලතින් අකුරු වලට හරවන එකයි. එතකොට මුල් අකුරු නොදැන උනත් උච්චාරණයෙන් කියවලා සින්දු කියන්න පුළුවන්. පහළින් අකුරු වර්ගයක් ඔන් කළාම මුල් අකුරු වෙනුවට රෝමන් කළ අකුරු පෙන්නනවා.</string>
     <string name="error_log_archive_folder">දෝෂ ලොග් තියන තැන</string>
     <string name="error_log_archive_folder_unselected">ෆෝල්ඩරයක් තෝරන්න</string>

@@ -50,9 +50,9 @@
     <string name="audio_quality_standard">Normal</string>
     <string name="audio_quality_premium">Hög</string>
     <string name="audio_quality_auto_desc">Hög kvalitet på Wi-Fi.\nStandardkvalitet på mobildata.</string>
-    <string name="audio_quality_data_saver_desc">Upp till 70 kbps</string>
-    <string name="audio_quality_standard_desc">Upp till 160 kbps</string>
-    <string name="audio_quality_premium_desc">Standardkonto: upp till 160 kbps.\nPremiumkonto: högsta tillgängliga, 270 kbps och mer.</string>
+    <string name="audio_quality_data_saver_desc">Upp till ~70 kbps.</string>
+    <string name="audio_quality_standard_desc">Upp till ~160 kbps.</string>
+    <string name="audio_quality_premium_desc">Standardkonto: upp till ~160 kbps.\nPremiumkonto: upp till ~256 kbps.</string>
     <string name="romanization_description">Romanisering skriver om låttexter från icke-latinska skriftsystem (som japanska, koreanska, kinesiska eller hindi) med det latinska alfabetet, så att du kan läsa och sjunga med fonetiskt utan att kunna det ursprungliga skriftsystemet. Aktivera ett skriftsystem nedan för att visa den romaniserade läsningen i stället för de ursprungliga tecknen.</string>
     <string name="error_log_archive_folder">Plats för felloggar</string>
     <string name="error_log_archive_folder_unselected">Välj en mapp</string>

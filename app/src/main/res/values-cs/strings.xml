@@ -140,9 +140,9 @@
     <string name="audio_quality_standard">Normální</string>
     <string name="audio_quality_premium">Vysoká</string>
     <string name="audio_quality_auto_desc">Vysoká kvalita přes Wi-Fi.\nStandardní kvalita přes mobilní data.</string>
-    <string name="audio_quality_data_saver_desc">Až 70 kbps</string>
-    <string name="audio_quality_standard_desc">Až 160 kbps</string>
-    <string name="audio_quality_premium_desc">Standardní účet: až 160 kbps.\nÚčet Premium: nejvyšší dostupná, 270 kbps a více.</string>
+    <string name="audio_quality_data_saver_desc">Až ~70 kbps.</string>
+    <string name="audio_quality_standard_desc">Až ~160 kbps.</string>
+    <string name="audio_quality_premium_desc">Standardní účet: až ~160 kbps.\nÚčet Premium: až ~256 kbps.</string>
     <string name="romanization_description">Romanizace přepisuje texty písní z nelatinkových písem (například japonštiny, korejštiny, čínštiny nebo hindštiny) do latinky, takže si je můžete přečíst a zazpívat foneticky, aniž byste znali původní písmo. Níže zapněte písmo, jehož romanizovaný přepis se má zobrazit místo původních znaků.</string>
     <string name="error_log_archive_folder">Umístění protokolů chyb</string>
     <string name="error_log_archive_folder_unselected">Vyberte složku</string>

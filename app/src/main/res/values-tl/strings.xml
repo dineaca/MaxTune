@@ -50,9 +50,9 @@
     <string name="audio_quality_standard">Normal</string>
     <string name="audio_quality_premium">Mataas</string>
     <string name="audio_quality_auto_desc">Mataas na kalidad sa Wi-Fi.\nStandard na kalidad sa mobile data.</string>
-    <string name="audio_quality_data_saver_desc">Hanggang 70 kbps</string>
-    <string name="audio_quality_standard_desc">Hanggang 160 kbps</string>
-    <string name="audio_quality_premium_desc">Karaniwang account: hanggang 160 kbps.\nPremium account: pinakamataas na magagamit, 270 kbps at higit pa.</string>
+    <string name="audio_quality_data_saver_desc">Hanggang ~70 kbps.</string>
+    <string name="audio_quality_standard_desc">Hanggang ~160 kbps.</string>
+    <string name="audio_quality_premium_desc">Karaniwang account: hanggang ~160 kbps.\nPremium account: hanggang ~256 kbps.</string>
     <string name="romanization_description">Isinusulat ng romanization ang lyrics mula sa mga hindi-Latin na sistema ng pagsulat (gaya ng Japanese, Korean, Chinese, o Hindi) sa alpabetong Latin, para mabasa at masabayan mo ang kanta ayon sa bigkas kahit hindi mo alam ang orihinal na sulat. I-on ang isang sistema ng pagsulat sa ibaba para ipakita ang romanized na basa nito kapalit ng orihinal na mga character.</string>
     <string name="error_log_archive_folder">Lokasyon ng error log</string>
     <string name="error_log_archive_folder_unselected">Pumili ng folder</string>

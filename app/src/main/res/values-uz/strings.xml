@@ -94,9 +94,9 @@
     <string name="audio_quality_standard">Oddiy</string>
     <string name="audio_quality_premium">Yuqori</string>
     <string name="audio_quality_auto_desc">Wi-Fi orqali yuqori sifat.\nMobil internetda standart sifat.</string>
-    <string name="audio_quality_data_saver_desc">70 kbps gacha</string>
-    <string name="audio_quality_standard_desc">160 kbps gacha</string>
-    <string name="audio_quality_premium_desc">Oddiy hisob: 160 kbps gacha.\nPremium hisob: mavjud eng yuqori sifat, 270 kbps va undan yuqori.</string>
+    <string name="audio_quality_data_saver_desc">~70 kbps gacha.</string>
+    <string name="audio_quality_standard_desc">~160 kbps gacha.</string>
+    <string name="audio_quality_premium_desc">Oddiy hisob: ~160 kbps gacha.\nPremium hisob: ~256 kbps gacha.</string>
     <string name="romanization_description">Romanlashtirish lotin bo\'lmagan yozuvlardagi (masalan, yapon, koreys, xitoy yoki hind tillaridagi) qo\'shiq matnlarini lotin alifbosiga o\'giradi, shunda asl yozuvni bilmasdan ham o\'qishingiz va birga kuylashingiz mumkin. Asl belgilar o\'rnida romanlashtirilgan o\'qilishni ko\'rsatish uchun quyida yozuvni yoqing.</string>
     <string name="error_log_archive_folder">Xatolik jurnali joylashuvi</string>
     <string name="error_log_archive_folder_unselected">Papkani tanlang</string>

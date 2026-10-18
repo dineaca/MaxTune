@@ -393,9 +393,9 @@
     <string name="audio_quality_standard">ปกติ</string>
     <string name="audio_quality_premium">สูง</string>
     <string name="audio_quality_auto_desc">คุณภาพสูงเมื่อใช้ Wi-Fi\nคุณภาพมาตรฐานเมื่อใช้อินเทอร์เน็ตมือถือ</string>
-    <string name="audio_quality_data_saver_desc">สูงสุด 70 kbps</string>
-    <string name="audio_quality_standard_desc">สูงสุด 160 kbps</string>
-    <string name="audio_quality_premium_desc">บัญชีมาตรฐาน: สูงสุด 160 kbps\nบัญชี Premium: สูงสุดเท่าที่มี 270 kbps ขึ้นไป</string>
+    <string name="audio_quality_data_saver_desc">สูงสุด ~70 kbps</string>
+    <string name="audio_quality_standard_desc">สูงสุด ~160 kbps</string>
+    <string name="audio_quality_premium_desc">บัญชีมาตรฐาน: สูงสุด ~160 kbps\nบัญชี Premium: สูงสุด ~256 kbps</string>
     <string name="romanization_description">การถอดเป็นอักษรโรมันจะแปลงเนื้อเพลงจากอักษรที่ไม่ใช่ละติน (เช่น ญี่ปุ่น เกาหลี จีน หรือฮินดี) เป็นอักษรละติน เพื่อให้คุณอ่านและร้องตามได้ตามเสียงโดยไม่ต้องรู้จักอักษรต้นฉบับ เปิดอักษรที่ต้องการด้านล่างเพื่อแสดงคำอ่านแบบอักษรโรมันแทนตัวอักษรต้นฉบับ</string>
     <string name="error_log_archive_folder">ตำแหน่งบันทึกข้อผิดพลาด</string>
     <string name="error_log_archive_folder_unselected">เลือกโฟลเดอร์</string>
