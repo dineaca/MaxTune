@@ -282,4 +282,9 @@
     <string name="advanced_rich_presence">उन्नत रिच प्रेज़ेंस</string>
     <string name="drive_backup_schedule">ड्राइव बैकअप शेड्यूल</string>
     <string name="music_recognition_notification_isrc">ISRC: %1$s</string>
+    <string name="about_contributor_translation">अनुवाद में योगदान दें</string>
+    <string name="about_license">लाइसेंस</string>
+    <string name="about_legal_notice">लाइसेंस और वारंटी</string>
+    <string name="about_legal_notice_view_license">GNU GPL v3 पढ़ें</string>
+    <string name="about_legal_notice_view_source">सोर्स कोड देखें</string>
 </resources>

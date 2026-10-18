@@ -314,4 +314,9 @@
     <string name="settings_ai_features_title">AI அம்சங்கள்</string>
     <string name="advanced_rich_presence">மேம்பட்ட Rich Presence</string>
     <string name="drive_backup_schedule">Drive காப்புப் பிரதி அட்டவணை</string>
+    <string name="about_contributor_translation">மொழிபெயர்ப்பில் பங்களியுங்கள்</string>
+    <string name="about_license">உரிமங்கள்</string>
+    <string name="about_legal_notice">உரிமம் மற்றும் உத்தரவாதம்</string>
+    <string name="about_legal_notice_view_license">GNU GPL v3-ஐப் படிக்கவும்</string>
+    <string name="about_legal_notice_view_source">மூலக் குறியீட்டைக் காண்க</string>
 </resources>

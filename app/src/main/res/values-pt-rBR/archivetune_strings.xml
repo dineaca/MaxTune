@@ -120,7 +120,7 @@
     <string name="aod_customize_degree_value">%1$d°</string>
     <string name="aod_customize_percent_value">%1$d%%</string>
     <string name="aod_customize_sample_title">Arquivo da meia-noite</string>
-    <string name="aod_customize_sample_artist">moriee Ensemble</string>
+    <string name="aod_customize_sample_artist">MaxTune Ensemble</string>
     <string name="aod_customize_sample_album">Always On Sessions</string>
     <string name="aod_customize_sample_elapsed">1:24</string>
     <string name="aod_customize_sample_duration">3:48</string>
@@ -602,8 +602,8 @@
     <string name="about_archive_tune_team">Equipe</string>
     <string name="about_respecter">Respeito</string>
     <string name="about_contributors">Contribuidores</string>
-    <string name="about_contributor_translation">Contribuidores da Tradução</string>
-    <string name="about_license">LICENÇA</string>
+    <string name="about_contributor_translation">Contribua com traduções</string>
+    <string name="about_license">Licenças</string>
     <string name="about_license_unknown">Licença desconhecida</string>
     <string name="about_position_lead_dev">Eh?</string>
     <string name="about_position_developers">Desenvolvedor | Equipe</string>
@@ -950,4 +950,7 @@
     <string name="settings_ai_features_title">Recursos de IA</string>
     <string name="advanced_rich_presence">Rich Presence avançado</string>
     <string name="drive_backup_schedule">Agendamento de backup no Drive</string>
+    <string name="about_legal_notice">Licença e garantia</string>
+    <string name="about_legal_notice_view_license">Ler a GNU GPL v3</string>
+    <string name="about_legal_notice_view_source">Ver código-fonte</string>
 </resources>

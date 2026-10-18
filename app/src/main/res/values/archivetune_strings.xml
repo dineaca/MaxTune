@@ -147,7 +147,7 @@
     <string name="aod_customize_degree_value">%1$d°</string>
     <string name="aod_customize_percent_value">%1$d%%</string>
     <string name="aod_customize_sample_title">Midnight Archive</string>
-    <string name="aod_customize_sample_artist">moriee Ensemble</string>
+    <string name="aod_customize_sample_artist">MaxTune Ensemble</string>
     <string name="aod_customize_sample_album">Always On Sessions</string>
     <string name="aod_customize_sample_elapsed">1:24</string>
     <string name="aod_customize_sample_duration">3:48</string>
@@ -766,8 +766,16 @@
     <string name="about_respecter">Respecter</string>
     <string name="about_contributors">Contributors</string>
     <string name="about_translation_contributors_error">Couldn’t load translation credits.</string>
-    <string name="about_contributor_translation">Contributor Translation</string>
-    <string name="about_license">LICENSE</string>
+    <string name="about_contributor_translation">Contribute with translations</string>
+    <string name="about_license">Licenses</string>
+    <string name="about_legal_notice">License &amp; warranty</string>
+    <string name="about_legal_notice_copyright">MaxTune\nCopyright © 2026 dineaca\n\nBased on ArchiveTune, Copyright © Rukamori and the ArchiveTune contributors.</string>
+    <string name="about_legal_notice_license">This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License, version 3, as published by the Free Software Foundation.</string>
+    <string name="about_legal_notice_warranty">This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.</string>
+    <string name="about_legal_notice_source">The complete source code of this app is available from the MaxTune repository on GitHub.</string>
+    <string name="about_legal_notice_trademark">MaxTune is an unofficial, independently maintained modified version of ArchiveTune. It is not affiliated with or endorsed by the ArchiveTune maintainers. The ArchiveTune name and branding belong to their owners and are not covered by the GPL.</string>
+    <string name="about_legal_notice_view_license">Read the GNU GPL v3</string>
+    <string name="about_legal_notice_view_source">View source code</string>
     <string name="about_license_unknown">Unknown license</string>
     <string name="about_position_lead_dev">Eh?</string>
     <string name="about_position_developers">Developer | Team</string>

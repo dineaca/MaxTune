@@ -297,4 +297,9 @@
     <string name="settings_ai_features_title">Ciri AI</string>
     <string name="advanced_rich_presence">Rich Presence Lanjutan</string>
     <string name="drive_backup_schedule">Jadual sandaran Drive</string>
+    <string name="about_contributor_translation">Sumbang terjemahan</string>
+    <string name="about_license">Lesen</string>
+    <string name="about_legal_notice">Lesen &amp; waranti</string>
+    <string name="about_legal_notice_view_license">Baca GNU GPL v3</string>
+    <string name="about_legal_notice_view_source">Lihat kod sumber</string>
 </resources>

@@ -10,15 +10,14 @@
 package moe.rukamori.archivetune.ui.screens.settings
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -35,14 +34,12 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Badge
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledTonalIconButton
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.ListItemDefaults
@@ -61,7 +58,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalUriHandler
@@ -69,33 +65,28 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
-import coil3.compose.AsyncImage
 import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.ui.component.IconButton
 import moe.rukamori.archivetune.ui.utils.appBarScrollBehavior
 import moe.rukamori.archivetune.ui.utils.backToMain
-import moe.rukamori.archivetune.viewmodels.AboutContributorUiCollection
-import moe.rukamori.archivetune.viewmodels.AboutContributorsUiState
+import moe.rukamori.archivetune.viewmodels.AboutActionCollection
+import moe.rukamori.archivetune.viewmodels.AboutActionUiModel
 import moe.rukamori.archivetune.viewmodels.AboutDependencyLicenseUiCollection
 import moe.rukamori.archivetune.viewmodels.AboutDependencyLicensesUiState
 import moe.rukamori.archivetune.viewmodels.AboutDialog
-import moe.rukamori.archivetune.viewmodels.AboutLinkCollection
 import moe.rukamori.archivetune.viewmodels.AboutScreenEffect
 import moe.rukamori.archivetune.viewmodels.AboutScreenState
 import moe.rukamori.archivetune.viewmodels.AboutTranslationContributorUiCollection
 import moe.rukamori.archivetune.viewmodels.AboutTranslationContributorsUiState
 import moe.rukamori.archivetune.viewmodels.AboutUiModel
 import moe.rukamori.archivetune.viewmodels.AboutViewModel
-import moe.rukamori.archivetune.viewmodels.TeamMember
-import moe.rukamori.archivetune.viewmodels.TeamMemberCollection
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -121,8 +112,8 @@ fun AboutScreen(
         onNavigateUp = navController::navigateUp,
         onNavigateHome = navController::backToMain,
         onOpenUri = viewModel::openUri,
-        onRetryContributors = viewModel::retryContributors,
         onOpenTranslationContributors = viewModel::openTranslationContributors,
+        onOpenLegalNotice = viewModel::openLegalNotice,
         onOpenDependencyLicenses = viewModel::openDependencyLicenses,
         onDismissDialog = viewModel::dismissDialog,
         onRetryTranslationContributors = viewModel::retryTranslationContributors,
@@ -138,8 +129,8 @@ private fun AboutScreenContent(
     onNavigateUp: () -> Unit,
     onNavigateHome: () -> Unit,
     onOpenUri: (String) -> Unit,
-    onRetryContributors: () -> Unit,
     onOpenTranslationContributors: () -> Unit,
+    onOpenLegalNotice: () -> Unit,
     onOpenDependencyLicenses: () -> Unit,
     onDismissDialog: () -> Unit,
     onRetryTranslationContributors: () -> Unit,
@@ -224,8 +215,8 @@ private fun AboutScreenContent(
                 AboutSuccessContent(
                     model = state.model,
                     onOpenUri = onOpenUri,
-                    onRetryContributors = onRetryContributors,
                     onOpenTranslationContributors = onOpenTranslationContributors,
+                    onOpenLegalNotice = onOpenLegalNotice,
                     onOpenDependencyLicenses = onOpenDependencyLicenses,
                     modifier =
                         Modifier
@@ -245,6 +236,7 @@ private fun AboutScreenContent(
     if (state is AboutScreenState.Success) {
         AboutFullScreenDialogs(
             model = state.model,
+            onOpenUri = onOpenUri,
             onDismiss = onDismissDialog,
             onRetryTranslationContributors = onRetryTranslationContributors,
             onRetryDependencyLicenses = onRetryDependencyLicenses,
@@ -282,6 +274,7 @@ private fun AboutMessageContent(
 @Composable
 private fun AboutFullScreenDialogs(
     model: AboutUiModel,
+    onOpenUri: (String) -> Unit,
     onDismiss: () -> Unit,
     onRetryTranslationContributors: () -> Unit,
     onRetryDependencyLicenses: () -> Unit,
@@ -299,6 +292,20 @@ private fun AboutFullScreenDialogs(
                 TranslationContributorsDialogContent(
                     state = model.translationContributorsState,
                     onRetry = onRetryTranslationContributors,
+                    modifier = modifier,
+                )
+            }
+        }
+
+        AboutDialog.LEGAL_NOTICE -> {
+            AboutFullScreenDialog(
+                title = stringResource(R.string.about_legal_notice),
+                onDismiss = onDismiss,
+            ) { modifier ->
+                LegalNoticeDialogContent(
+                    licenseTextUrl = model.licenseTextUrl,
+                    sourceCodeUrl = model.sourceCodeUrl,
+                    onOpenUri = onOpenUri,
                     modifier = modifier,
                 )
             }
@@ -416,6 +423,65 @@ private fun TranslationContributorsDialogContent(
                 contributors = state.contributors,
                 modifier = modifier,
             )
+        }
+    }
+}
+
+@Composable
+private fun LegalNoticeDialogContent(
+    licenseTextUrl: String,
+    sourceCodeUrl: String,
+    onOpenUri: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier =
+            modifier
+                .verticalScroll(rememberScrollState())
+                .padding(AboutSpacing.md),
+        verticalArrangement = Arrangement.spacedBy(AboutSpacing.md),
+    ) {
+        Text(
+            text = stringResource(R.string.about_legal_notice_copyright),
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
+        Text(
+            text = stringResource(R.string.about_legal_notice_license),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Text(
+            text = stringResource(R.string.about_legal_notice_warranty),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Text(
+            text = stringResource(R.string.about_legal_notice_source),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Text(
+            text = stringResource(R.string.about_legal_notice_trademark),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(AboutSpacing.xs),
+        ) {
+            FilledTonalButton(
+                onClick = { onOpenUri(licenseTextUrl) },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(text = stringResource(R.string.about_legal_notice_view_license))
+            }
+            FilledTonalButton(
+                onClick = { onOpenUri(sourceCodeUrl) },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(text = stringResource(R.string.about_legal_notice_view_source))
+            }
         }
     }
 }
@@ -665,15 +731,13 @@ private fun DependencyLicenseListItem(
 private fun AboutSuccessContent(
     model: AboutUiModel,
     onOpenUri: (String) -> Unit,
-    onRetryContributors: () -> Unit,
     onOpenTranslationContributors: () -> Unit,
+    onOpenLegalNotice: () -> Unit,
     onOpenDependencyLicenses: () -> Unit,
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues,
     listState: LazyListState,
 ) {
-    val leadDevelopers = remember(model.leadDeveloper) { TeamMemberCollection.of(model.leadDeveloper) }
-
     LazyColumn(
         state = listState,
         modifier = modifier,
@@ -684,7 +748,6 @@ private fun AboutSuccessContent(
             AboutContentContainer {
                 AboutIdentityCard(
                     model = model,
-                    onOpenUri = onOpenUri,
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
@@ -693,54 +756,11 @@ private fun AboutSuccessContent(
         item(key = "project_information", contentType = "about_actions") {
             AboutContentContainer {
                 AboutProjectInformationSection(
+                    actions = model.actions,
+                    onOpenUri = onOpenUri,
                     onOpenTranslationContributors = onOpenTranslationContributors,
+                    onOpenLegalNotice = onOpenLegalNotice,
                     onOpenDependencyLicenses = onOpenDependencyLicenses,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-        }
-
-        item(key = "lead_developer", contentType = "about_team_section") {
-            AboutContentContainer {
-                TeamMemberSection(
-                    title = stringResource(R.string.about_lead_developer),
-                    members = leadDevelopers,
-                    onOpenUri = onOpenUri,
-                    prominentFirstItem = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-        }
-
-        item(key = "team", contentType = "about_team_section") {
-            AboutContentContainer {
-                TeamMemberSection(
-                    title = stringResource(R.string.about_archive_tune_team),
-                    members = model.collaborators,
-                    onOpenUri = onOpenUri,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-        }
-
-        item(key = "respecters", contentType = "about_team_section") {
-            AboutContentContainer {
-                TeamMemberSection(
-                    title = stringResource(R.string.about_respecter),
-                    members = model.respecters,
-                    onOpenUri = onOpenUri,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-        }
-
-        item(key = "contributors", contentType = "about_contributors") {
-            AboutContentContainer {
-                ContributorsSection(
-                    state = model.contributorsState,
-                    readMoreUrl = model.contributorsReadMoreUrl,
-                    onOpenProfile = onOpenUri,
-                    onRetry = onRetryContributors,
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
@@ -771,11 +791,9 @@ private fun AboutContentContainer(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun AboutIdentityCard(
     model: AboutUiModel,
-    onOpenUri: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Card(
@@ -787,50 +805,14 @@ private fun AboutIdentityCard(
             ),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
-        BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
-            if (maxWidth >= AboutDimensions.HorizontalHeroBreakpoint) {
-                Row(
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .padding(AboutSpacing.md),
-                    horizontalArrangement = Arrangement.spacedBy(AboutSpacing.md),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    AboutIdentity(
-                        model = model,
-                        horizontalAlignment = Alignment.Start,
-                        modifier = Modifier.weight(1f),
-                    )
-                    LinkChipRow(
-                        links = model.primaryLinks,
-                        onOpenUri = onOpenUri,
-                        horizontalArrangement = Arrangement.spacedBy(AboutSpacing.xs, Alignment.End),
-                        modifier = Modifier.weight(1f),
-                    )
-                }
-            } else {
-                Column(
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .padding(AboutSpacing.md),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(AboutSpacing.md),
-                ) {
-                    AboutIdentity(
-                        model = model,
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    )
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                    LinkChipRow(
-                        links = model.primaryLinks,
-                        onOpenUri = onOpenUri,
-                        horizontalArrangement = Arrangement.spacedBy(AboutSpacing.xs, Alignment.CenterHorizontally),
-                    )
-                }
-            }
-        }
+        AboutIdentity(
+            model = model,
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(AboutSpacing.md),
+        )
     }
 }
 
@@ -908,47 +890,12 @@ private fun AboutMetadataBadge(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun LinkChipRow(
-    links: AboutLinkCollection,
-    onOpenUri: (String) -> Unit,
-    horizontalArrangement: Arrangement.Horizontal,
-    modifier: Modifier = Modifier,
-) {
-    FlowRow(
-        modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = horizontalArrangement,
-        verticalArrangement = Arrangement.spacedBy(AboutSpacing.xs),
-    ) {
-        repeat(links.size) { index ->
-            val link = links[index]
-            val onClick = remember(link.url, onOpenUri) { { onOpenUri(link.url) } }
-
-            AssistChip(
-                onClick = onClick,
-                leadingIcon = {
-                    Icon(
-                        painter = painterResource(link.iconResId),
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp),
-                    )
-                },
-                label = {
-                    Text(
-                        text = stringResource(link.labelResId),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                },
-            )
-        }
-    }
-}
-
 @Composable
 private fun AboutProjectInformationSection(
+    actions: AboutActionCollection,
+    onOpenUri: (String) -> Unit,
     onOpenTranslationContributors: () -> Unit,
+    onOpenLegalNotice: () -> Unit,
     onOpenDependencyLicenses: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -956,20 +903,34 @@ private fun AboutProjectInformationSection(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
     ) {
-        AboutActionListItem(
-            title = stringResource(R.string.about_contributor_translation),
-            iconResId = R.drawable.translate,
-            index = 0,
-            itemCount = 2,
-            onClick = onOpenTranslationContributors,
-        )
-        AboutActionListItem(
-            title = stringResource(R.string.about_license),
-            iconResId = R.drawable.info,
-            index = 1,
-            itemCount = 2,
-            onClick = onOpenDependencyLicenses,
-        )
+        repeat(actions.size) { index ->
+            val action = actions[index]
+            val onClick: () -> Unit =
+                remember(action, onOpenUri, onOpenTranslationContributors, onOpenLegalNotice, onOpenDependencyLicenses) {
+                    when (action) {
+                        is AboutActionUiModel.Link -> {
+                            { onOpenUri(action.url) }
+                        }
+
+                        is AboutActionUiModel.Dialog -> {
+                            when (action.dialog) {
+                                AboutDialog.TRANSLATION_CONTRIBUTORS -> onOpenTranslationContributors
+                                AboutDialog.LEGAL_NOTICE -> onOpenLegalNotice
+                                AboutDialog.DEPENDENCY_LICENSES -> onOpenDependencyLicenses
+                                AboutDialog.NONE -> NoOpAction
+                            }
+                        }
+                    }
+                }
+
+            AboutActionListItem(
+                title = stringResource(action.labelResId),
+                iconResId = action.iconResId,
+                index = index,
+                itemCount = actions.size,
+                onClick = onClick,
+            )
+        }
     }
 }
 
@@ -1011,357 +972,6 @@ private fun AboutActionListItem(
 }
 
 @Composable
-private fun TeamMemberSection(
-    title: String,
-    members: TeamMemberCollection,
-    onOpenUri: (String) -> Unit,
-    modifier: Modifier = Modifier,
-    prominentFirstItem: Boolean = false,
-) {
-    Column(
-        modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(AboutSpacing.xs),
-    ) {
-        AboutSectionHeader(title = title)
-        Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
-            repeat(members.size) { index ->
-                TeamMemberListItem(
-                    member = members[index],
-                    index = index,
-                    itemCount = members.size,
-                    onOpenUri = onOpenUri,
-                    avatarSize = if (prominentFirstItem && index == 0) 64.dp else 52.dp,
-                    minHeight = if (prominentFirstItem && index == 0) 96.dp else 80.dp,
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun AboutSectionHeader(
-    title: String,
-    modifier: Modifier = Modifier,
-) {
-    Text(
-        text = title,
-        style = MaterialTheme.typography.titleMediumEmphasized,
-        color = MaterialTheme.colorScheme.onSurface,
-        modifier =
-            modifier.padding(
-                horizontal = SettingsDimensions.SectionHeaderHorizontalPadding,
-                vertical = SettingsDimensions.SectionHeaderBottomPadding,
-            ),
-    )
-}
-
-@Composable
-private fun TeamMemberListItem(
-    member: TeamMember,
-    index: Int,
-    itemCount: Int,
-    onOpenUri: (String) -> Unit,
-    modifier: Modifier = Modifier,
-    avatarSize: Dp,
-    minHeight: Dp,
-) {
-    val onClick: () -> Unit =
-        remember(member.profileUrl, onOpenUri) {
-            {
-                val profileUrl = member.profileUrl
-                if (!profileUrl.isNullOrBlank()) {
-                    onOpenUri(profileUrl)
-                }
-            }
-        }
-
-    SegmentedListItem(
-        onClick = onClick,
-        shapes =
-            if (itemCount == 1) {
-                ListItemDefaults.shapes(
-                    shape = MaterialTheme.shapes.extraLarge,
-                )
-            } else {
-                ListItemDefaults.segmentedShapes(index = index, count = itemCount)
-            },
-        modifier =
-            modifier
-                .fillMaxWidth()
-                .heightIn(min = minHeight),
-        colors = AboutListItemDefaults.colors(),
-        verticalAlignment = Alignment.CenterVertically,
-        leadingContent = {
-            AsyncImage(
-                model = member.avatarUrl,
-                contentDescription = member.name,
-                modifier =
-                    Modifier
-                        .size(avatarSize)
-                        .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.surfaceContainerHighest),
-            )
-        },
-        supportingContent = {
-            Text(
-                text = stringResource(member.positionResId),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-        },
-        trailingContent = {
-            MemberLinkActions(
-                links = member.links,
-                onOpenUri = onOpenUri,
-            )
-        },
-        content = {
-            Text(
-                text = member.name,
-                style = MaterialTheme.typography.titleMediumEmphasized,
-                color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        },
-    )
-}
-
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun MemberLinkActions(
-    links: AboutLinkCollection,
-    onOpenUri: (String) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    FlowRow(
-        modifier = modifier.widthIn(max = 156.dp),
-        horizontalArrangement = Arrangement.spacedBy(AboutSpacing.xxs, Alignment.End),
-        verticalArrangement = Arrangement.spacedBy(AboutSpacing.xxs),
-    ) {
-        repeat(links.size) { index ->
-            val link = links[index]
-            val onClick = remember(link.url, onOpenUri) { { onOpenUri(link.url) } }
-
-            FilledTonalIconButton(
-                onClick = onClick,
-                modifier = Modifier.size(48.dp),
-            ) {
-                Icon(
-                    painter = painterResource(link.iconResId),
-                    contentDescription = stringResource(link.labelResId),
-                    modifier = Modifier.size(18.dp),
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun ContributorsSection(
-    state: AboutContributorsUiState,
-    readMoreUrl: String,
-    onOpenProfile: (String) -> Unit,
-    onRetry: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Column(
-        modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(AboutSpacing.xs),
-    ) {
-        AboutSectionHeader(title = stringResource(R.string.about_contributors))
-        when (state) {
-            AboutContributorsUiState.Loading -> {
-                ContributorStatusContent(
-                    message = stringResource(R.string.loading),
-                    showRetry = false,
-                    onRetry = onRetry,
-                )
-            }
-
-            AboutContributorsUiState.Empty -> {
-                ContributorStatusContent(
-                    message = stringResource(R.string.no_results_found),
-                    showRetry = true,
-                    onRetry = onRetry,
-                )
-            }
-
-            is AboutContributorsUiState.Error -> {
-                ContributorStatusContent(
-                    message = stringResource(state.messageResId),
-                    showRetry = true,
-                    onRetry = onRetry,
-                )
-            }
-
-            is AboutContributorsUiState.Success -> {
-                ContributorList(
-                    contributors = state.contributors,
-                    readMoreUrl = readMoreUrl,
-                    onOpenProfile = onOpenProfile,
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun ContributorStatusContent(
-    message: String,
-    showRetry: Boolean,
-    onRetry: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Card(
-        modifier = modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.large,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-    ) {
-        Column(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .padding(AboutSpacing.md),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(AboutSpacing.sm),
-        ) {
-            if (!showRetry) {
-                LoadingIndicator(modifier = Modifier.size(32.dp))
-            }
-            Text(
-                text = message,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            if (showRetry) {
-                TextButton(onClick = onRetry) {
-                    Text(text = stringResource(R.string.retry))
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun ContributorList(
-    contributors: AboutContributorUiCollection,
-    readMoreUrl: String,
-    onOpenProfile: (String) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val itemCount = contributors.size + 1
-    Column(
-        modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
-    ) {
-        repeat(contributors.size) { index ->
-            val contributor = contributors[index]
-            ContributorListItem(
-                login = contributor.login,
-                avatarUrl = contributor.avatarUrl,
-                profileUrl = contributor.profileUrl,
-                index = index,
-                itemCount = itemCount,
-                onOpenProfile = onOpenProfile,
-            )
-        }
-        ContributorReadMoreListItem(
-            readMoreUrl = readMoreUrl,
-            index = itemCount - 1,
-            itemCount = itemCount,
-            onOpenProfile = onOpenProfile,
-        )
-    }
-}
-
-@Composable
-private fun ContributorListItem(
-    login: String,
-    avatarUrl: String,
-    profileUrl: String,
-    index: Int,
-    itemCount: Int,
-    onOpenProfile: (String) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val onClick = remember(profileUrl, onOpenProfile) { { onOpenProfile(profileUrl) } }
-
-    SegmentedListItem(
-        onClick = onClick,
-        shapes = ListItemDefaults.segmentedShapes(index = index, count = itemCount),
-        modifier =
-            modifier
-                .fillMaxWidth()
-                .heightIn(min = 72.dp),
-        colors = AboutListItemDefaults.colors(),
-        leadingContent = {
-            AsyncImage(
-                model = avatarUrl,
-                contentDescription = login,
-                modifier =
-                    Modifier
-                        .size(44.dp)
-                        .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.surfaceContainerHighest),
-            )
-        },
-        content = {
-            Text(
-                text = login,
-                style = MaterialTheme.typography.bodyLargeEmphasized,
-                color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        },
-    )
-}
-
-@Composable
-private fun ContributorReadMoreListItem(
-    readMoreUrl: String,
-    index: Int,
-    itemCount: Int,
-    onOpenProfile: (String) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val onClick = remember(readMoreUrl, onOpenProfile) { { onOpenProfile(readMoreUrl) } }
-
-    SegmentedListItem(
-        onClick = onClick,
-        shapes = ListItemDefaults.segmentedShapes(index = index, count = itemCount),
-        modifier =
-            modifier
-                .fillMaxWidth()
-                .heightIn(min = 72.dp),
-        colors = AboutListItemDefaults.colors(),
-        leadingContent = {
-            AboutLeadingIcon(iconResId = R.drawable.add_circle)
-        },
-        trailingContent = {
-            Icon(
-                painter = painterResource(R.drawable.arrow_forward),
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        },
-        content = {
-            Text(
-                text = stringResource(R.string.more),
-                style = MaterialTheme.typography.bodyLargeEmphasized,
-                color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        },
-    )
-}
-
-@Composable
 private fun AboutLeadingIcon(
     iconResId: Int,
     modifier: Modifier = Modifier,
@@ -1386,12 +996,10 @@ private fun AboutLeadingIcon(
 private object AboutDimensions {
     val ScreenContentMaxWidth = 840.dp
     val DialogContentMaxWidth = 920.dp
-    val HorizontalHeroBreakpoint = 600.dp
     val DialogListPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
 }
 
 private object AboutSpacing {
-    val xxs = 4.dp
     val xs = 8.dp
     val sm = 16.dp
     val md = 24.dp

@@ -635,7 +635,7 @@
     <string name="discord_activity_type_playing_label">Spielt</string>
     <string name="discord_activity_type_streaming_label">Streamt</string>
     <string name="support_development_title">Entwicklung unterstützen</string>
-    <string name="support_development_message">Hallo! Ich bin rukamori, der Entwickler von ArchiveTune. Wenn ArchiveTune einen festen Platz in deinem Musikalltag gefunden hat, kannst du dazu beitragen, dass es weiterentwickelt wird, indem du spendest oder das Projekt auf GitHub mit einem Stern markierst. Vielen Dank für deine Unterstützung der Arbeit hinter der App.</string>
+    <string name="support_development_message">Hallo! Ich bin dineaca, der Entwickler von MaxTune. Wenn MaxTune einen festen Platz in deinem Musikalltag gefunden hat, kannst du dazu beitragen, dass es weiterentwickelt wird, indem du spendest oder das Projekt auf GitHub mit einem Stern markierst. Vielen Dank für deine Unterstützung der Arbeit hinter der App.</string>
     <string name="support_development_donate">Spende, um die Entwicklung zu unterstützen</string>
     <string name="support_development_star">Stern auf GitHub geben</string>
     <string name="later">Später</string>
@@ -1082,7 +1082,7 @@
     <string name="together_welcome_host_title">Hoste eine Sitzung</string>
     <string name="together_welcome_join_body">Öffne den geteilten Link oder gib den Code ein und tippe Beitreten. Deine Warteschlange und Wiedergabe werden dem Host folgen.</string>
     <string name="together_welcome_permissions_body">Hosts können entscheiden, ob Gäste Songs hinzufügen oder die Wiedergabe kontrollieren können und ob sie eine Bestätigung zum Beitritt benötigen.</string>
-    <string name="gatekeeper_connection_blocked">Verbindung durch ArchiveTune Remote blockiert. Diese App konnte nicht als offizieller ArchiveTune-Build verifiziert werden. Installiere einen offiziellen Build von https://github.com/rukamori/ArchiveTune oder https://t.me/ArchiveTuneGC.</string>
+    <string name="gatekeeper_connection_blocked">Verbindung durch MaxTune Remote blockiert. Diese App konnte nicht als offizieller MaxTune-Build verifiziert werden. Installiere einen offiziellen Build von https://github.com/dineaca/MaxTune oder https://t.me/maxtune.</string>
     <string name="android_auto_show_play_all">Eintrag „Abspielen“ anzeigen</string>
     <string name="android_auto_show_play_all_desc">Zeigt oben in Ordnern, die sowohl Unterordner als auch Songs enthalten, eine Schaltfläche „Abspielen“ an</string>
     <string name="show_bitrate_in_lists">Audiodetails in Songlisten anzeigen</string>

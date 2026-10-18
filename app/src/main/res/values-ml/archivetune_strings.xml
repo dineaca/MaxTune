@@ -245,4 +245,9 @@
     <string name="settings_ai_features_title">AI സവിശേഷതകൾ</string>
     <string name="advanced_rich_presence">അഡ്വാൻസ്ഡ് റിച്ച് പ്രെസൻസ്</string>
     <string name="drive_backup_schedule">ഡ്രൈവ് ബാക്കപ്പ് ഷെഡ്യൂൾ</string>
-    </resources>
+    <string name="about_contributor_translation">വിവർത്തനങ്ങളിൽ സംഭാവന ചെയ്യുക</string>
+    <string name="about_license">ലൈസൻസുകൾ</string>
+    <string name="about_legal_notice">ലൈസൻസും വാറന്റിയും</string>
+    <string name="about_legal_notice_view_license">GNU GPL v3 വായിക്കുക</string>
+    <string name="about_legal_notice_view_source">സോഴ്സ് കോഡ് കാണുക</string>
+</resources>

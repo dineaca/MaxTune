@@ -258,4 +258,9 @@
     <string name="settings_ai_features_title">Funkce AI</string>
     <string name="advanced_rich_presence">Pokročilý Rich Presence</string>
     <string name="drive_backup_schedule">Plán zálohování na Disk</string>
+    <string name="about_contributor_translation">Přispějte překlady</string>
+    <string name="about_license">Licence</string>
+    <string name="about_legal_notice">Licence a záruka</string>
+    <string name="about_legal_notice_view_license">Přečíst GNU GPL v3</string>
+    <string name="about_legal_notice_view_source">Zobrazit zdrojový kód</string>
 </resources>

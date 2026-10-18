@@ -269,4 +269,9 @@
     <string name="settings_ai_features_title">ميزات الذكاء الاصطناعي</string>
     <string name="advanced_rich_presence">Rich Presence المتقدّم</string>
     <string name="drive_backup_schedule">جدولة النسخ الاحتياطي على Drive</string>
+    <string name="about_contributor_translation">ساهم بالترجمة</string>
+    <string name="about_license">التراخيص</string>
+    <string name="about_legal_notice">الترخيص والضمان</string>
+    <string name="about_legal_notice_view_license">اقرأ رخصة GNU GPL v3</string>
+    <string name="about_legal_notice_view_source">اعرض الكود المصدري</string>
 </resources>

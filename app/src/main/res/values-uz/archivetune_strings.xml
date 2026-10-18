@@ -248,4 +248,9 @@
     <string name="settings_ai_features_title">AI imkoniyatlari</string>
     <string name="advanced_rich_presence">Kengaytirilgan Rich Presence</string>
     <string name="drive_backup_schedule">Drive zaxira jadvali</string>
+    <string name="about_contributor_translation">Tarjimaga hissa qoʻshing</string>
+    <string name="about_license">Litsenziyalar</string>
+    <string name="about_legal_notice">Litsenziya va kafolat</string>
+    <string name="about_legal_notice_view_license">GNU GPL v3 ni oʻqish</string>
+    <string name="about_legal_notice_view_source">Manba kodini koʻrish</string>
 </resources>

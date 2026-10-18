@@ -245,4 +245,9 @@
     <string name="settings_ai_features_title">AI විශේෂාංග</string>
     <string name="advanced_rich_presence">උසස් Rich Presence</string>
     <string name="drive_backup_schedule">Drive බැකප් කාලසටහන</string>
+    <string name="about_contributor_translation">පරිවර්තන සඳහා දායක වන්න</string>
+    <string name="about_license">බලපත්‍ර</string>
+    <string name="about_legal_notice">බලපත්‍රය සහ වගකීම</string>
+    <string name="about_legal_notice_view_license">GNU GPL v3 කියවන්න</string>
+    <string name="about_legal_notice_view_source">මූලාශ්‍ර කේතය බලන්න</string>
 </resources>

@@ -580,7 +580,7 @@
     <string name="aod_customize_degree_value">%1$d°</string>
     <string name="aod_customize_percent_value">%1$d%%</string>
     <string name="aod_customize_sample_title">Midnight Archive</string>
-    <string name="aod_customize_sample_artist">moriee Ensemble</string>
+    <string name="aod_customize_sample_artist">MaxTune Ensemble</string>
     <string name="aod_customize_sample_album">Always On Sessions</string>
     <string name="aod_customize_sample_elapsed">1:24</string>
     <string name="aod_customize_sample_duration">3:48</string>
@@ -752,4 +752,9 @@
     <string name="day_mon">周一</string>
     <string name="day_tue">周二</string>
     <string name="day_wed">周三</string>
+    <string name="about_contributor_translation">参与翻译</string>
+    <string name="about_license">许可证</string>
+    <string name="about_legal_notice">许可证与担保</string>
+    <string name="about_legal_notice_view_license">阅读 GNU GPL v3</string>
+    <string name="about_legal_notice_view_source">查看源代码</string>
 </resources>

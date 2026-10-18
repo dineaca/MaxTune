@@ -257,4 +257,9 @@
     <string name="settings_ai_features_title">Funkcije UI</string>
     <string name="advanced_rich_presence">Napredni Rich Presence</string>
     <string name="drive_backup_schedule">Urnik varnostnega kopiranja na Drive</string>
+    <string name="about_contributor_translation">Prispevajte s prevodi</string>
+    <string name="about_license">Licence</string>
+    <string name="about_legal_notice">Licenca in garancija</string>
+    <string name="about_legal_notice_view_license">Preberite GNU GPL v3</string>
+    <string name="about_legal_notice_view_source">Ogled izvorne kode</string>
 </resources>

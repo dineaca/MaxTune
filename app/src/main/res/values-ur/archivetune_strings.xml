@@ -365,4 +365,9 @@
     <string name="settings_ai_features_title">مصنوعی ذہانت کی خصوصیات</string>
     <string name="advanced_rich_presence">جدید رچ پریزنس</string>
     <string name="drive_backup_schedule">ڈرائیو بیک اپ کا شیڈول</string>
+    <string name="about_contributor_translation">ترجمے میں حصہ ڈالیں</string>
+    <string name="about_license">لائسنس</string>
+    <string name="about_legal_notice">لائسنس اور وارنٹی</string>
+    <string name="about_legal_notice_view_license">GNU GPL v3 پڑھیں</string>
+    <string name="about_legal_notice_view_source">سورس کوڈ دیکھیں</string>
 </resources>

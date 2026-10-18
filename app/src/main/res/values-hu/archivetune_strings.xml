@@ -245,4 +245,9 @@
     <string name="settings_ai_features_title">AI-funkciók</string>
     <string name="advanced_rich_presence">Speciális Rich Presence</string>
     <string name="drive_backup_schedule">Drive-mentés ütemezése</string>
+    <string name="about_contributor_translation">Közreműködés a fordításban</string>
+    <string name="about_license">Licencek</string>
+    <string name="about_legal_notice">Licenc és garancia</string>
+    <string name="about_legal_notice_view_license">A GNU GPL v3 elolvasása</string>
+    <string name="about_legal_notice_view_source">Forráskód megtekintése</string>
 </resources>

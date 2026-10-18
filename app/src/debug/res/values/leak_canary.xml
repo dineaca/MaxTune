@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- ArchiveTune installs the object watcher itself so leak detection stays behind the
+    <!-- MaxTune installs the object watcher itself so leak detection stays behind the
          developer options switch instead of running from the moment the process starts. -->
     <bool name="leak_canary_watcher_auto_install">false</bool>
 

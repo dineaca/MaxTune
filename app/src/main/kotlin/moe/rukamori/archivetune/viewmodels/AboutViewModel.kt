@@ -23,13 +23,10 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import moe.rukamori.archivetune.BuildConfig
 import moe.rukamori.archivetune.R
-import moe.rukamori.archivetune.about.AboutContributor
-import moe.rukamori.archivetune.about.AboutContributorCollection
 import moe.rukamori.archivetune.about.AboutDependencyLicense
 import moe.rukamori.archivetune.about.AboutDependencyLicenseCollection
 import moe.rukamori.archivetune.about.AboutTranslationContributor
 import moe.rukamori.archivetune.about.AboutTranslationContributorCollection
-import moe.rukamori.archivetune.about.FetchAboutContributorsUseCase
 import moe.rukamori.archivetune.about.FetchAboutDependencyLicensesUseCase
 import moe.rukamori.archivetune.about.FetchAboutTranslationContributorsUseCase
 import moe.rukamori.archivetune.currentBuildHash
@@ -55,83 +52,58 @@ data class AboutUiModel(
     val versionName: String,
     val buildHash: String?,
     val buildVariant: String,
-    val primaryLinks: AboutLinkCollection,
-    val leadDeveloper: TeamMember,
-    val collaborators: TeamMemberCollection,
-    val respecters: TeamMemberCollection,
-    val contributorsState: AboutContributorsUiState,
-    val contributorsReadMoreUrl: String,
+    val actions: AboutActionCollection,
+    val licenseTextUrl: String,
+    val sourceCodeUrl: String,
     val activeDialog: AboutDialog,
     val translationContributorsState: AboutTranslationContributorsUiState,
     val dependencyLicensesState: AboutDependencyLicensesUiState,
 )
 
 @Immutable
-data class TeamMember(
-    val avatarUrl: String,
-    val name: String,
-    @StringRes val positionResId: Int,
-    val profileUrl: String?,
-    val links: AboutLinkCollection,
-)
+sealed interface AboutActionUiModel {
+    val id: String
 
-@Immutable
-data class TeamMemberCollection private constructor(
-    private val values: List<TeamMember>,
-) {
-    val size: Int get() = values.size
+    @get:DrawableRes
+    val iconResId: Int
 
-    operator fun get(index: Int): TeamMember = values[index]
+    @get:StringRes
+    val labelResId: Int
 
-    companion object {
-        fun of(vararg values: TeamMember): TeamMemberCollection = TeamMemberCollection(values.toList())
-    }
+    @Immutable
+    data class Link(
+        override val id: String,
+        @DrawableRes override val iconResId: Int,
+        @StringRes override val labelResId: Int,
+        val url: String,
+    ) : AboutActionUiModel
+
+    @Immutable
+    data class Dialog(
+        override val id: String,
+        @DrawableRes override val iconResId: Int,
+        @StringRes override val labelResId: Int,
+        val dialog: AboutDialog,
+    ) : AboutActionUiModel
 }
 
 @Immutable
-data class AboutLinkUiModel(
-    val id: String,
-    @DrawableRes val iconResId: Int,
-    @StringRes val labelResId: Int,
-    val url: String,
-)
-
-@Immutable
-data class AboutLinkCollection private constructor(
-    private val values: List<AboutLinkUiModel>,
+data class AboutActionCollection private constructor(
+    private val values: List<AboutActionUiModel>,
 ) {
     val size: Int get() = values.size
 
-    operator fun get(index: Int): AboutLinkUiModel = values[index]
-
-    fun forEach(action: (AboutLinkUiModel) -> Unit) {
-        values.forEach(action)
-    }
+    operator fun get(index: Int): AboutActionUiModel = values[index]
 
     companion object {
-        val Empty = AboutLinkCollection(emptyList())
-
-        fun of(vararg values: AboutLinkUiModel): AboutLinkCollection = AboutLinkCollection(values.toList())
+        fun of(vararg values: AboutActionUiModel): AboutActionCollection = AboutActionCollection(values.toList())
     }
-}
-
-sealed interface AboutContributorsUiState {
-    data object Loading : AboutContributorsUiState
-
-    data class Success(
-        val contributors: AboutContributorUiCollection,
-    ) : AboutContributorsUiState
-
-    data object Empty : AboutContributorsUiState
-
-    data class Error(
-        @StringRes val messageResId: Int,
-    ) : AboutContributorsUiState
 }
 
 enum class AboutDialog {
     NONE,
     TRANSLATION_CONTRIBUTORS,
+    LEGAL_NOTICE,
     DEPENDENCY_LICENSES,
 }
 
@@ -206,33 +178,6 @@ data class AboutDependencyLicenseUiCollection private constructor(
     }
 }
 
-@Immutable
-data class AboutContributorUiModel(
-    val login: String,
-    val avatarUrl: String,
-    val profileUrl: String,
-)
-
-@Immutable
-data class AboutContributorUiCollection private constructor(
-    private val values: List<AboutContributorUiModel>,
-) {
-    val size: Int get() = values.size
-    val isEmpty: Boolean get() = values.isEmpty()
-
-    operator fun get(index: Int): AboutContributorUiModel = values[index]
-
-    fun forEach(action: (AboutContributorUiModel) -> Unit) {
-        values.forEach(action)
-    }
-
-    companion object {
-        val Empty = AboutContributorUiCollection(emptyList())
-
-        fun from(values: List<AboutContributorUiModel>): AboutContributorUiCollection = AboutContributorUiCollection(values.toList())
-    }
-}
-
 sealed interface AboutScreenEffect {
     data class OpenUri(
         val uri: String,
@@ -243,7 +188,6 @@ sealed interface AboutScreenEffect {
 class AboutViewModel
     @Inject
     constructor(
-        private val fetchAboutContributors: FetchAboutContributorsUseCase,
         private val fetchTranslationContributors: FetchAboutTranslationContributorsUseCase,
         private val fetchDependencyLicenses: FetchAboutDependencyLicensesUseCase,
     ) : ViewModel() {
@@ -253,27 +197,26 @@ class AboutViewModel
         private val _effects = MutableSharedFlow<AboutScreenEffect>(extraBufferCapacity = 1)
         val effects = _effects.asSharedFlow()
 
-        private var contributorsJob: Job? = null
         private var translationContributorsJob: Job? = null
         private var dependencyLicensesJob: Job? = null
-        private var contributorsState: AboutContributorsUiState = AboutContributorsUiState.Loading
         private var translationContributorsState: AboutTranslationContributorsUiState =
             AboutTranslationContributorsUiState.Loading
         private var dependencyLicensesState: AboutDependencyLicensesUiState = AboutDependencyLicensesUiState.Loading
         private var activeDialog = AboutDialog.NONE
 
         init {
-            loadContributors()
-        }
-
-        fun retryContributors() {
-            loadContributors(force = true)
+            updateState()
         }
 
         fun openTranslationContributors() {
             activeDialog = AboutDialog.TRANSLATION_CONTRIBUTORS
             updateState()
             loadTranslationContributors()
+        }
+
+        fun openLegalNotice() {
+            activeDialog = AboutDialog.LEGAL_NOTICE
+            updateState()
         }
 
         fun openDependencyLicenses() {
@@ -298,40 +241,6 @@ class AboutViewModel
         fun openUri(uri: String) {
             if (uri.isBlank()) return
             _effects.tryEmit(AboutScreenEffect.OpenUri(uri))
-        }
-
-        private fun loadContributors(force: Boolean = false) {
-            if (!force && contributorsJob?.isActive == true) return
-            contributorsJob?.cancel()
-            contributorsState = AboutContributorsUiState.Loading
-            updateState()
-            contributorsJob =
-                viewModelScope.launch {
-                    contributorsState =
-                        try {
-                            fetchAboutContributors()
-                                .fold(
-                                    onSuccess = { contributors ->
-                                        val contributorUiModels =
-                                            contributors
-                                                .take(MaxDisplayedContributors)
-                                                .toUiCollection()
-                                        if (contributorUiModels.isEmpty) {
-                                            AboutContributorsUiState.Empty
-                                        } else {
-                                            AboutContributorsUiState.Success(contributorUiModels)
-                                        }
-                                    },
-                                    onFailure = {
-                                        AboutContributorsUiState.Error(R.string.error_unknown)
-                                    },
-                                )
-                        } catch (throwable: Throwable) {
-                            if (throwable is CancellationException) throw throwable
-                            AboutContributorsUiState.Error(R.string.error_unknown)
-                        }
-                    updateState()
-                }
         }
 
         private fun loadTranslationContributors(force: Boolean = false) {
@@ -410,201 +319,56 @@ class AboutViewModel
                 versionName = BuildConfig.VERSION_NAME,
                 buildHash = currentBuildHash,
                 buildVariant = if (BuildConfig.DEBUG) DebugBuildBadge else BuildConfig.ARCHITECTURE.uppercase(),
-                primaryLinks =
-                    AboutLinkCollection.of(
-                        AboutLinkUiModel(
-                            id = "github",
-                            iconResId = R.drawable.github,
-                            labelResId = R.string.about_content_desc_github,
-                            url = "https://github.com/rukamori/ArchiveTune",
-                        ),
-                        AboutLinkUiModel(
-                            id = "website",
-                            iconResId = R.drawable.website,
-                            labelResId = R.string.about_content_desc_website,
-                            url = "https://archivetune.koiiverse.cloud",
-                        ),
-                        AboutLinkUiModel(
-                            id = "telegram",
-                            iconResId = R.drawable.telegram,
-                            labelResId = R.string.about_content_desc_telegram,
-                            url = "https://t.me/ArchiveTuneGC",
-                        ),
-                        AboutLinkUiModel(
+                actions =
+                    AboutActionCollection.of(
+                        AboutActionUiModel.Link(
                             id = "donate",
                             iconResId = R.drawable.coffee,
                             labelResId = R.string.about_content_desc_donate,
-                            url = "https://koiiverse.cloud/donate",
+                            url = "https://ko-fi.com/dineaca",
                         ),
-                        AboutLinkUiModel(
-                            id = "discord",
-                            iconResId = R.drawable.discord,
-                            labelResId = R.string.discord,
-                            url = "https://discord.gg/XF2fpb9rTq",
+                        AboutActionUiModel.Link(
+                            id = "github",
+                            iconResId = R.drawable.github,
+                            labelResId = R.string.about_content_desc_github,
+                            url = RepositoryUrl,
                         ),
-                        AboutLinkUiModel(
+                        AboutActionUiModel.Dialog(
+                            id = "translation_contributors",
+                            iconResId = R.drawable.translate,
+                            labelResId = R.string.about_contributor_translation,
+                            dialog = AboutDialog.TRANSLATION_CONTRIBUTORS,
+                        ),
+                        AboutActionUiModel.Link(
+                            id = "telegram",
+                            iconResId = R.drawable.telegram,
+                            labelResId = R.string.about_content_desc_telegram,
+                            url = "https://t.me/maxtune",
+                        ),
+                        AboutActionUiModel.Link(
                             id = "privacy_policy",
                             iconResId = R.drawable.lock,
                             labelResId = R.string.privacy,
                             url = "https://archivetune.koiiverse.cloud/privacy",
                         ),
-                    ),
-                leadDeveloper =
-                    TeamMember(
-                        avatarUrl = "https://avatars.githubusercontent.com/u/107134739?v=4",
-                        name = "morieattonkatsu",
-                        positionResId = R.string.about_position_lead_dev,
-                        profileUrl = "https://github.com/rukamori",
-                        links =
-                            AboutLinkCollection.of(
-                                AboutLinkUiModel(
-                                    id = "github",
-                                    iconResId = R.drawable.github,
-                                    labelResId = R.string.about_content_desc_github,
-                                    url = "https://github.com/rukamori",
-                                ),
-                                AboutLinkUiModel(
-                                    id = "website",
-                                    iconResId = R.drawable.website,
-                                    labelResId = R.string.about_content_desc_website,
-                                    url = "https://koiiverse.cloud",
-                                ),
-                                AboutLinkUiModel(
-                                    id = "discord",
-                                    iconResId = R.drawable.alternate_email,
-                                    labelResId = R.string.about_content_desc_discord,
-                                    url = "https://discord.com/users/886971572668219392",
-                                ),
-                            ),
-                    ),
-                collaborators =
-                    TeamMemberCollection.of(
-                        TeamMember(
-                            avatarUrl = "https://avatars.githubusercontent.com/u/89002922?v=4",
-                            name = "Miko",
-                            positionResId = R.string.about_position_developers,
-                            profileUrl = "https://github.com/mikooochi",
-                            links =
-                                AboutLinkCollection.of(
-                                    AboutLinkUiModel(
-                                        id = "github",
-                                        iconResId = R.drawable.github,
-                                        labelResId = R.string.about_content_desc_github,
-                                        url = "https://github.com/mikooochi",
-                                    ),
-                                ),
+                        AboutActionUiModel.Dialog(
+                            id = "legal_notice",
+                            iconResId = R.drawable.security,
+                            labelResId = R.string.about_legal_notice,
+                            dialog = AboutDialog.LEGAL_NOTICE,
                         ),
-                        TeamMember(
-                            avatarUrl = "https://avatars.githubusercontent.com/u/195509093?v=4",
-                            name = "Shino",
-                            positionResId = R.string.about_position_developers,
-                            profileUrl = "https://github.com/shinonatsukii",
-                            links =
-                                AboutLinkCollection.of(
-                                    AboutLinkUiModel(
-                                        id = "github",
-                                        iconResId = R.drawable.github,
-                                        labelResId = R.string.about_content_desc_github,
-                                        url = "https://github.com/shinonatsukii",
-                                    ),
-                                    AboutLinkUiModel(
-                                        id = "telegram",
-                                        iconResId = R.drawable.alternate_email,
-                                        labelResId = R.string.about_content_desc_telegram,
-                                        url = "https://t.me/shinonatsukii",
-                                    ),
-                                ),
-                        ),
-                        TeamMember(
-                            avatarUrl = "https://avatars.githubusercontent.com/u/93458424?v=4",
-                            name = "WTTexe",
-                            positionResId = R.string.about_position_developers,
-                            profileUrl = "https://github.com/Windowstechtips",
-                            links =
-                                AboutLinkCollection.of(
-                                    AboutLinkUiModel(
-                                        id = "github",
-                                        iconResId = R.drawable.github,
-                                        labelResId = R.string.about_content_desc_github,
-                                        url = "https://github.com/Windowstechtips",
-                                    ),
-                                    AboutLinkUiModel(
-                                        id = "discord",
-                                        iconResId = R.drawable.alternate_email,
-                                        labelResId = R.string.about_content_desc_discord,
-                                        url = "https://discord.com/users/840839409640800258",
-                                    ),
-                                ),
-                        ),
-                        TeamMember(
-                            avatarUrl = "https://avatars.githubusercontent.com/u/203143605?v=4",
-                            name = "Yuki/Reze",
-                            positionResId = R.string.about_position_yuki,
-                            profileUrl = "https://github.com/4nx3b",
-                            links =
-                                AboutLinkCollection.of(
-                                    AboutLinkUiModel(
-                                        id = "github",
-                                        iconResId = R.drawable.github,
-                                        labelResId = R.string.about_content_desc_github,
-                                        url = "https://github.com/4nx3b",
-                                    ),
-                                ),
+                        AboutActionUiModel.Dialog(
+                            id = "dependency_licenses",
+                            iconResId = R.drawable.info,
+                            labelResId = R.string.about_license,
+                            dialog = AboutDialog.DEPENDENCY_LICENSES,
                         ),
                     ),
-                respecters =
-                    TeamMemberCollection.of(
-                        TeamMember(
-                            avatarUrl = "https://avatars.githubusercontent.com/u/80542861?v=4",
-                            name = "MO AGAMY",
-                            positionResId = R.string.about_position_mo_agamy,
-                            profileUrl = "https://github.com/mostafaalagamy",
-                            links =
-                                AboutLinkCollection.of(
-                                    AboutLinkUiModel(
-                                        id = "github",
-                                        iconResId = R.drawable.github,
-                                        labelResId = R.string.about_content_desc_github,
-                                        url = "https://github.com/mostafaalagamy",
-                                    ),
-                                ),
-                        ),
-                        TeamMember(
-                            avatarUrl = "https://avatars.githubusercontent.com/u/110614797?v=4",
-                            name = "Zion Huang",
-                            positionResId = R.string.about_position_zion_huang,
-                            profileUrl = "https://github.com/z-huang",
-                            links =
-                                AboutLinkCollection.of(
-                                    AboutLinkUiModel(
-                                        id = "github",
-                                        iconResId = R.drawable.github,
-                                        labelResId = R.string.about_content_desc_github,
-                                        url = "https://github.com/z-huang",
-                                    ),
-                                ),
-                        ),
-                    ),
-                contributorsState = contributorsState,
-                contributorsReadMoreUrl = ContributorsReadMoreUrl,
+                licenseTextUrl = LicenseTextUrl,
+                sourceCodeUrl = RepositoryUrl,
                 activeDialog = activeDialog,
                 translationContributorsState = translationContributorsState,
                 dependencyLicensesState = dependencyLicensesState,
-            )
-
-        private fun AboutContributorCollection.toUiCollection(): AboutContributorUiCollection {
-            val contributors = ArrayList<AboutContributorUiModel>(MaxDisplayedContributors)
-            forEach { contributor ->
-                contributors.add(contributor.toUiModel())
-            }
-            return AboutContributorUiCollection.from(contributors)
-        }
-
-        private fun AboutContributor.toUiModel(): AboutContributorUiModel =
-            AboutContributorUiModel(
-                login = login,
-                avatarUrl = avatarUrl,
-                profileUrl = profileUrl,
             )
 
         private fun AboutTranslationContributorCollection.toUiCollection(): AboutTranslationContributorUiCollection {
@@ -637,8 +401,8 @@ class AboutViewModel
             )
 
         private companion object {
-            const val MaxDisplayedContributors = 20
             const val DebugBuildBadge = "DEBUG"
-            const val ContributorsReadMoreUrl = "https://github.com/rukamori/ArchiveTune/graphs/contributors"
+            const val RepositoryUrl = "https://github.com/dineaca/MaxTune"
+            const val LicenseTextUrl = "https://www.gnu.org/licenses/gpl-3.0.html"
         }
     }

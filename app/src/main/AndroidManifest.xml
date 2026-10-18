@@ -226,7 +226,7 @@
 
         <service
             android:name=".playback.MusicService"
-            android:icon="@mipmap/icon_pack_9e93960b0c46754338571b4f"
+            android:icon="@mipmap/ic_launcher"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback"
             tools:ignore="ExportedService">

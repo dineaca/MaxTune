@@ -88,6 +88,12 @@ enum class HomeTopBarAction {
 val HomeTopBarActionOrderKey = stringPreferencesKey("homeTopBarActionOrder")
 val HomeTopBarActionHiddenKey = stringSetPreferencesKey("homeTopBarActionHidden")
 
+/**
+ * The in-app News feature is switched off: it has no MaxTune news source yet. While false, the
+ * News top-bar button is hidden everywhere and no news feed is fetched.
+ */
+const val NewsFeatureEnabled = false
+
 /** Whether the floating "…" button (music recognition, Music Together, shuffle) shows on Home. */
 val ShowHomeOverflowFabKey = booleanPreferencesKey("showHomeOverflowFab")
 
@@ -98,7 +104,8 @@ fun String?.toHomeTopBarActionOrder(): List<HomeTopBarAction> {
             .split(",")
             .mapNotNull { name -> HomeTopBarAction.entries.firstOrNull { it.name == name.trim() } }
             .distinct()
-    return parsed + HomeTopBarAction.entries.filterNot(parsed::contains)
+    return (parsed + HomeTopBarAction.entries.filterNot(parsed::contains))
+        .filter { NewsFeatureEnabled || it != HomeTopBarAction.NEWS }
 }
 
 fun List<HomeTopBarAction>.toHomeTopBarActionPreference(): String = distinct().joinToString(",") { it.name }

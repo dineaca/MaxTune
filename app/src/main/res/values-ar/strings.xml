@@ -914,7 +914,7 @@
     <string name="discord_image_album_artwork">غلاف الألبوم</string>
     <string name="discord_image_artist_artwork">صورة الفنان</string>
     <string name="support_development_title">دعم التطوير</string>
-    <string name="support_development_message">مرحبًا! أنا rukamori، مطور ArchiveTune. إذا كسب ArchiveTune مكاناً في استماعك اليومي، يمكنك المساعدة في استمرار تطويره بالتبرع أو إعطاء نجمة للمشروع على GitHub. شكرًا لدعمك للعمل خلف التطبيق.</string>
+    <string name="support_development_message">مرحبًا! أنا dineaca، مطور MaxTune. إذا كسب MaxTune مكاناً في استماعك اليومي، يمكنك المساعدة في استمرار تطويره بالتبرع أو إعطاء نجمة للمشروع على GitHub. شكرًا لدعمك للعمل خلف التطبيق.</string>
     <string name="support_development_donate">تبرع لدعم التطوير</string>
     <string name="support_development_star">نجمة على GitHub</string>
     <string name="later">لاحقًا</string>
@@ -1212,7 +1212,7 @@
     <string name="backup_now">نسخ احتياطي الآن</string>
     <string name="scheduled_backup_load_failed">تعذر تحميل إعدادات النسخ الاحتياطي المجدول</string>
     <string name="scheduled_backup_update_failed">تعذر حفظ إعدادات النسخ الاحتياطي المجدول</string>
-    <string name="gatekeeper_connection_blocked">تم حظر الاتصال بواسطة ArchiveTune Remote. لم يتم التحقق من هذا التطبيق كإصدار رسمي من ArchiveTune. قم بتثبيت إصدار رسمي من https://github.com/rukamori/ArchiveTune أو https://t.me/ArchiveTuneGC.</string>
+    <string name="gatekeeper_connection_blocked">تم حظر الاتصال بواسطة MaxTune Remote. لم يتم التحقق من هذا التطبيق كإصدار رسمي من MaxTune. قم بتثبيت إصدار رسمي من https://github.com/dineaca/MaxTune أو https://t.me/maxtune.</string>
     <string name="android_auto_show_play_all">عرض خيار \"تشغيل\"</string>
     <string name="android_auto_show_play_all_desc">عرض زر \"تشغيل\" في أعلى عقد التصفح التي تحتوي على مزيج من المجلدات الفرعية والأغاني</string>
     <string name="show_bitrate_in_lists">عرض تفاصيل الصوت في قوائم الأغاني</string>

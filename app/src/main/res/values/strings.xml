@@ -866,7 +866,7 @@
     <string name="target_language">Target Language</string>
     <string name="close_dialog">Close</string>
     <string name="support_development_title">Support development</string>
-    <string name="support_development_message">Hey there! I\'m rukamori, the developer of ArchiveTune. If ArchiveTune has earned a place in your daily listening, you can help keep it moving forward by donating or starring the project on GitHub. Thanks for supporting the work behind the app.</string>
+    <string name="support_development_message">Hey there! I\'m dineaca, the developer of MaxTune. If MaxTune has earned a place in your daily listening, you can help keep it moving forward by donating or starring the project on GitHub. Thanks for supporting the work behind the app.</string>
     <string name="support_development_donate">Donate to support development</string>
     <string name="support_development_star">Star on GitHub</string>
     <string name="later">Later</string>
@@ -1216,7 +1216,7 @@
     <string name="backup_now">Backup now</string>
     <string name="scheduled_backup_load_failed">Scheduled backup settings could not be loaded</string>
     <string name="scheduled_backup_update_failed">Scheduled backup settings could not be saved</string>
-    <string name="gatekeeper_connection_blocked">Connection blocked by ArchiveTune Remote. This app could not be verified as an official ArchiveTune build. Install an official build from https://github.com/rukamori/ArchiveTune or https://t.me/ArchiveTuneGC.</string>
+    <string name="gatekeeper_connection_blocked">Connection blocked by MaxTune Remote. This app could not be verified as an official MaxTune build. Install an official build from https://github.com/dineaca/MaxTune or https://t.me/maxtune.</string>
     <string name="android_auto_show_play_all">Show \"Play\" entry</string>
     <string name="android_auto_show_play_all_desc">Show a \"Play\" button at the top of browse nodes that contain a mix of sub-folders and songs</string>
     <string name="show_bitrate_in_lists">Display audio details in songs lists</string>

@@ -118,7 +118,7 @@
     <string name="aod_customize_degree_value">%1$d°</string>
     <string name="aod_customize_percent_value">%1$d%%</string>
     <string name="aod_customize_sample_title">Midnight Archive（歌曲名稱）</string>
-    <string name="aod_customize_sample_artist">moriee Ensemble（藝人名稱）</string>
+    <string name="aod_customize_sample_artist">MaxTune Ensemble（藝人名稱）</string>
     <string name="aod_customize_sample_album">Always On Sessions（專輯名稱）</string>
     <string name="aod_customize_sample_elapsed">1:25</string>
     <string name="aod_customize_sample_duration">3:48</string>
@@ -602,7 +602,7 @@
     <string name="about_archive_tune_team">團隊</string>
     <string name="about_respecter">特別鳴謝</string>
     <string name="about_contributors">貢獻者</string>
-    <string name="about_contributor_translation">翻譯貢獻者</string>
+    <string name="about_contributor_translation">協助翻譯</string>
     <string name="about_license">授權條款</string>
     <string name="about_license_unknown">未知條款</string>
     <string name="about_position_lead_dev">Eh?</string>
@@ -930,4 +930,7 @@
     <string name="ai_usage_lyrics">歌詞翻譯：可隨時將同步或純文字歌詞翻譯成您的語言。</string>
     <string name="ai_usage_mixes">個人化合輯：根據您最近的收聽記錄建立「為您精選的專屬合輯」。</string>
     <string name="ai_usage_hint">請在下方設定提供者、API 金鑰與模型以啟用這些功能。每個提供者都會記住各自的 API 金鑰與模型。</string>
+    <string name="about_legal_notice">授權與擔保</string>
+    <string name="about_legal_notice_view_license">閱讀 GNU GPL v3</string>
+    <string name="about_legal_notice_view_source">檢視原始碼</string>
 </resources>

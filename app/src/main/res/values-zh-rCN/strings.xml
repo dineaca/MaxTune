@@ -944,7 +944,7 @@
     <string name="discord_image_artist_artwork">艺人图片</string>
     <string name="discord_image_album_artwork">专辑封面</string>
     <string name="support_development_title">支持项目开发</string>
-    <string name="support_development_message">你好！我是 ArchiveTune 的开发者 rukamori。如果 ArchiveTune 已经成为你日常听歌不可或缺的一部分，欢迎通过捐赠或在 GitHub 上点亮 Star 来支持后续的开发与维护。感谢你对本应用的支持与鼓励！</string>
+    <string name="support_development_message">你好！我是 MaxTune 的开发者 dineaca。如果 MaxTune 已经成为你日常听歌不可或缺的一部分，欢迎通过捐赠或在 GitHub 上点亮 Star 来支持后续的开发与维护。感谢你对本应用的支持与鼓励！</string>
     <string name="support_development_donate">捐赠支持开发</string>
     <string name="support_development_star">在 GitHub 点亮 Star</string>
     <string name="later">以后再说</string>
@@ -1139,7 +1139,7 @@
     <string name="backup_now">立即备份</string>
     <string name="scheduled_backup_load_failed">无法加载计划自动备份设置</string>
     <string name="scheduled_backup_update_failed">无法保存计划自动备份设置</string>
-    <string name="gatekeeper_connection_blocked">连接已被 ArchiveTune Remote 拒绝。当前应用未能通过官方 ArchiveTune 构建验证。请从 https://github.com/rukamori/ArchiveTune 或 https://t.me/ArchiveTuneGC 获取官方构建版本</string>
+    <string name="gatekeeper_connection_blocked">连接已被 MaxTune Remote 拒绝。当前应用未能通过官方 MaxTune 构建验证。请从 https://github.com/dineaca/MaxTune 或 https://t.me/maxtune 获取官方构建版本</string>
     <string name="android_auto_show_play_all">显示“播放”入口</string>
     <string name="android_auto_show_play_all_desc">在同时包含子文件夹和歌曲的浏览节点顶部显示“播放”按钮</string>
     <string name="show_bitrate_in_lists">在歌曲列表中显示音频详情</string>

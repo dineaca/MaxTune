@@ -86,6 +86,8 @@ class MusicTogetherRepository
             serviceFlow.value = service
         }
 
+        suspend fun isOnlineModeAvailable(): Boolean = TogetherOnlineEndpoint.isConfigured(context.dataStore)
+
         suspend fun setDisplayName(displayName: String) {
             context.dataStore.edit { preferences ->
                 preferences[TogetherDisplayNameKey] = displayName

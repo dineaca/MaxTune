@@ -14,6 +14,9 @@ import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.request.get
 import io.ktor.client.statement.bodyAsText
+import io.ktor.http.HttpStatusCode
+import io.ktor.http.isSuccess
+import kotlinx.coroutines.CancellationException
 import moe.rukamori.archivetune.constants.TogetherOnlineEndpointCacheKey
 import moe.rukamori.archivetune.constants.TogetherOnlineEndpointLastCheckedAtKey
 import moe.rukamori.archivetune.utils.getAsync
@@ -22,7 +25,7 @@ import java.util.concurrent.TimeUnit
 
 object TogetherOnlineEndpoint {
     private const val EndpointSourceUrl =
-        "https://raw.githubusercontent.com/rukamori/ArchiveTune/refs/heads/dev/ArchiveTuneKoiverseServer.txt"
+        "https://raw.githubusercontent.com/dineaca/MaxTune/refs/heads/dev/MaxTuneKoiverseServer.txt"
 
     private const val CacheTtlMs: Long = 6 * 60 * 60 * 1000L
 
@@ -45,34 +48,73 @@ object TogetherOnlineEndpoint {
 
         if (cached.isNotBlank() && now - lastCheckedAt < CacheTtlMs) return cached
 
-        val fetched = fetchEndpointFromSourceOrNull()
-        if (fetched != null) {
-            dataStore.edit { prefs ->
-                prefs[TogetherOnlineEndpointCacheKey] = fetched
-                prefs[TogetherOnlineEndpointLastCheckedAtKey] = now
+        return when (val result = fetchEndpointFromSource()) {
+            is EndpointFetchResult.Configured -> {
+                dataStore.edit { prefs ->
+                    prefs[TogetherOnlineEndpointCacheKey] = result.baseUrl
+                    prefs[TogetherOnlineEndpointLastCheckedAtKey] = now
+                }
+                result.baseUrl
             }
-            return fetched
-        }
 
-        if (cached.isNotBlank()) {
-            dataStore.edit { prefs ->
-                prefs[TogetherOnlineEndpointLastCheckedAtKey] = now
+            EndpointFetchResult.NotConfigured -> {
+                // The source file is missing or holds no usable URL: Together Online is
+                // switched off, so drop any previously cached endpoint as well.
+                dataStore.edit { prefs ->
+                    prefs.remove(TogetherOnlineEndpointCacheKey)
+                    prefs[TogetherOnlineEndpointLastCheckedAtKey] = now
+                }
+                null
             }
-            return cached
-        }
 
-        dataStore.edit { prefs ->
-            prefs[TogetherOnlineEndpointLastCheckedAtKey] = now
+            EndpointFetchResult.Unreachable -> {
+                dataStore.edit { prefs ->
+                    prefs[TogetherOnlineEndpointLastCheckedAtKey] = now
+                }
+                cached.ifBlank { null }
+            }
         }
-        return null
     }
 
-    private suspend fun fetchEndpointFromSourceOrNull(): String? {
+    /** True when the endpoint source file currently specifies a usable Together Online server. */
+    suspend fun isConfigured(dataStore: DataStore<Preferences>): Boolean = baseUrlOrNull(dataStore) != null
+
+    private sealed interface EndpointFetchResult {
+        data class Configured(
+            val baseUrl: String,
+        ) : EndpointFetchResult
+
+        data object NotConfigured : EndpointFetchResult
+
+        data object Unreachable : EndpointFetchResult
+    }
+
+    private suspend fun fetchEndpointFromSource(): EndpointFetchResult {
+        val response =
+            try {
+                httpClient.get(EndpointSourceUrl)
+            } catch (exception: CancellationException) {
+                throw exception
+            } catch (exception: Exception) {
+                return EndpointFetchResult.Unreachable
+            }
+        if (response.status == HttpStatusCode.NotFound) return EndpointFetchResult.NotConfigured
+        if (!response.status.isSuccess()) return EndpointFetchResult.Unreachable
+
         val text =
-            runCatching { httpClient.get(EndpointSourceUrl).bodyAsText() }
-                .getOrNull()
-                ?.trim()
-                .orEmpty()
+            try {
+                response.bodyAsText()
+            } catch (exception: CancellationException) {
+                throw exception
+            } catch (exception: Exception) {
+                return EndpointFetchResult.Unreachable
+            }
+        val baseUrl = parseBaseUrlOrNull(text) ?: return EndpointFetchResult.NotConfigured
+        return EndpointFetchResult.Configured(baseUrl)
+    }
+
+    private fun parseBaseUrlOrNull(source: String): String? {
+        val text = source.trim()
         if (text.isBlank()) return null
 
         val candidate =

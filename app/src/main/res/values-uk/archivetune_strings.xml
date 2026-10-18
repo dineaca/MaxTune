@@ -536,4 +536,9 @@
     <string name="local_songs_no_matches_desc">Спробуйте ввести іншу назву пісні, виконавця або альбому.</string>
     <string name="sort_by_album">Альбом</string>
     <string name="lyrics_line_blur">Розмиті рядки тексту пісні</string>
+    <string name="about_contributor_translation">Допомогти з перекладом</string>
+    <string name="about_license">Ліцензії</string>
+    <string name="about_legal_notice">Ліцензія та гарантії</string>
+    <string name="about_legal_notice_view_license">Прочитати GNU GPL v3</string>
+    <string name="about_legal_notice_view_source">Вихідний код</string>
 </resources>

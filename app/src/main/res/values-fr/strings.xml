@@ -676,7 +676,7 @@
     <string name="success_rate">Taux de réussite</string>
     <string name="providers">Fournisseurs</string>
     <string name="support_development_title">Soutenir le développement</string>
-    <string name="support_development_message">Salut ! Je m\'appelle rukamori, je suis le développeur d\'ArchiveTune. Si ArchiveTune fait désormais partie de vos habitudes d\'écoute quotidiennes, vous pouvez contribuer à son développement en faisant un don ou en ajoutant le projet à vos favoris sur GitHub. Merci de soutenir le travail qui se cache derrière cette application.</string>
+    <string name="support_development_message">Salut ! Je m\'appelle dineaca, je suis le développeur de MaxTune. Si MaxTune fait désormais partie de vos habitudes d\'écoute quotidiennes, vous pouvez contribuer à son développement en faisant un don ou en ajoutant le projet à vos favoris sur GitHub. Merci de soutenir le travail qui se cache derrière cette application.</string>
     <string name="support_development_donate">Faites un don pour soutenir le développement</string>
     <string name="support_development_star">Ajouter à vos favoris sur GitHub</string>
     <string name="later">Plus tard</string>
@@ -1167,7 +1167,7 @@
     <string name="backup_now">Sauvegarder maintenant</string>
     <string name="scheduled_backup_load_failed">Impossible de charger les paramètres de sauvegarde planifiée</string>
     <string name="scheduled_backup_update_failed">Impossible d\'enregistrer les paramètres de sauvegarde planifiée</string>
-    <string name="gatekeeper_connection_blocked">Connexion bloquée par ArchiveTune Remote. Il n\'a pas été possible de vérifier que cette application correspondait à une version officielle d\'ArchiveTune. Installez une version officielle à partir de https://github.com/rukamori/ArchiveTune ou https://t.me/ArchiveTuneGC.</string>
+    <string name="gatekeeper_connection_blocked">Connexion bloquée par MaxTune Remote. Il n\'a pas été possible de vérifier que cette application correspondait à une version officielle de MaxTune. Installez une version officielle à partir de https://github.com/dineaca/MaxTune ou https://t.me/maxtune.</string>
     <string name="android_auto_show_play_all">Afficher l\'entrée « Lire »</string>
     <string name="android_auto_show_play_all_desc">Afficher un bouton « Lire » en haut des nœuds de navigation contenant à la fois des sous-dossiers et des titres</string>
     <string name="show_bitrate_in_lists">Afficher les détails audio dans les listes de titres</string>

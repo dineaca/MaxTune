@@ -4,9 +4,6 @@
 [submodule "lyrics"]
 	path = lyrics
 	url = https://github.com/dineaca/lyrics.git
-[submodule "IconPack"]
-	path = IconPack
-	url = https://github.com/dineaca/IconPack.git
 [submodule "morideobfuscator"]
 	path = morideobfuscator
 	url = https://github.com/dineaca/morideobfuscator.git

@@ -385,7 +385,7 @@
     <string name="aod_customize_degree_value">%1$d°</string>
     <string name="aod_customize_percent_value">%1$d%%</string>
     <string name="aod_customize_sample_title">Midnight Archive</string>
-    <string name="aod_customize_sample_artist">moriee Ensemble</string>
+    <string name="aod_customize_sample_artist">MaxTune Ensemble</string>
     <string name="aod_customize_sample_album">جلسات العرض الدائم</string>
     <string name="aod_customize_sample_elapsed">1:24</string>
     <string name="aod_customize_sample_duration">3:48</string>
@@ -681,8 +681,8 @@
     <string name="about_archive_tune_team">الفريق</string>
     <string name="about_respecter">داعم</string>
     <string name="about_contributors">المساهمون</string>
-    <string name="about_contributor_translation">ترجمة المساهمين</string>
-    <string name="about_license">الترخيص</string>
+    <string name="about_contributor_translation">ساهم في الترجمة</string>
+    <string name="about_license">التراخيص</string>
     <string name="about_license_unknown">ترخيص مجهول</string>
     <string name="about_position_lead_dev">ماذا؟</string>
     <string name="about_position_developers">مطور | الفريق</string>
@@ -890,4 +890,7 @@
     <string name="settings_ai_features_title">ميزات الذكاء الاصطناعي</string>
     <string name="advanced_rich_presence">Rich Presence المتقدم</string>
     <string name="drive_backup_schedule">جدول النسخ الاحتياطي على Drive</string>
+    <string name="about_legal_notice">الترخيص والضمان</string>
+    <string name="about_legal_notice_view_license">اقرأ رخصة GNU GPL v3</string>
+    <string name="about_legal_notice_view_source">عرض الشيفرة المصدرية</string>
 </resources>

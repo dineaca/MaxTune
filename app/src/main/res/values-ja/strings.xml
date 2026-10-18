@@ -816,7 +816,7 @@
     <string name="target_language">対象言語</string>
     <string name="close_dialog">閉じる</string>
     <string name="support_development_title">サポート開発</string>
-    <string name="support_development_message">ちょっと、そこ！ ArchiveTune開発者のrukamoriです。 ArchiveTune が毎日のリスニングに活用されている場合は、GitHub でプロジェクトに寄付したりスターを付けたりすることで、ArchiveTune を前進させることができます。アプリの開発にご協力いただきありがとうございます。</string>
+    <string name="support_development_message">ちょっと、そこ！ MaxTune開発者のdineacaです。 MaxTune が毎日のリスニングに活用されている場合は、GitHub でプロジェクトに寄付したりスターを付けたりすることで、MaxTune を前進させることができます。アプリの開発にご協力いただきありがとうございます。</string>
     <string name="support_development_donate">開発をサポートするために寄付する</string>
     <string name="support_development_star">GitHub でスターを付ける</string>
     <string name="later">後で</string>
@@ -1157,7 +1157,7 @@
     <string name="backup_now">今すぐバックアップ</string>
     <string name="scheduled_backup_load_failed">スケジュールされたバックアップ設定をロードできませんでした</string>
     <string name="scheduled_backup_update_failed">スケジュールされたバックアップ設定を保存できませんでした</string>
-    <string name="gatekeeper_connection_blocked">ArchiveTune Remote によって接続がブロックされました。このアプリは正式な ArchiveTune ビルドとして検証できませんでした。 https://github.com/rukamori/ArchiveTune または https://t.me/ArchiveTuneGC から公式ビルドをインストールします。</string>
+    <string name="gatekeeper_connection_blocked">MaxTune Remote によって接続がブロックされました。このアプリは正式な MaxTune ビルドとして検証できませんでした。 https://github.com/dineaca/MaxTune または https://t.me/maxtune から公式ビルドをインストールします。</string>
     <string name="android_auto_show_play_all">「再生」エントリを表示</string>
     <string name="android_auto_show_play_all_desc">サブフォルダと曲が混在する閲覧ノードの上部に「再生」ボタンを表示します</string>
     <string name="show_bitrate_in_lists">曲リストに音声情報を表示</string>

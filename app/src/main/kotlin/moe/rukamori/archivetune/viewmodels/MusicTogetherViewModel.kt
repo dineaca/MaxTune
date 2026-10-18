@@ -32,6 +32,7 @@ import kotlinx.coroutines.withContext
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.playback.MusicService
 import moe.rukamori.archivetune.together.AttachMusicTogetherServiceUseCase
+import moe.rukamori.archivetune.together.CheckTogetherOnlineAvailabilityUseCase
 import moe.rukamori.archivetune.together.MusicTogetherConnectionMode
 import moe.rukamori.archivetune.together.MusicTogetherPreferences
 import moe.rukamori.archivetune.together.MusicTogetherSessionActionsUseCase
@@ -142,6 +143,7 @@ data class MusicTogetherPlaybackUiModel(
 
 @Immutable
 data class MusicTogetherHostUiModel(
+    val onlineAvailable: Boolean,
     val onlineMode: Boolean,
     val displayName: String,
     val port: Int,
@@ -155,6 +157,7 @@ data class MusicTogetherHostUiModel(
 
 @Immutable
 data class MusicTogetherJoinUiModel(
+    val onlineAvailable: Boolean,
     val onlineMode: Boolean,
     val input: String,
     @StringRes val hintResId: Int,
@@ -230,9 +233,13 @@ class MusicTogetherViewModel
         private val attachMusicTogetherService: AttachMusicTogetherServiceUseCase,
         private val updatePreferences: UpdateMusicTogetherPreferencesUseCase,
         private val sessionActions: MusicTogetherSessionActionsUseCase,
+        private val checkTogetherOnlineAvailability: CheckTogetherOnlineAvailabilityUseCase,
     ) : ViewModel() {
         private val hostModeOnline = MutableStateFlow(false)
         private val joinModeOnline = MutableStateFlow(false)
+
+        // Online mode is offered only when the Together Online endpoint file specifies a server.
+        private val onlineAvailable = MutableStateFlow(false)
         private val dialog = MutableStateFlow<MusicTogetherDialogUiState>(MusicTogetherDialogUiState.None)
         private val welcomeDismissedThisSession = MutableStateFlow(false)
         private val welcomeDontShowAgain = MutableStateFlow(true)
@@ -291,12 +298,18 @@ class MusicTogetherViewModel
                     welcomeDismissed = welcomeDismissed,
                 )
             }.let { inputs ->
-                combine(inputs, welcomeDontShowAgain, activityLog) { stateInputs, dontShowAgain, log ->
+                combine(
+                    inputs,
+                    welcomeDontShowAgain,
+                    activityLog,
+                    onlineAvailable,
+                ) { stateInputs, dontShowAgain, log, isOnlineAvailable ->
                     val screenState: MusicTogetherScreenState =
                         MusicTogetherScreenState.Success(
                             stateInputs.snapshot.toUiModel(
-                                hostOnline = stateInputs.hostOnline,
-                                joinOnline = stateInputs.joinOnline,
+                                onlineAvailable = isOnlineAvailable,
+                                hostOnline = stateInputs.hostOnline && isOnlineAvailable,
+                                joinOnline = stateInputs.joinOnline && isOnlineAvailable,
                                 dialogState = stateInputs.dialogState,
                                 welcomeDismissed = stateInputs.welcomeDismissed,
                                 dontShowAgain = dontShowAgain,
@@ -315,6 +328,16 @@ class MusicTogetherViewModel
             )
 
         init {
+            viewModelScope.launch(Dispatchers.IO) {
+                onlineAvailable.value =
+                    try {
+                        checkTogetherOnlineAvailability()
+                    } catch (exception: CancellationException) {
+                        throw exception
+                    } catch (exception: Exception) {
+                        false
+                    }
+            }
             viewModelScope.launch {
                 snapshots
                     .map { it.sessionState }
@@ -402,12 +425,14 @@ class MusicTogetherViewModel
         }
 
         fun setHostModeOnline(value: Boolean) {
+            if (value && !onlineAvailable.value) return
             hostModeOnline.value = value
         }
 
         fun setJoinModeOnline(value: Boolean) {
             val model = successModel()
             if (model?.join?.disabled == true) return
+            if (value && !onlineAvailable.value) return
             joinModeOnline.value = value
         }
 
@@ -527,6 +552,7 @@ class MusicTogetherViewModel
         }
 
         private fun MusicTogetherSnapshot.toUiModel(
+            onlineAvailable: Boolean,
             hostOnline: Boolean,
             joinOnline: Boolean,
             dialogState: MusicTogetherDialogUiState,
@@ -625,6 +651,7 @@ class MusicTogetherViewModel
             val playback = roomState.toPlaybackUiModel()
             val host =
                 MusicTogetherHostUiModel(
+                    onlineAvailable = onlineAvailable,
                     onlineMode = hostOnline,
                     displayName = preferences.displayName,
                     port = preferences.port,
@@ -644,6 +671,7 @@ class MusicTogetherViewModel
                 }
             val join =
                 MusicTogetherJoinUiModel(
+                    onlineAvailable = onlineAvailable,
                     onlineMode = joinOnline,
                     input = joinInput,
                     hintResId = if (joinOnline) R.string.together_join_code_hint else R.string.together_join_link_hint,

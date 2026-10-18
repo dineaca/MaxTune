@@ -36,6 +36,14 @@ class ObserveMusicTogetherStateUseCase
             }
     }
 
+class CheckTogetherOnlineAvailabilityUseCase
+    @Inject
+    constructor(
+        private val repository: MusicTogetherRepository,
+    ) {
+        suspend operator fun invoke(): Boolean = repository.isOnlineModeAvailable()
+    }
+
 class UpdateMusicTogetherPreferencesUseCase
     @Inject
     constructor(

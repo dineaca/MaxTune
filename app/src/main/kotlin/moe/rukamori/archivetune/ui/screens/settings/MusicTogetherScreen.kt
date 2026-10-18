@@ -690,22 +690,24 @@ private fun HostControlsCard(
         subtitleResId = R.string.together_display_name,
         accent = MaterialTheme.colorScheme.primary,
     ) {
-        SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-            SegmentedButton(
-                selected = !host.onlineMode,
-                onClick = { viewModel.setHostModeOnline(false) },
-                shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
-                icon = {},
-            ) {
-                Text(text = stringResource(R.string.together_lan))
-            }
-            SegmentedButton(
-                selected = host.onlineMode,
-                onClick = { viewModel.setHostModeOnline(true) },
-                shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
-                icon = {},
-            ) {
-                Text(text = stringResource(R.string.together_online))
+        if (host.onlineAvailable) {
+            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                SegmentedButton(
+                    selected = !host.onlineMode,
+                    onClick = { viewModel.setHostModeOnline(false) },
+                    shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
+                    icon = {},
+                ) {
+                    Text(text = stringResource(R.string.together_lan))
+                }
+                SegmentedButton(
+                    selected = host.onlineMode,
+                    onClick = { viewModel.setHostModeOnline(true) },
+                    shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
+                    icon = {},
+                ) {
+                    Text(text = stringResource(R.string.together_online))
+                }
             }
         }
         SettingsRow(
@@ -777,24 +779,26 @@ private fun JoinControlsCard(
         subtitleResId = R.string.join_session,
         accent = MaterialTheme.colorScheme.tertiary,
     ) {
-        SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-            SegmentedButton(
-                selected = !join.onlineMode,
-                enabled = !join.disabled,
-                onClick = { viewModel.setJoinModeOnline(false) },
-                shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
-                icon = {},
-            ) {
-                Text(text = stringResource(R.string.together_join_link))
-            }
-            SegmentedButton(
-                selected = join.onlineMode,
-                enabled = !join.disabled,
-                onClick = { viewModel.setJoinModeOnline(true) },
-                shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
-                icon = {},
-            ) {
-                Text(text = stringResource(R.string.together_join_code))
+        if (join.onlineAvailable) {
+            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                SegmentedButton(
+                    selected = !join.onlineMode,
+                    enabled = !join.disabled,
+                    onClick = { viewModel.setJoinModeOnline(false) },
+                    shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
+                    icon = {},
+                ) {
+                    Text(text = stringResource(R.string.together_join_link))
+                }
+                SegmentedButton(
+                    selected = join.onlineMode,
+                    enabled = !join.disabled,
+                    onClick = { viewModel.setJoinModeOnline(true) },
+                    shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
+                    icon = {},
+                ) {
+                    Text(text = stringResource(R.string.together_join_code))
+                }
             }
         }
         SettingsRow(

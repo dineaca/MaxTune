@@ -119,7 +119,7 @@
     <string name="aod_customize_degree_value">%1$d°</string>
     <string name="aod_customize_percent_value">%1$d%%</string>
     <string name="aod_customize_sample_title">أرشيف منتصف الليل</string>
-    <string name="aod_customize_sample_artist">فرقة moriee</string>
+    <string name="aod_customize_sample_artist">فرقة MaxTune</string>
     <string name="aod_customize_sample_album">جلسات الشاشة الدائمة</string>
     <string name="aod_customize_sample_elapsed">1:24</string>
     <string name="aod_customize_sample_duration">3:48</string>
@@ -625,8 +625,8 @@
     <string name="about_archive_tune_team">الفريق</string>
     <string name="about_respecter">داعم</string>
     <string name="about_contributors">المساهمين</string>
-    <string name="about_contributor_translation">ترجمة المساهمين</string>
-    <string name="about_license">الترخيص</string>
+    <string name="about_contributor_translation">ساهم في الترجمة</string>
+    <string name="about_license">التراخيص</string>
     <string name="about_license_unknown">ترخيص غير معروف</string>
     <string name="about_position_lead_dev">إيه؟</string>
     <string name="about_position_developers">مطور | فريق</string>
@@ -874,4 +874,7 @@
     <string name="music_recognition_background_description">لما تفعل الميزة دي، زر الإعدادات السريعة هيتعرف على الصوت الشغال على الجهاز من غير ما تفتح MaxTune.</string>
     <string name="music_recognition_notification_no_match_text">خلي المزيكا شغالة بوضوح وجرب التعرف تاني.</string>
     <string name="music_recognition_notification_recording_failed_text">التطبيق اللي شغال التاني ممكن يكون حاطط حماية مانعة تسجيل الصوت، أو المزيكا وقفت.</string>
+    <string name="about_legal_notice">الترخيص والضمان</string>
+    <string name="about_legal_notice_view_license">اقرأ رخصة GNU GPL v3</string>
+    <string name="about_legal_notice_view_source">عرض الكود المصدري</string>
 </resources>

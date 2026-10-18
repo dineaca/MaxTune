@@ -146,7 +146,7 @@
     <string name="aod_customize_degree_value">%1$d°</string>
     <string name="aod_customize_percent_value">%1$d%%</string>
     <string name="aod_customize_sample_title">Midnight Archive</string>
-    <string name="aod_customize_sample_artist">moriee Ensemble</string>
+    <string name="aod_customize_sample_artist">MaxTune Ensemble</string>
     <string name="aod_customize_sample_album">Always On Sessions</string>
     <string name="aod_customize_sample_elapsed">1:24</string>
     <string name="aod_customize_sample_duration">3:48</string>
@@ -758,8 +758,8 @@
     <string name="about_archive_tune_team">Tim</string>
     <string name="about_respecter">Penghargaan</string>
     <string name="about_contributors">Kontributor</string>
-    <string name="about_contributor_translation">Kontributor Terjemahan</string>
-    <string name="about_license">LICENSE</string>
+    <string name="about_contributor_translation">Berkontribusi dalam terjemahan</string>
+    <string name="about_license">Lisensi</string>
     <string name="about_license_unknown">Lisensi tidak diketahui</string>
     <string name="about_position_lead_dev">Eh?</string>
     <string name="about_position_developers">Pengembang | Tim</string>
@@ -975,4 +975,7 @@
     <string name="settings_ai_features_title">Fitur AI</string>
     <string name="advanced_rich_presence">Rich Presence Lanjutan</string>
     <string name="drive_backup_schedule">Jadwal pencadangan Drive</string>
+    <string name="about_legal_notice">Lisensi &amp; garansi</string>
+    <string name="about_legal_notice_view_license">Baca GNU GPL v3</string>
+    <string name="about_legal_notice_view_source">Lihat kode sumber</string>
 </resources>

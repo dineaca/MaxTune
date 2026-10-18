@@ -445,7 +445,7 @@
     <string name="local_songs_scan_included_folders_desc">Analizar únicamente las canciones almacenadas en carpetas que coincidan con cualquiera de estas rutas.</string>
     <string name="local_songs_scan_included_folders_empty">Incluidas toda las carpetas.</string>
     <string name="local_songs_scan_included_folders_add">Incluir carpeta</string>
-    <string name="aod_customize_sample_artist">Koiverse Ensemble</string>
+    <string name="aod_customize_sample_artist">MaxTune Ensemble</string>
     <string name="aod_customize_sample_album">Sesiones siempre activas</string>
     <string name="aod_customize_sample_elapsed">1:24</string>
     <string name="aod_customize_sample_duration">3:48</string>
@@ -646,8 +646,8 @@
     <string name="restore_corrupted">El archivo de copia de seguridad parece estar dañado y no se ha podido leer.</string>
     <string name="restore_file_not_found">No se pudo abrir el archivo seleccionado.</string>
     <string name="restore_select_backup">Seleccione un archivo de copia de seguridad para restaurar.</string>
-    <string name="about_contributor_translation">Colaboradores de la traducción</string>
-    <string name="about_license">LICENCIA</string>
+    <string name="about_contributor_translation">Contribuye con traducciones</string>
+    <string name="about_license">Licencias</string>
     <string name="about_license_unknown">Licencia desconocida</string>
     <string name="about_position_developers">Desarrollador | Equipo</string>
     <string name="about_position_yuki">Cuenta de prueba de Reze | Admin</string>
@@ -951,4 +951,7 @@
     <string name="ai_usage_lyrics">Traducción de letras: traduce a tu idioma letras sincronizadas o sin formato cuando quieras.</string>
     <string name="ai_usage_mixes">Mezclas personalizadas: crea «Las mejores mezclas para ti» a partir de tu historial de reproducciones reciente.</string>
     <string name="ai_usage_hint">Define abajo un proveedor, una clave de API y un modelo para habilitarlas. Cada proveedor recuerda su propia clave de API y modelo.</string>
+    <string name="about_legal_notice">Licencia y garantía</string>
+    <string name="about_legal_notice_view_license">Leer la GNU GPL v3</string>
+    <string name="about_legal_notice_view_source">Ver el código fuente</string>
 </resources>

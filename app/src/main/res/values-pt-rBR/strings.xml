@@ -742,7 +742,7 @@
     <string name="target_language">Idioma de destino</string>
     <string name="close_dialog">Fechar</string>
     <string name="support_development_title">Apoiar o desenvolvimento</string>
-    <string name="support_development_message">Olá! Sou rukamori, desenvolvedor do ArchiveTune. Se o ArchiveTune conquistou um lugar na sua rotina de escuta, você pode ajudar o projeto a seguir em frente doando ou dando uma estrela no GitHub. Obrigado por apoiar o trabalho por trás do app.</string>
+    <string name="support_development_message">Olá! Sou dineaca, desenvolvedor do MaxTune. Se o MaxTune conquistou um lugar na sua rotina de escuta, você pode ajudar o projeto a seguir em frente doando ou dando uma estrela no GitHub. Obrigado por apoiar o trabalho por trás do app.</string>
     <string name="support_development_donate">Doe para apoiar o desenvolvimento</string>
     <string name="support_development_star">Dar estrela no GitHub</string>
     <string name="later">Depois</string>
@@ -1173,7 +1173,7 @@
     <string name="backup_now">Fazer backup agora</string>
     <string name="scheduled_backup_load_failed">Não foi possível carregar as configurações de backup programado</string>
     <string name="scheduled_backup_update_failed">Não foi possível salvar as configurações do backup programado</string>
-    <string name="gatekeeper_connection_blocked">Conexão bloqueada pelo ArchiveTune Remote. Não foi possível verificar se este aplicativo é uma versão oficial do ArchiveTune. Instale uma versão oficial em https://github.com/rukamori/ArchiveTune ou https://t.me/ArchiveTuneGC.</string>
+    <string name="gatekeeper_connection_blocked">Conexão bloqueada pelo MaxTune Remote. Não foi possível verificar se este aplicativo é uma versão oficial do MaxTune. Instale uma versão oficial em https://github.com/dineaca/MaxTune ou https://t.me/maxtune.</string>
     <string name="android_auto_show_play_all">Mostrar item \"Tocar\"</string>
     <string name="android_auto_show_play_all_desc">Mostra um botão \"Tocar\" no topo dos nós de navegação que contêm uma mistura de subpastas e músicas</string>
     <string name="show_bitrate_in_lists">Mostrar detalhes de áudio nas listas de músicas</string>

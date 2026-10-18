@@ -63,7 +63,7 @@ class GatekeeperRepository
         private var accessGranted = false
 
         suspend fun checkAccess(): GatekeeperResult {
-            if (!BuildConfig.GATEKEEPER_ENABLED) {
+            if (!BuildConfig.GATEKEEPER_ENABLED || BuildConfig.DATA_SERVER_URL.isBlank()) {
                 NetworkGatekeeper.setConnectionBlocked(false)
                 return GatekeeperResult.Allowed
             }

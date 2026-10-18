@@ -245,4 +245,9 @@
     <string name="settings_ai_features_title">قابلیت‌های هوش مصنوعی</string>
     <string name="advanced_rich_presence">Rich Presence پیشرفته</string>
     <string name="drive_backup_schedule">زمان‌بندی پشتیبان‌گیری Drive</string>
+    <string name="about_contributor_translation">مشارکت در ترجمه</string>
+    <string name="about_license">مجوزها</string>
+    <string name="about_legal_notice">مجوز و ضمانت</string>
+    <string name="about_legal_notice_view_license">خواندن GNU GPL v3</string>
+    <string name="about_legal_notice_view_source">مشاهده کد منبع</string>
 </resources>

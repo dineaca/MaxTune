@@ -245,4 +245,9 @@
     <string name="settings_ai_features_title">یئنی‌لیک ذکاسی اؤزللیکلری</string>
     <string name="advanced_rich_presence">گلیشمیش Rich Presence</string>
     <string name="drive_backup_schedule">Drive یئدک جدولی</string>
+    <string name="about_contributor_translation">ترجمه‌لره کؤمک ائت</string>
+    <string name="about_license">لیسانس‌لار</string>
+    <string name="about_legal_notice">لیسانس و ضمانت</string>
+    <string name="about_legal_notice_view_license">GNU GPL v3-ü اوخویون</string>
+    <string name="about_legal_notice_view_source">منبع کودونو گؤستر</string>
 </resources>

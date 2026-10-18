@@ -245,4 +245,9 @@
     <string name="settings_ai_features_title">Taybetmendiyên AI</string>
     <string name="advanced_rich_presence">Rich Presence a pêşketî</string>
     <string name="drive_backup_schedule">Plana yedeka Drive</string>
+    <string name="about_contributor_translation">Bi wergerê beşdar bibe</string>
+    <string name="about_license">Lîsans</string>
+    <string name="about_legal_notice">Lîsans û garantî</string>
+    <string name="about_legal_notice_view_license">GNU GPL v3 bixwîne</string>
+    <string name="about_legal_notice_view_source">Koda çavkaniyê nîşan bide</string>
 </resources>

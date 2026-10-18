@@ -463,4 +463,9 @@
     <string name="settings_ai_features_title">Mga feature ng AI</string>
     <string name="advanced_rich_presence">Advanced Rich Presence</string>
     <string name="drive_backup_schedule">Iskedyul ng Drive backup</string>
+    <string name="about_contributor_translation">Mag-ambag sa mga pagsasalin</string>
+    <string name="about_license">Mga Lisensya</string>
+    <string name="about_legal_notice">Lisensya at warranty</string>
+    <string name="about_legal_notice_view_license">Basahin ang GNU GPL v3</string>
+    <string name="about_legal_notice_view_source">Tingnan ang source code</string>
 </resources>

@@ -216,7 +216,8 @@ fun AppearanceSettings(navController: NavController) {
         ) {
             // App icon and font come first and, being the page's lead items, carry no group title.
             PreferenceGroup(modifier = Modifier.padding(top = 8.dp)) {
-                item {
+                // Hidden while a single launcher icon ships; IconScreen stays registered for re-enabling.
+                item(visible = false) {
                     PreferenceEntry(
                         title = { Text(stringResource(R.string.app_icon)) },
                         description = stringResource(R.string.app_icon_description),

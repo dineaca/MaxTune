@@ -121,13 +121,7 @@ val settingsSearchIndex: List<SettingsSearchEntry> =
             screenTitleRes = R.string.appearance,
             route = "settings/appearance",
         ),
-        SettingsSearchEntry(
-            key = "settings/appearance/app_icon",
-            titleRes = R.string.app_icon,
-            summaryRes = R.string.app_icon_description,
-            screenTitleRes = R.string.appearance,
-            route = "settings/appearance",
-        ),
+        // "settings/appearance/app_icon" is omitted while the app icon selection entry is hidden.
         SettingsSearchEntry(
             key = "settings/appearance/dark_theme",
             titleRes = R.string.dark_theme,

@@ -377,4 +377,9 @@
     <string name="settings_ai_features_title">ฟีเจอร์ AI</string>
     <string name="advanced_rich_presence">Rich Presence ขั้นสูง</string>
     <string name="drive_backup_schedule">กำหนดเวลาสำรองข้อมูลบน Drive</string>
+    <string name="about_contributor_translation">ร่วมแปลภาษา</string>
+    <string name="about_license">สัญญาอนุญาต</string>
+    <string name="about_legal_notice">สัญญาอนุญาตและการรับประกัน</string>
+    <string name="about_legal_notice_view_license">อ่าน GNU GPL v3</string>
+    <string name="about_legal_notice_view_source">ดูซอร์สโค้ด</string>
 </resources>

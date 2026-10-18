@@ -364,7 +364,7 @@
     <string name="about_lead_developer">Développeur principal</string>
     <string name="aod_customize_text_alignment">Alignement du texte</string>
     <string name="settings_lyrics_subtitle">Affichage, fournisseurs et romanisation</string>
-    <string name="aod_customize_sample_artist">Koiverse Ensemble</string>
+    <string name="aod_customize_sample_artist">MaxTune Ensemble</string>
     <string name="ai_integration">Intégration de l\'IA</string>
     <plurals name="news_article_count">
         <item quantity="one">%d article</item>
@@ -596,7 +596,7 @@
     <string name="restore_corrupted">Le fichier de sauvegarde semble être corrompu et n\'a pas pu être lu.</string>
     <string name="restore_file_not_found">Impossible d\'ouvrir le fichier sélectionné.</string>
     <string name="restore_select_backup">Sélectionnez un fichier de sauvegarde à restaurer.</string>
-    <string name="about_license">LICENCE</string>
+    <string name="about_license">Licences</string>
     <string name="about_license_unknown">Licence inconnue</string>
     <string name="about_position_developers">Développeur | Équipe</string>
     <string name="about_position_yuki">dummy reze | Administrateur</string>
@@ -613,7 +613,7 @@
     <string name="theme_export_success">Thème exporté</string>
     <string name="theme_export_failed">Échec de l\'exportation</string>
     <string name="restore_invalid_file">Le fichier sélectionné n\'est pas une archive de sauvegarde valide.</string>
-    <string name="about_contributor_translation">Traduction par un Contributeur</string>
+    <string name="about_contributor_translation">Contribuer aux traductions</string>
     <string name="theme_creator_title">Créateur de thèmes</string>
     <string name="block_artist">Bloquer l\'artiste</string>
     <string name="unblock_artist">Débloquer l\'artiste</string>
@@ -951,4 +951,7 @@
     <string name="ai_usage_lyrics">Traduction des paroles : traduit à la demande des paroles synchronisées ou simples dans votre langue.</string>
     <string name="ai_usage_mixes">Mixages personnalisés : crée « Meilleurs mixages pour vous » à partir de votre historique d\'écoute récent.</string>
     <string name="ai_usage_hint">Définissez ci-dessous un fournisseur, une clé API et un modèle pour les activer. Chaque fournisseur mémorise sa propre clé API et son propre modèle.</string>
+    <string name="about_legal_notice">Licence et garantie</string>
+    <string name="about_legal_notice_view_license">Lire la GNU GPL v3</string>
+    <string name="about_legal_notice_view_source">Voir le code source</string>
 </resources>

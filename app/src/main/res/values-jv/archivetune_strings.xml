@@ -106,7 +106,7 @@
     <string name="aod_customize_degree_value">%1$d°</string>
     <string name="aod_customize_percent_value">%1$d%%</string>
     <string name="aod_customize_sample_title">Midnight Archive</string>
-    <string name="aod_customize_sample_artist">Koiverse Ensemble</string>
+    <string name="aod_customize_sample_artist">MaxTune Ensemble</string>
     <string name="aod_customize_sample_album">Always On Sessions</string>
     <string name="aod_customize_sample_elapsed">1:24</string>
     <string name="aod_customize_sample_duration">3:48</string>
@@ -718,4 +718,9 @@
     <string name="settings_ai_features_title">Fitur AI</string>
     <string name="advanced_rich_presence">Rich Presence Lanjutan</string>
     <string name="drive_backup_schedule">Jadwal cadangan Drive</string>
+    <string name="about_contributor_translation">Nyumbang terjemahan</string>
+    <string name="about_license">Lisensi</string>
+    <string name="about_legal_notice">Lisensi &amp; garansi</string>
+    <string name="about_legal_notice_view_license">Waca GNU GPL v3</string>
+    <string name="about_legal_notice_view_source">Deleng kode sumber</string>
 </resources>

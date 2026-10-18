@@ -634,4 +634,9 @@
     <string name="settings_ai_features_title">תכונות בינה מלאכותית</string>
     <string name="advanced_rich_presence">Rich Presence מתקדם</string>
     <string name="drive_backup_schedule">תזמון גיבוי ל-Drive</string>
+    <string name="about_contributor_translation">תרמו בתרגום</string>
+    <string name="about_license">רישיונות</string>
+    <string name="about_legal_notice">רישיון ואחריות</string>
+    <string name="about_legal_notice_view_license">קראו את GNU GPL v3</string>
+    <string name="about_legal_notice_view_source">הצגת קוד המקור</string>
 </resources>

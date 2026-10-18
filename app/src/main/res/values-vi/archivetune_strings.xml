@@ -382,7 +382,7 @@
     <string name="aod_customize_degree_value">%1$d°</string>
     <string name="aod_customize_percent_value">%1$d%%</string>
     <string name="aod_customize_sample_title">Midnight Archive</string>
-    <string name="aod_customize_sample_artist">moriee Ensemble</string>
+    <string name="aod_customize_sample_artist">MaxTune Ensemble</string>
     <string name="aod_customize_sample_album">Always On Sessions</string>
     <string name="aod_customize_sample_elapsed">1:24</string>
     <string name="aod_customize_sample_duration">3:48</string>
@@ -587,8 +587,8 @@
     <string name="storage_cache_cleared">Đã xóa bộ đệm.</string>
     <string name="storage_cache_clear_failed">Không thể xóa bộ đệm. Kiểm tra quyền truy cập thẻ SD.</string>
     <string name="suggestions">Gợi ý</string>
-    <string name="about_contributor_translation">Dịch thuật</string>
-    <string name="about_license">GIẤY PHÉP</string>
+    <string name="about_contributor_translation">Đóng góp bản dịch</string>
+    <string name="about_license">Giấy phép</string>
     <string name="about_license_unknown">Không rõ giấy phép</string>
     <string name="history_duration_desc">Thời gian phát tối thiểu để tính một bài hát là đã nghe</string>
     <string name="history_duration_seconds">%1$s giây</string>
@@ -927,4 +927,7 @@
     <string name="settings_ai_features_title">Tính năng AI</string>
     <string name="advanced_rich_presence">Rich Presence nâng cao</string>
     <string name="drive_backup_schedule">Lịch sao lưu Drive</string>
+    <string name="about_legal_notice">Giấy phép và bảo hành</string>
+    <string name="about_legal_notice_view_license">Đọc GNU GPL v3</string>
+    <string name="about_legal_notice_view_source">Xem mã nguồn</string>
 </resources>

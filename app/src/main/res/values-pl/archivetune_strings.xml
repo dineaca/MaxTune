@@ -321,4 +321,9 @@
     <string name="music_recognition_notification_recording_failed_title">Nie można przechwycić dźwięku urządzenia</string>
     <string name="music_recognition_notification_recognition_failed_text">Usługa rozpoznawania nie mogła zidentyfikować tego dźwięku. Spróbuj ponownie za chwilę.</string>
     <string name="history_remote_empty_desc">Twoja zsynchronizowana historia odtwarzania pojawi się tutaj po tym, jak posłuchasz czegoś w YouTube Music.</string>
+    <string name="about_contributor_translation">Pomóż w tłumaczeniu</string>
+    <string name="about_license">Licencje</string>
+    <string name="about_legal_notice">Licencja i gwarancja</string>
+    <string name="about_legal_notice_view_license">Przeczytaj GNU GPL v3</string>
+    <string name="about_legal_notice_view_source">Zobacz kod źródłowy</string>
 </resources>

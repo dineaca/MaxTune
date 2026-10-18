@@ -25,7 +25,9 @@ fun String.asBuildConfigString(): String =
             .replace("\t", "\\t")
     }\""
 
-val fallbackDataServerUrl = "archive-tune-admin-remote.vercel.app"
+// No default data server: when DataServer.txt holds no URL, DATA_SERVER_URL stays empty
+// and the gatekeeper check is skipped.
+val fallbackDataServerUrl = ""
 val dataServerUrl =
     rootProject
         .file("DataServer.txt")
@@ -42,9 +44,9 @@ val discordApplicationId =
     (
         localProperties.getProperty("DISCORD_APPLICATION_ID")
             ?: System.getenv("DISCORD_APPLICATION_ID")
-            ?: "1165706613961789445"
+            ?: "1561441298752348334"
         ).trim()
-val discordApplicationIdLong = discordApplicationId.toLongOrNull() ?: 1165706613961789445L
+val discordApplicationIdLong = discordApplicationId.toLongOrNull() ?: 1561441298752348334L
 val discordRedirectScheme = "discord-$discordApplicationId"
 val releaseKeystoreFile = file("keystore/release.keystore")
 val releaseStorePassword =
@@ -112,11 +114,11 @@ android {
         val githubOwner =
             System.getenv("GITHUB_OWNER")?.trim()
                 ?: localProperties.getProperty("GITHUB_OWNER")?.trim()
-                ?: "rukamori"
+                ?: "dineaca"
         val githubRepo =
             System.getenv("GITHUB_REPO")?.trim()
                 ?: localProperties.getProperty("GITHUB_REPO")?.trim()
-                ?: "ArchiveTune"
+                ?: "MaxTune"
         buildConfigField("String", "GITHUB_OWNER", githubOwner.asBuildConfigString())
         buildConfigField("String", "GITHUB_REPO", githubRepo.asBuildConfigString())
         buildConfigField("boolean", "IS_NIGHTLY_BUILD", "false")
@@ -236,11 +238,11 @@ android {
             val nightlyReleaseOwner =
                 System.getenv("NIGHTLY_RELEASE_GITHUB_OWNER")?.trim()
                     ?: localProperties.getProperty("NIGHTLY_RELEASE_GITHUB_OWNER")?.trim()
-                    ?: "rukamori"
+                    ?: "dineaca"
             val nightlyReleaseRepo =
                 System.getenv("NIGHTLY_RELEASE_GITHUB_REPO")?.trim()
                     ?: localProperties.getProperty("NIGHTLY_RELEASE_GITHUB_REPO")?.trim()
-                    ?: "canary"
+                    ?: "MaxTune"
             buildConfigField("String", "RELEASE_GITHUB_OWNER", nightlyReleaseOwner.asBuildConfigString())
             buildConfigField("String", "RELEASE_GITHUB_REPO", nightlyReleaseRepo.asBuildConfigString())
         }
@@ -433,8 +435,10 @@ androidComponents {
             }
         val generateIconPack =
             tasks.register<GenerateIconPackTask>("generate${capitalizedVariantName}IconPack") {
-                metadataFile.set(rootProject.layout.projectDirectory.file("IconPack/metadata.json"))
-                svgDirectory.set(rootProject.layout.projectDirectory.dir("IconPack/svg"))
+                // A single launcher icon ships for now: the alternate-icon catalog is empty, so only
+                // DefaultIconAlias (@mipmap/ic_launcher) is generated.
+                metadataFile.set(rootProject.layout.projectDirectory.file("branding/icon-pack-metadata.json"))
+                svgDirectory.set(rootProject.layout.projectDirectory.dir("branding"))
                 applicationId.set(variant.applicationId)
                 targetActivityClassName.set("moe.rukamori.archivetune.MainActivity")
                 resourceOutputDirectory.set(

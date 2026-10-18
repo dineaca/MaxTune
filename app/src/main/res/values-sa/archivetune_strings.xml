@@ -245,4 +245,9 @@
     <string name="settings_ai_features_title">AI सुविधाः</string>
     <string name="advanced_rich_presence">उन्नतं रिच्-प्रेजेन्स्</string>
     <string name="drive_backup_schedule">ड्राइव्-बैकअप्-कार्यक्रमः</string>
-    </resources>
+    <string name="about_contributor_translation">अनुवादे योगदानं कुरुत</string>
+    <string name="about_license">अनुज्ञापत्राणि</string>
+    <string name="about_legal_notice">अनुज्ञापत्रं प्रत्याभूतिश्च</string>
+    <string name="about_legal_notice_view_license">GNU GPL v3 पठत</string>
+    <string name="about_legal_notice_view_source">मूलसङ्केतं पश्यत</string>
+</resources>

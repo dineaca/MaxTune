@@ -245,4 +245,9 @@
     <string name="settings_ai_features_title">AI-funktioner</string>
     <string name="advanced_rich_presence">Avancerad Rich Presence</string>
     <string name="drive_backup_schedule">Schema för Drive-säkerhetskopiering</string>
+    <string name="about_contributor_translation">Bidra med översättningar</string>
+    <string name="about_license">Licenser</string>
+    <string name="about_legal_notice">Licens och garanti</string>
+    <string name="about_legal_notice_view_license">Läs GNU GPL v3</string>
+    <string name="about_legal_notice_view_source">Visa källkod</string>
 </resources>

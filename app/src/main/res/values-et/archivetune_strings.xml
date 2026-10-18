@@ -486,4 +486,9 @@
     <string name="music_recognition_notification_label">Plaadifirma: %1$s</string>
     <string name="music_recognition_notification_isrc">ISRC-kood: %1$s</string>
     <string name="music_recognition_notification_no_match_title">Ühtegi lugu ei leidu</string>
+    <string name="about_contributor_translation">Aita tõlkimisel</string>
+    <string name="about_license">Litsentsid</string>
+    <string name="about_legal_notice">Litsents ja garantii</string>
+    <string name="about_legal_notice_view_license">Loe GNU GPL v3</string>
+    <string name="about_legal_notice_view_source">Vaata lähtekoodi</string>
 </resources>

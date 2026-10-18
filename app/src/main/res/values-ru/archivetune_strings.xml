@@ -416,7 +416,7 @@
     <string name="aod_customize_degree_value">%1$d°</string>
     <string name="aod_customize_percent_value">%1$d%%</string>
     <string name="aod_customize_sample_title">Полночной Архив</string>
-    <string name="aod_customize_sample_artist">сборка moriee</string>
+    <string name="aod_customize_sample_artist">сборка MaxTune</string>
     <string name="aod_customize_sample_album">Всегда На Сессии</string>
     <string name="aod_customize_sample_elapsed">1:24</string>
     <string name="aod_customize_sample_duration">3:48</string>
@@ -765,8 +765,8 @@
     <string name="about_archive_tune_team">Команда</string>
     <string name="about_respecter">Respecter</string>
     <string name="about_contributors">Участники</string>
-    <string name="about_contributor_translation">Перевод участников</string>
-    <string name="about_license">ЛИЦЕНЗИЯ</string>
+    <string name="about_contributor_translation">Помочь с переводом</string>
+    <string name="about_license">Лицензии</string>
     <string name="about_license_unknown">Неизвестная лицензия</string>
     <string name="about_position_lead_dev">А?</string>
     <string name="about_position_developers">Разработчик | Команда</string>
@@ -961,4 +961,7 @@
     <string name="settings_ai_features_title">Функции ИИ</string>
     <string name="advanced_rich_presence">Расширенный Rich Presence</string>
     <string name="drive_backup_schedule">Расписание резервного копирования на Drive</string>
+    <string name="about_legal_notice">Лицензия и гарантии</string>
+    <string name="about_legal_notice_view_license">Прочитать GNU GPL v3</string>
+    <string name="about_legal_notice_view_source">Исходный код</string>
 </resources>

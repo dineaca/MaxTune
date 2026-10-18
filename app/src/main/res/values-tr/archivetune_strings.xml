@@ -678,8 +678,8 @@
     <string name="about_archive_tune_team">Ekip</string>
     <string name="about_respecter">Saygılarımızla</string>
     <string name="about_contributors">Katkıda bulunanlar</string>
-    <string name="about_contributor_translation">Çeviride katkıda bulunanlar</string>
-    <string name="about_license">LİSANLAR</string>
+    <string name="about_contributor_translation">Çevirilere katkıda bulunun</string>
+    <string name="about_license">Lisanslar</string>
     <string name="about_license_unknown">Bilinmeyen lisans</string>
     <string name="about_position_lead_dev">Ha?</string>
     <string name="about_position_developers">Geliştirici | Ekip</string>
@@ -932,4 +932,7 @@
     <string name="ai_model">Model</string>
     <string name="ai_model_manual">Modeli elle girin</string>
     <string name="ai_model_endpoint_required">Modelleri yüklemek için özel uç nokta gerekli</string>
+    <string name="about_legal_notice">Lisans ve garanti</string>
+    <string name="about_legal_notice_view_license">GNU GPL v3\'ü okuyun</string>
+    <string name="about_legal_notice_view_source">Kaynak kodunu görüntüle</string>
 </resources>

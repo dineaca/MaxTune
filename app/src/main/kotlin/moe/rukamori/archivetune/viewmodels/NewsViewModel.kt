@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import moe.rukamori.archivetune.constants.NewsFeatureEnabled
 import moe.rukamori.archivetune.constants.NewsLastReadTimestampKey
 import moe.rukamori.archivetune.models.NewsItem
 import moe.rukamori.archivetune.repository.NewsRepository
@@ -96,6 +97,10 @@ class NewsViewModel
         }
 
         fun fetchNews() {
+            if (!NewsFeatureEnabled) {
+                _loadState.value = NewsUiState.Empty
+                return
+            }
             viewModelScope.launch {
                 _loadState.value = NewsUiState.Loading
                 runCatching {

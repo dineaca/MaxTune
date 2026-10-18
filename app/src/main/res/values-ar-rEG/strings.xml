@@ -776,7 +776,7 @@
     <string name="context_info">السياقات (مفصولة بفاصلة)</string>
     <string name="close_dialog">إغلاق</string>
     <string name="support_development_title">دعم تطوير التطبيق</string>
-    <string name="support_development_message">أهلاً بيك! أنا rukamori مطور ArchiveTune. لو التطبيق بقى جزء من يومك وبيرافقك علطول، تقدر تساعدنا نكمله ونطوره أكتر عن طريق التبرع أو تعمل نجمة للمشروع على GitHub. شكراً جداً لدعمك وتشجيعك لينا!</string>
+    <string name="support_development_message">أهلاً بيك! أنا dineaca مطور MaxTune. لو التطبيق بقى جزء من يومك وبيرافقك علطول، تقدر تساعدنا نكمله ونطوره أكتر عن طريق التبرع أو تعمل نجمة للمشروع على GitHub. شكراً جداً لدعمك وتشجيعك لينا!</string>
     <string name="support_development_donate">تبرع لدعم التطوير</string>
     <string name="support_development_star">اعمل نجمة على GitHub</string>
     <string name="later">بعدين</string>
@@ -1160,7 +1160,7 @@
     <string name="backup_now">اعمل نسخة احتياطية دلوقتي</string>
     <string name="scheduled_backup_load_failed">معرفناش نحمل إعدادات النسخ الاحتياطي المجدول</string>
     <string name="scheduled_backup_update_failed">معرفناش نحفظ إعدادات النسخ الاحتياطي المجدول</string>
-    <string name="gatekeeper_connection_blocked">الاتصال اتقفل من ArchiveTune Remote. معرفناش نتحقق إن النسخة دي رسمية من التطبيق. حمل نسخة رسمية من https://github.com/rukamori/ArchiveTune أو https://t.me/ArchiveTuneGC.</string>
+    <string name="gatekeeper_connection_blocked">الاتصال اتقفل من MaxTune Remote. معرفناش نتحقق إن النسخة دي رسمية من التطبيق. حمل نسخة رسمية من https://github.com/dineaca/MaxTune أو https://t.me/maxtune.</string>
     <string name="android_auto_show_play_all">إظهار خيار \"تشغيل\"</string>
     <string name="android_auto_show_play_all_desc">إظهار زر \"تشغيل\" في أول العناصر اللي فيها مجلدات فرعية وأغاني مع بعض</string>
     <string name="show_bitrate_in_lists">إظهار تفاصيل الصوت في قوائم الأغاني</string>

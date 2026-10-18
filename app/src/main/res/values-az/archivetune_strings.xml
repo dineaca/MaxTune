@@ -147,7 +147,7 @@
     <string name="aod_customize_degree_value">%1$d°</string>
     <string name="aod_customize_percent_value">%1$d%%</string>
     <string name="aod_customize_sample_title">Gecəyarısı Arxivi</string>
-    <string name="aod_customize_sample_artist">moriee Ansamblı</string>
+    <string name="aod_customize_sample_artist">MaxTune Ansamblı</string>
     <string name="aod_customize_sample_album">Daimi Aktiv Sessiyalar</string>
     <string name="aod_customize_sample_elapsed">1:24</string>
     <string name="aod_customize_sample_duration">3:48</string>
@@ -423,4 +423,9 @@
     <string name="settings_ai_features_title">Süni intellekt funksiyaları</string>
     <string name="advanced_rich_presence">Qabaqcıl Rich Presence</string>
     <string name="drive_backup_schedule">Drive ehtiyat nüsxə cədvəli</string>
+    <string name="about_contributor_translation">Tərcümələrlə töhfə verin</string>
+    <string name="about_license">Lisenziyalar</string>
+    <string name="about_legal_notice">Lisenziya və zəmanət</string>
+    <string name="about_legal_notice_view_license">GNU GPL v3-ü oxuyun</string>
+    <string name="about_legal_notice_view_source">Mənbə kodunu göstər</string>
 </resources>

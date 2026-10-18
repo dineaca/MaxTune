@@ -273,4 +273,9 @@
     <string name="settings_ai_features_title">AI လုပ်ဆောင်ချက်များ</string>
     <string name="advanced_rich_presence">အဆင့်မြင့် Rich Presence</string>
     <string name="drive_backup_schedule">Drive အရန်သိမ်းမှု အချိန်ဇယား</string>
+    <string name="about_contributor_translation">ဘာသာပြန်ဆိုရာတွင် ပါဝင်ကူညီပါ</string>
+    <string name="about_license">လိုင်စင်များ</string>
+    <string name="about_legal_notice">လိုင်စင်နှင့် အာမခံချက်</string>
+    <string name="about_legal_notice_view_license">GNU GPL v3 ကို ဖတ်ရန်</string>
+    <string name="about_legal_notice_view_source">ရင်းမြစ်ကုဒ်ကို ကြည့်ရန်</string>
 </resources>

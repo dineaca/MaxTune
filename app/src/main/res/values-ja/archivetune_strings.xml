@@ -147,7 +147,7 @@
     <string name="aod_customize_degree_value">%1$d°</string>
     <string name="aod_customize_percent_value">%1$d%%</string>
     <string name="aod_customize_sample_title">ミッドナイトアーカイブ</string>
-    <string name="aod_customize_sample_artist">もりえアンサンブル</string>
+    <string name="aod_customize_sample_artist">MaxTuneアンサンブル</string>
     <string name="aod_customize_sample_album">常時接続セッション</string>
     <string name="aod_customize_sample_elapsed">1:24</string>
     <string name="aod_customize_sample_duration">3:48</string>
@@ -743,7 +743,7 @@
     <string name="about_archive_tune_team">チーム</string>
     <string name="about_respecter">リスペクター</string>
     <string name="about_contributors">貢献者</string>
-    <string name="about_contributor_translation">寄稿者の翻訳</string>
+    <string name="about_contributor_translation">翻訳に協力する</string>
     <string name="about_license">ライセンス</string>
     <string name="about_license_unknown">不明なライセンス</string>
     <string name="about_position_lead_dev">Eh?</string>
@@ -935,4 +935,7 @@
     <string name="settings_ai_features_title">AI 機能</string>
     <string name="advanced_rich_presence">高度なリッチプレゼンス</string>
     <string name="drive_backup_schedule">Drive バックアップのスケジュール</string>
+    <string name="about_legal_notice">ライセンスと保証</string>
+    <string name="about_legal_notice_view_license">GNU GPL v3 を読む</string>
+    <string name="about_legal_notice_view_source">ソースコードを表示</string>
 </resources>
