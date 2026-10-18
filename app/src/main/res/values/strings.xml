@@ -1219,7 +1219,7 @@
     <string name="gatekeeper_connection_blocked">Connection blocked by ArchiveTune Remote. This app could not be verified as an official ArchiveTune build. Install an official build from https://github.com/rukamori/ArchiveTune or https://t.me/ArchiveTuneGC.</string>
     <string name="android_auto_show_play_all">Show \"Play\" entry</string>
     <string name="android_auto_show_play_all_desc">Show a \"Play\" button at the top of browse nodes that contain a mix of sub-folders and songs</string>
-    <string name="show_bitrate_in_lists">Show audio details in song lists</string>
+    <string name="show_bitrate_in_lists">Display audio details in songs lists</string>
     <string name="description_show_bitrate_in_lists">Show the chosen audio details of already played, cached or downloaded songs on their own line below the artist and duration in song lists. Tap to choose and order the details</string>
     <string name="audio_detail_codec">Codec</string>
     <string name="audio_detail_bitrate">Bitrate</string>

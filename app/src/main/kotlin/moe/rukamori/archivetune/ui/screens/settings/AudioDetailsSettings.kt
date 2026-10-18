@@ -34,35 +34,33 @@ import moe.rukamori.archivetune.constants.ListAudioDetailsHiddenKey
 import moe.rukamori.archivetune.constants.ListAudioDetailsOrderKey
 import moe.rukamori.archivetune.constants.PlayerAudioDetailsHiddenKey
 import moe.rukamori.archivetune.constants.PlayerAudioDetailsOrderKey
-import moe.rukamori.archivetune.constants.ShowBitrateInListsKey
-import moe.rukamori.archivetune.constants.ShowCodecOnPlayerKey
 import moe.rukamori.archivetune.ui.component.IconButton
-import moe.rukamori.archivetune.ui.component.SwitchPreference
 import moe.rukamori.archivetune.ui.utils.backToMain
-import moe.rukamori.archivetune.utils.rememberPreference
 
-/** "Display audio details on player": the switch, then which details are shown and in what order. */
+/**
+ * "Display audio details on player": which details are shown and in what order. The on/off switch
+ * lives on the Developer options row that opens this screen.
+ */
 @Composable
 fun PlayerAudioDetailsSettings(navController: NavController) {
     AudioDetailsSettingsScreen(
         navController = navController,
         titleRes = R.string.display_codec_on_player,
-        enabledKey = ShowCodecOnPlayerKey,
-        enabledDefault = false,
         orderKey = PlayerAudioDetailsOrderKey,
         hiddenKey = PlayerAudioDetailsHiddenKey,
         defaultHidden = DefaultHiddenPlayerAudioDetails,
     )
 }
 
-/** "Show audio details in song lists": the switch, then which details are shown and in what order. */
+/**
+ * "Display audio details in songs lists": which details are shown and in what order. The on/off
+ * switch lives on the Developer options row that opens this screen.
+ */
 @Composable
 fun ListAudioDetailsSettings(navController: NavController) {
     AudioDetailsSettingsScreen(
         navController = navController,
         titleRes = R.string.show_bitrate_in_lists,
-        enabledKey = ShowBitrateInListsKey,
-        enabledDefault = false,
         orderKey = ListAudioDetailsOrderKey,
         hiddenKey = ListAudioDetailsHiddenKey,
         defaultHidden = DefaultHiddenListAudioDetails,
@@ -73,13 +71,10 @@ fun ListAudioDetailsSettings(navController: NavController) {
 private fun AudioDetailsSettingsScreen(
     navController: NavController,
     @StringRes titleRes: Int,
-    enabledKey: Preferences.Key<Boolean>,
-    enabledDefault: Boolean,
     orderKey: Preferences.Key<String>,
     hiddenKey: Preferences.Key<Set<String>>,
     defaultHidden: Set<String>,
 ) {
-    val (enabled, onEnabledChange) = rememberPreference(enabledKey, defaultValue = enabledDefault)
     Scaffold(
         topBar = {
             TopAppBar(
@@ -113,14 +108,7 @@ private fun AudioDetailsSettingsScreen(
             titleResFor = ::audioDetailTitleRes,
             iconResFor = { R.drawable.graphic_eq },
             defaultHidden = defaultHidden,
-            header = {
-                SwitchPreference(
-                    title = { Text(stringResource(titleRes)) },
-                    icon = { Icon(painterResource(R.drawable.graphic_eq), null) },
-                    checked = enabled,
-                    onCheckedChange = onEnabledChange,
-                )
-            },
+            showReorderHint = false,
         )
     }
 }

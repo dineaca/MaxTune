@@ -80,12 +80,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -192,6 +194,9 @@ fun PreferenceEntry(
         animationSpec = spring(stiffness = Spring.StiffnessHigh),
         label = "prefScale",
     )
+    val highlight = remember { PreferenceHighlightHandle() }
+    val highlightAlpha by rememberPreferenceHighlightAlpha(highlight)
+    val highlightColor = MaterialTheme.colorScheme.primary
 
     val rowContent: @Composable () -> Unit = {
         Row(
@@ -200,7 +205,10 @@ fun PreferenceEntry(
                 Modifier
                     .fillMaxWidth()
                     .heightIn(min = PreferenceEntryMinHeight)
-                    .then(if (isEnabled && onClick != null) Modifier.focusable() else Modifier)
+                    // Inside the card, so the highlight follows the card's shape.
+                    .drawBehind {
+                        if (highlightAlpha > 0f) drawRect(highlightColor, alpha = highlightAlpha)
+                    }.then(if (isEnabled && onClick != null) Modifier.focusable() else Modifier)
                     .clickable(
                         interactionSource = interactionSource,
                         indication = LocalIndication.current,
@@ -271,7 +279,7 @@ fun PreferenceEntry(
                 ).graphicsLayer {
                     scaleX = scale
                     scaleY = scale
-                },
+                }.semantics { this[PreferenceHighlightKey] = highlight },
     ) {
         rowContent()
     }

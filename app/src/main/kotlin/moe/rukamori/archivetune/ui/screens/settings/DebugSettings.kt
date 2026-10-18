@@ -183,12 +183,11 @@ fun DebugSettings(navController: NavController) {
                     )
                 }
 
-                // Each opens its own screen: the on/off switch, then which audio details are shown
-                // and in what order. The two are independent of each other.
+                // The switch turns each option on or off; tapping the row opens its own screen
+                // choosing which audio details are shown and in what order. The two are independent.
                 item {
                     AudioDetailsEntry(
                         titleRes = R.string.display_codec_on_player,
-                        descriptionRes = R.string.description_display_codec_on_player,
                         checked = showCodecOnPlayer,
                         onCheckedChange = onShowCodecOnPlayerChange,
                         onClick = { navController.navigate("settings/misc/player_audio_details") },
@@ -198,7 +197,6 @@ fun DebugSettings(navController: NavController) {
                 item {
                     AudioDetailsEntry(
                         titleRes = R.string.show_bitrate_in_lists,
-                        descriptionRes = R.string.description_show_bitrate_in_lists,
                         checked = showBitrateInLists,
                         onCheckedChange = onShowBitrateInListsChange,
                         onClick = { navController.navigate("settings/misc/list_audio_details") },
@@ -281,14 +279,12 @@ fun DebugSettings(navController: NavController) {
 @Composable
 private fun AudioDetailsEntry(
     titleRes: Int,
-    descriptionRes: Int,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
     onClick: () -> Unit,
 ) {
     PreferenceEntry(
         title = { Text(stringResource(titleRes)) },
-        description = stringResource(descriptionRes),
         icon = { Icon(painterResource(R.drawable.graphic_eq), null) },
         trailingContent = {
             Row(verticalAlignment = Alignment.CenterVertically) {

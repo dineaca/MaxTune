@@ -37,7 +37,7 @@ val SwipeToSongKey = booleanPreferencesKey("SwipeToSong")
 
 // "Display audio details on player": shows the details chosen in AudioDetailsConfig on the player.
 val ShowCodecOnPlayerKey = booleanPreferencesKey("show_codec_on_player")
-// "Show audio details in song lists": shows the chosen details of songs that were already played,
+// "Display audio details in songs lists": shows the chosen details of songs that were already played,
 // cached or downloaded on their own line below the artist and duration. Independent of
 // ShowCodecOnPlayerKey; off until enabled.
 val ShowBitrateInListsKey = booleanPreferencesKey("show_bitrate_in_lists")

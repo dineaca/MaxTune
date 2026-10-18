@@ -409,6 +409,8 @@ internal fun <T> AutoBrowseReorderList(
     defaultHidden: Set<String> = emptySet(),
     // Optional row above the reorder hint, e.g. the switch that turns the whole list on or off.
     header: (@Composable () -> Unit)? = null,
+    // Whether the "drag to reorder" hint is shown above the entries.
+    showReorderHint: Boolean = true,
 ) where T : Enum<T>, T : AutoBrowseEntry {
     val context = LocalContext.current
     val (orderStr, setOrderStr) = rememberPreference(orderKey, defaultValue = "")
@@ -460,8 +462,10 @@ internal fun <T> AutoBrowseReorderList(
         if (header != null) {
             item(key = "__header__") { header() }
         }
-        item(key = "__hint__") {
-            ReorderHint()
+        if (showReorderHint) {
+            item(key = "__hint__") {
+                ReorderHint()
+            }
         }
         items(entries, key = { it }) { key ->
             val entry = byName[key] ?: return@items

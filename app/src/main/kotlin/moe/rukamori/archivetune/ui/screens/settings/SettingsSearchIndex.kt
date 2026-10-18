@@ -1609,14 +1609,12 @@ val settingsSearchIndex: List<SettingsSearchEntry> =
         SettingsSearchEntry(
             key = "settings/misc/display_codec_on_player",
             titleRes = R.string.display_codec_on_player,
-            summaryRes = R.string.description_display_codec_on_player,
             screenTitleRes = R.string.settings_developer_options_title,
             route = "settings/misc",
         ),
         SettingsSearchEntry(
             key = "settings/misc/show_bitrate_in_lists",
             titleRes = R.string.show_bitrate_in_lists,
-            summaryRes = R.string.description_show_bitrate_in_lists,
             screenTitleRes = R.string.settings_developer_options_title,
             route = "settings/misc",
         ),

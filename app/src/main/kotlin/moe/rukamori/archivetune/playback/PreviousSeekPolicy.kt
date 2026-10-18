@@ -11,6 +11,7 @@ import androidx.media3.common.C
 import androidx.media3.common.ForwardingPlayer
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
+import moe.rukamori.archivetune.extensions.metadata
 
 /** Threshold value meaning "always go to the previous song when there is one". */
 const val PREVIOUS_RESTART_THRESHOLD_DISABLED = 0
@@ -67,6 +68,12 @@ fun Player.seekToPreviousWithRestartThreshold(thresholdPercent: Int) {
  * previous, next and custom buttons jumped sideways and back on each Next/Previous press. A seek
  * made in that moment is applied by ExoPlayer once the song is prepared.
  *
+ * For the same reason the song's known length is reported while ExoPlayer has none yet: without a
+ * duration the platform session publishes no length, the system media controls drop the seek bar
+ * and lay the buttons out without it until the real duration arrives. Previous and Next stay
+ * available too, so their slots never collapse while the queue is being extended or changed (a
+ * Next with nothing after the current song is ignored by ExoPlayer).
+ *
  * Everything else is forwarded unchanged.
  */
 @UnstableApi
@@ -76,6 +83,23 @@ class PreviousPolicyPlayer(
 ) : ForwardingPlayer(player) {
     override fun seekToPrevious() {
         wrappedPlayer.seekToPreviousWithRestartThreshold(thresholdPercent())
+    }
+
+    override fun getDuration(): Long = super.getDuration().orKnownDuration()
+
+    override fun getContentDuration(): Long = super.getContentDuration().orKnownDuration()
+
+    /** [this] duration, or the current song's known length while ExoPlayer has not resolved it. */
+    private fun Long.orKnownDuration(): Long {
+        if (this != C.TIME_UNSET || !keepsSeekCommands()) return this
+        val item = wrappedPlayer.currentMediaItem ?: return this
+        val knownMs =
+            item.metadata
+                ?.duration
+                ?.takeIf { it > 0 }
+                ?.let { it * 1000L }
+                ?: item.mediaMetadata.durationMs?.takeIf { it > 0 }
+        return knownMs ?: this
     }
 
     override fun getAvailableCommands(): Player.Commands {
@@ -99,6 +123,8 @@ class PreviousPolicyPlayer(
                 Player.COMMAND_SEEK_IN_CURRENT_MEDIA_ITEM,
                 Player.COMMAND_SEEK_BACK,
                 Player.COMMAND_SEEK_FORWARD,
+                Player.COMMAND_SEEK_TO_PREVIOUS,
+                Player.COMMAND_SEEK_TO_NEXT,
             )
     }
 }

@@ -416,7 +416,7 @@ fun storedBitrateText(songId: String): String? {
     return format?.audioDetailsText(details)
 }
 
-/** The details shown in song lists, or null while "Show audio details in song lists" is off. */
+/** The details shown in song lists, or null while "Display audio details in songs lists" is off. */
 @Composable
 private fun rememberListAudioDetails(): List<AudioDetail>? {
     val showInLists by rememberPreference(ShowBitrateInListsKey, defaultValue = false)

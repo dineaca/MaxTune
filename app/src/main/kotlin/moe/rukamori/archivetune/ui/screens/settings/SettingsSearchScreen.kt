@@ -58,9 +58,11 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -72,6 +74,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import moe.rukamori.archivetune.LocalAnimationsDisabled
 import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.constants.SettingsSearchHistoryKey
@@ -186,13 +189,17 @@ fun SettingsSearchScreen(
                 .toMap()
         }
 
+    val view = LocalView.current
+    val highlightColor = MaterialTheme.colorScheme.primary.toArgb()
+    val animationsDisabled = LocalAnimationsDisabled.current
     val settingCandidates =
-        remember(configuration, iconsByRoute, settingsLabel, fallbackIcon) {
+        remember(configuration, iconsByRoute, settingsLabel, fallbackIcon, view, highlightColor, animationsDisabled) {
             settingsSearchIndex.map { entry ->
                 val screenTitle = context.getString(entry.screenTitleRes)
+                val title = entry.rawTitle ?: context.getString(entry.titleRes!!)
                 SettingsSearchCandidate(
                     key = entry.key,
-                    title = entry.rawTitle ?: context.getString(entry.titleRes!!),
+                    title = title,
                     summary = entry.rawSummary ?: entry.summaryRes?.let { context.getString(it) },
                     breadcrumb =
                         context.getString(
@@ -202,7 +209,16 @@ fun SettingsSearchScreen(
                         ),
                     keywords = emptyList(),
                     icon = iconForRoute(iconsByRoute, entry.route) ?: fallbackIcon,
-                    onClick = { navController.navigate(entry.route) },
+                    onClick = {
+                        navController.navigate(entry.route)
+                        // Then scroll to the setting on the opened screen and blink it.
+                        navController.revealSettingAfterNavigation(
+                            view = view,
+                            title = title,
+                            highlightColor = highlightColor,
+                            animationsDisabled = animationsDisabled,
+                        )
+                    },
                 )
             }
         }
