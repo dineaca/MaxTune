@@ -1398,7 +1398,7 @@ class MusicService :
         }
         wakeLock =
             (getSystemService(Context.POWER_SERVICE) as PowerManager)
-                .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "ArchiveTune:Playback")
+                .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "MaxTune:Playback")
                 .also { it.setReferenceCounted(false) }
         setupAudioFocusRequest()
         telephonyManager = getSystemService(TelephonyManager::class.java)
@@ -1421,7 +1421,7 @@ class MusicService :
                     val pm = getSystemService(Context.POWER_SERVICE) as? PowerManager
                     val aodLaunchWl = pm?.newWakeLock(
                         PowerManager.PARTIAL_WAKE_LOCK,
-                        "ArchiveTune:AodAutoStart",
+                        "MaxTune:AodAutoStart",
                     )
                     aodLaunchWl?.acquire(3000L)
 

@@ -65,7 +65,7 @@ class DriveBackupRepository @Inject constructor(@ApplicationContext private val 
     suspend fun latest(token: String): DriveBackupMetadata? = withContext(Dispatchers.IO) {
         val url = "$FILES_URL".toHttpUrl().newBuilder()
             .addQueryParameter("spaces", "appDataFolder")
-            .addQueryParameter("q", "name = '$FILE_NAME' and trashed = false")
+            .addQueryParameter("q", "(name = '$FILE_NAME' or name = '$LEGACY_FILE_NAME') and trashed = false")
             .addQueryParameter("orderBy", "modifiedTime desc")
             .addQueryParameter("pageSize", "1")
             .addQueryParameter("fields", "files($METADATA_FIELDS)")
@@ -261,7 +261,10 @@ class DriveBackupRepository @Inject constructor(@ApplicationContext private val 
     }
 
     private companion object {
-        const val FILE_NAME = "ArchiveTune.backup"
+        const val FILE_NAME = "MaxTune.backup"
+
+        // Backups uploaded before the rename; the next upload renames them to FILE_NAME.
+        const val LEGACY_FILE_NAME = "ArchiveTune.backup"
         const val FILES_URL = "https://www.googleapis.com/drive/v3/files"
         const val UPLOAD_URL = "https://www.googleapis.com/upload/drive/v3/files"
         const val METADATA_FIELDS = "id,modifiedTime,size,md5Checksum"

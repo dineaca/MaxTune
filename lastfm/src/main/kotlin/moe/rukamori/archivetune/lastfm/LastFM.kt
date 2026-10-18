@@ -29,8 +29,8 @@ import java.security.MessageDigest
 object LastFM {
     const val DEFAULT_API_ENDPOINT = "https://ws.audioscrobbler.com/2.0/"
     const val LIBREFM_API_ENDPOINT = "https://libre.fm/2.0/"
-    const val FALLBACK_COMPAT_API_KEY = "archivetune"
-    const val FALLBACK_COMPAT_SECRET = "archivetune"
+    const val FALLBACK_COMPAT_API_KEY = "maxtune"
+    const val FALLBACK_COMPAT_SECRET = "maxtune"
 
     enum class MobileSessionAuthMode {
         PASSWORD,

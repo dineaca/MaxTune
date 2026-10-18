@@ -349,7 +349,7 @@ class AboutViewModel
                             id = "privacy_policy",
                             iconResId = R.drawable.lock,
                             labelResId = R.string.privacy,
-                            url = "https://archivetune.koiiverse.cloud/privacy",
+                            url = "https://github.com/dineaca/MaxTune/blob/main/PRIVACY.md",
                         ),
                         AboutActionUiModel.Dialog(
                             id = "legal_notice",
