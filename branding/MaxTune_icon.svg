@@ -1,61 +1,25 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
- <title>MaxTune — editable vector with pure-white background</title>
- <desc>Vector recreation from the selected PNG: M silhouette, five waveform bars, and a pure white square canvas. Shapes and gradients are editable and scalable, with slight optical differences from the PNG original.</desc>
- <defs>
-   <linearGradient id="outer" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#1d092b"/>
-    <stop offset="0.5" stop-color="#2b0954"/>
-    <stop offset="1" stop-color="#43005e"/>
-   </linearGradient>
-   <linearGradient id="maxtune" gradientUnits="userSpaceOnUse" x1="110.4" y1="103.6" x2="394.0" y2="369.7">
-      <stop offset="0" stop-color="#FF5DD7"/>
-      <stop offset="0.042" stop-color="#FC53DE"/>
-      <stop offset="0.125" stop-color="#F74AE6"/>
-      <stop offset="0.208" stop-color="#F043EE"/>
-      <stop offset="0.292" stop-color="#E839F7"/>
-      <stop offset="0.375" stop-color="#DE2EFC"/>
-      <stop offset="0.458" stop-color="#D429FD"/>
-      <stop offset="0.542" stop-color="#C929FD"/>
-      <stop offset="0.625" stop-color="#BF27FD"/>
-      <stop offset="0.708" stop-color="#B323FD"/>
-      <stop offset="0.792" stop-color="#A11EFD"/>
-      <stop offset="0.875" stop-color="#911AFD"/>
-      <stop offset="0.958" stop-color="#8418FD"/>
-      <stop offset="1" stop-color="#7F16FD"/>
-   </linearGradient>
-   <filter id="cardShadow" x="-20%" y="-20%" width="140%" height="140%">
-    <feDropShadow dx="0" dy="1" stdDeviation="4" flood-color="#1a0129" flood-opacity="0.26" />
-   </filter>
- </defs>
- <!-- Pure white background, including all four margins. -->
- <rect x="0" y="0" width="512" height="512" fill="#FFFFFF"/>
- 
- <!-- The M is a single editable filled path, faithfully following the silhouette. -->
- <path id="brand-M" fill="url(#maxtune)" d="
- M 89.5,131
- C 89.5,112.6 102.1,101 119.8,101
- C 127,101 131.9,103.4 141.5,109.4
- L 254.9,181.1
- L 368.9,108.3
- C 376,103.6 383.7,101 390.3,101
- C 407.8,101 421.5,113.7 421.5,131
- L 421.5,336.1
- C 421.5,353.4 408.6,365.6 391.3,365.6
- C 373.9,365.6 360.8,353.9 360.8,336.1
- L 360.8,185.5
- L 272.1,243.7
- C 262.4,250.1 249.3,251.1 238.4,243.5
- L 149.6,185.3
- L 149.6,336
- C 149.6,353.2 136.5,365.5 119.3,365.5
- C 102.4,365.5 89.5,353.8 89.5,336.2 Z"/>
- <!-- Five equalizer bars of the music player, inside the M. -->
- <g id="music-waveform" fill="url(#maxtune)">
-   <rect x="183" y="343" width="16" height="35" rx="8"/>
-   <rect x="215" y="315" width="16" height="90" rx="8"/>
-   <rect x="247" y="283" width="16" height="150" rx="8"/>
-   <rect x="280" y="315" width="15" height="90" rx="7.5"/>
-   <rect x="312" y="343" width="15" height="35" rx="7.5"/>
- </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1254" height="1254" viewBox="0 0 1254 1254" role="img" aria-label="MaxTune gradient musical M with waveform on solid white background">
+  <title>MaxTune — Split Musical M &amp; Waveform</title>
+  <desc>Editable vector recreation of the selected pink-to-purple MaxTune icon. Solid white background fills the entire canvas, including its margins.</desc>
+  <defs>
+    <linearGradient id="maxTuneGradient" x1="0" y1="0" x2="1254" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff3db5"/>
+      <stop offset="0.12" stop-color="#fd3db4"/>
+      <stop offset="0.28" stop-color="#ef39c5"/>
+      <stop offset="0.44" stop-color="#dc30da"/>
+      <stop offset="0.6" stop-color="#ce28e9"/>
+      <stop offset="0.76" stop-color="#b221f0"/>
+      <stop offset="1" stop-color="#8e18f6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1254" height="1254" fill="#FFFFFF"/>
+  <g id="editable-icon-mark">
+  <path d="M 315 264 L 297 265 L 283 271 L 275 277 L 267 286 L 258 302 L 252 325 L 251 726 L 249 728 L 226 735 L 203 747 L 186 759 L 167 777 L 154 794 L 144 812 L 138 827 L 133 851 L 133 875 L 138 900 L 145 917 L 158 937 L 174 953 L 187 962 L 208 972 L 235 979 L 261 980 L 290 977 L 315 970 L 330 963 L 345 953 L 363 935 L 371 923 L 381 900 L 386 876 L 386 463 L 390 462 L 525 551 L 587 590 L 597 590 L 601 588 L 607 580 L 609 571 L 609 472 L 600 454 L 361 288 L 336 272 L 326 267 Z" fill="url(#maxTuneGradient)"/>
+  <path d="M 470 794 L 461 800 L 457 810 L 457 884 L 459 891 L 464 897 L 472 901 L 479 901 L 489 896 L 494 887 L 494 807 L 491 801 L 486 796 L 482 794 Z" fill="url(#maxTuneGradient)"/>
+  <path d="M 548 727 L 540 731 L 534 740 L 534 924 L 537 930 L 544 936 L 557 937 L 567 930 L 570 923 L 570 741 L 567 735 L 562 730 L 555 727 Z" fill="url(#maxTuneGradient)"/>
+  <path d="M 623 671 L 614 676 L 610 683 L 610 989 L 617 998 L 623 1001 L 632 1001 L 637 999 L 643 993 L 646 985 L 646 687 L 643 679 L 638 674 L 632 671 Z" fill="url(#maxTuneGradient)"/>
+  <path d="M 938 264 L 919 271 L 895 286 L 663 446 L 652 455 L 647 463 L 644 472 L 644 572 L 646 580 L 652 588 L 656 590 L 666 590 L 691 575 L 863 462 L 867 463 L 867 876 L 872 900 L 882 923 L 891 936 L 900 946 L 920 961 L 938 970 L 957 976 L 974 979 L 992 980 L 1017 979 L 1048 971 L 1066 962 L 1080 952 L 1095 937 L 1105 923 L 1116 897 L 1120 875 L 1120 851 L 1117 834 L 1110 814 L 1096 789 L 1081 771 L 1064 756 L 1044 743 L 1020 732 L 1003 728 L 1001 726 L 1001 324 L 998 310 L 991 293 L 985 284 L 975 274 L 960 266 L 952 264 Z" fill="url(#maxTuneGradient)"/>
+  <path d="M 700 727 L 693 730 L 688 735 L 685 741 L 685 923 L 690 932 L 698 937 L 709 937 L 717 932 L 722 922 L 722 743 L 720 737 L 715 731 L 707 727 Z" fill="url(#maxTuneGradient)"/>
+  <path d="M 781 793 L 769 796 L 764 801 L 761 807 L 761 887 L 764 893 L 769 898 L 775 901 L 783 901 L 790 898 L 795 893 L 798 886 L 798 808 L 791 797 Z" fill="url(#maxTuneGradient)"/>
+  </g>
 </svg>

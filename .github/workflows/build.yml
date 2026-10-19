@@ -66,6 +66,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           submodules: true
+          token: ${{ secrets.SUBMODULES_TOKEN || github.token }}
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v6
@@ -82,7 +83,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
         with:
           cache-cleanup: on-success
-          cache-read-only: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/dev' }}
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
           
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
@@ -113,7 +114,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [ "${GITHUB_REF}" = "refs/heads/dev" ]; then
+          if [ "${GITHUB_REF}" = "refs/heads/main" ]; then
             echo "value=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
           else
             echo "value=" >> "$GITHUB_OUTPUT"
@@ -233,6 +234,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           submodules: true
+          token: ${{ secrets.SUBMODULES_TOKEN || github.token }}
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v6
@@ -249,7 +251,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
         with:
           cache-cleanup: on-success
-          cache-read-only: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/dev' }}
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
           
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
@@ -259,7 +261,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [ "${GITHUB_REF}" = "refs/heads/dev" ]; then
+          if [ "${GITHUB_REF}" = "refs/heads/main" ]; then
             echo "value=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
           else
             echo "value=" >> "$GITHUB_OUTPUT"
@@ -290,7 +292,7 @@ jobs:
 
   notifyUser:
     name: Notify referenced issues
-    if: github.ref == 'refs/heads/dev' && github.actor != 'dependabot[bot]' && github.actor != 'renovate[bot]'
+    if: github.ref == 'refs/heads/main' && github.actor != 'dependabot[bot]' && github.actor != 'renovate[bot]'
     needs:
       - build
       - build_debug

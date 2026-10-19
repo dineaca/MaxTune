@@ -1,39 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     Adaptive launcher icon foreground, from branding/MaxTune_icon.svg.
-    The 512-unit source canvas is centred in a 730-unit viewport (offset +109) so the
-    artwork stays inside the 66dp adaptive-icon safe zone of the 108dp layer.
+    The 1254-unit source canvas is centred in an 1881-unit viewport (offset +313.5), so the
+    source canvas maps onto the 72dp visible area of the 108dp layer and the artwork stays
+    inside the 66dp adaptive-icon safe zone.
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
-    android:viewportWidth="730"
-    android:viewportHeight="730">
+    android:viewportWidth="1881"
+    android:viewportHeight="1881">
 
     <path
-        android:pathData="M198.5,240 C198.5,221.6 211.1,210 228.8,210 C236,210 240.9,212.4 250.5,218.4 L363.9,290.1 L477.9,217.3 C485,212.6 492.7,210 499.3,210 C516.8,210 530.5,222.7 530.5,240 L530.5,445.1 C530.5,462.4 517.6,474.6 500.3,474.6 C482.9,474.6 469.8,462.9 469.8,445.1 L469.8,294.5 L381.1,352.7 C371.4,359.1 358.3,360.1 347.4,352.5 L258.6,294.3 L258.6,445 C258.6,462.2 245.5,474.5 228.3,474.5 C211.4,474.5 198.5,462.8 198.5,445.2 Z M292,460 A8,8 0 0,1 308,460 L308,479 A8,8 0 0,1 292,479 Z M324,432 A8,8 0 0,1 340,432 L340,506 A8,8 0 0,1 324,506 Z M356,400 A8,8 0 0,1 372,400 L372,534 A8,8 0 0,1 356,534 Z M389,431.5 A7.5,7.5 0 0,1 404,431.5 L404,506.5 A7.5,7.5 0 0,1 389,506.5 Z M421,459.5 A7.5,7.5 0 0,1 436,459.5 L436,479.5 A7.5,7.5 0 0,1 421,479.5 Z">
+        android:pathData="M628.5,577.5 L610.5,578.5 L596.5,584.5 L588.5,590.5 L580.5,599.5 L571.5,615.5 L565.5,638.5 L564.5,1039.5 L562.5,1041.5 L539.5,1048.5 L516.5,1060.5 L499.5,1072.5 L480.5,1090.5 L467.5,1107.5 L457.5,1125.5 L451.5,1140.5 L446.5,1164.5 L446.5,1188.5 L451.5,1213.5 L458.5,1230.5 L471.5,1250.5 L487.5,1266.5 L500.5,1275.5 L521.5,1285.5 L548.5,1292.5 L574.5,1293.5 L603.5,1290.5 L628.5,1283.5 L643.5,1276.5 L658.5,1266.5 L676.5,1248.5 L684.5,1236.5 L694.5,1213.5 L699.5,1189.5 L699.5,776.5 L703.5,775.5 L838.5,864.5 L900.5,903.5 L910.5,903.5 L914.5,901.5 L920.5,893.5 L922.5,884.5 L922.5,785.5 L913.5,767.5 L674.5,601.5 L649.5,585.5 L639.5,580.5 Z M783.5,1107.5 L774.5,1113.5 L770.5,1123.5 L770.5,1197.5 L772.5,1204.5 L777.5,1210.5 L785.5,1214.5 L792.5,1214.5 L802.5,1209.5 L807.5,1200.5 L807.5,1120.5 L804.5,1114.5 L799.5,1109.5 L795.5,1107.5 Z M861.5,1040.5 L853.5,1044.5 L847.5,1053.5 L847.5,1237.5 L850.5,1243.5 L857.5,1249.5 L870.5,1250.5 L880.5,1243.5 L883.5,1236.5 L883.5,1054.5 L880.5,1048.5 L875.5,1043.5 L868.5,1040.5 Z M936.5,984.5 L927.5,989.5 L923.5,996.5 L923.5,1302.5 L930.5,1311.5 L936.5,1314.5 L945.5,1314.5 L950.5,1312.5 L956.5,1306.5 L959.5,1298.5 L959.5,1000.5 L956.5,992.5 L951.5,987.5 L945.5,984.5 Z M1251.5,577.5 L1232.5,584.5 L1208.5,599.5 L976.5,759.5 L965.5,768.5 L960.5,776.5 L957.5,785.5 L957.5,885.5 L959.5,893.5 L965.5,901.5 L969.5,903.5 L979.5,903.5 L1004.5,888.5 L1176.5,775.5 L1180.5,776.5 L1180.5,1189.5 L1185.5,1213.5 L1195.5,1236.5 L1204.5,1249.5 L1213.5,1259.5 L1233.5,1274.5 L1251.5,1283.5 L1270.5,1289.5 L1287.5,1292.5 L1305.5,1293.5 L1330.5,1292.5 L1361.5,1284.5 L1379.5,1275.5 L1393.5,1265.5 L1408.5,1250.5 L1418.5,1236.5 L1429.5,1210.5 L1433.5,1188.5 L1433.5,1164.5 L1430.5,1147.5 L1423.5,1127.5 L1409.5,1102.5 L1394.5,1084.5 L1377.5,1069.5 L1357.5,1056.5 L1333.5,1045.5 L1316.5,1041.5 L1314.5,1039.5 L1314.5,637.5 L1311.5,623.5 L1304.5,606.5 L1298.5,597.5 L1288.5,587.5 L1273.5,579.5 L1265.5,577.5 Z M1013.5,1040.5 L1006.5,1043.5 L1001.5,1048.5 L998.5,1054.5 L998.5,1236.5 L1003.5,1245.5 L1011.5,1250.5 L1022.5,1250.5 L1030.5,1245.5 L1035.5,1235.5 L1035.5,1056.5 L1033.5,1050.5 L1028.5,1044.5 L1020.5,1040.5 Z M1094.5,1106.5 L1082.5,1109.5 L1077.5,1114.5 L1074.5,1120.5 L1074.5,1200.5 L1077.5,1206.5 L1082.5,1211.5 L1088.5,1214.5 L1096.5,1214.5 L1103.5,1211.5 L1108.5,1206.5 L1111.5,1199.5 L1111.5,1121.5 L1104.5,1110.5 Z">
         <aapt:attr name="android:fillColor">
             <gradient
                 android:type="linear"
-                android:startX="219.4"
-                android:startY="212.6"
-                android:endX="503"
-                android:endY="478.7">
-                <item android:offset="0" android:color="#FFFF5DD7" />
-                <item android:offset="0.042" android:color="#FFFC53DE" />
-                <item android:offset="0.125" android:color="#FFF74AE6" />
-                <item android:offset="0.208" android:color="#FFF043EE" />
-                <item android:offset="0.292" android:color="#FFE839F7" />
-                <item android:offset="0.375" android:color="#FFDE2EFC" />
-                <item android:offset="0.458" android:color="#FFD429FD" />
-                <item android:offset="0.542" android:color="#FFC929FD" />
-                <item android:offset="0.625" android:color="#FFBF27FD" />
-                <item android:offset="0.708" android:color="#FFB323FD" />
-                <item android:offset="0.792" android:color="#FFA11EFD" />
-                <item android:offset="0.875" android:color="#FF911AFD" />
-                <item android:offset="0.958" android:color="#FF8418FD" />
-                <item android:offset="1" android:color="#FF7F16FD" />
+                android:startX="313.5"
+                android:startY="313.5"
+                android:endX="1567.5"
+                android:endY="313.5">
+                <item android:offset="0" android:color="#FFFF3DB5" />
+                <item android:offset="0.12" android:color="#FFFD3DB4" />
+                <item android:offset="0.28" android:color="#FFEF39C5" />
+                <item android:offset="0.44" android:color="#FFDC30DA" />
+                <item android:offset="0.6" android:color="#FFCE28E9" />
+                <item android:offset="0.76" android:color="#FFB221F0" />
+                <item android:offset="1" android:color="#FF8E18F6" />
             </gradient>
         </aapt:attr>
     </path>

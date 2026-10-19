@@ -53,6 +53,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           submodules: true
+          token: ${{ secrets.SUBMODULES_TOKEN || github.token }}
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v6
@@ -182,6 +183,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           submodules: true
+          token: ${{ secrets.SUBMODULES_TOKEN || github.token }}
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v6
