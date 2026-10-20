@@ -203,7 +203,7 @@
   <tbody>
     <tr>
       <td align="center">
-        <a href="https://nightly.link/dineaca/MaxTune/workflows/build/dev/app-gms-mobile-universal-release">
+        <a href="https://nightly.link/dineaca/MaxTune/workflows/build/main/app-foss-mobile-universal-release">
           <img src="assets/badge_github.png" height="50" alt="Download the latest MaxTune nightly build">
         </a>
       </td>

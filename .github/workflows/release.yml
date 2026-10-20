@@ -359,8 +359,22 @@ jobs:
         with:
           path: downloaded_artifacts/
 
+      - name: Look for custom release notes
+        id: custom_notes
+        shell: bash
+        run: |
+          NOTES_FILE=".github/release-notes/${{ needs.check-version.outputs.new_version }}.md"
+          if [ -s "$NOTES_FILE" ]; then
+            echo "Using custom release notes from $NOTES_FILE"
+            echo "file=$NOTES_FILE" >> "$GITHUB_OUTPUT"
+          else
+            echo "No $NOTES_FILE found; the changelog will be generated from commits."
+            echo "file=" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Resolve changelog range
         id: changelog_range
+        if: steps.custom_notes.outputs.file == ''
         shell: bash
         run: |
           LAST_TAG="$(git describe --tags --abbrev=0 --match "v*" 2>/dev/null || true)"
@@ -375,6 +389,7 @@ jobs:
 
       - name: Build Changelog
         id: build_changelog
+        if: steps.custom_notes.outputs.file == ''
         uses: mikepenz/release-changelog-builder-action@v6
         with:
           mode: "COMMIT"
@@ -406,13 +421,17 @@ jobs:
       - name: Create Release
         env:
           GH_TOKEN: ${{ secrets.RELEASE_PAT }}
+          CUSTOM_NOTES_FILE: ${{ steps.custom_notes.outputs.file }}
+          GENERATED_CHANGELOG: ${{ steps.build_changelog.outputs.changelog }}
         run: |
           MOBILE_UNIVERSAL_APK=$(find downloaded_artifacts/app-gms-mobile-universal-release -name "*.apk" | head -n 1)
           OTHER_APKS=$(find downloaded_artifacts -path "*/app-*-release/*.apk" ! -path "*/app-gms-mobile-universal-release/*")
 
-          cat > release_notes.md <<EOF
-          ${{ steps.build_changelog.outputs.changelog }}
-          EOF
+          if [ -n "$CUSTOM_NOTES_FILE" ]; then
+            cp "$CUSTOM_NOTES_FILE" release_notes.md
+          else
+            printf '%s\n' "$GENERATED_CHANGELOG" > release_notes.md
+          fi
 
           gh release create "v${{ needs.check-version.outputs.new_version }}" \
             --target "${{ github.sha }}" \

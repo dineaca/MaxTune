@@ -24,12 +24,8 @@ jobs:
           script: |
             const nightlyLinks = [
               {
-                label: "GMS",
-                url: "https://nightly.link/dineaca/MaxTune/workflows/build/main/app-gms-mobile-universal-release"
-              },
-              {
-                label: "FOSS",
-                url: "https://nightly.link/dineaca/MaxTune/workflows/build/main/app-foss-mobile-universal-release"
+                label: "Build artifacts",
+                url: `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`
               }
             ];
             const nightlyUrls = nightlyLinks.map((link) => link.url);
