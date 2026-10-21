@@ -366,4 +366,14 @@
         <item quantity="one">%d mix</item>
         <item quantity="other">%d mixen</item>
     </plurals>
+    <string name="auto_check_updates">Automatisch controleren op updates</string>
+    <string name="auto_check_updates_desc">Toon een melding wanneer er een nieuwe stabiele versie beschikbaar is op GitHub</string>
+    <string name="auto_check_updates_frequency">Controlefrequentie</string>
+    <string name="update_frequency_daily">Dagelijks</string>
+    <string name="update_frequency_weekly">Wekelijks</string>
+    <string name="update_frequency_monthly">Maandelijks</string>
+    <string name="update_now">Nu bijwerken</string>
+    <string name="install_updates_permission">Installeren van updates toestaan</string>
+    <string name="install_updates_permission_desc">Laat MaxTune gedownloade updates rechtstreeks installeren, zonder browser</string>
+    <string name="install_updates_permission_required">Sta toe dat MaxTune updates installeert en keer dan hierheen terug om verder te gaan</string>
 </resources>

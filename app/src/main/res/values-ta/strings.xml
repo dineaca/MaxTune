@@ -131,4 +131,14 @@
     <string name="audio_detail_file_size">கோப்பு அளவு</string>
     <string name="audio_detail_container">கன்டெய்னர்</string>
     <string name="audio_detail_loudness">ஒலி அளவு</string>
+    <string name="auto_check_updates">புதுப்பிப்புகளைத் தானாகச் சரிபார்</string>
+    <string name="auto_check_updates_desc">GitHub-இல் புதிய நிலையான வெளியீடு கிடைக்கும்போது அறிவிப்பைக் காட்டு</string>
+    <string name="auto_check_updates_frequency">சரிபார்க்கும் இடைவெளி</string>
+    <string name="update_frequency_daily">தினமும்</string>
+    <string name="update_frequency_weekly">வாரந்தோறும்</string>
+    <string name="update_frequency_monthly">மாதந்தோறும்</string>
+    <string name="update_now">இப்போதே புதுப்பி</string>
+    <string name="install_updates_permission">புதுப்பிப்புகளை நிறுவ அனுமதி</string>
+    <string name="install_updates_permission_desc">பதிவிறக்கிய புதுப்பிப்புகளை உலாவி இல்லாமல் MaxTune நேரடியாக நிறுவ அனுமதிக்கும்</string>
+    <string name="install_updates_permission_required">புதுப்பிப்புகளை நிறுவ MaxTune-க்கு அனுமதி வழங்கி, தொடர இங்கே திரும்பி வரவும்</string>
 </resources>

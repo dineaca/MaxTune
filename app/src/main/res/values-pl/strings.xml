@@ -233,4 +233,14 @@
     <string name="audio_detail_file_size">Rozmiar pliku</string>
     <string name="audio_detail_container">Kontener</string>
     <string name="audio_detail_loudness">Głośność</string>
+    <string name="auto_check_updates">Automatycznie sprawdzaj aktualizacje</string>
+    <string name="auto_check_updates_desc">Pokaż powiadomienie, gdy w serwisie GitHub dostępna jest nowa stabilna wersja</string>
+    <string name="auto_check_updates_frequency">Częstotliwość sprawdzania</string>
+    <string name="update_frequency_daily">Codziennie</string>
+    <string name="update_frequency_weekly">Co tydzień</string>
+    <string name="update_frequency_monthly">Co miesiąc</string>
+    <string name="update_now">Aktualizuj teraz</string>
+    <string name="install_updates_permission">Zezwalaj na instalowanie aktualizacji</string>
+    <string name="install_updates_permission_desc">Pozwala aplikacji MaxTune instalować pobrane aktualizacje bezpośrednio, bez przeglądarki</string>
+    <string name="install_updates_permission_required">Zezwól aplikacji MaxTune na instalowanie aktualizacji, a następnie wróć tutaj, aby kontynuować</string>
 </resources>

@@ -122,4 +122,14 @@
     <string name="audio_detail_file_size">Laki ng file</string>
     <string name="audio_detail_container">Container</string>
     <string name="audio_detail_loudness">Lakas ng tunog</string>
+    <string name="auto_check_updates">Awtomatikong suriin ang mga update</string>
+    <string name="auto_check_updates_desc">Magpakita ng notification kapag may bagong stable na release sa GitHub</string>
+    <string name="auto_check_updates_frequency">Dalas ng pagsuri</string>
+    <string name="update_frequency_daily">Araw-araw</string>
+    <string name="update_frequency_weekly">Lingguhan</string>
+    <string name="update_frequency_monthly">Buwanan</string>
+    <string name="update_now">I-update ngayon</string>
+    <string name="install_updates_permission">Payagan ang pag-install ng mga update</string>
+    <string name="install_updates_permission_desc">Pinapayagan ang MaxTune na direktang mag-install ng mga na-download na update, nang walang browser</string>
+    <string name="install_updates_permission_required">Payagan ang MaxTune na mag-install ng mga update, pagkatapos ay bumalik dito para magpatuloy</string>
 </resources>

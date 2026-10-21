@@ -610,9 +610,7 @@
     <string name="updates">Оновлення</string>
     <string name="current_version">Поточна версія</string>
     <string name="latest_version_format">Остання: %s</string>
-    <string name="enable_update_notification">Увімкнути сповіщення про оновлення</string>
-    <string name="update_channel">Канал оновлень</string>
-    <string name="recent_commits">Останні зміни</string>
+    <string name="auto_check_updates">Автоматично перевіряти оновлення</string>
     <string name="changelog">Історія змін</string>
     <string name="view_changelog">Переглянути історію змін</string>
     <string name="error_loading_changelog">Помилка під час завантаження історії змін</string>
@@ -767,10 +765,6 @@
     <string name="providers">Провайдери</string>
     <string name="updates_status_checking">Перевірка наявності останньої версії</string>
     <string name="updates_status_current">Ви використовуєте останню доступну версію</string>
-    <string name="update_channel_desc">Виберіть між перевіреними версіями та знімками з розробки.</string>
-    <string name="updates_loading_commits">Завантаження останніх комітів</string>
-    <string name="updates_recent_commits_count">%1$d останніх комітів</string>
-    <string name="updates_no_commits">Не знайдено останніх комітів</string>
     <string name="you_might_like_source">Вам може сподобатися джерело</string>
     <string name="playlist_suggestion_source_title">Назва плейлиста</string>
     <string name="playlist_suggestion_source_content">Вміст плейлиста</string>
@@ -779,4 +773,13 @@
     <string name="album_backdrop_desc">Показувати зображення як розмитий фон на плеєрі</string>
     <string name="backdrop_blur_amount">Ступінь розмиття фону</string>
     <string name="backdrop_blur_amount_value">%1$d%%</string>
+    <string name="auto_check_updates_desc">Показувати сповіщення, коли на GitHub з\'являється новий стабільний випуск</string>
+    <string name="auto_check_updates_frequency">Частота перевірки</string>
+    <string name="update_frequency_daily">Щодня</string>
+    <string name="update_frequency_weekly">Щотижня</string>
+    <string name="update_frequency_monthly">Щомісяця</string>
+    <string name="update_now">Оновити зараз</string>
+    <string name="install_updates_permission">Дозволити встановлення оновлень</string>
+    <string name="install_updates_permission_desc">Дозволяє MaxTune встановлювати завантажені оновлення напряму, без браузера</string>
+    <string name="install_updates_permission_required">Дозвольте MaxTune встановлювати оновлення, а потім поверніться сюди, щоб продовжити</string>
 </resources>

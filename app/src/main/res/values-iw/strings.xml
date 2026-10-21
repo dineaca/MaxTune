@@ -823,13 +823,7 @@
     <string name="latest_version_format">אחרון: %s</string>
     <string name="updates_status_checking">בודק את הגרסה האחרונה</string>
     <string name="updates_status_current">אתה נמצא בגרסה הזמינה האחרונה</string>
-    <string name="enable_update_notification">הפעל התראות עדכון</string>
-    <string name="update_channel">עדכון ערוץ</string>
-    <string name="update_channel_desc">בחרו בין גרסאות שנבדקו לבין תמונות מצב של פיתוח.</string>
-    <string name="recent_commits">שינויים אחרונים</string>
-    <string name="updates_loading_commits">טוען את השינויים האחרונים</string>
-    <string name="updates_recent_commits_count">%1$d שינויים אחרונים</string>
-    <string name="updates_no_commits">לא נמצאו שינויים אחרונים</string>
+    <string name="auto_check_updates">בדיקה אוטומטית של עדכונים</string>
     <string name="changelog">יומן שינויים</string>
     <string name="view_changelog">הצגת יומן שינויים</string>
     <string name="check_for_update">בדוק אם יש עדכון</string>
@@ -958,10 +952,6 @@
     <string name="discord_reauthorize_required_title">סשן Discord פג תוקפו</string>
     <string name="discord_reauthorize_required_description">לא ניתן להציג את Rich Presence עד שתאשר שוב את Discord.</string>
     <string name="discord_reauthorize_action">הרשאה מחדש</string>
-    <string name="updates_channel_warning_intro">MaxTune מספקת שני ערוצי הורדה עבור גרסאות הפצה:</string>
-    <string name="updates_channel_warning_stable_title">גרסאות הפצה יציבות</string>
-    <string name="updates_channel_warning_stable_source">מופץ דרך גרסאות GitHub רשמיות.</string>
-    <string name="updates_channel_warning_stable_desc">גרסאות אלו נבדקו ומומלצות עבור רוב המשתמשים.</string>
     <string name="download_complete">ההורדה הושלמה</string>
     <string name="download_failed_unavailable_on_youtube">%1$s אינו זמין ב-YouTube ולא ניתן להורידו</string>
     <string name="onboarding_welcome_title">ברוכים הבאים ל- MaxTune</string>
@@ -1044,4 +1034,13 @@
     <string name="audio_detail_file_size">גודל קובץ</string>
     <string name="audio_detail_container">מכל</string>
     <string name="audio_detail_loudness">עוצמת שמע</string>
+    <string name="auto_check_updates_desc">הצגת התראה כשגרסה יציבה חדשה זמינה ב-GitHub</string>
+    <string name="auto_check_updates_frequency">תדירות בדיקה</string>
+    <string name="update_frequency_daily">יומי</string>
+    <string name="update_frequency_weekly">שבועי</string>
+    <string name="update_frequency_monthly">חודשי</string>
+    <string name="update_now">עדכן עכשיו</string>
+    <string name="install_updates_permission">אפשר התקנת עדכונים</string>
+    <string name="install_updates_permission_desc">מאפשר ל-MaxTune להתקין עדכונים שהורדו ישירות, ללא דפדפן</string>
+    <string name="install_updates_permission_required">אפשר ל-MaxTune להתקין עדכונים, ולאחר מכן חזור לכאן כדי להמשיך</string>
 </resources>

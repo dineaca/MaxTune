@@ -671,13 +671,7 @@
     <string name="latest_version_format">Terbaru: %s</string>
     <string name="updates_status_checking">Memeriksa rilis terbaru</string>
     <string name="updates_status_current">Kowe sedang menggunakan rilis terbaru yang tersedia</string>
-    <string name="enable_update_notification">Aktifkan Pemberitahuan Pembaruan</string>
-    <string name="update_channel">Saluran Pembaruan</string>
-    <string name="update_channel_desc">Pilih antara rilis teruji dan cuplikan pengembangan.</string>
-    <string name="recent_commits">Commit Terbaru</string>
-    <string name="updates_loading_commits">Ngisi commit terbaru</string>
-    <string name="updates_recent_commits_count">%1$d commit terbaru</string>
-    <string name="updates_no_commits">Ora ana commit terbaru yang ditemukan</string>
+    <string name="auto_check_updates">Priksa pembaruan kanthi otomatis</string>
     <string name="changelog">Log Perubahan</string>
     <string name="view_changelog">Lihat Log Perubahan</string>
     <string name="error_loading_changelog">Terjadi kesalahan saat memuat log perubahan</string>
@@ -803,4 +797,13 @@
     <string name="library_top_mixes_step_matching">Nggoleki lagu rekomendasi (%1$d/%2$d)</string>
     <string name="library_top_mixes_step_saving">Nyimpen mix…</string>
     <string name="library_top_mixes_updated">Mix teratas wis dianyari</string>
+    <string name="auto_check_updates_desc">Tampilake notifikasi nalika rilis stabil anyar kasedhiya ing GitHub</string>
+    <string name="auto_check_updates_frequency">Frekuensi priksa</string>
+    <string name="update_frequency_daily">Saben dina</string>
+    <string name="update_frequency_weekly">Saben minggu</string>
+    <string name="update_frequency_monthly">Saben sasi</string>
+    <string name="update_now">Anyari saiki</string>
+    <string name="install_updates_permission">Idini nginstal pembaruan</string>
+    <string name="install_updates_permission_desc">Ngidini MaxTune nginstal pembaruan sing wis diundhuh langsung, tanpa browser</string>
+    <string name="install_updates_permission_required">Idini MaxTune nginstal pembaruan, banjur bali mrene kanggo nerusake</string>
 </resources>

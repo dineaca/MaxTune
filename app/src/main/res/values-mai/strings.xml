@@ -122,4 +122,14 @@
     <string name="audio_detail_file_size">फाइलक आकार</string>
     <string name="audio_detail_container">कंटेनर</string>
     <string name="audio_detail_loudness">ध्वनिक तीव्रता</string>
+    <string name="auto_check_updates">अपडेट अपने-आप जाँचू</string>
+    <string name="auto_check_updates_desc">GitHub पर नव स्थिर रिलीज उपलब्ध भेला पर सूचना देखाउ</string>
+    <string name="auto_check_updates_frequency">जाँचक आवृत्ति</string>
+    <string name="update_frequency_daily">दैनिक</string>
+    <string name="update_frequency_weekly">साप्ताहिक</string>
+    <string name="update_frequency_monthly">मासिक</string>
+    <string name="update_now">आब अपडेट करू</string>
+    <string name="install_updates_permission">अपडेट इंस्टॉल करबाक अनुमति दिअ</string>
+    <string name="install_updates_permission_desc">MaxTune केँ डाउनलोड कएल अपडेट बिना ब्राउजरक सीधे इंस्टॉल करऽ दैत अछि</string>
+    <string name="install_updates_permission_required">MaxTune केँ अपडेट इंस्टॉल करबाक अनुमति दिअ, फेर आगू बढ़बाक लेल एतए घुरि आउ</string>
 </resources>

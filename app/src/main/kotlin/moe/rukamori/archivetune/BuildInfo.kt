@@ -7,18 +7,8 @@
 
 package moe.rukamori.archivetune
 
-import moe.rukamori.archivetune.constants.UpdateChannel
-
-private val CanaryVersionRegex = Regex("""^N\d{8}$""")
-
-internal val isCanaryBuild: Boolean
-    get() = CanaryVersionRegex.matches(BuildConfig.VERSION_NAME)
-
 internal val isNightlyBuild: Boolean
     get() = BuildConfig.IS_NIGHTLY_BUILD
-
-internal val defaultUpdateChannel: UpdateChannel
-    get() = if (isCanaryBuild) UpdateChannel.ARTIFACT else UpdateChannel.STABLE
 
 internal val channelTitle: String
     get() = if (isNightlyBuild) "Nightly" else "Stable"

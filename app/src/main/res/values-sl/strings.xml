@@ -190,4 +190,14 @@
     <string name="audio_detail_file_size">Velikost datoteke</string>
     <string name="audio_detail_container">Vsebnik</string>
     <string name="audio_detail_loudness">Glasnost</string>
+    <string name="auto_check_updates">Samodejno preverjaj posodobitve</string>
+    <string name="auto_check_updates_desc">Prikaži obvestilo, ko je v storitvi GitHub na voljo nova stabilna izdaja</string>
+    <string name="auto_check_updates_frequency">Pogostost preverjanja</string>
+    <string name="update_frequency_daily">Dnevno</string>
+    <string name="update_frequency_weekly">Tedensko</string>
+    <string name="update_frequency_monthly">Mesečno</string>
+    <string name="update_now">Posodobi zdaj</string>
+    <string name="install_updates_permission">Dovoli nameščanje posodobitev</string>
+    <string name="install_updates_permission_desc">Aplikaciji MaxTune omogoča neposredno nameščanje prenesenih posodobitev, brez brskalnika</string>
+    <string name="install_updates_permission_required">Aplikaciji MaxTune dovolite nameščanje posodobitev, nato se vrnite sem, da nadaljujete</string>
 </resources>

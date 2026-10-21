@@ -9,7 +9,13 @@ package moe.rukamori.archivetune.utils
 
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageInfo
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
+import android.provider.Settings
 import androidx.core.content.FileProvider
+import androidx.core.content.pm.PackageInfoCompat
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.request.prepareGet
@@ -25,10 +31,17 @@ import moe.rukamori.archivetune.BuildConfig
 import okhttp3.ConnectionPool
 import java.io.File
 import java.io.IOException
-import java.util.Locale
 import java.util.concurrent.TimeUnit
 import java.util.zip.ZipFile
 
+/**
+ * Downloads the latest stable release APK from GitHub and hands it to the system package
+ * installer, so the user does not have to download and install the update by hand.
+ *
+ * Installing requires the "install unknown apps" special access for this app
+ * ([android.Manifest.permission.REQUEST_INSTALL_PACKAGES]); see [canInstallPackages] and
+ * [installPermissionSettingsIntent].
+ */
 object AppUpdateInstaller {
     data class Progress(
         val downloadedBytes: Long,
@@ -41,6 +54,9 @@ object AppUpdateInstaller {
                     ?.let { downloadedBytes.toFloat() / it.toFloat() }
                     ?.coerceIn(0f, 1f)
     }
+
+    /** Raised when the user has not allowed this app to install packages. */
+    class InstallPermissionRequiredException : IllegalStateException("Permission to install updates is not granted")
 
     private val client by lazy {
         HttpClient(OkHttp) {
@@ -56,19 +72,41 @@ object AppUpdateInstaller {
         }
     }
 
+    val isSupported: Boolean
+        get() = BuildConfig.UPDATER_AVAILABLE
+
+    /** Whether the user allowed this app to install packages ("install unknown apps"). */
+    fun canInstallPackages(context: Context): Boolean =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            context.packageManager.canRequestPackageInstalls()
+        } else {
+            true
+        }
+
+    /** Opens the system screen where the user grants this app the "install unknown apps" access. */
+    fun installPermissionSettingsIntent(context: Context): Intent =
+        Intent(
+            Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+            Uri.parse("package:${context.packageName}"),
+        ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+
     suspend fun downloadAndInstall(
         context: Context,
         url: String,
         onProgress: (Progress) -> Unit,
     ): Result<Unit> {
-        if (BuildConfig.DISTRIBUTION != "gms") {
-            return Result.failure(IllegalStateException("In-app updates are only available for GMS builds"))
+        if (!isSupported) {
+            return Result.failure(IllegalStateException("In-app updates are not available for this build"))
+        }
+        if (!canInstallPackages(context)) {
+            return Result.failure(InstallPermissionRequiredException())
         }
 
         return try {
             val apkFile =
                 withContext(Dispatchers.IO) {
                     downloadApk(context.applicationContext, url, onProgress)
+                        .also { verifyApk(context.applicationContext, it) }
                 }
             withContext(Dispatchers.Main) {
                 installApk(context, apkFile)
@@ -124,17 +162,56 @@ object AppUpdateInstaller {
             }
         }
 
-        return if (url.lowercase(Locale.US).substringBefore('?').endsWith(".apk")) {
-            downloadedFile.renameAsApk()
-        } else {
-            extractGmsApk(downloadedFile, File(updateDir, ApkFileName))
-                ?: if (downloadedFile.containsApkManifest()) {
-                    downloadedFile.renameAsApk()
-                } else {
-                    throw IOException("No GMS APK found in update artifact")
-                }
+        if (!downloadedFile.containsApkManifest()) {
+            downloadedFile.delete()
+            throw IOException("The downloaded update is not a valid APK")
+        }
+        return downloadedFile.renameAsApk()
+    }
+
+    /**
+     * Rejects an APK that is not an update of this app: a different package name, or a lower
+     * version code than the installed build (the installer would refuse a downgrade anyway).
+     */
+    private fun verifyApk(
+        context: Context,
+        apkFile: File,
+    ) {
+        val archiveInfo: PackageInfo =
+            context.packageManager.getPackageArchiveInfoCompat(apkFile.absolutePath)
+                ?: throw IOException("The downloaded update could not be read")
+        if (archiveInfo.packageName != context.packageName) {
+            apkFile.delete()
+            throw IOException("The downloaded update belongs to another app (${archiveInfo.packageName})")
+        }
+        val installedVersionCode =
+            runCatching {
+                PackageInfoCompat.getLongVersionCode(
+                    context.packageManager.getPackageInfoCompat(context.packageName),
+                )
+            }.getOrNull()
+        val archiveVersionCode = PackageInfoCompat.getLongVersionCode(archiveInfo)
+        if (installedVersionCode != null && archiveVersionCode < installedVersionCode) {
+            apkFile.delete()
+            throw IOException("The downloaded update is older than the installed version")
         }
     }
+
+    private fun PackageManager.getPackageArchiveInfoCompat(path: String): PackageInfo? =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            getPackageArchiveInfo(path, PackageManager.PackageInfoFlags.of(0L))
+        } else {
+            @Suppress("DEPRECATION")
+            getPackageArchiveInfo(path, 0)
+        }
+
+    private fun PackageManager.getPackageInfoCompat(packageName: String): PackageInfo =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            getPackageInfo(packageName, PackageManager.PackageInfoFlags.of(0L))
+        } else {
+            @Suppress("DEPRECATION")
+            getPackageInfo(packageName, 0)
+        }
 
     private suspend fun emitProgress(
         downloadedBytes: Long,
@@ -145,44 +222,6 @@ object AppUpdateInstaller {
             onProgress(Progress(downloadedBytes, totalBytes))
         }
     }
-
-    private fun extractGmsApk(
-        sourceFile: File,
-        targetFile: File,
-    ): File? =
-        runCatching {
-            ZipFile(sourceFile).use { zip ->
-                val entries =
-                    zip.entries().asSequence().filter { entry ->
-                        val fileName = entry.name.substringAfterLast('/')
-                        !entry.isDirectory &&
-                            entry.name.endsWith(".apk", ignoreCase = true) &&
-                            !fileName.contains("foss-", ignoreCase = true) &&
-                            !fileName.contains("izzy-", ignoreCase = true)
-                    }
-                val preferredArtifactNames =
-                    listOf(
-                        "app-gms-${BuildConfig.DEVICE}-${BuildConfig.ARCHITECTURE}-",
-                        "app-${BuildConfig.DEVICE}-${BuildConfig.ARCHITECTURE}-",
-                    )
-                val selectedEntry =
-                    entries
-                        .sortedBy { entry ->
-                            val fileName = entry.name.substringAfterLast('/')
-                            val preferredIndex =
-                                preferredArtifactNames.indexOfFirst { preferredArtifactName ->
-                                    fileName.contains(preferredArtifactName, ignoreCase = true)
-                                }
-                            if (preferredIndex >= 0) preferredIndex else preferredArtifactNames.size
-                        }.firstOrNull()
-                        ?: return@runCatching null
-
-                zip.getInputStream(selectedEntry).use { input ->
-                    targetFile.outputStream().use { output -> input.copyTo(output) }
-                }
-                targetFile
-            }
-        }.getOrNull()
 
     private fun File.containsApkManifest(): Boolean =
         runCatching {

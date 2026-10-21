@@ -515,9 +515,7 @@
     <string name="updates">Aggiornamenti</string>
     <string name="current_version">Versione attuale</string>
     <string name="latest_version_format">Latest: %s</string>
-    <string name="enable_update_notification">Abilita notifica di aggiornamento</string>
-    <string name="update_channel">Aggiorna canale</string>
-    <string name="recent_commits">Impegni recenti</string>
+    <string name="auto_check_updates">Controlla automaticamente gli aggiornamenti</string>
     <string name="update_notification_channel_name">Aggiornamenti dell\'app</string>
     <string name="update_notification_channel_desc">Notifiche per nuovi aggiornamenti dell\'app</string>
     <string name="update_notification_title">Aggiornamento disponibile</string>
@@ -662,4 +660,13 @@
     <string name="library_top_mixes_failed">Impossibile creare i mix migliori</string>
     <string name="your_playlists">Le tue playlist</string>
     <string name="library_top_mixes_ai_not_configured_desc">L\'integrazione AI è richiesta prima, così che MaxTune possa creare personali mix in base ai tuoi gusti</string>
+    <string name="auto_check_updates_desc">Mostra una notifica quando è disponibile una nuova versione stabile su GitHub</string>
+    <string name="auto_check_updates_frequency">Frequenza di controllo</string>
+    <string name="update_frequency_daily">Ogni giorno</string>
+    <string name="update_frequency_weekly">Ogni settimana</string>
+    <string name="update_frequency_monthly">Ogni mese</string>
+    <string name="update_now">Aggiorna ora</string>
+    <string name="install_updates_permission">Consenti l\'installazione degli aggiornamenti</string>
+    <string name="install_updates_permission_desc">Permette a MaxTune di installare direttamente gli aggiornamenti scaricati, senza usare il browser</string>
+    <string name="install_updates_permission_required">Consenti a MaxTune di installare gli aggiornamenti, poi torna qui per continuare</string>
 </resources>

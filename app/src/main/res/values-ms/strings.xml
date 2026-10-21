@@ -123,4 +123,14 @@
     <string name="audio_detail_file_size">Saiz fail</string>
     <string name="audio_detail_container">Bekas</string>
     <string name="audio_detail_loudness">Kenyaringan</string>
+    <string name="auto_check_updates">Semak kemas kini secara automatik</string>
+    <string name="auto_check_updates_desc">Tunjukkan pemberitahuan apabila keluaran stabil baharu tersedia di GitHub</string>
+    <string name="auto_check_updates_frequency">Kekerapan semakan</string>
+    <string name="update_frequency_daily">Harian</string>
+    <string name="update_frequency_weekly">Mingguan</string>
+    <string name="update_frequency_monthly">Bulanan</string>
+    <string name="update_now">Kemas kini sekarang</string>
+    <string name="install_updates_permission">Benarkan pemasangan kemas kini</string>
+    <string name="install_updates_permission_desc">Membolehkan MaxTune memasang kemas kini yang dimuat turun terus, tanpa pelayar</string>
+    <string name="install_updates_permission_required">Benarkan MaxTune memasang kemas kini, kemudian kembali ke sini untuk meneruskan</string>
 </resources>

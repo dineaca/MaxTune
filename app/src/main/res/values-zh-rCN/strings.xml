@@ -83,7 +83,6 @@
     <string name="sort_by_name">名字</string>
     <string name="sort_by_artist">艺术家</string>
     <string name="allow">允许</string>
-    <string name="update_channel">更新频道</string>
     <string name="update_notification_channel_name">应用更新</string>
     <string name="update_notification_channel_desc">新应用更新通知</string>
     <string name="update_notification_title">更新可用</string>
@@ -274,8 +273,7 @@
     <string name="updates">更新</string>
     <string name="current_version">当前版本</string>
     <string name="latest_version_format">最新消息：%s</string>
-    <string name="enable_update_notification">启用更新通知</string>
-    <string name="recent_commits">近期提交</string>
+    <string name="auto_check_updates">自动检查更新</string>
     <string name="update_notification_text">MaxTune%s现已发布</string>
     <string name="permission_status_allowed">允许</string>
     <string name="next">下一个</string>
@@ -998,25 +996,9 @@
     <string name="copy_log_entry">复制日志条目</string>
     <string name="export_logs_failed">无法导出日志</string>
     <string name="export">导出</string>
-    <string name="updates_subtitle_artifact">Canary 预览版与近期开发 Commit</string>
     <string name="updates_status_checking">正在检查最新版本</string>
     <string name="updates_status_current">当前已是最新版本</string>
-    <string name="enable_update_notification_channel_desc">当所选更新通道有新版本发布时接收通知</string>
-    <string name="update_channel_desc">在经过测试的稳定版与开发快照版之间进行选择</string>
-    <string name="channel_artifact">Canary（金丝雀预览版）</string>
-    <string name="updates_artifact_hosting_description">Canary 版本将基于最新的开发分支自动编译发布</string>
-    <string name="updates_channel_warning_intro">MaxTune 提供两个构建版本的下载通道：</string>
-    <string name="updates_channel_warning_stable_title">稳定版 (Stable)</string>
-    <string name="updates_channel_warning_stable_source">通过官方 GitHub Releases 分发</string>
-    <string name="updates_channel_warning_stable_desc">这些版本均经过充分测试，推荐绝大多数用户使用</string>
-    <string name="updates_channel_warning_artifact_title">Canary 预览版</string>
-    <string name="updates_channel_warning_artifact_risk">Canary 版本可能包含实验性功能、未完成的修改或暂时的性能退化/Bug</string>
-    <string name="updates_channel_warning_artifact_unstable">Canary 版本仅供测试和尝鲜使用，概不保证稳定性、兼容性与功能完整性</string>
-    <string name="updates_channel_warning_artifact_acknowledgement">注意：直接从 GitHub 下载将绕过你原安装应用商店的所有额外安全审查。\n继续操作即表示你已知晓 Canary 版本可能存在不稳定风险，并自愿承担相关风险</string>
-    <string name="updates_artifact_channel_confirmation">切换到 Canary 通道以接收开发版更新。\nCanary 版本基于最新的开发分支自动发布。\n注意：直接从 GitHub 下载将绕过你原安装应用商店的所有额外安全审查</string>
-    <string name="updates_loading_commits">正在加载近期提交记录</string>
-    <string name="updates_recent_commits_count">近期 %1$d 次提交</string>
-    <string name="updates_no_commits">未找到近期提交记录</string>
+    <string name="auto_check_updates_desc">GitHub 上有新的稳定版发布时显示通知</string>
     <string name="check_for_update">检查更新</string>
     <string name="download_complete">下载完成</string>
     <string name="downloads">已下载</string>
@@ -1156,4 +1138,12 @@
     <string name="sort_a_to_z">A → Z</string>
     <string name="sort_z_to_a">Z → A</string>
     <string name="discord_activity_type_playing_label">正在播放</string>
+    <string name="auto_check_updates_frequency">检查频率</string>
+    <string name="update_frequency_daily">每天</string>
+    <string name="update_frequency_weekly">每周</string>
+    <string name="update_frequency_monthly">每月</string>
+    <string name="update_now">立即更新</string>
+    <string name="install_updates_permission">允许安装更新</string>
+    <string name="install_updates_permission_desc">允许 MaxTune 直接安装已下载的更新，无需通过浏览器</string>
+    <string name="install_updates_permission_required">请允许 MaxTune 安装更新，然后返回此处继续</string>
 </resources>

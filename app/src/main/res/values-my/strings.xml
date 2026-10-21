@@ -119,4 +119,14 @@
     <string name="audio_detail_file_size">ဖိုင်အရွယ်အစား</string>
     <string name="audio_detail_container">ကွန်တိန်နာ</string>
     <string name="audio_detail_loudness">အသံပြင်းအား</string>
+    <string name="auto_check_updates">အပ်ဒိတ်များကို အလိုအလျောက် စစ်ဆေးရန်</string>
+    <string name="auto_check_updates_desc">GitHub တွင် တည်ငြိမ်သော ဗားရှင်းအသစ် ထွက်ရှိလာသောအခါ အကြောင်းကြားချက် ပြပါ</string>
+    <string name="auto_check_updates_frequency">စစ်ဆေးမည့် ကြိမ်နှုန်း</string>
+    <string name="update_frequency_daily">နေ့စဉ်</string>
+    <string name="update_frequency_weekly">အပတ်စဉ်</string>
+    <string name="update_frequency_monthly">လစဉ်</string>
+    <string name="update_now">ယခု အပ်ဒိတ်လုပ်ရန်</string>
+    <string name="install_updates_permission">အပ်ဒိတ်များ ထည့်သွင်းခွင့်ပြုရန်</string>
+    <string name="install_updates_permission_desc">ဒေါင်းလုဒ်လုပ်ထားသော အပ်ဒိတ်များကို ဘရောက်ဇာမသုံးဘဲ MaxTune က တိုက်ရိုက် ထည့်သွင်းနိုင်စေသည်</string>
+    <string name="install_updates_permission_required">အပ်ဒိတ်များ ထည့်သွင်းရန် MaxTune ကို ခွင့်ပြုပြီးနောက် ဆက်လက်ရန် ဤနေရာသို့ ပြန်လာပါ</string>
 </resources>

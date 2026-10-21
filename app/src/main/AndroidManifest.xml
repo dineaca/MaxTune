@@ -25,6 +25,8 @@
         android:maxSdkVersion="30" />
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Lets the app install a downloaded update APK of itself (Settings -> Updates). -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <queries>
         <intent>
@@ -255,6 +257,10 @@
 
         <receiver
             android:name=".downloads.RestoredDownloadsActionReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".utils.UpdateNotificationDismissReceiver"
             android:exported="false" />
 
         <service

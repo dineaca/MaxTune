@@ -126,4 +126,14 @@
     <string name="audio_detail_file_size">ഫയൽ വലുപ്പം</string>
     <string name="audio_detail_container">കണ്ടെയ്നർ</string>
     <string name="audio_detail_loudness">ലൗഡ്നെസ്</string>
+    <string name="auto_check_updates">അപ്ഡേറ്റുകൾ സ്വയം പരിശോധിക്കുക</string>
+    <string name="auto_check_updates_desc">GitHub-ൽ പുതിയ സ്റ്റേബിൾ റിലീസ് ലഭ്യമാകുമ്പോൾ അറിയിപ്പ് കാണിക്കുക</string>
+    <string name="auto_check_updates_frequency">പരിശോധനാ ആവൃത്തി</string>
+    <string name="update_frequency_daily">ദിവസേന</string>
+    <string name="update_frequency_weekly">ആഴ്ചതോറും</string>
+    <string name="update_frequency_monthly">മാസംതോറും</string>
+    <string name="update_now">ഇപ്പോൾ അപ്ഡേറ്റ് ചെയ്യുക</string>
+    <string name="install_updates_permission">അപ്ഡേറ്റുകൾ ഇൻസ്റ്റാൾ ചെയ്യാൻ അനുവദിക്കുക</string>
+    <string name="install_updates_permission_desc">ബ്രൗസർ ഇല്ലാതെ, ഡൗൺലോഡ് ചെയ്ത അപ്ഡേറ്റുകൾ MaxTune-ന് നേരിട്ട് ഇൻസ്റ്റാൾ ചെയ്യാൻ അനുവദിക്കുന്നു</string>
+    <string name="install_updates_permission_required">അപ്ഡേറ്റുകൾ ഇൻസ്റ്റാൾ ചെയ്യാൻ MaxTune-നെ അനുവദിക്കുക, തുടർന്ന് തുടരാൻ ഇവിടേക്ക് മടങ്ങുക</string>
 </resources>

@@ -134,4 +134,14 @@
     <string name="audio_detail_file_size">حجم الملف</string>
     <string name="audio_detail_container">الحاوية</string>
     <string name="audio_detail_loudness">علوّ الصوت</string>
+    <string name="auto_check_updates">افحص التحديثات تلقائياً</string>
+    <string name="auto_check_updates_desc">اعرض إشعار لما يتوفر إصدار مستقر جديد على GitHub</string>
+    <string name="auto_check_updates_frequency">تكرار الفحص</string>
+    <string name="update_frequency_daily">يومياً</string>
+    <string name="update_frequency_weekly">أسبوعياً</string>
+    <string name="update_frequency_monthly">شهرياً</string>
+    <string name="update_now">حدّث هلق</string>
+    <string name="install_updates_permission">السماح بتثبيت التحديثات</string>
+    <string name="install_updates_permission_desc">بتخلّي MaxTune يثبّت التحديثات المنزّلة مباشرة، بدون متصفح</string>
+    <string name="install_updates_permission_required">اسمح لـ MaxTune يثبّت التحديثات، وبعدين ارجع لهون لتكمّل</string>
 </resources>

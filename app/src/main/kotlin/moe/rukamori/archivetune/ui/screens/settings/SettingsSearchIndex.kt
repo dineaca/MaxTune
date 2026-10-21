@@ -1643,14 +1643,16 @@ val settingsSearchIndex: List<SettingsSearchEntry> =
         ),
         // UpdateScreen.kt
         SettingsSearchEntry(
-            key = "settings/update/enable_update_notification",
-            titleRes = R.string.enable_update_notification,
+            key = "settings/update/auto_check_updates",
+            titleRes = R.string.auto_check_updates,
+            summaryRes = R.string.auto_check_updates_desc,
             screenTitleRes = R.string.updates,
             route = "settings/update",
         ),
         SettingsSearchEntry(
-            key = "settings/update/channel_artifact",
-            titleRes = R.string.channel_artifact,
+            key = "settings/update/install_updates_permission",
+            titleRes = R.string.install_updates_permission,
+            summaryRes = R.string.install_updates_permission_desc,
             screenTitleRes = R.string.updates,
             route = "settings/update",
         ),

@@ -204,4 +204,14 @@
         <item quantity="one">%d मिक्स</item>
         <item quantity="other">%d मिक्स</item>
     </plurals>
+    <string name="auto_check_updates">अपडेट अपने आप जाँचें</string>
+    <string name="auto_check_updates_desc">GitHub पर नया स्थिर रिलीज़ उपलब्ध होने पर सूचना दिखाएँ</string>
+    <string name="auto_check_updates_frequency">जाँच की आवृत्ति</string>
+    <string name="update_frequency_daily">रोज़ाना</string>
+    <string name="update_frequency_weekly">साप्ताहिक</string>
+    <string name="update_frequency_monthly">मासिक</string>
+    <string name="update_now">अभी अपडेट करें</string>
+    <string name="install_updates_permission">अपडेट इंस्टॉल करने की अनुमति दें</string>
+    <string name="install_updates_permission_desc">MaxTune को डाउनलोड किए गए अपडेट सीधे, ब्राउज़र के बिना इंस्टॉल करने देता है</string>
+    <string name="install_updates_permission_required">MaxTune को अपडेट इंस्टॉल करने की अनुमति दें, फिर जारी रखने के लिए यहाँ लौटें</string>
 </resources>

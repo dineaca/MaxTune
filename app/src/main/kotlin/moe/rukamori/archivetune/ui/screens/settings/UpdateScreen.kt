@@ -10,13 +10,13 @@
 package moe.rukamori.archivetune.ui.screens.settings
 
 import android.Manifest
+import android.content.ActivityNotFoundException
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -71,10 +71,10 @@ import androidx.compose.material3.WavyProgressIndicatorDefaults
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -82,32 +82,30 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.navigation.NavController
 import androidx.window.core.layout.WindowSizeClass
-import coil3.compose.AsyncImage
 import kotlinx.coroutines.launch
 import moe.rukamori.archivetune.BuildConfig
 import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.channelTitle
-import moe.rukamori.archivetune.constants.EnableUpdateNotificationKey
-import moe.rukamori.archivetune.constants.UpdateChannel
-import moe.rukamori.archivetune.constants.UpdateChannelKey
-import moe.rukamori.archivetune.defaultUpdateChannel
+import moe.rukamori.archivetune.constants.AutoCheckUpdatesKey
+import moe.rukamori.archivetune.constants.AvailableUpdateVersionKey
+import moe.rukamori.archivetune.constants.UpdateCheckFrequency
+import moe.rukamori.archivetune.constants.UpdateCheckFrequencyKey
 import moe.rukamori.archivetune.ui.component.BottomSheetPage
 import moe.rukamori.archivetune.ui.component.BottomSheetPageState
 import moe.rukamori.archivetune.ui.component.IconButton
@@ -115,14 +113,10 @@ import moe.rukamori.archivetune.ui.component.MarkdownText
 import moe.rukamori.archivetune.ui.utils.appBarScrollBehavior
 import moe.rukamori.archivetune.ui.utils.backToMain
 import moe.rukamori.archivetune.utils.AppUpdateInstaller
-import moe.rukamori.archivetune.utils.GitCommit
 import moe.rukamori.archivetune.utils.UpdateNotificationManager
 import moe.rukamori.archivetune.utils.Updater
 import moe.rukamori.archivetune.utils.rememberEnumPreference
 import moe.rukamori.archivetune.utils.rememberPreference
-import java.text.SimpleDateFormat
-import java.util.Locale
-import java.util.TimeZone
 import kotlin.math.roundToInt
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -130,9 +124,10 @@ import kotlin.math.roundToInt
 fun UpdateScreen(
     navController: NavController,
     onUpToDate: () -> Unit = {},
+    autoInstall: Boolean = false,
 ) {
     val context = LocalContext.current
-    val uriHandler = LocalUriHandler.current
+    val lifecycleOwner = LocalLifecycleOwner.current
     val scrollBehavior = appBarScrollBehavior()
     val coroutineScope = rememberCoroutineScope()
     val windowSizeClass = currentWindowAdaptiveInfo().windowSizeClass
@@ -141,23 +136,20 @@ fun UpdateScreen(
             WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND,
         )
     val maximumContentWidth = if (useWideLayout) 1_040.dp else 680.dp
-    val (enableUpdateNotification, onEnableUpdateNotificationChange) =
+    val (autoCheckUpdates, onAutoCheckUpdatesChange) =
         rememberPreference(
-            EnableUpdateNotificationKey,
+            AutoCheckUpdatesKey,
             defaultValue = false,
         )
-    val (updateChannel, onUpdateChannelChange) =
+    val (updateCheckFrequency, onUpdateCheckFrequencyChange) =
         rememberEnumPreference(
-            UpdateChannelKey,
-            defaultValue = defaultUpdateChannel,
+            UpdateCheckFrequencyKey,
+            defaultValue = UpdateCheckFrequency.Default,
         )
+    // Newer stable version found by an earlier manual or automatic check; blank when none.
+    val storedAvailableVersion by rememberPreference(AvailableUpdateVersionKey, defaultValue = "")
 
-    var commits by remember { mutableStateOf<List<GitCommit>>(emptyList()) }
-    var isLoadingCommits by remember { mutableStateOf(true) }
     var latestVersion by remember { mutableStateOf<String?>(null) }
-    var isExpanded by rememberSaveable { mutableStateOf(true) }
-    var showArtifactChannelConfirmDialog by rememberSaveable { mutableStateOf(false) }
-    var showEnableUpdateNotificationConfirmDialog by rememberSaveable { mutableStateOf(false) }
     var hasNotificationPermission by remember {
         mutableStateOf(
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -170,10 +162,15 @@ fun UpdateScreen(
             },
         )
     }
-    val isUpdateAvailable by remember(latestVersion) {
+    var canInstallPackages by remember { mutableStateOf(AppUpdateInstaller.canInstallPackages(context)) }
+    var pendingInstallAfterPermission by rememberSaveable { mutableStateOf(false) }
+    var autoInstallHandled by rememberSaveable { mutableStateOf(false) }
+
+    val effectiveLatestVersion = latestVersion ?: storedAvailableVersion.takeIf { it.isNotBlank() }
+    val isUpdateAvailable by remember(effectiveLatestVersion) {
         derivedStateOf {
             BuildConfig.UPDATER_AVAILABLE &&
-                (latestVersion?.let { Updater.isUpdateAvailable(it, BuildConfig.VERSION_NAME) } ?: false)
+                (effectiveLatestVersion?.let { Updater.isUpdateAvailable(it, BuildConfig.VERSION_NAME) } ?: false)
         }
     }
     val updateSheetState = remember { BottomSheetPageState() }
@@ -181,47 +178,92 @@ fun UpdateScreen(
     var updateSheetVersion by remember { mutableStateOf<String?>(null) }
     var updateSheetNotes by remember { mutableStateOf<String?>(null) }
     var updateSheetError by remember { mutableStateOf<String?>(null) }
-    var updateSheetIsSameVersion by remember { mutableStateOf(false) }
     var updateCheckJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     var showUpdateUpToDateDialog by remember { mutableStateOf(false) }
     var showUpdateErrorDialog by remember { mutableStateOf(false) }
     var updateDownloadProgress by remember { mutableStateOf<Float?>(null) }
     var updateDownloadJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     var showUpdateDownloadDialog by remember { mutableStateOf(false) }
-    val useInAppUpdateInstaller = BuildConfig.DISTRIBUTION == "gms"
     val snackbarHostState = remember { SnackbarHostState() }
 
-    val openUpdateUrl: (String) -> Unit = { url ->
+    // Permissions can change while the user is in the system settings; re-read them on return.
+    DisposableEffect(lifecycleOwner) {
+        val observer =
+            LifecycleEventObserver { _, event ->
+                if (event == Lifecycle.Event.ON_RESUME) {
+                    canInstallPackages = AppUpdateInstaller.canInstallPackages(context)
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                        hasNotificationPermission =
+                            ContextCompat.checkSelfPermission(
+                                context,
+                                Manifest.permission.POST_NOTIFICATIONS,
+                            ) == PackageManager.PERMISSION_GRANTED
+                    }
+                }
+            }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
+    val openInstallPermissionSettings: () -> Unit = {
         try {
-            uriHandler.openUri(url)
-        } catch (_: Exception) {
+            context.startActivity(AppUpdateInstaller.installPermissionSettingsIntent(context))
+        } catch (_: ActivityNotFoundException) {
         }
     }
 
-    val installUpdate: (String) -> Unit = { url ->
-        if (!useInAppUpdateInstaller) {
-            openUpdateUrl(url)
-        } else if (updateDownloadJob?.isActive != true) {
-            updateDownloadProgress = null
-            updateSheetError = null
-            showUpdateErrorDialog = false
-            showUpdateDownloadDialog = true
-            updateDownloadJob =
-                coroutineScope.launch {
-                    AppUpdateInstaller
-                        .downloadAndInstall(context, url) { progress ->
-                            updateDownloadProgress = progress.fraction
-                        }.onSuccess {
-                            showUpdateDownloadDialog = false
-                            snackbarHostState.showSnackbar(
-                                context.getString(R.string.download_complete),
-                            )
-                        }.onFailure { error ->
-                            showUpdateDownloadDialog = false
-                            updateSheetError = error.message ?: context.getString(R.string.error_unknown)
-                            showUpdateErrorDialog = true
+    val requestInstallPermission: () -> Unit = {
+        pendingInstallAfterPermission = true
+        coroutineScope.launch {
+            snackbarHostState.showSnackbar(context.getString(R.string.install_updates_permission_required))
+        }
+        openInstallPermissionSettings()
+    }
+
+    // Downloads the latest stable release APK from GitHub and opens the system installer.
+    val startUpdate: () -> Unit = {
+        if (updateDownloadJob?.isActive != true) {
+            if (!AppUpdateInstaller.canInstallPackages(context)) {
+                requestInstallPermission()
+            } else {
+                pendingInstallAfterPermission = false
+                updateDownloadProgress = null
+                updateSheetError = null
+                showUpdateErrorDialog = false
+                showUpdateDownloadDialog = true
+                UpdateNotificationManager.cancelUpdateNotification(context)
+                updateDownloadJob =
+                    coroutineScope.launch {
+                        // Resolve the exact release asset that matches this build before downloading.
+                        Updater.getLatestReleaseInfo().onSuccess { release ->
+                            updateSheetVersion = Updater.getReleaseVersionName(release)
                         }
-                }
+                        AppUpdateInstaller
+                            .downloadAndInstall(context, Updater.getLatestDownloadUrl()) { progress ->
+                                updateDownloadProgress = progress.fraction
+                            }.onSuccess {
+                                showUpdateDownloadDialog = false
+                                snackbarHostState.showSnackbar(
+                                    context.getString(R.string.download_complete),
+                                )
+                            }.onFailure { error ->
+                                showUpdateDownloadDialog = false
+                                if (error is AppUpdateInstaller.InstallPermissionRequiredException) {
+                                    requestInstallPermission()
+                                } else {
+                                    updateSheetError = error.message ?: context.getString(R.string.error_unknown)
+                                    showUpdateErrorDialog = true
+                                }
+                            }
+                    }
+            }
+        }
+    }
+
+    // Continue an update that was waiting for the install permission once it is granted.
+    LaunchedEffect(canInstallPackages, pendingInstallAfterPermission) {
+        if (canInstallPackages && pendingInstallAfterPermission) {
+            startUpdate()
         }
     }
 
@@ -276,18 +318,15 @@ fun UpdateScreen(
 
         Spacer(Modifier.height(12.dp))
 
-        val downloadUrl =
-            when (updateChannel) {
-                UpdateChannel.ARTIFACT -> Updater.getLatestCanaryDownloadUrl()
-                UpdateChannel.STABLE -> Updater.getLatestDownloadUrl()
-            }
-
         Button(
-            onClick = { installUpdate(downloadUrl) },
+            onClick = {
+                updateSheetState.dismiss()
+                startUpdate()
+            },
             modifier = Modifier.fillMaxWidth(),
             shapes = ButtonDefaults.shapes(),
         ) {
-            Text(text = stringResource(R.string.update_text))
+            Text(text = stringResource(R.string.update_now))
         }
 
         Spacer(Modifier.height(12.dp))
@@ -299,17 +338,12 @@ fun UpdateScreen(
             updateSheetVersion = null
             updateSheetNotes = null
             updateSheetError = null
-            updateSheetIsSameVersion = false
             showUpdateUpToDateDialog = false
             showUpdateErrorDialog = false
 
             updateCheckJob =
                 coroutineScope.launch {
-                    val releaseResult =
-                        when (updateChannel) {
-                            UpdateChannel.ARTIFACT -> Updater.getLatestArtifactReleaseInfo(forceRefresh = true)
-                            UpdateChannel.STABLE -> Updater.getLatestReleaseInfo(forceRefresh = true)
-                        }
+                    val releaseResult = Updater.getLatestReleaseInfo(forceRefresh = true)
 
                     updateSheetLoading = false
 
@@ -318,15 +352,12 @@ fun UpdateScreen(
                             val version = Updater.getReleaseVersionName(release)
                             latestVersion = version
                             updateSheetNotes = release.body
-                            updateSheetIsSameVersion = !Updater.isUpdateAvailable(version, BuildConfig.VERSION_NAME)
                             updateSheetVersion = version
+                            UpdateNotificationManager.recordLatestVersion(context, version)
 
-                            if (updateSheetIsSameVersion) {
+                            if (!Updater.isUpdateAvailable(version, BuildConfig.VERSION_NAME)) {
                                 showUpdateUpToDateDialog = true
                                 onUpToDate()
-                            } else if (updateChannel == UpdateChannel.ARTIFACT) {
-                                val downloadUrl = Updater.getLatestCanaryDownloadUrl()
-                                installUpdate(downloadUrl)
                             } else {
                                 updateSheetState.show(updateSheetContent)
                             }
@@ -338,161 +369,45 @@ fun UpdateScreen(
         }
     }
 
-    val permissionLauncher =
+    val enableAutoCheck: () -> Unit = {
+        onAutoCheckUpdatesChange(true)
+        UpdateNotificationManager.schedulePeriodicUpdateCheck(
+            context,
+            updateCheckFrequency,
+            replaceExisting = true,
+        )
+    }
+
+    val notificationPermissionLauncher =
         rememberLauncherForActivityResult(
             contract = ActivityResultContracts.RequestPermission(),
         ) { isGranted ->
             hasNotificationPermission = isGranted
             if (isGranted) {
-                onEnableUpdateNotificationChange(true)
-                UpdateNotificationManager.schedulePeriodicUpdateCheck(context)
+                enableAutoCheck()
             }
         }
 
-    if (showEnableUpdateNotificationConfirmDialog) {
-        AlertDialog(
-            onDismissRequest = { showEnableUpdateNotificationConfirmDialog = false },
-            title = { Text(stringResource(R.string.enable_update_notification)) },
-            text = {
-                Column(
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Text(
-                        text = stringResource(R.string.updates_channel_warning_intro),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
+    LaunchedEffect(Unit) {
+        if (!BuildConfig.UPDATER_AVAILABLE) return@LaunchedEffect
 
-                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(
-                            text = stringResource(R.string.updates_channel_warning_stable_title),
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.SemiBold,
-                        )
-                        Text(
-                            text = stringResource(R.string.updates_channel_warning_stable_source),
-                            style = MaterialTheme.typography.bodySmall,
-                        )
-                        Text(
-                            text = stringResource(R.string.updates_channel_warning_stable_desc),
-                            style = MaterialTheme.typography.bodySmall,
-                        )
-                    }
-
-                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(
-                            text = stringResource(R.string.updates_channel_warning_artifact_title),
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.SemiBold,
-                        )
-                        Text(
-                            text = stringResource(R.string.updates_artifact_hosting_description),
-                            style = MaterialTheme.typography.bodySmall,
-                        )
-                        Text(
-                            text = stringResource(R.string.updates_channel_warning_artifact_risk),
-                            style = MaterialTheme.typography.bodySmall,
-                        )
-                    }
-
-                    Text(
-                        text = stringResource(R.string.updates_channel_warning_artifact_unstable),
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                    Text(
-                        text = stringResource(R.string.updates_channel_warning_artifact_acknowledgement),
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                }
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        showEnableUpdateNotificationConfirmDialog = false
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !hasNotificationPermission) {
-                            permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-                        } else {
-                            onEnableUpdateNotificationChange(true)
-                            UpdateNotificationManager.schedulePeriodicUpdateCheck(context)
-                        }
-                    },
-                ) {
-                    Text(stringResource(android.R.string.ok))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showEnableUpdateNotificationConfirmDialog = false }) {
-                    Text(stringResource(android.R.string.cancel))
-                }
-            },
-        )
-    }
-
-    if (showArtifactChannelConfirmDialog) {
-        AlertDialog(
-            onDismissRequest = { showArtifactChannelConfirmDialog = false },
-            title = { Text(stringResource(R.string.channel_artifact)) },
-            text = {
-                Text(
-                    text = stringResource(R.string.updates_artifact_channel_confirmation),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        showArtifactChannelConfirmDialog = false
-                        onUpdateChannelChange(UpdateChannel.ARTIFACT)
-                    },
-                ) {
-                    Text(stringResource(android.R.string.ok))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showArtifactChannelConfirmDialog = false }) {
-                    Text(stringResource(android.R.string.cancel))
-                }
-            },
-        )
-    }
-
-    LaunchedEffect(updateChannel) {
-        if (!BuildConfig.UPDATER_AVAILABLE) {
-            isLoadingCommits = false
-            return@LaunchedEffect
-        }
-
-        val versionResult =
-            when (updateChannel) {
-                UpdateChannel.ARTIFACT -> Updater.getLatestCanaryVersionName()
-                else -> Updater.getLatestVersionName()
+        Updater.getLatestReleaseInfo().onSuccess { release ->
+            val version = Updater.getReleaseVersionName(release)
+            latestVersion = version
+            if (updateSheetVersion == null) {
+                updateSheetVersion = version
+                updateSheetNotes = release.body
             }
-        versionResult.onSuccess {
-            latestVersion = it
-            if (!Updater.isUpdateAvailable(it, BuildConfig.VERSION_NAME)) {
+            UpdateNotificationManager.recordLatestVersion(context, version)
+            if (!Updater.isUpdateAvailable(version, BuildConfig.VERSION_NAME)) {
                 onUpToDate()
+            } else if (autoInstall && !autoInstallHandled) {
+                // Opened from the "Update now" action of the update notification.
+                autoInstallHandled = true
+                startUpdate()
             }
         }
-
-        Updater
-            .getCommitHistory(30)
-            .onSuccess {
-                commits = it
-            }.onFailure {
-                commits = emptyList()
-            }
-        isLoadingCommits = false
     }
-
-    val rotationAngle by animateFloatAsState(
-        targetValue = if (isExpanded) 180f else 0f,
-        label = "rotation",
-    )
-    val topBarSubtitle =
-        when (updateChannel) {
-            UpdateChannel.ARTIFACT -> stringResource(R.string.updates_subtitle_artifact)
-            UpdateChannel.STABLE -> channelTitle
-        }
 
     Scaffold(
         modifier =
@@ -512,7 +427,7 @@ fun UpdateScreen(
                 },
                 subtitle = {
                     Text(
-                        text = topBarSubtitle,
+                        text = channelTitle,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -561,44 +476,43 @@ fun UpdateScreen(
             item(key = "update_dashboard", contentType = "dashboard") {
                 UpdateDashboard(
                     currentVersion = BuildConfig.VERSION_NAME,
-                    latestVersion = latestVersion,
-                    updateChannel = updateChannel,
+                    latestVersion = effectiveLatestVersion,
                     isUpdateAvailable = isUpdateAvailable,
-                    enableUpdateNotification = enableUpdateNotification,
+                    autoCheckUpdates = autoCheckUpdates,
+                    updateCheckFrequency = updateCheckFrequency,
+                    canInstallPackages = canInstallPackages,
                     useWideLayout = useWideLayout,
-                    onCheckForUpdate = onCheckForUpdate,
-                    onOpenChangelog = {
-                        navController.navigate("settings/changelog?channel=$updateChannel")
+                    onPrimaryAction = {
+                        if (isUpdateAvailable) startUpdate() else onCheckForUpdate()
                     },
-                    onUpdateNotificationChange = { enabled ->
+                    onOpenChangelog = {
+                        navController.navigate("settings/changelog")
+                    },
+                    onAutoCheckUpdatesChange = { enabled ->
                         if (enabled) {
-                            showEnableUpdateNotificationConfirmDialog = true
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !hasNotificationPermission) {
+                                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                            } else {
+                                enableAutoCheck()
+                            }
                         } else {
-                            onEnableUpdateNotificationChange(false)
+                            onAutoCheckUpdatesChange(false)
                             UpdateNotificationManager.cancelPeriodicUpdateCheck(context)
                         }
                     },
-                    onStableSelected = { onUpdateChannelChange(UpdateChannel.STABLE) },
-                    onArtifactSelected = {
-                        if (updateChannel != UpdateChannel.ARTIFACT) {
-                            showArtifactChannelConfirmDialog = true
+                    onUpdateCheckFrequencyChange = { frequency ->
+                        if (frequency != updateCheckFrequency) {
+                            onUpdateCheckFrequencyChange(frequency)
+                            if (autoCheckUpdates) {
+                                UpdateNotificationManager.schedulePeriodicUpdateCheck(
+                                    context,
+                                    frequency,
+                                    replaceExisting = true,
+                                )
+                            }
                         }
                     },
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .widthIn(max = maximumContentWidth),
-                )
-            }
-
-            item(key = "commit_history", contentType = "commit_history") {
-                CommitHistorySection(
-                    commits = commits,
-                    isLoading = isLoadingCommits,
-                    isExpanded = isExpanded,
-                    rotationAngle = rotationAngle,
-                    onToggleExpanded = { isExpanded = !isExpanded },
-                    onCommitClick = { commit -> uriHandler.openUri(commit.url) },
+                    onInstallPermissionClick = openInstallPermissionSettings,
                     modifier =
                         Modifier
                             .fillMaxWidth()
@@ -648,19 +562,9 @@ fun UpdateScreen(
 
         val downloadTitle =
             buildString {
-                when (updateChannel) {
-                    UpdateChannel.ARTIFACT -> {
-                        append(context.getString(R.string.app_name))
-                        append(' ')
-                        append(context.getString(R.string.channel_artifact))
-                    }
-
-                    UpdateChannel.STABLE -> {
-                        append(context.getString(R.string.app_name))
-                    }
-                }
+                append(context.getString(R.string.app_name))
                 append(' ')
-                append(updateSheetVersion ?: "?")
+                append(updateSheetVersion ?: effectiveLatestVersion ?: "?")
             }
 
         AlertDialog(
@@ -802,16 +706,17 @@ fun UpdateScreen(
 private fun UpdateDashboard(
     currentVersion: String,
     latestVersion: String?,
-    updateChannel: UpdateChannel,
     isUpdateAvailable: Boolean,
-    enableUpdateNotification: Boolean,
+    autoCheckUpdates: Boolean,
+    updateCheckFrequency: UpdateCheckFrequency,
+    canInstallPackages: Boolean,
     useWideLayout: Boolean,
     modifier: Modifier = Modifier,
-    onCheckForUpdate: () -> Unit,
+    onPrimaryAction: () -> Unit,
     onOpenChangelog: () -> Unit,
-    onUpdateNotificationChange: (Boolean) -> Unit,
-    onStableSelected: () -> Unit,
-    onArtifactSelected: () -> Unit,
+    onAutoCheckUpdatesChange: (Boolean) -> Unit,
+    onUpdateCheckFrequencyChange: (UpdateCheckFrequency) -> Unit,
+    onInstallPermissionClick: () -> Unit,
 ) {
     if (useWideLayout) {
         Row(
@@ -822,18 +727,18 @@ private fun UpdateDashboard(
             UpdateStatusPanel(
                 currentVersion = currentVersion,
                 latestVersion = latestVersion,
-                updateChannel = updateChannel,
                 isUpdateAvailable = isUpdateAvailable,
-                onCheckForUpdate = onCheckForUpdate,
+                onPrimaryAction = onPrimaryAction,
                 onOpenChangelog = onOpenChangelog,
                 modifier = Modifier.weight(1f),
             )
             UpdatePreferencesPanel(
-                enableUpdateNotification = enableUpdateNotification,
-                updateChannel = updateChannel,
-                onUpdateNotificationChange = onUpdateNotificationChange,
-                onStableSelected = onStableSelected,
-                onArtifactSelected = onArtifactSelected,
+                autoCheckUpdates = autoCheckUpdates,
+                updateCheckFrequency = updateCheckFrequency,
+                canInstallPackages = canInstallPackages,
+                onAutoCheckUpdatesChange = onAutoCheckUpdatesChange,
+                onUpdateCheckFrequencyChange = onUpdateCheckFrequencyChange,
+                onInstallPermissionClick = onInstallPermissionClick,
                 modifier = Modifier.weight(1f),
             )
         }
@@ -845,17 +750,17 @@ private fun UpdateDashboard(
             UpdateStatusPanel(
                 currentVersion = currentVersion,
                 latestVersion = latestVersion,
-                updateChannel = updateChannel,
                 isUpdateAvailable = isUpdateAvailable,
-                onCheckForUpdate = onCheckForUpdate,
+                onPrimaryAction = onPrimaryAction,
                 onOpenChangelog = onOpenChangelog,
             )
             UpdatePreferencesPanel(
-                enableUpdateNotification = enableUpdateNotification,
-                updateChannel = updateChannel,
-                onUpdateNotificationChange = onUpdateNotificationChange,
-                onStableSelected = onStableSelected,
-                onArtifactSelected = onArtifactSelected,
+                autoCheckUpdates = autoCheckUpdates,
+                updateCheckFrequency = updateCheckFrequency,
+                canInstallPackages = canInstallPackages,
+                onAutoCheckUpdatesChange = onAutoCheckUpdatesChange,
+                onUpdateCheckFrequencyChange = onUpdateCheckFrequencyChange,
+                onInstallPermissionClick = onInstallPermissionClick,
             )
         }
     }
@@ -865,17 +770,11 @@ private fun UpdateDashboard(
 private fun UpdateStatusPanel(
     currentVersion: String,
     latestVersion: String?,
-    updateChannel: UpdateChannel,
     isUpdateAvailable: Boolean,
     modifier: Modifier = Modifier,
-    onCheckForUpdate: () -> Unit,
+    onPrimaryAction: () -> Unit,
     onOpenChangelog: () -> Unit,
 ) {
-    val channelLabel =
-        when (updateChannel) {
-            UpdateChannel.STABLE -> channelTitle
-            UpdateChannel.ARTIFACT -> stringResource(R.string.channel_artifact)
-        }
     val supportingText =
         when {
             latestVersion == null -> stringResource(R.string.updates_status_checking)
@@ -891,18 +790,6 @@ private fun UpdateStatusPanel(
     val statusContentColor =
         if (isUpdateAvailable) {
             MaterialTheme.colorScheme.onPrimaryContainer
-        } else {
-            MaterialTheme.colorScheme.onSecondaryContainer
-        }
-    val channelContainerColor =
-        if (updateChannel == UpdateChannel.ARTIFACT) {
-            MaterialTheme.colorScheme.tertiaryContainer
-        } else {
-            MaterialTheme.colorScheme.secondaryContainer
-        }
-    val channelContentColor =
-        if (updateChannel == UpdateChannel.ARTIFACT) {
-            MaterialTheme.colorScheme.onTertiaryContainer
         } else {
             MaterialTheme.colorScheme.onSecondaryContainer
         }
@@ -957,11 +844,11 @@ private fun UpdateStatusPanel(
                         )
                         Surface(
                             shape = MaterialTheme.shapes.large,
-                            color = channelContainerColor,
-                            contentColor = channelContentColor,
+                            color = MaterialTheme.colorScheme.secondaryContainer,
+                            contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
                         ) {
                             Text(
-                                text = channelLabel,
+                                text = channelTitle,
                                 style = MaterialTheme.typography.labelMedium,
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
                             )
@@ -985,7 +872,7 @@ private fun UpdateStatusPanel(
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 Button(
-                    onClick = onCheckForUpdate,
+                    onClick = onPrimaryAction,
                     modifier =
                         Modifier
                             .fillMaxWidth()
@@ -993,31 +880,34 @@ private fun UpdateStatusPanel(
                     shapes = ButtonDefaults.shapes(),
                 ) {
                     Icon(
-                        painter = painterResource(R.drawable.sync),
+                        painter = painterResource(if (isUpdateAvailable) R.drawable.download else R.drawable.sync),
                         contentDescription = null,
                         modifier = Modifier.size(18.dp),
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text(text = stringResource(R.string.check_for_update))
+                    Text(
+                        text =
+                            stringResource(
+                                if (isUpdateAvailable) R.string.update_now else R.string.check_for_update,
+                            ),
+                    )
                 }
 
-                if (updateChannel == UpdateChannel.STABLE) {
-                    TextButton(
-                        onClick = onOpenChangelog,
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .heightIn(min = 48.dp),
-                        shapes = ButtonDefaults.shapes(),
-                    ) {
-                        Icon(
-                            painter = painterResource(R.drawable.update),
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp),
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(text = stringResource(R.string.view_changelog))
-                    }
+                TextButton(
+                    onClick = onOpenChangelog,
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp),
+                    shapes = ButtonDefaults.shapes(),
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.update),
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp),
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(text = stringResource(R.string.view_changelog))
                 }
             }
         }
@@ -1026,19 +916,20 @@ private fun UpdateStatusPanel(
 
 @Composable
 private fun UpdatePreferencesPanel(
-    enableUpdateNotification: Boolean,
-    updateChannel: UpdateChannel,
+    autoCheckUpdates: Boolean,
+    updateCheckFrequency: UpdateCheckFrequency,
+    canInstallPackages: Boolean,
     modifier: Modifier = Modifier,
-    onUpdateNotificationChange: (Boolean) -> Unit,
-    onStableSelected: () -> Unit,
-    onArtifactSelected: () -> Unit,
+    onAutoCheckUpdatesChange: (Boolean) -> Unit,
+    onUpdateCheckFrequencyChange: (UpdateCheckFrequency) -> Unit,
+    onInstallPermissionClick: () -> Unit,
 ) {
     Column(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         SegmentedListItem(
-            onClick = { onUpdateNotificationChange(!enableUpdateNotification) },
+            onClick = { onAutoCheckUpdatesChange(!autoCheckUpdates) },
             shapes =
                 ListItemDefaults.shapes(
                     shape = MaterialTheme.shapes.extraLarge,
@@ -1057,210 +948,62 @@ private fun UpdatePreferencesPanel(
             },
             trailingContent = {
                 Switch(
-                    checked = enableUpdateNotification,
+                    checked = autoCheckUpdates,
                     onCheckedChange = null,
                 )
             },
             supportingContent = {
-                Text(text = stringResource(R.string.enable_update_notification_channel_desc))
+                Text(text = stringResource(R.string.auto_check_updates_desc))
             },
             content = {
-                Text(text = stringResource(R.string.enable_update_notification))
+                Text(text = stringResource(R.string.auto_check_updates))
             },
         )
 
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            shape = MaterialTheme.shapes.extraLarge,
-            colors =
-                CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                ),
-        ) {
-            Column(
-                modifier = Modifier.padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(18.dp),
+        AnimatedVisibility(visible = autoCheckUpdates) {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.extraLarge,
+                colors =
+                    CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                    ),
             ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(14.dp),
-                    verticalAlignment = Alignment.CenterVertically,
+                Column(
+                    modifier = Modifier.padding(20.dp),
+                    verticalArrangement = Arrangement.spacedBy(18.dp),
                 ) {
-                    FeatureIcon(
-                        iconRes = R.drawable.tune,
-                        containerColor = MaterialTheme.colorScheme.tertiaryContainer,
-                        contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
-                    )
-                    Column(
-                        modifier = Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(14.dp),
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
+                        FeatureIcon(
+                            iconRes = R.drawable.history,
+                            containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                            contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                        )
                         Text(
-                            text = stringResource(R.string.update_channel),
+                            text = stringResource(R.string.auto_check_updates_frequency),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.SemiBold,
-                        )
-                        Text(
-                            text = stringResource(R.string.update_channel_desc),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.weight(1f),
                         )
                     }
-                }
 
-                SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                    SegmentedButton(
-                        selected = updateChannel == UpdateChannel.STABLE,
-                        onClick = onStableSelected,
-                        shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
-                        icon = {},
-                    ) {
-                        Text(text = channelTitle)
-                    }
-                    SegmentedButton(
-                        selected = updateChannel == UpdateChannel.ARTIFACT,
-                        onClick = onArtifactSelected,
-                        shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
-                        icon = {},
-                    ) {
-                        Text(text = stringResource(R.string.channel_artifact))
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun CommitHistorySection(
-    commits: List<GitCommit>,
-    isLoading: Boolean,
-    isExpanded: Boolean,
-    rotationAngle: Float,
-    modifier: Modifier = Modifier,
-    onToggleExpanded: () -> Unit,
-    onCommitClick: (GitCommit) -> Unit,
-) {
-    Column(
-        modifier = modifier.animateContentSize(),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        SegmentedListItem(
-            onClick = onToggleExpanded,
-            shapes =
-                ListItemDefaults.shapes(
-                    shape = MaterialTheme.shapes.extraLarge,
-                ),
-            modifier = Modifier.fillMaxWidth(),
-            colors =
-                ListItemDefaults.segmentedColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                ),
-            leadingContent = {
-                FeatureIcon(
-                    iconRes = R.drawable.history,
-                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                )
-            },
-            trailingContent = {
-                Icon(
-                    painter = painterResource(R.drawable.expand_more),
-                    contentDescription = null,
-                    modifier = Modifier.rotate(rotationAngle),
-                )
-            },
-            supportingContent = {
-                Text(
-                    text =
-                        when {
-                            isLoading -> {
-                                stringResource(R.string.updates_loading_commits)
-                            }
-
-                            commits.isEmpty() -> {
-                                stringResource(R.string.updates_no_commits)
-                            }
-
-                            else -> {
-                                stringResource(
-                                    R.string.updates_recent_commits_count,
-                                    commits.size,
-                                )
-                            }
-                        },
-                )
-            },
-            content = {
-                Text(
-                    text = stringResource(R.string.recent_commits),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold,
-                )
-            },
-        )
-
-        AnimatedVisibility(visible = isExpanded) {
-            when {
-                isLoading -> {
-                    Surface(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = MaterialTheme.shapes.extraLarge,
-                        color = MaterialTheme.colorScheme.surfaceContainerLow,
-                    ) {
-                        Box(
-                            modifier =
-                                Modifier
-                                    .fillMaxWidth()
-                                    .padding(vertical = 32.dp),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Column(
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.spacedBy(12.dp),
+                    val frequencies = UpdateCheckFrequency.entries
+                    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                        frequencies.forEachIndexed { index, frequency ->
+                            SegmentedButton(
+                                selected = updateCheckFrequency == frequency,
+                                onClick = { onUpdateCheckFrequencyChange(frequency) },
+                                shape = SegmentedButtonDefaults.itemShape(index = index, count = frequencies.size),
+                                icon = {},
                             ) {
-                                LoadingIndicator(modifier = Modifier.size(32.dp))
                                 Text(
-                                    text = stringResource(R.string.updates_loading_commits),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                        }
-                    }
-                }
-
-                commits.isEmpty() -> {
-                    Surface(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = MaterialTheme.shapes.extraLarge,
-                        color = MaterialTheme.colorScheme.surfaceContainerLow,
-                    ) {
-                        Text(
-                            text = stringResource(R.string.updates_no_commits),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            textAlign = TextAlign.Center,
-                            modifier =
-                                Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 24.dp, vertical = 32.dp),
-                        )
-                    }
-                }
-
-                else -> {
-                    Column(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
-                    ) {
-                        commits.forEachIndexed { index, commit ->
-                            key(commit.sha) {
-                                CommitItem(
-                                    commit = commit,
-                                    index = index,
-                                    count = commits.size,
-                                    onClick = { onCommitClick(commit) },
+                                    text = stringResource(frequency.labelRes),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
                                 )
                             }
                         }
@@ -1268,8 +1011,51 @@ private fun CommitHistorySection(
                 }
             }
         }
+
+        // "Install unknown apps" special access exists from Android 8.0; older versions always allow it.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            SegmentedListItem(
+                onClick = onInstallPermissionClick,
+                shapes =
+                    ListItemDefaults.shapes(
+                        shape = MaterialTheme.shapes.extraLarge,
+                    ),
+                modifier = Modifier.fillMaxWidth(),
+                colors =
+                    ListItemDefaults.segmentedColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                    ),
+                leadingContent = {
+                    FeatureIcon(
+                        iconRes = R.drawable.download,
+                        containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                    )
+                },
+                trailingContent = {
+                    Switch(
+                        checked = canInstallPackages,
+                        onCheckedChange = null,
+                    )
+                },
+                supportingContent = {
+                    Text(text = stringResource(R.string.install_updates_permission_desc))
+                },
+                content = {
+                    Text(text = stringResource(R.string.install_updates_permission))
+                },
+            )
+        }
     }
 }
+
+private val UpdateCheckFrequency.labelRes: Int
+    get() =
+        when (this) {
+            UpdateCheckFrequency.DAILY -> R.string.update_frequency_daily
+            UpdateCheckFrequency.WEEKLY -> R.string.update_frequency_weekly
+            UpdateCheckFrequency.MONTHLY -> R.string.update_frequency_monthly
+        }
 
 @Composable
 private fun FeatureIcon(
@@ -1292,103 +1078,3 @@ private fun FeatureIcon(
         )
     }
 }
-
-@Composable
-private fun CommitItem(
-    commit: GitCommit,
-    index: Int,
-    count: Int,
-    onClick: () -> Unit,
-) {
-    SegmentedListItem(
-        onClick = onClick,
-        shapes = ListItemDefaults.segmentedShapes(index = index, count = count),
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .heightIn(min = 64.dp),
-        colors =
-            ListItemDefaults.segmentedColors(
-                containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-            ),
-        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-        leadingContent = {
-            CommitAvatar(avatarUrl = commit.authorAvatarUrl)
-        },
-        trailingContent = {
-            Icon(
-                painter = painterResource(R.drawable.arrow_forward),
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        },
-        supportingContent = {
-            Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                Text(
-                    text = commit.sha,
-                    style = MaterialTheme.typography.labelMedium,
-                    fontFamily = FontFamily.Monospace,
-                    color = MaterialTheme.colorScheme.primary,
-                )
-                Text(
-                    text =
-                        if (commit.date.isNotEmpty()) {
-                            commit.author + " - " + formatCommitDate(commit.date)
-                        } else {
-                            commit.author
-                        },
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-        },
-        content = {
-            Text(
-                text = commit.message,
-                style = MaterialTheme.typography.bodyLarge,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-        },
-    )
-}
-
-@Composable
-private fun CommitAvatar(avatarUrl: String?) {
-    Surface(
-        modifier = Modifier.size(40.dp),
-        shape = CircleShape,
-        color = MaterialTheme.colorScheme.surfaceContainerHighest,
-    ) {
-        Box(contentAlignment = Alignment.Center) {
-            if (!avatarUrl.isNullOrBlank()) {
-                AsyncImage(
-                    model = avatarUrl,
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize(),
-                )
-            } else {
-                Icon(
-                    painter = painterResource(R.drawable.github),
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(22.dp),
-                )
-            }
-        }
-    }
-}
-
-private fun formatCommitDate(isoDate: String): String =
-    try {
-        val inputFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US)
-        inputFormat.timeZone = TimeZone.getTimeZone("UTC")
-        val date = inputFormat.parse(isoDate)
-        val outputFormat = SimpleDateFormat("MMM d", Locale.getDefault())
-        outputFormat.format(date!!)
-    } catch (e: Exception) {
-        isoDate.take(10)
-    }

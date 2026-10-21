@@ -26,8 +26,6 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import moe.rukamori.archivetune.BuildConfig
-import moe.rukamori.archivetune.constants.UpdateChannel
-import moe.rukamori.archivetune.defaultUpdateChannel
 import moe.rukamori.archivetune.musicrecognition.MusicRecognitionRoute
 import moe.rukamori.archivetune.musicrecognition.MusicRecognitionDetailsRoute
 import moe.rukamori.archivetune.ui.screens.BrowseScreen
@@ -612,24 +610,26 @@ fun NavGraphBuilder.navigationBuilder(
         ErrorLogSettings(navController)
     }
     if (BuildConfig.UPDATER_AVAILABLE) {
-        composable("settings/update") {
-            UpdateScreen(navController, onUpToDate = onClearUpdateBadge)
+        // "settings/update" still matches; autoInstall=true comes from the update notification's "Update now" action.
+        composable(
+            route = "settings/update?autoInstall={autoInstall}",
+            arguments =
+                listOf(
+                    navArgument("autoInstall") {
+                        type = NavType.BoolType
+                        defaultValue = false
+                    },
+                ),
+        ) { backStackEntry ->
+            UpdateScreen(
+                navController,
+                onUpToDate = onClearUpdateBadge,
+                autoInstall = backStackEntry.arguments?.getBoolean("autoInstall") ?: false,
+            )
         }
     }
-    composable(
-        route = "settings/changelog?channel={channel}",
-        arguments =
-            listOf(
-                navArgument("channel") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-            ),
-    ) { backStackEntry ->
-        val channelName = backStackEntry.arguments?.getString("channel")
-        val channel = UpdateChannel.fromStoredName(channelName, defaultUpdateChannel)
-        ChangelogScreen(navController, channel = channel)
+    composable("settings/changelog") {
+        ChangelogScreen(navController)
     }
     composable("settings/about") {
         AboutScreen(navController)

@@ -637,13 +637,7 @@
     <string name="latest_version_format">최신 버전: %s</string>
     <string name="updates_status_checking">최신 정식 릴리즈가 배포되었는지 확인 중</string>
     <string name="updates_status_current">사용 가능한 가장 최신의 릴리즈 버전을 사용하고 있습니다.</string>
-    <string name="enable_update_notification">신규 업데이트 푸시 알림 받기</string>
-    <string name="update_channel">업데이트 채널</string>
-    <string name="update_channel_desc">철저하게 테스트를 마친 정식 릴리즈와, 실시간 스냅샷 채널 중에서 수집 형태를 선택하세요.</string>
-    <string name="recent_commits">최근 수집된 커밋 이력</string>
-    <string name="updates_loading_commits">최근 실시간 커밋 데이터를 로드하는 중</string>
-    <string name="updates_recent_commits_count">최근 수집된 기여 내용 %1$d개</string>
-    <string name="updates_no_commits">감지된 최근 커밋 기록이 없습니다.</string>
+    <string name="auto_check_updates">업데이트 자동 확인</string>
     <string name="changelog">변경 내역 (Changelog)</string>
     <string name="view_changelog">변경 내역 자세히 보기</string>
     <string name="error_loading_changelog">변경 로그를 불러오는 도중 원격 통신 에러가 발생했습니다.</string>
@@ -926,10 +920,6 @@
     <string name="lastfm_login_failed">로그인 실패 다시 시도해주세요.</string>
     <string name="duration_seconds_short">%1$d초</string>
     <string name="percent_format">%1$d%%</string>
-    <string name="updates_channel_warning_intro">MaxTune은 빌드용 다운로드 채널을 두 가지 제공합니다:</string>
-    <string name="updates_channel_warning_stable_title">안정(Stable) 채널로 변경</string>
-    <string name="updates_channel_warning_stable_source">공식 배포 버전을 통해 가장 안정적인 기능만을 제공합니다.</string>
-    <string name="updates_channel_warning_stable_desc">새로운 기능 적용은 다소 늦어질 수 있으나, 버그나 비정상 종료 우려 없이 편안하게 이용 가능합니다.</string>
     <string name="download_complete">오프라인 저장 완료</string>
     <string name="download_failed_unavailable_on_youtube">%1$s은(는) YouTube에서 사용할 수 없어 다운로드할 수 없습니다</string>
     <string name="onboarding_welcome_title">MaxTune에 오신 것을 환영합니다</string>
@@ -1020,4 +1010,13 @@
     <string name="audio_detail_loudness">음량</string>
     <string name="source">소스</string>
     <string name="enable_youlyplus_lyrics">YouLyPlus 자막 활성화</string>
+    <string name="auto_check_updates_desc">GitHub에 새로운 정식 릴리즈가 나오면 알림을 표시합니다</string>
+    <string name="auto_check_updates_frequency">확인 주기</string>
+    <string name="update_frequency_daily">매일</string>
+    <string name="update_frequency_weekly">매주</string>
+    <string name="update_frequency_monthly">매월</string>
+    <string name="update_now">지금 업데이트</string>
+    <string name="install_updates_permission">업데이트 설치 허용</string>
+    <string name="install_updates_permission_desc">브라우저를 거치지 않고 MaxTune이 다운로드한 업데이트를 직접 설치할 수 있습니다</string>
+    <string name="install_updates_permission_required">MaxTune이 업데이트를 설치하도록 허용한 다음 이곳으로 돌아와 계속하세요</string>
 </resources>

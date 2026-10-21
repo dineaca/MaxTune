@@ -437,9 +437,7 @@
     <string name="updates">Mises à jour</string>
     <string name="current_version">Version actuelle</string>
     <string name="latest_version_format">Dernière mise à jour : %s</string>
-    <string name="enable_update_notification">Activer les notifications de mise à jour</string>
-    <string name="update_channel">Chaîne de mise à jour</string>
-    <string name="recent_commits">Engagements récents</string>
+    <string name="auto_check_updates">Rechercher automatiquement les mises à jour</string>
     <string name="update_notification_channel_name">Mises à jour de l\'application</string>
     <string name="update_notification_channel_desc">Notifications pour les nouvelles mises à jour de l\'application</string>
     <string name="update_notification_title">Mise à jour disponible</string>
@@ -634,10 +632,6 @@
     <string name="disable_animations_desc">Désactivez la plupart des animations de l\'application. Recommandé pour les appareils bas de gamme</string>
     <string name="updates_status_checking">Vérification de la dernière version</string>
     <string name="updates_status_current">Vous utilisez la dernière version disponible</string>
-    <string name="update_channel_desc">Choisissez entre les versions testées et les versions de développement.</string>
-    <string name="updates_loading_commits">Chargement des modifications récentes</string>
-    <string name="updates_recent_commits_count">%1$d modifications récentes</string>
-    <string name="updates_no_commits">Aucune modification récente n\'a été trouvée</string>
     <string name="you_might_like_source">Source des recommandations de playlists</string>
     <string name="playlist_suggestion_source_title">Titre de la playlist</string>
     <string name="playlist_suggestion_source_content">Contenu de la playlist</string>
@@ -917,10 +911,6 @@
     <string name="lastfm_login_api_key_suspended">Clé API suspendue.</string>
     <string name="lastfm_login_network_error">Erreur réseau. Vérifiez votre connexion.</string>
     <string name="lastfm_login_failed">Échec de la connexion. Veuillez réessayer.</string>
-    <string name="updates_channel_warning_intro">MaxTune propose deux canaux de téléchargement pour les versions :</string>
-    <string name="updates_channel_warning_stable_title">Versions stables</string>
-    <string name="updates_channel_warning_stable_source">Distribué via les versions officielles de GitHub.</string>
-    <string name="updates_channel_warning_stable_desc">Ces versions ont été testées et sont recommandées pour la plupart des utilisateurs.</string>
     <string name="onboarding_version_label">Version %1$s</string>
     <string name="onboarding_permission_unavailable">Indisponible</string>
     <string name="onboarding_permission_notifications_title">Notifications</string>
@@ -1051,15 +1041,7 @@
     <string name="copy_log_entry">Copier l\'entrée du journal</string>
     <string name="export_logs_failed">Impossible d\'exporter les journaux</string>
     <string name="export">Exporter</string>
-    <string name="updates_subtitle_artifact">Versions Canary et commits de développement récents</string>
-    <string name="enable_update_notification_channel_desc">Recevez une notification lorsqu\'une nouvelle version est disponible sur le canal sélectionné</string>
-    <string name="channel_artifact">Canary</string>
-    <string name="updates_artifact_hosting_description">Les versions « Canary » sont publiées automatiquement à partir de la dernière branche de développement.</string>
-    <string name="updates_channel_warning_artifact_title">Versions Canary</string>
-    <string name="updates_channel_warning_artifact_risk">Les versions « Canary » peuvent inclure des fonctionnalités expérimentales, des modifications non finalisées ou des régressions temporaires.</string>
-    <string name="updates_channel_warning_artifact_unstable">Les versions « Canary » sont fournies uniquement à des fins de test et d\'accès anticipé.\nLa stabilité, la compatibilité et les fonctionnalités ne sont pas garanties.</string>
-    <string name="updates_channel_warning_artifact_acknowledgement">Remarque : le téléchargement direct depuis GitHub contourne tout contrôle supplémentaire effectué par la boutique à partir de laquelle vous avez initialement installé l\'application.\nEn poursuivant, vous reconnaissez que les versions Canary peuvent être instables et que vous les utilisez à vos propres risques.</string>
-    <string name="updates_artifact_channel_confirmation">Passez sur le canal Canary pour recevoir les versions de développement.\n\nLes versions Canary sont publiées automatiquement à partir de la dernière branche de développement.\nRemarque : le téléchargement direct depuis GitHub contourne tout contrôle supplémentaire effectué par la boutique à partir de laquelle vous avez initialement installé l\'application.</string>
+    <string name="auto_check_updates_desc">Afficher une notification lorsqu\'une nouvelle version stable est disponible sur GitHub</string>
     <string name="onboarding_permission_device_audio_capture_title">Reconnaissance audio intégrée à l\'appareil</string>
     <string name="onboarding_permission_device_audio_capture_desc">Identifiez la musique diffusée dans d\'autres applications sans utiliser le microphone. Android vous demande à chaque fois l\'autorisation de capturer l\'écran et le son, tandis qu\'MaxTune traite uniquement le son.</string>
     <string name="remove_playlist_cover">Retirer la pochette personnalisée</string>
@@ -1195,4 +1177,12 @@
     <string name="onboarding_sync_login_desc">Synchronisez votre bibliothèque YouTube Music, vos playlists et votre historique d\'écoute entre vos appareils et profitez d\'une lecture plus fiable.</string>
     <string name="onboarding_sync_restore_title">Sélectionner une sauvegarde à restaurer</string>
     <string name="onboarding_sync_restore_desc">Restaurez votre bibliothèque, vos playlists, vos téléchargements et vos paramètres à partir d\'un fichier de sauvegarde MaxTune.</string>
+    <string name="auto_check_updates_frequency">Fréquence de vérification</string>
+    <string name="update_frequency_daily">Quotidien</string>
+    <string name="update_frequency_weekly">Hebdomadaire</string>
+    <string name="update_frequency_monthly">Mensuel</string>
+    <string name="update_now">Mettre à jour maintenant</string>
+    <string name="install_updates_permission">Autoriser l\'installation des mises à jour</string>
+    <string name="install_updates_permission_desc">Permet à MaxTune d\'installer directement les mises à jour téléchargées, sans passer par un navigateur</string>
+    <string name="install_updates_permission_required">Autorisez MaxTune à installer les mises à jour, puis revenez ici pour continuer</string>
 </resources>

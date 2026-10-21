@@ -1002,10 +1002,16 @@ val HasPressedStarKey = booleanPreferencesKey("has_pressed_star")
 val RemindAfterKey = intPreferencesKey("remind_after")
 
 // Update settings
-val EnableUpdateNotificationKey = booleanPreferencesKey("enableUpdateNotification")
-val UpdateChannelKey = stringPreferencesKey("updateChannel")
+// The stored name is kept from the former "Enable update notification" switch so the user's choice survives.
+val AutoCheckUpdatesKey = booleanPreferencesKey("enableUpdateNotification")
+val UpdateCheckFrequencyKey = stringPreferencesKey("updateCheckFrequency")
 val LastUpdateCheckKey = longPreferencesKey("lastUpdateCheck")
-val LastNotifiedVersionKey = stringPreferencesKey("lastNotifiedVersion")
+
+// Latest stable version found newer than the installed one by any check (manual or automatic); blank when none.
+val AvailableUpdateVersionKey = stringPreferencesKey("availableUpdateVersion")
+
+// Version whose update notification the user dismissed without updating; it is not notified again.
+val DismissedUpdateVersionKey = stringPreferencesKey("dismissedUpdateVersion")
 
 val GitHubContributorsEtagKey = stringPreferencesKey("github_contributors_etag")
 val GitHubContributorsJsonKey = stringPreferencesKey("github_contributors_json")
@@ -1017,11 +1023,6 @@ val GitHubReleasesEtagKey = stringPreferencesKey("github_releases_etag")
 val GitHubReleasesJsonKey = stringPreferencesKey("github_releases_json")
 val GitHubReleasesLastCheckedAtKey = longPreferencesKey("github_releases_last_checked_at")
 val GitHubReleasesFingerprintKey = stringPreferencesKey("github_releases_fingerprint")
-
-val CanaryReleasesEtagKey = stringPreferencesKey("daily_nightly_releases_etag")
-val CanaryReleasesJsonKey = stringPreferencesKey("daily_nightly_releases_json")
-val CanaryReleasesLastCheckedAtKey = longPreferencesKey("daily_nightly_releases_last_checked_at")
-val CanaryReleasesFingerprintKey = stringPreferencesKey("daily_nightly_releases_fingerprint")
 
 val TogetherOnlineEndpointCacheKey = stringPreferencesKey("together_online_endpoint_cache")
 val TogetherOnlineEndpointLastCheckedAtKey = longPreferencesKey("together_online_endpoint_last_checked_at")
@@ -1035,19 +1036,19 @@ val ErrorLogDirectoryNameKey = stringPreferencesKey("errorLogDirectoryName")
 val ErrorLogAutoExportKey = booleanPreferencesKey("errorLogAutoExport")
 val ErrorLogEnabledTypesKey = stringSetPreferencesKey("errorLogEnabledTypes")
 
-enum class UpdateChannel {
-    STABLE,
-    ARTIFACT,
+/** How often the app automatically checks GitHub for a newer stable release. */
+enum class UpdateCheckFrequency(
+    val intervalDays: Long,
+) {
+    DAILY(1),
+    WEEKLY(7),
+    MONTHLY(30),
     ;
 
+    val intervalMillis: Long
+        get() = intervalDays * 24L * 60L * 60L * 1000L
+
     companion object {
-        fun fromStoredName(
-            value: String?,
-            defaultValue: UpdateChannel,
-        ): UpdateChannel =
-            when (value) {
-                "NIGHTLY", "DAILY_NIGHTLY", "CANARY" -> ARTIFACT
-                else -> entries.firstOrNull { it.name == value } ?: defaultValue
-            }
+        val Default = DAILY
     }
 }

@@ -19,6 +19,8 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.longPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -34,10 +36,18 @@ import moe.rukamori.archivetune.constants.HISTORY_DURATION_LEGACY_FLOAT_KEY
 import moe.rukamori.archivetune.constants.HISTORY_DURATION_MAX
 import moe.rukamori.archivetune.constants.HISTORY_DURATION_MIN
 import moe.rukamori.archivetune.constants.HistoryDuration
-import moe.rukamori.archivetune.constants.UpdateChannel
-import moe.rukamori.archivetune.constants.UpdateChannelKey
 import moe.rukamori.archivetune.extensions.toEnum
 import kotlin.properties.ReadOnlyProperty
+
+private val LegacyUpdatePreferenceKeys: List<Preferences.Key<*>> =
+    listOf(
+        stringPreferencesKey("updateChannel"),
+        stringPreferencesKey("lastNotifiedVersion"),
+        stringPreferencesKey("daily_nightly_releases_etag"),
+        stringPreferencesKey("daily_nightly_releases_json"),
+        longPreferencesKey("daily_nightly_releases_last_checked_at"),
+        stringPreferencesKey("daily_nightly_releases_fingerprint"),
+    )
 
 val Context.dataStore: DataStore<Preferences> by preferencesDataStore(
     name = "settings",
@@ -62,16 +72,15 @@ val Context.dataStore: DataStore<Preferences> by preferencesDataStore(
 
                 override suspend fun cleanUp() {}
             },
+            // The update channel selection and the Artifact (CI build) release cache were removed:
+            // updates now always come from the latest stable GitHub release. Drop their stale values.
             object : DataMigration<Preferences> {
                 override suspend fun shouldMigrate(currentData: Preferences): Boolean =
-                    when (currentData[UpdateChannelKey]) {
-                        "NIGHTLY", "DAILY_NIGHTLY", "CANARY" -> true
-                        else -> false
-                    }
+                    LegacyUpdatePreferenceKeys.any { it in currentData }
 
                 override suspend fun migrate(currentData: Preferences): Preferences =
                     currentData.toMutablePreferences().apply {
-                        this[UpdateChannelKey] = UpdateChannel.ARTIFACT.name
+                        LegacyUpdatePreferenceKeys.forEach { remove(it) }
                     }
 
                 override suspend fun cleanUp() {}

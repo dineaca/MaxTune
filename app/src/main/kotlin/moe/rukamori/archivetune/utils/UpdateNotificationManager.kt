@@ -12,7 +12,6 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -26,24 +25,37 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import moe.rukamori.archivetune.BuildConfig
 import moe.rukamori.archivetune.MainActivity
 import moe.rukamori.archivetune.R
-import moe.rukamori.archivetune.constants.EnableUpdateNotificationKey
-import moe.rukamori.archivetune.constants.LastNotifiedVersionKey
+import moe.rukamori.archivetune.constants.AutoCheckUpdatesKey
+import moe.rukamori.archivetune.constants.AvailableUpdateVersionKey
+import moe.rukamori.archivetune.constants.DismissedUpdateVersionKey
 import moe.rukamori.archivetune.constants.LastUpdateCheckKey
-import moe.rukamori.archivetune.constants.UpdateChannel
-import moe.rukamori.archivetune.constants.UpdateChannelKey
-import moe.rukamori.archivetune.defaultUpdateChannel
+import moe.rukamori.archivetune.constants.UpdateCheckFrequency
+import moe.rukamori.archivetune.constants.UpdateCheckFrequencyKey
+import moe.rukamori.archivetune.extensions.toEnum
 import java.util.concurrent.TimeUnit
 
+/**
+ * Automatic update checks against the latest stable GitHub release.
+ *
+ * When "Automatically check for updates" is enabled, a check runs on app start once the chosen
+ * [UpdateCheckFrequency] has elapsed since the previous one, and a periodic background job runs on
+ * the same schedule. A newer version is announced with a notification, unless the user already
+ * dismissed the notification for that same version.
+ */
 object UpdateNotificationManager {
     private const val CHANNEL_ID = "update_notification_channel"
     private const val NOTIFICATION_ID = 9999
     private const val WORK_NAME = "update_check_work"
-    private const val CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000L
+
+    const val ACTION_UPDATE_NOTIFICATION_DISMISSED = "moe.rukamori.archivetune.action.UPDATE_NOTIFICATION_DISMISSED"
+    const val EXTRA_UPDATE_VERSION = "update_version"
+
+    /** Route of the Updates screen that immediately starts downloading and installing the update. */
+    const val UPDATE_NOW_ROUTE = "settings/update?autoInstall=true"
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
@@ -63,7 +75,15 @@ object UpdateNotificationManager {
         }
     }
 
-    fun schedulePeriodicUpdateCheck(context: Context) {
+    /**
+     * Schedules the background check with the interval of [frequency].
+     * [replaceExisting] re-creates the job, which is needed when the frequency changed.
+     */
+    fun schedulePeriodicUpdateCheck(
+        context: Context,
+        frequency: UpdateCheckFrequency,
+        replaceExisting: Boolean = false,
+    ) {
         if (!BuildConfig.UPDATER_AVAILABLE) {
             cancelPeriodicUpdateCheck(context)
             return
@@ -78,16 +98,15 @@ object UpdateNotificationManager {
 
         val updateCheckRequest =
             PeriodicWorkRequestBuilder<UpdateCheckWorker>(
-                6,
-                TimeUnit.HOURS,
-                30,
-                TimeUnit.MINUTES,
+                frequency.intervalDays,
+                TimeUnit.DAYS,
             ).setConstraints(constraints)
+                .setInitialDelay(frequency.intervalDays, TimeUnit.DAYS)
                 .build()
 
         WorkManager.getInstance(context).enqueueUniquePeriodicWork(
             WORK_NAME,
-            ExistingPeriodicWorkPolicy.KEEP,
+            if (replaceExisting) ExistingPeriodicWorkPolicy.CANCEL_AND_REENQUEUE else ExistingPeriodicWorkPolicy.KEEP,
             updateCheckRequest,
         )
     }
@@ -96,84 +115,111 @@ object UpdateNotificationManager {
         WorkManager.getInstance(context).cancelUniqueWork(WORK_NAME)
     }
 
+    /** Called on app start: runs the automatic check when it is enabled and due. */
     fun checkForUpdates(context: Context) {
+        val appContext = context.applicationContext
         if (!BuildConfig.UPDATER_AVAILABLE) {
-            cancelPeriodicUpdateCheck(context)
-            cancelUpdateNotification(context)
+            cancelPeriodicUpdateCheck(appContext)
+            cancelUpdateNotification(appContext)
             return
         }
 
         scope.launch {
-            try {
-                val dataStore = context.dataStore
+            runCatching {
+                val preferences = appContext.dataStore.data.first()
 
-                val isEnabled = dataStore.data.map { it[EnableUpdateNotificationKey] ?: false }.first()
-                if (!isEnabled) {
-                    cancelPeriodicUpdateCheck(context)
+                // An update that has been installed in the meantime is no longer pending.
+                val knownVersion = preferences[AvailableUpdateVersionKey].orEmpty()
+                if (knownVersion.isNotBlank() && !Updater.isUpdateAvailable(knownVersion, BuildConfig.VERSION_NAME)) {
+                    appContext.dataStore.edit { it.remove(AvailableUpdateVersionKey) }
+                    cancelUpdateNotification(appContext)
+                }
+
+                if (preferences[AutoCheckUpdatesKey] != true) {
+                    cancelPeriodicUpdateCheck(appContext)
                     return@launch
                 }
 
-                schedulePeriodicUpdateCheck(context)
+                val frequency =
+                    preferences[UpdateCheckFrequencyKey].toEnum(UpdateCheckFrequency.Default)
+                schedulePeriodicUpdateCheck(appContext, frequency)
 
-                val updateChannel =
-                    dataStore.data
-                        .map { UpdateChannel.fromStoredName(it[UpdateChannelKey], defaultUpdateChannel) }
-                        .first()
+                val lastCheck = preferences[LastUpdateCheckKey] ?: 0L
+                if (System.currentTimeMillis() - lastCheck < frequency.intervalMillis) return@launch
 
-                val lastCheck = dataStore.data.map { it[LastUpdateCheckKey] ?: 0L }.first()
-                val now = System.currentTimeMillis()
-
-                if (now - lastCheck < CHECK_INTERVAL_MS) return@launch
-
-                dataStore.edit { it[LastUpdateCheckKey] = now }
-
-                val versionResult =
-                    when (updateChannel) {
-                        UpdateChannel.ARTIFACT -> Updater.getLatestCanaryVersionName()
-                        UpdateChannel.STABLE -> Updater.getLatestVersionName()
-                    }
-
-                versionResult.onSuccess { latestVersion ->
-                    if (Updater.isUpdateAvailable(latestVersion, BuildConfig.VERSION_NAME)) {
-                        notifyIfNewVersion(context, latestVersion, updateChannel)
-                    }
-                }
-            } catch (e: Exception) {
-                // Silently fail
+                runAutomaticCheck(appContext)
             }
         }
     }
 
-    suspend fun notifyIfNewVersion(
+    /**
+     * Fetches the latest stable release, records it, and notifies about it unless the user dismissed
+     * the notification for that version. Returns false when the release could not be fetched.
+     */
+    suspend fun runAutomaticCheck(context: Context): Boolean {
+        if (!BuildConfig.UPDATER_AVAILABLE) return true
+
+        val result = Updater.getLatestVersionName()
+        val latestVersion = result.getOrNull() ?: return false
+
+        context.dataStore.edit { it[LastUpdateCheckKey] = System.currentTimeMillis() }
+        recordLatestVersion(context, latestVersion)
+
+        if (Updater.isUpdateAvailable(latestVersion, BuildConfig.VERSION_NAME)) {
+            notifyIfNotDismissed(context, latestVersion)
+        }
+        return true
+    }
+
+    /**
+     * Stores [latestVersion] as the pending update when it is newer than the installed build,
+     * or clears the pending update otherwise. Used by both manual and automatic checks.
+     */
+    suspend fun recordLatestVersion(
         context: Context,
         latestVersion: String,
-        updateChannel: UpdateChannel = UpdateChannel.STABLE,
     ) {
-        if (!BuildConfig.UPDATER_AVAILABLE) return
-
-        try {
-            val dataStore = context.dataStore
-            val lastNotified = dataStore.data.map { it[LastNotifiedVersionKey] ?: "" }.first()
-
-            if (latestVersion != lastNotified && Updater.isUpdateAvailable(latestVersion, BuildConfig.VERSION_NAME)) {
-                showUpdateNotification(context, latestVersion, updateChannel)
-                dataStore.edit { it[LastNotifiedVersionKey] = latestVersion }
+        val isNewer = Updater.isUpdateAvailable(latestVersion, BuildConfig.VERSION_NAME)
+        context.dataStore.edit { preferences ->
+            if (isNewer) {
+                preferences[AvailableUpdateVersionKey] = latestVersion
+            } else {
+                preferences.remove(AvailableUpdateVersionKey)
             }
-        } catch (e: Exception) {
-            // Silently fail
         }
+        if (!isNewer) {
+            cancelUpdateNotification(context)
+        }
+    }
+
+    /** Remembers that the notification for [version] was dismissed, so it is not shown again. */
+    suspend fun markDismissed(
+        context: Context,
+        version: String,
+    ) {
+        if (version.isBlank()) return
+        context.dataStore.edit { it[DismissedUpdateVersionKey] = version }
+    }
+
+    private suspend fun notifyIfNotDismissed(
+        context: Context,
+        latestVersion: String,
+    ) {
+        val dismissedVersion = context.dataStore.data.first()[DismissedUpdateVersionKey].orEmpty()
+        if (dismissedVersion.isNotBlank() && Updater.isSameVersion(dismissedVersion, latestVersion)) return
+
+        showUpdateNotification(context, latestVersion)
     }
 
     private fun showUpdateNotification(
         context: Context,
         newVersion: String,
-        updateChannel: UpdateChannel = UpdateChannel.STABLE,
     ) {
         createNotificationChannel(context)
 
         val openAppIntent =
             Intent(context, MainActivity::class.java).apply {
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
                 putExtra("navigate_to", "settings/update")
             }
         val openAppPendingIntent =
@@ -184,17 +230,30 @@ object UpdateNotificationManager {
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             )
 
-        val downloadUrl =
-            when (updateChannel) {
-                UpdateChannel.ARTIFACT -> Updater.getLatestCanaryDownloadUrl()
-                UpdateChannel.STABLE -> Updater.getLatestDownloadUrl()
+        val updateNowIntent =
+            Intent(context, MainActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                putExtra("navigate_to", UPDATE_NOW_ROUTE)
             }
-        val downloadIntent = Intent(Intent.ACTION_VIEW, Uri.parse(downloadUrl))
-        val downloadPendingIntent =
+        val updateNowPendingIntent =
             PendingIntent.getActivity(
                 context,
                 1,
-                downloadIntent,
+                updateNowIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            )
+
+        // Fired only when the user swipes the notification away (not when it is tapped).
+        val dismissIntent =
+            Intent(context, UpdateNotificationDismissReceiver::class.java).apply {
+                action = ACTION_UPDATE_NOTIFICATION_DISMISSED
+                putExtra(EXTRA_UPDATE_VERSION, newVersion)
+            }
+        val dismissPendingIntent =
+            PendingIntent.getBroadcast(
+                context,
+                2,
+                dismissIntent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             )
 
@@ -206,11 +265,13 @@ object UpdateNotificationManager {
                 .setContentText(context.getString(R.string.update_notification_text, newVersion))
                 .setPriority(NotificationCompat.PRIORITY_DEFAULT)
                 .setContentIntent(openAppPendingIntent)
+                .setDeleteIntent(dismissPendingIntent)
                 .setAutoCancel(true)
+                .setOnlyAlertOnce(true)
                 .addAction(
                     R.drawable.download,
-                    context.getString(R.string.download),
-                    downloadPendingIntent,
+                    context.getString(R.string.update_now),
+                    updateNowPendingIntent,
                 ).build()
 
         try {

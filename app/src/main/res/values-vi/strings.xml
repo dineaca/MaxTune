@@ -558,9 +558,7 @@
     <string name="updates">Cập nhật</string>
     <string name="current_version">Phiên bản hiện tại</string>
     <string name="latest_version_format">Mới nhất: %s</string>
-    <string name="enable_update_notification">Bật Thông báo Cập nhật</string>
-    <string name="update_channel">Kênh Cập nhật</string>
-    <string name="recent_commits">Commit gần đây</string>
+    <string name="auto_check_updates">Tự động kiểm tra bản cập nhật</string>
     <string name="changelog">Nhật ký thay đổi</string>
     <string name="view_changelog">Xem nhật ký thay đổi</string>
     <string name="check_for_update">Kiểm tra bản cập nhật</string>
@@ -712,10 +710,6 @@
     <string name="disable_animations_desc">Vô hiệu hóa hầu hết các hoạt ảnh ứng dụng. Được đề xuất cho các thiết bị cấu hình thấp</string>
     <string name="updates_status_checking">Kiểm tra bản phát hành mới nhất</string>
     <string name="updates_status_current">Bạn đang ở trên phiên bản mới nhất có sẵn</string>
-    <string name="update_channel_desc">Chọn giữa các bản phát hành đã thử nghiệm và các snapshot phát triển.</string>
-    <string name="updates_loading_commits">Đang tải các commit gần nhất</string>
-    <string name="updates_recent_commits_count">%1$d commit mới nhất</string>
-    <string name="updates_no_commits">Không có commit mới gần đây</string>
     <string name="you_might_like_source">Bạn có thể thích nguồn</string>
     <string name="playlist_suggestion_source_title">Danh sách nhạc tiêu đề</string>
     <string name="playlist_suggestion_source_content">Nội dung danh sách nhạc</string>
@@ -921,10 +915,6 @@
     <string name="storage_clear_downloads_progress">Đang xóa tải xuống...%1$d%%</string>
     <string name="storage_clear_image_cache_progress">Đang xóa cache hình ảnh...%1$d%%</string>
     <string name="storage_clear_canvas_cache_progress">Đang xóa cache canvas...%1$d%%</string>
-    <string name="updates_channel_warning_intro">MaxTune cung cấp hai kênh tải xuống cho các bản dựng:</string>
-    <string name="updates_channel_warning_stable_title">Bản dựng ổn định</string>
-    <string name="updates_channel_warning_stable_source">Được phân phối qua GitHub Releases chính thức.</string>
-    <string name="updates_channel_warning_stable_desc">Các phiên bản này đã được kiểm tra và khuyên dùng cho hầu hết người dùng.</string>
     <string name="cast">Truyền</string>
     <string name="cast_devices">Thiết bị Cast</string>
     <string name="cast_sheet_subtitle">Chọn nơi MaxTune phát</string>
@@ -1115,4 +1105,13 @@
     <string name="ai_content_filter_list_counts">Độ tin cậy cao: %1$d · Độ tin cậy trung bình: %2$d</string>
     <string name="ai_content_filter_source">Về AiSList</string>
     <string name="ai_content_filter_source_summary">Dữ liệu kênh do cộng đồng duy trì từ AiSlopList.com</string>
+    <string name="auto_check_updates_desc">Hiện thông báo khi có bản phát hành ổn định mới trên GitHub</string>
+    <string name="auto_check_updates_frequency">Tần suất kiểm tra</string>
+    <string name="update_frequency_daily">Hằng ngày</string>
+    <string name="update_frequency_weekly">Hằng tuần</string>
+    <string name="update_frequency_monthly">Hằng tháng</string>
+    <string name="update_now">Cập nhật ngay</string>
+    <string name="install_updates_permission">Cho phép cài đặt bản cập nhật</string>
+    <string name="install_updates_permission_desc">Cho phép MaxTune cài đặt trực tiếp các bản cập nhật đã tải xuống mà không cần trình duyệt</string>
+    <string name="install_updates_permission_required">Hãy cho phép MaxTune cài đặt bản cập nhật, rồi quay lại đây để tiếp tục</string>
 </resources>

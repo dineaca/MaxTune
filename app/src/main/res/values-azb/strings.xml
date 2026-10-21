@@ -122,4 +122,14 @@
     <string name="audio_detail_file_size">فایل اؤلچوسو</string>
     <string name="audio_detail_container">قاب (کانتینر)</string>
     <string name="audio_detail_loudness">سس گوجو</string>
+    <string name="auto_check_updates">یئنیلمه‌لری اوتوماتیک یوخلا</string>
+    <string name="auto_check_updates_desc">GitHub اوزرینده یئنی دایانیقلی نسخه اولاندا بیلدیریش گؤستر</string>
+    <string name="auto_check_updates_frequency">یوخلاما تئزلیگی</string>
+    <string name="update_frequency_daily">گونلوک</string>
+    <string name="update_frequency_weekly">هفته‌لیک</string>
+    <string name="update_frequency_monthly">آیلیق</string>
+    <string name="update_now">ایندی یئنیله</string>
+    <string name="install_updates_permission">یئنیلمه‌لرین قورولماسینا ایجازه وئر</string>
+    <string name="install_updates_permission_desc">MaxTune-یه یوکلنمیش یئنیلمه‌لری برائوزرسیز بیرباشا قورماغا ایجازه وئریر</string>
+    <string name="install_updates_permission_required">MaxTune-یه یئنیلمه‌لری قورماق ایجازه‌سی وئرین، سونرا داوام ائتمک اوچون بورایا قاییدین</string>
 </resources>

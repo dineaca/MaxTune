@@ -11,12 +11,8 @@ import android.content.Context
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.map
 import moe.rukamori.archivetune.BuildConfig
-import moe.rukamori.archivetune.constants.EnableUpdateNotificationKey
-import moe.rukamori.archivetune.constants.UpdateChannel
-import moe.rukamori.archivetune.constants.UpdateChannelKey
-import moe.rukamori.archivetune.defaultUpdateChannel
+import moe.rukamori.archivetune.constants.AutoCheckUpdatesKey
 
 class UpdateCheckWorker(
     context: Context,
@@ -28,39 +24,14 @@ class UpdateCheckWorker(
         }
 
         return try {
-            val dataStore = applicationContext.dataStore
-
-            val isEnabled = dataStore.data.map { it[EnableUpdateNotificationKey] ?: false }.first()
+            val isEnabled = applicationContext.dataStore.data.first()[AutoCheckUpdatesKey] ?: false
             if (!isEnabled) return Result.success()
 
-            val updateChannel =
-                dataStore.data
-                    .map { UpdateChannel.fromStoredName(it[UpdateChannelKey], defaultUpdateChannel) }
-                    .first()
-
-            when (updateChannel) {
-                UpdateChannel.ARTIFACT -> {
-                    Updater.getLatestCanaryVersionName().onSuccess { latestVersion ->
-                        if (Updater.isUpdateAvailable(latestVersion, BuildConfig.VERSION_NAME)) {
-                            UpdateNotificationManager.notifyIfNewVersion(
-                                applicationContext,
-                                latestVersion,
-                                updateChannel,
-                            )
-                        }
-                    }
-                }
-
-                UpdateChannel.STABLE -> {
-                    Updater.getLatestVersionName().onSuccess { latestVersion ->
-                        if (Updater.isUpdateAvailable(latestVersion, BuildConfig.VERSION_NAME)) {
-                            UpdateNotificationManager.notifyIfNewVersion(applicationContext, latestVersion)
-                        }
-                    }
-                }
+            if (UpdateNotificationManager.runAutomaticCheck(applicationContext)) {
+                Result.success()
+            } else {
+                Result.retry()
             }
-
-            Result.success()
         } catch (e: Exception) {
             Result.retry()
         }
