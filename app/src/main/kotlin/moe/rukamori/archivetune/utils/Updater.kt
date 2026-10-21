@@ -30,6 +30,8 @@ data class ReleaseInfo(
     val publishedAt: String,
     val htmlUrl: String,
     val downloadUrl: String? = null,
+    // Size in bytes of the APK asset that matches this build; null when the release has no such asset.
+    val downloadSize: Long? = null,
 )
 
 private data class ReleasesNetworkResult(
@@ -227,15 +229,18 @@ object Updater {
         for (i in 0 until jsonArray.length()) {
             val item = jsonArray.getJSONObject(i)
             val assets = item.optJSONArray("assets")
-            val assetDownloadUrl =
+            val matchingAsset =
                 assets?.let { releaseAssets ->
                     (0 until releaseAssets.length())
                         .asSequence()
                         .mapNotNull(releaseAssets::optJSONObject)
                         .firstOrNull { asset -> asset.optString("name") == expectedArtifactName }
-                        ?.optString("browser_download_url")
-                        ?.takeIf { it.isNotBlank() }
                 }
+            val assetDownloadUrl =
+                matchingAsset
+                    ?.optString("browser_download_url")
+                    ?.takeIf { it.isNotBlank() }
+            val assetSize = matchingAsset?.optLong("size", 0L)?.takeIf { it > 0L }
             releases.add(
                 ReleaseInfo(
                     tagName = item.optString("tag_name", ""),
@@ -250,6 +255,7 @@ object Updater {
                             item.optString("download_url").takeIf { it.isNotBlank() }
                         }
                             ?: assetDownloadUrl,
+                    downloadSize = assetSize,
                 ),
             )
         }

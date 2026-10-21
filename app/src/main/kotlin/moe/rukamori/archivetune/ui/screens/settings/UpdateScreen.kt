@@ -9,12 +9,8 @@
 
 package moe.rukamori.archivetune.ui.screens.settings
 
-import android.Manifest
 import android.content.ActivityNotFoundException
-import android.content.pm.PackageManager
-import android.os.Build
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
+import android.text.format.Formatter
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
@@ -22,6 +18,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -49,6 +46,8 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularWavyProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.LoadingIndicator
@@ -56,10 +55,7 @@ import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MediumFlexibleTopAppBar
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SegmentedListItem
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
@@ -91,7 +87,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -104,8 +99,10 @@ import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.channelTitle
 import moe.rukamori.archivetune.constants.AutoCheckUpdatesKey
 import moe.rukamori.archivetune.constants.AvailableUpdateVersionKey
+import moe.rukamori.archivetune.constants.SkippedUpdateVersionKey
 import moe.rukamori.archivetune.constants.UpdateCheckFrequency
 import moe.rukamori.archivetune.constants.UpdateCheckFrequencyKey
+import moe.rukamori.archivetune.constants.UpdateWifiOnlyKey
 import moe.rukamori.archivetune.ui.component.BottomSheetPage
 import moe.rukamori.archivetune.ui.component.BottomSheetPageState
 import moe.rukamori.archivetune.ui.component.IconButton
@@ -113,10 +110,15 @@ import moe.rukamori.archivetune.ui.component.MarkdownText
 import moe.rukamori.archivetune.ui.utils.appBarScrollBehavior
 import moe.rukamori.archivetune.ui.utils.backToMain
 import moe.rukamori.archivetune.utils.AppUpdateInstaller
+import moe.rukamori.archivetune.utils.ReleaseInfo
 import moe.rukamori.archivetune.utils.UpdateNotificationManager
 import moe.rukamori.archivetune.utils.Updater
 import moe.rukamori.archivetune.utils.rememberEnumPreference
 import moe.rukamori.archivetune.utils.rememberPreference
+import java.io.File
+import java.text.DateFormat
+import java.text.SimpleDateFormat
+import java.util.Locale
 import kotlin.math.roundToInt
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -124,7 +126,6 @@ import kotlin.math.roundToInt
 fun UpdateScreen(
     navController: NavController,
     onUpToDate: () -> Unit = {},
-    autoInstall: Boolean = false,
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -146,25 +147,25 @@ fun UpdateScreen(
             UpdateCheckFrequencyKey,
             defaultValue = UpdateCheckFrequency.Default,
         )
+    val (updateWifiOnly, onUpdateWifiOnlyChange) =
+        rememberPreference(
+            UpdateWifiOnlyKey,
+            defaultValue = false,
+        )
     // Newer stable version found by an earlier manual or automatic check; blank when none.
     val storedAvailableVersion by rememberPreference(AvailableUpdateVersionKey, defaultValue = "")
+    val (skippedVersion, onSkippedVersionChange) = rememberPreference(SkippedUpdateVersionKey, defaultValue = "")
 
     var latestVersion by remember { mutableStateOf<String?>(null) }
-    var hasNotificationPermission by remember {
-        mutableStateOf(
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                ContextCompat.checkSelfPermission(
-                    context,
-                    Manifest.permission.POST_NOTIFICATIONS,
-                ) == PackageManager.PERMISSION_GRANTED
-            } else {
-                true
-            },
-        )
-    }
+    // Release date (ISO-8601) and APK size of the latest release, once its details are loaded.
+    var latestReleasePublishedAt by remember { mutableStateOf<String?>(null) }
+    var latestDownloadSize by remember { mutableStateOf<Long?>(null) }
     var canInstallPackages by remember { mutableStateOf(AppUpdateInstaller.canInstallPackages(context)) }
     var pendingInstallAfterPermission by rememberSaveable { mutableStateOf(false) }
-    var autoInstallHandled by rememberSaveable { mutableStateOf(false) }
+    var showInstallPermissionDialog by rememberSaveable { mutableStateOf(false) }
+    var showMeteredDownloadDialog by rememberSaveable { mutableStateOf(false) }
+    // Update APK that is already downloaded and verified, waiting to be installed.
+    var downloadedApkPath by rememberSaveable { mutableStateOf<String?>(null) }
 
     val effectiveLatestVersion = latestVersion ?: storedAvailableVersion.takeIf { it.isNotBlank() }
     val isUpdateAvailable by remember(effectiveLatestVersion) {
@@ -173,6 +174,10 @@ fun UpdateScreen(
                 (effectiveLatestVersion?.let { Updater.isUpdateAvailable(it, BuildConfig.VERSION_NAME) } ?: false)
         }
     }
+    val isLatestVersionSkipped =
+        isUpdateAvailable &&
+            skippedVersion.isNotBlank() &&
+            effectiveLatestVersion?.let { Updater.isSameVersion(it, skippedVersion) } == true
     val updateSheetState = remember { BottomSheetPageState() }
     var updateSheetLoading by remember { mutableStateOf(false) }
     var updateSheetVersion by remember { mutableStateOf<String?>(null) }
@@ -186,19 +191,12 @@ fun UpdateScreen(
     var showUpdateDownloadDialog by remember { mutableStateOf(false) }
     val snackbarHostState = remember { SnackbarHostState() }
 
-    // Permissions can change while the user is in the system settings; re-read them on return.
+    // The install permission can change while the user is in the system settings; re-read it on return.
     DisposableEffect(lifecycleOwner) {
         val observer =
             LifecycleEventObserver { _, event ->
                 if (event == Lifecycle.Event.ON_RESUME) {
                     canInstallPackages = AppUpdateInstaller.canInstallPackages(context)
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                        hasNotificationPermission =
-                            ContextCompat.checkSelfPermission(
-                                context,
-                                Manifest.permission.POST_NOTIFICATIONS,
-                            ) == PackageManager.PERMISSION_GRANTED
-                    }
                 }
             }
         lifecycleOwner.lifecycle.addObserver(observer)
@@ -212,50 +210,83 @@ fun UpdateScreen(
         }
     }
 
+    // The install permission is only requested once an update is downloaded and about to be installed.
     val requestInstallPermission: () -> Unit = {
+        canInstallPackages = AppUpdateInstaller.canInstallPackages(context)
         pendingInstallAfterPermission = true
-        coroutineScope.launch {
-            snackbarHostState.showSnackbar(context.getString(R.string.install_updates_permission_required))
-        }
-        openInstallPermissionSettings()
+        showInstallPermissionDialog = true
     }
 
-    // Downloads the latest stable release APK from GitHub and opens the system installer.
-    val startUpdate: () -> Unit = {
+    // Hands a downloaded update to the system installer; returns true when the installer was opened.
+    val installDownloadedUpdate: (File) -> Boolean = { apkFile ->
+        pendingInstallAfterPermission = false
+        val error = AppUpdateInstaller.install(context, apkFile).exceptionOrNull()
+        if (error == null) {
+            true
+        } else if (error is AppUpdateInstaller.InstallPermissionRequiredException) {
+            requestInstallPermission()
+            false
+        } else {
+            downloadedApkPath = null
+            updateSheetError = error.message ?: context.getString(R.string.error_unknown)
+            showUpdateErrorDialog = true
+            false
+        }
+    }
+
+    // Keeps the release details shown on the dashboard in sync with the latest fetched release.
+    val applyLatestRelease: (ReleaseInfo) -> Unit = { release ->
+        latestReleasePublishedAt = release.publishedAt.takeIf { it.isNotBlank() }
+        latestDownloadSize = release.downloadSize
+    }
+
+    // Downloads the latest stable release APK from GitHub, then opens the system installer.
+    val downloadUpdate: () -> Unit = {
         if (updateDownloadJob?.isActive != true) {
-            if (!AppUpdateInstaller.canInstallPackages(context)) {
-                requestInstallPermission()
-            } else {
-                pendingInstallAfterPermission = false
-                updateDownloadProgress = null
-                updateSheetError = null
-                showUpdateErrorDialog = false
-                showUpdateDownloadDialog = true
-                UpdateNotificationManager.cancelUpdateNotification(context)
-                updateDownloadJob =
-                    coroutineScope.launch {
-                        // Resolve the exact release asset that matches this build before downloading.
-                        Updater.getLatestReleaseInfo().onSuccess { release ->
-                            updateSheetVersion = Updater.getReleaseVersionName(release)
-                        }
-                        AppUpdateInstaller
-                            .downloadAndInstall(context, Updater.getLatestDownloadUrl()) { progress ->
-                                updateDownloadProgress = progress.fraction
-                            }.onSuccess {
-                                showUpdateDownloadDialog = false
+            downloadedApkPath = null
+            pendingInstallAfterPermission = false
+            updateDownloadProgress = null
+            updateSheetError = null
+            showUpdateErrorDialog = false
+            showUpdateDownloadDialog = true
+            updateDownloadJob =
+                coroutineScope.launch {
+                    // Resolve the exact release asset that matches this build before downloading.
+                    Updater.getLatestReleaseInfo().onSuccess { release ->
+                        updateSheetVersion = Updater.getReleaseVersionName(release)
+                        applyLatestRelease(release)
+                    }
+                    AppUpdateInstaller
+                        .download(context, Updater.getLatestDownloadUrl()) { progress ->
+                            updateDownloadProgress = progress.fraction
+                        }.onSuccess { apkFile ->
+                            showUpdateDownloadDialog = false
+                            downloadedApkPath = apkFile.absolutePath
+                            if (installDownloadedUpdate(apkFile)) {
                                 snackbarHostState.showSnackbar(
                                     context.getString(R.string.download_complete),
                                 )
-                            }.onFailure { error ->
-                                showUpdateDownloadDialog = false
-                                if (error is AppUpdateInstaller.InstallPermissionRequiredException) {
-                                    requestInstallPermission()
-                                } else {
-                                    updateSheetError = error.message ?: context.getString(R.string.error_unknown)
-                                    showUpdateErrorDialog = true
-                                }
                             }
-                    }
+                        }.onFailure { error ->
+                            showUpdateDownloadDialog = false
+                            updateSheetError = error.message ?: context.getString(R.string.error_unknown)
+                            showUpdateErrorDialog = true
+                        }
+                }
+        }
+    }
+
+    // Installs an already downloaded update, or downloads it first. With "Wi-Fi only" enabled, a
+    // download over a metered connection needs the user's confirmation.
+    val startUpdate: () -> Unit = {
+        if (updateDownloadJob?.isActive != true) {
+            val downloadedApk = downloadedApkPath?.let(::File)?.takeIf { it.isFile }
+            if (downloadedApk != null) {
+                installDownloadedUpdate(downloadedApk)
+            } else if (updateWifiOnly && UpdateNotificationManager.isOnMeteredNetwork(context)) {
+                showMeteredDownloadDialog = true
+            } else {
+                downloadUpdate()
             }
         }
     }
@@ -351,6 +382,7 @@ fun UpdateScreen(
                         .onSuccess { release ->
                             val version = Updater.getReleaseVersionName(release)
                             latestVersion = version
+                            applyLatestRelease(release)
                             updateSheetNotes = release.body
                             updateSheetVersion = version
                             UpdateNotificationManager.recordLatestVersion(context, version)
@@ -369,31 +401,13 @@ fun UpdateScreen(
         }
     }
 
-    val enableAutoCheck: () -> Unit = {
-        onAutoCheckUpdatesChange(true)
-        UpdateNotificationManager.schedulePeriodicUpdateCheck(
-            context,
-            updateCheckFrequency,
-            replaceExisting = true,
-        )
-    }
-
-    val notificationPermissionLauncher =
-        rememberLauncherForActivityResult(
-            contract = ActivityResultContracts.RequestPermission(),
-        ) { isGranted ->
-            hasNotificationPermission = isGranted
-            if (isGranted) {
-                enableAutoCheck()
-            }
-        }
-
     LaunchedEffect(Unit) {
         if (!BuildConfig.UPDATER_AVAILABLE) return@LaunchedEffect
 
         Updater.getLatestReleaseInfo().onSuccess { release ->
             val version = Updater.getReleaseVersionName(release)
             latestVersion = version
+            applyLatestRelease(release)
             if (updateSheetVersion == null) {
                 updateSheetVersion = version
                 updateSheetNotes = release.body
@@ -401,10 +415,6 @@ fun UpdateScreen(
             UpdateNotificationManager.recordLatestVersion(context, version)
             if (!Updater.isUpdateAvailable(version, BuildConfig.VERSION_NAME)) {
                 onUpToDate()
-            } else if (autoInstall && !autoInstallHandled) {
-                // Opened from the "Update now" action of the update notification.
-                autoInstallHandled = true
-                startUpdate()
             }
         }
     }
@@ -478,9 +488,12 @@ fun UpdateScreen(
                     currentVersion = BuildConfig.VERSION_NAME,
                     latestVersion = effectiveLatestVersion,
                     isUpdateAvailable = isUpdateAvailable,
+                    isLatestVersionSkipped = isLatestVersionSkipped,
+                    releasePublishedAt = latestReleasePublishedAt,
+                    downloadSize = latestDownloadSize,
                     autoCheckUpdates = autoCheckUpdates,
                     updateCheckFrequency = updateCheckFrequency,
-                    canInstallPackages = canInstallPackages,
+                    updateWifiOnly = updateWifiOnly,
                     useWideLayout = useWideLayout,
                     onPrimaryAction = {
                         if (isUpdateAvailable) startUpdate() else onCheckForUpdate()
@@ -488,15 +501,23 @@ fun UpdateScreen(
                     onOpenChangelog = {
                         navController.navigate("settings/changelog")
                     },
-                    onAutoCheckUpdatesChange = { enabled ->
-                        if (enabled) {
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !hasNotificationPermission) {
-                                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-                            } else {
-                                enableAutoCheck()
-                            }
+                    onSkipVersionChange = { skip ->
+                        if (skip) {
+                            effectiveLatestVersion?.let(onSkippedVersionChange)
                         } else {
-                            onAutoCheckUpdatesChange(false)
+                            onSkippedVersionChange("")
+                        }
+                    },
+                    onAutoCheckUpdatesChange = { enabled ->
+                        onAutoCheckUpdatesChange(enabled)
+                        if (enabled) {
+                            UpdateNotificationManager.schedulePeriodicUpdateCheck(
+                                context,
+                                updateCheckFrequency,
+                                wifiOnly = updateWifiOnly,
+                                replaceExisting = true,
+                            )
+                        } else {
                             UpdateNotificationManager.cancelPeriodicUpdateCheck(context)
                         }
                     },
@@ -507,12 +528,23 @@ fun UpdateScreen(
                                 UpdateNotificationManager.schedulePeriodicUpdateCheck(
                                     context,
                                     frequency,
+                                    wifiOnly = updateWifiOnly,
                                     replaceExisting = true,
                                 )
                             }
                         }
                     },
-                    onInstallPermissionClick = openInstallPermissionSettings,
+                    onUpdateWifiOnlyChange = { wifiOnly ->
+                        onUpdateWifiOnlyChange(wifiOnly)
+                        if (autoCheckUpdates) {
+                            UpdateNotificationManager.schedulePeriodicUpdateCheck(
+                                context,
+                                updateCheckFrequency,
+                                wifiOnly = wifiOnly,
+                                replaceExisting = true,
+                            )
+                        }
+                    },
                     modifier =
                         Modifier
                             .fillMaxWidth()
@@ -669,6 +701,116 @@ fun UpdateScreen(
         )
     }
 
+    if (showMeteredDownloadDialog) {
+        AlertDialog(
+            onDismissRequest = { showMeteredDownloadDialog = false },
+            icon = {
+                Icon(
+                    painter = painterResource(R.drawable.download),
+                    contentDescription = null,
+                    modifier = Modifier.size(24.dp),
+                )
+            },
+            title = {
+                Text(
+                    text = stringResource(R.string.update_metered_download_title),
+                    style = MaterialTheme.typography.headlineSmall,
+                )
+            },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        text = stringResource(R.string.update_metered_download_text),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    latestDownloadSize?.let { size ->
+                        Text(
+                            text =
+                                stringResource(
+                                    R.string.update_download_size,
+                                    Formatter.formatShortFileSize(context, size),
+                                ),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showMeteredDownloadDialog = false
+                        downloadUpdate()
+                    },
+                ) {
+                    Text(stringResource(R.string.update_download_anyway))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showMeteredDownloadDialog = false }) {
+                    Text(stringResource(android.R.string.cancel))
+                }
+            },
+        )
+    }
+
+    if (showInstallPermissionDialog) {
+        AlertDialog(
+            onDismissRequest = {
+                showInstallPermissionDialog = false
+                pendingInstallAfterPermission = false
+            },
+            icon = {
+                Icon(
+                    painter = painterResource(R.drawable.download),
+                    contentDescription = null,
+                    modifier = Modifier.size(24.dp),
+                )
+            },
+            title = {
+                Text(
+                    text = stringResource(R.string.install_updates_permission),
+                    style = MaterialTheme.typography.headlineSmall,
+                )
+            },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        text = stringResource(R.string.install_updates_permission_desc),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Text(
+                        text = stringResource(R.string.install_updates_permission_required),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showInstallPermissionDialog = false
+                        openInstallPermissionSettings()
+                    },
+                ) {
+                    Text(stringResource(R.string.allow))
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = {
+                        showInstallPermissionDialog = false
+                        pendingInstallAfterPermission = false
+                    },
+                ) {
+                    Text(stringResource(android.R.string.cancel))
+                }
+            },
+        )
+    }
+
     if (showUpdateErrorDialog) {
         AlertDialog(
             onDismissRequest = { showUpdateErrorDialog = false },
@@ -707,16 +849,20 @@ private fun UpdateDashboard(
     currentVersion: String,
     latestVersion: String?,
     isUpdateAvailable: Boolean,
+    isLatestVersionSkipped: Boolean,
+    releasePublishedAt: String?,
+    downloadSize: Long?,
     autoCheckUpdates: Boolean,
     updateCheckFrequency: UpdateCheckFrequency,
-    canInstallPackages: Boolean,
+    updateWifiOnly: Boolean,
     useWideLayout: Boolean,
     modifier: Modifier = Modifier,
     onPrimaryAction: () -> Unit,
     onOpenChangelog: () -> Unit,
+    onSkipVersionChange: (Boolean) -> Unit,
     onAutoCheckUpdatesChange: (Boolean) -> Unit,
     onUpdateCheckFrequencyChange: (UpdateCheckFrequency) -> Unit,
-    onInstallPermissionClick: () -> Unit,
+    onUpdateWifiOnlyChange: (Boolean) -> Unit,
 ) {
     if (useWideLayout) {
         Row(
@@ -728,17 +874,21 @@ private fun UpdateDashboard(
                 currentVersion = currentVersion,
                 latestVersion = latestVersion,
                 isUpdateAvailable = isUpdateAvailable,
+                isLatestVersionSkipped = isLatestVersionSkipped,
+                releasePublishedAt = releasePublishedAt,
+                downloadSize = downloadSize,
                 onPrimaryAction = onPrimaryAction,
                 onOpenChangelog = onOpenChangelog,
+                onSkipVersionChange = onSkipVersionChange,
                 modifier = Modifier.weight(1f),
             )
             UpdatePreferencesPanel(
                 autoCheckUpdates = autoCheckUpdates,
                 updateCheckFrequency = updateCheckFrequency,
-                canInstallPackages = canInstallPackages,
+                updateWifiOnly = updateWifiOnly,
                 onAutoCheckUpdatesChange = onAutoCheckUpdatesChange,
                 onUpdateCheckFrequencyChange = onUpdateCheckFrequencyChange,
-                onInstallPermissionClick = onInstallPermissionClick,
+                onUpdateWifiOnlyChange = onUpdateWifiOnlyChange,
                 modifier = Modifier.weight(1f),
             )
         }
@@ -751,16 +901,20 @@ private fun UpdateDashboard(
                 currentVersion = currentVersion,
                 latestVersion = latestVersion,
                 isUpdateAvailable = isUpdateAvailable,
+                isLatestVersionSkipped = isLatestVersionSkipped,
+                releasePublishedAt = releasePublishedAt,
+                downloadSize = downloadSize,
                 onPrimaryAction = onPrimaryAction,
                 onOpenChangelog = onOpenChangelog,
+                onSkipVersionChange = onSkipVersionChange,
             )
             UpdatePreferencesPanel(
                 autoCheckUpdates = autoCheckUpdates,
                 updateCheckFrequency = updateCheckFrequency,
-                canInstallPackages = canInstallPackages,
+                updateWifiOnly = updateWifiOnly,
                 onAutoCheckUpdatesChange = onAutoCheckUpdatesChange,
                 onUpdateCheckFrequencyChange = onUpdateCheckFrequencyChange,
-                onInstallPermissionClick = onInstallPermissionClick,
+                onUpdateWifiOnlyChange = onUpdateWifiOnlyChange,
             )
         }
     }
@@ -771,16 +925,25 @@ private fun UpdateStatusPanel(
     currentVersion: String,
     latestVersion: String?,
     isUpdateAvailable: Boolean,
+    isLatestVersionSkipped: Boolean,
+    releasePublishedAt: String?,
+    downloadSize: Long?,
     modifier: Modifier = Modifier,
     onPrimaryAction: () -> Unit,
     onOpenChangelog: () -> Unit,
+    onSkipVersionChange: (Boolean) -> Unit,
 ) {
+    val context = LocalContext.current
     val supportingText =
         when {
             latestVersion == null -> stringResource(R.string.updates_status_checking)
+            isLatestVersionSkipped -> stringResource(R.string.update_version_skipped, latestVersion)
             isUpdateAvailable -> stringResource(R.string.latest_version_format, latestVersion)
             else -> stringResource(R.string.updates_status_current)
         }
+    val formattedReleaseDate = remember(releasePublishedAt) { releasePublishedAt?.let(::formatReleaseDate) }
+    val formattedDownloadSize =
+        remember(downloadSize) { downloadSize?.let { Formatter.formatShortFileSize(context, it) } }
     val statusContainerColor =
         if (isUpdateAvailable) {
             MaterialTheme.colorScheme.primaryContainer
@@ -867,6 +1030,28 @@ private fun UpdateStatusPanel(
                 }
             }
 
+            // Details of the latest release: shown while an update is available.
+            if (isUpdateAvailable && (formattedReleaseDate != null || formattedDownloadSize != null)) {
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    formattedReleaseDate?.let { date ->
+                        ReleaseDetailChip(
+                            iconRes = R.drawable.calendar_today,
+                            text = stringResource(R.string.update_release_date, date),
+                        )
+                    }
+                    formattedDownloadSize?.let { size ->
+                        ReleaseDetailChip(
+                            iconRes = R.drawable.storage,
+                            text = stringResource(R.string.update_download_size, size),
+                        )
+                    }
+                }
+            }
+
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -909,20 +1094,79 @@ private fun UpdateStatusPanel(
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(text = stringResource(R.string.view_changelog))
                 }
+
+                if (isUpdateAvailable) {
+                    TextButton(
+                        onClick = { onSkipVersionChange(!isLatestVersionSkipped) },
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 48.dp),
+                        shapes = ButtonDefaults.shapes(),
+                    ) {
+                        Icon(
+                            painter = painterResource(if (isLatestVersionSkipped) R.drawable.replay else R.drawable.skip_next),
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp),
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text =
+                                stringResource(
+                                    if (isLatestVersionSkipped) R.string.undo else R.string.update_skip_version,
+                                ),
+                        )
+                    }
+                }
             }
         }
     }
 }
 
 @Composable
+private fun ReleaseDetailChip(
+    @DrawableRes iconRes: Int,
+    text: String,
+) {
+    Surface(
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.surfaceContainerHighest,
+        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                painter = painterResource(iconRes),
+                contentDescription = null,
+                modifier = Modifier.size(16.dp),
+            )
+            Text(
+                text = text,
+                style = MaterialTheme.typography.labelLarge,
+            )
+        }
+    }
+}
+
+// Formats the date part of a GitHub ISO-8601 timestamp ("2026-10-21T16:15:55Z") in the user's locale.
+private fun formatReleaseDate(publishedAt: String): String =
+    runCatching {
+        val parsed = SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(publishedAt.take(10))
+        parsed?.let { DateFormat.getDateInstance(DateFormat.MEDIUM, Locale.getDefault()).format(it) }
+    }.getOrNull() ?: publishedAt.take(10)
+
+@Composable
 private fun UpdatePreferencesPanel(
     autoCheckUpdates: Boolean,
     updateCheckFrequency: UpdateCheckFrequency,
-    canInstallPackages: Boolean,
+    updateWifiOnly: Boolean,
     modifier: Modifier = Modifier,
     onAutoCheckUpdatesChange: (Boolean) -> Unit,
     onUpdateCheckFrequencyChange: (UpdateCheckFrequency) -> Unit,
-    onInstallPermissionClick: () -> Unit,
+    onUpdateWifiOnlyChange: (Boolean) -> Unit,
 ) {
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -991,69 +1235,85 @@ private fun UpdatePreferencesPanel(
                         )
                     }
 
-                    val frequencies = UpdateCheckFrequency.entries
-                    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                        frequencies.forEachIndexed { index, frequency ->
-                            SegmentedButton(
-                                selected = updateCheckFrequency == frequency,
+                    FlowRow(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        UpdateCheckFrequency.entries.forEach { frequency ->
+                            val selected = updateCheckFrequency == frequency
+                            FilterChip(
+                                selected = selected,
                                 onClick = { onUpdateCheckFrequencyChange(frequency) },
-                                shape = SegmentedButtonDefaults.itemShape(index = index, count = frequencies.size),
-                                icon = {},
-                            ) {
-                                Text(
-                                    text = stringResource(frequency.labelRes),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            }
+                                label = {
+                                    Text(
+                                        text = stringResource(frequency.labelRes),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                },
+                                leadingIcon =
+                                    if (selected) {
+                                        {
+                                            Icon(
+                                                painter = painterResource(R.drawable.check),
+                                                contentDescription = null,
+                                                modifier = Modifier.size(FilterChipDefaults.IconSize),
+                                            )
+                                        }
+                                    } else {
+                                        null
+                                    },
+                            )
                         }
                     }
                 }
             }
         }
 
-        // "Install unknown apps" special access exists from Android 8.0; older versions always allow it.
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            SegmentedListItem(
-                onClick = onInstallPermissionClick,
-                shapes =
-                    ListItemDefaults.shapes(
-                        shape = MaterialTheme.shapes.extraLarge,
-                    ),
-                modifier = Modifier.fillMaxWidth(),
-                colors =
-                    ListItemDefaults.segmentedColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                    ),
-                leadingContent = {
-                    FeatureIcon(
-                        iconRes = R.drawable.download,
-                        containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                    )
-                },
-                trailingContent = {
-                    Switch(
-                        checked = canInstallPackages,
-                        onCheckedChange = null,
-                    )
-                },
-                supportingContent = {
-                    Text(text = stringResource(R.string.install_updates_permission_desc))
-                },
-                content = {
-                    Text(text = stringResource(R.string.install_updates_permission))
-                },
-            )
-        }
+        SegmentedListItem(
+            onClick = { onUpdateWifiOnlyChange(!updateWifiOnly) },
+            shapes =
+                ListItemDefaults.shapes(
+                    shape = MaterialTheme.shapes.extraLarge,
+                ),
+            modifier = Modifier.fillMaxWidth(),
+            colors =
+                ListItemDefaults.segmentedColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                ),
+            leadingContent = {
+                FeatureIcon(
+                    iconRes = R.drawable.wifi,
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                )
+            },
+            trailingContent = {
+                Switch(
+                    checked = updateWifiOnly,
+                    onCheckedChange = null,
+                )
+            },
+            supportingContent = {
+                Text(text = stringResource(R.string.update_wifi_only_desc))
+            },
+            content = {
+                Text(text = stringResource(R.string.update_wifi_only))
+            },
+        )
     }
 }
 
 private val UpdateCheckFrequency.labelRes: Int
     get() =
         when (this) {
+            UpdateCheckFrequency.EVERY_6_HOURS -> R.string.update_frequency_every_6_hours
+            UpdateCheckFrequency.EVERY_12_HOURS -> R.string.update_frequency_every_12_hours
             UpdateCheckFrequency.DAILY -> R.string.update_frequency_daily
+            UpdateCheckFrequency.EVERY_3_DAYS -> R.string.update_frequency_every_3_days
             UpdateCheckFrequency.WEEKLY -> R.string.update_frequency_weekly
+            UpdateCheckFrequency.EVERY_2_WEEKS -> R.string.update_frequency_every_2_weeks
             UpdateCheckFrequency.MONTHLY -> R.string.update_frequency_monthly
         }
 

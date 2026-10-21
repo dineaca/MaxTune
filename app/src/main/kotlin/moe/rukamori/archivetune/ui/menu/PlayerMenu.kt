@@ -50,6 +50,7 @@ import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.SliderState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -1050,8 +1051,11 @@ private fun VolumeSliderL(
         if (!isDragging) sliderValue = safeValue
     }
 
+    val sliderState = remember { SliderState(value = sliderValue, trackRange = 0f..1f) }
+    sliderState.value = sliderValue
+
     Slider(
-        value = sliderValue,
+        state = sliderState,
         onValueChange = { updated ->
             isDragging = true
             val coerced = updated.coerceIn(0f, 1f)
@@ -1059,7 +1063,6 @@ private fun VolumeSliderL(
             onValueChange(coerced)
         },
         onValueChangeFinished = { isDragging = false },
-        valueRange = 0f..1f,
         modifier = modifier.height(36.dp),
         thumb = {
             Box(

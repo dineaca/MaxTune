@@ -826,10 +826,6 @@
     <string name="check_for_update">Verificar atualização</string>
     <string name="error_loading_changelog">Erro ao carregar registro de alterações</string>
     <string name="no_releases">Nenhuma versão encontrada</string>
-    <string name="update_notification_channel_name">Atualizações do app</string>
-    <string name="update_notification_channel_desc">Notificações de novas atualizações do app</string>
-    <string name="update_notification_title">Atualização disponível</string>
-    <string name="update_notification_text">MaxTune %s já está disponível</string>
     <string name="download">Baixar</string>
     <string name="download_complete">Download concluído</string>
     <string name="permissions_title">Permita que o MaxTune funcione melhor</string>
@@ -1046,7 +1042,7 @@
     <string name="copy_log_entry">Copiar registro do log</string>
     <string name="export_logs_failed">Não foi possível exportar os registros</string>
     <string name="export">Exportar</string>
-    <string name="auto_check_updates_desc">Mostrar uma notificação quando uma nova versão estável estiver disponível no GitHub</string>
+    <string name="auto_check_updates_desc">Procurar novas versões estáveis no GitHub e mostrá-las nas Configurações</string>
     <string name="onboarding_permission_device_audio_capture_title">Reconhecimento de áudio no próprio dispositivo</string>
     <string name="onboarding_permission_device_audio_capture_desc">Reconheça músicas que estão tocando em outros aplicativos sem usar o microfone. O Android solicita autorização para capturar a tela e o áudio a cada vez, enquanto o MaxTune processa apenas o áudio.</string>
     <string name="remove_playlist_cover">Remover capa personalizada</string>
@@ -1175,4 +1171,17 @@
     <string name="install_updates_permission">Permitir instalação de atualizações</string>
     <string name="install_updates_permission_desc">Permite que o MaxTune instale diretamente as atualizações baixadas, sem navegador</string>
     <string name="install_updates_permission_required">Permita que o MaxTune instale atualizações e depois volte aqui para continuar</string>
+    <string name="update_frequency_every_6_hours">A cada 6 horas</string>
+    <string name="update_frequency_every_12_hours">A cada 12 horas</string>
+    <string name="update_frequency_every_3_days">A cada 3 dias</string>
+    <string name="update_frequency_every_2_weeks">A cada 2 semanas</string>
+    <string name="update_skip_version">Pular esta versão</string>
+    <string name="update_version_skipped">A versão %1$s foi pulada</string>
+    <string name="update_release_date">Lançada em %1$s</string>
+    <string name="update_download_size">Tamanho: %1$s</string>
+    <string name="update_wifi_only">Somente Wi-Fi</string>
+    <string name="update_wifi_only_desc">Fazer verificações automáticas e baixar atualizações somente por Wi-Fi ou outras redes ilimitadas</string>
+    <string name="update_metered_download_title">Baixar usando uma conexão limitada?</string>
+    <string name="update_metered_download_text">As atualizações estão configuradas para serem baixadas somente por Wi-Fi, mas a conexão atual é limitada.</string>
+    <string name="update_download_anyway">Baixar mesmo assim</string>
 </resources>

@@ -465,7 +465,6 @@ fun NavGraphBuilder.navigationBuilder(
     composable("settings/account") {
         AccountSettings(
             navController = navController,
-            latestVersionName = latestVersionName(),
             viewModel = homeViewModel,
         )
     }
@@ -610,21 +609,10 @@ fun NavGraphBuilder.navigationBuilder(
         ErrorLogSettings(navController)
     }
     if (BuildConfig.UPDATER_AVAILABLE) {
-        // "settings/update" still matches; autoInstall=true comes from the update notification's "Update now" action.
-        composable(
-            route = "settings/update?autoInstall={autoInstall}",
-            arguments =
-                listOf(
-                    navArgument("autoInstall") {
-                        type = NavType.BoolType
-                        defaultValue = false
-                    },
-                ),
-        ) { backStackEntry ->
+        composable("settings/update") {
             UpdateScreen(
                 navController,
                 onUpToDate = onClearUpdateBadge,
-                autoInstall = backStackEntry.arguments?.getBoolean("autoInstall") ?: false,
             )
         }
     }

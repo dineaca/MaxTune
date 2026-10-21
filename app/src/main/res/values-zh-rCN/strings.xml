@@ -83,9 +83,6 @@
     <string name="sort_by_name">名字</string>
     <string name="sort_by_artist">艺术家</string>
     <string name="allow">允许</string>
-    <string name="update_notification_channel_name">应用更新</string>
-    <string name="update_notification_channel_desc">新应用更新通知</string>
-    <string name="update_notification_title">更新可用</string>
     <string name="download">下载</string>
     <string name="permissions_title">让MaxTune发挥最佳作用</string>
     <string name="permissions_subtitle">我们使用一些权限来可靠地播放和管理您的音乐，你可以随时在系统设置中更改这些</string>
@@ -274,7 +271,6 @@
     <string name="current_version">当前版本</string>
     <string name="latest_version_format">最新消息：%s</string>
     <string name="auto_check_updates">自动检查更新</string>
-    <string name="update_notification_text">MaxTune%s现已发布</string>
     <string name="permission_status_allowed">允许</string>
     <string name="next">下一个</string>
     <string name="delete_playlist_confirm">你真的想删除播放列表”%s\"吗?</string>
@@ -998,7 +994,7 @@
     <string name="export">导出</string>
     <string name="updates_status_checking">正在检查最新版本</string>
     <string name="updates_status_current">当前已是最新版本</string>
-    <string name="auto_check_updates_desc">GitHub 上有新的稳定版发布时显示通知</string>
+    <string name="auto_check_updates_desc">在 GitHub 上检查新的稳定版并在设置中显示</string>
     <string name="check_for_update">检查更新</string>
     <string name="download_complete">下载完成</string>
     <string name="downloads">已下载</string>
@@ -1146,4 +1142,17 @@
     <string name="install_updates_permission">允许安装更新</string>
     <string name="install_updates_permission_desc">允许 MaxTune 直接安装已下载的更新，无需通过浏览器</string>
     <string name="install_updates_permission_required">请允许 MaxTune 安装更新，然后返回此处继续</string>
+    <string name="update_frequency_every_6_hours">每 6 小时</string>
+    <string name="update_frequency_every_12_hours">每 12 小时</string>
+    <string name="update_frequency_every_3_days">每 3 天</string>
+    <string name="update_frequency_every_2_weeks">每 2 周</string>
+    <string name="update_skip_version">跳过此版本</string>
+    <string name="update_version_skipped">已跳过版本 %1$s</string>
+    <string name="update_release_date">发布于 %1$s</string>
+    <string name="update_download_size">大小：%1$s</string>
+    <string name="update_wifi_only">仅限 Wi-Fi</string>
+    <string name="update_wifi_only_desc">仅在 Wi-Fi 或其他不按流量计费的网络下自动检查和下载更新</string>
+    <string name="update_metered_download_title">要使用按流量计费的网络下载吗？</string>
+    <string name="update_metered_download_text">更新已设置为仅通过 Wi-Fi 下载，但当前网络按流量计费。</string>
+    <string name="update_download_anyway">仍然下载</string>
 </resources>

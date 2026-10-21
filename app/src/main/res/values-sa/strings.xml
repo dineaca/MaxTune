@@ -127,7 +127,7 @@
     <string name="audio_detail_container">कन्टेनर्</string>
     <string name="audio_detail_loudness">ध्वनितीव्रता</string>
     <string name="auto_check_updates">अद्यतनानां स्वचालितं परीक्षणम्</string>
-    <string name="auto_check_updates_desc">GitHub मध्ये नूतनं स्थिरसंस्करणं उपलब्धं चेत् सूचनां दर्शयतु</string>
+    <string name="auto_check_updates_desc">GitHub मध्ये नूतनानि स्थिरसंस्करणानि परीक्ष्य तानि विन्यासेषु दर्शयतु</string>
     <string name="auto_check_updates_frequency">परीक्षणस्य आवृत्तिः</string>
     <string name="update_frequency_daily">प्रतिदिनम्</string>
     <string name="update_frequency_weekly">प्रतिसप्ताहम्</string>
@@ -136,4 +136,17 @@
     <string name="install_updates_permission">अद्यतनानां संस्थापनम् अनुमन्यताम्</string>
     <string name="install_updates_permission_desc">MaxTune डाउनलोड् कृतानि अद्यतनानि ब्राउज़र् विना साक्षात् संस्थापयितुं शक्नोति</string>
     <string name="install_updates_permission_required">MaxTune अद्यतनानि संस्थापयितुम् अनुमन्यताम्, ततः अत्र प्रत्यागत्य अग्रे गच्छतु</string>
+    <string name="update_frequency_every_6_hours">प्रति ६ घण्टाः</string>
+    <string name="update_frequency_every_12_hours">प्रति १२ घण्टाः</string>
+    <string name="update_frequency_every_3_days">प्रति ३ दिनानि</string>
+    <string name="update_frequency_every_2_weeks">प्रति २ सप्ताहौ</string>
+    <string name="update_skip_version">इदं संस्करणं त्यजतु</string>
+    <string name="update_version_skipped">संस्करणम् %1$s त्यक्तम्</string>
+    <string name="update_release_date">प्रकाशितम् %1$s</string>
+    <string name="update_download_size">आकारः: %1$s</string>
+    <string name="update_wifi_only">केवलं Wi-Fi</string>
+    <string name="update_wifi_only_desc">स्वचालितपरीक्षणानि अद्यतन-अवतरणानि च केवलं Wi-Fi अथवा अन्येषु असीमितजालेषु करोतु</string>
+    <string name="update_metered_download_title">सीमितसंयोजनेन अवतारयतु वा?</string>
+    <string name="update_metered_download_text">अद्यतनानि केवलं Wi-Fi द्वारा अवतारयितुं निर्धारितानि, किन्तु वर्तमानसंयोजनं सीमितम् अस्ति।</string>
+    <string name="update_download_anyway">तथापि अवतारयतु</string>
 </resources>

@@ -1650,9 +1650,9 @@ val settingsSearchIndex: List<SettingsSearchEntry> =
             route = "settings/update",
         ),
         SettingsSearchEntry(
-            key = "settings/update/install_updates_permission",
-            titleRes = R.string.install_updates_permission,
-            summaryRes = R.string.install_updates_permission_desc,
+            key = "settings/update/wifi_only",
+            titleRes = R.string.update_wifi_only,
+            summaryRes = R.string.update_wifi_only_desc,
             screenTitleRes = R.string.updates,
             route = "settings/update",
         ),

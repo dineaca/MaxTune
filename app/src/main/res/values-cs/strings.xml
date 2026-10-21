@@ -213,7 +213,7 @@
     <string name="audio_detail_container">Kontejner</string>
     <string name="audio_detail_loudness">Hlasitost</string>
     <string name="auto_check_updates">Automaticky kontrolovat aktualizace</string>
-    <string name="auto_check_updates_desc">Zobrazit oznámení, když je na GitHubu dostupné nové stabilní vydání</string>
+    <string name="auto_check_updates_desc">Kontrolovat nová stabilní vydání na GitHubu a zobrazit je v Nastavení</string>
     <string name="auto_check_updates_frequency">Četnost kontroly</string>
     <string name="update_frequency_daily">Denně</string>
     <string name="update_frequency_weekly">Týdně</string>
@@ -222,4 +222,17 @@
     <string name="install_updates_permission">Povolit instalaci aktualizací</string>
     <string name="install_updates_permission_desc">Umožní aplikaci MaxTune instalovat stažené aktualizace přímo, bez prohlížeče</string>
     <string name="install_updates_permission_required">Povolte aplikaci MaxTune instalovat aktualizace a poté se sem vraťte a pokračujte</string>
+    <string name="update_frequency_every_6_hours">Každých 6 hodin</string>
+    <string name="update_frequency_every_12_hours">Každých 12 hodin</string>
+    <string name="update_frequency_every_3_days">Každé 3 dny</string>
+    <string name="update_frequency_every_2_weeks">Každé 2 týdny</string>
+    <string name="update_skip_version">Přeskočit tuto verzi</string>
+    <string name="update_version_skipped">Verze %1$s je přeskočena</string>
+    <string name="update_release_date">Vydáno %1$s</string>
+    <string name="update_download_size">Velikost: %1$s</string>
+    <string name="update_wifi_only">Pouze Wi-Fi</string>
+    <string name="update_wifi_only_desc">Automatické kontroly a stahování aktualizací pouze přes Wi-Fi nebo jiné neměřené sítě</string>
+    <string name="update_metered_download_title">Stáhnout přes měřené připojení?</string>
+    <string name="update_metered_download_text">Aktualizace se mají stahovat pouze přes Wi-Fi, ale aktuální připojení je měřené.</string>
+    <string name="update_download_anyway">Přesto stáhnout</string>
 </resources>

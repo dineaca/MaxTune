@@ -829,10 +829,6 @@
     <string name="check_for_update">בדוק אם יש עדכון</string>
     <string name="error_loading_changelog">שגיאה בטעינת יומן השינויים</string>
     <string name="no_releases">לא נמצאו הפצות</string>
-    <string name="update_notification_channel_name">עדכוני אפליקציה</string>
-    <string name="update_notification_channel_desc">התראות על עדכוני אפליקציה חדשים</string>
-    <string name="update_notification_title">עדכון זמין</string>
-    <string name="update_notification_text">MaxTune %s זמין כעת</string>
     <string name="download">הורדה</string>
     <string name="permissions_title">אפשר ל-MaxTune לפעול בצורה הטובה ביותר</string>
     <string name="permissions_subtitle">אנו משתמשים במספר הרשאות כדי להשמיע ולנהל את המוזיקה שלך בצורה אמינה. ניתן לשנות אותן בכל עת בהגדרות המערכת.</string>
@@ -1034,7 +1030,7 @@
     <string name="audio_detail_file_size">גודל קובץ</string>
     <string name="audio_detail_container">מכל</string>
     <string name="audio_detail_loudness">עוצמת שמע</string>
-    <string name="auto_check_updates_desc">הצגת התראה כשגרסה יציבה חדשה זמינה ב-GitHub</string>
+    <string name="auto_check_updates_desc">בדיקת גרסאות יציבות חדשות ב-GitHub והצגתן בהגדרות</string>
     <string name="auto_check_updates_frequency">תדירות בדיקה</string>
     <string name="update_frequency_daily">יומי</string>
     <string name="update_frequency_weekly">שבועי</string>
@@ -1043,4 +1039,17 @@
     <string name="install_updates_permission">אפשר התקנת עדכונים</string>
     <string name="install_updates_permission_desc">מאפשר ל-MaxTune להתקין עדכונים שהורדו ישירות, ללא דפדפן</string>
     <string name="install_updates_permission_required">אפשר ל-MaxTune להתקין עדכונים, ולאחר מכן חזור לכאן כדי להמשיך</string>
+    <string name="update_frequency_every_6_hours">כל 6 שעות</string>
+    <string name="update_frequency_every_12_hours">כל 12 שעות</string>
+    <string name="update_frequency_every_3_days">כל 3 ימים</string>
+    <string name="update_frequency_every_2_weeks">כל שבועיים</string>
+    <string name="update_skip_version">דילוג על גרסה זו</string>
+    <string name="update_version_skipped">גרסה %1$s מדולגת</string>
+    <string name="update_release_date">פורסמה ב-%1$s</string>
+    <string name="update_download_size">גודל: %1$s</string>
+    <string name="update_wifi_only">Wi-Fi בלבד</string>
+    <string name="update_wifi_only_desc">ביצוע בדיקות אוטומטיות והורדת עדכונים רק ב-Wi-Fi או ברשתות אחרות ללא הגבלת נתונים</string>
+    <string name="update_metered_download_title">להוריד בחיבור עם הגבלת נתונים?</string>
+    <string name="update_metered_download_text">העדכונים מוגדרים להורדה רק ב-Wi-Fi, אך החיבור הנוכחי מוגבל בנתונים.</string>
+    <string name="update_download_anyway">להוריד בכל זאת</string>
 </resources>

@@ -123,7 +123,7 @@
     <string name="audio_detail_container">कंटेनर</string>
     <string name="audio_detail_loudness">ध्वनिक तीव्रता</string>
     <string name="auto_check_updates">अपडेट अपने-आप जाँचू</string>
-    <string name="auto_check_updates_desc">GitHub पर नव स्थिर रिलीज उपलब्ध भेला पर सूचना देखाउ</string>
+    <string name="auto_check_updates_desc">GitHub पर नव स्थिर रिलीज जाँचू आ ओकरा सेटिंग्स मे देखाउ</string>
     <string name="auto_check_updates_frequency">जाँचक आवृत्ति</string>
     <string name="update_frequency_daily">दैनिक</string>
     <string name="update_frequency_weekly">साप्ताहिक</string>
@@ -132,4 +132,17 @@
     <string name="install_updates_permission">अपडेट इंस्टॉल करबाक अनुमति दिअ</string>
     <string name="install_updates_permission_desc">MaxTune केँ डाउनलोड कएल अपडेट बिना ब्राउजरक सीधे इंस्टॉल करऽ दैत अछि</string>
     <string name="install_updates_permission_required">MaxTune केँ अपडेट इंस्टॉल करबाक अनुमति दिअ, फेर आगू बढ़बाक लेल एतए घुरि आउ</string>
+    <string name="update_frequency_every_6_hours">हर 6 घंटा पर</string>
+    <string name="update_frequency_every_12_hours">हर 12 घंटा पर</string>
+    <string name="update_frequency_every_3_days">हर 3 दिन पर</string>
+    <string name="update_frequency_every_2_weeks">हर 2 सप्ताह पर</string>
+    <string name="update_skip_version">ई संस्करण छोड़ू</string>
+    <string name="update_version_skipped">संस्करण %1$s छोड़ल गेल अछि</string>
+    <string name="update_release_date">%1$s केँ जारी</string>
+    <string name="update_download_size">आकार: %1$s</string>
+    <string name="update_wifi_only">केवल Wi-Fi</string>
+    <string name="update_wifi_only_desc">स्वचालित जाँच आ अपडेट डाउनलोड केवल Wi-Fi वा आन असीमित नेटवर्क पर करू</string>
+    <string name="update_metered_download_title">सीमित कनेक्शन पर डाउनलोड करी?</string>
+    <string name="update_metered_download_text">अपडेट केवल Wi-Fi पर डाउनलोड करबाक लेल सेट अछि, मुदा वर्तमान कनेक्शन सीमित अछि।</string>
+    <string name="update_download_anyway">तैयो डाउनलोड करू</string>
 </resources>

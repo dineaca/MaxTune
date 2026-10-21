@@ -128,7 +128,7 @@
     <string name="audio_detail_container">Konteyner</string>
     <string name="audio_detail_loudness">Bilindahiya dengê</string>
     <string name="auto_check_updates">Nûkirinan bi xweber kontrol bike</string>
-    <string name="auto_check_updates_desc">Dema ku weşana stabîl a nû li ser GitHub peyda bibe, agahdariyekê nîşan bide</string>
+    <string name="auto_check_updates_desc">Li ser GitHub li weşanên stabîl ên nû bigere û wan di Mîhengan de nîşan bide</string>
     <string name="auto_check_updates_frequency">Navbera kontrolê</string>
     <string name="update_frequency_daily">Rojane</string>
     <string name="update_frequency_weekly">Hefteyî</string>
@@ -137,4 +137,17 @@
     <string name="install_updates_permission">Destûrê bide sazkirina nûkirinan</string>
     <string name="install_updates_permission_desc">Dihêle MaxTune nûkirinên daxistî rasterast, bêyî geroker, saz bike</string>
     <string name="install_updates_permission_required">Destûrê bide MaxTune ku nûkirinan saz bike, paşê vegere vir da ku berdewam bikî</string>
+    <string name="update_frequency_every_6_hours">Her 6 saetan carekê</string>
+    <string name="update_frequency_every_12_hours">Her 12 saetan carekê</string>
+    <string name="update_frequency_every_3_days">Her 3 rojan carekê</string>
+    <string name="update_frequency_every_2_weeks">Her 2 hefteyan carekê</string>
+    <string name="update_skip_version">Vê guhertoyê derbas bike</string>
+    <string name="update_version_skipped">Guhertoya %1$s hat derbaskirin</string>
+    <string name="update_release_date">Hat weşandin: %1$s</string>
+    <string name="update_download_size">Mezinahî: %1$s</string>
+    <string name="update_wifi_only">Tenê Wi-Fi</string>
+    <string name="update_wifi_only_desc">Kontrolên otomatîk û daxistina nûkirinan tenê li ser Wi-Fi an torên din ên bêsînor bike</string>
+    <string name="update_metered_download_title">Bi girêdana sînorkirî dakêşî?</string>
+    <string name="update_metered_download_text">Nûkirin tenê li ser Wi-Fi têne daxistin, lê girêdana niha sînorkirî ye.</string>
+    <string name="update_download_anyway">Dîsa jî dakêşe</string>
 </resources>

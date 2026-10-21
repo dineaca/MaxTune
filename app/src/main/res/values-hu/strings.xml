@@ -194,7 +194,7 @@
     <string name="audio_detail_container">Konténer</string>
     <string name="audio_detail_loudness">Hangosság</string>
     <string name="auto_check_updates">Frissítések automatikus keresése</string>
-    <string name="auto_check_updates_desc">Értesítés megjelenítése, ha új stabil kiadás érhető el a GitHubon</string>
+    <string name="auto_check_updates_desc">Új stabil kiadások keresése a GitHubon és megjelenítésük a Beállításokban</string>
     <string name="auto_check_updates_frequency">Ellenőrzés gyakorisága</string>
     <string name="update_frequency_daily">Naponta</string>
     <string name="update_frequency_weekly">Hetente</string>
@@ -203,4 +203,17 @@
     <string name="install_updates_permission">Frissítések telepítésének engedélyezése</string>
     <string name="install_updates_permission_desc">Lehetővé teszi, hogy a MaxTune közvetlenül, böngésző nélkül telepítse a letöltött frissítéseket</string>
     <string name="install_updates_permission_required">Engedélyezd a MaxTune-nak a frissítések telepítését, majd térj vissza ide a folytatáshoz</string>
+    <string name="update_frequency_every_6_hours">6 óránként</string>
+    <string name="update_frequency_every_12_hours">12 óránként</string>
+    <string name="update_frequency_every_3_days">3 naponta</string>
+    <string name="update_frequency_every_2_weeks">2 hetente</string>
+    <string name="update_skip_version">Verzió kihagyása</string>
+    <string name="update_version_skipped">A(z) %1$s verzió kihagyva</string>
+    <string name="update_release_date">Kiadva: %1$s</string>
+    <string name="update_download_size">Méret: %1$s</string>
+    <string name="update_wifi_only">Csak Wi-Fi</string>
+    <string name="update_wifi_only_desc">Automatikus ellenőrzés és frissítések letöltése csak Wi-Fi-n vagy más, nem forgalomkorlátos hálózaton</string>
+    <string name="update_metered_download_title">Letöltés forgalomkorlátos kapcsolaton?</string>
+    <string name="update_metered_download_text">A frissítések letöltése csak Wi-Fi-n engedélyezett, de a jelenlegi kapcsolat forgalomkorlátos.</string>
+    <string name="update_download_anyway">Letöltés mégis</string>
 </resources>

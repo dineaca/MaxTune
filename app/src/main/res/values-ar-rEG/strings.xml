@@ -847,10 +847,6 @@
     <string name="check_for_update">شوف في تحديثات ولا لأ</string>
     <string name="error_loading_changelog">خطأ في تحميل سجل التغييرات</string>
     <string name="no_releases">ملقناش أي إصدارات</string>
-    <string name="update_notification_channel_name">تحديثات التطبيق</string>
-    <string name="update_notification_channel_desc">إشعارات لما ينزل تحديث جديد للتطبيق</string>
-    <string name="update_notification_title">في تحديث جديد نزل</string>
-    <string name="update_notification_text">تحديث MaxTune %s بقى متاح دلوقتي</string>
     <string name="download">تنزيل</string>
     <string name="download_complete">اكتمل التنزيل</string>
     <string name="permissions_title">خلي MaxTune يشتغل بأفضل أداء</string>
@@ -1103,7 +1099,7 @@
     <string name="jump_to_latest_log">الانتقال لآخر سجل</string>
     <string name="copy_log_entry">نسخ السجل</string>
     <string name="export_logs_failed">معرفناش نصدر السجلات</string>
-    <string name="auto_check_updates_desc">هيظهرلك إشعار لما ينزل إصدار مستقر جديد على GitHub</string>
+    <string name="auto_check_updates_desc">يدوّر على GitHub على إصدارات مستقرة جديدة ويعرضها في الإعدادات</string>
     <string name="downloads">التنزيلات</string>
     <string name="download_in_progress">جاري التنزيل</string>
     <string name="no_downloads">مفيش مزيكا متنزلة لسه</string>
@@ -1172,4 +1168,17 @@
     <string name="install_updates_permission">السماح بتثبيت التحديثات</string>
     <string name="install_updates_permission_desc">بيخلي MaxTune يثبّت التحديثات اللي اتنزلت على طول، من غير متصفح</string>
     <string name="install_updates_permission_required">اسمح لـ MaxTune يثبّت التحديثات، وبعدين ارجع هنا عشان تكمل</string>
+    <string name="update_frequency_every_6_hours">كل 6 ساعات</string>
+    <string name="update_frequency_every_12_hours">كل 12 ساعة</string>
+    <string name="update_frequency_every_3_days">كل 3 أيام</string>
+    <string name="update_frequency_every_2_weeks">كل أسبوعين</string>
+    <string name="update_skip_version">اتخطى الإصدار ده</string>
+    <string name="update_version_skipped">الإصدار %1$s متخطّي</string>
+    <string name="update_release_date">نزل في %1$s</string>
+    <string name="update_download_size">الحجم: %1$s</string>
+    <string name="update_wifi_only">Wi-Fi بس</string>
+    <string name="update_wifi_only_desc">الفحص التلقائي وتنزيل التحديثات يكونوا على Wi-Fi أو الشبكات غير المحدودة بس</string>
+    <string name="update_metered_download_title">تنزّل على اتصال محدود؟</string>
+    <string name="update_metered_download_text">التحديثات متظبطة إنها تنزل على Wi-Fi بس، بس الاتصال الحالي محدود.</string>
+    <string name="update_download_anyway">نزّل برضه</string>
 </resources>

@@ -153,7 +153,7 @@
     <string name="audio_detail_container">Konteyner</string>
     <string name="audio_detail_loudness">Səs ucalığı</string>
     <string name="auto_check_updates">Yeniləmələri avtomatik yoxla</string>
-    <string name="auto_check_updates_desc">GitHub-da yeni stabil buraxılış olduqda bildiriş göstər</string>
+    <string name="auto_check_updates_desc">GitHub-da yeni stabil buraxılışları yoxla və onları Ayarlarda göstər</string>
     <string name="auto_check_updates_frequency">Yoxlama tezliyi</string>
     <string name="update_frequency_daily">Gündəlik</string>
     <string name="update_frequency_weekly">Həftəlik</string>
@@ -162,4 +162,17 @@
     <string name="install_updates_permission">Yeniləmələrin quraşdırılmasına icazə ver</string>
     <string name="install_updates_permission_desc">MaxTune-a endirilmiş yeniləmələri brauzersiz birbaşa quraşdırmağa icazə verir</string>
     <string name="install_updates_permission_required">MaxTune-a yeniləmələri quraşdırmağa icazə verin, sonra davam etmək üçün bura qayıdın</string>
+    <string name="update_frequency_every_6_hours">Hər 6 saatdan bir</string>
+    <string name="update_frequency_every_12_hours">Hər 12 saatdan bir</string>
+    <string name="update_frequency_every_3_days">Hər 3 gündən bir</string>
+    <string name="update_frequency_every_2_weeks">Hər 2 həftədən bir</string>
+    <string name="update_skip_version">Bu versiyanı keç</string>
+    <string name="update_version_skipped">%1$s versiyası keçildi</string>
+    <string name="update_release_date">Buraxılış: %1$s</string>
+    <string name="update_download_size">Ölçü: %1$s</string>
+    <string name="update_wifi_only">Yalnız Wi-Fi</string>
+    <string name="update_wifi_only_desc">Avtomatik yoxlamaları və yeniləmə endirmələrini yalnız Wi-Fi və ya limitsiz şəbəkələrdə et</string>
+    <string name="update_metered_download_title">Limitli bağlantı ilə endirilsin?</string>
+    <string name="update_metered_download_text">Yeniləmələr yalnız Wi-Fi ilə endirilmək üçün ayarlanıb, lakin hazırkı bağlantı limitlidir.</string>
+    <string name="update_download_anyway">Yenə də endir</string>
 </resources>

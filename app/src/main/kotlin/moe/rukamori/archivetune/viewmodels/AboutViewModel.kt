@@ -333,12 +333,8 @@ class AboutViewModel
                             labelResId = R.string.about_content_desc_github,
                             url = RepositoryUrl,
                         ),
-                        AboutActionUiModel.Dialog(
-                            id = "translation_contributors",
-                            iconResId = R.drawable.translate,
-                            labelResId = R.string.about_contributor_translation,
-                            dialog = AboutDialog.TRANSLATION_CONTRIBUTORS,
-                        ),
+                        // The "Contribute with translations" row (AboutDialog.TRANSLATION_CONTRIBUTORS) is
+                        // hidden until MaxTune has its own translation workflow; the dialog code is kept.
                         AboutActionUiModel.Link(
                             id = "telegram",
                             iconResId = R.drawable.telegram,

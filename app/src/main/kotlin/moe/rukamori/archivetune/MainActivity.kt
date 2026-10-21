@@ -222,6 +222,7 @@ import moe.rukamori.archivetune.constants.SearchSource
 import moe.rukamori.archivetune.constants.SearchSourceKey
 import moe.rukamori.archivetune.constants.StopMusicOnTaskClearKey
 import moe.rukamori.archivetune.constants.AvailableUpdateVersionKey
+import moe.rukamori.archivetune.constants.SkippedUpdateVersionKey
 import moe.rukamori.archivetune.constants.UseSystemFontKey
 import moe.rukamori.archivetune.db.MusicDatabase
 import moe.rukamori.archivetune.downloads.RestoredDownloadsRepository
@@ -595,9 +596,16 @@ class MainActivity : ComponentActivity() {
             }
 
             // Newer stable version found by the last manual or automatic update check; drives the settings badge.
+            // A version the user chose to skip is not announced.
             val availableUpdateVersion by rememberPreference(AvailableUpdateVersionKey, defaultValue = "")
-            LaunchedEffect(availableUpdateVersion) {
-                latestVersionName = availableUpdateVersion.ifBlank { BuildConfig.VERSION_NAME }
+            val skippedUpdateVersion by rememberPreference(SkippedUpdateVersionKey, defaultValue = "")
+            LaunchedEffect(availableUpdateVersion, skippedUpdateVersion) {
+                val isSkipped =
+                    availableUpdateVersion.isNotBlank() &&
+                        skippedUpdateVersion.isNotBlank() &&
+                        Updater.isSameVersion(availableUpdateVersion, skippedUpdateVersion)
+                latestVersionName =
+                    if (isSkipped) BuildConfig.VERSION_NAME else availableUpdateVersion.ifBlank { BuildConfig.VERSION_NAME }
             }
 
             LaunchedEffect(Unit) {
@@ -615,8 +623,8 @@ class MainActivity : ComponentActivity() {
                 playlistBackup.applyPendingRestore()
 
                 // Opt-in "Automatically check for updates" (off by default): checks the latest stable
-                // GitHub release when the chosen schedule is due and notifies about a newer version,
-                // or cancels the background check when the option is disabled.
+                // GitHub release when the chosen schedule is due and records a newer version for the
+                // in-app indicators, or cancels the background check when the option is disabled.
                 moe.rukamori.archivetune.utils.UpdateNotificationManager
                     .checkForUpdates(this@MainActivity)
             }

@@ -90,16 +90,17 @@ object AppUpdateInstaller {
             Uri.parse("package:${context.packageName}"),
         ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 
-    suspend fun downloadAndInstall(
+    /**
+     * Downloads and verifies the update APK. The install permission is not needed for this step;
+     * it is checked by [install], right before the APK is handed to the system installer.
+     */
+    suspend fun download(
         context: Context,
         url: String,
         onProgress: (Progress) -> Unit,
-    ): Result<Unit> {
+    ): Result<File> {
         if (!isSupported) {
             return Result.failure(IllegalStateException("In-app updates are not available for this build"))
-        }
-        if (!canInstallPackages(context)) {
-            return Result.failure(InstallPermissionRequiredException())
         }
 
         return try {
@@ -108,15 +109,33 @@ object AppUpdateInstaller {
                     downloadApk(context.applicationContext, url, onProgress)
                         .also { verifyApk(context.applicationContext, it) }
                 }
-            withContext(Dispatchers.Main) {
-                installApk(context, apkFile)
-            }
-            Result.success(Unit)
+            Result.success(apkFile)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Throwable) {
             Result.failure(e)
         }
+    }
+
+    /**
+     * Hands an APK produced by [download] to the system installer. Fails with
+     * [InstallPermissionRequiredException] while the user has not allowed this app to install packages.
+     */
+    fun install(
+        context: Context,
+        apkFile: File,
+    ): Result<Unit> {
+        if (!isSupported) {
+            return Result.failure(IllegalStateException("In-app updates are not available for this build"))
+        }
+        if (!apkFile.isFile) {
+            return Result.failure(IOException("The downloaded update is no longer available"))
+        }
+        if (!canInstallPackages(context)) {
+            return Result.failure(InstallPermissionRequiredException())
+        }
+
+        return runCatching { installApk(context, apkFile) }
     }
 
     private suspend fun downloadApk(

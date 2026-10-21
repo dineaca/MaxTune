@@ -945,16 +945,12 @@
     <string name="updates_status_checking">最新リリースの確認</string>
     <string name="updates_status_current">利用可能な最新リリースを使用しています</string>
     <string name="auto_check_updates">アップデートを自動的に確認する</string>
-    <string name="auto_check_updates_desc">GitHub で新しい安定版リリースが利用可能になったときに通知を表示する</string>
+    <string name="auto_check_updates_desc">GitHub で新しい安定版リリースを確認し、設定に表示する</string>
     <string name="changelog">変更履歴</string>
     <string name="view_changelog">変更ログの表示</string>
     <string name="check_for_update">アップデートの確認</string>
     <string name="error_loading_changelog">変更ログのロード中にエラーが発生しました</string>
     <string name="no_releases">リリースが見つかりませんでした</string>
-    <string name="update_notification_channel_name">アプリのアップデート</string>
-    <string name="update_notification_channel_desc">新しいアプリのアップデートの通知</string>
-    <string name="update_notification_title">利用可能なアップデート</string>
-    <string name="update_notification_text">MaxTune %s が利用可能になりました</string>
     <string name="download">ダウンロード</string>
     <string name="download_complete">ダウンロード完了</string>
     <string name="downloads">ダウンロード</string>
@@ -1158,4 +1154,17 @@
     <string name="install_updates_permission">アップデートのインストールを許可</string>
     <string name="install_updates_permission_desc">ブラウザを使わずに、ダウンロードしたアップデートを MaxTune が直接インストールできるようにします</string>
     <string name="install_updates_permission_required">MaxTune にアップデートのインストールを許可してから、ここに戻って続行してください</string>
+    <string name="update_frequency_every_6_hours">6時間ごと</string>
+    <string name="update_frequency_every_12_hours">12時間ごと</string>
+    <string name="update_frequency_every_3_days">3日ごと</string>
+    <string name="update_frequency_every_2_weeks">2週間ごと</string>
+    <string name="update_skip_version">このバージョンをスキップ</string>
+    <string name="update_version_skipped">バージョン %1$s はスキップされています</string>
+    <string name="update_release_date">リリース日: %1$s</string>
+    <string name="update_download_size">サイズ: %1$s</string>
+    <string name="update_wifi_only">Wi-Fi のみ</string>
+    <string name="update_wifi_only_desc">自動確認とアップデートのダウンロードを Wi-Fi などの従量制ではないネットワークでのみ行う</string>
+    <string name="update_metered_download_title">従量制の接続でダウンロードしますか？</string>
+    <string name="update_metered_download_text">アップデートは Wi-Fi でのみダウンロードするよう設定されていますが、現在の接続は従量制です。</string>
+    <string name="update_download_anyway">ダウンロードする</string>
 </resources>

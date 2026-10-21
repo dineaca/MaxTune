@@ -135,7 +135,7 @@
     <string name="audio_detail_container">الحاوية</string>
     <string name="audio_detail_loudness">علوّ الصوت</string>
     <string name="auto_check_updates">افحص التحديثات تلقائياً</string>
-    <string name="auto_check_updates_desc">اعرض إشعار لما يتوفر إصدار مستقر جديد على GitHub</string>
+    <string name="auto_check_updates_desc">افحص GitHub عن إصدارات مستقرة جديدة واعرضها بالإعدادات</string>
     <string name="auto_check_updates_frequency">تكرار الفحص</string>
     <string name="update_frequency_daily">يومياً</string>
     <string name="update_frequency_weekly">أسبوعياً</string>
@@ -144,4 +144,17 @@
     <string name="install_updates_permission">السماح بتثبيت التحديثات</string>
     <string name="install_updates_permission_desc">بتخلّي MaxTune يثبّت التحديثات المنزّلة مباشرة، بدون متصفح</string>
     <string name="install_updates_permission_required">اسمح لـ MaxTune يثبّت التحديثات، وبعدين ارجع لهون لتكمّل</string>
+    <string name="update_frequency_every_6_hours">كل 6 ساعات</string>
+    <string name="update_frequency_every_12_hours">كل 12 ساعة</string>
+    <string name="update_frequency_every_3_days">كل 3 أيام</string>
+    <string name="update_frequency_every_2_weeks">كل جمعتين</string>
+    <string name="update_skip_version">تخطّى هالإصدار</string>
+    <string name="update_version_skipped">تم تخطّي الإصدار %1$s</string>
+    <string name="update_release_date">صدر %1$s</string>
+    <string name="update_download_size">الحجم: %1$s</string>
+    <string name="update_wifi_only">Wi-Fi بس</string>
+    <string name="update_wifi_only_desc">اعمل الفحص التلقائي ونزّل التحديثات بس على Wi-Fi أو الشبكات غير المحدودة</string>
+    <string name="update_metered_download_title">تنزّل على اتصال محدود؟</string>
+    <string name="update_metered_download_text">التحديثات مضبوطة لتنزل بس على Wi-Fi، بس الاتصال الحالي محدود.</string>
+    <string name="update_download_anyway">نزّل على كل حال</string>
 </resources>

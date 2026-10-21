@@ -132,7 +132,7 @@
     <string name="audio_detail_container">கன்டெய்னர்</string>
     <string name="audio_detail_loudness">ஒலி அளவு</string>
     <string name="auto_check_updates">புதுப்பிப்புகளைத் தானாகச் சரிபார்</string>
-    <string name="auto_check_updates_desc">GitHub-இல் புதிய நிலையான வெளியீடு கிடைக்கும்போது அறிவிப்பைக் காட்டு</string>
+    <string name="auto_check_updates_desc">GitHub-இல் புதிய நிலையான வெளியீடுகளைச் சரிபார்த்து அமைப்புகளில் காட்டு</string>
     <string name="auto_check_updates_frequency">சரிபார்க்கும் இடைவெளி</string>
     <string name="update_frequency_daily">தினமும்</string>
     <string name="update_frequency_weekly">வாரந்தோறும்</string>
@@ -141,4 +141,17 @@
     <string name="install_updates_permission">புதுப்பிப்புகளை நிறுவ அனுமதி</string>
     <string name="install_updates_permission_desc">பதிவிறக்கிய புதுப்பிப்புகளை உலாவி இல்லாமல் MaxTune நேரடியாக நிறுவ அனுமதிக்கும்</string>
     <string name="install_updates_permission_required">புதுப்பிப்புகளை நிறுவ MaxTune-க்கு அனுமதி வழங்கி, தொடர இங்கே திரும்பி வரவும்</string>
+    <string name="update_frequency_every_6_hours">ஒவ்வொரு 6 மணி நேரமும்</string>
+    <string name="update_frequency_every_12_hours">ஒவ்வொரு 12 மணி நேரமும்</string>
+    <string name="update_frequency_every_3_days">ஒவ்வொரு 3 நாட்களும்</string>
+    <string name="update_frequency_every_2_weeks">ஒவ்வொரு 2 வாரங்களும்</string>
+    <string name="update_skip_version">இந்தப் பதிப்பைத் தவிர்</string>
+    <string name="update_version_skipped">பதிப்பு %1$s தவிர்க்கப்பட்டது</string>
+    <string name="update_release_date">வெளியானது %1$s</string>
+    <string name="update_download_size">அளவு: %1$s</string>
+    <string name="update_wifi_only">Wi-Fi மட்டும்</string>
+    <string name="update_wifi_only_desc">தானியங்கு சரிபார்ப்புகளையும் புதுப்பிப்புப் பதிவிறக்கங்களையும் Wi-Fi அல்லது பிற வரம்பற்ற நெட்வொர்க்குகளில் மட்டும் செய்</string>
+    <string name="update_metered_download_title">அளவிடப்பட்ட இணைப்பில் பதிவிறக்கவா?</string>
+    <string name="update_metered_download_text">புதுப்பிப்புகள் Wi-Fi-இல் மட்டும் பதிவிறக்க அமைக்கப்பட்டுள்ளன, ஆனால் தற்போதைய இணைப்பு அளவிடப்பட்டது.</string>
+    <string name="update_download_anyway">இருந்தாலும் பதிவிறக்கு</string>
 </resources>

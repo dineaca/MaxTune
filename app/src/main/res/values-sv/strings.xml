@@ -123,7 +123,7 @@
     <string name="audio_detail_container">Container</string>
     <string name="audio_detail_loudness">Ljudstyrka</string>
     <string name="auto_check_updates">Sök efter uppdateringar automatiskt</string>
-    <string name="auto_check_updates_desc">Visa en avisering när en ny stabil version finns på GitHub</string>
+    <string name="auto_check_updates_desc">Sök efter nya stabila versioner på GitHub och visa dem i Inställningar</string>
     <string name="auto_check_updates_frequency">Kontrollfrekvens</string>
     <string name="update_frequency_daily">Dagligen</string>
     <string name="update_frequency_weekly">Veckovis</string>
@@ -132,4 +132,17 @@
     <string name="install_updates_permission">Tillåt installation av uppdateringar</string>
     <string name="install_updates_permission_desc">Låter MaxTune installera nedladdade uppdateringar direkt, utan webbläsare</string>
     <string name="install_updates_permission_required">Tillåt MaxTune att installera uppdateringar och gå sedan tillbaka hit för att fortsätta</string>
+    <string name="update_frequency_every_6_hours">Var 6:e timme</string>
+    <string name="update_frequency_every_12_hours">Var 12:e timme</string>
+    <string name="update_frequency_every_3_days">Var 3:e dag</string>
+    <string name="update_frequency_every_2_weeks">Varannan vecka</string>
+    <string name="update_skip_version">Hoppa över den här versionen</string>
+    <string name="update_version_skipped">Version %1$s hoppas över</string>
+    <string name="update_release_date">Släppt %1$s</string>
+    <string name="update_download_size">Storlek: %1$s</string>
+    <string name="update_wifi_only">Endast Wi-Fi</string>
+    <string name="update_wifi_only_desc">Kör automatiska kontroller och ladda ned uppdateringar endast via Wi-Fi eller andra obegränsade nätverk</string>
+    <string name="update_metered_download_title">Ladda ned via en datadebiterad anslutning?</string>
+    <string name="update_metered_download_text">Uppdateringar är inställda att laddas ned endast via Wi-Fi, men den aktuella anslutningen är datadebiterad.</string>
+    <string name="update_download_anyway">Ladda ned ändå</string>
 </resources>

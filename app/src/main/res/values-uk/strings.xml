@@ -615,10 +615,6 @@
     <string name="view_changelog">Переглянути історію змін</string>
     <string name="error_loading_changelog">Помилка під час завантаження історії змін</string>
     <string name="no_releases">Жодних релізів не знайдено</string>
-    <string name="update_notification_channel_name">Оновлення додатку</string>
-    <string name="update_notification_channel_desc">Сповіщення про нові оновлення додатку</string>
-    <string name="update_notification_title">Доступно нове оновлення</string>
-    <string name="update_notification_text">MaxTune %s тепер доступно</string>
     <string name="download">Завантажити</string>
     <string name="download_failed_unavailable_on_youtube">%1$s недоступна на YouTube, її не можна завантажити</string>
     <string name="permissions_title">Дозволити MaxTune працювати на повну</string>
@@ -773,7 +769,7 @@
     <string name="album_backdrop_desc">Показувати зображення як розмитий фон на плеєрі</string>
     <string name="backdrop_blur_amount">Ступінь розмиття фону</string>
     <string name="backdrop_blur_amount_value">%1$d%%</string>
-    <string name="auto_check_updates_desc">Показувати сповіщення, коли на GitHub з\'являється новий стабільний випуск</string>
+    <string name="auto_check_updates_desc">Перевіряти нові стабільні випуски на GitHub і показувати їх у налаштуваннях</string>
     <string name="auto_check_updates_frequency">Частота перевірки</string>
     <string name="update_frequency_daily">Щодня</string>
     <string name="update_frequency_weekly">Щотижня</string>
@@ -782,4 +778,17 @@
     <string name="install_updates_permission">Дозволити встановлення оновлень</string>
     <string name="install_updates_permission_desc">Дозволяє MaxTune встановлювати завантажені оновлення напряму, без браузера</string>
     <string name="install_updates_permission_required">Дозвольте MaxTune встановлювати оновлення, а потім поверніться сюди, щоб продовжити</string>
+    <string name="update_frequency_every_6_hours">Кожні 6 годин</string>
+    <string name="update_frequency_every_12_hours">Кожні 12 годин</string>
+    <string name="update_frequency_every_3_days">Кожні 3 дні</string>
+    <string name="update_frequency_every_2_weeks">Кожні 2 тижні</string>
+    <string name="update_skip_version">Пропустити цю версію</string>
+    <string name="update_version_skipped">Версію %1$s пропущено</string>
+    <string name="update_release_date">Випущено %1$s</string>
+    <string name="update_download_size">Розмір: %1$s</string>
+    <string name="update_wifi_only">Лише Wi-Fi</string>
+    <string name="update_wifi_only_desc">Виконувати автоматичні перевірки та завантажувати оновлення лише через Wi-Fi або інші безлімітні мережі</string>
+    <string name="update_metered_download_title">Завантажити через лімітне з\'єднання?</string>
+    <string name="update_metered_download_text">Оновлення налаштовано завантажувати лише через Wi-Fi, але поточне з\'єднання лімітне.</string>
+    <string name="update_download_anyway">Усе одно завантажити</string>
 </resources>

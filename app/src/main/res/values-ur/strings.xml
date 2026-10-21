@@ -850,7 +850,6 @@
     <string name="eq_midrange">مڈرینج</string>
     <string name="eq_treble">ٹریبل</string>
     <string name="eq_bands_description">آلہ کے ہر ظاہر شدہ تعدد بینڈ کو مرتب کیا جائے</string>
-    <string name="update_notification_text">‫%s MaxTune اب دستیاب ہے‬</string>
     <string name="permissions_title">‫MaxTune کو بہترین کام کرنے کی اجازت دیں</string>
     <string name="onboarding_welcome_title">‫MaxTune میں خوش آمدید</string>
     <string name="eq_signal">اشارہ</string>
@@ -951,15 +950,12 @@
     <string name="updates_status_checking">‫تازہ ترین اشعات کے لئے دیکھا جا رہا ہے</string>
     <string name="updates_status_current">آپ تازہ ترین دستیاب کردہ شائع پر ہیں</string>
     <string name="auto_check_updates">پیش رفتات خودکار طور پر دیکھیں</string>
-    <string name="auto_check_updates_desc">‫GitHub پر نیا مستحکم شائع دستیاب ہونے پر اطلاع دکھائیں</string>
+    <string name="auto_check_updates_desc">‫GitHub پر نئے مستحکم نسخے دیکھیں اور انہیں ترتیبات میں دکھائیں</string>
     <string name="changelog">تبدیلوں کا روزنامچہ</string>
     <string name="view_changelog">تبدیلوں کے روزنامچہ کو دیکھیں</string>
     <string name="check_for_update">پیش رفت کے لئے دیکھیں</string>
     <string name="error_loading_changelog">تبدیلوں کا روزنامچہ لادنے میں تحریف</string>
     <string name="no_releases">کوئ اشعات نہیں مل سکے</string>
-    <string name="update_notification_channel_name">ایپ کی پیش رفت</string>
-    <string name="update_notification_channel_desc">ایپ کی نئی پیش رفت کی اطلاعات</string>
-    <string name="update_notification_title">پیش رفت دستیاب</string>
     <string name="download">ڈاؤنلوڈ</string>
     <string name="download_complete">ڈاؤنلوڈ مکمل</string>
     <string name="downloads">ڈاؤنلوڈیں</string>
@@ -1160,4 +1156,17 @@
     <string name="install_updates_permission">پیش رفتات نصب کرنے کی اجازت دیں</string>
     <string name="install_updates_permission_desc">‫MaxTune کو ڈاؤنلوڈ کی گئی پیش رفتات براؤزر کے بغیر براہ راست نصب کرنے دیتا ہے</string>
     <string name="install_updates_permission_required">‫MaxTune کو پیش رفتات نصب کرنے کی اجازت دیں، پھر جاری رکھنے کے لیے یہاں واپس آئیں</string>
+    <string name="update_frequency_every_6_hours">ہر 6 گھنٹے</string>
+    <string name="update_frequency_every_12_hours">ہر 12 گھنٹے</string>
+    <string name="update_frequency_every_3_days">ہر 3 دن</string>
+    <string name="update_frequency_every_2_weeks">ہر 2 ہفتے</string>
+    <string name="update_skip_version">اس نسخے کو چھوڑیں</string>
+    <string name="update_version_skipped">نسخہ %1$s چھوڑ دیا گیا ہے</string>
+    <string name="update_release_date">جاری کردہ %1$s</string>
+    <string name="update_download_size">سائز: %1$s</string>
+    <string name="update_wifi_only">صرف Wi-Fi</string>
+    <string name="update_wifi_only_desc">خودکار جانچ اور پیش رفت کی ڈاؤنلوڈ صرف Wi-Fi یا دیگر لامحدود نیٹ ورکس پر کریں</string>
+    <string name="update_metered_download_title">محدود کنکشن پر ڈاؤنلوڈ کریں؟</string>
+    <string name="update_metered_download_text">پیش رفتات صرف Wi-Fi پر ڈاؤنلوڈ ہونے کے لیے مقرر ہیں، لیکن موجودہ کنکشن محدود ہے۔</string>
+    <string name="update_download_anyway">پھر بھی ڈاؤنلوڈ کریں</string>
 </resources>

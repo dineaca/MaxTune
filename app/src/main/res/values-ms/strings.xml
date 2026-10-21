@@ -124,7 +124,7 @@
     <string name="audio_detail_container">Bekas</string>
     <string name="audio_detail_loudness">Kenyaringan</string>
     <string name="auto_check_updates">Semak kemas kini secara automatik</string>
-    <string name="auto_check_updates_desc">Tunjukkan pemberitahuan apabila keluaran stabil baharu tersedia di GitHub</string>
+    <string name="auto_check_updates_desc">Semak GitHub untuk keluaran stabil baharu dan tunjukkannya dalam Tetapan</string>
     <string name="auto_check_updates_frequency">Kekerapan semakan</string>
     <string name="update_frequency_daily">Harian</string>
     <string name="update_frequency_weekly">Mingguan</string>
@@ -133,4 +133,17 @@
     <string name="install_updates_permission">Benarkan pemasangan kemas kini</string>
     <string name="install_updates_permission_desc">Membolehkan MaxTune memasang kemas kini yang dimuat turun terus, tanpa pelayar</string>
     <string name="install_updates_permission_required">Benarkan MaxTune memasang kemas kini, kemudian kembali ke sini untuk meneruskan</string>
+    <string name="update_frequency_every_6_hours">Setiap 6 jam</string>
+    <string name="update_frequency_every_12_hours">Setiap 12 jam</string>
+    <string name="update_frequency_every_3_days">Setiap 3 hari</string>
+    <string name="update_frequency_every_2_weeks">Setiap 2 minggu</string>
+    <string name="update_skip_version">Langkau versi ini</string>
+    <string name="update_version_skipped">Versi %1$s dilangkau</string>
+    <string name="update_release_date">Dikeluarkan %1$s</string>
+    <string name="update_download_size">Saiz: %1$s</string>
+    <string name="update_wifi_only">Wi-Fi sahaja</string>
+    <string name="update_wifi_only_desc">Jalankan semakan automatik dan muat turun kemas kini hanya melalui Wi-Fi atau rangkaian tanpa meter lain</string>
+    <string name="update_metered_download_title">Muat turun melalui sambungan bermeter?</string>
+    <string name="update_metered_download_text">Kemas kini ditetapkan untuk dimuat turun melalui Wi-Fi sahaja, tetapi sambungan semasa adalah bermeter.</string>
+    <string name="update_download_anyway">Muat turun juga</string>
 </resources>

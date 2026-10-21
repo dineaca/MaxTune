@@ -1010,8 +1010,11 @@ val LastUpdateCheckKey = longPreferencesKey("lastUpdateCheck")
 // Latest stable version found newer than the installed one by any check (manual or automatic); blank when none.
 val AvailableUpdateVersionKey = stringPreferencesKey("availableUpdateVersion")
 
-// Version whose update notification the user dismissed without updating; it is not notified again.
-val DismissedUpdateVersionKey = stringPreferencesKey("dismissedUpdateVersion")
+// Version the user chose to skip; it is not announced in the app until a newer version appears.
+val SkippedUpdateVersionKey = stringPreferencesKey("skippedUpdateVersion")
+
+// Automatic update checks and update downloads only run on unmetered networks such as Wi-Fi.
+val UpdateWifiOnlyKey = booleanPreferencesKey("updateWifiOnly")
 
 val GitHubContributorsEtagKey = stringPreferencesKey("github_contributors_etag")
 val GitHubContributorsJsonKey = stringPreferencesKey("github_contributors_json")
@@ -1036,17 +1039,24 @@ val ErrorLogDirectoryNameKey = stringPreferencesKey("errorLogDirectoryName")
 val ErrorLogAutoExportKey = booleanPreferencesKey("errorLogAutoExport")
 val ErrorLogEnabledTypesKey = stringSetPreferencesKey("errorLogEnabledTypes")
 
-/** How often the app automatically checks GitHub for a newer stable release. */
+/**
+ * How often the app automatically checks GitHub for a newer stable release.
+ * Entries are persisted by name, so existing names must not be renamed.
+ */
 enum class UpdateCheckFrequency(
-    val intervalDays: Long,
+    val intervalHours: Long,
 ) {
-    DAILY(1),
-    WEEKLY(7),
-    MONTHLY(30),
+    EVERY_6_HOURS(6),
+    EVERY_12_HOURS(12),
+    DAILY(24),
+    EVERY_3_DAYS(3 * 24),
+    WEEKLY(7 * 24),
+    EVERY_2_WEEKS(14 * 24),
+    MONTHLY(30 * 24),
     ;
 
     val intervalMillis: Long
-        get() = intervalDays * 24L * 60L * 60L * 1000L
+        get() = intervalHours * 60L * 60L * 1000L
 
     companion object {
         val Default = DAILY

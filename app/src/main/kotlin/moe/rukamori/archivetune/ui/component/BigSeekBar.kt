@@ -15,7 +15,9 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.SliderState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
@@ -30,11 +32,13 @@ fun BigSeekBar(
     color: Color = MaterialTheme.colorScheme.primary,
     steps: Int = 19,
 ) {
+    val progress = progressProvider()
+    val sliderState = remember(steps) { SliderState(value = progress, steps = steps, trackRange = 0f..1f) }
+    sliderState.value = progress
+
     Slider(
-        value = progressProvider(),
+        state = sliderState,
         onValueChange = onProgressChange,
-        valueRange = 0f..1f,
-        steps = steps,
         colors =
             SliderDefaults.colors(
                 activeTrackColor = color,

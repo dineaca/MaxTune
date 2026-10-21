@@ -676,10 +676,6 @@
     <string name="view_changelog">Lihat Log Perubahan</string>
     <string name="error_loading_changelog">Terjadi kesalahan saat memuat log perubahan</string>
     <string name="no_releases">Ora ana rilis yang ditemukan</string>
-    <string name="update_notification_channel_name">Pembaruan Aplikasi</string>
-    <string name="update_notification_channel_desc">Pemberitahuan untuk pembaruan aplikasi baru</string>
-    <string name="update_notification_title">Pembaruan Tersedia</string>
-    <string name="update_notification_text">MaxTune %s kini tersedia</string>
     <string name="download">Unduh</string>
     <string name="download_failed_unavailable_on_youtube">%1$s ora kasedhiya ing YouTube lan ora bisa diunduh</string>
     <string name="permissions_title">Izinkan MaxTune bekerja dengan optimal</string>
@@ -797,7 +793,7 @@
     <string name="library_top_mixes_step_matching">Nggoleki lagu rekomendasi (%1$d/%2$d)</string>
     <string name="library_top_mixes_step_saving">Nyimpen mix…</string>
     <string name="library_top_mixes_updated">Mix teratas wis dianyari</string>
-    <string name="auto_check_updates_desc">Tampilake notifikasi nalika rilis stabil anyar kasedhiya ing GitHub</string>
+    <string name="auto_check_updates_desc">Priksa rilis stabil anyar ing GitHub lan tampilake ing Setelan</string>
     <string name="auto_check_updates_frequency">Frekuensi priksa</string>
     <string name="update_frequency_daily">Saben dina</string>
     <string name="update_frequency_weekly">Saben minggu</string>
@@ -806,4 +802,17 @@
     <string name="install_updates_permission">Idini nginstal pembaruan</string>
     <string name="install_updates_permission_desc">Ngidini MaxTune nginstal pembaruan sing wis diundhuh langsung, tanpa browser</string>
     <string name="install_updates_permission_required">Idini MaxTune nginstal pembaruan, banjur bali mrene kanggo nerusake</string>
+    <string name="update_frequency_every_6_hours">Saben 6 jam</string>
+    <string name="update_frequency_every_12_hours">Saben 12 jam</string>
+    <string name="update_frequency_every_3_days">Saben 3 dina</string>
+    <string name="update_frequency_every_2_weeks">Saben 2 minggu</string>
+    <string name="update_skip_version">Lewati versi iki</string>
+    <string name="update_version_skipped">Versi %1$s dilewati</string>
+    <string name="update_release_date">Dirilis %1$s</string>
+    <string name="update_download_size">Ukuran: %1$s</string>
+    <string name="update_wifi_only">Mung Wi-Fi</string>
+    <string name="update_wifi_only_desc">Priksa otomatis lan undhuh pembaruan mung liwat Wi-Fi utawa jaringan liyane sing ora diwatesi</string>
+    <string name="update_metered_download_title">Undhuh liwat sambungan sing diwatesi?</string>
+    <string name="update_metered_download_text">Pembaruan disetel kanggo diundhuh mung liwat Wi-Fi, nanging sambungan saiki diwatesi.</string>
+    <string name="update_download_anyway">Tetep undhuh</string>
 </resources>

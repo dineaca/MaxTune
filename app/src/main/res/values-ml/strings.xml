@@ -127,7 +127,7 @@
     <string name="audio_detail_container">കണ്ടെയ്നർ</string>
     <string name="audio_detail_loudness">ലൗഡ്നെസ്</string>
     <string name="auto_check_updates">അപ്ഡേറ്റുകൾ സ്വയം പരിശോധിക്കുക</string>
-    <string name="auto_check_updates_desc">GitHub-ൽ പുതിയ സ്റ്റേബിൾ റിലീസ് ലഭ്യമാകുമ്പോൾ അറിയിപ്പ് കാണിക്കുക</string>
+    <string name="auto_check_updates_desc">GitHub-ൽ പുതിയ സ്റ്റേബിൾ റിലീസുകൾ പരിശോധിച്ച് ക്രമീകരണങ്ങളിൽ കാണിക്കുക</string>
     <string name="auto_check_updates_frequency">പരിശോധനാ ആവൃത്തി</string>
     <string name="update_frequency_daily">ദിവസേന</string>
     <string name="update_frequency_weekly">ആഴ്ചതോറും</string>
@@ -136,4 +136,17 @@
     <string name="install_updates_permission">അപ്ഡേറ്റുകൾ ഇൻസ്റ്റാൾ ചെയ്യാൻ അനുവദിക്കുക</string>
     <string name="install_updates_permission_desc">ബ്രൗസർ ഇല്ലാതെ, ഡൗൺലോഡ് ചെയ്ത അപ്ഡേറ്റുകൾ MaxTune-ന് നേരിട്ട് ഇൻസ്റ്റാൾ ചെയ്യാൻ അനുവദിക്കുന്നു</string>
     <string name="install_updates_permission_required">അപ്ഡേറ്റുകൾ ഇൻസ്റ്റാൾ ചെയ്യാൻ MaxTune-നെ അനുവദിക്കുക, തുടർന്ന് തുടരാൻ ഇവിടേക്ക് മടങ്ങുക</string>
+    <string name="update_frequency_every_6_hours">ഓരോ 6 മണിക്കൂറിലും</string>
+    <string name="update_frequency_every_12_hours">ഓരോ 12 മണിക്കൂറിലും</string>
+    <string name="update_frequency_every_3_days">ഓരോ 3 ദിവസത്തിലും</string>
+    <string name="update_frequency_every_2_weeks">ഓരോ 2 ആഴ്ചയിലും</string>
+    <string name="update_skip_version">ഈ പതിപ്പ് ഒഴിവാക്കുക</string>
+    <string name="update_version_skipped">പതിപ്പ് %1$s ഒഴിവാക്കി</string>
+    <string name="update_release_date">പുറത്തിറങ്ങിയത് %1$s</string>
+    <string name="update_download_size">വലുപ്പം: %1$s</string>
+    <string name="update_wifi_only">Wi-Fi മാത്രം</string>
+    <string name="update_wifi_only_desc">സ്വയമേവയുള്ള പരിശോധനകളും അപ്ഡേറ്റ് ഡൗൺലോഡുകളും Wi-Fi-ലോ മറ്റ് പരിധിയില്ലാത്ത നെറ്റ്‌വർക്കുകളിലോ മാത്രം</string>
+    <string name="update_metered_download_title">പരിധിയുള്ള കണക്ഷനിൽ ഡൗൺലോഡ് ചെയ്യണോ?</string>
+    <string name="update_metered_download_text">അപ്ഡേറ്റുകൾ Wi-Fi-ൽ മാത്രം ഡൗൺലോഡ് ചെയ്യാനാണ് സജ്ജീകരിച്ചിരിക്കുന്നത്, എന്നാൽ നിലവിലെ കണക്ഷൻ പരിധിയുള്ളതാണ്.</string>
+    <string name="update_download_anyway">എന്നാലും ഡൗൺലോഡ് ചെയ്യുക</string>
 </resources>

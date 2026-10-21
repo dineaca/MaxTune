@@ -73,6 +73,7 @@ import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.ripple
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.SliderState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -792,9 +793,11 @@ fun StyledPlaybackSlider(
         }
 
         SliderStyle.Thick -> {
+            val sliderState = remember(valueRange) { SliderState(value = value, trackRange = valueRange) }
+            sliderState.value = value
+
             Slider(
-                value = value,
-                valueRange = valueRange,
+                state = sliderState,
                 onValueChange = onValueChange,
                 onValueChangeFinished = onValueChangeFinished,
                 colors = PlayerSliderColors.thickSliderColors(activeColor),
@@ -827,9 +830,11 @@ fun StyledPlaybackSlider(
         }
 
         SliderStyle.Simple -> {
+            val sliderState = remember(valueRange) { SliderState(value = value, trackRange = valueRange) }
+            sliderState.value = value
+
             Slider(
-                value = value,
-                valueRange = valueRange,
+                state = sliderState,
                 onValueChange = onValueChange,
                 onValueChangeFinished = onValueChangeFinished,
                 colors = PlayerSliderColors.simpleSliderColors(activeColor),
@@ -3006,9 +3011,12 @@ private fun V8FlatSlider(
             inactiveTrackColor = inactiveColor,
         )
 
+    val safeValue = value.coerceIn(safeRange)
+    val sliderState = remember(safeRange) { SliderState(value = safeValue, trackRange = safeRange) }
+    sliderState.value = safeValue
+
     Slider(
-        value = value.coerceIn(safeRange),
-        valueRange = safeRange,
+        state = sliderState,
         onValueChange = onValueChange,
         onValueChangeFinished = onValueChangeFinished,
         enabled = enabled,

@@ -1004,16 +1004,12 @@
     <string name="updates_status_checking">جاري التحقق من أحدث إصدار</string>
     <string name="updates_status_current">أنت على أحدث إصدار متاح</string>
     <string name="auto_check_updates">التحقق من التحديثات تلقائيًا</string>
-    <string name="auto_check_updates_desc">عرض إشعار عند توفر إصدار مستقر جديد على GitHub</string>
+    <string name="auto_check_updates_desc">البحث في GitHub عن إصدارات مستقرة جديدة وعرضها في الإعدادات</string>
     <string name="changelog">سجل التغييرات</string>
     <string name="view_changelog">عرض سجل التغييرات</string>
     <string name="check_for_update">التحقق من وجود تحديث</string>
     <string name="error_loading_changelog">خطأ في تحميل سجل التغييرات</string>
     <string name="no_releases">لم يتم العثور على إصدارات</string>
-    <string name="update_notification_channel_name">تحديثات التطبيق</string>
-    <string name="update_notification_channel_desc">إشعارات التحديثات الجديدة للتطبيق</string>
-    <string name="update_notification_title">تحديث متوفر</string>
-    <string name="update_notification_text">MaxTune %s متوفر الآن</string>
     <string name="download">تنزيل</string>
     <string name="download_complete">اكتمل التنزيل</string>
     <string name="downloads">التنزيلات</string>
@@ -1216,4 +1212,17 @@
     <string name="install_updates_permission">السماح بتثبيت التحديثات</string>
     <string name="install_updates_permission_desc">يتيح لـ MaxTune تثبيت التحديثات التي تم تنزيلها مباشرةً، دون استخدام المتصفح</string>
     <string name="install_updates_permission_required">اسمح لـ MaxTune بتثبيت التحديثات، ثم عد إلى هنا للمتابعة</string>
+    <string name="update_frequency_every_6_hours">كل 6 ساعات</string>
+    <string name="update_frequency_every_12_hours">كل 12 ساعة</string>
+    <string name="update_frequency_every_3_days">كل 3 أيام</string>
+    <string name="update_frequency_every_2_weeks">كل أسبوعين</string>
+    <string name="update_skip_version">تخطي هذا الإصدار</string>
+    <string name="update_version_skipped">تم تخطي الإصدار %1$s</string>
+    <string name="update_release_date">صدر في %1$s</string>
+    <string name="update_download_size">الحجم: %1$s</string>
+    <string name="update_wifi_only">عبر Wi-Fi فقط</string>
+    <string name="update_wifi_only_desc">إجراء الفحص التلقائي وتنزيل التحديثات عبر Wi-Fi أو الشبكات غير المحدودة فقط</string>
+    <string name="update_metered_download_title">التنزيل عبر اتصال محدود؟</string>
+    <string name="update_metered_download_text">التحديثات مضبوطة للتنزيل عبر Wi-Fi فقط، لكن الاتصال الحالي محدود.</string>
+    <string name="update_download_anyway">التنزيل على أي حال</string>
 </resources>

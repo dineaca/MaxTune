@@ -394,7 +394,7 @@
     <string name="backdrop_blur_amount">Tausta hägustamise määr</string>
     <string name="backdrop_blur_amount_value">%1$d%%</string>
     <string name="auto_check_updates">Kontrolli värskendusi automaatselt</string>
-    <string name="auto_check_updates_desc">Kuva teavitus, kui GitHubis on saadaval uus stabiilne versioon</string>
+    <string name="auto_check_updates_desc">Otsi GitHubist uusi stabiilseid versioone ja kuva need seadistustes</string>
     <string name="auto_check_updates_frequency">Kontrollimise sagedus</string>
     <string name="update_frequency_daily">Iga päev</string>
     <string name="update_frequency_weekly">Iga nädal</string>
@@ -403,4 +403,17 @@
     <string name="install_updates_permission">Luba värskenduste installimine</string>
     <string name="install_updates_permission_desc">Lubab rakendusel MaxTune installida allalaaditud värskendused otse, ilma brauserita</string>
     <string name="install_updates_permission_required">Luba rakendusel MaxTune värskendusi installida ja naase jätkamiseks siia</string>
+    <string name="update_frequency_every_6_hours">Iga 6 tunni järel</string>
+    <string name="update_frequency_every_12_hours">Iga 12 tunni järel</string>
+    <string name="update_frequency_every_3_days">Iga 3 päeva järel</string>
+    <string name="update_frequency_every_2_weeks">Iga 2 nädala järel</string>
+    <string name="update_skip_version">Jäta see versioon vahele</string>
+    <string name="update_version_skipped">Versioon %1$s on vahele jäetud</string>
+    <string name="update_release_date">Avaldatud %1$s</string>
+    <string name="update_download_size">Suurus: %1$s</string>
+    <string name="update_wifi_only">Ainult Wi-Fi</string>
+    <string name="update_wifi_only_desc">Tee automaatseid kontrolle ja laadi värskendusi alla ainult Wi-Fi või muude mahupiiranguta võrkude kaudu</string>
+    <string name="update_metered_download_title">Kas laadida alla mahupõhise ühenduse kaudu?</string>
+    <string name="update_metered_download_text">Värskendused on seatud alla laadima ainult Wi-Fi kaudu, kuid praegune ühendus on mahupõhine.</string>
+    <string name="update_download_anyway">Laadi ikkagi alla</string>
 </resources>

@@ -191,7 +191,7 @@
     <string name="audio_detail_container">Vsebnik</string>
     <string name="audio_detail_loudness">Glasnost</string>
     <string name="auto_check_updates">Samodejno preverjaj posodobitve</string>
-    <string name="auto_check_updates_desc">Prikaži obvestilo, ko je v storitvi GitHub na voljo nova stabilna izdaja</string>
+    <string name="auto_check_updates_desc">Preverjaj nove stabilne izdaje v storitvi GitHub in jih prikaži v nastavitvah</string>
     <string name="auto_check_updates_frequency">Pogostost preverjanja</string>
     <string name="update_frequency_daily">Dnevno</string>
     <string name="update_frequency_weekly">Tedensko</string>
@@ -200,4 +200,17 @@
     <string name="install_updates_permission">Dovoli nameščanje posodobitev</string>
     <string name="install_updates_permission_desc">Aplikaciji MaxTune omogoča neposredno nameščanje prenesenih posodobitev, brez brskalnika</string>
     <string name="install_updates_permission_required">Aplikaciji MaxTune dovolite nameščanje posodobitev, nato se vrnite sem, da nadaljujete</string>
+    <string name="update_frequency_every_6_hours">Vsakih 6 ur</string>
+    <string name="update_frequency_every_12_hours">Vsakih 12 ur</string>
+    <string name="update_frequency_every_3_days">Vsake 3 dni</string>
+    <string name="update_frequency_every_2_weeks">Vsaka 2 tedna</string>
+    <string name="update_skip_version">Preskoči to različico</string>
+    <string name="update_version_skipped">Različica %1$s je preskočena</string>
+    <string name="update_release_date">Izdano %1$s</string>
+    <string name="update_download_size">Velikost: %1$s</string>
+    <string name="update_wifi_only">Samo Wi-Fi</string>
+    <string name="update_wifi_only_desc">Samodejna preverjanja in prenos posodobitev samo prek omrežja Wi-Fi ali drugih neomejenih omrežij</string>
+    <string name="update_metered_download_title">Želite prenesti prek omejene povezave?</string>
+    <string name="update_metered_download_text">Posodobitve so nastavljene za prenos samo prek omrežja Wi-Fi, vendar je trenutna povezava omejena.</string>
+    <string name="update_download_anyway">Vseeno prenesi</string>
 </resources>

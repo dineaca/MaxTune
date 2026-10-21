@@ -995,16 +995,12 @@
     <string name="updates_status_checking">Checking for the latest release</string>
     <string name="updates_status_current">You are on the latest available release</string>
     <string name="auto_check_updates">Automatically check for updates</string>
-    <string name="auto_check_updates_desc">Show a notification when a new stable release is available on GitHub</string>
+    <string name="auto_check_updates_desc">Check GitHub for new stable releases and show them in Settings</string>
     <string name="changelog">Changelog</string>
     <string name="view_changelog">View Changelog</string>
     <string name="check_for_update">Check for Update</string>
     <string name="error_loading_changelog">Error loading changelog</string>
     <string name="no_releases">No releases found</string>
-    <string name="update_notification_channel_name">App Updates</string>
-    <string name="update_notification_channel_desc">Notifications for new app updates</string>
-    <string name="update_notification_title">Update Available</string>
-    <string name="update_notification_text">MaxTune %s is now available</string>
     <string name="download">Download</string>
     <string name="download_complete">Download complete</string>
     <string name="downloads">Downloads</string>
@@ -1217,4 +1213,17 @@
     <string name="install_updates_permission">Allow installing updates</string>
     <string name="install_updates_permission_desc">Lets MaxTune install downloaded updates directly, without a browser</string>
     <string name="install_updates_permission_required">Allow MaxTune to install updates, then return here to continue</string>
+    <string name="update_frequency_every_6_hours">Every 6 hours</string>
+    <string name="update_frequency_every_12_hours">Every 12 hours</string>
+    <string name="update_frequency_every_3_days">Every 3 days</string>
+    <string name="update_frequency_every_2_weeks">Every 2 weeks</string>
+    <string name="update_skip_version">Skip this version</string>
+    <string name="update_version_skipped">Version %1$s is skipped</string>
+    <string name="update_release_date">Released %1$s</string>
+    <string name="update_download_size">Size: %1$s</string>
+    <string name="update_wifi_only">Wi-Fi only</string>
+    <string name="update_wifi_only_desc">Run automatic checks and download updates only on Wi-Fi or other unmetered networks</string>
+    <string name="update_metered_download_title">Download on a metered connection?</string>
+    <string name="update_metered_download_text">Updates are set to download only on Wi-Fi, but the current connection is metered.</string>
+    <string name="update_download_anyway">Download anyway</string>
 </resources>

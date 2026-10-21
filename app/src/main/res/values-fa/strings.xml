@@ -196,7 +196,7 @@
     <string name="audio_detail_container">قالب ظرف (کانتینر)</string>
     <string name="audio_detail_loudness">بلندی صدا</string>
     <string name="auto_check_updates">بررسی خودکار به‌روزرسانی‌ها</string>
-    <string name="auto_check_updates_desc">هنگام انتشار نسخه پایدار جدید در GitHub اعلان نمایش بده</string>
+    <string name="auto_check_updates_desc">نسخه‌های پایدار جدید را در GitHub بررسی کن و در تنظیمات نمایش بده</string>
     <string name="auto_check_updates_frequency">دفعات بررسی</string>
     <string name="update_frequency_daily">روزانه</string>
     <string name="update_frequency_weekly">هفتگی</string>
@@ -205,4 +205,17 @@
     <string name="install_updates_permission">اجازه نصب به‌روزرسانی‌ها</string>
     <string name="install_updates_permission_desc">به MaxTune اجازه می‌دهد به‌روزرسانی‌های دانلودشده را مستقیم و بدون مرورگر نصب کند</string>
     <string name="install_updates_permission_required">به MaxTune اجازه نصب به‌روزرسانی‌ها را بدهید، سپس برای ادامه به اینجا برگردید</string>
+    <string name="update_frequency_every_6_hours">هر ۶ ساعت</string>
+    <string name="update_frequency_every_12_hours">هر ۱۲ ساعت</string>
+    <string name="update_frequency_every_3_days">هر ۳ روز</string>
+    <string name="update_frequency_every_2_weeks">هر ۲ هفته</string>
+    <string name="update_skip_version">رد کردن این نسخه</string>
+    <string name="update_version_skipped">نسخه %1$s رد شد</string>
+    <string name="update_release_date">منتشرشده در %1$s</string>
+    <string name="update_download_size">حجم: %1$s</string>
+    <string name="update_wifi_only">فقط Wi-Fi</string>
+    <string name="update_wifi_only_desc">بررسی خودکار و دانلود به‌روزرسانی‌ها فقط با Wi-Fi یا شبکه‌های بدون محدودیت حجم</string>
+    <string name="update_metered_download_title">دانلود با اتصال حجمی؟</string>
+    <string name="update_metered_download_text">به‌روزرسانی‌ها طوری تنظیم شده‌اند که فقط با Wi-Fi دانلود شوند، اما اتصال فعلی حجمی است.</string>
+    <string name="update_download_anyway">در هر صورت دانلود کن</string>
 </resources>

@@ -964,16 +964,12 @@
     <string name="updates_status_checking">Memeriksa rilis terbaru</string>
     <string name="updates_status_current">Anda sedang menggunakan rilis terbaru yang tersedia</string>
     <string name="auto_check_updates">Periksa pembaruan secara otomatis</string>
-    <string name="auto_check_updates_desc">Tampilkan notifikasi saat rilis stabil baru tersedia di GitHub</string>
+    <string name="auto_check_updates_desc">Periksa rilis stabil baru di GitHub dan tampilkan di Pengaturan</string>
     <string name="changelog">Log Perubahan</string>
     <string name="view_changelog">Lihat Log Perubahan</string>
     <string name="check_for_update">Periksa Pembaruan</string>
     <string name="error_loading_changelog">Terjadi kesalahan saat memuat log perubahan</string>
     <string name="no_releases">Tidak ada rilis yang ditemukan</string>
-    <string name="update_notification_channel_name">Pembaruan Aplikasi</string>
-    <string name="update_notification_channel_desc">Pemberitahuan untuk pembaruan aplikasi baru</string>
-    <string name="update_notification_title">Pembaruan Tersedia</string>
-    <string name="update_notification_text">MaxTune %s kini tersedia</string>
     <string name="download">Unduh</string>
     <string name="download_complete">Pengunduhan selesai</string>
     <string name="downloads">Unduhan</string>
@@ -1186,4 +1182,17 @@
     <string name="install_updates_permission">Izinkan pemasangan pembaruan</string>
     <string name="install_updates_permission_desc">Memungkinkan MaxTune memasang pembaruan yang diunduh secara langsung, tanpa browser</string>
     <string name="install_updates_permission_required">Izinkan MaxTune memasang pembaruan, lalu kembali ke sini untuk melanjutkan</string>
+    <string name="update_frequency_every_6_hours">Setiap 6 jam</string>
+    <string name="update_frequency_every_12_hours">Setiap 12 jam</string>
+    <string name="update_frequency_every_3_days">Setiap 3 hari</string>
+    <string name="update_frequency_every_2_weeks">Setiap 2 minggu</string>
+    <string name="update_skip_version">Lewati versi ini</string>
+    <string name="update_version_skipped">Versi %1$s dilewati</string>
+    <string name="update_release_date">Dirilis %1$s</string>
+    <string name="update_download_size">Ukuran: %1$s</string>
+    <string name="update_wifi_only">Hanya Wi-Fi</string>
+    <string name="update_wifi_only_desc">Jalankan pemeriksaan otomatis dan unduh pembaruan hanya melalui Wi-Fi atau jaringan tanpa kuota lainnya</string>
+    <string name="update_metered_download_title">Unduh melalui koneksi berkuota?</string>
+    <string name="update_metered_download_text">Pembaruan diatur untuk diunduh hanya melalui Wi-Fi, tetapi koneksi saat ini berkuota.</string>
+    <string name="update_download_anyway">Tetap unduh</string>
 </resources>

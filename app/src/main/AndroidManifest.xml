@@ -259,10 +259,6 @@
             android:name=".downloads.RestoredDownloadsActionReceiver"
             android:exported="false" />
 
-        <receiver
-            android:name=".utils.UpdateNotificationDismissReceiver"
-            android:exported="false" />
-
         <service
             android:name="androidx.media3.exoplayer.scheduler.PlatformScheduler$PlatformSchedulerService"
             android:exported="true"

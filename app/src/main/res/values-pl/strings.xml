@@ -234,7 +234,7 @@
     <string name="audio_detail_container">Kontener</string>
     <string name="audio_detail_loudness">Głośność</string>
     <string name="auto_check_updates">Automatycznie sprawdzaj aktualizacje</string>
-    <string name="auto_check_updates_desc">Pokaż powiadomienie, gdy w serwisie GitHub dostępna jest nowa stabilna wersja</string>
+    <string name="auto_check_updates_desc">Sprawdzaj nowe stabilne wersje w serwisie GitHub i pokazuj je w Ustawieniach</string>
     <string name="auto_check_updates_frequency">Częstotliwość sprawdzania</string>
     <string name="update_frequency_daily">Codziennie</string>
     <string name="update_frequency_weekly">Co tydzień</string>
@@ -243,4 +243,17 @@
     <string name="install_updates_permission">Zezwalaj na instalowanie aktualizacji</string>
     <string name="install_updates_permission_desc">Pozwala aplikacji MaxTune instalować pobrane aktualizacje bezpośrednio, bez przeglądarki</string>
     <string name="install_updates_permission_required">Zezwól aplikacji MaxTune na instalowanie aktualizacji, a następnie wróć tutaj, aby kontynuować</string>
+    <string name="update_frequency_every_6_hours">Co 6 godzin</string>
+    <string name="update_frequency_every_12_hours">Co 12 godzin</string>
+    <string name="update_frequency_every_3_days">Co 3 dni</string>
+    <string name="update_frequency_every_2_weeks">Co 2 tygodnie</string>
+    <string name="update_skip_version">Pomiń tę wersję</string>
+    <string name="update_version_skipped">Wersja %1$s jest pominięta</string>
+    <string name="update_release_date">Wydano %1$s</string>
+    <string name="update_download_size">Rozmiar: %1$s</string>
+    <string name="update_wifi_only">Tylko Wi-Fi</string>
+    <string name="update_wifi_only_desc">Automatyczne sprawdzanie i pobieranie aktualizacji tylko przez Wi-Fi lub inne sieci bez limitu danych</string>
+    <string name="update_metered_download_title">Pobrać przez połączenie z limitem danych?</string>
+    <string name="update_metered_download_text">Aktualizacje mają być pobierane tylko przez Wi-Fi, ale bieżące połączenie ma limit danych.</string>
+    <string name="update_download_anyway">Pobierz mimo to</string>
 </resources>

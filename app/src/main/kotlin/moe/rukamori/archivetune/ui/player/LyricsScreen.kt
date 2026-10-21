@@ -47,6 +47,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
@@ -988,9 +989,12 @@ private fun AppleMusicSlider(
             inactiveTrackColor = inactiveColor,
         )
 
+    val safeValue = value.coerceIn(safeRange)
+    val sliderState = remember(safeRange) { SliderState(value = safeValue, trackRange = safeRange) }
+    sliderState.value = safeValue
+
     Slider(
-        value = value.coerceIn(safeRange),
-        valueRange = safeRange,
+        state = sliderState,
         onValueChange = onValueChange,
         onValueChangeFinished = onValueChangeFinished,
         colors = sliderColors,

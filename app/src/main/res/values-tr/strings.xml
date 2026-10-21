@@ -522,10 +522,6 @@
     <string name="current_version">Güncel Sürüm</string>
     <string name="latest_version_format">En son: %s</string>
     <string name="auto_check_updates">Güncellemeleri otomatik denetle</string>
-    <string name="update_notification_channel_name">Uygulama Güncellemeleri</string>
-    <string name="update_notification_channel_desc">Yeni uygulama güncellemeleri için bildirimler</string>
-    <string name="update_notification_title">Güncelleme Mevcut</string>
-    <string name="update_notification_text">MaxTune %s artık mevcut</string>
     <string name="download">İndir</string>
     <string name="download_failed_unavailable_on_youtube">%1$s YouTube\'da kullanılamıyor ve indirilemiyor</string>
     <string name="permissions_title">MaxTune\'un en iyi şekilde çalışmasına izin verin</string>
@@ -717,7 +713,7 @@
     <string name="together_transfer_host_confirm">Yönetici sahipliği %1$s kullanıcısına devredilsin mi?</string>
     <string name="together_requesting_song_change">Yöneticiye şarkıyı değiştirmesi talep ediliyor…</string>
     <string name="together_song_change_failed">Şarkı değişimi uygulanmadı. Lütfen tekrar deneyin</string>
-    <string name="auto_check_updates_desc">GitHub\'da yeni bir kararlı sürüm çıktığında bildirim göster</string>
+    <string name="auto_check_updates_desc">GitHub\'da yeni kararlı sürümleri kontrol et ve Ayarlar\'da göster</string>
     <string name="auto_check_updates_frequency">Denetleme sıklığı</string>
     <string name="update_frequency_daily">Günlük</string>
     <string name="update_frequency_weekly">Haftalık</string>
@@ -726,4 +722,17 @@
     <string name="install_updates_permission">Güncellemeleri yüklemeye izin ver</string>
     <string name="install_updates_permission_desc">MaxTune\'un indirilen güncellemeleri tarayıcı olmadan doğrudan yüklemesine izin verir</string>
     <string name="install_updates_permission_required">MaxTune\'un güncellemeleri yüklemesine izin verin, ardından devam etmek için buraya dönün</string>
+    <string name="update_frequency_every_6_hours">6 saatte bir</string>
+    <string name="update_frequency_every_12_hours">12 saatte bir</string>
+    <string name="update_frequency_every_3_days">3 günde bir</string>
+    <string name="update_frequency_every_2_weeks">2 haftada bir</string>
+    <string name="update_skip_version">Bu sürümü atla</string>
+    <string name="update_version_skipped">%1$s sürümü atlandı</string>
+    <string name="update_release_date">Yayınlanma: %1$s</string>
+    <string name="update_download_size">Boyut: %1$s</string>
+    <string name="update_wifi_only">Yalnızca Wi-Fi</string>
+    <string name="update_wifi_only_desc">Otomatik kontrolleri ve güncelleme indirmelerini yalnızca Wi-Fi veya diğer sınırsız ağlarda yap</string>
+    <string name="update_metered_download_title">Sınırlı bağlantıyla indirilsin mi?</string>
+    <string name="update_metered_download_text">Güncellemeler yalnızca Wi-Fi üzerinden indirilecek şekilde ayarlandı, ancak mevcut bağlantı sınırlı.</string>
+    <string name="update_download_anyway">Yine de indir</string>
 </resources>

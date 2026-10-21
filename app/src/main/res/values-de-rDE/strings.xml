@@ -667,10 +667,6 @@
     <string name="changelog">Änderungsverlauf</string>
     <string name="view_changelog">Änderungsverlauf anzeigen</string>
     <string name="error_loading_changelog">Fehler beim Laden des Änderungsverlaufs</string>
-    <string name="update_notification_channel_name">App-Updates</string>
-    <string name="update_notification_channel_desc">Benachrichtigungen bei neuen App-Updates</string>
-    <string name="update_notification_title">Update verfügbar</string>
-    <string name="update_notification_text">MaxTune %s ist jetzt verfügbar</string>
     <string name="download">Herunterladen</string>
     <string name="permissions_title">Erlaube MaxTune am Besten zu funktionieren</string>
     <string name="permissions_subtitle">Wir verwenden einige Berechtigungen um deine Musik zuverlässig zu spielen und verwalten. Diese kannst du jederzeit in den Systemeinstellungen verändern.</string>
@@ -910,7 +906,7 @@
     <string name="resume_logs">Setze Logs fort</string>
     <string name="jump_to_latest_log">Springe zum neuesten Log</string>
     <string name="copy_log_entry">Logeintrag kopieren</string>
-    <string name="auto_check_updates_desc">Benachrichtigung anzeigen, wenn auf GitHub eine neue stabile Version verfügbar ist</string>
+    <string name="auto_check_updates_desc">Auf GitHub nach neuen stabilen Versionen suchen und sie in den Einstellungen anzeigen</string>
     <string name="check_for_update">Auf Update überprüfen</string>
     <string name="download_complete">Herunterladen abgeschlossen</string>
     <string name="onboarding_gms_variant">GMS-Edition</string>
@@ -1115,4 +1111,17 @@
     <string name="install_updates_permission">Installation von Updates erlauben</string>
     <string name="install_updates_permission_desc">Erlaubt MaxTune, heruntergeladene Updates direkt und ohne Browser zu installieren</string>
     <string name="install_updates_permission_required">Erlaube MaxTune, Updates zu installieren, und kehre dann hierher zurück, um fortzufahren</string>
+    <string name="update_frequency_every_6_hours">Alle 6 Stunden</string>
+    <string name="update_frequency_every_12_hours">Alle 12 Stunden</string>
+    <string name="update_frequency_every_3_days">Alle 3 Tage</string>
+    <string name="update_frequency_every_2_weeks">Alle 2 Wochen</string>
+    <string name="update_skip_version">Diese Version überspringen</string>
+    <string name="update_version_skipped">Version %1$s wird übersprungen</string>
+    <string name="update_release_date">Veröffentlicht am %1$s</string>
+    <string name="update_download_size">Größe: %1$s</string>
+    <string name="update_wifi_only">Nur über WLAN</string>
+    <string name="update_wifi_only_desc">Automatische Prüfungen und Update-Downloads nur über WLAN oder andere nicht getaktete Netzwerke</string>
+    <string name="update_metered_download_title">Über getaktete Verbindung herunterladen?</string>
+    <string name="update_metered_download_text">Updates sollen nur über WLAN heruntergeladen werden, aber die aktuelle Verbindung ist getaktet.</string>
+    <string name="update_download_anyway">Trotzdem herunterladen</string>
 </resources>

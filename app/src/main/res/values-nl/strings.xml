@@ -367,7 +367,7 @@
         <item quantity="other">%d mixen</item>
     </plurals>
     <string name="auto_check_updates">Automatisch controleren op updates</string>
-    <string name="auto_check_updates_desc">Toon een melding wanneer er een nieuwe stabiele versie beschikbaar is op GitHub</string>
+    <string name="auto_check_updates_desc">Controleer GitHub op nieuwe stabiele versies en toon ze in Instellingen</string>
     <string name="auto_check_updates_frequency">Controlefrequentie</string>
     <string name="update_frequency_daily">Dagelijks</string>
     <string name="update_frequency_weekly">Wekelijks</string>
@@ -376,4 +376,17 @@
     <string name="install_updates_permission">Installeren van updates toestaan</string>
     <string name="install_updates_permission_desc">Laat MaxTune gedownloade updates rechtstreeks installeren, zonder browser</string>
     <string name="install_updates_permission_required">Sta toe dat MaxTune updates installeert en keer dan hierheen terug om verder te gaan</string>
+    <string name="update_frequency_every_6_hours">Elke 6 uur</string>
+    <string name="update_frequency_every_12_hours">Elke 12 uur</string>
+    <string name="update_frequency_every_3_days">Elke 3 dagen</string>
+    <string name="update_frequency_every_2_weeks">Elke 2 weken</string>
+    <string name="update_skip_version">Deze versie overslaan</string>
+    <string name="update_version_skipped">Versie %1$s wordt overgeslagen</string>
+    <string name="update_release_date">Uitgebracht op %1$s</string>
+    <string name="update_download_size">Grootte: %1$s</string>
+    <string name="update_wifi_only">Alleen via wifi</string>
+    <string name="update_wifi_only_desc">Automatische controles en het downloaden van updates alleen via wifi of andere onbeperkte netwerken</string>
+    <string name="update_metered_download_title">Downloaden via een verbinding met datalimiet?</string>
+    <string name="update_metered_download_text">Updates worden alleen via wifi gedownload, maar de huidige verbinding heeft een datalimiet.</string>
+    <string name="update_download_anyway">Toch downloaden</string>
 </resources>
