@@ -9,7 +9,13 @@
 
 package moe.rukamori.archivetune.ui.screens.settings
 
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -18,6 +24,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -33,7 +40,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Badge
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -44,6 +50,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.LoadingIndicator
+import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedListItem
@@ -52,6 +59,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
+import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -59,6 +67,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
@@ -753,10 +762,16 @@ private fun AboutSuccessContent(
             }
         }
 
-        item(key = "project_information", contentType = "about_actions") {
+        items(
+            count = model.sections.size,
+            key = { index -> "section_${model.sections[index].id}" },
+            contentType = { "about_section" },
+        ) { index ->
+            val section = model.sections[index]
             AboutContentContainer {
-                AboutProjectInformationSection(
-                    actions = model.actions,
+                AboutActionSectionContent(
+                    title = stringResource(section.titleResId),
+                    actions = section.actions,
                     onOpenUri = onOpenUri,
                     onOpenTranslationContributors = onOpenTranslationContributors,
                     onOpenLegalNotice = onOpenLegalNotice,
@@ -807,66 +822,93 @@ private fun AboutIdentityCard(
     ) {
         AboutIdentity(
             model = model,
-            horizontalAlignment = Alignment.CenterHorizontally,
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .padding(AboutSpacing.md),
+                    .padding(20.dp),
         )
     }
 }
 
+// App icon on the left; name, tagline and build badges on the right.
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun AboutIdentity(
     model: AboutUiModel,
-    horizontalAlignment: Alignment.Horizontal,
     modifier: Modifier = Modifier,
 ) {
-    Column(
+    Row(
         modifier = modifier,
-        horizontalAlignment = horizontalAlignment,
-        verticalArrangement = Arrangement.spacedBy(AboutSpacing.sm),
+        horizontalArrangement = Arrangement.spacedBy(AboutSpacing.sm),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        SurfaceAppIcon()
-        Text(
-            text = stringResource(model.appNameResId),
-            style = MaterialTheme.typography.headlineSmallEmphasized,
-            color = MaterialTheme.colorScheme.onSurface,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(AboutSpacing.xs, horizontalAlignment),
-            verticalArrangement = Arrangement.spacedBy(AboutSpacing.xs),
+        AnimatedAppIcon()
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
-            AboutMetadataBadge(text = model.versionName)
-            model.buildHash?.let { buildHash ->
-                AboutMetadataBadge(text = buildHash)
+            Text(
+                text = stringResource(model.appNameResId),
+                style = MaterialTheme.typography.headlineSmallEmphasized,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = stringResource(model.taglineResId),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            FlowRow(
+                modifier = Modifier.padding(top = AboutSpacing.xs),
+                horizontalArrangement = Arrangement.spacedBy(AboutSpacing.xs),
+                verticalArrangement = Arrangement.spacedBy(AboutSpacing.xs),
+            ) {
+                AboutMetadataBadge(text = model.versionName)
+                model.buildHash?.let { buildHash ->
+                    AboutMetadataBadge(text = buildHash)
+                }
+                AboutMetadataBadge(text = model.buildVariant)
             }
-            AboutMetadataBadge(text = model.buildVariant)
         }
     }
 }
 
+// App glyph on a slowly rotating expressive "cookie" shape; only the shape rotates.
 @Composable
-private fun SurfaceAppIcon(modifier: Modifier = Modifier) {
-    androidx.compose.material3.Surface(
-        modifier = modifier,
-        shape = CircleShape,
-        color = MaterialTheme.colorScheme.primaryContainer,
-        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+private fun AnimatedAppIcon(modifier: Modifier = Modifier) {
+    val cookieShape = MaterialShapes.Cookie9Sided.toShape()
+    val rotation =
+        rememberInfiniteTransition(label = "aboutAppIcon").animateFloat(
+            initialValue = 0f,
+            targetValue = 360f,
+            animationSpec =
+                infiniteRepeatable(
+                    animation = tween(durationMillis = AppIconRotationMillis, easing = LinearEasing),
+                ),
+            label = "aboutAppIconRotation",
+        )
+    val containerColor = MaterialTheme.colorScheme.primary
+    val iconTint = MaterialTheme.colorScheme.onPrimary
+    val iconColorFilter = remember(iconTint) { ColorFilter.tint(iconTint) }
+
+    Box(
+        modifier = modifier.size(72.dp),
+        contentAlignment = Alignment.Center,
     ) {
-        val iconTint = MaterialTheme.colorScheme.onPrimaryContainer
-        val iconColorFilter = remember(iconTint) { ColorFilter.tint(iconTint) }
+        Box(
+            modifier =
+                Modifier
+                    .matchParentSize()
+                    // Reading the value inside the layer block redraws without recomposing.
+                    .graphicsLayer { rotationZ = rotation.value }
+                    .background(color = containerColor, shape = cookieShape),
+        )
         Image(
             painter = painterResource(R.drawable.about_splash),
             contentDescription = null,
             colorFilter = iconColorFilter,
-            modifier =
-                Modifier
-                    .padding(AboutSpacing.sm)
-                    .size(64.dp),
+            modifier = Modifier.size(42.dp),
         )
     }
 }
@@ -891,7 +933,39 @@ private fun AboutMetadataBadge(
 }
 
 @Composable
-private fun AboutProjectInformationSection(
+private fun AboutActionSectionContent(
+    title: String,
+    actions: AboutActionCollection,
+    onOpenUri: (String) -> Unit,
+    onOpenTranslationContributors: () -> Unit,
+    onOpenLegalNotice: () -> Unit,
+    onOpenDependencyLicenses: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(AboutSpacing.xs),
+    ) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(start = AboutSpacing.xs, top = AboutSpacing.xs),
+        )
+        AboutActionList(
+            actions = actions,
+            onOpenUri = onOpenUri,
+            onOpenTranslationContributors = onOpenTranslationContributors,
+            onOpenLegalNotice = onOpenLegalNotice,
+            onOpenDependencyLicenses = onOpenDependencyLicenses,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+}
+
+@Composable
+private fun AboutActionList(
     actions: AboutActionCollection,
     onOpenUri: (String) -> Unit,
     onOpenTranslationContributors: () -> Unit,
@@ -925,7 +999,14 @@ private fun AboutProjectInformationSection(
 
             AboutActionListItem(
                 title = stringResource(action.labelResId),
+                subtitle = stringResource(action.subtitleResId),
                 iconResId = action.iconResId,
+                // Links leave the app; dialogs stay inside it.
+                trailingIconResId =
+                    when (action) {
+                        is AboutActionUiModel.Link -> R.drawable.open_in_new
+                        is AboutActionUiModel.Dialog -> R.drawable.chevron_right
+                    },
                 index = index,
                 itemCount = actions.size,
                 onClick = onClick,
@@ -937,7 +1018,9 @@ private fun AboutProjectInformationSection(
 @Composable
 private fun AboutActionListItem(
     title: String,
+    subtitle: String,
     iconResId: Int,
+    trailingIconResId: Int,
     index: Int,
     itemCount: Int,
     onClick: () -> Unit,
@@ -949,16 +1032,23 @@ private fun AboutActionListItem(
         modifier =
             modifier
                 .fillMaxWidth()
-                .heightIn(min = 64.dp),
+                .heightIn(min = 72.dp),
         colors = AboutListItemDefaults.colors(),
         leadingContent = {
             AboutLeadingIcon(iconResId = iconResId)
         },
         trailingContent = {
             Icon(
-                painter = painterResource(R.drawable.arrow_forward),
+                painter = painterResource(trailingIconResId),
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        },
+        supportingContent = {
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         },
         content = {
@@ -1004,6 +1094,8 @@ private object AboutSpacing {
     val sm = 16.dp
     val md = 24.dp
 }
+
+private const val AppIconRotationMillis = 28_000
 
 private object AboutListItemDefaults {
     @Composable

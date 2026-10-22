@@ -250,4 +250,13 @@
     <string name="about_legal_notice">Licens och garanti</string>
     <string name="about_legal_notice_view_license">Läs GNU GPL v3</string>
     <string name="about_legal_notice_view_source">Visa källkod</string>
+    <string name="about_tagline">Gratis musikspelare med öppen källkod</string>
+    <string name="about_section_support_community">Stöd och community</string>
+    <string name="about_section_legal">Juridiskt</string>
+    <string name="about_donate_subtitle">Stöd utvecklingen på Ko-fi</string>
+    <string name="about_github_subtitle">Källkod, ärenden och versioner</string>
+    <string name="about_telegram_subtitle">Community och meddelanden</string>
+    <string name="about_privacy_subtitle">Integritetspolicy</string>
+    <string name="about_legal_notice_subtitle">GNU GPL v3 · ingen garanti</string>
+    <string name="about_license_subtitle">Bibliotek med öppen källkod</string>
 </resources>

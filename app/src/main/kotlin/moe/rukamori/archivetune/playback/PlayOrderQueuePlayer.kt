@@ -28,7 +28,7 @@ import timber.log.Timber
  * (androidx/media#2192). So with shuffle on, the car listed the songs in an order they do not play
  * in, and the playing song was rarely the one in view.
  *
- * This wrapper publishes the queue the way it actually plays: a few of the items played just before
+ * This wrapper publishes the queue the way it actually plays: at most one item played just before
  * the current one (so the list can be scrolled back), the current item, then the upcoming items in
  * play order, with shuffle and repeat-all applied. Everything else is forwarded unchanged, and
  * index-based commands from controllers (jumping to a queue item, adding, removing, moving or
@@ -234,11 +234,11 @@ class PlayOrderQueuePlayer(
 
         /**
          * Most already-played items listed above the current one, so the Queue can be scrolled
-         * back as well. Android Auto opens the Queue at the top and jumps back there whenever the
-         * playback state changes (androidx/media#2192), so this stays small enough for the
-         * playing song and the one after it to remain on the first screen of the list.
+         * back by one song. Android Auto opens the Queue at the top and jumps back there whenever
+         * the playback state changes (androidx/media#2192), so only the song played just before
+         * the current one is listed above it.
          */
-        const val MAX_HISTORY_ITEMS = 2
+        const val MAX_HISTORY_ITEMS = 1
 
         /**
          * Up to [MAX_HISTORY_ITEMS] items played before the current one, the current item, then

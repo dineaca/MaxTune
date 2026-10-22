@@ -132,8 +132,6 @@
     <string name="install_updates_permission">Tillåt installation av uppdateringar</string>
     <string name="install_updates_permission_desc">Låter MaxTune installera nedladdade uppdateringar direkt, utan webbläsare</string>
     <string name="install_updates_permission_required">Tillåt MaxTune att installera uppdateringar och gå sedan tillbaka hit för att fortsätta</string>
-    <string name="update_frequency_every_6_hours">Var 6:e timme</string>
-    <string name="update_frequency_every_12_hours">Var 12:e timme</string>
     <string name="update_frequency_every_3_days">Var 3:e dag</string>
     <string name="update_frequency_every_2_weeks">Varannan vecka</string>
     <string name="update_skip_version">Hoppa över den här versionen</string>
@@ -145,4 +143,5 @@
     <string name="update_metered_download_title">Ladda ned via en datadebiterad anslutning?</string>
     <string name="update_metered_download_text">Uppdateringar är inställda att laddas ned endast via Wi-Fi, men den aktuella anslutningen är datadebiterad.</string>
     <string name="update_download_anyway">Ladda ned ändå</string>
+    <string name="update_new_version">Ny version: %1$s</string>
 </resources>

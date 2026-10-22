@@ -250,4 +250,13 @@
     <string name="about_legal_notice">لیسانس و ضمانت</string>
     <string name="about_legal_notice_view_license">GNU GPL v3-ü اوخویون</string>
     <string name="about_legal_notice_view_source">منبع کودونو گؤستر</string>
+    <string name="about_tagline">پولسوز و آچیق منبع‌لی موسیقی اوخودوجوسو</string>
+    <string name="about_section_support_community">دستک و ایجما</string>
+    <string name="about_section_legal">حقوقی</string>
+    <string name="about_donate_subtitle">Ko-fi اوزرینده گلیشدیرمه‌نی دستکله</string>
+    <string name="about_github_subtitle">منبع کودو، سورونلار و نسخه‌لر</string>
+    <string name="about_telegram_subtitle">ایجما و ائلانلار</string>
+    <string name="about_privacy_subtitle">گیزلیلیک سیاستی</string>
+    <string name="about_legal_notice_subtitle">GNU GPL v3 · ضمانت یوخدور</string>
+    <string name="about_license_subtitle">آچیق منبع‌لی کیتابخانالار</string>
 </resources>

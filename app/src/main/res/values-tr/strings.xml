@@ -722,8 +722,6 @@
     <string name="install_updates_permission">Güncellemeleri yüklemeye izin ver</string>
     <string name="install_updates_permission_desc">MaxTune\'un indirilen güncellemeleri tarayıcı olmadan doğrudan yüklemesine izin verir</string>
     <string name="install_updates_permission_required">MaxTune\'un güncellemeleri yüklemesine izin verin, ardından devam etmek için buraya dönün</string>
-    <string name="update_frequency_every_6_hours">6 saatte bir</string>
-    <string name="update_frequency_every_12_hours">12 saatte bir</string>
     <string name="update_frequency_every_3_days">3 günde bir</string>
     <string name="update_frequency_every_2_weeks">2 haftada bir</string>
     <string name="update_skip_version">Bu sürümü atla</string>
@@ -735,4 +733,5 @@
     <string name="update_metered_download_title">Sınırlı bağlantıyla indirilsin mi?</string>
     <string name="update_metered_download_text">Güncellemeler yalnızca Wi-Fi üzerinden indirilecek şekilde ayarlandı, ancak mevcut bağlantı sınırlı.</string>
     <string name="update_download_anyway">Yine de indir</string>
+    <string name="update_new_version">Yeni sürüm: %1$s</string>
 </resources>

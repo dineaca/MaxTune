@@ -200,8 +200,6 @@
     <string name="install_updates_permission">Dovoli nameščanje posodobitev</string>
     <string name="install_updates_permission_desc">Aplikaciji MaxTune omogoča neposredno nameščanje prenesenih posodobitev, brez brskalnika</string>
     <string name="install_updates_permission_required">Aplikaciji MaxTune dovolite nameščanje posodobitev, nato se vrnite sem, da nadaljujete</string>
-    <string name="update_frequency_every_6_hours">Vsakih 6 ur</string>
-    <string name="update_frequency_every_12_hours">Vsakih 12 ur</string>
     <string name="update_frequency_every_3_days">Vsake 3 dni</string>
     <string name="update_frequency_every_2_weeks">Vsaka 2 tedna</string>
     <string name="update_skip_version">Preskoči to različico</string>
@@ -213,4 +211,5 @@
     <string name="update_metered_download_title">Želite prenesti prek omejene povezave?</string>
     <string name="update_metered_download_text">Posodobitve so nastavljene za prenos samo prek omrežja Wi-Fi, vendar je trenutna povezava omejena.</string>
     <string name="update_download_anyway">Vseeno prenesi</string>
+    <string name="update_new_version">Nova različica: %1$s</string>
 </resources>

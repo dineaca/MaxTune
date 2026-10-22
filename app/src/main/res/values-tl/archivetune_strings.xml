@@ -468,4 +468,13 @@
     <string name="about_legal_notice">Lisensya at warranty</string>
     <string name="about_legal_notice_view_license">Basahin ang GNU GPL v3</string>
     <string name="about_legal_notice_view_source">Tingnan ang source code</string>
+    <string name="about_tagline">Libre at open-source na music player</string>
+    <string name="about_section_support_community">Suporta at komunidad</string>
+    <string name="about_section_legal">Legal</string>
+    <string name="about_donate_subtitle">Suportahan ang development sa Ko-fi</string>
+    <string name="about_github_subtitle">Source code, mga isyu at release</string>
+    <string name="about_telegram_subtitle">Komunidad at mga anunsyo</string>
+    <string name="about_privacy_subtitle">Patakaran sa privacy</string>
+    <string name="about_legal_notice_subtitle">GNU GPL v3 · walang warranty</string>
+    <string name="about_license_subtitle">Mga open-source na library</string>
 </resources>

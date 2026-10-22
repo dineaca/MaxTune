@@ -214,8 +214,6 @@
     <string name="install_updates_permission">अपडेट इंस्टॉल करने की अनुमति दें</string>
     <string name="install_updates_permission_desc">MaxTune को डाउनलोड किए गए अपडेट सीधे, ब्राउज़र के बिना इंस्टॉल करने देता है</string>
     <string name="install_updates_permission_required">MaxTune को अपडेट इंस्टॉल करने की अनुमति दें, फिर जारी रखने के लिए यहाँ लौटें</string>
-    <string name="update_frequency_every_6_hours">हर 6 घंटे</string>
-    <string name="update_frequency_every_12_hours">हर 12 घंटे</string>
     <string name="update_frequency_every_3_days">हर 3 दिन</string>
     <string name="update_frequency_every_2_weeks">हर 2 हफ़्ते</string>
     <string name="update_skip_version">यह संस्करण छोड़ें</string>
@@ -227,4 +225,5 @@
     <string name="update_metered_download_title">सीमित कनेक्शन पर डाउनलोड करें?</string>
     <string name="update_metered_download_text">अपडेट केवल Wi-Fi पर डाउनलोड होने के लिए सेट हैं, लेकिन मौजूदा कनेक्शन सीमित है।</string>
     <string name="update_download_anyway">फिर भी डाउनलोड करें</string>
+    <string name="update_new_version">नया संस्करण: %1$s</string>
 </resources>

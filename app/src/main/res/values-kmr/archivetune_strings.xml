@@ -250,4 +250,13 @@
     <string name="about_legal_notice">Lîsans û garantî</string>
     <string name="about_legal_notice_view_license">GNU GPL v3 bixwîne</string>
     <string name="about_legal_notice_view_source">Koda çavkaniyê nîşan bide</string>
+    <string name="about_tagline">Lîstikvana muzîkê ya belaş û çavkaniya vekirî</string>
+    <string name="about_section_support_community">Piştgirî û civak</string>
+    <string name="about_section_legal">Hiqûqî</string>
+    <string name="about_donate_subtitle">Li ser Ko-fi piştgiriya pêşxistinê bike</string>
+    <string name="about_github_subtitle">Koda çavkaniyê, pirsgirêk û weşan</string>
+    <string name="about_telegram_subtitle">Civak û daxuyanî</string>
+    <string name="about_privacy_subtitle">Polîtîkaya nepeniyê</string>
+    <string name="about_legal_notice_subtitle">GNU GPL v3 · bê garantî</string>
+    <string name="about_license_subtitle">Pirtûkxaneyên çavkaniya vekirî</string>
 </resources>

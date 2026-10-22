@@ -278,4 +278,13 @@
     <string name="about_legal_notice">လိုင်စင်နှင့် အာမခံချက်</string>
     <string name="about_legal_notice_view_license">GNU GPL v3 ကို ဖတ်ရန်</string>
     <string name="about_legal_notice_view_source">ရင်းမြစ်ကုဒ်ကို ကြည့်ရန်</string>
+    <string name="about_tagline">အခမဲ့ open-source ဂီတဖွင့်စက်</string>
+    <string name="about_section_support_community">ပံ့ပိုးမှုနှင့် အသိုင်းအဝိုင်း</string>
+    <string name="about_section_legal">ဥပဒေဆိုင်ရာ</string>
+    <string name="about_donate_subtitle">Ko-fi တွင် ဖွံ့ဖြိုးရေးကို ပံ့ပိုးပါ</string>
+    <string name="about_github_subtitle">ရင်းမြစ်ကုဒ်၊ ပြဿနာများနှင့် ထုတ်ဝေမှုများ</string>
+    <string name="about_telegram_subtitle">အသိုင်းအဝိုင်းနှင့် ကြေညာချက်များ</string>
+    <string name="about_privacy_subtitle">ကိုယ်ရေးကိုယ်တာ မူဝါဒ</string>
+    <string name="about_legal_notice_subtitle">GNU GPL v3 · အာမခံချက်မရှိ</string>
+    <string name="about_license_subtitle">Open-source စာကြည့်တိုက်များ</string>
 </resources>

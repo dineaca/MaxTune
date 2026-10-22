@@ -31,6 +31,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.layout.LazyLayoutCacheWindow
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 
@@ -107,6 +108,9 @@ private val HomeFeedMaxWidth = 1_200.dp
 private val HomeSectionSpacing = 18.dp
 
 @OptIn(ExperimentalFoundationApi::class)
+private val HomeFeedCacheWindow = LazyLayoutCacheWindow(aheadFraction = 1f, behindFraction = 0.5f)
+
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun HomeScreen(
     navController: NavController,
@@ -138,7 +142,12 @@ fun HomeScreen(
         }
     }
 
-    val lazyListState = rememberLazyListState()
+    // Home shelves are tall and heavy (nested rows of artwork). The default prefetch only prepares
+    // the single next item, which is often just a section header, so the following shelf ended up
+    // being composed inside the scroll frame that revealed it. A cache window composes shelves
+    // ahead of the viewport during idle frame time and keeps recently passed ones alive, so they
+    // do not have to be rebuilt when scrolling back.
+    val lazyListState = rememberLazyListState(cacheWindow = HomeFeedCacheWindow)
     val forgottenFavoritesGridState = rememberLazyGridState()
     val scope = rememberCoroutineScope()
 

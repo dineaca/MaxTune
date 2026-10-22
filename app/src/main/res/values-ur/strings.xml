@@ -1156,8 +1156,6 @@
     <string name="install_updates_permission">پیش رفتات نصب کرنے کی اجازت دیں</string>
     <string name="install_updates_permission_desc">‫MaxTune کو ڈاؤنلوڈ کی گئی پیش رفتات براؤزر کے بغیر براہ راست نصب کرنے دیتا ہے</string>
     <string name="install_updates_permission_required">‫MaxTune کو پیش رفتات نصب کرنے کی اجازت دیں، پھر جاری رکھنے کے لیے یہاں واپس آئیں</string>
-    <string name="update_frequency_every_6_hours">ہر 6 گھنٹے</string>
-    <string name="update_frequency_every_12_hours">ہر 12 گھنٹے</string>
     <string name="update_frequency_every_3_days">ہر 3 دن</string>
     <string name="update_frequency_every_2_weeks">ہر 2 ہفتے</string>
     <string name="update_skip_version">اس نسخے کو چھوڑیں</string>
@@ -1169,4 +1167,5 @@
     <string name="update_metered_download_title">محدود کنکشن پر ڈاؤنلوڈ کریں؟</string>
     <string name="update_metered_download_text">پیش رفتات صرف Wi-Fi پر ڈاؤنلوڈ ہونے کے لیے مقرر ہیں، لیکن موجودہ کنکشن محدود ہے۔</string>
     <string name="update_download_anyway">پھر بھی ڈاؤنلوڈ کریں</string>
+    <string name="update_new_version">نیا نسخہ: %1$s</string>
 </resources>

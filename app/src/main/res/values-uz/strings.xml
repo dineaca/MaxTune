@@ -176,8 +176,6 @@
     <string name="install_updates_permission">Yangilanishlarni o\'rnatishga ruxsat berish</string>
     <string name="install_updates_permission_desc">MaxTune yuklab olingan yangilanishlarni brauzersiz bevosita o\'rnatishiga imkon beradi</string>
     <string name="install_updates_permission_required">MaxTune yangilanishlarni o\'rnatishiga ruxsat bering, so\'ng davom etish uchun shu yerga qayting</string>
-    <string name="update_frequency_every_6_hours">Har 6 soatda</string>
-    <string name="update_frequency_every_12_hours">Har 12 soatda</string>
     <string name="update_frequency_every_3_days">Har 3 kunda</string>
     <string name="update_frequency_every_2_weeks">Har 2 haftada</string>
     <string name="update_skip_version">Bu versiyani o\'tkazib yuborish</string>
@@ -189,4 +187,5 @@
     <string name="update_metered_download_title">Cheklangan ulanish orqali yuklab olinsinmi?</string>
     <string name="update_metered_download_text">Yangilanishlar faqat Wi-Fi orqali yuklab olinadigan qilib sozlangan, lekin joriy ulanish cheklangan.</string>
     <string name="update_download_anyway">Baribir yuklab olish</string>
+    <string name="update_new_version">Yangi versiya: %1$s</string>
 </resources>

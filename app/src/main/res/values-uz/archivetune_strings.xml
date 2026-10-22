@@ -253,4 +253,13 @@
     <string name="about_legal_notice">Litsenziya va kafolat</string>
     <string name="about_legal_notice_view_license">GNU GPL v3 ni oʻqish</string>
     <string name="about_legal_notice_view_source">Manba kodini koʻrish</string>
+    <string name="about_tagline">Bepul va ochiq kodli musiqa pleyeri</string>
+    <string name="about_section_support_community">Qoʻllab-quvvatlash va hamjamiyat</string>
+    <string name="about_section_legal">Huquqiy maʼlumot</string>
+    <string name="about_donate_subtitle">Ko-fi orqali ishlab chiqishni qoʻllab-quvvatlang</string>
+    <string name="about_github_subtitle">Manba kodi, muammolar va relizlar</string>
+    <string name="about_telegram_subtitle">Hamjamiyat va eʼlonlar</string>
+    <string name="about_privacy_subtitle">Maxfiylik siyosati</string>
+    <string name="about_legal_notice_subtitle">GNU GPL v3 · kafolatsiz</string>
+    <string name="about_license_subtitle">Ochiq kodli kutubxonalar</string>
 </resources>

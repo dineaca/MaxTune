@@ -319,4 +319,13 @@
     <string name="about_legal_notice">உரிமம் மற்றும் உத்தரவாதம்</string>
     <string name="about_legal_notice_view_license">GNU GPL v3-ஐப் படிக்கவும்</string>
     <string name="about_legal_notice_view_source">மூலக் குறியீட்டைக் காண்க</string>
+    <string name="about_tagline">இலவச, திறந்த மூல இசை இயக்கி</string>
+    <string name="about_section_support_community">ஆதரவு மற்றும் சமூகம்</string>
+    <string name="about_section_legal">சட்டத் தகவல்</string>
+    <string name="about_donate_subtitle">Ko-fi-இல் மேம்பாட்டை ஆதரியுங்கள்</string>
+    <string name="about_github_subtitle">மூலக் குறியீடு, சிக்கல்கள் மற்றும் வெளியீடுகள்</string>
+    <string name="about_telegram_subtitle">சமூகம் மற்றும் அறிவிப்புகள்</string>
+    <string name="about_privacy_subtitle">தனியுரிமைக் கொள்கை</string>
+    <string name="about_legal_notice_subtitle">GNU GPL v3 · உத்தரவாதம் இல்லை</string>
+    <string name="about_license_subtitle">திறந்த மூல நூலகங்கள்</string>
 </resources>

@@ -665,8 +665,6 @@
     <string name="install_updates_permission">Consenti l\'installazione degli aggiornamenti</string>
     <string name="install_updates_permission_desc">Permette a MaxTune di installare direttamente gli aggiornamenti scaricati, senza usare il browser</string>
     <string name="install_updates_permission_required">Consenti a MaxTune di installare gli aggiornamenti, poi torna qui per continuare</string>
-    <string name="update_frequency_every_6_hours">Ogni 6 ore</string>
-    <string name="update_frequency_every_12_hours">Ogni 12 ore</string>
     <string name="update_frequency_every_3_days">Ogni 3 giorni</string>
     <string name="update_frequency_every_2_weeks">Ogni 2 settimane</string>
     <string name="update_skip_version">Salta questa versione</string>
@@ -678,4 +676,5 @@
     <string name="update_metered_download_title">Scaricare con una connessione a consumo?</string>
     <string name="update_metered_download_text">Gli aggiornamenti sono impostati per essere scaricati solo tramite Wi-Fi, ma la connessione attuale è a consumo.</string>
     <string name="update_download_anyway">Scarica comunque</string>
+    <string name="update_new_version">Nuova versione: %1$s</string>
 </resources>

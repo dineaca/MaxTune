@@ -1142,8 +1142,6 @@
     <string name="install_updates_permission">允许安装更新</string>
     <string name="install_updates_permission_desc">允许 MaxTune 直接安装已下载的更新，无需通过浏览器</string>
     <string name="install_updates_permission_required">请允许 MaxTune 安装更新，然后返回此处继续</string>
-    <string name="update_frequency_every_6_hours">每 6 小时</string>
-    <string name="update_frequency_every_12_hours">每 12 小时</string>
     <string name="update_frequency_every_3_days">每 3 天</string>
     <string name="update_frequency_every_2_weeks">每 2 周</string>
     <string name="update_skip_version">跳过此版本</string>
@@ -1155,4 +1153,5 @@
     <string name="update_metered_download_title">要使用按流量计费的网络下载吗？</string>
     <string name="update_metered_download_text">更新已设置为仅通过 Wi-Fi 下载，但当前网络按流量计费。</string>
     <string name="update_download_anyway">仍然下载</string>
+    <string name="update_new_version">新版本：%1$s</string>
 </resources>

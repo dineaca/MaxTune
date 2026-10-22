@@ -382,4 +382,13 @@
     <string name="about_legal_notice">สัญญาอนุญาตและการรับประกัน</string>
     <string name="about_legal_notice_view_license">อ่าน GNU GPL v3</string>
     <string name="about_legal_notice_view_source">ดูซอร์สโค้ด</string>
+    <string name="about_tagline">เครื่องเล่นเพลงฟรีและโอเพนซอร์ส</string>
+    <string name="about_section_support_community">การสนับสนุนและชุมชน</string>
+    <string name="about_section_legal">ข้อมูลทางกฎหมาย</string>
+    <string name="about_donate_subtitle">สนับสนุนการพัฒนาบน Ko-fi</string>
+    <string name="about_github_subtitle">ซอร์สโค้ด ปัญหา และรุ่นที่เผยแพร่</string>
+    <string name="about_telegram_subtitle">ชุมชนและประกาศ</string>
+    <string name="about_privacy_subtitle">นโยบายความเป็นส่วนตัว</string>
+    <string name="about_legal_notice_subtitle">GNU GPL v3 · ไม่มีการรับประกัน</string>
+    <string name="about_license_subtitle">ไลบรารีโอเพนซอร์ส</string>
 </resources>

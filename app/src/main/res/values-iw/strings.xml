@@ -1039,8 +1039,6 @@
     <string name="install_updates_permission">אפשר התקנת עדכונים</string>
     <string name="install_updates_permission_desc">מאפשר ל-MaxTune להתקין עדכונים שהורדו ישירות, ללא דפדפן</string>
     <string name="install_updates_permission_required">אפשר ל-MaxTune להתקין עדכונים, ולאחר מכן חזור לכאן כדי להמשיך</string>
-    <string name="update_frequency_every_6_hours">כל 6 שעות</string>
-    <string name="update_frequency_every_12_hours">כל 12 שעות</string>
     <string name="update_frequency_every_3_days">כל 3 ימים</string>
     <string name="update_frequency_every_2_weeks">כל שבועיים</string>
     <string name="update_skip_version">דילוג על גרסה זו</string>
@@ -1052,4 +1050,5 @@
     <string name="update_metered_download_title">להוריד בחיבור עם הגבלת נתונים?</string>
     <string name="update_metered_download_text">העדכונים מוגדרים להורדה רק ב-Wi-Fi, אך החיבור הנוכחי מוגבל בנתונים.</string>
     <string name="update_download_anyway">להוריד בכל זאת</string>
+    <string name="update_new_version">גרסה חדשה: %1$s</string>
 </resources>

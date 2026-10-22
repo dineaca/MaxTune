@@ -192,6 +192,14 @@
   </tbody>
 </table>
 
+<p>
+  Direct APK download (latest release):
+  <a href="https://github.com/dineaca/MaxTune/releases/latest/download/app-gms-mobile-universal-release.apk"><b>GMS</b></a> •
+  <a href="https://github.com/dineaca/MaxTune/releases/latest/download/app-foss-mobile-universal-release.apk"><b>FOSS</b></a> •
+  <a href="https://github.com/dineaca/MaxTune/releases/latest/download/app-gms-tv-universal-release.apk"><b>Android TV</b></a> •
+  <a href="https://github.com/dineaca/MaxTune/releases/latest"><b>All variants</b></a>
+</p>
+
 <h2>Nightly Build</h2>
 
 <table>

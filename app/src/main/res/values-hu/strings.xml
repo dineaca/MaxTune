@@ -203,8 +203,6 @@
     <string name="install_updates_permission">Frissítések telepítésének engedélyezése</string>
     <string name="install_updates_permission_desc">Lehetővé teszi, hogy a MaxTune közvetlenül, böngésző nélkül telepítse a letöltött frissítéseket</string>
     <string name="install_updates_permission_required">Engedélyezd a MaxTune-nak a frissítések telepítését, majd térj vissza ide a folytatáshoz</string>
-    <string name="update_frequency_every_6_hours">6 óránként</string>
-    <string name="update_frequency_every_12_hours">12 óránként</string>
     <string name="update_frequency_every_3_days">3 naponta</string>
     <string name="update_frequency_every_2_weeks">2 hetente</string>
     <string name="update_skip_version">Verzió kihagyása</string>
@@ -216,4 +214,5 @@
     <string name="update_metered_download_title">Letöltés forgalomkorlátos kapcsolaton?</string>
     <string name="update_metered_download_text">A frissítések letöltése csak Wi-Fi-n engedélyezett, de a jelenlegi kapcsolat forgalomkorlátos.</string>
     <string name="update_download_anyway">Letöltés mégis</string>
+    <string name="update_new_version">Új verzió: %1$s</string>
 </resources>

@@ -223,6 +223,7 @@ import moe.rukamori.archivetune.constants.SearchSourceKey
 import moe.rukamori.archivetune.constants.StopMusicOnTaskClearKey
 import moe.rukamori.archivetune.constants.AvailableUpdateVersionKey
 import moe.rukamori.archivetune.constants.SkippedUpdateVersionKey
+import moe.rukamori.archivetune.constants.DismissedUpdateBannerVersionKey
 import moe.rukamori.archivetune.constants.UseSystemFontKey
 import moe.rukamori.archivetune.db.MusicDatabase
 import moe.rukamori.archivetune.downloads.RestoredDownloadsRepository
@@ -254,6 +255,7 @@ import moe.rukamori.archivetune.playback.queues.LocalAlbumRadio
 import moe.rukamori.archivetune.playback.queues.Queue
 import moe.rukamori.archivetune.playback.queues.YouTubeAlbumRadio
 import moe.rukamori.archivetune.playback.queues.YouTubeQueue
+import moe.rukamori.archivetune.ui.component.AppUpdateBanner
 import moe.rukamori.archivetune.ui.component.BottomSheetMenu
 import moe.rukamori.archivetune.ui.component.BottomSheetPage
 import moe.rukamori.archivetune.ui.component.COLLAPSED_ANCHOR
@@ -606,6 +608,17 @@ class MainActivity : ComponentActivity() {
                         Updater.isSameVersion(availableUpdateVersion, skippedUpdateVersion)
                 latestVersionName =
                     if (isSkipped) BuildConfig.VERSION_NAME else availableUpdateVersion.ifBlank { BuildConfig.VERSION_NAME }
+            }
+
+            // In-app update banner shown over the top of the app. Closing it hides it for that version;
+            // a newer version brings it back. It appears shortly after start so the stored versions
+            // have been loaded and it does not flash in and out while the app opens.
+            val (dismissedUpdateBannerVersion, onDismissedUpdateBannerVersionChange) =
+                rememberPreference(DismissedUpdateBannerVersionKey, defaultValue = "")
+            var isUpdateBannerReady by remember { mutableStateOf(false) }
+            LaunchedEffect(Unit) {
+                delay(1_500)
+                isUpdateBannerReady = true
             }
 
             LaunchedEffect(Unit) {
@@ -2472,6 +2485,37 @@ class MainActivity : ComponentActivity() {
                                         start = 16.dp,
                                         end = 16.dp,
                                     ).zIndex(10f),
+                        )
+
+                        val currentUpdateVersion = latestVersionName
+                        val showUpdateBanner =
+                            isUpdateBannerReady &&
+                                BuildConfig.UPDATER_AVAILABLE &&
+                                Updater.isUpdateAvailable(currentUpdateVersion, BuildConfig.VERSION_NAME) &&
+                                (
+                                    dismissedUpdateBannerVersion.isBlank() ||
+                                        !Updater.isSameVersion(currentUpdateVersion, dismissedUpdateBannerVersion)
+                                ) &&
+                                navBackStackEntry?.destination?.route != "settings/update" &&
+                                !playerBottomSheetState.isExpanded &&
+                                !aodModeEnabled
+                        AppUpdateBanner(
+                            visible = showUpdateBanner,
+                            latestVersion = currentUpdateVersion,
+                            onClick = {
+                                if (navController.currentDestination?.route != "settings/update") {
+                                    navController.navigate("settings/update")
+                                }
+                            },
+                            onDismiss = { onDismissedUpdateBannerVersionChange(currentUpdateVersion) },
+                            modifier =
+                                Modifier
+                                    .align(Alignment.TopCenter)
+                                    .padding(
+                                        top = topInset + 8.dp,
+                                        start = 12.dp,
+                                        end = 12.dp,
+                                    ).zIndex(11f),
                         )
                     }
 

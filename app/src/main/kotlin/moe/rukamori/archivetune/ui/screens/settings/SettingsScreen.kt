@@ -110,7 +110,6 @@ fun SettingsScreen(
     val hasUpdate =
         BuildConfig.UPDATER_AVAILABLE &&
             Updater.isUpdateAvailable(latestVersionName, BuildConfig.VERSION_NAME)
-    var isUpdateDismissed by remember { mutableStateOf(false) }
     val settingsGroups = buildSettingsGroups(navController, isAndroid12OrLater, hasUpdate, context)
     var isSearchActive by rememberSaveable { mutableStateOf(false) }
 
@@ -182,20 +181,6 @@ fun SettingsScreen(
                             .padding(horizontal = SettingsDimensions.ScreenHorizontalPadding)
                             .padding(bottom = SettingsDimensions.SectionSpacing),
                 )
-            }
-
-            if (hasUpdate && !isUpdateDismissed) {
-                item(key = "update", contentType = "settings_banner") {
-                    SettingsUpdateBanner(
-                        latestVersion = latestVersionName,
-                        onClick = { navController.navigate("settings/update") },
-                        onDismiss = { isUpdateDismissed = true },
-                        modifier =
-                            Modifier
-                                .padding(horizontal = SettingsDimensions.ScreenHorizontalPadding)
-                                .padding(bottom = SettingsDimensions.SectionSpacing),
-                    )
-                }
             }
 
             if (shouldShowPermissionHint) {

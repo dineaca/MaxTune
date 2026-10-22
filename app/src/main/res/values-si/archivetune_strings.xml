@@ -250,4 +250,13 @@
     <string name="about_legal_notice">බලපත්‍රය සහ වගකීම</string>
     <string name="about_legal_notice_view_license">GNU GPL v3 කියවන්න</string>
     <string name="about_legal_notice_view_source">මූලාශ්‍ර කේතය බලන්න</string>
+    <string name="about_tagline">නොමිලේ ලැබෙන විවෘත මූලාශ්‍ර සංගීත වාදකයක්</string>
+    <string name="about_section_support_community">සහාය සහ ප්‍රජාව</string>
+    <string name="about_section_legal">නීතිමය</string>
+    <string name="about_donate_subtitle">Ko-fi හරහා සංවර්ධනයට සහාය වන්න</string>
+    <string name="about_github_subtitle">මූලාශ්‍ර කේතය, ගැටලු සහ නිකුතු</string>
+    <string name="about_telegram_subtitle">ප්‍රජාව සහ නිවේදන</string>
+    <string name="about_privacy_subtitle">රහස්‍යතා ප්‍රතිපත්තිය</string>
+    <string name="about_legal_notice_subtitle">GNU GPL v3 · වගකීමක් නැත</string>
+    <string name="about_license_subtitle">විවෘත මූලාශ්‍ර පුස්තකාල</string>
 </resources>

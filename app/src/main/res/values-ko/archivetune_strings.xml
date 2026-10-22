@@ -801,4 +801,13 @@
     <string name="about_legal_notice">라이선스 및 보증</string>
     <string name="about_legal_notice_view_license">GNU GPL v3 읽기</string>
     <string name="about_legal_notice_view_source">소스 코드 보기</string>
+    <string name="about_tagline">무료 오픈 소스 음악 플레이어</string>
+    <string name="about_section_support_community">후원 및 커뮤니티</string>
+    <string name="about_section_legal">법적 고지</string>
+    <string name="about_donate_subtitle">Ko-fi에서 개발 후원하기</string>
+    <string name="about_github_subtitle">소스 코드, 이슈 및 릴리즈</string>
+    <string name="about_telegram_subtitle">커뮤니티 및 공지</string>
+    <string name="about_privacy_subtitle">개인정보 처리방침</string>
+    <string name="about_legal_notice_subtitle">GNU GPL v3 · 보증 없음</string>
+    <string name="about_license_subtitle">오픈 소스 라이브러리</string>
 </resources>

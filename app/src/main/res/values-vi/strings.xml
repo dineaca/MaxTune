@@ -1110,8 +1110,6 @@
     <string name="install_updates_permission">Cho phép cài đặt bản cập nhật</string>
     <string name="install_updates_permission_desc">Cho phép MaxTune cài đặt trực tiếp các bản cập nhật đã tải xuống mà không cần trình duyệt</string>
     <string name="install_updates_permission_required">Hãy cho phép MaxTune cài đặt bản cập nhật, rồi quay lại đây để tiếp tục</string>
-    <string name="update_frequency_every_6_hours">Mỗi 6 giờ</string>
-    <string name="update_frequency_every_12_hours">Mỗi 12 giờ</string>
     <string name="update_frequency_every_3_days">Mỗi 3 ngày</string>
     <string name="update_frequency_every_2_weeks">Mỗi 2 tuần</string>
     <string name="update_skip_version">Bỏ qua phiên bản này</string>
@@ -1123,4 +1121,5 @@
     <string name="update_metered_download_title">Tải xuống qua kết nối có đo lưu lượng?</string>
     <string name="update_metered_download_text">Bản cập nhật được đặt để chỉ tải xuống qua Wi-Fi, nhưng kết nối hiện tại có đo lưu lượng.</string>
     <string name="update_download_anyway">Vẫn tải xuống</string>
+    <string name="update_new_version">Phiên bản mới: %1$s</string>
 </resources>

@@ -49,10 +49,11 @@ sealed interface AboutScreenState {
 @Immutable
 data class AboutUiModel(
     @StringRes val appNameResId: Int,
+    @StringRes val taglineResId: Int,
     val versionName: String,
     val buildHash: String?,
     val buildVariant: String,
-    val actions: AboutActionCollection,
+    val sections: AboutActionSectionCollection,
     val licenseTextUrl: String,
     val sourceCodeUrl: String,
     val activeDialog: AboutDialog,
@@ -70,11 +71,15 @@ sealed interface AboutActionUiModel {
     @get:StringRes
     val labelResId: Int
 
+    @get:StringRes
+    val subtitleResId: Int
+
     @Immutable
     data class Link(
         override val id: String,
         @DrawableRes override val iconResId: Int,
         @StringRes override val labelResId: Int,
+        @StringRes override val subtitleResId: Int,
         val url: String,
     ) : AboutActionUiModel
 
@@ -83,8 +88,30 @@ sealed interface AboutActionUiModel {
         override val id: String,
         @DrawableRes override val iconResId: Int,
         @StringRes override val labelResId: Int,
+        @StringRes override val subtitleResId: Int,
         val dialog: AboutDialog,
     ) : AboutActionUiModel
+}
+
+@Immutable
+data class AboutActionSection(
+    val id: String,
+    @StringRes val titleResId: Int,
+    val actions: AboutActionCollection,
+)
+
+@Immutable
+data class AboutActionSectionCollection private constructor(
+    private val values: List<AboutActionSection>,
+) {
+    val size: Int get() = values.size
+
+    operator fun get(index: Int): AboutActionSection = values[index]
+
+    companion object {
+        fun of(vararg values: AboutActionSection): AboutActionSectionCollection =
+            AboutActionSectionCollection(values.toList())
+    }
 }
 
 @Immutable
@@ -316,48 +343,71 @@ class AboutViewModel
         private fun buildUiModel(): AboutUiModel =
             AboutUiModel(
                 appNameResId = R.string.app_name,
+                taglineResId = R.string.about_tagline,
                 versionName = BuildConfig.VERSION_NAME,
                 buildHash = currentBuildHash,
                 buildVariant = if (BuildConfig.DEBUG) DebugBuildBadge else BuildConfig.ARCHITECTURE.uppercase(),
-                actions =
-                    AboutActionCollection.of(
-                        AboutActionUiModel.Link(
-                            id = "donate",
-                            iconResId = R.drawable.coffee,
-                            labelResId = R.string.about_content_desc_donate,
-                            url = "https://ko-fi.com/dineaca",
+                sections =
+                    AboutActionSectionCollection.of(
+                        AboutActionSection(
+                            id = "support_community",
+                            titleResId = R.string.about_section_support_community,
+                            actions =
+                                AboutActionCollection.of(
+                                    AboutActionUiModel.Link(
+                                        id = "donate",
+                                        iconResId = R.drawable.coffee,
+                                        labelResId = R.string.about_content_desc_donate,
+                                        subtitleResId = R.string.about_donate_subtitle,
+                                        url = "https://ko-fi.com/dineaca",
+                                    ),
+                                    AboutActionUiModel.Link(
+                                        id = "github",
+                                        iconResId = R.drawable.github,
+                                        labelResId = R.string.about_content_desc_github,
+                                        subtitleResId = R.string.about_github_subtitle,
+                                        url = RepositoryUrl,
+                                    ),
+                                    // The "Contribute with translations" row (AboutDialog.TRANSLATION_CONTRIBUTORS) is
+                                    // hidden until MaxTune has its own translation workflow; the dialog code is kept.
+                                    AboutActionUiModel.Link(
+                                        id = "telegram",
+                                        iconResId = R.drawable.telegram,
+                                        labelResId = R.string.about_content_desc_telegram,
+                                        subtitleResId = R.string.about_telegram_subtitle,
+                                        url = "https://t.me/maxtune",
+                                    ),
+                                ),
                         ),
-                        AboutActionUiModel.Link(
-                            id = "github",
-                            iconResId = R.drawable.github,
-                            labelResId = R.string.about_content_desc_github,
-                            url = RepositoryUrl,
-                        ),
-                        // The "Contribute with translations" row (AboutDialog.TRANSLATION_CONTRIBUTORS) is
-                        // hidden until MaxTune has its own translation workflow; the dialog code is kept.
-                        AboutActionUiModel.Link(
-                            id = "telegram",
-                            iconResId = R.drawable.telegram,
-                            labelResId = R.string.about_content_desc_telegram,
-                            url = "https://t.me/maxtune",
-                        ),
-                        AboutActionUiModel.Link(
-                            id = "privacy_policy",
-                            iconResId = R.drawable.lock,
-                            labelResId = R.string.privacy,
-                            url = "https://github.com/dineaca/MaxTune/blob/main/PRIVACY.md",
-                        ),
-                        AboutActionUiModel.Dialog(
-                            id = "legal_notice",
-                            iconResId = R.drawable.security,
-                            labelResId = R.string.about_legal_notice,
-                            dialog = AboutDialog.LEGAL_NOTICE,
-                        ),
-                        AboutActionUiModel.Dialog(
-                            id = "dependency_licenses",
-                            iconResId = R.drawable.info,
-                            labelResId = R.string.about_license,
-                            dialog = AboutDialog.DEPENDENCY_LICENSES,
+                        AboutActionSection(
+                            id = "legal",
+                            titleResId = R.string.about_section_legal,
+                            actions =
+                                AboutActionCollection.of(
+                                    AboutActionUiModel.Link(
+                                        id = "privacy_policy",
+                                        iconResId = R.drawable.lock,
+                                        labelResId = R.string.privacy,
+                                        subtitleResId = R.string.about_privacy_subtitle,
+                                        url = "https://github.com/dineaca/MaxTune/blob/main/PRIVACY.md",
+                                    ),
+                                    // Required by GPL-3.0 section 5(d): the app itself must show the copyright,
+                                    // the warranty disclaimer and how to read the license.
+                                    AboutActionUiModel.Dialog(
+                                        id = "legal_notice",
+                                        iconResId = R.drawable.security,
+                                        labelResId = R.string.about_legal_notice,
+                                        subtitleResId = R.string.about_legal_notice_subtitle,
+                                        dialog = AboutDialog.LEGAL_NOTICE,
+                                    ),
+                                    AboutActionUiModel.Dialog(
+                                        id = "dependency_licenses",
+                                        iconResId = R.drawable.info,
+                                        labelResId = R.string.about_license,
+                                        subtitleResId = R.string.about_license_subtitle,
+                                        dialog = AboutDialog.DEPENDENCY_LICENSES,
+                                    ),
+                                ),
                         ),
                     ),
                 licenseTextUrl = LicenseTextUrl,

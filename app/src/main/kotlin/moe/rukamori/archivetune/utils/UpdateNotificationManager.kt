@@ -120,10 +120,17 @@ object UpdateNotificationManager {
                     return@launch
                 }
 
-                val frequency =
-                    preferences[UpdateCheckFrequencyKey].toEnum(UpdateCheckFrequency.Default)
+                val storedFrequency = preferences[UpdateCheckFrequencyKey]
+                val frequency = storedFrequency.toEnum(UpdateCheckFrequency.Default)
+                // A frequency that is no longer offered (e.g. every 6/12 hours) is replaced by the
+                // default, and its background job is re-created with the new interval.
+                val isRemovedFrequency =
+                    storedFrequency != null && UpdateCheckFrequency.entries.none { it.name == storedFrequency }
+                if (isRemovedFrequency) {
+                    appContext.dataStore.edit { it[UpdateCheckFrequencyKey] = frequency.name }
+                }
                 val wifiOnly = preferences[UpdateWifiOnlyKey] ?: false
-                schedulePeriodicUpdateCheck(appContext, frequency, wifiOnly)
+                schedulePeriodicUpdateCheck(appContext, frequency, wifiOnly, replaceExisting = isRemovedFrequency)
 
                 val lastCheck = preferences[LastUpdateCheckKey] ?: 0L
                 if (System.currentTimeMillis() - lastCheck < frequency.intervalMillis) return@launch

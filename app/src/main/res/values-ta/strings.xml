@@ -141,8 +141,6 @@
     <string name="install_updates_permission">புதுப்பிப்புகளை நிறுவ அனுமதி</string>
     <string name="install_updates_permission_desc">பதிவிறக்கிய புதுப்பிப்புகளை உலாவி இல்லாமல் MaxTune நேரடியாக நிறுவ அனுமதிக்கும்</string>
     <string name="install_updates_permission_required">புதுப்பிப்புகளை நிறுவ MaxTune-க்கு அனுமதி வழங்கி, தொடர இங்கே திரும்பி வரவும்</string>
-    <string name="update_frequency_every_6_hours">ஒவ்வொரு 6 மணி நேரமும்</string>
-    <string name="update_frequency_every_12_hours">ஒவ்வொரு 12 மணி நேரமும்</string>
     <string name="update_frequency_every_3_days">ஒவ்வொரு 3 நாட்களும்</string>
     <string name="update_frequency_every_2_weeks">ஒவ்வொரு 2 வாரங்களும்</string>
     <string name="update_skip_version">இந்தப் பதிப்பைத் தவிர்</string>
@@ -154,4 +152,5 @@
     <string name="update_metered_download_title">அளவிடப்பட்ட இணைப்பில் பதிவிறக்கவா?</string>
     <string name="update_metered_download_text">புதுப்பிப்புகள் Wi-Fi-இல் மட்டும் பதிவிறக்க அமைக்கப்பட்டுள்ளன, ஆனால் தற்போதைய இணைப்பு அளவிடப்பட்டது.</string>
     <string name="update_download_anyway">இருந்தாலும் பதிவிறக்கு</string>
+    <string name="update_new_version">புதிய பதிப்பு: %1$s</string>
 </resources>

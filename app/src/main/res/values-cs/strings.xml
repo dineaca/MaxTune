@@ -222,8 +222,6 @@
     <string name="install_updates_permission">Povolit instalaci aktualizací</string>
     <string name="install_updates_permission_desc">Umožní aplikaci MaxTune instalovat stažené aktualizace přímo, bez prohlížeče</string>
     <string name="install_updates_permission_required">Povolte aplikaci MaxTune instalovat aktualizace a poté se sem vraťte a pokračujte</string>
-    <string name="update_frequency_every_6_hours">Každých 6 hodin</string>
-    <string name="update_frequency_every_12_hours">Každých 12 hodin</string>
     <string name="update_frequency_every_3_days">Každé 3 dny</string>
     <string name="update_frequency_every_2_weeks">Každé 2 týdny</string>
     <string name="update_skip_version">Přeskočit tuto verzi</string>
@@ -235,4 +233,5 @@
     <string name="update_metered_download_title">Stáhnout přes měřené připojení?</string>
     <string name="update_metered_download_text">Aktualizace se mají stahovat pouze přes Wi-Fi, ale aktuální připojení je měřené.</string>
     <string name="update_download_anyway">Přesto stáhnout</string>
+    <string name="update_new_version">Nová verze: %1$s</string>
 </resources>

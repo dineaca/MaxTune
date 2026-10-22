@@ -133,8 +133,6 @@
     <string name="install_updates_permission">Benarkan pemasangan kemas kini</string>
     <string name="install_updates_permission_desc">Membolehkan MaxTune memasang kemas kini yang dimuat turun terus, tanpa pelayar</string>
     <string name="install_updates_permission_required">Benarkan MaxTune memasang kemas kini, kemudian kembali ke sini untuk meneruskan</string>
-    <string name="update_frequency_every_6_hours">Setiap 6 jam</string>
-    <string name="update_frequency_every_12_hours">Setiap 12 jam</string>
     <string name="update_frequency_every_3_days">Setiap 3 hari</string>
     <string name="update_frequency_every_2_weeks">Setiap 2 minggu</string>
     <string name="update_skip_version">Langkau versi ini</string>
@@ -146,4 +144,5 @@
     <string name="update_metered_download_title">Muat turun melalui sambungan bermeter?</string>
     <string name="update_metered_download_text">Kemas kini ditetapkan untuk dimuat turun melalui Wi-Fi sahaja, tetapi sambungan semasa adalah bermeter.</string>
     <string name="update_download_anyway">Muat turun juga</string>
+    <string name="update_new_version">Versi baharu: %1$s</string>
 </resources>

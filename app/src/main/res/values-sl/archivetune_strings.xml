@@ -262,4 +262,13 @@
     <string name="about_legal_notice">Licenca in garancija</string>
     <string name="about_legal_notice_view_license">Preberite GNU GPL v3</string>
     <string name="about_legal_notice_view_source">Ogled izvorne kode</string>
+    <string name="about_tagline">Brezplačen odprtokodni predvajalnik glasbe</string>
+    <string name="about_section_support_community">Podpora in skupnost</string>
+    <string name="about_section_legal">Pravne informacije</string>
+    <string name="about_donate_subtitle">Podprite razvoj na Ko-fi</string>
+    <string name="about_github_subtitle">Izvorna koda, težave in izdaje</string>
+    <string name="about_telegram_subtitle">Skupnost in obvestila</string>
+    <string name="about_privacy_subtitle">Pravilnik o zasebnosti</string>
+    <string name="about_legal_notice_subtitle">GNU GPL v3 · brez garancije</string>
+    <string name="about_license_subtitle">Odprtokodne knjižnice</string>
 </resources>

@@ -132,8 +132,6 @@
     <string name="install_updates_permission">अपडेट इंस्टॉल करबाक अनुमति दिअ</string>
     <string name="install_updates_permission_desc">MaxTune केँ डाउनलोड कएल अपडेट बिना ब्राउजरक सीधे इंस्टॉल करऽ दैत अछि</string>
     <string name="install_updates_permission_required">MaxTune केँ अपडेट इंस्टॉल करबाक अनुमति दिअ, फेर आगू बढ़बाक लेल एतए घुरि आउ</string>
-    <string name="update_frequency_every_6_hours">हर 6 घंटा पर</string>
-    <string name="update_frequency_every_12_hours">हर 12 घंटा पर</string>
     <string name="update_frequency_every_3_days">हर 3 दिन पर</string>
     <string name="update_frequency_every_2_weeks">हर 2 सप्ताह पर</string>
     <string name="update_skip_version">ई संस्करण छोड़ू</string>
@@ -145,4 +143,5 @@
     <string name="update_metered_download_title">सीमित कनेक्शन पर डाउनलोड करी?</string>
     <string name="update_metered_download_text">अपडेट केवल Wi-Fi पर डाउनलोड करबाक लेल सेट अछि, मुदा वर्तमान कनेक्शन सीमित अछि।</string>
     <string name="update_download_anyway">तैयो डाउनलोड करू</string>
+    <string name="update_new_version">नव संस्करण: %1$s</string>
 </resources>

@@ -1111,8 +1111,6 @@
     <string name="install_updates_permission">Installation von Updates erlauben</string>
     <string name="install_updates_permission_desc">Erlaubt MaxTune, heruntergeladene Updates direkt und ohne Browser zu installieren</string>
     <string name="install_updates_permission_required">Erlaube MaxTune, Updates zu installieren, und kehre dann hierher zurück, um fortzufahren</string>
-    <string name="update_frequency_every_6_hours">Alle 6 Stunden</string>
-    <string name="update_frequency_every_12_hours">Alle 12 Stunden</string>
     <string name="update_frequency_every_3_days">Alle 3 Tage</string>
     <string name="update_frequency_every_2_weeks">Alle 2 Wochen</string>
     <string name="update_skip_version">Diese Version überspringen</string>
@@ -1124,4 +1122,5 @@
     <string name="update_metered_download_title">Über getaktete Verbindung herunterladen?</string>
     <string name="update_metered_download_text">Updates sollen nur über WLAN heruntergeladen werden, aber die aktuelle Verbindung ist getaktet.</string>
     <string name="update_download_anyway">Trotzdem herunterladen</string>
+    <string name="update_new_version">Neue Version: %1$s</string>
 </resources>

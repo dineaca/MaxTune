@@ -319,6 +319,20 @@ object Updater {
             ?: emptyList()
     }
 
+    /** The published release whose version is [version], or null when it is not among the releases. */
+    internal fun findReleaseForVersion(
+        releases: List<ReleaseInfo>,
+        version: String,
+    ): ReleaseInfo? =
+        releases.firstOrNull { release -> isSameVersion(getReleaseVersionName(release), version) }
+
+    /**
+     * The GitHub release of [version] (normally the installed version), looked up in the release
+     * list, which is cached; null when that version was never published as a release.
+     */
+    suspend fun getReleaseInfoForVersion(version: String): Result<ReleaseInfo?> =
+        getAllReleases().map { releases -> findReleaseForVersion(releases, version) }
+
     suspend fun getLatestVersionName(): Result<String> = getLatestReleaseInfo().map(::getReleaseVersionName)
 
     suspend fun getLatestReleaseNotes(): Result<String?> = getLatestReleaseInfo().map { it.body }

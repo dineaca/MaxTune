@@ -167,8 +167,6 @@
     <string name="install_updates_permission">අප්ඩේට් ඉන්ස්ටෝල් කිරීමට ඉඩ දෙන්න</string>
     <string name="install_updates_permission_desc">බ්‍රවුසරයක් නැතිව, ඩවුන්ලෝඩ් කළ අප්ඩේට් MaxTune එකට කෙලින්ම ඉන්ස්ටෝල් කරන්න ඉඩ දෙයි</string>
     <string name="install_updates_permission_required">අප්ඩේට් ඉන්ස්ටෝල් කරන්න MaxTune එකට ඉඩ දීලා, ඉන්පස්සේ ඉදිරියට යන්න මෙතැනට ආයෙත් එන්න</string>
-    <string name="update_frequency_every_6_hours">පැය 6කට වරක්</string>
-    <string name="update_frequency_every_12_hours">පැය 12කට වරක්</string>
     <string name="update_frequency_every_3_days">දින 3කට වරක්</string>
     <string name="update_frequency_every_2_weeks">සති 2කට වරක්</string>
     <string name="update_skip_version">මේ අනුවාදය මඟ හරින්න</string>
@@ -180,4 +178,5 @@
     <string name="update_metered_download_title">සීමිත සම්බන්ධතාවයක් හරහා බාගන්නද?</string>
     <string name="update_metered_download_text">අප්ඩේට් Wi-Fi හරහා විතරක් බාගන්න සකසලා තියෙන්නේ, නමුත් දැන් තියෙන සම්බන්ධතාවය සීමිතයි.</string>
     <string name="update_download_anyway">කොහොම හරි බාගන්න</string>
+    <string name="update_new_version">නව අනුවාදය: %1$s</string>
 </resources>

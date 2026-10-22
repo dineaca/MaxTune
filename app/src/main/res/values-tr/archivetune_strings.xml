@@ -935,4 +935,13 @@
     <string name="about_legal_notice">Lisans ve garanti</string>
     <string name="about_legal_notice_view_license">GNU GPL v3\'ü okuyun</string>
     <string name="about_legal_notice_view_source">Kaynak kodunu görüntüle</string>
+    <string name="about_tagline">Ücretsiz ve açık kaynaklı müzik çalar</string>
+    <string name="about_section_support_community">Destek ve topluluk</string>
+    <string name="about_section_legal">Yasal</string>
+    <string name="about_donate_subtitle">Geliştirmeyi Ko-fi\'da destekle</string>
+    <string name="about_github_subtitle">Kaynak kodu, sorunlar ve sürümler</string>
+    <string name="about_telegram_subtitle">Topluluk ve duyurular</string>
+    <string name="about_privacy_subtitle">Gizlilik politikası</string>
+    <string name="about_legal_notice_subtitle">GNU GPL v3 · garanti yok</string>
+    <string name="about_license_subtitle">Açık kaynaklı kütüphaneler</string>
 </resources>

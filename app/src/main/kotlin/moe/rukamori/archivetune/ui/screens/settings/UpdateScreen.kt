@@ -157,8 +157,9 @@ fun UpdateScreen(
     val (skippedVersion, onSkippedVersionChange) = rememberPreference(SkippedUpdateVersionKey, defaultValue = "")
 
     var latestVersion by remember { mutableStateOf<String?>(null) }
-    // Release date (ISO-8601) and APK size of the latest release, once its details are loaded.
-    var latestReleasePublishedAt by remember { mutableStateOf<String?>(null) }
+    // Release date (ISO-8601) of the installed version, once found among the GitHub releases.
+    var currentReleasePublishedAt by remember { mutableStateOf<String?>(null) }
+    // APK size of the latest release, once its details are loaded.
     var latestDownloadSize by remember { mutableStateOf<Long?>(null) }
     var canInstallPackages by remember { mutableStateOf(AppUpdateInstaller.canInstallPackages(context)) }
     var pendingInstallAfterPermission by rememberSaveable { mutableStateOf(false) }
@@ -236,8 +237,14 @@ fun UpdateScreen(
 
     // Keeps the release details shown on the dashboard in sync with the latest fetched release.
     val applyLatestRelease: (ReleaseInfo) -> Unit = { release ->
-        latestReleasePublishedAt = release.publishedAt.takeIf { it.isNotBlank() }
         latestDownloadSize = release.downloadSize
+    }
+
+    // Looks up the release date of the installed version in the (cached) release list.
+    val loadCurrentReleaseDate: suspend () -> Unit = {
+        Updater.getReleaseInfoForVersion(BuildConfig.VERSION_NAME).onSuccess { release ->
+            release?.publishedAt?.takeIf { it.isNotBlank() }?.let { currentReleasePublishedAt = it }
+        }
     }
 
     // Downloads the latest stable release APK from GitHub, then opens the system installer.
@@ -386,6 +393,7 @@ fun UpdateScreen(
                             updateSheetNotes = release.body
                             updateSheetVersion = version
                             UpdateNotificationManager.recordLatestVersion(context, version)
+                            if (currentReleasePublishedAt == null) loadCurrentReleaseDate()
 
                             if (!Updater.isUpdateAvailable(version, BuildConfig.VERSION_NAME)) {
                                 showUpdateUpToDateDialog = true
@@ -417,6 +425,7 @@ fun UpdateScreen(
                 onUpToDate()
             }
         }
+        loadCurrentReleaseDate()
     }
 
     Scaffold(
@@ -489,7 +498,7 @@ fun UpdateScreen(
                     latestVersion = effectiveLatestVersion,
                     isUpdateAvailable = isUpdateAvailable,
                     isLatestVersionSkipped = isLatestVersionSkipped,
-                    releasePublishedAt = latestReleasePublishedAt,
+                    currentReleasePublishedAt = currentReleasePublishedAt,
                     downloadSize = latestDownloadSize,
                     autoCheckUpdates = autoCheckUpdates,
                     updateCheckFrequency = updateCheckFrequency,
@@ -850,7 +859,7 @@ private fun UpdateDashboard(
     latestVersion: String?,
     isUpdateAvailable: Boolean,
     isLatestVersionSkipped: Boolean,
-    releasePublishedAt: String?,
+    currentReleasePublishedAt: String?,
     downloadSize: Long?,
     autoCheckUpdates: Boolean,
     updateCheckFrequency: UpdateCheckFrequency,
@@ -875,7 +884,7 @@ private fun UpdateDashboard(
                 latestVersion = latestVersion,
                 isUpdateAvailable = isUpdateAvailable,
                 isLatestVersionSkipped = isLatestVersionSkipped,
-                releasePublishedAt = releasePublishedAt,
+                currentReleasePublishedAt = currentReleasePublishedAt,
                 downloadSize = downloadSize,
                 onPrimaryAction = onPrimaryAction,
                 onOpenChangelog = onOpenChangelog,
@@ -902,7 +911,7 @@ private fun UpdateDashboard(
                 latestVersion = latestVersion,
                 isUpdateAvailable = isUpdateAvailable,
                 isLatestVersionSkipped = isLatestVersionSkipped,
-                releasePublishedAt = releasePublishedAt,
+                currentReleasePublishedAt = currentReleasePublishedAt,
                 downloadSize = downloadSize,
                 onPrimaryAction = onPrimaryAction,
                 onOpenChangelog = onOpenChangelog,
@@ -926,7 +935,7 @@ private fun UpdateStatusPanel(
     latestVersion: String?,
     isUpdateAvailable: Boolean,
     isLatestVersionSkipped: Boolean,
-    releasePublishedAt: String?,
+    currentReleasePublishedAt: String?,
     downloadSize: Long?,
     modifier: Modifier = Modifier,
     onPrimaryAction: () -> Unit,
@@ -941,7 +950,8 @@ private fun UpdateStatusPanel(
             isUpdateAvailable -> stringResource(R.string.latest_version_format, latestVersion)
             else -> stringResource(R.string.updates_status_current)
         }
-    val formattedReleaseDate = remember(releasePublishedAt) { releasePublishedAt?.let(::formatReleaseDate) }
+    val formattedCurrentReleaseDate =
+        remember(currentReleasePublishedAt) { currentReleasePublishedAt?.let(::formatReleaseDate) }
     val formattedDownloadSize =
         remember(downloadSize) { downloadSize?.let { Formatter.formatShortFileSize(context, it) } }
     val statusContainerColor =
@@ -1022,6 +1032,13 @@ private fun UpdateStatusPanel(
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Bold,
                     )
+                    formattedCurrentReleaseDate?.let { date ->
+                        Text(
+                            text = stringResource(R.string.update_release_date, date),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                     Text(
                         text = supportingText,
                         style = MaterialTheme.typography.bodyMedium,
@@ -1031,16 +1048,16 @@ private fun UpdateStatusPanel(
             }
 
             // Details of the latest release: shown while an update is available.
-            if (isUpdateAvailable && (formattedReleaseDate != null || formattedDownloadSize != null)) {
+            if (isUpdateAvailable && (latestVersion != null || formattedDownloadSize != null)) {
                 FlowRow(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    formattedReleaseDate?.let { date ->
+                    latestVersion?.let { version ->
                         ReleaseDetailChip(
-                            iconRes = R.drawable.calendar_today,
-                            text = stringResource(R.string.update_release_date, date),
+                            iconRes = R.drawable.new_release,
+                            text = stringResource(R.string.update_new_version, version),
                         )
                     }
                     formattedDownloadSize?.let { size ->
@@ -1308,8 +1325,6 @@ private fun UpdatePreferencesPanel(
 private val UpdateCheckFrequency.labelRes: Int
     get() =
         when (this) {
-            UpdateCheckFrequency.EVERY_6_HOURS -> R.string.update_frequency_every_6_hours
-            UpdateCheckFrequency.EVERY_12_HOURS -> R.string.update_frequency_every_12_hours
             UpdateCheckFrequency.DAILY -> R.string.update_frequency_daily
             UpdateCheckFrequency.EVERY_3_DAYS -> R.string.update_frequency_every_3_days
             UpdateCheckFrequency.WEEKLY -> R.string.update_frequency_weekly

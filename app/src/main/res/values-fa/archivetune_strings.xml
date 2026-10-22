@@ -250,4 +250,13 @@
     <string name="about_legal_notice">مجوز و ضمانت</string>
     <string name="about_legal_notice_view_license">خواندن GNU GPL v3</string>
     <string name="about_legal_notice_view_source">مشاهده کد منبع</string>
+    <string name="about_tagline">پخش‌کننده موسیقی رایگان و متن‌باز</string>
+    <string name="about_section_support_community">پشتیبانی و جامعه</string>
+    <string name="about_section_legal">حقوقی</string>
+    <string name="about_donate_subtitle">حمایت از توسعه در Ko-fi</string>
+    <string name="about_github_subtitle">کد منبع، گزارش مشکلات و نسخه‌ها</string>
+    <string name="about_telegram_subtitle">جامعه و اطلاعیه‌ها</string>
+    <string name="about_privacy_subtitle">سیاست حفظ حریم خصوصی</string>
+    <string name="about_legal_notice_subtitle">GNU GPL v3 · بدون ضمانت</string>
+    <string name="about_license_subtitle">کتابخانه‌های متن‌باز</string>
 </resources>

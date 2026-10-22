@@ -1154,8 +1154,6 @@
     <string name="install_updates_permission">アップデートのインストールを許可</string>
     <string name="install_updates_permission_desc">ブラウザを使わずに、ダウンロードしたアップデートを MaxTune が直接インストールできるようにします</string>
     <string name="install_updates_permission_required">MaxTune にアップデートのインストールを許可してから、ここに戻って続行してください</string>
-    <string name="update_frequency_every_6_hours">6時間ごと</string>
-    <string name="update_frequency_every_12_hours">12時間ごと</string>
     <string name="update_frequency_every_3_days">3日ごと</string>
     <string name="update_frequency_every_2_weeks">2週間ごと</string>
     <string name="update_skip_version">このバージョンをスキップ</string>
@@ -1167,4 +1165,5 @@
     <string name="update_metered_download_title">従量制の接続でダウンロードしますか？</string>
     <string name="update_metered_download_text">アップデートは Wi-Fi でのみダウンロードするよう設定されていますが、現在の接続は従量制です。</string>
     <string name="update_download_anyway">ダウンロードする</string>
+    <string name="update_new_version">新しいバージョン: %1$s</string>
 </resources>

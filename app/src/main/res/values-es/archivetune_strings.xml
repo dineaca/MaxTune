@@ -954,4 +954,13 @@
     <string name="about_legal_notice">Licencia y garantía</string>
     <string name="about_legal_notice_view_license">Leer la GNU GPL v3</string>
     <string name="about_legal_notice_view_source">Ver el código fuente</string>
+    <string name="about_tagline">Reproductor de música libre y de código abierto</string>
+    <string name="about_section_support_community">Apoyo y comunidad</string>
+    <string name="about_section_legal">Información legal</string>
+    <string name="about_donate_subtitle">Apoya el desarrollo en Ko-fi</string>
+    <string name="about_github_subtitle">Código fuente, incidencias y versiones</string>
+    <string name="about_telegram_subtitle">Comunidad y anuncios</string>
+    <string name="about_privacy_subtitle">Política de privacidad</string>
+    <string name="about_legal_notice_subtitle">GNU GPL v3 · sin garantía</string>
+    <string name="about_license_subtitle">Bibliotecas de código abierto</string>
 </resources>

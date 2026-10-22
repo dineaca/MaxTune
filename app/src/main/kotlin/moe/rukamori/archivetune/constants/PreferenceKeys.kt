@@ -1013,6 +1013,9 @@ val AvailableUpdateVersionKey = stringPreferencesKey("availableUpdateVersion")
 // Version the user chose to skip; it is not announced in the app until a newer version appears.
 val SkippedUpdateVersionKey = stringPreferencesKey("skippedUpdateVersion")
 
+// Version whose in-app update banner the user closed; the banner returns only for a newer version.
+val DismissedUpdateBannerVersionKey = stringPreferencesKey("dismissedUpdateBannerVersion")
+
 // Automatic update checks and update downloads only run on unmetered networks such as Wi-Fi.
 val UpdateWifiOnlyKey = booleanPreferencesKey("updateWifiOnly")
 
@@ -1041,13 +1044,12 @@ val ErrorLogEnabledTypesKey = stringSetPreferencesKey("errorLogEnabledTypes")
 
 /**
  * How often the app automatically checks GitHub for a newer stable release.
- * Entries are persisted by name, so existing names must not be renamed.
+ * Entries are persisted by name, so existing names must not be renamed. Removed entries
+ * (EVERY_6_HOURS, EVERY_12_HOURS) fall back to [Default] when read.
  */
 enum class UpdateCheckFrequency(
     val intervalHours: Long,
 ) {
-    EVERY_6_HOURS(6),
-    EVERY_12_HOURS(12),
     DAILY(24),
     EVERY_3_DAYS(3 * 24),
     WEEKLY(7 * 24),

@@ -832,8 +832,6 @@
     <string name="install_updates_permission">Разрешить установку обновлений</string>
     <string name="install_updates_permission_desc">Позволяет MaxTune устанавливать загруженные обновления напрямую, без браузера</string>
     <string name="install_updates_permission_required">Разрешите MaxTune устанавливать обновления, затем вернитесь сюда, чтобы продолжить</string>
-    <string name="update_frequency_every_6_hours">Каждые 6 часов</string>
-    <string name="update_frequency_every_12_hours">Каждые 12 часов</string>
     <string name="update_frequency_every_3_days">Каждые 3 дня</string>
     <string name="update_frequency_every_2_weeks">Каждые 2 недели</string>
     <string name="update_skip_version">Пропустить эту версию</string>
@@ -845,4 +843,5 @@
     <string name="update_metered_download_title">Загрузить через лимитное подключение?</string>
     <string name="update_metered_download_text">Обновления настроены на загрузку только по Wi-Fi, но текущее подключение лимитное.</string>
     <string name="update_download_anyway">Всё равно загрузить</string>
+    <string name="update_new_version">Новая версия: %1$s</string>
 </resources>

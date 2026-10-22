@@ -802,8 +802,6 @@
     <string name="install_updates_permission">Idini nginstal pembaruan</string>
     <string name="install_updates_permission_desc">Ngidini MaxTune nginstal pembaruan sing wis diundhuh langsung, tanpa browser</string>
     <string name="install_updates_permission_required">Idini MaxTune nginstal pembaruan, banjur bali mrene kanggo nerusake</string>
-    <string name="update_frequency_every_6_hours">Saben 6 jam</string>
-    <string name="update_frequency_every_12_hours">Saben 12 jam</string>
     <string name="update_frequency_every_3_days">Saben 3 dina</string>
     <string name="update_frequency_every_2_weeks">Saben 2 minggu</string>
     <string name="update_skip_version">Lewati versi iki</string>
@@ -815,4 +813,5 @@
     <string name="update_metered_download_title">Undhuh liwat sambungan sing diwatesi?</string>
     <string name="update_metered_download_text">Pembaruan disetel kanggo diundhuh mung liwat Wi-Fi, nanging sambungan saiki diwatesi.</string>
     <string name="update_download_anyway">Tetep undhuh</string>
+    <string name="update_new_version">Versi anyar: %1$s</string>
 </resources>

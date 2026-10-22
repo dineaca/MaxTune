@@ -639,4 +639,13 @@
     <string name="about_legal_notice">רישיון ואחריות</string>
     <string name="about_legal_notice_view_license">קראו את GNU GPL v3</string>
     <string name="about_legal_notice_view_source">הצגת קוד המקור</string>
+    <string name="about_tagline">נגן מוזיקה חינמי בקוד פתוח</string>
+    <string name="about_section_support_community">תמיכה וקהילה</string>
+    <string name="about_section_legal">מידע משפטי</string>
+    <string name="about_donate_subtitle">תמיכה בפיתוח דרך Ko-fi</string>
+    <string name="about_github_subtitle">קוד מקור, דיווחי באגים וגרסאות</string>
+    <string name="about_telegram_subtitle">קהילה והודעות</string>
+    <string name="about_privacy_subtitle">מדיניות פרטיות</string>
+    <string name="about_legal_notice_subtitle">GNU GPL v3 · ללא אחריות</string>
+    <string name="about_license_subtitle">ספריות קוד פתוח</string>
 </resources>

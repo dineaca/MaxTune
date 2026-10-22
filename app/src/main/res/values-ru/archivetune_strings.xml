@@ -964,4 +964,13 @@
     <string name="about_legal_notice">Лицензия и гарантии</string>
     <string name="about_legal_notice_view_license">Прочитать GNU GPL v3</string>
     <string name="about_legal_notice_view_source">Исходный код</string>
+    <string name="about_tagline">Бесплатный музыкальный плеер с открытым исходным кодом</string>
+    <string name="about_section_support_community">Поддержка и сообщество</string>
+    <string name="about_section_legal">Правовая информация</string>
+    <string name="about_donate_subtitle">Поддержать разработку на Ko-fi</string>
+    <string name="about_github_subtitle">Исходный код, задачи и релизы</string>
+    <string name="about_telegram_subtitle">Сообщество и объявления</string>
+    <string name="about_privacy_subtitle">Политика конфиденциальности</string>
+    <string name="about_legal_notice_subtitle">GNU GPL v3 · без гарантий</string>
+    <string name="about_license_subtitle">Библиотеки с открытым кодом</string>
 </resources>

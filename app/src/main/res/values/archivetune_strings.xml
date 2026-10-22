@@ -1004,4 +1004,13 @@
     <string name="settings_ai_features_title">AI features</string>
     <string name="advanced_rich_presence">Advanced Rich Presence</string>
     <string name="drive_backup_schedule">Drive backup schedule</string>
+    <string name="about_tagline">Free and open-source music player</string>
+    <string name="about_section_support_community">Support &amp; community</string>
+    <string name="about_section_legal">Legal</string>
+    <string name="about_donate_subtitle">Support development on Ko-fi</string>
+    <string name="about_github_subtitle">Source code, issues and releases</string>
+    <string name="about_telegram_subtitle">Community and announcements</string>
+    <string name="about_privacy_subtitle">Privacy policy</string>
+    <string name="about_legal_notice_subtitle">GNU GPL v3 · no warranty</string>
+    <string name="about_license_subtitle">Open-source libraries</string>
 </resources>
