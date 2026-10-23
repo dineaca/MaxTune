@@ -203,7 +203,7 @@
     <string name="update_frequency_every_3_days">Vsake 3 dni</string>
     <string name="update_frequency_every_2_weeks">Vsaka 2 tedna</string>
     <string name="update_skip_version">Preskoči to različico</string>
-    <string name="update_version_skipped">Različica %1$s je preskočena</string>
+    <string name="update_version_skipped">Najnovejša različica: %1$s (preskočena)</string>
     <string name="update_release_date">Izdano %1$s</string>
     <string name="update_download_size">Velikost: %1$s</string>
     <string name="update_wifi_only">Samo Wi-Fi</string>
@@ -211,5 +211,11 @@
     <string name="update_metered_download_title">Želite prenesti prek omejene povezave?</string>
     <string name="update_metered_download_text">Posodobitve so nastavljene za prenos samo prek omrežja Wi-Fi, vendar je trenutna povezava omejena.</string>
     <string name="update_download_anyway">Vseeno prenesi</string>
-    <string name="update_new_version">Nova različica: %1$s</string>
+    <string name="update_new_version">Najnovejša različica: %1$s</string>
+    <string name="onboarding_permission_app_installation_title">Nameščanje aplikacije</string>
+    <string name="onboarding_permission_app_installation_desc">Namesti posodobitve APK, prenesene iz aplikacije MaxTune.</string>
+    <string name="update_installed_channel_name">Posodobitve aplikacije</string>
+    <string name="update_installed_title">Posodobitev nameščena</string>
+    <string name="update_installed_text">Tapnite za ponovno odprtje aplikacije</string>
+    <string name="update_installed_reopen_toast">Posodobitev je nameščena. Za nadaljevanje znova odprite aplikacijo.</string>
 </resources>

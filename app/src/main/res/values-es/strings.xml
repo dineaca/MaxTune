@@ -512,7 +512,6 @@
     <string name="new_version_available">Nueva versión disponible</string>
     <string name="updates">Actualizaciones</string>
     <string name="current_version">Versión Actual</string>
-    <string name="latest_version_format">Ultima: %s</string>
     <string name="auto_check_updates">Buscar actualizaciones automáticamente</string>
     <string name="changelog">Registro de cambios</string>
     <string name="view_changelog">Ver registro de cambios</string>
@@ -1173,7 +1172,7 @@
     <string name="update_frequency_every_3_days">Cada 3 días</string>
     <string name="update_frequency_every_2_weeks">Cada 2 semanas</string>
     <string name="update_skip_version">Omitir esta versión</string>
-    <string name="update_version_skipped">Versión %1$s omitida</string>
+    <string name="update_version_skipped">Última versión: %1$s (omitida)</string>
     <string name="update_release_date">Publicada el %1$s</string>
     <string name="update_download_size">Tamaño: %1$s</string>
     <string name="update_wifi_only">Solo Wi-Fi</string>
@@ -1181,5 +1180,9 @@
     <string name="update_metered_download_title">¿Descargar con una conexión medida?</string>
     <string name="update_metered_download_text">Las actualizaciones están configuradas para descargarse solo con Wi-Fi, pero la conexión actual es medida.</string>
     <string name="update_download_anyway">Descargar de todos modos</string>
-    <string name="update_new_version">Nueva versión: %1$s</string>
+    <string name="update_new_version">Última versión: %1$s</string>
+    <string name="update_installed_channel_name">Actualizaciones de la app</string>
+    <string name="update_installed_title">Actualización instalada</string>
+    <string name="update_installed_text">Toca para volver a abrir la app</string>
+    <string name="update_installed_reopen_toast">Actualización instalada. Vuelve a abrir la app para continuar.</string>
 </resources>

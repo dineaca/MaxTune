@@ -634,7 +634,6 @@
     <string name="new_version_available">새 버전 사용 가능</string>
     <string name="updates">업데이트</string>
     <string name="current_version">현재 설치된 버전</string>
-    <string name="latest_version_format">최신 버전: %s</string>
     <string name="updates_status_checking">최신 정식 릴리즈가 배포되었는지 확인 중</string>
     <string name="updates_status_current">사용 가능한 가장 최신의 릴리즈 버전을 사용하고 있습니다.</string>
     <string name="auto_check_updates">업데이트 자동 확인</string>
@@ -1018,7 +1017,7 @@
     <string name="update_frequency_every_3_days">3일마다</string>
     <string name="update_frequency_every_2_weeks">2주마다</string>
     <string name="update_skip_version">이 버전 건너뛰기</string>
-    <string name="update_version_skipped">%1$s 버전을 건너뛰었습니다</string>
+    <string name="update_version_skipped">최신 버전: %1$s (건너뜀)</string>
     <string name="update_release_date">출시일: %1$s</string>
     <string name="update_download_size">크기: %1$s</string>
     <string name="update_wifi_only">Wi-Fi에서만</string>
@@ -1026,5 +1025,9 @@
     <string name="update_metered_download_title">데이터 요금이 부과되는 연결로 다운로드할까요?</string>
     <string name="update_metered_download_text">업데이트는 Wi-Fi에서만 다운로드하도록 설정되어 있지만 현재 연결은 데이터 요금이 부과됩니다.</string>
     <string name="update_download_anyway">그래도 다운로드</string>
-    <string name="update_new_version">새 버전: %1$s</string>
+    <string name="update_new_version">최신 버전: %1$s</string>
+    <string name="update_installed_channel_name">앱 업데이트</string>
+    <string name="update_installed_title">업데이트 설치됨</string>
+    <string name="update_installed_text">탭하여 앱 다시 열기</string>
+    <string name="update_installed_reopen_toast">업데이트가 설치되었습니다. 계속하려면 앱을 다시 여세요.</string>
 </resources>

@@ -817,7 +817,6 @@
     <string name="new_version_available">Nova versão disponível</string>
     <string name="updates">Atualizações</string>
     <string name="current_version">Versão atual</string>
-    <string name="latest_version_format">Mais recente: %s</string>
     <string name="updates_status_checking">Verificando a versão mais recente</string>
     <string name="updates_status_current">Você está na versão mais recente disponível</string>
     <string name="auto_check_updates">Verificar atualizações automaticamente</string>
@@ -1174,7 +1173,7 @@
     <string name="update_frequency_every_3_days">A cada 3 dias</string>
     <string name="update_frequency_every_2_weeks">A cada 2 semanas</string>
     <string name="update_skip_version">Pular esta versão</string>
-    <string name="update_version_skipped">A versão %1$s foi pulada</string>
+    <string name="update_version_skipped">Versão mais recente: %1$s (pulada)</string>
     <string name="update_release_date">Lançada em %1$s</string>
     <string name="update_download_size">Tamanho: %1$s</string>
     <string name="update_wifi_only">Somente Wi-Fi</string>
@@ -1182,5 +1181,9 @@
     <string name="update_metered_download_title">Baixar usando uma conexão limitada?</string>
     <string name="update_metered_download_text">As atualizações estão configuradas para serem baixadas somente por Wi-Fi, mas a conexão atual é limitada.</string>
     <string name="update_download_anyway">Baixar mesmo assim</string>
-    <string name="update_new_version">Nova versão: %1$s</string>
+    <string name="update_new_version">Versão mais recente: %1$s</string>
+    <string name="update_installed_channel_name">Atualizações do app</string>
+    <string name="update_installed_title">Atualização instalada</string>
+    <string name="update_installed_text">Toque para abrir o app novamente</string>
+    <string name="update_installed_reopen_toast">Atualização instalada. Abra o app novamente para continuar.</string>
 </resources>

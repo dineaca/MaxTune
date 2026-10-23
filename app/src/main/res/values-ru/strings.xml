@@ -569,7 +569,6 @@
     <string name="new_version_available">Доступна новая версия</string>
     <string name="updates">Обновления</string>
     <string name="current_version">Текущая версия</string>
-    <string name="latest_version_format">Последняя: %s</string>
     <string name="auto_check_updates">Автоматически проверять обновления</string>
     <string name="changelog">Список изменений</string>
     <string name="view_changelog">Посмотреть список изменений</string>
@@ -835,7 +834,7 @@
     <string name="update_frequency_every_3_days">Каждые 3 дня</string>
     <string name="update_frequency_every_2_weeks">Каждые 2 недели</string>
     <string name="update_skip_version">Пропустить эту версию</string>
-    <string name="update_version_skipped">Версия %1$s пропущена</string>
+    <string name="update_version_skipped">Последняя версия: %1$s (пропущена)</string>
     <string name="update_release_date">Выпущено %1$s</string>
     <string name="update_download_size">Размер: %1$s</string>
     <string name="update_wifi_only">Только Wi-Fi</string>
@@ -843,5 +842,11 @@
     <string name="update_metered_download_title">Загрузить через лимитное подключение?</string>
     <string name="update_metered_download_text">Обновления настроены на загрузку только по Wi-Fi, но текущее подключение лимитное.</string>
     <string name="update_download_anyway">Всё равно загрузить</string>
-    <string name="update_new_version">Новая версия: %1$s</string>
+    <string name="update_new_version">Последняя версия: %1$s</string>
+    <string name="onboarding_permission_app_installation_title">Установка приложения</string>
+    <string name="onboarding_permission_app_installation_desc">Установка обновлений APK, загруженных из MaxTune.</string>
+    <string name="update_installed_channel_name">Обновления приложения</string>
+    <string name="update_installed_title">Обновление установлено</string>
+    <string name="update_installed_text">Нажмите, чтобы снова открыть приложение</string>
+    <string name="update_installed_reopen_toast">Обновление установлено. Откройте приложение снова, чтобы продолжить.</string>
 </resources>

@@ -144,7 +144,7 @@
     <string name="update_frequency_every_3_days">ஒவ்வொரு 3 நாட்களும்</string>
     <string name="update_frequency_every_2_weeks">ஒவ்வொரு 2 வாரங்களும்</string>
     <string name="update_skip_version">இந்தப் பதிப்பைத் தவிர்</string>
-    <string name="update_version_skipped">பதிப்பு %1$s தவிர்க்கப்பட்டது</string>
+    <string name="update_version_skipped">சமீபத்திய பதிப்பு: %1$s (தவிர்க்கப்பட்டது)</string>
     <string name="update_release_date">வெளியானது %1$s</string>
     <string name="update_download_size">அளவு: %1$s</string>
     <string name="update_wifi_only">Wi-Fi மட்டும்</string>
@@ -152,5 +152,11 @@
     <string name="update_metered_download_title">அளவிடப்பட்ட இணைப்பில் பதிவிறக்கவா?</string>
     <string name="update_metered_download_text">புதுப்பிப்புகள் Wi-Fi-இல் மட்டும் பதிவிறக்க அமைக்கப்பட்டுள்ளன, ஆனால் தற்போதைய இணைப்பு அளவிடப்பட்டது.</string>
     <string name="update_download_anyway">இருந்தாலும் பதிவிறக்கு</string>
-    <string name="update_new_version">புதிய பதிப்பு: %1$s</string>
+    <string name="update_new_version">சமீபத்திய பதிப்பு: %1$s</string>
+    <string name="onboarding_permission_app_installation_title">செயலி நிறுவல்</string>
+    <string name="onboarding_permission_app_installation_desc">MaxTune-இலிருந்து பதிவிறக்கிய APK புதுப்பிப்புகளை நிறுவும்.</string>
+    <string name="update_installed_channel_name">பயன்பாட்டுப் புதுப்பிப்புகள்</string>
+    <string name="update_installed_title">புதுப்பிப்பு நிறுவப்பட்டது</string>
+    <string name="update_installed_text">பயன்பாட்டை மீண்டும் திறக்கத் தட்டவும்</string>
+    <string name="update_installed_reopen_toast">புதுப்பிப்பு நிறுவப்பட்டது. தொடர பயன்பாட்டை மீண்டும் திறக்கவும்.</string>
 </resources>

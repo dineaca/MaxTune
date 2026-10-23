@@ -960,7 +960,6 @@
     <string name="new_version_available">Versi baru tersedia</string>
     <string name="updates">Pembaruan</string>
     <string name="current_version">Versi Saat Ini</string>
-    <string name="latest_version_format">Terbaru: %s</string>
     <string name="updates_status_checking">Memeriksa rilis terbaru</string>
     <string name="updates_status_current">Anda sedang menggunakan rilis terbaru yang tersedia</string>
     <string name="auto_check_updates">Periksa pembaruan secara otomatis</string>
@@ -1185,7 +1184,7 @@
     <string name="update_frequency_every_3_days">Setiap 3 hari</string>
     <string name="update_frequency_every_2_weeks">Setiap 2 minggu</string>
     <string name="update_skip_version">Lewati versi ini</string>
-    <string name="update_version_skipped">Versi %1$s dilewati</string>
+    <string name="update_version_skipped">Versi terbaru: %1$s (dilewati)</string>
     <string name="update_release_date">Dirilis %1$s</string>
     <string name="update_download_size">Ukuran: %1$s</string>
     <string name="update_wifi_only">Hanya Wi-Fi</string>
@@ -1193,5 +1192,9 @@
     <string name="update_metered_download_title">Unduh melalui koneksi berkuota?</string>
     <string name="update_metered_download_text">Pembaruan diatur untuk diunduh hanya melalui Wi-Fi, tetapi koneksi saat ini berkuota.</string>
     <string name="update_download_anyway">Tetap unduh</string>
-    <string name="update_new_version">Versi baru: %1$s</string>
+    <string name="update_new_version">Versi terbaru: %1$s</string>
+    <string name="update_installed_channel_name">Pembaruan aplikasi</string>
+    <string name="update_installed_title">Pembaruan terpasang</string>
+    <string name="update_installed_text">Ketuk untuk membuka aplikasi lagi</string>
+    <string name="update_installed_reopen_toast">Pembaruan terpasang. Buka aplikasi lagi untuk melanjutkan.</string>
 </resources>

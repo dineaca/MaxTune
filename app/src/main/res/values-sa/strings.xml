@@ -139,7 +139,7 @@
     <string name="update_frequency_every_3_days">प्रति ३ दिनानि</string>
     <string name="update_frequency_every_2_weeks">प्रति २ सप्ताहौ</string>
     <string name="update_skip_version">इदं संस्करणं त्यजतु</string>
-    <string name="update_version_skipped">संस्करणम् %1$s त्यक्तम्</string>
+    <string name="update_version_skipped">नवीनतमं संस्करणम्: %1$s (त्यक्तम्)</string>
     <string name="update_release_date">प्रकाशितम् %1$s</string>
     <string name="update_download_size">आकारः: %1$s</string>
     <string name="update_wifi_only">केवलं Wi-Fi</string>
@@ -147,5 +147,11 @@
     <string name="update_metered_download_title">सीमितसंयोजनेन अवतारयतु वा?</string>
     <string name="update_metered_download_text">अद्यतनानि केवलं Wi-Fi द्वारा अवतारयितुं निर्धारितानि, किन्तु वर्तमानसंयोजनं सीमितम् अस्ति।</string>
     <string name="update_download_anyway">तथापि अवतारयतु</string>
-    <string name="update_new_version">नूतनं संस्करणम्: %1$s</string>
+    <string name="update_new_version">नवीनतमं संस्करणम्: %1$s</string>
+    <string name="onboarding_permission_app_installation_title">एप्-संस्थापनम्</string>
+    <string name="onboarding_permission_app_installation_desc">MaxTune तः डाउनलोड् कृतानि APK अद्यतनानि संस्थापयतु।</string>
+    <string name="update_installed_channel_name">अनुप्रयोग-अद्यतनानि</string>
+    <string name="update_installed_title">अद्यतनं स्थापितम्</string>
+    <string name="update_installed_text">अनुप्रयोगं पुनः उद्घाटयितुं स्पृशतु</string>
+    <string name="update_installed_reopen_toast">अद्यतनं स्थापितम्। अनुवर्तितुं अनुप्रयोगं पुनः उद्घाटयतु।</string>
 </resources>

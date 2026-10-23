@@ -320,9 +320,9 @@ fun buildSettingsGroups(
             title = stringResource(R.string.settings_section_system),
             items =
                 buildList {
-                    defaultLinks?.let(::add)
-                    updates?.let(::add)
                     add(developerOptions)
+                    updates?.let(::add)
+                    defaultLinks?.let(::add)
                     add(about)
                 },
         ),

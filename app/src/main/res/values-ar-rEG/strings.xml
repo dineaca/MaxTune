@@ -120,7 +120,6 @@
     <string name="new_version_available">إصدار جديد متاح</string>
     <string name="updates">تحديثات</string>
     <string name="current_version">الإصدار الحالي</string>
-    <string name="latest_version_format">آخر إصدار: %s</string>
     <string name="updates_status_checking">بنشوفلك آخر إصدار</string>
     <string name="updates_status_current">معاك أحدث إصدار متاح دلوقتي</string>
     <string name="auto_check_updates">افحص التحديثات تلقائياً</string>
@@ -1171,7 +1170,7 @@
     <string name="update_frequency_every_3_days">كل 3 أيام</string>
     <string name="update_frequency_every_2_weeks">كل أسبوعين</string>
     <string name="update_skip_version">اتخطى الإصدار ده</string>
-    <string name="update_version_skipped">الإصدار %1$s متخطّي</string>
+    <string name="update_version_skipped">آخر إصدار: %1$s (متخطّي)</string>
     <string name="update_release_date">نزل في %1$s</string>
     <string name="update_download_size">الحجم: %1$s</string>
     <string name="update_wifi_only">Wi-Fi بس</string>
@@ -1179,5 +1178,9 @@
     <string name="update_metered_download_title">تنزّل على اتصال محدود؟</string>
     <string name="update_metered_download_text">التحديثات متظبطة إنها تنزل على Wi-Fi بس، بس الاتصال الحالي محدود.</string>
     <string name="update_download_anyway">نزّل برضه</string>
-    <string name="update_new_version">إصدار جديد: %1$s</string>
+    <string name="update_new_version">آخر إصدار: %1$s</string>
+    <string name="update_installed_channel_name">تحديثات التطبيق</string>
+    <string name="update_installed_title">التحديث اتسطّب</string>
+    <string name="update_installed_text">دوس عشان تفتح التطبيق تاني</string>
+    <string name="update_installed_reopen_toast">التحديث اتسطّب. افتح التطبيق تاني عشان تكمّل.</string>
 </resources>

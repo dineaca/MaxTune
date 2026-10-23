@@ -147,7 +147,7 @@
     <string name="update_frequency_every_3_days">كل 3 أيام</string>
     <string name="update_frequency_every_2_weeks">كل جمعتين</string>
     <string name="update_skip_version">تخطّى هالإصدار</string>
-    <string name="update_version_skipped">تم تخطّي الإصدار %1$s</string>
+    <string name="update_version_skipped">آخر إصدار: %1$s (متخطّى)</string>
     <string name="update_release_date">صدر %1$s</string>
     <string name="update_download_size">الحجم: %1$s</string>
     <string name="update_wifi_only">Wi-Fi بس</string>
@@ -155,5 +155,11 @@
     <string name="update_metered_download_title">تنزّل على اتصال محدود؟</string>
     <string name="update_metered_download_text">التحديثات مضبوطة لتنزل بس على Wi-Fi، بس الاتصال الحالي محدود.</string>
     <string name="update_download_anyway">نزّل على كل حال</string>
-    <string name="update_new_version">إصدار جديد: %1$s</string>
+    <string name="update_new_version">آخر إصدار: %1$s</string>
+    <string name="onboarding_permission_app_installation_title">تثبيت التطبيق</string>
+    <string name="onboarding_permission_app_installation_desc">تثبيت تحديثات APK المنزّلة من MaxTune.</string>
+    <string name="update_installed_channel_name">تحديثات التطبيق</string>
+    <string name="update_installed_title">تثبّت التحديث</string>
+    <string name="update_installed_text">اكبس لتفتح التطبيق مرة تانية</string>
+    <string name="update_installed_reopen_toast">تثبّت التحديث. افتح التطبيق مرة تانية لتكمّل.</string>
 </resources>

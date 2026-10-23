@@ -296,6 +296,7 @@ import moe.rukamori.archivetune.ui.theme.extractWallpaperThemeColor
 import moe.rukamori.archivetune.ui.utils.appBarScrollBehavior
 import moe.rukamori.archivetune.ui.utils.backToMain
 import moe.rukamori.archivetune.ui.utils.resetHeightOffset
+import moe.rukamori.archivetune.utils.AppUpdateRestart
 import moe.rukamori.archivetune.utils.PreferenceStore
 import moe.rukamori.archivetune.utils.SyncUtils
 import moe.rukamori.archivetune.utils.Updater
@@ -478,6 +479,8 @@ class MainActivity : ComponentActivity() {
             )
         playPendingDeepLinkQueueIfReady()
         openPendingAodModeIfReady()
+        // The app is open again, so the "update installed, reopen the app" notification is done.
+        AppUpdateRestart.dismissReopenNotification(this)
     }
 
     private fun safeUnbindMusicService() {
@@ -1734,9 +1737,9 @@ class MainActivity : ComponentActivity() {
                                                     ),
                                                 title = {
                                                     Row(verticalAlignment = Alignment.CenterVertically) {
-                                                        // app icon
-                                                        Icon(
-                                                            painter = painterResource(R.drawable.about_appbar),
+                                                        // app icon, in its original brand colours
+                                                        androidx.compose.foundation.Image(
+                                                            painter = painterResource(R.drawable.app_icon_color),
                                                             contentDescription = null,
                                                             modifier =
                                                                 Modifier

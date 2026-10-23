@@ -609,7 +609,6 @@
     <string name="new_version_available">Доступна нова версія</string>
     <string name="updates">Оновлення</string>
     <string name="current_version">Поточна версія</string>
-    <string name="latest_version_format">Остання: %s</string>
     <string name="auto_check_updates">Автоматично перевіряти оновлення</string>
     <string name="changelog">Історія змін</string>
     <string name="view_changelog">Переглянути історію змін</string>
@@ -781,7 +780,7 @@
     <string name="update_frequency_every_3_days">Кожні 3 дні</string>
     <string name="update_frequency_every_2_weeks">Кожні 2 тижні</string>
     <string name="update_skip_version">Пропустити цю версію</string>
-    <string name="update_version_skipped">Версію %1$s пропущено</string>
+    <string name="update_version_skipped">Остання версія: %1$s (пропущено)</string>
     <string name="update_release_date">Випущено %1$s</string>
     <string name="update_download_size">Розмір: %1$s</string>
     <string name="update_wifi_only">Лише Wi-Fi</string>
@@ -789,5 +788,11 @@
     <string name="update_metered_download_title">Завантажити через лімітне з\'єднання?</string>
     <string name="update_metered_download_text">Оновлення налаштовано завантажувати лише через Wi-Fi, але поточне з\'єднання лімітне.</string>
     <string name="update_download_anyway">Усе одно завантажити</string>
-    <string name="update_new_version">Нова версія: %1$s</string>
+    <string name="update_new_version">Остання версія: %1$s</string>
+    <string name="onboarding_permission_app_installation_title">Встановлення застосунку</string>
+    <string name="onboarding_permission_app_installation_desc">Встановлення оновлень APK, завантажених із MaxTune.</string>
+    <string name="update_installed_channel_name">Оновлення застосунку</string>
+    <string name="update_installed_title">Оновлення встановлено</string>
+    <string name="update_installed_text">Торкніться, щоб знову відкрити застосунок</string>
+    <string name="update_installed_reopen_toast">Оновлення встановлено. Відкрийте застосунок знову, щоб продовжити.</string>
 </resources>

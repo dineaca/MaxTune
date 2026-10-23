@@ -828,6 +828,10 @@ class MusicService :
     private fun Throwable.isTransientNetworkFailure(): Boolean =
         isRequestTimeout() || isNetworkConnectionFailure()
 
+    /** A failure worth queueing a remote history entry for: a lost connection or a 5xx/429 from YouTube. */
+    private fun Throwable.isRetryableRemoteHistoryFailure(): Boolean =
+        isTransientNetworkFailure() || with(YTPlayerUtils) { isTransientServerError() }
+
     lateinit var sleepTimer: SleepTimer
 
     @Inject
@@ -4494,10 +4498,20 @@ class MusicService :
 
             fun configurableButton(button: AutoPlaybackButton): CommandButton =
                 when (button) {
+                    // Every button carries a Media3 icon constant next to its custom drawable.
+                    // A custom icon reaches the car only as a numeric resource ID, which the host
+                    // may resolve against a stale copy of this app's resource table (IDs shift
+                    // between builds), e.g. showing the "restore" glyph for the repeat button.
+                    // Hosts that understand the constant draw their own icon for it instead.
                     AutoPlaybackButton.LIKE ->
                         CommandButton
-                            .Builder()
-                            .setDisplayName(
+                            .Builder(
+                                if (likeState || likeMoreState) {
+                                    CommandButton.ICON_HEART_FILLED
+                                } else {
+                                    CommandButton.ICON_HEART_UNFILLED
+                                },
+                            ).setDisplayName(
                                 getString(
                                     when {
                                         likeMoreState -> R.string.action_remove_like_more
@@ -4505,7 +4519,7 @@ class MusicService :
                                         else -> R.string.action_like
                                     },
                                 ),
-                            ).setIconResId(
+                            ).setCustomIconResId(
                                 when {
                                     likeMoreState -> R.drawable.favorite_add
                                     likeState -> R.drawable.favorite
@@ -4521,28 +4535,36 @@ class MusicService :
                             .setEnabled(true)
                             .build()
 
-                    AutoPlaybackButton.REPEAT ->
+                    AutoPlaybackButton.REPEAT -> {
+                        val repeatState = displayRepeatMode()
                         CommandButton
-                            .Builder()
-                            .setDisplayName(getString(repeatModeLabelRes(displayRepeatMode())))
-                            .setIconResId(repeatModeIconRes(displayRepeatMode()))
+                            .Builder(
+                                when (repeatState) {
+                                    REPEAT_MODE_ONE -> CommandButton.ICON_REPEAT_ONE
+                                    REPEAT_MODE_ALL, REPEAT_MODE_SONG_INFINITE -> CommandButton.ICON_REPEAT_ALL
+                                    else -> CommandButton.ICON_REPEAT_OFF
+                                },
+                            ).setDisplayName(getString(repeatModeLabelRes(repeatState)))
+                            .setCustomIconResId(repeatModeIconRes(repeatState))
                             .setSessionCommand(CommandToggleRepeatMode)
                             .build()
+                    }
 
                     AutoPlaybackButton.SHUFFLE ->
                         CommandButton
-                            .Builder()
-                            .setDisplayName(
+                            .Builder(
+                                if (player.shuffleModeEnabled) CommandButton.ICON_SHUFFLE_ON else CommandButton.ICON_SHUFFLE_OFF,
+                            ).setDisplayName(
                                 getString(if (player.shuffleModeEnabled) R.string.action_shuffle_off else R.string.action_shuffle_on),
-                            ).setIconResId(if (player.shuffleModeEnabled) R.drawable.shuffle_on else R.drawable.shuffle)
+                            ).setCustomIconResId(if (player.shuffleModeEnabled) R.drawable.shuffle_on else R.drawable.shuffle)
                             .setSessionCommand(CommandToggleShuffle)
                             .build()
 
                     AutoPlaybackButton.RADIO ->
                         CommandButton
-                            .Builder()
+                            .Builder(CommandButton.ICON_RADIO)
                             .setDisplayName(getString(R.string.start_radio))
-                            .setIconResId(if (radioQueueActive) R.drawable.radio_on else R.drawable.radio)
+                            .setCustomIconResId(if (radioQueueActive) R.drawable.radio_on else R.drawable.radio)
                             .setSessionCommand(CommandToggleStartRadio)
                             .build()
 
@@ -7583,7 +7605,7 @@ class MusicService :
                     if (throwable is CancellationException) {
                         throw throwable
                     }
-                    if (throwable.isTransientNetworkFailure()) {
+                    if (throwable.isRetryableRemoteHistoryFailure()) {
                         failedOnConnection = true
                     }
                     Timber.tag("MusicService").w(
@@ -7623,7 +7645,7 @@ class MusicService :
                     }
 
                     else -> {
-                        if (throwable.isTransientNetworkFailure()) {
+                        if (throwable.isRetryableRemoteHistoryFailure()) {
                             failedOnConnection = true
                         }
                         Timber.tag("MusicService").w(

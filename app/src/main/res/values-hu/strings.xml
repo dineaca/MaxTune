@@ -206,7 +206,7 @@
     <string name="update_frequency_every_3_days">3 naponta</string>
     <string name="update_frequency_every_2_weeks">2 hetente</string>
     <string name="update_skip_version">Verzió kihagyása</string>
-    <string name="update_version_skipped">A(z) %1$s verzió kihagyva</string>
+    <string name="update_version_skipped">Legújabb verzió: %1$s (kihagyva)</string>
     <string name="update_release_date">Kiadva: %1$s</string>
     <string name="update_download_size">Méret: %1$s</string>
     <string name="update_wifi_only">Csak Wi-Fi</string>
@@ -214,5 +214,11 @@
     <string name="update_metered_download_title">Letöltés forgalomkorlátos kapcsolaton?</string>
     <string name="update_metered_download_text">A frissítések letöltése csak Wi-Fi-n engedélyezett, de a jelenlegi kapcsolat forgalomkorlátos.</string>
     <string name="update_download_anyway">Letöltés mégis</string>
-    <string name="update_new_version">Új verzió: %1$s</string>
+    <string name="update_new_version">Legújabb verzió: %1$s</string>
+    <string name="onboarding_permission_app_installation_title">Alkalmazás telepítése</string>
+    <string name="onboarding_permission_app_installation_desc">A MaxTune által letöltött APK-frissítések telepítése.</string>
+    <string name="update_installed_channel_name">Alkalmazásfrissítések</string>
+    <string name="update_installed_title">Frissítés telepítve</string>
+    <string name="update_installed_text">Koppints az alkalmazás újbóli megnyitásához</string>
+    <string name="update_installed_reopen_toast">Frissítés telepítve. A folytatáshoz nyisd meg újra az alkalmazást.</string>
 </resources>

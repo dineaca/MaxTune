@@ -406,7 +406,7 @@
     <string name="update_frequency_every_3_days">Iga 3 päeva järel</string>
     <string name="update_frequency_every_2_weeks">Iga 2 nädala järel</string>
     <string name="update_skip_version">Jäta see versioon vahele</string>
-    <string name="update_version_skipped">Versioon %1$s on vahele jäetud</string>
+    <string name="update_version_skipped">Uusim versioon: %1$s (vahele jäetud)</string>
     <string name="update_release_date">Avaldatud %1$s</string>
     <string name="update_download_size">Suurus: %1$s</string>
     <string name="update_wifi_only">Ainult Wi-Fi</string>
@@ -414,5 +414,11 @@
     <string name="update_metered_download_title">Kas laadida alla mahupõhise ühenduse kaudu?</string>
     <string name="update_metered_download_text">Värskendused on seatud alla laadima ainult Wi-Fi kaudu, kuid praegune ühendus on mahupõhine.</string>
     <string name="update_download_anyway">Laadi ikkagi alla</string>
-    <string name="update_new_version">Uus versioon: %1$s</string>
+    <string name="update_new_version">Uusim versioon: %1$s</string>
+    <string name="onboarding_permission_app_installation_title">Rakenduse installimine</string>
+    <string name="onboarding_permission_app_installation_desc">Installi rakendusest MaxTune allalaaditud APK värskendused.</string>
+    <string name="update_installed_channel_name">Rakenduse värskendused</string>
+    <string name="update_installed_title">Värskendus on paigaldatud</string>
+    <string name="update_installed_text">Puuduta, et rakendus uuesti avada</string>
+    <string name="update_installed_reopen_toast">Värskendus on paigaldatud. Jätkamiseks ava rakendus uuesti.</string>
 </resources>

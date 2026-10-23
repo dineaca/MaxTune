@@ -135,7 +135,7 @@
     <string name="update_frequency_every_3_days">Kada 3 araw</string>
     <string name="update_frequency_every_2_weeks">Kada 2 linggo</string>
     <string name="update_skip_version">Laktawan ang bersyong ito</string>
-    <string name="update_version_skipped">Nilaktawan ang bersyon %1$s</string>
+    <string name="update_version_skipped">Pinakabagong bersyon: %1$s (nilaktawan)</string>
     <string name="update_release_date">Inilabas noong %1$s</string>
     <string name="update_download_size">Laki: %1$s</string>
     <string name="update_wifi_only">Wi-Fi lang</string>
@@ -143,5 +143,11 @@
     <string name="update_metered_download_title">Mag-download sa metered na koneksyon?</string>
     <string name="update_metered_download_text">Naka-set ang mga update na mag-download sa Wi-Fi lang, pero metered ang kasalukuyang koneksyon.</string>
     <string name="update_download_anyway">I-download pa rin</string>
-    <string name="update_new_version">Bagong bersyon: %1$s</string>
+    <string name="update_new_version">Pinakabagong bersyon: %1$s</string>
+    <string name="onboarding_permission_app_installation_title">Pag-install ng app</string>
+    <string name="onboarding_permission_app_installation_desc">I-install ang mga na-download na APK update mula sa MaxTune.</string>
+    <string name="update_installed_channel_name">Mga update ng app</string>
+    <string name="update_installed_title">Na-install na ang update</string>
+    <string name="update_installed_text">I-tap para buksan muli ang app</string>
+    <string name="update_installed_reopen_toast">Na-install na ang update. Buksan muli ang app para magpatuloy.</string>
 </resources>

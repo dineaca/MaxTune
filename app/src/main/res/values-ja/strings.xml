@@ -941,7 +941,6 @@
     <string name="new_version_available">新しいバージョンが利用可能になりました</string>
     <string name="updates">アップデート</string>
     <string name="current_version">現在のバージョン</string>
-    <string name="latest_version_format">Latest: %s</string>
     <string name="updates_status_checking">最新リリースの確認</string>
     <string name="updates_status_current">利用可能な最新リリースを使用しています</string>
     <string name="auto_check_updates">アップデートを自動的に確認する</string>
@@ -1157,7 +1156,7 @@
     <string name="update_frequency_every_3_days">3日ごと</string>
     <string name="update_frequency_every_2_weeks">2週間ごと</string>
     <string name="update_skip_version">このバージョンをスキップ</string>
-    <string name="update_version_skipped">バージョン %1$s はスキップされています</string>
+    <string name="update_version_skipped">最新バージョン: %1$s（スキップ済み）</string>
     <string name="update_release_date">リリース日: %1$s</string>
     <string name="update_download_size">サイズ: %1$s</string>
     <string name="update_wifi_only">Wi-Fi のみ</string>
@@ -1165,5 +1164,9 @@
     <string name="update_metered_download_title">従量制の接続でダウンロードしますか？</string>
     <string name="update_metered_download_text">アップデートは Wi-Fi でのみダウンロードするよう設定されていますが、現在の接続は従量制です。</string>
     <string name="update_download_anyway">ダウンロードする</string>
-    <string name="update_new_version">新しいバージョン: %1$s</string>
+    <string name="update_new_version">最新バージョン: %1$s</string>
+    <string name="update_installed_channel_name">アプリのアップデート</string>
+    <string name="update_installed_title">アップデートをインストールしました</string>
+    <string name="update_installed_text">タップしてアプリを再度開く</string>
+    <string name="update_installed_reopen_toast">アップデートをインストールしました。続けるにはアプリを再度開いてください。</string>
 </resources>

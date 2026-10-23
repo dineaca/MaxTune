@@ -514,7 +514,6 @@
     <string name="new_version_available">Nuova versione disponibile</string>
     <string name="updates">Aggiornamenti</string>
     <string name="current_version">Versione attuale</string>
-    <string name="latest_version_format">Latest: %s</string>
     <string name="auto_check_updates">Controlla automaticamente gli aggiornamenti</string>
     <string name="download">Scarica</string>
     <string name="download_failed_unavailable_on_youtube">%1$s non è disponibile su YouTube e non può essere scaricato</string>
@@ -668,7 +667,7 @@
     <string name="update_frequency_every_3_days">Ogni 3 giorni</string>
     <string name="update_frequency_every_2_weeks">Ogni 2 settimane</string>
     <string name="update_skip_version">Salta questa versione</string>
-    <string name="update_version_skipped">La versione %1$s è stata saltata</string>
+    <string name="update_version_skipped">Ultima versione: %1$s (saltata)</string>
     <string name="update_release_date">Pubblicata il %1$s</string>
     <string name="update_download_size">Dimensione: %1$s</string>
     <string name="update_wifi_only">Solo Wi-Fi</string>
@@ -676,5 +675,11 @@
     <string name="update_metered_download_title">Scaricare con una connessione a consumo?</string>
     <string name="update_metered_download_text">Gli aggiornamenti sono impostati per essere scaricati solo tramite Wi-Fi, ma la connessione attuale è a consumo.</string>
     <string name="update_download_anyway">Scarica comunque</string>
-    <string name="update_new_version">Nuova versione: %1$s</string>
+    <string name="update_new_version">Ultima versione: %1$s</string>
+    <string name="onboarding_permission_app_installation_title">Installazione app</string>
+    <string name="onboarding_permission_app_installation_desc">Installa gli aggiornamenti APK scaricati da MaxTune.</string>
+    <string name="update_installed_channel_name">Aggiornamenti dell\'app</string>
+    <string name="update_installed_title">Aggiornamento installato</string>
+    <string name="update_installed_text">Tocca per riaprire l\'app</string>
+    <string name="update_installed_reopen_toast">Aggiornamento installato. Riapri l\'app per continuare.</string>
 </resources>

@@ -946,8 +946,8 @@ private fun UpdateStatusPanel(
     val supportingText =
         when {
             latestVersion == null -> stringResource(R.string.updates_status_checking)
-            isLatestVersionSkipped -> stringResource(R.string.update_version_skipped, latestVersion)
-            isUpdateAvailable -> stringResource(R.string.latest_version_format, latestVersion)
+            // The latest version, and whether it is skipped, is shown in the release detail chip below.
+            isUpdateAvailable -> null
             else -> stringResource(R.string.updates_status_current)
         }
     val formattedCurrentReleaseDate =
@@ -1039,11 +1039,13 @@ private fun UpdateStatusPanel(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    Text(
-                        text = supportingText,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                    supportingText?.let { text ->
+                        Text(
+                            text = text,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
             }
 
@@ -1057,7 +1059,11 @@ private fun UpdateStatusPanel(
                     latestVersion?.let { version ->
                         ReleaseDetailChip(
                             iconRes = R.drawable.new_release,
-                            text = stringResource(R.string.update_new_version, version),
+                            text =
+                                stringResource(
+                                    if (isLatestVersionSkipped) R.string.update_version_skipped else R.string.update_new_version,
+                                    version,
+                                ),
                         )
                     }
                     formattedDownloadSize?.let { size ->

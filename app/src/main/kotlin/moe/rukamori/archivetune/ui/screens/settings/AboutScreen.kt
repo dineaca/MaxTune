@@ -66,7 +66,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalUriHandler
@@ -83,6 +82,7 @@ import androidx.navigation.NavController
 import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.ui.component.IconButton
+import moe.rukamori.archivetune.ui.theme.BrandIconBackgroundColor
 import moe.rukamori.archivetune.ui.utils.appBarScrollBehavior
 import moe.rukamori.archivetune.ui.utils.backToMain
 import moe.rukamori.archivetune.viewmodels.AboutActionCollection
@@ -888,9 +888,8 @@ private fun AnimatedAppIcon(modifier: Modifier = Modifier) {
                 ),
             label = "aboutAppIconRotation",
         )
-    val containerColor = MaterialTheme.colorScheme.primary
-    val iconTint = MaterialTheme.colorScheme.onPrimary
-    val iconColorFilter = remember(iconTint) { ColorFilter.tint(iconTint) }
+    // Original launcher-icon look: brand-gradient glyph on the icon's white background.
+    val containerColor = BrandIconBackgroundColor
 
     Box(
         modifier = modifier.size(72.dp),
@@ -905,9 +904,8 @@ private fun AnimatedAppIcon(modifier: Modifier = Modifier) {
                     .background(color = containerColor, shape = cookieShape),
         )
         Image(
-            painter = painterResource(R.drawable.about_splash),
+            painter = painterResource(R.drawable.app_icon_color),
             contentDescription = null,
-            colorFilter = iconColorFilter,
             modifier = Modifier.size(42.dp),
         )
     }

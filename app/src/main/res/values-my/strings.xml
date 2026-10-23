@@ -132,7 +132,7 @@
     <string name="update_frequency_every_3_days">၃ ရက်တိုင်း</string>
     <string name="update_frequency_every_2_weeks">၂ ပတ်တိုင်း</string>
     <string name="update_skip_version">ဤဗားရှင်းကို ကျော်ရန်</string>
-    <string name="update_version_skipped">ဗားရှင်း %1$s ကို ကျော်ထားသည်</string>
+    <string name="update_version_skipped">နောက်ဆုံးဗားရှင်း- %1$s (ကျော်ထားသည်)</string>
     <string name="update_release_date">ထုတ်ဝေသည့်ရက် %1$s</string>
     <string name="update_download_size">အရွယ်အစား- %1$s</string>
     <string name="update_wifi_only">Wi-Fi သာ</string>
@@ -140,5 +140,11 @@
     <string name="update_metered_download_title">ဒေတာကန့်သတ်ထားသော ချိတ်ဆက်မှုဖြင့် ဒေါင်းလုဒ်လုပ်မလား။</string>
     <string name="update_metered_download_text">အပ်ဒိတ်များကို Wi-Fi ဖြင့်သာ ဒေါင်းလုဒ်လုပ်ရန် သတ်မှတ်ထားသော်လည်း လက်ရှိချိတ်ဆက်မှုသည် ဒေတာကန့်သတ်ထားသည်။</string>
     <string name="update_download_anyway">မည်သို့ပင်ဖြစ်စေ ဒေါင်းလုဒ်လုပ်ရန်</string>
-    <string name="update_new_version">ဗားရှင်းအသစ်- %1$s</string>
+    <string name="update_new_version">နောက်ဆုံးဗားရှင်း- %1$s</string>
+    <string name="onboarding_permission_app_installation_title">အက်ပ် ထည့်သွင်းခြင်း</string>
+    <string name="onboarding_permission_app_installation_desc">MaxTune မှ ဒေါင်းလုဒ်လုပ်ထားသော APK အပ်ဒိတ်များကို ထည့်သွင်းပါ။</string>
+    <string name="update_installed_channel_name">အက်ပ် အပ်ဒိတ်များ</string>
+    <string name="update_installed_title">အပ်ဒိတ် ထည့်သွင်းပြီးပါပြီ</string>
+    <string name="update_installed_text">အက်ပ်ကို ပြန်ဖွင့်ရန် တို့ပါ</string>
+    <string name="update_installed_reopen_toast">အပ်ဒိတ် ထည့်သွင်းပြီးပါပြီ။ ဆက်လုပ်ရန် အက်ပ်ကို ပြန်ဖွင့်ပါ။</string>
 </resources>

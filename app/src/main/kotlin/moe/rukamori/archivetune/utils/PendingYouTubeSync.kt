@@ -361,7 +361,8 @@ private suspend fun registerQueuedPlayback(
 }
 
 private fun Context.classifyFailure(error: Throwable): PlaybackRegistration =
-    if (error.isLikelyNetworkFailure() || !isNetworkConnected()) {
+    // A 5xx/429 from YouTube is temporary as well: keep the queued play for the next attempt.
+    if (error.isLikelyNetworkFailure() || with(YTPlayerUtils) { error.isTransientServerError() } || !isNetworkConnected()) {
         PlaybackRegistration.CONNECTION_FAILED
     } else {
         PlaybackRegistration.FAILED

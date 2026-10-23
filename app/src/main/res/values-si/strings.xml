@@ -170,7 +170,7 @@
     <string name="update_frequency_every_3_days">දින 3කට වරක්</string>
     <string name="update_frequency_every_2_weeks">සති 2කට වරක්</string>
     <string name="update_skip_version">මේ අනුවාදය මඟ හරින්න</string>
-    <string name="update_version_skipped">අනුවාදය %1$s මඟ හැරලා</string>
+    <string name="update_version_skipped">නවතම අනුවාදය: %1$s (මඟ හැරලා)</string>
     <string name="update_release_date">නිකුත් කළේ %1$s</string>
     <string name="update_download_size">ප්‍රමාණය: %1$s</string>
     <string name="update_wifi_only">Wi-Fi පමණයි</string>
@@ -178,5 +178,11 @@
     <string name="update_metered_download_title">සීමිත සම්බන්ධතාවයක් හරහා බාගන්නද?</string>
     <string name="update_metered_download_text">අප්ඩේට් Wi-Fi හරහා විතරක් බාගන්න සකසලා තියෙන්නේ, නමුත් දැන් තියෙන සම්බන්ධතාවය සීමිතයි.</string>
     <string name="update_download_anyway">කොහොම හරි බාගන්න</string>
-    <string name="update_new_version">නව අනුවාදය: %1$s</string>
+    <string name="update_new_version">නවතම අනුවාදය: %1$s</string>
+    <string name="onboarding_permission_app_installation_title">යෙදුම ඉන්ස්ටෝල් කිරීම</string>
+    <string name="onboarding_permission_app_installation_desc">MaxTune වෙතින් ඩවුන්ලෝඩ් කළ APK අප්ඩේට් ඉන්ස්ටෝල් කරන්න.</string>
+    <string name="update_installed_channel_name">ඇප් අප්ඩේට්</string>
+    <string name="update_installed_title">අප්ඩේට් එක ස්ථාපනය කළා</string>
+    <string name="update_installed_text">ඇප් එක ආයෙත් විවෘත කරන්න තට්ටු කරන්න</string>
+    <string name="update_installed_reopen_toast">අප්ඩේට් එක ස්ථාපනය කළා. දිගටම යන්න ඇප් එක ආයෙත් විවෘත කරන්න.</string>
 </resources>

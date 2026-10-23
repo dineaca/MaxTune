@@ -946,7 +946,6 @@
     <string name="new_version_available">نیا نسخہ دستیاب ہے</string>
     <string name="updates">پیش رفتات</string>
     <string name="current_version">موجودہ نسخہ</string>
-    <string name="latest_version_format">‫تازہ ترین: %s‬</string>
     <string name="updates_status_checking">‫تازہ ترین اشعات کے لئے دیکھا جا رہا ہے</string>
     <string name="updates_status_current">آپ تازہ ترین دستیاب کردہ شائع پر ہیں</string>
     <string name="auto_check_updates">پیش رفتات خودکار طور پر دیکھیں</string>
@@ -1159,7 +1158,7 @@
     <string name="update_frequency_every_3_days">ہر 3 دن</string>
     <string name="update_frequency_every_2_weeks">ہر 2 ہفتے</string>
     <string name="update_skip_version">اس نسخے کو چھوڑیں</string>
-    <string name="update_version_skipped">نسخہ %1$s چھوڑ دیا گیا ہے</string>
+    <string name="update_version_skipped">تازہ ترین نسخہ: %1$s (چھوڑ دیا گیا)</string>
     <string name="update_release_date">جاری کردہ %1$s</string>
     <string name="update_download_size">سائز: %1$s</string>
     <string name="update_wifi_only">صرف Wi-Fi</string>
@@ -1167,5 +1166,9 @@
     <string name="update_metered_download_title">محدود کنکشن پر ڈاؤنلوڈ کریں؟</string>
     <string name="update_metered_download_text">پیش رفتات صرف Wi-Fi پر ڈاؤنلوڈ ہونے کے لیے مقرر ہیں، لیکن موجودہ کنکشن محدود ہے۔</string>
     <string name="update_download_anyway">پھر بھی ڈاؤنلوڈ کریں</string>
-    <string name="update_new_version">نیا نسخہ: %1$s</string>
+    <string name="update_new_version">تازہ ترین نسخہ: %1$s</string>
+    <string name="update_installed_channel_name">ایپ اپ ڈیٹس</string>
+    <string name="update_installed_title">اپ ڈیٹ انسٹال ہو گئی</string>
+    <string name="update_installed_text">ایپ دوبارہ کھولنے کے لیے تھپتھپائیں</string>
+    <string name="update_installed_reopen_toast">اپ ڈیٹ انسٹال ہو گئی۔ جاری رکھنے کے لیے ایپ دوبارہ کھولیں۔</string>
 </resources>

@@ -820,7 +820,6 @@
     <string name="new_version_available">גרסה חדשה זמינה</string>
     <string name="updates">עדכונים</string>
     <string name="current_version">גרסה נוכחית</string>
-    <string name="latest_version_format">אחרון: %s</string>
     <string name="updates_status_checking">בודק את הגרסה האחרונה</string>
     <string name="updates_status_current">אתה נמצא בגרסה הזמינה האחרונה</string>
     <string name="auto_check_updates">בדיקה אוטומטית של עדכונים</string>
@@ -1042,7 +1041,7 @@
     <string name="update_frequency_every_3_days">כל 3 ימים</string>
     <string name="update_frequency_every_2_weeks">כל שבועיים</string>
     <string name="update_skip_version">דילוג על גרסה זו</string>
-    <string name="update_version_skipped">גרסה %1$s מדולגת</string>
+    <string name="update_version_skipped">גרסה אחרונה: %1$s (מדולגת)</string>
     <string name="update_release_date">פורסמה ב-%1$s</string>
     <string name="update_download_size">גודל: %1$s</string>
     <string name="update_wifi_only">Wi-Fi בלבד</string>
@@ -1050,5 +1049,9 @@
     <string name="update_metered_download_title">להוריד בחיבור עם הגבלת נתונים?</string>
     <string name="update_metered_download_text">העדכונים מוגדרים להורדה רק ב-Wi-Fi, אך החיבור הנוכחי מוגבל בנתונים.</string>
     <string name="update_download_anyway">להוריד בכל זאת</string>
-    <string name="update_new_version">גרסה חדשה: %1$s</string>
+    <string name="update_new_version">גרסה אחרונה: %1$s</string>
+    <string name="update_installed_channel_name">עדכוני אפליקציה</string>
+    <string name="update_installed_title">העדכון הותקן</string>
+    <string name="update_installed_text">יש להקיש כדי לפתוח את האפליקציה שוב</string>
+    <string name="update_installed_reopen_toast">העדכון הותקן. יש לפתוח את האפליקציה שוב כדי להמשיך.</string>
 </resources>

@@ -379,7 +379,7 @@
     <string name="update_frequency_every_3_days">Elke 3 dagen</string>
     <string name="update_frequency_every_2_weeks">Elke 2 weken</string>
     <string name="update_skip_version">Deze versie overslaan</string>
-    <string name="update_version_skipped">Versie %1$s wordt overgeslagen</string>
+    <string name="update_version_skipped">Nieuwste versie: %1$s (overgeslagen)</string>
     <string name="update_release_date">Uitgebracht op %1$s</string>
     <string name="update_download_size">Grootte: %1$s</string>
     <string name="update_wifi_only">Alleen via wifi</string>
@@ -387,5 +387,11 @@
     <string name="update_metered_download_title">Downloaden via een verbinding met datalimiet?</string>
     <string name="update_metered_download_text">Updates worden alleen via wifi gedownload, maar de huidige verbinding heeft een datalimiet.</string>
     <string name="update_download_anyway">Toch downloaden</string>
-    <string name="update_new_version">Nieuwe versie: %1$s</string>
+    <string name="update_new_version">Nieuwste versie: %1$s</string>
+    <string name="onboarding_permission_app_installation_title">App-installatie</string>
+    <string name="onboarding_permission_app_installation_desc">Installeer gedownloade APK-updates van MaxTune.</string>
+    <string name="update_installed_channel_name">App-updates</string>
+    <string name="update_installed_title">Update geïnstalleerd</string>
+    <string name="update_installed_text">Tik om de app opnieuw te openen</string>
+    <string name="update_installed_reopen_toast">Update geïnstalleerd. Open de app opnieuw om verder te gaan.</string>
 </resources>

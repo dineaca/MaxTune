@@ -520,7 +520,6 @@
     <string name="new_version_available">Yeni sürüm mevcut</string>
     <string name="updates">Güncellemeler</string>
     <string name="current_version">Güncel Sürüm</string>
-    <string name="latest_version_format">En son: %s</string>
     <string name="auto_check_updates">Güncellemeleri otomatik denetle</string>
     <string name="download">İndir</string>
     <string name="download_failed_unavailable_on_youtube">%1$s YouTube\'da kullanılamıyor ve indirilemiyor</string>
@@ -725,7 +724,7 @@
     <string name="update_frequency_every_3_days">3 günde bir</string>
     <string name="update_frequency_every_2_weeks">2 haftada bir</string>
     <string name="update_skip_version">Bu sürümü atla</string>
-    <string name="update_version_skipped">%1$s sürümü atlandı</string>
+    <string name="update_version_skipped">En son sürüm: %1$s (atlandı)</string>
     <string name="update_release_date">Yayınlanma: %1$s</string>
     <string name="update_download_size">Boyut: %1$s</string>
     <string name="update_wifi_only">Yalnızca Wi-Fi</string>
@@ -733,5 +732,11 @@
     <string name="update_metered_download_title">Sınırlı bağlantıyla indirilsin mi?</string>
     <string name="update_metered_download_text">Güncellemeler yalnızca Wi-Fi üzerinden indirilecek şekilde ayarlandı, ancak mevcut bağlantı sınırlı.</string>
     <string name="update_download_anyway">Yine de indir</string>
-    <string name="update_new_version">Yeni sürüm: %1$s</string>
+    <string name="update_new_version">En son sürüm: %1$s</string>
+    <string name="onboarding_permission_app_installation_title">Uygulama yükleme</string>
+    <string name="onboarding_permission_app_installation_desc">MaxTune\'dan indirilen APK güncellemelerini yükler.</string>
+    <string name="update_installed_channel_name">Uygulama güncellemeleri</string>
+    <string name="update_installed_title">Güncelleme yüklendi</string>
+    <string name="update_installed_text">Uygulamayı yeniden açmak için dokunun</string>
+    <string name="update_installed_reopen_toast">Güncelleme yüklendi. Devam etmek için uygulamayı yeniden açın.</string>
 </resources>

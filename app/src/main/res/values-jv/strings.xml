@@ -668,7 +668,6 @@
     <string name="new_version_available">Versi baru tersedia</string>
     <string name="updates">Pembaruan</string>
     <string name="current_version">Versi Saat Ini</string>
-    <string name="latest_version_format">Terbaru: %s</string>
     <string name="updates_status_checking">Memeriksa rilis terbaru</string>
     <string name="updates_status_current">Kowe sedang menggunakan rilis terbaru yang tersedia</string>
     <string name="auto_check_updates">Priksa pembaruan kanthi otomatis</string>
@@ -805,7 +804,7 @@
     <string name="update_frequency_every_3_days">Saben 3 dina</string>
     <string name="update_frequency_every_2_weeks">Saben 2 minggu</string>
     <string name="update_skip_version">Lewati versi iki</string>
-    <string name="update_version_skipped">Versi %1$s dilewati</string>
+    <string name="update_version_skipped">Versi paling anyar: %1$s (dilewati)</string>
     <string name="update_release_date">Dirilis %1$s</string>
     <string name="update_download_size">Ukuran: %1$s</string>
     <string name="update_wifi_only">Mung Wi-Fi</string>
@@ -813,5 +812,11 @@
     <string name="update_metered_download_title">Undhuh liwat sambungan sing diwatesi?</string>
     <string name="update_metered_download_text">Pembaruan disetel kanggo diundhuh mung liwat Wi-Fi, nanging sambungan saiki diwatesi.</string>
     <string name="update_download_anyway">Tetep undhuh</string>
-    <string name="update_new_version">Versi anyar: %1$s</string>
+    <string name="update_new_version">Versi paling anyar: %1$s</string>
+    <string name="onboarding_permission_app_installation_title">Instalasi aplikasi</string>
+    <string name="onboarding_permission_app_installation_desc">Instal pembaruan APK sing diundhuh saka MaxTune.</string>
+    <string name="update_installed_channel_name">Anyaran aplikasi</string>
+    <string name="update_installed_title">Anyaran wis dipasang</string>
+    <string name="update_installed_text">Tutul kanggo mbukak aplikasi maneh</string>
+    <string name="update_installed_reopen_toast">Anyaran wis dipasang. Bukak aplikasi maneh kanggo nerusake.</string>
 </resources>

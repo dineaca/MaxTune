@@ -39,15 +39,21 @@ class OnboardingRepository
                 buildList {
                     add(runtimePermissionData(OnboardingPermissionId.NOTIFICATIONS, notificationPermission()))
                     add(runtimePermissionData(OnboardingPermissionId.LOCAL_AUDIO, localAudioPermission()))
-                    add(runtimePermissionData(OnboardingPermissionId.MICROPHONE, Manifest.permission.RECORD_AUDIO))
+                    // The microphone is intentionally not suggested here: music recognition requests
+                    // RECORD_AUDIO on demand, the first time the user starts listening.
                     add(deviceAudioCaptureData())
                     add(runtimePermissionData(OnboardingPermissionId.BLUETOOTH_CONNECT, bluetoothConnectPermission()))
                     add(installGrantedData(OnboardingPermissionId.NETWORK))
                     add(installGrantedData(OnboardingPermissionId.PLAYBACK_SERVICE))
                     add(installGrantedData(OnboardingPermissionId.AUDIO_SETTINGS))
 
-                    if (BuildConfig.DISTRIBUTION == DISTRIBUTION_GMS) {
+                    // In-app updates download an APK and hand it to the system installer, which
+                    // needs the "install unknown apps" special access on every distribution.
+                    if (BuildConfig.UPDATER_AVAILABLE) {
                         add(appInstallationData())
+                    }
+
+                    if (BuildConfig.DISTRIBUTION == DISTRIBUTION_GMS) {
                         add(runtimePermissionData(OnboardingPermissionId.BLUETOOTH_SCAN, bluetoothScanPermission()))
                     }
                 },

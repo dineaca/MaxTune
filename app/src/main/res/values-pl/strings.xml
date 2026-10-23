@@ -246,7 +246,7 @@
     <string name="update_frequency_every_3_days">Co 3 dni</string>
     <string name="update_frequency_every_2_weeks">Co 2 tygodnie</string>
     <string name="update_skip_version">Pomiń tę wersję</string>
-    <string name="update_version_skipped">Wersja %1$s jest pominięta</string>
+    <string name="update_version_skipped">Najnowsza wersja: %1$s (pominięta)</string>
     <string name="update_release_date">Wydano %1$s</string>
     <string name="update_download_size">Rozmiar: %1$s</string>
     <string name="update_wifi_only">Tylko Wi-Fi</string>
@@ -254,5 +254,11 @@
     <string name="update_metered_download_title">Pobrać przez połączenie z limitem danych?</string>
     <string name="update_metered_download_text">Aktualizacje mają być pobierane tylko przez Wi-Fi, ale bieżące połączenie ma limit danych.</string>
     <string name="update_download_anyway">Pobierz mimo to</string>
-    <string name="update_new_version">Nowa wersja: %1$s</string>
+    <string name="update_new_version">Najnowsza wersja: %1$s</string>
+    <string name="onboarding_permission_app_installation_title">Instalacja aplikacji</string>
+    <string name="onboarding_permission_app_installation_desc">Instaluj aktualizacje APK pobrane z aplikacji MaxTune.</string>
+    <string name="update_installed_channel_name">Aktualizacje aplikacji</string>
+    <string name="update_installed_title">Zainstalowano aktualizację</string>
+    <string name="update_installed_text">Dotknij, aby ponownie otworzyć aplikację</string>
+    <string name="update_installed_reopen_toast">Zainstalowano aktualizację. Otwórz aplikację ponownie, aby kontynuować.</string>
 </resources>

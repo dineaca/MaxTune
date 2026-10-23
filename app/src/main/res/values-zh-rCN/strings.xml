@@ -269,7 +269,6 @@
     <string name="new_version_available">新版本可用</string>
     <string name="updates">更新</string>
     <string name="current_version">当前版本</string>
-    <string name="latest_version_format">最新消息：%s</string>
     <string name="auto_check_updates">自动检查更新</string>
     <string name="permission_status_allowed">允许</string>
     <string name="next">下一个</string>
@@ -1145,7 +1144,7 @@
     <string name="update_frequency_every_3_days">每 3 天</string>
     <string name="update_frequency_every_2_weeks">每 2 周</string>
     <string name="update_skip_version">跳过此版本</string>
-    <string name="update_version_skipped">已跳过版本 %1$s</string>
+    <string name="update_version_skipped">最新版本：%1$s（已跳过）</string>
     <string name="update_release_date">发布于 %1$s</string>
     <string name="update_download_size">大小：%1$s</string>
     <string name="update_wifi_only">仅限 Wi-Fi</string>
@@ -1153,5 +1152,9 @@
     <string name="update_metered_download_title">要使用按流量计费的网络下载吗？</string>
     <string name="update_metered_download_text">更新已设置为仅通过 Wi-Fi 下载，但当前网络按流量计费。</string>
     <string name="update_download_anyway">仍然下载</string>
-    <string name="update_new_version">新版本：%1$s</string>
+    <string name="update_new_version">最新版本：%1$s</string>
+    <string name="update_installed_channel_name">应用更新</string>
+    <string name="update_installed_title">更新已安装</string>
+    <string name="update_installed_text">点按以重新打开应用</string>
+    <string name="update_installed_reopen_toast">更新已安装。请重新打开应用以继续。</string>
 </resources>

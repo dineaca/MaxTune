@@ -675,7 +675,6 @@
     <string name="permission_status_allowed">Erlaubt</string>
     <string name="next">Nächster</string>
     <string name="current_version">Aktuelle Version</string>
-    <string name="latest_version_format">Neueste: %s</string>
     <string name="allow">Zulassen</string>
     <string name="you_might_like">Könnte dir gefallen</string>
     <string name="refresh_suggestions">Vorschläge aktualisieren</string>
@@ -1114,7 +1113,7 @@
     <string name="update_frequency_every_3_days">Alle 3 Tage</string>
     <string name="update_frequency_every_2_weeks">Alle 2 Wochen</string>
     <string name="update_skip_version">Diese Version überspringen</string>
-    <string name="update_version_skipped">Version %1$s wird übersprungen</string>
+    <string name="update_version_skipped">Neueste Version: %1$s (übersprungen)</string>
     <string name="update_release_date">Veröffentlicht am %1$s</string>
     <string name="update_download_size">Größe: %1$s</string>
     <string name="update_wifi_only">Nur über WLAN</string>
@@ -1122,5 +1121,9 @@
     <string name="update_metered_download_title">Über getaktete Verbindung herunterladen?</string>
     <string name="update_metered_download_text">Updates sollen nur über WLAN heruntergeladen werden, aber die aktuelle Verbindung ist getaktet.</string>
     <string name="update_download_anyway">Trotzdem herunterladen</string>
-    <string name="update_new_version">Neue Version: %1$s</string>
+    <string name="update_new_version">Neueste Version: %1$s</string>
+    <string name="update_installed_channel_name">App-Updates</string>
+    <string name="update_installed_title">Update installiert</string>
+    <string name="update_installed_text">Tippen, um die App erneut zu öffnen</string>
+    <string name="update_installed_reopen_toast">Update installiert. App erneut öffnen, um fortzufahren.</string>
 </resources>

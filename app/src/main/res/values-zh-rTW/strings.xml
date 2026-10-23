@@ -793,7 +793,6 @@
     <string name="new_version_available">新版本可用</string>
     <string name="updates">更新</string>
     <string name="current_version">目前版本</string>
-    <string name="latest_version_format">最新： %s</string>
     <string name="updates_status_checking">正在檢查最新版本</string>
     <string name="updates_status_current">您目前使用的是最新版本</string>
     <string name="auto_check_updates">自動檢查更新</string>
@@ -1146,7 +1145,7 @@
     <string name="update_frequency_every_3_days">每 3 天</string>
     <string name="update_frequency_every_2_weeks">每 2 周</string>
     <string name="update_skip_version">略過此版本</string>
-    <string name="update_version_skipped">已略過版本 %1$s</string>
+    <string name="update_version_skipped">最新版本：%1$s（已略過）</string>
     <string name="update_release_date">發佈於 %1$s</string>
     <string name="update_download_size">大小：%1$s</string>
     <string name="update_wifi_only">僅限 Wi-Fi</string>
@@ -1154,5 +1153,9 @@
     <string name="update_metered_download_title">要使用計量付費網路下載嗎？</string>
     <string name="update_metered_download_text">更新已設定為僅透過 Wi-Fi 下載，但目前的網路為計量付費。</string>
     <string name="update_download_anyway">仍要下載</string>
-    <string name="update_new_version">新版本：%1$s</string>
+    <string name="update_new_version">最新版本：%1$s</string>
+    <string name="update_installed_channel_name">應用程式更新</string>
+    <string name="update_installed_title">更新已安裝</string>
+    <string name="update_installed_text">輕觸即可重新開啟應用程式</string>
+    <string name="update_installed_reopen_toast">更新已安裝。請重新開啟應用程式以繼續。</string>
 </resources>

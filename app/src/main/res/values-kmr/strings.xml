@@ -140,7 +140,7 @@
     <string name="update_frequency_every_3_days">Her 3 rojan carekê</string>
     <string name="update_frequency_every_2_weeks">Her 2 hefteyan carekê</string>
     <string name="update_skip_version">Vê guhertoyê derbas bike</string>
-    <string name="update_version_skipped">Guhertoya %1$s hat derbaskirin</string>
+    <string name="update_version_skipped">Guhertoya herî dawî: %1$s (hat derbaskirin)</string>
     <string name="update_release_date">Hat weşandin: %1$s</string>
     <string name="update_download_size">Mezinahî: %1$s</string>
     <string name="update_wifi_only">Tenê Wi-Fi</string>
@@ -148,5 +148,11 @@
     <string name="update_metered_download_title">Bi girêdana sînorkirî dakêşî?</string>
     <string name="update_metered_download_text">Nûkirin tenê li ser Wi-Fi têne daxistin, lê girêdana niha sînorkirî ye.</string>
     <string name="update_download_anyway">Dîsa jî dakêşe</string>
-    <string name="update_new_version">Guhertoya nû: %1$s</string>
+    <string name="update_new_version">Guhertoya herî dawî: %1$s</string>
+    <string name="onboarding_permission_app_installation_title">Sazkirina sepanê</string>
+    <string name="onboarding_permission_app_installation_desc">Nûkirinên APK yên ji MaxTune hatine daxistin saz bike.</string>
+    <string name="update_installed_channel_name">Nûkirinên sepanê</string>
+    <string name="update_installed_title">Nûkirin hat sazkirin</string>
+    <string name="update_installed_text">Ji bo sepanê dîsa vekî bitikîne</string>
+    <string name="update_installed_reopen_toast">Nûkirin hat sazkirin. Ji bo berdewamkirinê sepanê dîsa veke.</string>
 </resources>

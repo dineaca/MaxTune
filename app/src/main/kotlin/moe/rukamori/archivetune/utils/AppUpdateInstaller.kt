@@ -272,7 +272,14 @@ object AppUpdateInstaller {
                 .setDataAndType(uri, ApkMimeType)
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        context.startActivity(intent)
+        // Lets the updated version reopen the app once the install finishes; see AppUpdateRestart.
+        AppUpdateRestart.markPending(context)
+        try {
+            context.startActivity(intent)
+        } catch (e: Throwable) {
+            AppUpdateRestart.clearPending(context)
+            throw e
+        }
     }
 
     private const val UpdateDirectoryName = "app_update"

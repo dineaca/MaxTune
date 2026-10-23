@@ -478,7 +478,7 @@
     <string name="update_frequency_every_3_days">ทุก 3 วัน</string>
     <string name="update_frequency_every_2_weeks">ทุก 2 สัปดาห์</string>
     <string name="update_skip_version">ข้ามเวอร์ชันนี้</string>
-    <string name="update_version_skipped">ข้ามเวอร์ชัน %1$s แล้ว</string>
+    <string name="update_version_skipped">เวอร์ชันล่าสุด: %1$s (ข้ามแล้ว)</string>
     <string name="update_release_date">เผยแพร่เมื่อ %1$s</string>
     <string name="update_download_size">ขนาด: %1$s</string>
     <string name="update_wifi_only">Wi-Fi เท่านั้น</string>
@@ -486,5 +486,11 @@
     <string name="update_metered_download_title">ดาวน์โหลดผ่านการเชื่อมต่อแบบจำกัดปริมาณข้อมูลหรือไม่</string>
     <string name="update_metered_download_text">ตั้งค่าให้ดาวน์โหลดการอัปเดตผ่าน Wi-Fi เท่านั้น แต่การเชื่อมต่อปัจจุบันเป็นแบบจำกัดปริมาณข้อมูล</string>
     <string name="update_download_anyway">ดาวน์โหลดต่อไป</string>
-    <string name="update_new_version">เวอร์ชันใหม่: %1$s</string>
+    <string name="update_new_version">เวอร์ชันล่าสุด: %1$s</string>
+    <string name="onboarding_permission_app_installation_title">การติดตั้งแอป</string>
+    <string name="onboarding_permission_app_installation_desc">ติดตั้งการอัปเดต APK ที่ดาวน์โหลดจาก MaxTune</string>
+    <string name="update_installed_channel_name">การอัปเดตแอป</string>
+    <string name="update_installed_title">ติดตั้งอัปเดตแล้ว</string>
+    <string name="update_installed_text">แตะเพื่อเปิดแอปอีกครั้ง</string>
+    <string name="update_installed_reopen_toast">ติดตั้งอัปเดตแล้ว เปิดแอปอีกครั้งเพื่อดำเนินการต่อ</string>
 </resources>

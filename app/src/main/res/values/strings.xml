@@ -991,7 +991,6 @@
     <string name="new_version_available">New version available</string>
     <string name="updates">Updates</string>
     <string name="current_version">Current Version</string>
-    <string name="latest_version_format">Latest: %s</string>
     <string name="updates_status_checking">Checking for the latest release</string>
     <string name="updates_status_current">You are on the latest available release</string>
     <string name="auto_check_updates">Automatically check for updates</string>
@@ -1216,7 +1215,7 @@
     <string name="update_frequency_every_3_days">Every 3 days</string>
     <string name="update_frequency_every_2_weeks">Every 2 weeks</string>
     <string name="update_skip_version">Skip this version</string>
-    <string name="update_version_skipped">Version %1$s is skipped</string>
+    <string name="update_version_skipped">Latest version: %1$s (skipped)</string>
     <string name="update_release_date">Released %1$s</string>
     <string name="update_download_size">Size: %1$s</string>
     <string name="update_wifi_only">Wi-Fi only</string>
@@ -1224,5 +1223,9 @@
     <string name="update_metered_download_title">Download on a metered connection?</string>
     <string name="update_metered_download_text">Updates are set to download only on Wi-Fi, but the current connection is metered.</string>
     <string name="update_download_anyway">Download anyway</string>
-    <string name="update_new_version">New version: %1$s</string>
+    <string name="update_new_version">Latest version: %1$s</string>
+    <string name="update_installed_channel_name">App updates</string>
+    <string name="update_installed_title">Update installed</string>
+    <string name="update_installed_text">Tap to open the app again</string>
+    <string name="update_installed_reopen_toast">Update installed. Open the app again to continue.</string>
 </resources>

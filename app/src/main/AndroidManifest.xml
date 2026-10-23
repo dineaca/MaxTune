@@ -313,6 +313,15 @@
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
         </receiver>
+
+        <!-- After an in-app update (Settings -> Updates) is installed: reopens the app, or asks the user to. -->
+        <receiver
+            android:name=".utils.AppUpdateRestartReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
 <receiver
     android:name=".widget.MusicWidgetReceiver"
     android:exported="true">

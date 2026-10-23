@@ -10,8 +10,11 @@ package moe.rukamori.archivetune.utils
 import android.net.ConnectivityManager
 import androidx.media3.common.PlaybackException
 import io.ktor.client.plugins.ClientRequestException
+import io.ktor.client.plugins.ServerResponseException
 import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
+
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.sync.Mutex
@@ -1368,17 +1371,69 @@ object YTPlayerUtils {
             }
         }
 
-        return YouTube
-            .player(
-                videoId = videoId,
-                playlistId = playlistId,
-                client = MAIN_CLIENT,
-                signatureTimestamp = signatureTimestamp,
-                poToken = resolvedAuthState.resolvePlayerPoToken(MAIN_CLIENT, videoId = videoId),
-                setLogin = true,
-                authState = resolvedAuthState,
-            ).onSuccess { Timber.tag(logTag).d("Successfully fetched metadata") }
-            .onFailure { Timber.tag(logTag).e(it, "Failed to fetch metadata") }
+        val poToken = resolvedAuthState.resolvePlayerPoToken(MAIN_CLIENT, videoId = videoId)
+        var attempt = 0
+        while (true) {
+            val result =
+                YouTube.player(
+                    videoId = videoId,
+                    playlistId = playlistId,
+                    client = MAIN_CLIENT,
+                    signatureTimestamp = signatureTimestamp,
+                    poToken = poToken,
+                    setLogin = true,
+                    authState = resolvedAuthState,
+                )
+            val failure = result.exceptionOrNull()
+            if (failure == null) {
+                Timber.tag(logTag).d("Successfully fetched metadata")
+                return result
+            }
+            if (failure is CancellationException) throw failure
+
+            // A 5xx/429 ("The service is currently unavailable") is YouTube's backend being briefly
+            // unavailable, not a problem with this request: retry a couple of times with a short
+            // backoff, and report it as a warning since every caller already copes with a failure.
+            val transientServerError = failure.isTransientServerError()
+            if (transientServerError && attempt < METADATA_TRANSIENT_RETRY_DELAYS_MS.size) {
+                val delayMs = METADATA_TRANSIENT_RETRY_DELAYS_MS[attempt++]
+                Timber.tag(logTag).w(
+                    "Metadata request for %s hit a transient server error (%s); retrying in %d ms",
+                    videoId,
+                    failure.message?.substringBefore('\n')?.take(160),
+                    delayMs,
+                )
+                delay(delayMs)
+                continue
+            }
+            if (transientServerError) {
+                Timber.tag(logTag).w(failure, "Failed to fetch metadata: YouTube is temporarily unavailable")
+            } else {
+                Timber.tag(logTag).e(failure, "Failed to fetch metadata")
+            }
+            return result
+        }
+    }
+
+    private val METADATA_TRANSIENT_RETRY_DELAYS_MS = longArrayOf(1_000L, 3_000L)
+
+    /** True for HTTP 5xx and 429 answers anywhere in the cause chain: temporary, worth retrying. */
+    fun Throwable.isTransientServerError(): Boolean {
+        var current: Throwable? = this
+        var depth = 0
+        while (current != null && depth++ < 16) {
+            val status =
+                when (current) {
+                    is ServerResponseException -> current.response.status.value
+                    is ClientRequestException -> current.response.status.value
+                    else -> null
+                }
+            if (status != null && (status in 500..599 || status == HttpStatusCode.TooManyRequests.value)) {
+                return true
+            }
+            current = current.cause
+        }
+        return false
     }
 
     private fun findFormat(

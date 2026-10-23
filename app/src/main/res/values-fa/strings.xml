@@ -208,7 +208,7 @@
     <string name="update_frequency_every_3_days">هر ۳ روز</string>
     <string name="update_frequency_every_2_weeks">هر ۲ هفته</string>
     <string name="update_skip_version">رد کردن این نسخه</string>
-    <string name="update_version_skipped">نسخه %1$s رد شد</string>
+    <string name="update_version_skipped">آخرین نسخه: %1$s (رد شده)</string>
     <string name="update_release_date">منتشرشده در %1$s</string>
     <string name="update_download_size">حجم: %1$s</string>
     <string name="update_wifi_only">فقط Wi-Fi</string>
@@ -216,5 +216,11 @@
     <string name="update_metered_download_title">دانلود با اتصال حجمی؟</string>
     <string name="update_metered_download_text">به‌روزرسانی‌ها طوری تنظیم شده‌اند که فقط با Wi-Fi دانلود شوند، اما اتصال فعلی حجمی است.</string>
     <string name="update_download_anyway">در هر صورت دانلود کن</string>
-    <string name="update_new_version">نسخه جدید: %1$s</string>
+    <string name="update_new_version">آخرین نسخه: %1$s</string>
+    <string name="onboarding_permission_app_installation_title">نصب برنامه</string>
+    <string name="onboarding_permission_app_installation_desc">نصب به‌روزرسانی‌های APK دانلودشده از MaxTune.</string>
+    <string name="update_installed_channel_name">به‌روزرسانی‌های برنامه</string>
+    <string name="update_installed_title">به‌روزرسانی نصب شد</string>
+    <string name="update_installed_text">برای باز کردن دوباره برنامه ضربه بزنید</string>
+    <string name="update_installed_reopen_toast">به‌روزرسانی نصب شد. برای ادامه، برنامه را دوباره باز کنید.</string>
 </resources>

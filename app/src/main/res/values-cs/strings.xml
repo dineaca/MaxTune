@@ -225,7 +225,7 @@
     <string name="update_frequency_every_3_days">Každé 3 dny</string>
     <string name="update_frequency_every_2_weeks">Každé 2 týdny</string>
     <string name="update_skip_version">Přeskočit tuto verzi</string>
-    <string name="update_version_skipped">Verze %1$s je přeskočena</string>
+    <string name="update_version_skipped">Nejnovější verze: %1$s (přeskočeno)</string>
     <string name="update_release_date">Vydáno %1$s</string>
     <string name="update_download_size">Velikost: %1$s</string>
     <string name="update_wifi_only">Pouze Wi-Fi</string>
@@ -233,5 +233,11 @@
     <string name="update_metered_download_title">Stáhnout přes měřené připojení?</string>
     <string name="update_metered_download_text">Aktualizace se mají stahovat pouze přes Wi-Fi, ale aktuální připojení je měřené.</string>
     <string name="update_download_anyway">Přesto stáhnout</string>
-    <string name="update_new_version">Nová verze: %1$s</string>
+    <string name="update_new_version">Nejnovější verze: %1$s</string>
+    <string name="onboarding_permission_app_installation_title">Instalace aplikace</string>
+    <string name="onboarding_permission_app_installation_desc">Instalace aktualizací APK stažených z aplikace MaxTune.</string>
+    <string name="update_installed_channel_name">Aktualizace aplikace</string>
+    <string name="update_installed_title">Aktualizace nainstalována</string>
+    <string name="update_installed_text">Klepnutím aplikaci znovu otevřete</string>
+    <string name="update_installed_reopen_toast">Aktualizace byla nainstalována. Pro pokračování aplikaci znovu otevřete.</string>
 </resources>

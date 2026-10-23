@@ -557,7 +557,6 @@
     <string name="new_version_available">Phiên bản mới có sẵn</string>
     <string name="updates">Cập nhật</string>
     <string name="current_version">Phiên bản hiện tại</string>
-    <string name="latest_version_format">Mới nhất: %s</string>
     <string name="auto_check_updates">Tự động kiểm tra bản cập nhật</string>
     <string name="changelog">Nhật ký thay đổi</string>
     <string name="view_changelog">Xem nhật ký thay đổi</string>
@@ -1113,7 +1112,7 @@
     <string name="update_frequency_every_3_days">Mỗi 3 ngày</string>
     <string name="update_frequency_every_2_weeks">Mỗi 2 tuần</string>
     <string name="update_skip_version">Bỏ qua phiên bản này</string>
-    <string name="update_version_skipped">Đã bỏ qua phiên bản %1$s</string>
+    <string name="update_version_skipped">Phiên bản mới nhất: %1$s (đã bỏ qua)</string>
     <string name="update_release_date">Phát hành ngày %1$s</string>
     <string name="update_download_size">Dung lượng: %1$s</string>
     <string name="update_wifi_only">Chỉ Wi-Fi</string>
@@ -1121,5 +1120,9 @@
     <string name="update_metered_download_title">Tải xuống qua kết nối có đo lưu lượng?</string>
     <string name="update_metered_download_text">Bản cập nhật được đặt để chỉ tải xuống qua Wi-Fi, nhưng kết nối hiện tại có đo lưu lượng.</string>
     <string name="update_download_anyway">Vẫn tải xuống</string>
-    <string name="update_new_version">Phiên bản mới: %1$s</string>
+    <string name="update_new_version">Phiên bản mới nhất: %1$s</string>
+    <string name="update_installed_channel_name">Cập nhật ứng dụng</string>
+    <string name="update_installed_title">Đã cài đặt bản cập nhật</string>
+    <string name="update_installed_text">Nhấn để mở lại ứng dụng</string>
+    <string name="update_installed_reopen_toast">Đã cài đặt bản cập nhật. Mở lại ứng dụng để tiếp tục.</string>
 </resources>

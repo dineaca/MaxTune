@@ -139,7 +139,7 @@
     <string name="update_frequency_every_3_days">ഓരോ 3 ദിവസത്തിലും</string>
     <string name="update_frequency_every_2_weeks">ഓരോ 2 ആഴ്ചയിലും</string>
     <string name="update_skip_version">ഈ പതിപ്പ് ഒഴിവാക്കുക</string>
-    <string name="update_version_skipped">പതിപ്പ് %1$s ഒഴിവാക്കി</string>
+    <string name="update_version_skipped">ഏറ്റവും പുതിയ പതിപ്പ്: %1$s (ഒഴിവാക്കി)</string>
     <string name="update_release_date">പുറത്തിറങ്ങിയത് %1$s</string>
     <string name="update_download_size">വലുപ്പം: %1$s</string>
     <string name="update_wifi_only">Wi-Fi മാത്രം</string>
@@ -147,5 +147,11 @@
     <string name="update_metered_download_title">പരിധിയുള്ള കണക്ഷനിൽ ഡൗൺലോഡ് ചെയ്യണോ?</string>
     <string name="update_metered_download_text">അപ്ഡേറ്റുകൾ Wi-Fi-ൽ മാത്രം ഡൗൺലോഡ് ചെയ്യാനാണ് സജ്ജീകരിച്ചിരിക്കുന്നത്, എന്നാൽ നിലവിലെ കണക്ഷൻ പരിധിയുള്ളതാണ്.</string>
     <string name="update_download_anyway">എന്നാലും ഡൗൺലോഡ് ചെയ്യുക</string>
-    <string name="update_new_version">പുതിയ പതിപ്പ്: %1$s</string>
+    <string name="update_new_version">ഏറ്റവും പുതിയ പതിപ്പ്: %1$s</string>
+    <string name="onboarding_permission_app_installation_title">ആപ്പ് ഇൻസ്റ്റാളേഷൻ</string>
+    <string name="onboarding_permission_app_installation_desc">MaxTune-ൽ നിന്ന് ഡൗൺലോഡ് ചെയ്ത APK അപ്ഡേറ്റുകൾ ഇൻസ്റ്റാൾ ചെയ്യുക.</string>
+    <string name="update_installed_channel_name">ആപ്പ് അപ്ഡേറ്റുകൾ</string>
+    <string name="update_installed_title">അപ്ഡേറ്റ് ഇൻസ്റ്റാൾ ചെയ്തു</string>
+    <string name="update_installed_text">ആപ്പ് വീണ്ടും തുറക്കാൻ ടാപ്പ് ചെയ്യുക</string>
+    <string name="update_installed_reopen_toast">അപ്ഡേറ്റ് ഇൻസ്റ്റാൾ ചെയ്തു. തുടരാൻ ആപ്പ് വീണ്ടും തുറക്കുക.</string>
 </resources>
