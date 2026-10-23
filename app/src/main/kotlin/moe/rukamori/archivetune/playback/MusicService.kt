@@ -8446,15 +8446,26 @@ class MusicService :
                     ?.uri
                     ?.toString()
             if (error.isContentUnavailable()) {
-                // Deleted, private or region-blocked on YouTube: the item is skipped and nothing in
-                // the app can make it playable, so this is not recorded as a playback error.
-                Timber.tag("MusicService").w(
-                    "Skipping unavailable content %s: %s",
-                    mediaId ?: "unknown",
+                // No stream client could play the item (deleted, private, region-blocked, or refused
+                // by every client), so it is skipped. The skip is visible to the listener and the
+                // brief error dialog closes with it, so it is archived as a playback error together
+                // with the resolver's reason and the clients it tried.
+                val resolutionFailure =
                     generateSequence(error as Throwable) { it.cause }
                         .take(16)
-                        .lastOrNull { !it.message.isNullOrBlank() }
-                        ?.message ?: error.errorCodeName,
+                        .filterIsInstance<YoutubeiException>()
+                        .firstOrNull()
+                Timber.tag("MusicService").e(
+                    "Skipped unplayable content %s (%s, %s): %s",
+                    mediaId ?: "unknown",
+                    error.errorCodeName,
+                    resolutionFailure?.kind ?: "no resolver failure",
+                    resolutionFailure?.message
+                        ?: generateSequence(error as Throwable) { it.cause }
+                            .take(16)
+                            .lastOrNull { !it.message.isNullOrBlank() }
+                            ?.message
+                        ?: error.errorCodeName,
                 )
                 return@runCatching
             }
