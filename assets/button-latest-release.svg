@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="40" viewBox="0 0 240 40" role="img" aria-label="Latest release on GitHub">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="240" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff3db5"/>
+      <stop offset="1" stop-color="#8e18f6"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="40" rx="8" fill="url(#g)"/>
+  <text x="120" y="25.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#ffffff" textLength="190" lengthAdjust="spacingAndGlyphs">Latest release on GitHub</text>
+</svg>

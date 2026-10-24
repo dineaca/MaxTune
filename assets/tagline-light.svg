@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="52" viewBox="0 0 640 52" role="img" aria-label="YouTube Music, tuned to the max.">
+  <defs>
+    <linearGradient id="g" x1="290" y1="0" x2="625" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff3db5"/>
+      <stop offset="0.45" stop-color="#dc30da"/>
+      <stop offset="1" stop-color="#8e18f6"/>
+    </linearGradient>
+  </defs>
+  <text x="320" y="37" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.5"><tspan fill="#1f2328">YouTube Music, </tspan><tspan fill="url(#g)">tuned to the max.</tspan></text>
+</svg>

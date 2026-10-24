@@ -17,10 +17,12 @@ import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.CancellationException
 import moe.rukamori.archivetune.App
 import moe.rukamori.archivetune.BuildConfig
+import moe.rukamori.archivetune.constants.AvailableUpdateVersionKey
 import moe.rukamori.archivetune.constants.GitHubReleasesEtagKey
 import moe.rukamori.archivetune.constants.GitHubReleasesFingerprintKey
 import moe.rukamori.archivetune.constants.GitHubReleasesJsonKey
 import moe.rukamori.archivetune.constants.GitHubReleasesLastCheckedAtKey
+import moe.rukamori.archivetune.constants.GitHubReleasesRepoKey
 import org.json.JSONArray
 
 data class ReleaseInfo(
@@ -307,11 +309,34 @@ object Updater {
         }
     }
 
+    /**
+     * Drops the cached release list (and the update it announced) when it was fetched from another
+     * repository than [releaseOwner]/[releaseRepo], e.g. upstream ArchiveTune before the release
+     * channel moved. Without this, a failed fetch would keep serving the other repository's releases.
+     */
+    private suspend fun discardCacheFromOtherRepo() {
+        val currentRepo = "$releaseOwner/$releaseRepo"
+        val cachedRepo = App.instance.dataStore.getAsync(GitHubReleasesRepoKey)
+        if (cachedRepo.equals(currentRepo, ignoreCase = true)) return
+
+        App.instance.dataStore.edit { settings ->
+            settings.remove(GitHubReleasesJsonKey)
+            settings.remove(GitHubReleasesEtagKey)
+            settings.remove(GitHubReleasesFingerprintKey)
+            settings.remove(GitHubReleasesLastCheckedAtKey)
+            settings.remove(AvailableUpdateVersionKey)
+            settings[GitHubReleasesRepoKey] = currentRepo
+        }
+        latestReleaseTag = null
+        latestReleaseDownloadUrl = null
+    }
+
     suspend fun getCachedReleases(): List<ReleaseInfo> {
         if (!isUpdaterDistribution) {
             return emptyList()
         }
 
+        discardCacheFromOtherRepo()
         val cachedJson = App.instance.dataStore.getAsync(GitHubReleasesJsonKey)
         return cachedJson
             ?.takeIf { it.isNotBlank() }
@@ -380,6 +405,7 @@ object Updater {
         }
 
         return runCatchingCancellable {
+            discardCacheFromOtherRepo()
             val now = System.currentTimeMillis()
             val cachedJson = App.instance.dataStore.getAsync(GitHubReleasesJsonKey)
             val cachedEtag = App.instance.dataStore.getAsync(GitHubReleasesEtagKey)

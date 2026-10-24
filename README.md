@@ -1,289 +1,283 @@
 <div align="center">
 
-  <img src="fastlane/metadata/android/en-US/images/icon.png" width="160" height="160" alt="MaxTune Logo" style="border-radius: 22%">
+  <img src="fastlane/metadata/android/en-US/images/icon.png" width="160" height="160" alt="MaxTune Logo">
 
   <h1>MaxTune</h1>
 
-  <p align="center">
-    <a href="README.md">
-      <img src="https://img.shields.io/badge/🇺🇸%20English-6366f1?style=for-the-badge&labelColor=1e1e2e" />
-    </a>
-    <a href="README_JA.md">
-      <img src="https://img.shields.io/badge/🇯🇵%20日本語-6366f1?style=for-the-badge&labelColor=1e1e2e" />
-    </a>
-  </p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/tagline-dark.svg">
+    <img src="assets/tagline-light.svg" width="560" alt="YouTube Music, tuned to the max.">
+  </picture>
 
-  <p align="center">
-    <strong>Redefining the YouTube Music Experience on Android.</strong>
-    <br />
-    <em>It’s high-performance, privacy-focused, and packed with features for people who really care about their experience.</em>
-  </p>
+  <p><em>High-performance, privacy-focused, and packed with features for people who really care about how their music player works.</em></p>
 
-  <p align="center">
-    <a href="https://github.com/dineaca/MaxTune"><b>GitHub</b></a> •
+  <p>
+    <a href="#whats-new"><b>What's new</b></a> •
     <a href="#features"><b>Features</b></a> •
     <a href="PRIVACY.md"><b>Privacy</b></a> •
-    <a href="#download-now"><b>Download</b></a> •
-    <a href="#screenshots"><b>Screenshots</b></a> •
+    <a href="#download"><b>Download</b></a> •
     <a href="https://github.com/dineaca/MaxTune/issues/new/choose"><b>Support</b></a>
   </p>
 
-  <div align="center">
-    <img src="https://img.shields.io/github/v/release/dineaca/MaxTune?style=for-the-badge&color=6366f1&labelColor=1e1e2e&logo=github" alt="Latest Version" />
-    <img src="https://img.shields.io/github/downloads/dineaca/MaxTune/total?style=for-the-badge&color=6366f1&labelColor=1e1e2e&logo=github" alt="Downloads" />
-    <img src="https://img.shields.io/github/stars/dineaca/MaxTune?style=for-the-badge&color=6366f1&labelColor=1e1e2e&logo=github" alt="Stars" />
-    <img src="https://img.shields.io/github/license/dineaca/MaxTune?style=for-the-badge&color=6366f1&labelColor=1e1e2e" alt="License" />
-    <img src="https://img.shields.io/badge/Architecture-MVVM-6366f1?style=for-the-badge&labelColor=1e1e2e&logo=kotlin" alt="MVVM Architecture" />
-    <img src="https://img.shields.io/badge/Language-Kotlin-7f52ff?style=for-the-badge&logo=kotlin&color=6366f1&labelColor=1e1e2e" alt="Kotlin Language" />
-    <img src="https://img.shields.io/badge/Toolkit-Jetpack_Compose-4285f4?style=for-the-badge&logo=jetpack-compose&color=6366f1&labelColor=1e1e2e" alt="Jetpack Compose Toolkit" />
-    <img src="https://img.shields.io/badge/Design-Material_3-000000?style=for-the-badge&logo=material-design&color=6366f1&labelColor=1e1e2e" alt="Material Design 3" />
-    <a href="https://t.me/maxtune"><img src="https://img.shields.io/badge/Telegram-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram" /></a>
-  </div>
-</div>
+  <img src="https://img.shields.io/github/stars/dineaca/MaxTune?style=for-the-badge&color=b221f0&labelColor=1e1e2e&logo=github" alt="Stars" />
 
-<hr />
+</div>
 
 > [!NOTE]
 > **MaxTune is an unofficial, independently maintained modified version of [ArchiveTune](https://github.com/rukamori/ArchiveTune).**
 > It is not affiliated with, endorsed by, or supported by the ArchiveTune maintainers. Please report MaxTune issues to [this repository](https://github.com/dineaca/MaxTune/issues), not to the upstream project.
 
-**MaxTune** isn’t just another generic YouTube Music wrapper. It’s a fully custom-built player made from the ground up, because we think your music should stay private, look clean, and work exactly the way you expect. If you care about sound quality and want something that actually feels good to use, this is it.
+**MaxTune** is a YouTube Music and local music player for Android, built with Kotlin, Jetpack Compose and Material 3. It keeps everything ArchiveTune does well and adds a deeper Android Auto experience, ten more AI providers, in-app updates, safer backups and a long list of playback and library fixes.
+
+> [!IMPORTANT]
+> **Geographic availability:** if YouTube Music is not supported in your region, a VPN or proxy set to a supported region is required for initial data fetching.
 
 ---
 
-> [!IMPORTANT]  
-> **Geographic Availability:** If YouTube Music is not supported in your region, a VPN or proxy set to a supported region is required for initial data fetching.
+<a name="whats-new"></a>
+## 🆕 What's new in MaxTune
 
----
+<details open>
+<summary><b>🚗 Android Auto, rebuilt</b></summary>
 
-## 📸 Showcase
+- A customisable car layout: folders, sub-folders, Home shelves, playlists, artwork, ordering and visibility, with List/Tile previews and a reset button.
+- The car mirrors the phone's Home feed: Quick picks, Speed dial, Keep listening, Top mixes, account playlists and recommendations.
+- Albums, artists and playlists play as soon as you tap them, and mixed folders get a *Play* row that queues everything in order.
+- Voice search understands artist, album and playlist requests and resumes playback on "resume".
+- Audio focus recovery after connecting from a phone session, a queue that opens on the current song, and a notification that switches to the car's button layout.
 
-<div align="center">
+</details>
 
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_1.jpg" alt="Browse" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_2.jpg" alt="Live Lyrics" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_3.jpg" alt="Theme Customization" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_4.jpg" alt="Live Statistics" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_5.jpg" alt="Artist" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_6.jpg" alt="Album" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_7.jpg" alt="Player" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_8.jpg" alt="Settings" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_9.jpg" alt="Settings" width="30%" />
+<details open>
+<summary><b>🎛️ Make it yours</b></summary>
 
-</div>
+<dl>
+  <dt>Previous button restarts the song after</dt>
+  <dd>Choose how much of a song must have played before <em>Previous</em> restarts it instead of going back to the previous song (10% by default, or Off). It works the same from the app, the notification, Bluetooth, the widget, Android Auto and Music Together, and the widget's Previous button now also works on the first song.</dd>
+  <dt>Notification buttons</dt>
+  <dd>Pick and reorder the buttons in the media and lock screen notification, such as Like, Repeat, Shuffle and Radio, independently from Android Auto. Like and Repeat are shown by default, changes apply right away, and while a car is connected the notification switches to the Android Auto button layout.</dd>
+  <dt>Home shelves</dt>
+  <dd>Show, hide and reorder the shelves on Home. The same layout is used in Android Auto, and a reset button restores the default order.</dd>
+  <dt>Top bar</dt>
+  <dd>Reorder or hide the History and New releases buttons at the top of Home.</dd>
+  <dt>Floating button</dt>
+  <dd>Turn off the floating button on Home that holds music recognition, Music Together and shuffle.</dd>
+  <dt>Library tabs &amp; sections</dt>
+  <dd>One screen to show, hide and reorder the Library tabs, the overview sections (Shortcuts, Recently played, Playlists, Songs, Artists, Albums) and the shortcuts. Every section can be moved freely; nothing is pinned to the top.</dd>
+  <dt>Calls &amp; other apps playing sound</dt>
+  <dd>Five audio focus levels decide what happens during phone calls, when another app plays sound, and for short sounds such as notifications or navigation prompts: keep playing, lower the volume, or pause. Each level explains itself, and <em>Resume after call ends</em> continues playback once a call is over.</dd>
+  <dt>Auto download frequently played</dt>
+  <dd>Downloads a song automatically once you have played it often enough. You set how many plays are needed and the minimum percent of the song that must be played for a play to count.</dd>
+  <dt>Display audio details on player / in songs lists</dt>
+  <dd>Choose which audio details to show (codec, bitrate, sample rate, file size, container and loudness) and in which order, separately for the player and for song lists.</dd>
+  <dt>Share a YouTube Music link to MaxTune</dt>
+  <dd>Sharing a song from YouTube Music or another app plays it straight away at the current position in your queue and keeps the rest of the queue, instead of replacing it.</dd>
+</dl>
 
----
+</details>
 
-## ✨ Features
+<details>
+<summary><b>⬇️ In-app updates</b></summary>
 
-<div align="center">
+- Updates come from stable releases of [dineaca/MaxTune](https://github.com/dineaca/MaxTune/releases), and are downloaded and installed inside the app.
+- Automatic checks daily, every 3 days, weekly, every 2 weeks or monthly, with an optional *Wi-Fi only* mode.
+- *Skip this version* with *Undo*, release date and download size, a "New version" chip and a dismissible update banner.
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <div align="left">
-        <h3>Playback</h3>
-        <ul>
-          <li>Multiple account support with quick switching</li>
-          <li>Ad-free playback with background listening</li>
-          <li>Your playlists, liked songs, and subscriptions appear after sign-in</li>
-          <li>Support local file and local song playback
-          <li>Fast startup and lightweight performance</li>
-          <li>Built for a private, uninterrupted listening experience</li>
-        </ul>
-      </div>
-    </td>
-    <td width="50%" valign="top">
-      <div align="left">
-        <h3>Audio</h3>
-        <ul>
-          <li>EBU R128 loudness normalization</li>
-          <li>Tempo, pitch, and playback speed controls</li>
-          <li>Crossfade between tracks</li>
-          <li>System equalizer and spatial audio integration</li>
-        </ul>
-      </div>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <div align="left">
-        <h3>Lyrics &amp; Discovery</h3>
-        <ul>
-          <li>Live synced lyrics</li>
-          <li>Lyrics translation, AI Lyrics translation and romanization</li>
-          <li>Music recognition for songs around you</li>
-          <li>Listening statistics whenever you want them</li>
-        </ul>
-      </div>
-    </td>
-    <td width="50%" valign="top">
-      <div align="left">
-        <h3>Sync &amp; Social</h3>
-        <ul>
-          <li>Import playlist from spotify</li>
-          <li>YouTube Music account integration</li>
-          <li>Last.fm scrobbling</li>
-          <li>ListenBrainz history sync</li>
-          <li>Discord rich presence support</li>
-        </ul>
-      </div>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <div align="left">
-        <h3>Interface</h3>
-        <ul>
-          <li>Material 3 design language</li>
-          <li>Album-art powered dynamic colors</li>
-          <li>Up to 9 different player styles</li>
-          <li>Up to 8 different player background styles</li>
-          <li>Responsive layouts for different screen sizes</li>
-          <li>Clean browsing, player, artist, album, and lyrics views</li>
-        </ul>
-      </div>
-    </td>
-    <td width="50%" valign="top">
-      <div align="left">
-        <h3>Customization</h3>
-        <ul>
-          <li>Deep playback and interface settings</li>
-          <li>Dynamic color theming options</li>
-          <li>Gesture customization</li>
-          <li>Animation and layout tuning</li>
-          <li>Flexible controls to shape the app around your workflow</li>
-        </ul>
-      </div>
-    </td>
-  </tr>
-</table>
+</details>
 
-</div>
+<details>
+<summary><b>✨ AI providers</b></summary>
 
----
-
-## 📥 Download Now
-
-<div align="center">
-
-<h2>Stable Release</h2>
-
-<table>
-  <thead>
-    <tr>
-      <th align="center">Obtainium</th>
-      <th align="center">GitHub</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td align="center">
-        <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/dineaca/MaxTune/">
-          <img src="https://github.com/ImranR98/Obtainium/blob/main/assets/graphics/badge_obtainium.png" height="50" alt="Get MaxTune on Obtainium">
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://github.com/dineaca/MaxTune/releases/latest">
-          <img src="assets/badge_github.png" height="50" alt="Get MaxTune on GitHub">
-        </a>
-      </td>
-    </tr>
-  </tbody>
-</table>
+AI is used for lyrics translation and Top mixes.
+<img src="https://img.shields.io/badge/Added_in_MaxTune-b221f0?style=flat-square" alt="Added in MaxTune"> <img src="https://img.shields.io/badge/Already_in_ArchiveTune-6e7681?style=flat-square" alt="Already in ArchiveTune">
 
 <p>
-  Direct APK download (latest release):
-  <a href="https://github.com/dineaca/MaxTune/releases/latest/download/app-gms-mobile-universal-release.apk"><b>GMS</b></a> •
+  <img src="https://img.shields.io/badge/Anthropic-b221f0?style=flat-square" alt="Anthropic">
+  <img src="https://img.shields.io/badge/DeepSeek-b221f0?style=flat-square" alt="DeepSeek">
+  <img src="https://img.shields.io/badge/Hugging_Face-b221f0?style=flat-square" alt="Hugging Face">
+  <img src="https://img.shields.io/badge/Meta_AI-b221f0?style=flat-square" alt="Meta AI">
+  <img src="https://img.shields.io/badge/Mistral-b221f0?style=flat-square" alt="Mistral">
+  <img src="https://img.shields.io/badge/OpenCode_Zen-b221f0?style=flat-square" alt="OpenCode Zen">
+  <img src="https://img.shields.io/badge/Opencode_Go-b221f0?style=flat-square" alt="Opencode Go">
+  <img src="https://img.shields.io/badge/OrcaRouter-b221f0?style=flat-square" alt="OrcaRouter">
+  <img src="https://img.shields.io/badge/Vercel_AI_Gateway-b221f0?style=flat-square" alt="Vercel AI Gateway">
+  <img src="https://img.shields.io/badge/Z.AI-b221f0?style=flat-square" alt="Z.AI">
+  <img src="https://img.shields.io/badge/OpenAI-6e7681?style=flat-square" alt="OpenAI">
+  <img src="https://img.shields.io/badge/Google-6e7681?style=flat-square" alt="Google">
+  <img src="https://img.shields.io/badge/OpenRouter-6e7681?style=flat-square" alt="OpenRouter">
+  <img src="https://img.shields.io/badge/Custom_endpoint-6e7681?style=flat-square" alt="Custom endpoint">
+</p>
+
+- Custom endpoints let you browse and pick models, and models that only speak the Anthropic API format are detected automatically.
+- *Auto switch providers on error* retries a failed request with the next configured provider.
+- API keys and models are remembered per provider, and the provider list marks configured providers and those whose last request failed.
+
+</details>
+
+<details>
+<summary><b>❤️ "Liked more songs"</b></summary>
+
+- A second like tier for the songs you really love, synced both ways with a YouTube playlist and available in Library, shortcuts and Android Auto.
+- Likes, unlikes and play history made while offline are queued and synced once you are back online.
+
+</details>
+
+<details>
+<summary><b>🏠 Home, Library and playback</b></summary>
+
+- Every Home shelf has its own page with *Download all* and *Play*, and "Similar to …" shelves can be saved as a playlist.
+- Quick chips on Home for liked, downloaded, cached and local songs.
+- Playlists play in full, and more songs keep loading as you listen.
+- Repeat cycles off → repeat once → repeat forever.
+- A next-song cache (link only or whole song), Premium-quality re-downloads, and unavailable songs skipped right away.
+
+</details>
+
+<details>
+<summary><b>💾 Downloads, backups and settings</b></summary>
+
+- Multi-select delete and chained sorting by name, artist, date added, play count, play time, size, duration or bitrate.
+- Scheduled backups run as a foreground service with catch-up runs, and restores re-queue your downloaded songs. You can also restore during onboarding.
+- Settings are reorganised into Look &amp; feel, Listening, Content &amp; services, Data &amp; privacy and System. Settings search jumps to the setting and highlights it.
+- An error log archive that you can export to a folder you choose.
+
+</details>
+
+**🎨 Many more UI improvements**
+
+---
+
+<a name="features"></a>
+## ✨ Features
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>Playback</h3>
+      <ul>
+        <li>Ad-free playback with background listening</li>
+        <li>Multiple accounts with quick switching</li>
+        <li>Local file playback</li>
+        <li>Next-song cache <img src="assets/maxtune-badge.svg" height="18" alt="MaxTune"></li>
+        <li>Three-state repeat <img src="assets/maxtune-badge.svg" height="18" alt="MaxTune"></li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3>Audio</h3>
+      <ul>
+        <li>EBU R128 loudness normalisation</li>
+        <li>Tempo, pitch and playback speed controls</li>
+        <li>Crossfade between tracks</li>
+        <li>System equalizer and spatial audio</li>
+        <li>High quality by default, Premium re-downloads <img src="assets/maxtune-badge.svg" height="18" alt="MaxTune"></li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>Lyrics &amp; discovery</h3>
+      <ul>
+        <li>Live synced lyrics, translation and romanisation</li>
+        <li>Music recognition and listening statistics</li>
+        <li>AI Top mixes made from your listening history</li>
+        <li>Podcast search and saving shows to your library</li>
+        <li>Ten more AI providers <img src="assets/maxtune-badge.svg" height="18" alt="MaxTune"></li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3>Sync &amp; social</h3>
+      <ul>
+        <li>YouTube Music account integration and Spotify playlist import</li>
+        <li>Last.fm scrobbling and ListenBrainz sync</li>
+        <li>Discord Rich Presence</li>
+        <li>Offline like and history sync, "Liked more songs" <img src="assets/maxtune-badge.svg" height="18" alt="MaxTune"></li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>Interface</h3>
+      <ul>
+        <li>Material 3 with album-art dynamic colours</li>
+        <li>Up to 9 player styles and 8 player backgrounds</li>
+        <li>Responsive layouts for phones, tablets and TV</li>
+        <li>Settings search that highlights the result <img src="assets/maxtune-badge.svg" height="18" alt="MaxTune"></li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3>Car &amp; system</h3>
+      <ul>
+        <li>Customisable Android Auto browse tree <img src="assets/maxtune-badge.svg" height="18" alt="MaxTune"></li>
+        <li>Scheduled, self-healing backups <img src="assets/maxtune-badge.svg" height="18" alt="MaxTune"></li>
+        <li>In-app updates from GitHub releases <img src="assets/maxtune-badge.svg" height="18" alt="MaxTune"></li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>Personalisation</h3>
+      <ul>
+        <li>Home shelves: show, hide and reorder <img src="assets/maxtune-badge.svg" height="18" alt="MaxTune"></li>
+        <li>Home top bar and floating button <img src="assets/maxtune-badge.svg" height="18" alt="MaxTune"></li>
+        <li>Library tabs, sections and shortcuts <img src="assets/maxtune-badge.svg" height="18" alt="MaxTune"></li>
+        <li>Notification buttons, including Like <img src="assets/maxtune-badge.svg" height="18" alt="MaxTune"></li>
+        <li>Audio details on the player and in song lists <img src="assets/maxtune-badge.svg" height="18" alt="MaxTune"></li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3>Playback control</h3>
+      <ul>
+        <li>Previous restarts the song after a set percentage <img src="assets/maxtune-badge.svg" height="18" alt="MaxTune"></li>
+        <li>Five audio focus levels for calls and other apps <img src="assets/maxtune-badge.svg" height="18" alt="MaxTune"></li>
+        <li>Auto download frequently played songs <img src="assets/maxtune-badge.svg" height="18" alt="MaxTune"></li>
+        <li>Shared links play now and keep your queue <img src="assets/maxtune-badge.svg" height="18" alt="MaxTune"></li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+---
+
+<a name="download"></a>
+## 📥 Download
+
+<div align="center">
+
+<a href="https://github.com/dineaca/MaxTune/releases/latest"><img src="assets/button-latest-release.svg" height="40" alt="Latest release on GitHub"></a>
+
+<p>
+  Direct APK:
   <a href="https://github.com/dineaca/MaxTune/releases/latest/download/app-foss-mobile-universal-release.apk"><b>FOSS</b></a> •
+  <a href="https://github.com/dineaca/MaxTune/releases/latest/download/app-gms-mobile-universal-release.apk"><b>GMS</b></a> •
   <a href="https://github.com/dineaca/MaxTune/releases/latest/download/app-gms-tv-universal-release.apk"><b>Android TV</b></a> •
   <a href="https://github.com/dineaca/MaxTune/releases/latest"><b>All variants</b></a>
 </p>
 
-<h2>Nightly Build</h2>
-
-<table>
-  <thead>
-    <tr>
-      <th align="center">GitHub Actions</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td align="center">
-        <a href="https://nightly.link/dineaca/MaxTune/workflows/build/main/app-foss-mobile-universal-release">
-          <img src="assets/badge_github.png" height="50" alt="Download the latest MaxTune nightly build">
-        </a>
-      </td>
-    </tr>
-  </tbody>
-</table>
 </div>
 
-> [!WARNING]  
-> **Notes:** The trusted download source is listed above; we are not responsible for any risks you may encounter from downloading from other sources.
+> [!WARNING]
+> Only the sources listed above are trusted. We are not responsible for risks from builds downloaded elsewhere.
 
-## ❓ Need Help or Have Questions?
-Join our Telegram channel for support and discussion, or open an issue on GitHub.
+## ❓ Need help?
 
-[![Telegram](https://img.shields.io/badge/Telegram-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/maxtune)
-[![GitHub Issues](https://img.shields.io/badge/GitHub-Issues-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/dineaca/MaxTune/issues)
+Open an [issue on GitHub](https://github.com/dineaca/MaxTune/issues) or join the [Telegram channel](https://t.me/maxtune).
 
----
-
-## 🌍 Globalization
-
-MaxTune belongs to everyone. Help us localize the experience for your region by opening a pull request with updated string resources.
-
-### ✨ Project Contributors
-<a href="https://github.com/dineaca/MaxTune/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=dineaca/MaxTune&columns=6" />
-</a>
-
-### 🛠️ Development & Engineering
-Interested in building the project or contributing? MaxTune is built on a high-performance Kotlin stack.
-<a href="CONTRIBUTING.md"><b>Read the Build & Contribution Guide →</b></a>
-
----
-
-### Open-Source Acknowledgments
-
-MaxTune is made possible by the work of many open-source projects and communities:
+## 🙏 Open-source acknowledgments
 
 - **ArchiveTune** by [Rukamori](https://github.com/rukamori/ArchiveTune), the project MaxTune is based on.
 - **Metrolist** by [Mostafa Alagamy](https://github.com/mostafaalagamy/Metrolist) for the base framework.
 - **SimpMusic** by [maxrave-dev](https://github.com/maxrave-dev/SimpMusic) for the lyrics API provider.
 - [BetterLyrics](https://better-lyrics.boidu.dev/) for word-by-word lyrics, unison and artwork provider support.
-- [Material Color Utilities](https://github.com/material-foundation/material-color-utilities)
-- [Read You](https://github.com/Ashinch/ReadYou) and [Seal](https://github.com/JunkFood02/Seal) for UI component inspiration.
-- Translators, beta testers, contributors, and community members who continue to support the project.
+- [Material Color Utilities](https://github.com/material-foundation/material-color-utilities), [Read You](https://github.com/Ashinch/ReadYou) and [Seal](https://github.com/JunkFood02/Seal).
+- Translators, testers, contributors and the community.
 
----
+## ⚖️ Legal
 
-## ⚖️ Legal Disclaimer
+MaxTune is an independent third-party client. It is not affiliated with Google LLC or YouTube and does not bypass YouTube's technical protections. Please support artists through official channels.
 
-MaxTune is an independent third-party client.
-- Not affiliated with Google LLC or YouTube.
-- Does not bypass YouTube's technical protections.
-- Users are encouraged to support artists by purchasing music via official channels.
+MaxTune is a modified version of [ArchiveTune](https://github.com/rukamori/ArchiveTune) and is licensed under the **GNU General Public License v3.0**. You may copy, modify and redistribute it under the GPLv3, which includes keeping copyright and licence notices, marking modified versions and providing the corresponding source. MaxTune is provided **without any warranty**.
 
-## ⚖️ License, Copyright, and Trademark Notice
-
-MaxTune is a modified version of [ArchiveTune](https://github.com/rukamori/ArchiveTune) and is licensed under the **GNU General Public License v3.0 (GPLv3)**.
-
-You may copy, modify, and redistribute the source code, including commercially, provided that you comply with the GPLv3. This includes preserving applicable copyright and license notices, clearly identifying modified versions, and providing the corresponding source code when required.
-
-Copyright © Rukamori and the ArchiveTune contributors for their respective original contributions.
+Copyright © Rukamori and the ArchiveTune contributors for their original contributions.
 Modifications in MaxTune © 2026 dineaca.
 
-The **ArchiveTune™** name, logo, application icon, and official branding are not licensed under the GPLv3. Unofficial forks must not present themselves as official ArchiveTune releases or imply endorsement by the ArchiveTune maintainers.
-
-See the [`LICENSE`](LICENSE) file for the complete GPLv3 terms.
-
-
----
-
-<div align="center">
-  <img src="branding/MaxTune_icon.svg" alt="MaxTune" width="160" height="160">
-  <p><b>If MaxTune elevated your music experience, please consider giving us a ⭐</b></p>
-</div>
+The **ArchiveTune™** name, logo, application icon and official branding are not licensed under the GPLv3. MaxTune does not present itself as an official ArchiveTune release. See [`LICENSE`](LICENSE) for the full terms.

@@ -757,7 +757,7 @@
     <string name="about_legal_notice">许可证与担保</string>
     <string name="about_legal_notice_view_license">阅读 GNU GPL v3</string>
     <string name="about_legal_notice_view_source">查看源代码</string>
-    <string name="about_tagline">免费开源的音乐播放器</string>
+    <string name="about_tagline">免费开源的 YouTube 音乐播放器</string>
     <string name="about_section_support_community">支持与社区</string>
     <string name="about_section_legal">法律信息</string>
     <string name="about_donate_subtitle">在 Ko-fi 上支持开发</string>
