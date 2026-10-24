@@ -143,7 +143,7 @@ AI is used for lyrics translation and Top mixes.
 
 </details>
 
-**🎨 Many more UI improvements**
+**🎨 Many more UI improvements and bug-fixes**
 
 ---
 
