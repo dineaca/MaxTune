@@ -67,8 +67,8 @@ android {
     applicationId = "com.dineaca.maxtune"
         minSdk = 26
         targetSdk = 37
-        versionCode = 141
-        versionName = "15.0.0"
+        versionCode = 142
+        versionName = "16.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true

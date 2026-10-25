@@ -19,7 +19,12 @@
     <a href="https://github.com/dineaca/MaxTune/issues/new/choose"><b>Support</b></a>
   </p>
 
+  <img src="https://img.shields.io/github/v/release/dineaca/MaxTune?style=for-the-badge&color=b221f0&labelColor=1e1e2e&logo=github&label=Latest%20release" alt="Latest release" />
+  <img src="https://img.shields.io/github/release-date/dineaca/MaxTune?style=for-the-badge&color=b221f0&labelColor=1e1e2e&label=Release%20date" alt="Release date" />
+  <img src="https://img.shields.io/badge/Android_Auto-supported-b221f0?style=for-the-badge&labelColor=1e1e2e&logo=androidauto" alt="Android Auto supported" />
+  <img src="https://img.shields.io/github/downloads/dineaca/MaxTune/total?style=for-the-badge&color=b221f0&labelColor=1e1e2e&logo=github&label=Downloads" alt="Downloads" />
   <img src="https://img.shields.io/github/stars/dineaca/MaxTune?style=for-the-badge&color=b221f0&labelColor=1e1e2e&logo=github" alt="Stars" />
+  <a href="https://github.com/dineaca/MaxTune/issues"><img src="https://img.shields.io/github/issues/dineaca/MaxTune?style=for-the-badge&color=b221f0&labelColor=1e1e2e&logo=github&label=Open%20issues" alt="Open issues" /></a>
 
 </div>
 
