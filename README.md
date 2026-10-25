@@ -278,6 +278,6 @@ MaxTune is an independent third-party client. It is not affiliated with Google L
 MaxTune is a modified version of [ArchiveTune](https://github.com/rukamori/ArchiveTune) and is licensed under the **GNU General Public License v3.0**. You may copy, modify and redistribute it under the GPLv3, which includes keeping copyright and licence notices, marking modified versions and providing the corresponding source. MaxTune is provided **without any warranty**.
 
 Copyright © Rukamori and the ArchiveTune contributors for their original contributions.
-Modifications in MaxTune © 2026 dineaca.
+Modified by dineaca since 2026. The changes are recorded in this repository's git history.
 
 The **ArchiveTune™** name, logo, application icon and official branding are not licensed under the GPLv3. MaxTune does not present itself as an official ArchiveTune release. See [`LICENSE`](LICENSE) for the full terms.
