@@ -249,6 +249,7 @@ import moe.rukamori.archivetune.onboarding.OnboardingViewModel
 import moe.rukamori.archivetune.playback.DownloadUtil
 import moe.rukamori.archivetune.playback.MusicService
 import moe.rukamori.archivetune.playback.MusicService.MusicBinder
+import moe.rukamori.archivetune.playback.PlaybackErrorStore
 import moe.rukamori.archivetune.playback.PlayerConnection
 import moe.rukamori.archivetune.playback.queues.ListQueue
 import moe.rukamori.archivetune.playback.queues.LocalAlbumRadio
@@ -329,6 +330,9 @@ class MainActivity : ComponentActivity() {
 
     @Inject
     lateinit var downloadUtil: DownloadUtil
+
+    @Inject
+    lateinit var playbackErrorStore: PlaybackErrorStore
 
     @Inject
     lateinit var restoredDownloads: RestoredDownloadsRepository
@@ -1519,6 +1523,7 @@ class MainActivity : ComponentActivity() {
                         LocalPlayerConnection provides playerConnection,
                         LocalPlayerAwareWindowInsets provides playerAwareWindowInsets,
                         LocalDownloadUtil provides downloadUtil,
+                        LocalPlaybackErrorStore provides playbackErrorStore,
                         LocalShimmerTheme provides ShimmerTheme,
                         LocalSyncUtils provides syncUtils,
                         moe.rukamori.archivetune.ui.component.LocalBottomSheetPageState provides bottomSheetPageState,
@@ -2991,6 +2996,9 @@ val LocalPlayerAwareWindowInsets =
     compositionLocalOf<WindowInsets> { error("No WindowInsets provided") }
 val LocalDownloadUtil = staticCompositionLocalOf<DownloadUtil> { error("No DownloadUtil provided") }
 val LocalSyncUtils = staticCompositionLocalOf<SyncUtils> { error("No SyncUtils provided") }
+
+/** Null outside the main activity: song rows then simply show no playback error. */
+val LocalPlaybackErrorStore = staticCompositionLocalOf<PlaybackErrorStore?> { null }
 
 private val HomeOverflowFabSize = 56.dp
 private val HomeOverflowFabSpacing = 12.dp

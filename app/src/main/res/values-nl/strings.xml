@@ -394,4 +394,12 @@
     <string name="update_installed_title">Update geïnstalleerd</string>
     <string name="update_installed_text">Tik om de app opnieuw te openen</string>
     <string name="update_installed_reopen_toast">Update geïnstalleerd. Open de app opnieuw om verder te gaan.</string>
+    <string name="last_playback_error">Laatste afspeelfout</string>
+    <string name="playback_error_short">Afspeelfout</string>
+    <string name="playback_error_reason_private">Privévideo</string>
+    <string name="playback_error_reason_removed">Video verwijderd</string>
+    <string name="playback_error_reason_region">Niet beschikbaar in je land</string>
+    <string name="playback_error_reason_age">Leeftijdsbeperking</string>
+    <string name="playback_error_reason_no_format">Geen afspeelbaar formaat</string>
+    <string name="playback_error_reason_unavailable">Video niet beschikbaar</string>
 </resources>

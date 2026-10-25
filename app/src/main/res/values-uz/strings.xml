@@ -194,4 +194,12 @@
     <string name="update_installed_title">Yangilanish o‘rnatildi</string>
     <string name="update_installed_text">Ilovani qayta ochish uchun bosing</string>
     <string name="update_installed_reopen_toast">Yangilanish o‘rnatildi. Davom etish uchun ilovani qayta oching.</string>
+    <string name="last_playback_error">Oxirgi ijro xatosi</string>
+    <string name="playback_error_short">Ijro xatosi</string>
+    <string name="playback_error_reason_private">Shaxsiy video</string>
+    <string name="playback_error_reason_removed">Video o‘chirilgan</string>
+    <string name="playback_error_reason_region">Mamlakatingizda mavjud emas</string>
+    <string name="playback_error_reason_age">Yosh cheklovi bor</string>
+    <string name="playback_error_reason_no_format">Ijro etiladigan format yo‘q</string>
+    <string name="playback_error_reason_unavailable">Video mavjud emas</string>
 </resources>

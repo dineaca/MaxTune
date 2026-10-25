@@ -180,4 +180,12 @@
     <string name="update_installed_title">Yeniləmə quraşdırıldı</string>
     <string name="update_installed_text">Tətbiqi yenidən açmaq üçün toxunun</string>
     <string name="update_installed_reopen_toast">Yeniləmə quraşdırıldı. Davam etmək üçün tətbiqi yenidən açın.</string>
+    <string name="last_playback_error">Son səsləndirmə xətası</string>
+    <string name="playback_error_short">Səsləndirmə xətası</string>
+    <string name="playback_error_reason_private">Gizli video</string>
+    <string name="playback_error_reason_removed">Video silinib</string>
+    <string name="playback_error_reason_region">Ölkənizdə əlçatan deyil</string>
+    <string name="playback_error_reason_age">Yaş məhdudiyyətli</string>
+    <string name="playback_error_reason_no_format">Səsləndirilə bilən format yoxdur</string>
+    <string name="playback_error_reason_unavailable">Video əlçatan deyil</string>
 </resources>

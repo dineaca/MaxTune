@@ -218,4 +218,12 @@
     <string name="update_installed_title">Posodobitev nameščena</string>
     <string name="update_installed_text">Tapnite za ponovno odprtje aplikacije</string>
     <string name="update_installed_reopen_toast">Posodobitev je nameščena. Za nadaljevanje znova odprite aplikacijo.</string>
+    <string name="last_playback_error">Zadnja napaka predvajanja</string>
+    <string name="playback_error_short">Napaka predvajanja</string>
+    <string name="playback_error_reason_private">Zasebni videoposnetek</string>
+    <string name="playback_error_reason_removed">Videoposnetek odstranjen</string>
+    <string name="playback_error_reason_region">Ni na voljo v vaši državi</string>
+    <string name="playback_error_reason_age">Starostno omejeno</string>
+    <string name="playback_error_reason_no_format">Ni oblike za predvajanje</string>
+    <string name="playback_error_reason_unavailable">Videoposnetek ni na voljo</string>
 </resources>

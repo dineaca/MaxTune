@@ -1126,4 +1126,12 @@
     <string name="update_installed_title">Update installiert</string>
     <string name="update_installed_text">Tippen, um die App erneut zu öffnen</string>
     <string name="update_installed_reopen_toast">Update installiert. App erneut öffnen, um fortzufahren.</string>
+    <string name="last_playback_error">Letzter Wiedergabefehler</string>
+    <string name="playback_error_short">Wiedergabefehler</string>
+    <string name="playback_error_reason_private">Privates Video</string>
+    <string name="playback_error_reason_removed">Video entfernt</string>
+    <string name="playback_error_reason_region">In deinem Land nicht verfügbar</string>
+    <string name="playback_error_reason_age">Altersbeschränkt</string>
+    <string name="playback_error_reason_no_format">Kein abspielbares Format</string>
+    <string name="playback_error_reason_unavailable">Video nicht verfügbar</string>
 </resources>

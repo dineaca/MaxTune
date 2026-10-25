@@ -421,4 +421,12 @@
     <string name="update_installed_title">Värskendus on paigaldatud</string>
     <string name="update_installed_text">Puuduta, et rakendus uuesti avada</string>
     <string name="update_installed_reopen_toast">Värskendus on paigaldatud. Jätkamiseks ava rakendus uuesti.</string>
+    <string name="last_playback_error">Viimane esitamise viga</string>
+    <string name="playback_error_short">Esitamise viga</string>
+    <string name="playback_error_reason_private">Privaatne video</string>
+    <string name="playback_error_reason_removed">Video on eemaldatud</string>
+    <string name="playback_error_reason_region">Sinu riigis pole saadaval</string>
+    <string name="playback_error_reason_age">Vanusepiiranguga</string>
+    <string name="playback_error_reason_no_format">Esitatav vorming puudub</string>
+    <string name="playback_error_reason_unavailable">Video pole saadaval</string>
 </resources>

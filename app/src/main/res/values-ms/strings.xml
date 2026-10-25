@@ -151,4 +151,12 @@
     <string name="update_installed_title">Kemas kini dipasang</string>
     <string name="update_installed_text">Ketik untuk membuka aplikasi semula</string>
     <string name="update_installed_reopen_toast">Kemas kini dipasang. Buka aplikasi semula untuk meneruskan.</string>
+    <string name="last_playback_error">Ralat main balik terakhir</string>
+    <string name="playback_error_short">Ralat main balik</string>
+    <string name="playback_error_reason_private">Video peribadi</string>
+    <string name="playback_error_reason_removed">Video dialih keluar</string>
+    <string name="playback_error_reason_region">Tidak tersedia di negara anda</string>
+    <string name="playback_error_reason_age">Terhad umur</string>
+    <string name="playback_error_reason_no_format">Tiada format boleh dimainkan</string>
+    <string name="playback_error_reason_unavailable">Video tidak tersedia</string>
 </resources>

@@ -154,4 +154,12 @@
     <string name="update_installed_title">അപ്ഡേറ്റ് ഇൻസ്റ്റാൾ ചെയ്തു</string>
     <string name="update_installed_text">ആപ്പ് വീണ്ടും തുറക്കാൻ ടാപ്പ് ചെയ്യുക</string>
     <string name="update_installed_reopen_toast">അപ്ഡേറ്റ് ഇൻസ്റ്റാൾ ചെയ്തു. തുടരാൻ ആപ്പ് വീണ്ടും തുറക്കുക.</string>
+    <string name="last_playback_error">അവസാന പ്ലേബാക്ക് പിശക്</string>
+    <string name="playback_error_short">പ്ലേബാക്ക് പിശക്</string>
+    <string name="playback_error_reason_private">സ്വകാര്യ വീഡിയോ</string>
+    <string name="playback_error_reason_removed">വീഡിയോ നീക്കം ചെയ്തു</string>
+    <string name="playback_error_reason_region">നിങ്ങളുടെ രാജ്യത്ത് ലഭ്യമല്ല</string>
+    <string name="playback_error_reason_age">പ്രായ നിയന്ത്രിതം</string>
+    <string name="playback_error_reason_no_format">പ്ലേ ചെയ്യാവുന്ന ഫോർമാറ്റ് ഇല്ല</string>
+    <string name="playback_error_reason_unavailable">വീഡിയോ ലഭ്യമല്ല</string>
 </resources>

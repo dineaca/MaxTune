@@ -1054,4 +1054,12 @@
     <string name="update_installed_title">העדכון הותקן</string>
     <string name="update_installed_text">יש להקיש כדי לפתוח את האפליקציה שוב</string>
     <string name="update_installed_reopen_toast">העדכון הותקן. יש לפתוח את האפליקציה שוב כדי להמשיך.</string>
+    <string name="last_playback_error">שגיאת השמעה אחרונה</string>
+    <string name="playback_error_short">שגיאת השמעה</string>
+    <string name="playback_error_reason_private">סרטון פרטי</string>
+    <string name="playback_error_reason_removed">הסרטון הוסר</string>
+    <string name="playback_error_reason_region">לא זמין במדינה שלך</string>
+    <string name="playback_error_reason_age">מוגבל לפי גיל</string>
+    <string name="playback_error_reason_no_format">אין פורמט שניתן להשמיע</string>
+    <string name="playback_error_reason_unavailable">הסרטון לא זמין</string>
 </resources>

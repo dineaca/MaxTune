@@ -1228,4 +1228,12 @@
     <string name="update_installed_title">Update installed</string>
     <string name="update_installed_text">Tap to open the app again</string>
     <string name="update_installed_reopen_toast">Update installed. Open the app again to continue.</string>
+    <string name="last_playback_error">Last playback error</string>
+    <string name="playback_error_short">Playback error</string>
+    <string name="playback_error_reason_private">Private video</string>
+    <string name="playback_error_reason_removed">Video removed</string>
+    <string name="playback_error_reason_region">Not available in your country</string>
+    <string name="playback_error_reason_age">Age-restricted</string>
+    <string name="playback_error_reason_no_format">No playable format</string>
+    <string name="playback_error_reason_unavailable">Video unavailable</string>
 </resources>

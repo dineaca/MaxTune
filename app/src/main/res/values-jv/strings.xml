@@ -819,4 +819,12 @@
     <string name="update_installed_title">Anyaran wis dipasang</string>
     <string name="update_installed_text">Tutul kanggo mbukak aplikasi maneh</string>
     <string name="update_installed_reopen_toast">Anyaran wis dipasang. Bukak aplikasi maneh kanggo nerusake.</string>
+    <string name="last_playback_error">Kesalahan pemutaran pungkasan</string>
+    <string name="playback_error_short">Kesalahan pemutaran</string>
+    <string name="playback_error_reason_private">Video pribadi</string>
+    <string name="playback_error_reason_removed">Video wis dibusak</string>
+    <string name="playback_error_reason_region">Ora kasedhiya ing negaramu</string>
+    <string name="playback_error_reason_age">Diwatesi umur</string>
+    <string name="playback_error_reason_no_format">Ora ana format sing bisa diputer</string>
+    <string name="playback_error_reason_unavailable">Video ora kasedhiya</string>
 </resources>

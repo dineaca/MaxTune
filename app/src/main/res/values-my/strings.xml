@@ -147,4 +147,12 @@
     <string name="update_installed_title">အပ်ဒိတ် ထည့်သွင်းပြီးပါပြီ</string>
     <string name="update_installed_text">အက်ပ်ကို ပြန်ဖွင့်ရန် တို့ပါ</string>
     <string name="update_installed_reopen_toast">အပ်ဒိတ် ထည့်သွင်းပြီးပါပြီ။ ဆက်လုပ်ရန် အက်ပ်ကို ပြန်ဖွင့်ပါ။</string>
+    <string name="last_playback_error">နောက်ဆုံး ဖွင့်ခြင်း အမှား</string>
+    <string name="playback_error_short">ဖွင့်ခြင်း အမှား</string>
+    <string name="playback_error_reason_private">သီးသန့်ဗီဒီယို</string>
+    <string name="playback_error_reason_removed">ဗီဒီယို ဖယ်ရှားထားသည်</string>
+    <string name="playback_error_reason_region">သင့်နိုင်ငံတွင် မရရှိနိုင်ပါ</string>
+    <string name="playback_error_reason_age">အသက်ကန့်သတ်ထားသည်</string>
+    <string name="playback_error_reason_no_format">ဖွင့်နိုင်သော ဖော်မတ် မရှိပါ</string>
+    <string name="playback_error_reason_unavailable">ဗီဒီယို မရရှိနိုင်ပါ</string>
 </resources>

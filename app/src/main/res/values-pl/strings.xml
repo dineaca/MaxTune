@@ -261,4 +261,12 @@
     <string name="update_installed_title">Zainstalowano aktualizację</string>
     <string name="update_installed_text">Dotknij, aby ponownie otworzyć aplikację</string>
     <string name="update_installed_reopen_toast">Zainstalowano aktualizację. Otwórz aplikację ponownie, aby kontynuować.</string>
+    <string name="last_playback_error">Ostatni błąd odtwarzania</string>
+    <string name="playback_error_short">Błąd odtwarzania</string>
+    <string name="playback_error_reason_private">Film prywatny</string>
+    <string name="playback_error_reason_removed">Film usunięty</string>
+    <string name="playback_error_reason_region">Niedostępne w Twoim kraju</string>
+    <string name="playback_error_reason_age">Ograniczenie wiekowe</string>
+    <string name="playback_error_reason_no_format">Brak odtwarzalnego formatu</string>
+    <string name="playback_error_reason_unavailable">Film niedostępny</string>
 </resources>

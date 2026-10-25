@@ -150,4 +150,12 @@
     <string name="update_installed_title">अपडेट इंस्टॉल भऽ गेल</string>
     <string name="update_installed_text">ऐप फेर सँ खोलबाक लेल टैप करू</string>
     <string name="update_installed_reopen_toast">अपडेट इंस्टॉल भऽ गेल। आगू बढ़बाक लेल ऐप फेर सँ खोलू।</string>
+    <string name="last_playback_error">अंतिम प्लेबैक त्रुटि</string>
+    <string name="playback_error_short">प्लेबैक त्रुटि</string>
+    <string name="playback_error_reason_private">निजी वीडियो</string>
+    <string name="playback_error_reason_removed">वीडियो हटा देल गेल</string>
+    <string name="playback_error_reason_region">अहाँक देशमे उपलब्ध नहि</string>
+    <string name="playback_error_reason_age">उमेर-प्रतिबंधित</string>
+    <string name="playback_error_reason_no_format">चलाबऽ योग्य फॉर्मेट नहि</string>
+    <string name="playback_error_reason_unavailable">वीडियो उपलब्ध नहि</string>
 </resources>

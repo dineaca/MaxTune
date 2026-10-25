@@ -682,4 +682,12 @@
     <string name="update_installed_title">Aggiornamento installato</string>
     <string name="update_installed_text">Tocca per riaprire l\'app</string>
     <string name="update_installed_reopen_toast">Aggiornamento installato. Riapri l\'app per continuare.</string>
+    <string name="last_playback_error">Ultimo errore di riproduzione</string>
+    <string name="playback_error_short">Errore di riproduzione</string>
+    <string name="playback_error_reason_private">Video privato</string>
+    <string name="playback_error_reason_removed">Video rimosso</string>
+    <string name="playback_error_reason_region">Non disponibile nel tuo paese</string>
+    <string name="playback_error_reason_age">Con limiti di età</string>
+    <string name="playback_error_reason_no_format">Nessun formato riproducibile</string>
+    <string name="playback_error_reason_unavailable">Video non disponibile</string>
 </resources>

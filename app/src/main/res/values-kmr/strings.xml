@@ -155,4 +155,12 @@
     <string name="update_installed_title">Nûkirin hat sazkirin</string>
     <string name="update_installed_text">Ji bo sepanê dîsa vekî bitikîne</string>
     <string name="update_installed_reopen_toast">Nûkirin hat sazkirin. Ji bo berdewamkirinê sepanê dîsa veke.</string>
+    <string name="last_playback_error">Çewtiya lêdanê ya dawî</string>
+    <string name="playback_error_short">Çewtiya lêdanê</string>
+    <string name="playback_error_reason_private">Vîdyoya taybet</string>
+    <string name="playback_error_reason_removed">Vîdyo hate rakirin</string>
+    <string name="playback_error_reason_region">Li welatê te ne berdest e</string>
+    <string name="playback_error_reason_age">Bi sînorê temenê</string>
+    <string name="playback_error_reason_no_format">Formata lêdanê tune</string>
+    <string name="playback_error_reason_unavailable">Vîdyo ne berdest e</string>
 </resources>

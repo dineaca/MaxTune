@@ -240,4 +240,12 @@
     <string name="update_installed_title">Aktualizace nainstalována</string>
     <string name="update_installed_text">Klepnutím aplikaci znovu otevřete</string>
     <string name="update_installed_reopen_toast">Aktualizace byla nainstalována. Pro pokračování aplikaci znovu otevřete.</string>
+    <string name="last_playback_error">Poslední chyba přehrávání</string>
+    <string name="playback_error_short">Chyba přehrávání</string>
+    <string name="playback_error_reason_private">Soukromé video</string>
+    <string name="playback_error_reason_removed">Video bylo odstraněno</string>
+    <string name="playback_error_reason_region">Ve vaší zemi nedostupné</string>
+    <string name="playback_error_reason_age">Omezeno věkem</string>
+    <string name="playback_error_reason_no_format">Žádný přehratelný formát</string>
+    <string name="playback_error_reason_unavailable">Video není dostupné</string>
 </resources>

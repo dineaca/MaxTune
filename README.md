@@ -89,23 +89,23 @@
 <summary><b>✨ AI providers</b></summary>
 
 AI is used for lyrics translation and Top mixes.
-<img src="https://img.shields.io/badge/Added_in_MaxTune-b221f0?style=flat-square" alt="Added in MaxTune"> <img src="https://img.shields.io/badge/Already_in_ArchiveTune-6e7681?style=flat-square" alt="Already in ArchiveTune">
+<img src="https://img.shields.io/badge/Added_in_MaxTune-93c5fd?style=flat-square" alt="Added in MaxTune"> <img src="https://img.shields.io/badge/Already_in_ArchiveTune-57606a?style=flat-square" alt="Already in ArchiveTune">
 
 <p>
-  <img src="https://img.shields.io/badge/Anthropic-b221f0?style=flat-square" alt="Anthropic">
-  <img src="https://img.shields.io/badge/DeepSeek-b221f0?style=flat-square" alt="DeepSeek">
-  <img src="https://img.shields.io/badge/Hugging_Face-b221f0?style=flat-square" alt="Hugging Face">
-  <img src="https://img.shields.io/badge/Meta_AI-b221f0?style=flat-square" alt="Meta AI">
-  <img src="https://img.shields.io/badge/Mistral-b221f0?style=flat-square" alt="Mistral">
-  <img src="https://img.shields.io/badge/OpenCode_Zen-b221f0?style=flat-square" alt="OpenCode Zen">
-  <img src="https://img.shields.io/badge/Opencode_Go-b221f0?style=flat-square" alt="Opencode Go">
-  <img src="https://img.shields.io/badge/OrcaRouter-b221f0?style=flat-square" alt="OrcaRouter">
-  <img src="https://img.shields.io/badge/Vercel_AI_Gateway-b221f0?style=flat-square" alt="Vercel AI Gateway">
-  <img src="https://img.shields.io/badge/Z.AI-b221f0?style=flat-square" alt="Z.AI">
-  <img src="https://img.shields.io/badge/OpenAI-6e7681?style=flat-square" alt="OpenAI">
-  <img src="https://img.shields.io/badge/Google-6e7681?style=flat-square" alt="Google">
-  <img src="https://img.shields.io/badge/OpenRouter-6e7681?style=flat-square" alt="OpenRouter">
-  <img src="https://img.shields.io/badge/Custom_endpoint-6e7681?style=flat-square" alt="Custom endpoint">
+  <img src="https://img.shields.io/badge/Anthropic-93c5fd?style=flat-square" alt="Anthropic">
+  <img src="https://img.shields.io/badge/DeepSeek-93c5fd?style=flat-square" alt="DeepSeek">
+  <img src="https://img.shields.io/badge/Hugging_Face-93c5fd?style=flat-square" alt="Hugging Face">
+  <img src="https://img.shields.io/badge/Meta_AI-93c5fd?style=flat-square" alt="Meta AI">
+  <img src="https://img.shields.io/badge/Mistral-93c5fd?style=flat-square" alt="Mistral">
+  <img src="https://img.shields.io/badge/OpenCode_Zen-93c5fd?style=flat-square" alt="OpenCode Zen">
+  <img src="https://img.shields.io/badge/Opencode_Go-93c5fd?style=flat-square" alt="Opencode Go">
+  <img src="https://img.shields.io/badge/OrcaRouter-93c5fd?style=flat-square" alt="OrcaRouter">
+  <img src="https://img.shields.io/badge/Vercel_AI_Gateway-93c5fd?style=flat-square" alt="Vercel AI Gateway">
+  <img src="https://img.shields.io/badge/Z.AI-93c5fd?style=flat-square" alt="Z.AI">
+  <img src="https://img.shields.io/badge/OpenAI-57606a?style=flat-square" alt="OpenAI">
+  <img src="https://img.shields.io/badge/Google-57606a?style=flat-square" alt="Google">
+  <img src="https://img.shields.io/badge/OpenRouter-57606a?style=flat-square" alt="OpenRouter">
+  <img src="https://img.shields.io/badge/Custom_endpoint-57606a?style=flat-square" alt="Custom endpoint">
 </p>
 
 - Custom endpoints let you browse and pick models, and models that only speak the Anthropic API format are detected automatically.
@@ -158,8 +158,8 @@ AI is used for lyrics translation and Top mixes.
         <li>Ad-free playback with background listening</li>
         <li>Multiple accounts with quick switching</li>
         <li>Local file playback</li>
-        <li>Next-song cache <img src="assets/maxtune-badge.svg" height="18" alt="MaxTune"></li>
-        <li>Three-state repeat <img src="assets/maxtune-badge.svg" height="18" alt="MaxTune"></li>
+        <li>Next-song cache <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Three-state repeat <img src="assets/new-badge.svg" height="18" alt="New"></li>
       </ul>
     </td>
     <td width="50%" valign="top">
@@ -169,7 +169,7 @@ AI is used for lyrics translation and Top mixes.
         <li>Tempo, pitch and playback speed controls</li>
         <li>Crossfade between tracks</li>
         <li>System equalizer and spatial audio</li>
-        <li>High quality by default, Premium re-downloads <img src="assets/maxtune-badge.svg" height="18" alt="MaxTune"></li>
+        <li>High quality by default, Premium re-downloads <img src="assets/new-badge.svg" height="18" alt="New"></li>
       </ul>
     </td>
   </tr>
@@ -181,7 +181,7 @@ AI is used for lyrics translation and Top mixes.
         <li>Music recognition and listening statistics</li>
         <li>AI Top mixes made from your listening history</li>
         <li>Podcast search and saving shows to your library</li>
-        <li>Ten more AI providers <img src="assets/maxtune-badge.svg" height="18" alt="MaxTune"></li>
+        <li>Ten more AI providers <img src="assets/new-badge.svg" height="18" alt="New"></li>
       </ul>
     </td>
     <td width="50%" valign="top">
@@ -190,7 +190,7 @@ AI is used for lyrics translation and Top mixes.
         <li>YouTube Music account integration and Spotify playlist import</li>
         <li>Last.fm scrobbling and ListenBrainz sync</li>
         <li>Discord Rich Presence</li>
-        <li>Offline like and history sync, "Liked more songs" <img src="assets/maxtune-badge.svg" height="18" alt="MaxTune"></li>
+        <li>Offline like and history sync, "Liked more songs" <img src="assets/new-badge.svg" height="18" alt="New"></li>
       </ul>
     </td>
   </tr>
@@ -201,15 +201,15 @@ AI is used for lyrics translation and Top mixes.
         <li>Material 3 with album-art dynamic colours</li>
         <li>Up to 9 player styles and 8 player backgrounds</li>
         <li>Responsive layouts for phones, tablets and TV</li>
-        <li>Settings search that highlights the result <img src="assets/maxtune-badge.svg" height="18" alt="MaxTune"></li>
+        <li>Settings search that highlights the result <img src="assets/new-badge.svg" height="18" alt="New"></li>
       </ul>
     </td>
     <td width="50%" valign="top">
       <h3>Car &amp; system</h3>
       <ul>
-        <li>Customisable Android Auto browse tree <img src="assets/maxtune-badge.svg" height="18" alt="MaxTune"></li>
-        <li>Scheduled, self-healing backups <img src="assets/maxtune-badge.svg" height="18" alt="MaxTune"></li>
-        <li>In-app updates from GitHub releases <img src="assets/maxtune-badge.svg" height="18" alt="MaxTune"></li>
+        <li>Customisable Android Auto browse tree <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Scheduled, self-healing backups <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>In-app updates from GitHub releases <img src="assets/new-badge.svg" height="18" alt="New"></li>
       </ul>
     </td>
   </tr>
@@ -217,20 +217,20 @@ AI is used for lyrics translation and Top mixes.
     <td width="50%" valign="top">
       <h3>Personalisation</h3>
       <ul>
-        <li>Home shelves: show, hide and reorder <img src="assets/maxtune-badge.svg" height="18" alt="MaxTune"></li>
-        <li>Home top bar and floating button <img src="assets/maxtune-badge.svg" height="18" alt="MaxTune"></li>
-        <li>Library tabs, sections and shortcuts <img src="assets/maxtune-badge.svg" height="18" alt="MaxTune"></li>
-        <li>Notification buttons, including Like <img src="assets/maxtune-badge.svg" height="18" alt="MaxTune"></li>
-        <li>Audio details on the player and in song lists <img src="assets/maxtune-badge.svg" height="18" alt="MaxTune"></li>
+        <li>Home shelves: show, hide and reorder <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Home top bar and floating button <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Library tabs, sections and shortcuts <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Notification buttons, including Like <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Audio details on the player and in song lists <img src="assets/new-badge.svg" height="18" alt="New"></li>
       </ul>
     </td>
     <td width="50%" valign="top">
       <h3>Playback control</h3>
       <ul>
-        <li>Previous restarts the song after a set percentage <img src="assets/maxtune-badge.svg" height="18" alt="MaxTune"></li>
-        <li>Five audio focus levels for calls and other apps <img src="assets/maxtune-badge.svg" height="18" alt="MaxTune"></li>
-        <li>Auto download frequently played songs <img src="assets/maxtune-badge.svg" height="18" alt="MaxTune"></li>
-        <li>Shared links play now and keep your queue <img src="assets/maxtune-badge.svg" height="18" alt="MaxTune"></li>
+        <li>Previous restarts the song after a set percentage <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Five audio focus levels for calls and other apps <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Auto download frequently played songs <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Shared links play now and keep your queue <img src="assets/new-badge.svg" height="18" alt="New"></li>
       </ul>
     </td>
   </tr>

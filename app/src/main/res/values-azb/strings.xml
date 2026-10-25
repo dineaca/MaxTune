@@ -150,4 +150,12 @@
     <string name="update_installed_title">یئنیلمه قورولدو</string>
     <string name="update_installed_text">برنامه‌نی یئنیدن آچماق اوچون توخونون</string>
     <string name="update_installed_reopen_toast">یئنیلمه قورولدو. داوام ائتمک اوچون برنامه‌نی یئنیدن آچین.</string>
+    <string name="last_playback_error">سون پخش خطاسی</string>
+    <string name="playback_error_short">پخش خطاسی</string>
+    <string name="playback_error_reason_private">گیزلی ویدئو</string>
+    <string name="playback_error_reason_removed">ویدئو سیلینیب</string>
+    <string name="playback_error_reason_region">اؤلکه‌نیزده مؤوجود دئییل</string>
+    <string name="playback_error_reason_age">یاش محدودیتلی</string>
+    <string name="playback_error_reason_no_format">پخش اولونان فورمات یوخدور</string>
+    <string name="playback_error_reason_unavailable">ویدئو مؤوجود دئییل</string>
 </resources>

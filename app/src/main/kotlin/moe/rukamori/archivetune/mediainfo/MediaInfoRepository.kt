@@ -8,10 +8,18 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.withContext
 import moe.rukamori.archivetune.db.MusicDatabase
 import moe.rukamori.archivetune.innertube.YouTube
+import moe.rukamori.archivetune.playback.PlaybackErrorStore
 
-class MediaInfoRepository @Inject constructor(private val database: MusicDatabase) {
+class MediaInfoRepository @Inject constructor(
+    private val database: MusicDatabase,
+    private val playbackErrorStore: PlaybackErrorStore,
+) {
     fun observeLocal(videoId: String): Flow<LocalMediaInfo> =
-        combine(database.song(videoId), database.format(videoId)) { song, format ->
+        combine(
+            database.song(videoId),
+            database.format(videoId),
+            playbackErrorStore.observe(videoId),
+        ) { song, format, playbackError ->
             LocalMediaInfo(
                 title = song?.title,
                 artists = song?.artists?.takeIf { it.isNotEmpty() }?.joinToString { it.name },
@@ -28,6 +36,7 @@ class MediaInfoRepository @Inject constructor(private val database: MusicDatabas
                         contentLength = it.contentLength,
                     )
                 },
+                playbackError = playbackError,
             )
         }.flowOn(Dispatchers.IO)
 

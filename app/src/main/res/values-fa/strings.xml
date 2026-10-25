@@ -223,4 +223,12 @@
     <string name="update_installed_title">به‌روزرسانی نصب شد</string>
     <string name="update_installed_text">برای باز کردن دوباره برنامه ضربه بزنید</string>
     <string name="update_installed_reopen_toast">به‌روزرسانی نصب شد. برای ادامه، برنامه را دوباره باز کنید.</string>
+    <string name="last_playback_error">آخرین خطای پخش</string>
+    <string name="playback_error_short">خطای پخش</string>
+    <string name="playback_error_reason_private">ویدیوی خصوصی</string>
+    <string name="playback_error_reason_removed">ویدیو حذف شده</string>
+    <string name="playback_error_reason_region">در کشور شما در دسترس نیست</string>
+    <string name="playback_error_reason_age">دارای محدودیت سنی</string>
+    <string name="playback_error_reason_no_format">قالب قابل پخش وجود ندارد</string>
+    <string name="playback_error_reason_unavailable">ویدیو در دسترس نیست</string>
 </resources>

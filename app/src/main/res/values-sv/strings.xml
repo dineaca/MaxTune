@@ -150,4 +150,12 @@
     <string name="update_installed_title">Uppdateringen är installerad</string>
     <string name="update_installed_text">Tryck för att öppna appen igen</string>
     <string name="update_installed_reopen_toast">Uppdateringen är installerad. Öppna appen igen för att fortsätta.</string>
+    <string name="last_playback_error">Senaste uppspelningsfel</string>
+    <string name="playback_error_short">Uppspelningsfel</string>
+    <string name="playback_error_reason_private">Privat video</string>
+    <string name="playback_error_reason_removed">Videon har tagits bort</string>
+    <string name="playback_error_reason_region">Inte tillgänglig i ditt land</string>
+    <string name="playback_error_reason_age">Åldersbegränsad</string>
+    <string name="playback_error_reason_no_format">Inget spelbart format</string>
+    <string name="playback_error_reason_unavailable">Videon är inte tillgänglig</string>
 </resources>

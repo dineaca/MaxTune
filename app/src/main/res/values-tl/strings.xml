@@ -150,4 +150,12 @@
     <string name="update_installed_title">Na-install na ang update</string>
     <string name="update_installed_text">I-tap para buksan muli ang app</string>
     <string name="update_installed_reopen_toast">Na-install na ang update. Buksan muli ang app para magpatuloy.</string>
+    <string name="last_playback_error">Huling error sa pagpapatugtog</string>
+    <string name="playback_error_short">Error sa pagpapatugtog</string>
+    <string name="playback_error_reason_private">Pribadong video</string>
+    <string name="playback_error_reason_removed">Inalis ang video</string>
+    <string name="playback_error_reason_region">Hindi available sa iyong bansa</string>
+    <string name="playback_error_reason_age">May limitasyon sa edad</string>
+    <string name="playback_error_reason_no_format">Walang mape-play na format</string>
+    <string name="playback_error_reason_unavailable">Hindi available ang video</string>
 </resources>

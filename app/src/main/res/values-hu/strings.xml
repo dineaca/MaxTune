@@ -221,4 +221,12 @@
     <string name="update_installed_title">Frissítés telepítve</string>
     <string name="update_installed_text">Koppints az alkalmazás újbóli megnyitásához</string>
     <string name="update_installed_reopen_toast">Frissítés telepítve. A folytatáshoz nyisd meg újra az alkalmazást.</string>
+    <string name="last_playback_error">Utolsó lejátszási hiba</string>
+    <string name="playback_error_short">Lejátszási hiba</string>
+    <string name="playback_error_reason_private">Privát videó</string>
+    <string name="playback_error_reason_removed">A videót eltávolították</string>
+    <string name="playback_error_reason_region">Az országodban nem érhető el</string>
+    <string name="playback_error_reason_age">Korhatáros</string>
+    <string name="playback_error_reason_no_format">Nincs lejátszható formátum</string>
+    <string name="playback_error_reason_unavailable">A videó nem érhető el</string>
 </resources>

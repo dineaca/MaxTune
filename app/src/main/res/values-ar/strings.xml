@@ -1227,4 +1227,12 @@
     <string name="update_installed_title">تم تثبيت التحديث</string>
     <string name="update_installed_text">انقر لفتح التطبيق مرة أخرى</string>
     <string name="update_installed_reopen_toast">تم تثبيت التحديث. افتح التطبيق مرة أخرى للمتابعة.</string>
+    <string name="last_playback_error">آخر خطأ في التشغيل</string>
+    <string name="playback_error_short">خطأ في التشغيل</string>
+    <string name="playback_error_reason_private">فيديو خاص</string>
+    <string name="playback_error_reason_removed">تمت إزالة الفيديو</string>
+    <string name="playback_error_reason_region">غير متاح في بلدك</string>
+    <string name="playback_error_reason_age">مقيّد بالعمر</string>
+    <string name="playback_error_reason_no_format">لا توجد صيغة قابلة للتشغيل</string>
+    <string name="playback_error_reason_unavailable">الفيديو غير متاح</string>
 </resources>

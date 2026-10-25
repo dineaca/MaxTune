@@ -1,6 +1,7 @@
 package moe.rukamori.archivetune.viewmodels
 
 import android.content.Context
+import android.text.format.DateUtils
 import android.text.format.Formatter
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -148,10 +149,27 @@ class MediaInfoViewModel @Inject constructor(
             },
             technicalDetails = technicalState,
             statistics = data.statistics,
-            overview = ImmutableList.of(
-                MediaInfoDetail(R.string.song_title, local?.title ?: metadata?.title),
-                MediaInfoDetail(R.string.song_artists, artists),
-                MediaInfoDetail(R.string.media_id, videoId),
+            overview = ImmutableList.copyOf(
+                buildList {
+                    add(MediaInfoDetail(R.string.song_title, local?.title ?: metadata?.title))
+                    add(MediaInfoDetail(R.string.song_artists, artists))
+                    add(MediaInfoDetail(R.string.media_id, videoId))
+                    local?.playbackError?.let { error ->
+                        val occurredAt = DateUtils.formatDateTime(
+                            context,
+                            error.occurredAtMs,
+                            DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_ABBREV_MONTH,
+                        )
+                        // Short category and time first, then YouTube's own reason on the second line.
+                        val summary = "${context.getString(error.reason.labelRes)} · $occurredAt"
+                        add(
+                            MediaInfoDetail(
+                                R.string.last_playback_error,
+                                listOfNotNull(summary, error.message).joinToString("\n"),
+                            ),
+                        )
+                    }
+                },
             ),
             quickFacts = ImmutableList.copyOf(facts),
             metrics = ImmutableList.of(

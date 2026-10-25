@@ -1171,4 +1171,12 @@
     <string name="update_installed_title">اپ ڈیٹ انسٹال ہو گئی</string>
     <string name="update_installed_text">ایپ دوبارہ کھولنے کے لیے تھپتھپائیں</string>
     <string name="update_installed_reopen_toast">اپ ڈیٹ انسٹال ہو گئی۔ جاری رکھنے کے لیے ایپ دوبارہ کھولیں۔</string>
+    <string name="last_playback_error">آخری نشر کی خرابی</string>
+    <string name="playback_error_short">نشر کی خرابی</string>
+    <string name="playback_error_reason_private">نجی ویڈیو</string>
+    <string name="playback_error_reason_removed">ویڈیو ہٹا دی گئی</string>
+    <string name="playback_error_reason_region">آپ کے ملک میں دستیاب نہیں</string>
+    <string name="playback_error_reason_age">عمر کی پابندی</string>
+    <string name="playback_error_reason_no_format">نشر کے قابل فارمیٹ نہیں</string>
+    <string name="playback_error_reason_unavailable">ویڈیو دستیاب نہیں</string>
 </resources>

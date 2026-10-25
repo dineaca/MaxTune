@@ -1169,4 +1169,12 @@
     <string name="update_installed_title">アップデートをインストールしました</string>
     <string name="update_installed_text">タップしてアプリを再度開く</string>
     <string name="update_installed_reopen_toast">アップデートをインストールしました。続けるにはアプリを再度開いてください。</string>
+    <string name="last_playback_error">最後の再生エラー</string>
+    <string name="playback_error_short">再生エラー</string>
+    <string name="playback_error_reason_private">非公開動画</string>
+    <string name="playback_error_reason_removed">削除された動画</string>
+    <string name="playback_error_reason_region">お住まいの国では利用できません</string>
+    <string name="playback_error_reason_age">年齢制限あり</string>
+    <string name="playback_error_reason_no_format">再生可能な形式がありません</string>
+    <string name="playback_error_reason_unavailable">動画は利用できません</string>
 </resources>

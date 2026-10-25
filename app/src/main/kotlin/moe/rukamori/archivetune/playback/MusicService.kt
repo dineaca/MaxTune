@@ -366,6 +366,9 @@ class MusicService :
     @Inject
     lateinit var downloadUtil: DownloadUtil
 
+    @Inject
+    lateinit var playbackErrorStore: PlaybackErrorStore
+
     private var playbackPreloadConfiguration: PlaybackPreloadConfiguration? = null
 
     private lateinit var audioManager: AudioManager
@@ -9216,6 +9219,11 @@ class MusicService :
                         (throwable.kind == YoutubeiFailureKind.UNAVAILABLE ||
                             throwable.kind == YoutubeiFailureKind.NO_FORMAT) -> {
                         lastUnavailableMediaId = mediaId
+                        playbackErrorStore.record(
+                            mediaId = mediaId,
+                            message = throwable.message,
+                            noFormat = throwable.kind == YoutubeiFailureKind.NO_FORMAT,
+                        )
                         throw PlaybackException(
                             throwable.message ?: getString(R.string.error_no_stream),
                             throwable,
@@ -9328,6 +9336,7 @@ class MusicService :
 
         val streamUrl = nonNullPlayback.streamUrl
         lastResolvedStreamUrls[mediaId] = streamUrl
+        playbackErrorStore.clear(mediaId)
 
         val resolvedDataSpec =
             dataSpec

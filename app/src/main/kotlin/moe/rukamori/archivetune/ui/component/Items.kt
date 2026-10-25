@@ -103,10 +103,12 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.firstOrNull
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import moe.rukamori.archivetune.LocalDatabase
 import moe.rukamori.archivetune.LocalDownloadUtil
+import moe.rukamori.archivetune.LocalPlaybackErrorStore
 import moe.rukamori.archivetune.LocalPlayerConnection
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.constants.CropThumbnailToSquareKey
@@ -250,6 +252,7 @@ fun ListItem(
     isActive: Boolean = false,
     showActiveContainer: Boolean = true,
     supportingText: String? = null,
+    supportingTextIsError: Boolean = false,
 ) = ListItem(
     title = title,
     modifier = modifier,
@@ -258,6 +261,27 @@ fun ListItem(
     supportingContent =
         if (supportingText.isNullOrBlank()) {
             null
+        } else if (supportingTextIsError) {
+            {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.error),
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.size(14.dp),
+                    )
+                    Text(
+                        text = supportingText,
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodySmall,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
         } else {
             {
                 Text(
@@ -416,6 +440,23 @@ fun storedBitrateText(songId: String): String? {
     return format?.audioDetailsText(details)
 }
 
+/**
+ * Short marker for a song that was last skipped as unplayable, e.g. "Playback error · Private
+ * video", or null. YouTube's full reason and the time are in the song's Details sheet.
+ */
+@Composable
+private fun rememberPlaybackErrorText(songId: String?): String? {
+    val playbackErrorStore = LocalPlaybackErrorStore.current
+    val playbackError by remember(playbackErrorStore, songId) {
+        songId?.let { playbackErrorStore?.observe(it) } ?: flowOf(null)
+    }.collectAsState(initial = null)
+    val error = playbackError ?: return null
+    return joinByBullet(
+        stringResource(R.string.playback_error_short),
+        stringResource(error.reason.labelRes),
+    )
+}
+
 /** The details shown in song lists, or null while "Display audio details in songs lists" is off. */
 @Composable
 private fun rememberListAudioDetails(): List<AudioDetail>? {
@@ -468,6 +509,7 @@ fun SongListItem(
     val swipeEnabled by rememberPreference(SwipeToSongKey, defaultValue = true)
     val resolvedSwipeContentBackgroundColor = swipeContentBackgroundColor ?: MaterialTheme.colorScheme.surface
     val bitrateText = storedBitrateText(song.format)
+    val playbackErrorText = rememberPlaybackErrorText(song.id)
 
     val content: @Composable () -> Unit = {
         ListItem(
@@ -478,7 +520,8 @@ fun SongListItem(
                     makeTimeString(song.song.duration * 1000L),
                     viewCountText,
                 ),
-            supportingText = bitrateText,
+            supportingText = playbackErrorText ?: bitrateText,
+            supportingTextIsError = playbackErrorText != null,
             badges = badges,
             thumbnailContent = {
                 ItemThumbnail(
@@ -1469,6 +1512,7 @@ fun YouTubeListItem(
     val swipeEnabled by rememberPreference(SwipeToSongKey, defaultValue = true)
     val likedSongsTitle = stringResource(R.string.liked_songs)
     val songBitrateText = if (item is SongItem) storedBitrateText(item.id) else null
+    val playbackErrorText = rememberPlaybackErrorText(if (item is SongItem) item.id else null)
 
     val content: @Composable () -> Unit = {
         ListItem(
@@ -1499,7 +1543,8 @@ fun YouTubeListItem(
 
                     is EpisodeItem -> joinByBullet(item.podcast?.name, item.dateText, item.durationText)
                 },
-            supportingText = songBitrateText,
+            supportingText = playbackErrorText ?: songBitrateText,
+            supportingTextIsError = playbackErrorText != null,
             badges = badges,
             thumbnailContent = {
                 ItemThumbnail(

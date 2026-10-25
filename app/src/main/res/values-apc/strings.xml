@@ -162,4 +162,12 @@
     <string name="update_installed_title">تثبّت التحديث</string>
     <string name="update_installed_text">اكبس لتفتح التطبيق مرة تانية</string>
     <string name="update_installed_reopen_toast">تثبّت التحديث. افتح التطبيق مرة تانية لتكمّل.</string>
+    <string name="last_playback_error">آخر خطأ بالتشغيل</string>
+    <string name="playback_error_short">خطأ بالتشغيل</string>
+    <string name="playback_error_reason_private">فيديو خاص</string>
+    <string name="playback_error_reason_removed">الفيديو انحذف</string>
+    <string name="playback_error_reason_region">مش متاح ببلدك</string>
+    <string name="playback_error_reason_age">مقيّد بالعمر</string>
+    <string name="playback_error_reason_no_format">ما في صيغة قابلة للتشغيل</string>
+    <string name="playback_error_reason_unavailable">الفيديو مش متاح</string>
 </resources>

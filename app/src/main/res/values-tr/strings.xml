@@ -739,4 +739,12 @@
     <string name="update_installed_title">Güncelleme yüklendi</string>
     <string name="update_installed_text">Uygulamayı yeniden açmak için dokunun</string>
     <string name="update_installed_reopen_toast">Güncelleme yüklendi. Devam etmek için uygulamayı yeniden açın.</string>
+    <string name="last_playback_error">Son oynatma hatası</string>
+    <string name="playback_error_short">Oynatma hatası</string>
+    <string name="playback_error_reason_private">Gizli video</string>
+    <string name="playback_error_reason_removed">Video kaldırıldı</string>
+    <string name="playback_error_reason_region">Ülkenizde kullanılamıyor</string>
+    <string name="playback_error_reason_age">Yaş sınırlamalı</string>
+    <string name="playback_error_reason_no_format">Oynatılabilir biçim yok</string>
+    <string name="playback_error_reason_unavailable">Video kullanılamıyor</string>
 </resources>

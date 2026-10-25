@@ -1197,4 +1197,12 @@
     <string name="update_installed_title">Pembaruan terpasang</string>
     <string name="update_installed_text">Ketuk untuk membuka aplikasi lagi</string>
     <string name="update_installed_reopen_toast">Pembaruan terpasang. Buka aplikasi lagi untuk melanjutkan.</string>
+    <string name="last_playback_error">Kesalahan pemutaran terakhir</string>
+    <string name="playback_error_short">Kesalahan pemutaran</string>
+    <string name="playback_error_reason_private">Video pribadi</string>
+    <string name="playback_error_reason_removed">Video dihapus</string>
+    <string name="playback_error_reason_region">Tidak tersedia di negara Anda</string>
+    <string name="playback_error_reason_age">Dibatasi usia</string>
+    <string name="playback_error_reason_no_format">Tidak ada format yang dapat diputar</string>
+    <string name="playback_error_reason_unavailable">Video tidak tersedia</string>
 </resources>

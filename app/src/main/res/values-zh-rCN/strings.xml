@@ -1157,4 +1157,12 @@
     <string name="update_installed_title">更新已安装</string>
     <string name="update_installed_text">点按以重新打开应用</string>
     <string name="update_installed_reopen_toast">更新已安装。请重新打开应用以继续。</string>
+    <string name="last_playback_error">最近一次播放错误</string>
+    <string name="playback_error_short">播放错误</string>
+    <string name="playback_error_reason_private">私享视频</string>
+    <string name="playback_error_reason_removed">视频已被移除</string>
+    <string name="playback_error_reason_region">在您所在的国家/地区不可用</string>
+    <string name="playback_error_reason_age">有年龄限制</string>
+    <string name="playback_error_reason_no_format">没有可播放的格式</string>
+    <string name="playback_error_reason_unavailable">视频不可用</string>
 </resources>

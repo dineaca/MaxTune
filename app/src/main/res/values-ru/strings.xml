@@ -849,4 +849,12 @@
     <string name="update_installed_title">Обновление установлено</string>
     <string name="update_installed_text">Нажмите, чтобы снова открыть приложение</string>
     <string name="update_installed_reopen_toast">Обновление установлено. Откройте приложение снова, чтобы продолжить.</string>
+    <string name="last_playback_error">Последняя ошибка воспроизведения</string>
+    <string name="playback_error_short">Ошибка воспроизведения</string>
+    <string name="playback_error_reason_private">Приватное видео</string>
+    <string name="playback_error_reason_removed">Видео удалено</string>
+    <string name="playback_error_reason_region">Недоступно в вашей стране</string>
+    <string name="playback_error_reason_age">Ограничение по возрасту</string>
+    <string name="playback_error_reason_no_format">Нет воспроизводимого формата</string>
+    <string name="playback_error_reason_unavailable">Видео недоступно</string>
 </resources>

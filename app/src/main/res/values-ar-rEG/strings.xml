@@ -1183,4 +1183,12 @@
     <string name="update_installed_title">التحديث اتسطّب</string>
     <string name="update_installed_text">دوس عشان تفتح التطبيق تاني</string>
     <string name="update_installed_reopen_toast">التحديث اتسطّب. افتح التطبيق تاني عشان تكمّل.</string>
+    <string name="last_playback_error">آخر خطأ في التشغيل</string>
+    <string name="playback_error_short">خطأ في التشغيل</string>
+    <string name="playback_error_reason_private">فيديو خاص</string>
+    <string name="playback_error_reason_removed">الفيديو اتشال</string>
+    <string name="playback_error_reason_region">مش متاح في بلدك</string>
+    <string name="playback_error_reason_age">مقيّد بالسن</string>
+    <string name="playback_error_reason_no_format">مفيش صيغة تشتغل</string>
+    <string name="playback_error_reason_unavailable">الفيديو مش متاح</string>
 </resources>

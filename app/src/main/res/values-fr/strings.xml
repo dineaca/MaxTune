@@ -1196,4 +1196,12 @@
     <string name="update_installed_title">Mise à jour installée</string>
     <string name="update_installed_text">Appuyez pour rouvrir l\'application</string>
     <string name="update_installed_reopen_toast">Mise à jour installée. Rouvrez l\'application pour continuer.</string>
+    <string name="last_playback_error">Dernière erreur de lecture</string>
+    <string name="playback_error_short">Erreur de lecture</string>
+    <string name="playback_error_reason_private">Vidéo privée</string>
+    <string name="playback_error_reason_removed">Vidéo supprimée</string>
+    <string name="playback_error_reason_region">Non disponible dans votre pays</string>
+    <string name="playback_error_reason_age">Soumise à une limite d\'âge</string>
+    <string name="playback_error_reason_no_format">Aucun format lisible</string>
+    <string name="playback_error_reason_unavailable">Vidéo indisponible</string>
 </resources>

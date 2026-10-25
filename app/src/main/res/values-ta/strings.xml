@@ -159,4 +159,12 @@
     <string name="update_installed_title">புதுப்பிப்பு நிறுவப்பட்டது</string>
     <string name="update_installed_text">பயன்பாட்டை மீண்டும் திறக்கத் தட்டவும்</string>
     <string name="update_installed_reopen_toast">புதுப்பிப்பு நிறுவப்பட்டது. தொடர பயன்பாட்டை மீண்டும் திறக்கவும்.</string>
+    <string name="last_playback_error">கடைசி இசைத்தல் பிழை</string>
+    <string name="playback_error_short">இசைத்தல் பிழை</string>
+    <string name="playback_error_reason_private">தனிப்பட்ட வீடியோ</string>
+    <string name="playback_error_reason_removed">வீடியோ அகற்றப்பட்டது</string>
+    <string name="playback_error_reason_region">உங்கள் நாட்டில் கிடைக்கவில்லை</string>
+    <string name="playback_error_reason_age">வயது வரம்புக்குட்பட்டது</string>
+    <string name="playback_error_reason_no_format">இசைக்கக்கூடிய வடிவம் இல்லை</string>
+    <string name="playback_error_reason_unavailable">வீடியோ கிடைக்கவில்லை</string>
 </resources>

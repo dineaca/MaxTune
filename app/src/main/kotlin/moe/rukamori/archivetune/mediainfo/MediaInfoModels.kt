@@ -5,6 +5,7 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.Immutable
 import com.google.common.collect.ImmutableList
 import moe.rukamori.archivetune.R
+import moe.rukamori.archivetune.playback.PlaybackErrorRecord
 
 @Immutable
 sealed interface MediaInfoState<out T> {
@@ -31,6 +32,7 @@ data class LocalMediaInfo(
     val artwork: String?,
     val isLocal: Boolean,
     val format: MediaInfoFormat?,
+    val playbackError: PlaybackErrorRecord? = null,
 )
 
 @Immutable

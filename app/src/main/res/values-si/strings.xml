@@ -185,4 +185,12 @@
     <string name="update_installed_title">අප්ඩේට් එක ස්ථාපනය කළා</string>
     <string name="update_installed_text">ඇප් එක ආයෙත් විවෘත කරන්න තට්ටු කරන්න</string>
     <string name="update_installed_reopen_toast">අප්ඩේට් එක ස්ථාපනය කළා. දිගටම යන්න ඇප් එක ආයෙත් විවෘත කරන්න.</string>
+    <string name="last_playback_error">අවසන් ප්ලේබැක් දෝෂය</string>
+    <string name="playback_error_short">ප්ලේබැක් දෝෂය</string>
+    <string name="playback_error_reason_private">පුද්ගලික වීඩියෝව</string>
+    <string name="playback_error_reason_removed">වීඩියෝව ඉවත් කර ඇත</string>
+    <string name="playback_error_reason_region">ඔබේ රටේ ලබා ගත නොහැක</string>
+    <string name="playback_error_reason_age">වයස් සීමා සහිතයි</string>
+    <string name="playback_error_reason_no_format">ප්ලේ කළ හැකි ආකෘතියක් නැත</string>
+    <string name="playback_error_reason_unavailable">වීඩියෝව ලබා ගත නොහැක</string>
 </resources>

@@ -154,4 +154,12 @@
     <string name="update_installed_title">अद्यतनं स्थापितम्</string>
     <string name="update_installed_text">अनुप्रयोगं पुनः उद्घाटयितुं स्पृशतु</string>
     <string name="update_installed_reopen_toast">अद्यतनं स्थापितम्। अनुवर्तितुं अनुप्रयोगं पुनः उद्घाटयतु।</string>
+    <string name="last_playback_error">अन्तिमः वादनदोषः</string>
+    <string name="playback_error_short">वादनदोषः</string>
+    <string name="playback_error_reason_private">निजचलचित्रम्</string>
+    <string name="playback_error_reason_removed">चलचित्रं निष्कासितम्</string>
+    <string name="playback_error_reason_region">भवतः देशे अनुपलब्धम्</string>
+    <string name="playback_error_reason_age">वयःप्रतिबन्धितम्</string>
+    <string name="playback_error_reason_no_format">वादनयोग्यं प्रारूपं नास्ति</string>
+    <string name="playback_error_reason_unavailable">चलचित्रम् अनुपलब्धम्</string>
 </resources>

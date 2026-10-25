@@ -1030,4 +1030,12 @@
     <string name="update_installed_title">업데이트 설치됨</string>
     <string name="update_installed_text">탭하여 앱 다시 열기</string>
     <string name="update_installed_reopen_toast">업데이트가 설치되었습니다. 계속하려면 앱을 다시 여세요.</string>
+    <string name="last_playback_error">마지막 재생 오류</string>
+    <string name="playback_error_short">재생 오류</string>
+    <string name="playback_error_reason_private">비공개 동영상</string>
+    <string name="playback_error_reason_removed">삭제된 동영상</string>
+    <string name="playback_error_reason_region">해당 국가에서 이용할 수 없음</string>
+    <string name="playback_error_reason_age">연령 제한</string>
+    <string name="playback_error_reason_no_format">재생 가능한 형식 없음</string>
+    <string name="playback_error_reason_unavailable">동영상을 사용할 수 없음</string>
 </resources>

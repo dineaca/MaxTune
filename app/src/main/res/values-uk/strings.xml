@@ -795,4 +795,12 @@
     <string name="update_installed_title">Оновлення встановлено</string>
     <string name="update_installed_text">Торкніться, щоб знову відкрити застосунок</string>
     <string name="update_installed_reopen_toast">Оновлення встановлено. Відкрийте застосунок знову, щоб продовжити.</string>
+    <string name="last_playback_error">Остання помилка відтворення</string>
+    <string name="playback_error_short">Помилка відтворення</string>
+    <string name="playback_error_reason_private">Приватне відео</string>
+    <string name="playback_error_reason_removed">Відео видалено</string>
+    <string name="playback_error_reason_region">Недоступно у вашій країні</string>
+    <string name="playback_error_reason_age">Вікове обмеження</string>
+    <string name="playback_error_reason_no_format">Немає формату для відтворення</string>
+    <string name="playback_error_reason_unavailable">Відео недоступне</string>
 </resources>
