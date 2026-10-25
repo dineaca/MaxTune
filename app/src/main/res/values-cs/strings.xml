@@ -248,4 +248,5 @@
     <string name="playback_error_reason_age">Omezeno věkem</string>
     <string name="playback_error_reason_no_format">Žádný přehratelný formát</string>
     <string name="playback_error_reason_unavailable">Video není dostupné</string>
+    <string name="update_failed">Aktualizace se nezdařila</string>
 </resources>

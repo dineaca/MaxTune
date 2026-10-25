@@ -1038,4 +1038,5 @@
     <string name="playback_error_reason_age">연령 제한</string>
     <string name="playback_error_reason_no_format">재생 가능한 형식 없음</string>
     <string name="playback_error_reason_unavailable">동영상을 사용할 수 없음</string>
+    <string name="update_failed">업데이트 실패</string>
 </resources>

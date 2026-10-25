@@ -1191,4 +1191,5 @@
     <string name="playback_error_reason_age">مقيّد بالسن</string>
     <string name="playback_error_reason_no_format">مفيش صيغة تشتغل</string>
     <string name="playback_error_reason_unavailable">الفيديو مش متاح</string>
+    <string name="update_failed">التحديث فشل</string>
 </resources>

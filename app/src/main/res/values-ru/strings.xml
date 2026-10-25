@@ -857,4 +857,5 @@
     <string name="playback_error_reason_age">Ограничение по возрасту</string>
     <string name="playback_error_reason_no_format">Нет воспроизводимого формата</string>
     <string name="playback_error_reason_unavailable">Видео недоступно</string>
+    <string name="update_failed">Не удалось обновить</string>
 </resources>

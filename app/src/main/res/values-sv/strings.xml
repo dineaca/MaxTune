@@ -158,4 +158,5 @@
     <string name="playback_error_reason_age">Åldersbegränsad</string>
     <string name="playback_error_reason_no_format">Inget spelbart format</string>
     <string name="playback_error_reason_unavailable">Videon är inte tillgänglig</string>
+    <string name="update_failed">Uppdateringen misslyckades</string>
 </resources>

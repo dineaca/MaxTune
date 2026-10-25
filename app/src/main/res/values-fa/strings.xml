@@ -231,4 +231,5 @@
     <string name="playback_error_reason_age">دارای محدودیت سنی</string>
     <string name="playback_error_reason_no_format">قالب قابل پخش وجود ندارد</string>
     <string name="playback_error_reason_unavailable">ویدیو در دسترس نیست</string>
+    <string name="update_failed">به‌روزرسانی ناموفق بود</string>
 </resources>

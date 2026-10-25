@@ -188,4 +188,5 @@
     <string name="playback_error_reason_age">Yaş məhdudiyyətli</string>
     <string name="playback_error_reason_no_format">Səsləndirilə bilən format yoxdur</string>
     <string name="playback_error_reason_unavailable">Video əlçatan deyil</string>
+    <string name="update_failed">Yeniləmə alınmadı</string>
 </resources>

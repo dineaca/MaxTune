@@ -155,4 +155,5 @@
     <string name="playback_error_reason_age">အသက်ကန့်သတ်ထားသည်</string>
     <string name="playback_error_reason_no_format">ဖွင့်နိုင်သော ဖော်မတ် မရှိပါ</string>
     <string name="playback_error_reason_unavailable">ဗီဒီယို မရရှိနိုင်ပါ</string>
+    <string name="update_failed">အပ်ဒိတ်လုပ်ခြင်း မအောင်မြင်ပါ</string>
 </resources>

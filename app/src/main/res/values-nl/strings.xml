@@ -402,4 +402,5 @@
     <string name="playback_error_reason_age">Leeftijdsbeperking</string>
     <string name="playback_error_reason_no_format">Geen afspeelbaar formaat</string>
     <string name="playback_error_reason_unavailable">Video niet beschikbaar</string>
+    <string name="update_failed">Bijwerken mislukt</string>
 </resources>

@@ -158,4 +158,5 @@
     <string name="playback_error_reason_age">उमेर-प्रतिबंधित</string>
     <string name="playback_error_reason_no_format">चलाबऽ योग्य फॉर्मेट नहि</string>
     <string name="playback_error_reason_unavailable">वीडियो उपलब्ध नहि</string>
+    <string name="update_failed">अपडेट विफल भेल</string>
 </resources>

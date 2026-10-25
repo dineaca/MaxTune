@@ -747,4 +747,5 @@
     <string name="playback_error_reason_age">Yaş sınırlamalı</string>
     <string name="playback_error_reason_no_format">Oynatılabilir biçim yok</string>
     <string name="playback_error_reason_unavailable">Video kullanılamıyor</string>
+    <string name="update_failed">Güncelleme başarısız</string>
 </resources>

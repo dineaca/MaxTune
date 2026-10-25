@@ -1193,4 +1193,5 @@
     <string name="playback_error_reason_age">Restringido por edad</string>
     <string name="playback_error_reason_no_format">Sin formato reproducible</string>
     <string name="playback_error_reason_unavailable">Vídeo no disponible</string>
+    <string name="update_failed">Error al actualizar</string>
 </resources>

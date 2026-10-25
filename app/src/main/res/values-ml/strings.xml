@@ -162,4 +162,5 @@
     <string name="playback_error_reason_age">പ്രായ നിയന്ത്രിതം</string>
     <string name="playback_error_reason_no_format">പ്ലേ ചെയ്യാവുന്ന ഫോർമാറ്റ് ഇല്ല</string>
     <string name="playback_error_reason_unavailable">വീഡിയോ ലഭ്യമല്ല</string>
+    <string name="update_failed">അപ്ഡേറ്റ് പരാജയപ്പെട്ടു</string>
 </resources>

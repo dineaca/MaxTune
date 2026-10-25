@@ -1165,4 +1165,5 @@
     <string name="playback_error_reason_age">有年龄限制</string>
     <string name="playback_error_reason_no_format">没有可播放的格式</string>
     <string name="playback_error_reason_unavailable">视频不可用</string>
+    <string name="update_failed">更新失败</string>
 </resources>

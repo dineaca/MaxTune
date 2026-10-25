@@ -162,4 +162,5 @@
     <string name="playback_error_reason_age">वयःप्रतिबन्धितम्</string>
     <string name="playback_error_reason_no_format">वादनयोग्यं प्रारूपं नास्ति</string>
     <string name="playback_error_reason_unavailable">चलचित्रम् अनुपलब्धम्</string>
+    <string name="update_failed">अद्यतनं विफलम्</string>
 </resources>

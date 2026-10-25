@@ -1179,4 +1179,5 @@
     <string name="playback_error_reason_age">عمر کی پابندی</string>
     <string name="playback_error_reason_no_format">نشر کے قابل فارمیٹ نہیں</string>
     <string name="playback_error_reason_unavailable">ویڈیو دستیاب نہیں</string>
+    <string name="update_failed">اپ ڈیٹ ناکام ہو گئی</string>
 </resources>

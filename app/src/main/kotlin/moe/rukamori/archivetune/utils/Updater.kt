@@ -74,12 +74,18 @@ object Updater {
                 else -> ""
             }
 
-    private fun stableReleaseArtifactName(): String =
+    private fun releaseArtifactName(architecture: String): String =
         if (BuildConfig.IS_NIGHTLY_BUILD) {
-            "app-$releaseArtifactPrefix${BuildConfig.DEVICE}-${BuildConfig.ARCHITECTURE}-nightly.apk"
+            "app-$releaseArtifactPrefix${BuildConfig.DEVICE}-$architecture-nightly.apk"
         } else {
-            "app-$releaseArtifactPrefix${BuildConfig.DEVICE}-${BuildConfig.ARCHITECTURE}-release.apk"
+            "app-$releaseArtifactPrefix${BuildConfig.DEVICE}-$architecture-release.apk"
         }
+
+    private fun stableReleaseArtifactName(): String = releaseArtifactName(BuildConfig.ARCHITECTURE)
+
+    // Releases publish some distributions (e.g. FOSS) only as a universal APK, which also runs on
+    // this build's architecture; it is used when no architecture-specific asset exists.
+    private fun universalReleaseArtifactName(): String = releaseArtifactName("universal")
 
     private data class SemVer(
         val major: Int,
@@ -233,10 +239,12 @@ object Updater {
             val assets = item.optJSONArray("assets")
             val matchingAsset =
                 assets?.let { releaseAssets ->
-                    (0 until releaseAssets.length())
-                        .asSequence()
-                        .mapNotNull(releaseAssets::optJSONObject)
-                        .firstOrNull { asset -> asset.optString("name") == expectedArtifactName }
+                    val assetObjects =
+                        (0 until releaseAssets.length()).mapNotNull(releaseAssets::optJSONObject)
+                    assetObjects.firstOrNull { asset -> asset.optString("name") == expectedArtifactName }
+                        ?: assetObjects.firstOrNull { asset ->
+                            asset.optString("name") == universalReleaseArtifactName()
+                        }
                 }
             val assetDownloadUrl =
                 matchingAsset

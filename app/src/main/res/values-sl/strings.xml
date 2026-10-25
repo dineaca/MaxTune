@@ -226,4 +226,5 @@
     <string name="playback_error_reason_age">Starostno omejeno</string>
     <string name="playback_error_reason_no_format">Ni oblike za predvajanje</string>
     <string name="playback_error_reason_unavailable">Videoposnetek ni na voljo</string>
+    <string name="update_failed">Posodobitev ni uspela</string>
 </resources>

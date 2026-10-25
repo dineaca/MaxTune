@@ -1204,4 +1204,5 @@
     <string name="playback_error_reason_age">Soumise à une limite d\'âge</string>
     <string name="playback_error_reason_no_format">Aucun format lisible</string>
     <string name="playback_error_reason_unavailable">Vidéo indisponible</string>
+    <string name="update_failed">Échec de la mise à jour</string>
 </resources>

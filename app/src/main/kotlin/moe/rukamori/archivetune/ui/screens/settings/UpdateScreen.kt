@@ -833,7 +833,7 @@ fun UpdateScreen(
             },
             title = {
                 Text(
-                    text = stringResource(R.string.error_loading_changelog),
+                    text = stringResource(R.string.update_failed),
                     style = MaterialTheme.typography.headlineSmall,
                 )
             },

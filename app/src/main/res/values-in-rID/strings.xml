@@ -1205,4 +1205,5 @@
     <string name="playback_error_reason_age">Dibatasi usia</string>
     <string name="playback_error_reason_no_format">Tidak ada format yang dapat diputar</string>
     <string name="playback_error_reason_unavailable">Video tidak tersedia</string>
+    <string name="update_failed">Pembaruan gagal</string>
 </resources>

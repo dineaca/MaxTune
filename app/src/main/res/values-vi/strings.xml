@@ -1133,4 +1133,5 @@
     <string name="playback_error_reason_age">Giới hạn độ tuổi</string>
     <string name="playback_error_reason_no_format">Không có định dạng phát được</string>
     <string name="playback_error_reason_unavailable">Video không khả dụng</string>
+    <string name="update_failed">Cập nhật thất bại</string>
 </resources>

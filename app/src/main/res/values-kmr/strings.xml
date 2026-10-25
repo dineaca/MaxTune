@@ -163,4 +163,5 @@
     <string name="playback_error_reason_age">Bi sînorê temenê</string>
     <string name="playback_error_reason_no_format">Formata lêdanê tune</string>
     <string name="playback_error_reason_unavailable">Vîdyo ne berdest e</string>
+    <string name="update_failed">Nûkirin bi ser neket</string>
 </resources>

@@ -202,4 +202,5 @@
     <string name="playback_error_reason_age">Yosh cheklovi bor</string>
     <string name="playback_error_reason_no_format">Ijro etiladigan format yo‘q</string>
     <string name="playback_error_reason_unavailable">Video mavjud emas</string>
+    <string name="update_failed">Yangilab bo‘lmadi</string>
 </resources>

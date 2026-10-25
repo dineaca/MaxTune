@@ -158,4 +158,5 @@
     <string name="playback_error_reason_age">May limitasyon sa edad</string>
     <string name="playback_error_reason_no_format">Walang mape-play na format</string>
     <string name="playback_error_reason_unavailable">Hindi available ang video</string>
+    <string name="update_failed">Nabigo ang pag-update</string>
 </resources>

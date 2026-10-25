@@ -158,4 +158,5 @@
     <string name="playback_error_reason_age">یاش محدودیتلی</string>
     <string name="playback_error_reason_no_format">پخش اولونان فورمات یوخدور</string>
     <string name="playback_error_reason_unavailable">ویدئو مؤوجود دئییل</string>
+    <string name="update_failed">یئنیلمه آلینمادی</string>
 </resources>
