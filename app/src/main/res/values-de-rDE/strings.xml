@@ -1135,4 +1135,12 @@
     <string name="playback_error_reason_no_format">Kein abspielbares Format</string>
     <string name="playback_error_reason_unavailable">Video nicht verfügbar</string>
     <string name="update_failed">Aktualisierung fehlgeschlagen</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="one">%d Song kann auf YouTube nicht abgespielt werden</item>
+        <item quantity="other">%d Songs können auf YouTube nicht abgespielt werden</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="one">%d nicht abspielbaren Song aus dieser Playlist entfernen?</item>
+        <item quantity="other">%d nicht abspielbare Songs aus dieser Playlist entfernen?</item>
+    </plurals>
 </resources>

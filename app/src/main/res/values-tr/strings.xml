@@ -748,4 +748,12 @@
     <string name="playback_error_reason_no_format">Oynatılabilir biçim yok</string>
     <string name="playback_error_reason_unavailable">Video kullanılamıyor</string>
     <string name="update_failed">Güncelleme başarısız</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="one">%d şarkı YouTube\'da çalınamıyor</item>
+        <item quantity="other">%d şarkı YouTube\'da çalınamıyor</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="one">Çalınamayan %d şarkı bu oynatma listesinden kaldırılsın mı?</item>
+        <item quantity="other">Çalınamayan %d şarkı bu oynatma listesinden kaldırılsın mı?</item>
+    </plurals>
 </resources>

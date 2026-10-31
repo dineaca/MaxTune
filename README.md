@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src="fastlane/metadata/android/en-US/images/icon.png" width="160" height="160" alt="MaxTune Logo">
+  <img src="assets/app-icon-rounded.png" width="160" height="160" alt="MaxTune Logo">
 
   <h1>MaxTune</h1>
 
@@ -14,6 +14,7 @@
   <p>
     <a href="#whats-new"><b>What's new</b></a> •
     <a href="#features"><b>Features</b></a> •
+    <a href="#screenshots"><b>Screenshots</b></a> •
     <a href="PRIVACY.md"><b>Privacy</b></a> •
     <a href="#download"><b>Download</b></a> •
     <a href="https://github.com/dineaca/MaxTune/issues/new/choose"><b>Support</b></a>
@@ -84,7 +85,7 @@
 <details>
 <summary><b>⬇️ In-app updates</b></summary>
 
-- Updates come from stable releases of [dineaca/MaxTune](https://github.com/dineaca/MaxTune/releases), and are downloaded and installed inside the app.
+- Updates come from stable releases of [dineaca/MaxTune](https://github.com/dineaca/MaxTune/releases), and are downloaded and installed inside the app, which reopens by itself afterwards.
 - Automatic checks daily, every 3 days, weekly, every 2 weeks or monthly, with an optional *Wi-Fi only* mode.
 - *Skip this version* with *Undo*, release date and download size, a "New version" chip and a dismissible update banner.
 
@@ -124,6 +125,7 @@ AI is used for lyrics translation and Top mixes.
 
 - A second like tier for the songs you really love, synced both ways with a YouTube playlist and available in Library, shortcuts and Android Auto.
 - Likes, unlikes and play history made while offline are queued and synced once you are back online.
+- Library sync no longer deletes or shortens your local songs and playlists when YouTube returns an incomplete list, and Spotify playlists can be synced automatically when the app starts.
 
 </details>
 
@@ -132,19 +134,33 @@ AI is used for lyrics translation and Top mixes.
 
 - Every Home shelf has its own page with *Download all* and *Play*, and "Similar to …" shelves can be saved as a playlist.
 - Quick chips on Home for liked, downloaded, cached and local songs.
-- Playlists play in full, and more songs keep loading as you listen.
+- Liked songs, "Mixed for you" mixes and other personal playlists now play in full instead of stopping after the first song.
 - Repeat cycles off → repeat once → repeat forever.
-- A next-song cache (link only or whole song), Premium-quality re-downloads, and unavailable songs skipped right away.
+- A next-song cache (link only or whole song) makes song changes instant and keeps playing when the connection drops.
+- With YouTube Premium and maximum quality, songs cached at standard quality are upgraded to Premium quality.
+- Unplayable songs are skipped right away and marked "Playback error" with the reason in song lists, playlists and the song's details screen. A playlist with such songs lists them so you can remove all of them or only the ones you choose.
+- Albums get a Radio button and artists a *Download all songs* action; Home and Library songs show as compact lists with a three-dot menu.
+- *Top mixes for you* live on Home and in Android Auto and can hold up to 100 songs on larger models.
 
 </details>
 
 <details>
 <summary><b>💾 Downloads, backups and settings</b></summary>
 
-- Multi-select delete and chained sorting by name, artist, date added, play count, play time, size, duration or bitrate.
-- Scheduled backups run as a foreground service with catch-up runs, and restores re-queue your downloaded songs. You can also restore during onboarding.
+- Multi-select delete and chained sorting by name, artist, date added, play count, play time, size, duration or bitrate. The sort chain on the Downloaded songs page is cleared when you close the page.
+- A screen for cached songs with the same chained sorting.
+- Scheduled backups run as a foreground service with catch-up runs, show when the last backup succeeded or why it failed, and restores re-queue your downloaded songs. Backups also include your Home layout and playlists. You can also restore during onboarding.
 - Settings are reorganised into Look &amp; feel, Listening, Content &amp; services, Data &amp; privacy and System. Settings search jumps to the setting and highlights it.
-- An error log archive that you can export to a folder you choose.
+
+</details>
+
+<details>
+<summary><b>🩺 Error reports and 🔒 privacy</b></summary>
+
+- An error log records crashes and playback, network and Android Auto problems, and exports them as files to a folder you choose.
+- A song's details screen shows its last playback error, including when it happened and YouTube's explanation.
+- The microphone is asked for only the first time you use music recognition.
+- Android's automatic cloud backup is turned off, so a reinstall no longer restores a broken app state.
 
 </details>
 
@@ -162,40 +178,99 @@ AI is used for lyrics translation and Top mixes.
       <ul>
         <li>Ad-free playback with background listening</li>
         <li>Multiple accounts with quick switching</li>
-        <li>Local file playback</li>
+        <li>Local file playback with folder filters</li>
+        <li>Autoplay of similar songs and song radio</li>
+        <li>Sleep timer, also at the end of the current song</li>
+        <li>Podcast pages with episodes, a podcast search filter and saving shows</li>
         <li>Next-song cache <img src="assets/new-badge.svg" height="18" alt="New"></li>
-        <li>Three-state repeat <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Unplayable songs skipped right away and marked with the reason <img src="assets/new-badge.svg" height="18" alt="New"></li>
       </ul>
     </td>
     <td width="50%" valign="top">
       <h3>Audio</h3>
       <ul>
-        <li>EBU R128 loudness normalisation</li>
+        <li>Even volume across songs and skip silence</li>
         <li>Tempo, pitch and playback speed controls</li>
         <li>Crossfade between tracks</li>
+        <li>Built-in equalizer with presets, bass boost and virtualizer</li>
         <li>System equalizer and spatial audio</li>
-        <li>High quality by default, Premium re-downloads <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Low data mode on mobile networks</li>
+        <li>SponsorBlock segment skipping with a custom server</li>
+        <li>Cached songs upgraded to Premium quality with a Premium account <img src="assets/new-badge.svg" height="18" alt="New"></li>
       </ul>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3>Lyrics &amp; discovery</h3>
+      <h3>Lyrics</h3>
       <ul>
-        <li>Live synced lyrics, translation and romanisation</li>
-        <li>Music recognition and listening statistics</li>
-        <li>AI Top mixes made from your listening history</li>
-        <li>Podcast search and saving shows to your library</li>
-        <li>Ten more AI providers <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Live synced and word-by-word lyrics from more than ten sources</li>
+        <li>Lyrics translation, AI translation and romanisation</li>
+        <li>Lyrics animations, text size and sync offset</li>
+        <li>Lyrics search, editing and sharing as an image</li>
+        <li>Lyrics of upcoming songs loaded in advance</li>
       </ul>
     </td>
     <td width="50%" valign="top">
+      <h3>Discovery</h3>
+      <ul>
+        <li>Explore, Charts, New releases and Moods &amp; genres</li>
+        <li>Music recognition with a Quick Settings tile and history</li>
+        <li>Listening statistics and a Year in Music recap</li>
+        <li>Playlist suggestions and artist radio</li>
+        <li>AI Top mixes made from your listening history</li>
+        <li>Top mixes on Home and in Android Auto <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Ten more AI providers <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Radio button on album pages <img src="assets/new-badge.svg" height="18" alt="New"></li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>Library &amp; playlists</h3>
+      <ul>
+        <li>Playlist tags, hidden playlists and custom playlist covers</li>
+        <li>Playlist import from M3U or CSV, export as CSV</li>
+        <li>Local and YouTube Music listening history</li>
+        <li>Pinned songs in Speed dial</li>
+        <li>Remove a playlist's unplayable songs, all at once or one by one <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Save a "Similar to …" shelf as a playlist <img src="assets/new-badge.svg" height="18" alt="New"></li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3>Downloads &amp; storage</h3>
+      <ul>
+        <li>Offline downloads, auto-download of liked songs and an external downloader</li>
+        <li>Storage on internal storage or an SD card, with cache size limits</li>
+        <li>Download manager with multi-select delete and chained sorting <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Cached songs screen <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Download all on Home shelves and artist pages <img src="assets/new-badge.svg" height="18" alt="New"></li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
       <h3>Sync &amp; social</h3>
       <ul>
-        <li>YouTube Music account integration and Spotify playlist import</li>
-        <li>Last.fm scrobbling and ListenBrainz sync</li>
+        <li>YouTube Music account integration</li>
+        <li>Spotify playlists in your library</li>
+        <li>Last.fm and Libre.fm scrobbling, ListenBrainz</li>
         <li>Discord Rich Presence</li>
+        <li>Music Together: listen in sync with friends over your network or a link</li>
+        <li>Chromecast and cast-device playback (Google Play Services build)</li>
         <li>Offline like and history sync, "Liked more songs" <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Automatic Spotify playlist sync on app start <img src="assets/new-badge.svg" height="18" alt="New"></li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3>Privacy &amp; content</h3>
+      <ul>
+        <li>Pause listening and search history</li>
+        <li>Hide explicit songs, music videos and AI-generated content</li>
+        <li>Block artists</li>
+        <li>Block screenshots and the Recents preview</li>
+        <li>Proxy and DNS over HTTPS</li>
+        <li>Microphone requested only when needed <img src="assets/new-badge.svg" height="18" alt="New"></li>
       </ul>
     </td>
   </tr>
@@ -204,17 +279,44 @@ AI is used for lyrics translation and Top mixes.
       <h3>Interface</h3>
       <ul>
         <li>Material 3 with album-art dynamic colours</li>
-        <li>Up to 9 player styles and 8 player backgrounds</li>
+        <li>Up to 10 player styles and 8 player backgrounds</li>
         <li>Responsive layouts for phones, tablets and TV</li>
+        <li>Looping Canvas artwork from several sources</li>
+        <li>Always-on-display player and screen saver</li>
         <li>Settings search that highlights the result <img src="assets/new-badge.svg" height="18" alt="New"></li>
       </ul>
     </td>
     <td width="50%" valign="top">
+      <h3>Themes &amp; gestures</h3>
+      <ul>
+        <li>Dozens of colour palettes, a theme creator and theme import/export</li>
+        <li>Dark mode, pure black and custom fonts</li>
+        <li>Custom player and lyrics background image</li>
+        <li>Swipe the artwork or mini player to change song</li>
+        <li>Swipe a song to queue it or play it next</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
       <h3>Car &amp; system</h3>
       <ul>
+        <li>Home screen widgets in several styles</li>
+        <li>Quick Settings tiles</li>
         <li>Customisable Android Auto browse tree <img src="assets/new-badge.svg" height="18" alt="New"></li>
-        <li>Scheduled, self-healing backups <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>In-app updates from GitHub releases <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Error log with export to a folder <img src="assets/new-badge.svg" height="18" alt="New"></li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3>Backup</h3>
+      <ul>
+        <li>Backup and restore with selectable categories</li>
+        <li>Google Drive backup (Google Play Services build)</li>
+        <li>Reset listening stats</li>
+        <li>Scheduled, self-healing backups <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Backups include Home layout, playlists and downloads <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Restore during onboarding <img src="assets/new-badge.svg" height="18" alt="New"></li>
       </ul>
     </td>
   </tr>
@@ -238,6 +340,28 @@ AI is used for lyrics translation and Top mixes.
         <li>Shared links play now and keep your queue <img src="assets/new-badge.svg" height="18" alt="New"></li>
       </ul>
     </td>
+  </tr>
+</table>
+
+---
+
+<a name="screenshots"></a>
+## 📸 Screenshots
+
+<table>
+  <tr>
+    <td width="20%" align="center" valign="top"><img src="assets/screenshots/01-home.png" width="160" alt="Home with Quick picks and mood chips"><br><sub><b>Home</b><br>Quick picks, moods and shelves</sub></td>
+    <td width="20%" align="center" valign="top"><img src="assets/screenshots/02-player.png" width="160" alt="Now Playing screen"><br><sub><b>Player</b><br>Artwork, like, share, queue and sleep timer</sub></td>
+    <td width="20%" align="center" valign="top"><img src="assets/screenshots/03-lyrics.png" width="160" alt="Synced lyrics"><br><sub><b>Lyrics</b><br>Synced lyrics over the artwork colours</sub></td>
+    <td width="20%" align="center" valign="top"><img src="assets/screenshots/04-explore.png" width="160" alt="Search with Explore and Moods &amp; genres"><br><sub><b>Search &amp; Explore</b><br>Moods &amp; genres and suggestions</sub></td>
+    <td width="20%" align="center" valign="top"><img src="assets/screenshots/06-library.png" width="160" alt="Library overview"><br><sub><b>Library</b><br>Liked, downloaded, cached and local songs</sub></td>
+  </tr>
+  <tr>
+    <td width="20%" align="center" valign="top"><img src="assets/screenshots/07-android-auto-layout.png" width="160" alt="Android Auto Home folder customisation"><br><sub><b>Android Auto layout</b><br>Show, hide and reorder car folders and shelves</sub></td>
+    <td width="20%" align="center" valign="top"><img src="assets/screenshots/08-notification-buttons.png" width="160" alt="Notification buttons"><br><sub><b>Notification buttons</b><br>Pick and reorder Like, Repeat, Shuffle, Radio</sub></td>
+    <td width="20%" align="center" valign="top"><img src="assets/screenshots/09-home-and-library.png" width="160" alt="Home &amp; Library settings"><br><sub><b>Home &amp; Library</b><br>Home shelves, top bar and floating button</sub></td>
+    <td width="20%" align="center" valign="top"><img src="assets/screenshots/10-audio-focus.png" width="160" alt="Calls &amp; other apps playing sound"><br><sub><b>Calls &amp; other apps</b><br>Five audio focus levels, each explained</sub></td>
+    <td width="20%" align="center" valign="top"><img src="assets/screenshots/14-error-logs-audio-details.png" width="160" alt="Developer options with error logs and audio details"><br><sub><b>Error logs &amp; audio details</b><br>Exportable error logs, codec and bitrate display</sub></td>
   </tr>
 </table>
 

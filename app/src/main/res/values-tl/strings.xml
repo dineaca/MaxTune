@@ -159,4 +159,12 @@
     <string name="playback_error_reason_no_format">Walang mape-play na format</string>
     <string name="playback_error_reason_unavailable">Hindi available ang video</string>
     <string name="update_failed">Nabigo ang pag-update</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="one">%d kanta ang hindi mapatugtog sa YouTube</item>
+        <item quantity="other">%d kanta ang hindi mapatugtog sa YouTube</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="one">Alisin ang %d kantang hindi mapatugtog mula sa playlist na ito?</item>
+        <item quantity="other">Alisin ang %d kantang hindi mapatugtog mula sa playlist na ito?</item>
+    </plurals>
 </resources>

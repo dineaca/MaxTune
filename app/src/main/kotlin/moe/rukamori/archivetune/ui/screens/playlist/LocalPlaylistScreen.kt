@@ -16,6 +16,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -29,10 +30,16 @@ import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.selection.triStateToggleable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -48,6 +55,7 @@ import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
+import androidx.compose.material3.TriStateCheckbox
 import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -72,8 +80,11 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastAny
 import androidx.compose.ui.util.fastSumBy
@@ -84,10 +95,12 @@ import androidx.media3.exoplayer.offline.Download
 import androidx.navigation.NavController
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import moe.rukamori.archivetune.LocalDatabase
 import moe.rukamori.archivetune.LocalDownloadUtil
+import moe.rukamori.archivetune.LocalPlaybackErrorStore
 import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
 import moe.rukamori.archivetune.LocalPlayerConnection
 import moe.rukamori.archivetune.R
@@ -96,12 +109,14 @@ import moe.rukamori.archivetune.constants.PlaylistEditLockKey
 import moe.rukamori.archivetune.constants.PlaylistSongSortType
 import moe.rukamori.archivetune.constants.SwipeToSongKey
 import moe.rukamori.archivetune.db.entities.PlaylistSong
+import moe.rukamori.archivetune.db.entities.PlaylistSongMap
 import moe.rukamori.archivetune.extensions.move
 import moe.rukamori.archivetune.extensions.toMediaItem
 import moe.rukamori.archivetune.extensions.togglePlayPause
 import moe.rukamori.archivetune.innertube.YouTube
 import moe.rukamori.archivetune.innertube.models.WatchEndpoint
 import moe.rukamori.archivetune.models.toMediaMetadata
+import moe.rukamori.archivetune.playback.PlaybackErrorRecord
 import moe.rukamori.archivetune.playback.queues.ListQueue
 import moe.rukamori.archivetune.playback.queues.LocalMixQueue
 import moe.rukamori.archivetune.playback.queues.YouTubeQueue
@@ -124,6 +139,7 @@ import moe.rukamori.archivetune.ui.menu.SelectionSongMenu
 import moe.rukamori.archivetune.ui.menu.SongMenu
 import moe.rukamori.archivetune.ui.menu.SongSourceReplacementDialog
 import moe.rukamori.archivetune.ui.menu.removeSongFromRemotePlaylist
+import moe.rukamori.archivetune.ui.menu.removeSongsFromPlaylists
 import moe.rukamori.archivetune.ui.screens.playlist.PlaylistSuggestionsSection
 import moe.rukamori.archivetune.ui.utils.HeaderDownloadItem
 import moe.rukamori.archivetune.ui.utils.HeaderDownloadProgressIndicator
@@ -428,6 +444,43 @@ fun LocalPlaylistScreen(
                     shapes = ButtonDefaults.shapes(),
                 ) {
                     Text(text = stringResource(android.R.string.ok))
+                }
+            },
+        )
+    }
+
+    // Songs YouTube refused for good (private, deleted, or unavailable to every client) the last
+    // time they were played; offered for removal so the playlist stops tripping over them.
+    val playbackErrorStore = LocalPlaybackErrorStore.current
+    val playbackErrors by remember(playbackErrorStore) {
+        playbackErrorStore?.observeAll() ?: flowOf(emptyMap())
+    }.collectAsStateWithLifecycle(initialValue = emptyMap())
+    val unplayableSongs =
+        remember(songs, playbackErrors) {
+            songs.filter { playbackErrors[it.song.id]?.reason?.isPermanent == true }
+        }
+    var showRemoveUnplayableDialog by remember { mutableStateOf(false) }
+    // Nothing left to pick from, e.g. the songs were removed elsewhere or played again successfully.
+    LaunchedEffect(showRemoveUnplayableDialog, unplayableSongs.isEmpty()) {
+        if (showRemoveUnplayableDialog && unplayableSongs.isEmpty()) showRemoveUnplayableDialog = false
+    }
+    if (showRemoveUnplayableDialog && unplayableSongs.isNotEmpty()) {
+        RemoveUnplayableSongsDialog(
+            songs = unplayableSongs,
+            errors = playbackErrors,
+            onDismiss = { showRemoveUnplayableDialog = false },
+            onConfirm = { entries ->
+                showRemoveUnplayableDialog = false
+                coroutineScope.launch(Dispatchers.IO) {
+                    val failed = removeSongsFromPlaylists(database, entries)
+                    if (failed.isNotEmpty()) {
+                        withContext(Dispatchers.Main) {
+                            snackbarHostState.showSnackbar(
+                                message = context.getString(R.string.error_unknown),
+                                withDismissAction = true,
+                            )
+                        }
+                    }
                 }
             },
         )
@@ -811,36 +864,50 @@ fun LocalPlaylistScreen(
                     if (!isSearching) {
                         // Sort Header
                         item(key = "sort_header") {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier.padding(start = 16.dp),
-                            ) {
-                                SortHeader(
-                                    sortType = sortType,
-                                    sortDescending = sortDescending,
-                                    onSortTypeChange = onSortTypeChange,
-                                    onSortDescendingChange = onSortDescendingChange,
-                                    sortTypeText = { sortType ->
-                                        when (sortType) {
-                                            PlaylistSongSortType.CUSTOM -> R.string.sort_by_custom
-                                            PlaylistSongSortType.CREATE_DATE -> R.string.sort_by_create_date
-                                            PlaylistSongSortType.NAME -> R.string.sort_by_name
-                                            PlaylistSongSortType.ARTIST -> R.string.sort_by_artist
-                                            PlaylistSongSortType.PLAY_TIME -> R.string.sort_by_play_time
+                            // The card shares the sort header's item so the reorder index offset
+                            // (headerItems) stays the same whether or not it is shown.
+                            Column {
+                                if (editable && !selection && unplayableSongs.isNotEmpty()) {
+                                    UnplayableSongsCard(
+                                        count = unplayableSongs.size,
+                                        onRemove = { showRemoveUnplayableDialog = true },
+                                        modifier =
+                                            Modifier
+                                                .fillMaxWidth()
+                                                .padding(horizontal = 16.dp, vertical = 8.dp),
+                                    )
+                                }
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    modifier = Modifier.padding(start = 16.dp),
+                                ) {
+                                    SortHeader(
+                                        sortType = sortType,
+                                        sortDescending = sortDescending,
+                                        onSortTypeChange = onSortTypeChange,
+                                        onSortDescendingChange = onSortDescendingChange,
+                                        sortTypeText = { sortType ->
+                                            when (sortType) {
+                                                PlaylistSongSortType.CUSTOM -> R.string.sort_by_custom
+                                                PlaylistSongSortType.CREATE_DATE -> R.string.sort_by_create_date
+                                                PlaylistSongSortType.NAME -> R.string.sort_by_name
+                                                PlaylistSongSortType.ARTIST -> R.string.sort_by_artist
+                                                PlaylistSongSortType.PLAY_TIME -> R.string.sort_by_play_time
+                                            }
+                                        },
+                                        modifier = Modifier.weight(1f),
+                                    )
+                                    if (editable && sortType == PlaylistSongSortType.CUSTOM) {
+                                        IconButton(
+                                            onClick = { locked = !locked },
+                                            onLongClick = {},
+                                            modifier = Modifier.padding(horizontal = 6.dp),
+                                        ) {
+                                            Icon(
+                                                painter = painterResource(if (locked) R.drawable.lock else R.drawable.lock_open),
+                                                contentDescription = null,
+                                            )
                                         }
-                                    },
-                                    modifier = Modifier.weight(1f),
-                                )
-                                if (editable && sortType == PlaylistSongSortType.CUSTOM) {
-                                    IconButton(
-                                        onClick = { locked = !locked },
-                                        onLongClick = {},
-                                        modifier = Modifier.padding(horizontal = 6.dp),
-                                    ) {
-                                        Icon(
-                                            painter = painterResource(if (locked) R.drawable.lock else R.drawable.lock_open),
-                                            contentDescription = null,
-                                        )
                                     }
                                 }
                             }
@@ -1315,6 +1382,195 @@ fun LocalPlaylistScreen(
                     .align(Alignment.BottomCenter),
         )
     }
+}
+
+/** Notice above a playlist's songs that some can no longer be played, with a way to remove them. */
+@Composable
+private fun UnplayableSongsCard(
+    count: Int,
+    onRemove: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Card(
+        modifier = modifier,
+        shape = MaterialTheme.shapes.large,
+        colors =
+            CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.errorContainer,
+                contentColor = MaterialTheme.colorScheme.onErrorContainer,
+            ),
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.padding(start = 16.dp, end = 8.dp, top = 4.dp, bottom = 4.dp),
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.error),
+                contentDescription = null,
+                modifier = Modifier.size(20.dp),
+            )
+            Text(
+                text = pluralStringResource(R.plurals.playlist_unplayable_songs, count, count),
+                style = MaterialTheme.typography.bodyMedium,
+                modifier =
+                    Modifier
+                        .weight(1f)
+                        .padding(horizontal = 12.dp),
+            )
+            TextButton(
+                onClick = onRemove,
+                shapes = ButtonDefaults.shapes(),
+            ) {
+                Text(text = stringResource(R.string.remove_from_playlist))
+            }
+        }
+    }
+}
+
+/**
+ * Lists a playlist's unplayable [songs] with a checkbox each, so the listener can remove all of them
+ * or only some. Every song starts checked; [onConfirm] receives the checked playlist entries.
+ */
+@Composable
+private fun RemoveUnplayableSongsDialog(
+    songs: List<PlaylistSong>,
+    errors: Map<String, PlaybackErrorRecord>,
+    onDismiss: () -> Unit,
+    onConfirm: (List<PlaylistSongMap>) -> Unit,
+) {
+    // The unchecked entries are kept rather than the checked ones, so a song flagged while the dialog
+    // is open starts checked like the others.
+    var uncheckedIdArray by rememberSaveable { mutableStateOf(IntArray(0)) }
+    val uncheckedIds = remember(uncheckedIdArray) { uncheckedIdArray.toSet() }
+    val checked = remember(songs, uncheckedIds) { songs.filter { it.map.id !in uncheckedIds } }
+    val allState =
+        when (checked.size) {
+            songs.size -> ToggleableState.On
+            0 -> ToggleableState.Off
+            else -> ToggleableState.Indeterminate
+        }
+
+    DefaultDialog(
+        onDismiss = onDismiss,
+        horizontalAlignment = Alignment.Start,
+        constrainContentHeight = true,
+        content = {
+            Text(
+                text =
+                    if (checked.isEmpty()) {
+                        pluralStringResource(R.plurals.playlist_unplayable_songs, songs.size, songs.size)
+                    } else {
+                        pluralStringResource(R.plurals.remove_unplayable_songs_confirm, checked.size, checked.size)
+                    },
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier.padding(horizontal = 4.dp),
+            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(top = 12.dp)
+                        .triStateToggleable(
+                            state = allState,
+                            role = Role.Checkbox,
+                            onClick = {
+                                uncheckedIdArray =
+                                    if (allState == ToggleableState.On) {
+                                        songs.map { it.map.id }.toIntArray()
+                                    } else {
+                                        IntArray(0)
+                                    }
+                            },
+                        ),
+            ) {
+                TriStateCheckbox(state = allState, onClick = null)
+                Text(
+                    text = stringResource(R.string.select_all),
+                    style = MaterialTheme.typography.titleSmall,
+                    modifier = Modifier.padding(start = 12.dp),
+                )
+            }
+            LazyColumn(
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .weight(1f, fill = false),
+            ) {
+                items(songs, key = { it.map.id }) { item ->
+                    val isChecked = item.map.id !in uncheckedIds
+                    val reasonRes = errors[item.song.id]?.reason?.labelRes
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .toggleable(
+                                    value = isChecked,
+                                    role = Role.Checkbox,
+                                    onValueChange = { nowChecked ->
+                                        uncheckedIdArray =
+                                            if (nowChecked) {
+                                                uncheckedIdArray.filter { it != item.map.id }.toIntArray()
+                                            } else {
+                                                uncheckedIdArray + item.map.id
+                                            }
+                                    },
+                                ).padding(vertical = 6.dp),
+                    ) {
+                        Checkbox(checked = isChecked, onCheckedChange = null)
+                        Column(
+                            modifier =
+                                Modifier
+                                    .weight(1f)
+                                    .padding(start = 12.dp),
+                        ) {
+                            Text(
+                                text = item.song.title,
+                                style = MaterialTheme.typography.bodyLarge,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            val artists = item.song.artists.joinToString { it.name }
+                            if (artists.isNotEmpty()) {
+                                Text(
+                                    text = artists,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                            if (reasonRes != null) {
+                                Text(
+                                    text = stringResource(reasonRes),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.error,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        buttons = {
+            TextButton(
+                onClick = onDismiss,
+                shapes = ButtonDefaults.shapes(),
+            ) {
+                Text(text = stringResource(android.R.string.cancel))
+            }
+            TextButton(
+                onClick = { onConfirm(checked.map { it.map }) },
+                enabled = checked.isNotEmpty(),
+                shapes = ButtonDefaults.shapes(),
+            ) {
+                Text(text = stringResource(android.R.string.ok))
+            }
+        },
+    )
 }
 
 private const val MediaDetailMetadataSeparator = "  •  "

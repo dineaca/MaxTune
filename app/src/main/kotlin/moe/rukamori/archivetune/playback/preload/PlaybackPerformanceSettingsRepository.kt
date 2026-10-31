@@ -38,7 +38,7 @@ class PlaybackPerformanceSettingsRepository
 
         val audioQuality: Flow<AudioQuality> =
             context.dataStore.data
-                .map { preferences -> preferences[AudioQualityKey].toEnum(AudioQuality.HIGH) }
+                .map { preferences -> preferences[AudioQualityKey].toEnum(AudioQuality.AUTO) }
                 .distinctUntilChanged()
 
         val playbackAuthState: Flow<PlaybackAuthState> =

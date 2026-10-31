@@ -1236,4 +1236,20 @@
     <string name="playback_error_reason_no_format">لا توجد صيغة قابلة للتشغيل</string>
     <string name="playback_error_reason_unavailable">الفيديو غير متاح</string>
     <string name="update_failed">فشل التحديث</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="zero">%d أغنية لا يمكن تشغيلها على YouTube</item>
+        <item quantity="one">%d أغنية لا يمكن تشغيلها على YouTube</item>
+        <item quantity="two">%d أغنيتان لا يمكن تشغيلهما على YouTube</item>
+        <item quantity="few">%d أغانٍ لا يمكن تشغيلها على YouTube</item>
+        <item quantity="many">%d أغنية لا يمكن تشغيلها على YouTube</item>
+        <item quantity="other">%d أغنية لا يمكن تشغيلها على YouTube</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="zero">حذف %d أغنية لا يمكن تشغيلها من قائمة التشغيل هذه؟</item>
+        <item quantity="one">حذف %d أغنية لا يمكن تشغيلها من قائمة التشغيل هذه؟</item>
+        <item quantity="two">حذف %d أغنيتين لا يمكن تشغيلهما من قائمة التشغيل هذه؟</item>
+        <item quantity="few">حذف %d أغانٍ لا يمكن تشغيلها من قائمة التشغيل هذه؟</item>
+        <item quantity="many">حذف %d أغنية لا يمكن تشغيلها من قائمة التشغيل هذه؟</item>
+        <item quantity="other">حذف %d أغنية لا يمكن تشغيلها من قائمة التشغيل هذه؟</item>
+    </plurals>
 </resources>

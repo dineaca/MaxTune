@@ -34,6 +34,15 @@ enum class PlaybackErrorReason(
     AGE_RESTRICTED(R.string.playback_error_reason_age),
     NO_FORMAT(R.string.playback_error_reason_no_format),
     UNAVAILABLE(R.string.playback_error_reason_unavailable),
+    ;
+
+    /**
+     * True when YouTube refused the video itself (private, deleted, or unavailable to every
+     * client), as opposed to a refusal that depends on the listener's login, location, or a
+     * transient lack of formats.
+     */
+    val isPermanent: Boolean
+        get() = this == PRIVATE || this == REMOVED || this == UNAVAILABLE
 }
 
 /** The last stream failure of a song that was skipped as unplayable (unavailable or no format). */
@@ -42,7 +51,28 @@ data class PlaybackErrorRecord(
     val reason: PlaybackErrorReason,
     val message: String?,
     val occurredAtMs: Long,
-)
+) {
+    /**
+     * Whether playback may skip this song without asking YouTube again. Only permanent refusals
+     * qualify, and only for a while: a private video can be made public again, and the generic
+     * "unavailable" answer is less certain, so it is trusted for a shorter time.
+     */
+    fun skipsStreamRecheck(nowMs: Long = System.currentTimeMillis()): Boolean {
+        val trustedForMs =
+            when (reason) {
+                PlaybackErrorReason.PRIVATE, PlaybackErrorReason.REMOVED -> PERMANENT_REFUSAL_TRUST_MS
+                PlaybackErrorReason.UNAVAILABLE -> GENERIC_REFUSAL_TRUST_MS
+                else -> return false
+            }
+        val ageMs = nowMs - occurredAtMs
+        return ageMs in 0L until trustedForMs
+    }
+
+    private companion object {
+        const val PERMANENT_REFUSAL_TRUST_MS = 7L * 24 * 60 * 60 * 1000
+        const val GENERIC_REFUSAL_TRUST_MS = 24L * 60 * 60 * 1000
+    }
+}
 
 /**
  * Remembers, per media id, the last time its stream could not be resolved because no client could
@@ -71,6 +101,16 @@ class PlaybackErrorStore
                         .distinctUntilChanged(),
                 )
             }.flowOn(Dispatchers.IO)
+
+        /** Every recorded failure keyed by media id, e.g. to find a playlist's unplayable songs. */
+        fun observeAll(): Flow<Map<String, PlaybackErrorRecord>> =
+            flow {
+                synchronized(lock) { loadLocked() }
+                emitAll(records.map { it.orEmpty() }.distinctUntilChanged())
+            }.flowOn(Dispatchers.IO)
+
+        /** The recorded failure of [mediaId], or null. Reads the preferences file on first use. */
+        fun get(mediaId: String): PlaybackErrorRecord? = synchronized(lock) { loadLocked()[mediaId] }
 
         /**
          * Records why [mediaId] could not be played. [message] is the resolver's message, including

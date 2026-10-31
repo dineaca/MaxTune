@@ -1180,4 +1180,12 @@
     <string name="playback_error_reason_no_format">نشر کے قابل فارمیٹ نہیں</string>
     <string name="playback_error_reason_unavailable">ویڈیو دستیاب نہیں</string>
     <string name="update_failed">اپ ڈیٹ ناکام ہو گئی</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="one">%d گانا YouTube پر نہیں چل سکتا</item>
+        <item quantity="other">%d گانے YouTube پر نہیں چل سکتے</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="one">اس پلے لسٹ سے %d نہ چلنے والا گانا ہٹائیں؟</item>
+        <item quantity="other">اس پلے لسٹ سے %d نہ چلنے والے گانے ہٹائیں؟</item>
+    </plurals>
 </resources>

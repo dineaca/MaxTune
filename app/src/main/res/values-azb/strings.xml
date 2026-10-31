@@ -159,4 +159,12 @@
     <string name="playback_error_reason_no_format">پخش اولونان فورمات یوخدور</string>
     <string name="playback_error_reason_unavailable">ویدئو مؤوجود دئییل</string>
     <string name="update_failed">یئنیلمه آلینمادی</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="one">%d ماهنی YouTube-دا پخش اولونا بیلمیر</item>
+        <item quantity="other">%d ماهنی YouTube-دا پخش اولونا بیلمیر</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="one">پخش اولونا بیلمه‌ین %d ماهنی بو پلی‌لیستدن سیلینسین؟</item>
+        <item quantity="other">پخش اولونا بیلمه‌ین %d ماهنی بو پلی‌لیستدن سیلینسین؟</item>
+    </plurals>
 </resources>

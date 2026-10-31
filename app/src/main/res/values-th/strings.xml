@@ -502,4 +502,10 @@
     <string name="playback_error_reason_no_format">ไม่มีรูปแบบที่เล่นได้</string>
     <string name="playback_error_reason_unavailable">วิดีโอไม่พร้อมใช้งาน</string>
     <string name="update_failed">อัปเดตไม่สำเร็จ</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="other">%d เพลงเล่นบน YouTube ไม่ได้</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="other">นำ %d เพลงที่เล่นไม่ได้ออกจากเพลย์ลิสต์นี้ไหม</item>
+    </plurals>
 </resources>

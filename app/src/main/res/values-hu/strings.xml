@@ -230,4 +230,12 @@
     <string name="playback_error_reason_no_format">Nincs lejátszható formátum</string>
     <string name="playback_error_reason_unavailable">A videó nem érhető el</string>
     <string name="update_failed">A frissítés sikertelen</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="one">%d dal nem játszható le a YouTube-on</item>
+        <item quantity="other">%d dal nem játszható le a YouTube-on</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="one">Eltávolítod ebből a lejátszási listából a(z) %d nem lejátszható dalt?</item>
+        <item quantity="other">Eltávolítod ebből a lejátszási listából a(z) %d nem lejátszható dalt?</item>
+    </plurals>
 </resources>

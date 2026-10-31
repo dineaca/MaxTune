@@ -548,41 +548,7 @@ fun SelectionSongMenu(
                                         return@launch
                                     }
 
-                                    val browseIdByPlaylistId = HashMap<String, String?>()
-                                    for (playlistId in positions.asSequence().map { it.playlistId }.distinct()) {
-                                        browseIdByPlaylistId[playlistId] = database.getPlaylistById(playlistId)?.playlist?.browseId
-                                    }
-
-                                    val failed = LinkedHashSet<PlaylistSongMap>()
-                                    val succeeded = ArrayList<PlaylistSongMap>(positions.size)
-
-                                    for (cur in positions) {
-                                        val browseId = browseIdByPlaylistId[cur.playlistId]
-                                        if (browseId != null) {
-                                            val remoteResult = removeSongFromRemotePlaylist(browseId, cur)
-                                            if (remoteResult.isFailure) {
-                                                failed += cur
-                                            } else {
-                                                succeeded += cur
-                                            }
-                                        } else {
-                                            succeeded += cur
-                                        }
-                                    }
-
-                                    if (succeeded.isNotEmpty()) {
-                                        database.withTransaction {
-                                            val offsetByPlaylistId = HashMap<String, Int>()
-                                            succeeded
-                                                .sortedWith(compareBy<PlaylistSongMap> { it.playlistId }.thenBy { it.position })
-                                                .forEach { cur ->
-                                                    val offset = offsetByPlaylistId.getOrPut(cur.playlistId) { 0 }
-                                                    move(cur.playlistId, cur.position - offset, Int.MAX_VALUE)
-                                                    delete(cur.copy(position = Int.MAX_VALUE))
-                                                    offsetByPlaylistId[cur.playlistId] = offset + 1
-                                                }
-                                        }
-                                    }
+                                    val failed = removeSongsFromPlaylists(database, positions)
 
                                     withContext(Dispatchers.Main) {
                                         onDismiss()

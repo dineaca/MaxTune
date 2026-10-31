@@ -163,4 +163,14 @@
     <string name="playback_error_reason_no_format">वादनयोग्यं प्रारूपं नास्ति</string>
     <string name="playback_error_reason_unavailable">चलचित्रम् अनुपलब्धम्</string>
     <string name="update_failed">अद्यतनं विफलम्</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="one">%d गीतं YouTube मध्ये वादयितुं न शक्यते</item>
+        <item quantity="two">%d गीते YouTube मध्ये वादयितुं न शक्येते</item>
+        <item quantity="other">%d गीतानि YouTube मध्ये वादयितुं न शक्यन्ते</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="one">अस्याः गीतसूच्याः %d अवादनीयं गीतं निष्कासयतु किम्?</item>
+        <item quantity="two">अस्याः गीतसूच्याः %d अवादनीये गीते निष्कासयतु किम्?</item>
+        <item quantity="other">अस्याः गीतसूच्याः %d अवादनीयानि गीतानि निष्कासयतु किम्?</item>
+    </plurals>
 </resources>

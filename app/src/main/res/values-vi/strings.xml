@@ -1134,4 +1134,10 @@
     <string name="playback_error_reason_no_format">Không có định dạng phát được</string>
     <string name="playback_error_reason_unavailable">Video không khả dụng</string>
     <string name="update_failed">Cập nhật thất bại</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="other">%d bài hát không thể phát trên YouTube</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="other">Xóa %d bài hát không thể phát khỏi danh sách phát này?</item>
+    </plurals>
 </resources>

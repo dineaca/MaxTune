@@ -1194,4 +1194,14 @@
     <string name="playback_error_reason_no_format">Sin formato reproducible</string>
     <string name="playback_error_reason_unavailable">Vídeo no disponible</string>
     <string name="update_failed">Error al actualizar</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="one">%d canción no se puede reproducir en YouTube</item>
+        <item quantity="many">%d canciones no se pueden reproducir en YouTube</item>
+        <item quantity="other">%d canciones no se pueden reproducir en YouTube</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="one">¿Quitar de esta lista de reproducción %d canción que no se puede reproducir?</item>
+        <item quantity="many">¿Quitar de esta lista de reproducción %d canciones que no se pueden reproducir?</item>
+        <item quantity="other">¿Quitar de esta lista de reproducción %d canciones que no se pueden reproducir?</item>
+    </plurals>
 </resources>

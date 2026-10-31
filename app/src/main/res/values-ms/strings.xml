@@ -160,4 +160,10 @@
     <string name="playback_error_reason_no_format">Tiada format boleh dimainkan</string>
     <string name="playback_error_reason_unavailable">Video tidak tersedia</string>
     <string name="update_failed">Kemas kini gagal</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="other">%d lagu tidak dapat dimainkan di YouTube</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="other">Alih keluar %d lagu yang tidak dapat dimainkan daripada senarai main ini?</item>
+    </plurals>
 </resources>

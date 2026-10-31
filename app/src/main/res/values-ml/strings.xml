@@ -163,4 +163,12 @@
     <string name="playback_error_reason_no_format">പ്ലേ ചെയ്യാവുന്ന ഫോർമാറ്റ് ഇല്ല</string>
     <string name="playback_error_reason_unavailable">വീഡിയോ ലഭ്യമല്ല</string>
     <string name="update_failed">അപ്ഡേറ്റ് പരാജയപ്പെട്ടു</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="one">%d പാട്ട് YouTube-ൽ പ്ലേ ചെയ്യാൻ കഴിയില്ല</item>
+        <item quantity="other">%d പാട്ടുകൾ YouTube-ൽ പ്ലേ ചെയ്യാൻ കഴിയില്ല</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="one">പ്ലേ ചെയ്യാനാകാത്ത %d പാട്ട് ഈ പ്ലേലിസ്റ്റിൽ നിന്ന് നീക്കം ചെയ്യണോ?</item>
+        <item quantity="other">പ്ലേ ചെയ്യാനാകാത്ത %d പാട്ടുകൾ ഈ പ്ലേലിസ്റ്റിൽ നിന്ന് നീക്കം ചെയ്യണോ?</item>
+    </plurals>
 </resources>

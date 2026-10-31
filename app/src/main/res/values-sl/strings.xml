@@ -227,4 +227,16 @@
     <string name="playback_error_reason_no_format">Ni oblike za predvajanje</string>
     <string name="playback_error_reason_unavailable">Videoposnetek ni na voljo</string>
     <string name="update_failed">Posodobitev ni uspela</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="one">%d skladbe ni mogoče predvajati v YouTubu</item>
+        <item quantity="two">%d skladb ni mogoče predvajati v YouTubu</item>
+        <item quantity="few">%d skladb ni mogoče predvajati v YouTubu</item>
+        <item quantity="other">%d skladb ni mogoče predvajati v YouTubu</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="one">Odstranim s tega seznama predvajanja %d skladbo, ki je ni mogoče predvajati?</item>
+        <item quantity="two">Odstranim s tega seznama predvajanja %d skladbi, ki ju ni mogoče predvajati?</item>
+        <item quantity="few">Odstranim s tega seznama predvajanja %d skladbe, ki jih ni mogoče predvajati?</item>
+        <item quantity="other">Odstranim s tega seznama predvajanja %d skladb, ki jih ni mogoče predvajati?</item>
+    </plurals>
 </resources>

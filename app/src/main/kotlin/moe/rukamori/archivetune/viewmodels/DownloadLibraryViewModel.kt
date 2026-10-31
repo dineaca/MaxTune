@@ -10,14 +10,17 @@ package moe.rukamori.archivetune.viewmodels
 import android.content.Context
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Immutable
+import androidx.datastore.preferences.core.edit
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.common.collect.ImmutableList
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -123,7 +126,7 @@ sealed interface DownloadLibraryEvent {
 class DownloadLibraryViewModel
     @Inject
     constructor(
-        @ApplicationContext context: Context,
+        @ApplicationContext private val context: Context,
         savedStateHandle: SavedStateHandle,
         private val manageDownloads: ManageDownloadsUseCase,
     ) : ViewModel() {
@@ -223,6 +226,26 @@ class DownloadLibraryViewModel
                         isSearchActive = false,
                     ),
             )
+
+        /**
+         * The chained sort is only meant to last while this screen is open. [onCleared] runs when the
+         * screen is closed for good (not on rotation or while another screen is on top), so the chain
+         * goes back to the default for the next visit. [viewModelScope] is already cancelled by then,
+         * hence the standalone scope.
+         */
+        override fun onCleared() {
+            val dataStore = context.dataStore
+            CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+                try {
+                    dataStore.edit { preferences -> preferences.remove(DownloadedSongSortChainKey) }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    reportException(e)
+                }
+            }
+            super.onCleared()
+        }
 
         fun selectTab(tab: DownloadLibraryTab) {
             if (selectedTab.value != tab) selectedEntryIds.value = emptySet()

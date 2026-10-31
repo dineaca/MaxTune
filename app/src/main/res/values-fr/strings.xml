@@ -1205,4 +1205,14 @@
     <string name="playback_error_reason_no_format">Aucun format lisible</string>
     <string name="playback_error_reason_unavailable">Vidéo indisponible</string>
     <string name="update_failed">Échec de la mise à jour</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="one">%d titre ne peut pas être lu sur YouTube</item>
+        <item quantity="many">%d titres ne peuvent pas être lus sur YouTube</item>
+        <item quantity="other">%d titres ne peuvent pas être lus sur YouTube</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="one">Supprimer de cette playlist %d titre impossible à lire ?</item>
+        <item quantity="many">Supprimer de cette playlist %d titres impossibles à lire ?</item>
+        <item quantity="other">Supprimer de cette playlist %d titres impossibles à lire ?</item>
+    </plurals>
 </resources>

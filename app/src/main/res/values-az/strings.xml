@@ -189,4 +189,12 @@
     <string name="playback_error_reason_no_format">Səsləndirilə bilən format yoxdur</string>
     <string name="playback_error_reason_unavailable">Video əlçatan deyil</string>
     <string name="update_failed">Yeniləmə alınmadı</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="one">%d mahnı YouTube-da səsləndirilə bilmir</item>
+        <item quantity="other">%d mahnı YouTube-da səsləndirilə bilmir</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="one">Səsləndirilə bilməyən %d mahnı bu pleylistdən silinsin?</item>
+        <item quantity="other">Səsləndirilə bilməyən %d mahnı bu pleylistdən silinsin?</item>
+    </plurals>
 </resources>

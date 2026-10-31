@@ -1167,4 +1167,10 @@
     <string name="playback_error_reason_no_format">沒有可播放的格式</string>
     <string name="playback_error_reason_unavailable">影片無法使用</string>
     <string name="update_failed">更新失敗</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="other">%d 首歌曲無法在 YouTube 上播放</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="other">要從此播放清單中移除 %d 首無法播放的歌曲嗎？</item>
+    </plurals>
 </resources>

@@ -317,6 +317,11 @@ class PlayerConnection(
         error.value = null
     }
 
+    /** Retries the current item, asking YouTube again even for a song recorded as unplayable. */
+    fun retryPlayback() {
+        service.retryCurrentPlayback()
+    }
+
     fun seekToNext() {
         val state = service.togetherSessionState.value as? moe.rukamori.archivetune.together.TogetherSessionState.Joined
         if (state?.role is moe.rukamori.archivetune.together.TogetherRole.Guest) {

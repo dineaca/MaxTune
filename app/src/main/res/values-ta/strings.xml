@@ -168,4 +168,12 @@
     <string name="playback_error_reason_no_format">இசைக்கக்கூடிய வடிவம் இல்லை</string>
     <string name="playback_error_reason_unavailable">வீடியோ கிடைக்கவில்லை</string>
     <string name="update_failed">புதுப்பித்தல் தோல்வியடைந்தது</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="one">%d பாடலை YouTube-இல் இயக்க முடியாது</item>
+        <item quantity="other">%d பாடல்களை YouTube-இல் இயக்க முடியாது</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="one">இயக்க முடியாத %d பாடலை இந்தப் பிளேலிஸ்ட்டிலிருந்து நீக்கவா?</item>
+        <item quantity="other">இயக்க முடியாத %d பாடல்களை இந்தப் பிளேலிஸ்ட்டிலிருந்து நீக்கவா?</item>
+    </plurals>
 </resources>

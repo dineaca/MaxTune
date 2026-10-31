@@ -249,4 +249,16 @@
     <string name="playback_error_reason_no_format">Žádný přehratelný formát</string>
     <string name="playback_error_reason_unavailable">Video není dostupné</string>
     <string name="update_failed">Aktualizace se nezdařila</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="one">%d skladbu nelze na YouTube přehrát</item>
+        <item quantity="few">%d skladby nelze na YouTube přehrát</item>
+        <item quantity="many">%d skladby nelze na YouTube přehrát</item>
+        <item quantity="other">%d skladeb nelze na YouTube přehrát</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="one">Odebrat z tohoto playlistu %d skladbu, kterou nelze přehrát?</item>
+        <item quantity="few">Odebrat z tohoto playlistu %d skladby, které nelze přehrát?</item>
+        <item quantity="many">Odebrat z tohoto playlistu %d skladby, které nelze přehrát?</item>
+        <item quantity="other">Odebrat z tohoto playlistu %d skladeb, které nelze přehrát?</item>
+    </plurals>
 </resources>

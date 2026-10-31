@@ -1039,4 +1039,10 @@
     <string name="playback_error_reason_no_format">재생 가능한 형식 없음</string>
     <string name="playback_error_reason_unavailable">동영상을 사용할 수 없음</string>
     <string name="update_failed">업데이트 실패</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="other">YouTube에서 재생할 수 없는 곡 %d곡</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="other">재생할 수 없는 %d곡을 이 재생목록에서 삭제할까요?</item>
+    </plurals>
 </resources>

@@ -1192,4 +1192,20 @@
     <string name="playback_error_reason_no_format">مفيش صيغة تشتغل</string>
     <string name="playback_error_reason_unavailable">الفيديو مش متاح</string>
     <string name="update_failed">التحديث فشل</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="zero">%d أغنية مش بتشتغل على YouTube</item>
+        <item quantity="one">%d أغنية مش بتشتغل على YouTube</item>
+        <item quantity="two">%d أغنيتين مش بيشتغلوا على YouTube</item>
+        <item quantity="few">%d أغاني مش بتشتغل على YouTube</item>
+        <item quantity="many">%d أغنية مش بتشتغل على YouTube</item>
+        <item quantity="other">%d أغنية مش بتشتغل على YouTube</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="zero">تشيل %d أغنية مش بتشتغل من البلاي ليست دي؟</item>
+        <item quantity="one">تشيل %d أغنية مش بتشتغل من البلاي ليست دي؟</item>
+        <item quantity="two">تشيل %d أغنيتين مش بيشتغلوا من البلاي ليست دي؟</item>
+        <item quantity="few">تشيل %d أغاني مش بتشتغل من البلاي ليست دي؟</item>
+        <item quantity="many">تشيل %d أغنية مش بتشتغل من البلاي ليست دي؟</item>
+        <item quantity="other">تشيل %d أغنية مش بتشتغل من البلاي ليست دي؟</item>
+    </plurals>
 </resources>

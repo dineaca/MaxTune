@@ -194,4 +194,12 @@
     <string name="playback_error_reason_no_format">ප්ලේ කළ හැකි ආකෘතියක් නැත</string>
     <string name="playback_error_reason_unavailable">වීඩියෝව ලබා ගත නොහැක</string>
     <string name="update_failed">අප්ඩේට් කිරීම අසාර්ථකයි</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="one">ගීත %d ක් YouTube හි වාදනය කළ නොහැක</item>
+        <item quantity="other">ගීත %d ක් YouTube හි වාදනය කළ නොහැක</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="one">වාදනය කළ නොහැකි ගීත %d ක් මෙම ප්ලේලිස්ට් එකෙන් ඉවත් කරන්නද?</item>
+        <item quantity="other">වාදනය කළ නොහැකි ගීත %d ක් මෙම ප්ලේලිස්ට් එකෙන් ඉවත් කරන්නද?</item>
+    </plurals>
 </resources>

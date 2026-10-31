@@ -164,4 +164,12 @@
     <string name="playback_error_reason_no_format">Formata lêdanê tune</string>
     <string name="playback_error_reason_unavailable">Vîdyo ne berdest e</string>
     <string name="update_failed">Nûkirin bi ser neket</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="one">%d stran li YouTube nayê lêdan</item>
+        <item quantity="other">%d stran li YouTube nayên lêdan</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="one">Bila %d strana ku nayê lêdan ji vê lîsteyê were rakirin?</item>
+        <item quantity="other">Bila %d stranên ku nayên lêdan ji vê lîsteyê bên rakirin?</item>
+    </plurals>
 </resources>

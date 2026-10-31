@@ -14,6 +14,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.os.SystemClock
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.core.net.toUri
@@ -161,6 +162,17 @@ class MediaLibrarySessionCallback
         private var libraryChangesJob: Job? = null
         private var browseRefreshJob: Job? = null
         private val searchFailures = ConcurrentHashMap<Pair<MediaSession.ControllerInfo, String>, Throwable>()
+
+        // Android Auto rebuilds the screen it shows when a subscribed browse node is reported as
+        // changed, which scrolled its search results back to the top. The refresh is triggered by any
+        // DataStore write or song-table write (play time, formats, history), so it fired over and over
+        // while songs played from the results. These hold browse refreshes back while a car browser
+        // shows search results and skip root refreshes whose content did not change.
+        private val autoSearchActivityAt = ConcurrentHashMap<MediaSession.ControllerInfo, Long>()
+        private val deferredBrowseRefreshes = ConcurrentHashMap<MediaSession.ControllerInfo, MutableSet<String>>()
+        private val deferredBrowseFlushJobs = ConcurrentHashMap<MediaSession.ControllerInfo, Job>()
+        private val deliveredRootSignatures = ConcurrentHashMap<MediaSession.ControllerInfo, Int>()
+        private val deliveredRootChildIds = ConcurrentHashMap<MediaSession.ControllerInfo, Set<String>>()
 
         @Volatile
         private var cachedHomeSnapshot: Pair<String, List<HomeSnapshotSection>>? = null
@@ -335,6 +347,11 @@ class MediaLibrarySessionCallback
             pendingSearchJobs.remove(controller)?.cancel()
             searchFailures.keys.removeAll { it.first == controller }
             autoSubscriptions.remove(controller)
+            autoSearchActivityAt.remove(controller)
+            deferredBrowseRefreshes.remove(controller)
+            deferredBrowseFlushJobs.remove(controller)?.cancel()
+            deliveredRootSignatures.remove(controller)
+            deliveredRootChildIds.remove(controller)
             if (activeAutoBrowsers.remove(controller) != null && activeAutoBrowsers.isEmpty()) {
                 libraryChangesJob?.cancel()
                 libraryChangesJob = null
@@ -393,21 +410,159 @@ class MediaLibrarySessionCallback
                 delay(300)
                 browseItems.clear()
                 for ((browser, session) in activeAutoBrowsers) {
-                    for (parentId in autoSubscriptions[browser].orEmpty().toList()) {
-                        try {
-                            session.notifyChildrenChanged(browser, parentId, Int.MAX_VALUE, null)
-                        } catch (error: Exception) {
-                            if (error is CancellationException) throw error
-                            Timber.w(error, "Failed to refresh Android Auto browser")
-                        }
+                    val parentIds = autoSubscriptions[browser].orEmpty().toList()
+                    if (parentIds.isEmpty()) continue
+                    if (isShowingAutoSearch(browser)) {
+                        deferBrowseRefresh(browser, parentIds)
+                    } else {
+                        notifyBrowseParents(session, browser, parentIds)
                     }
                 }
             }.also { job -> job.invokeOnCompletion { if (browseRefreshJob === job) browseRefreshJob = null } }
         }
 
+        private suspend fun notifyBrowseParents(
+            session: MediaLibrarySession,
+            browser: MediaSession.ControllerInfo,
+            parentIds: List<String>,
+        ) {
+            for (parentId in parentIds) {
+                val isRoot = (autoFolderItemRedirect(parentId) ?: parentId) == MusicService.ROOT
+                // Root only lists the configured folders; re-announcing it unchanged makes the car
+                // rebuild its whole browse UI, so it is announced only when its content differs.
+                if (isRoot && !rootChildrenChanged(session, browser)) continue
+                try {
+                    session.notifyChildrenChanged(browser, parentId, Int.MAX_VALUE, null)
+                } catch (error: Exception) {
+                    if (error is CancellationException) throw error
+                    Timber.w(error, "Failed to refresh Android Auto browser")
+                }
+            }
+        }
+
+        private suspend fun rootChildrenChanged(
+            session: MediaSession,
+            browser: MediaSession.ControllerInfo,
+        ): Boolean {
+            val delivered = deliveredRootSignatures[browser] ?: return true
+            val current =
+                try {
+                    withContext(Dispatchers.IO) { rootChildren(session).browseSignature() }
+                } catch (cancellation: CancellationException) {
+                    throw cancellation
+                } catch (error: Exception) {
+                    Timber.tag(TAG).w(error, "Failed to compare Android Auto root children")
+                    return true
+                }
+            return current != delivered
+        }
+
+        private suspend fun rootChildren(session: MediaSession): List<MediaItem> =
+            withPlayAllItem(
+                MusicService.ROOT,
+                browseChildren(session, MusicService.ROOT),
+                context.dataStore.get(AutoShowPlayAllItemKey, true),
+            )
+
+        /** What the car renders for a list: identity, labels, artwork, flags and style hints. */
+        private fun List<MediaItem>.browseSignature(): Int =
+            map { item ->
+                val metadata = item.mediaMetadata
+                listOf(
+                    item.mediaId,
+                    metadata.title?.toString(),
+                    metadata.subtitle?.toString(),
+                    metadata.artworkUri?.toString(),
+                    metadata.isBrowsable,
+                    metadata.isPlayable,
+                    metadata.mediaType,
+                    metadata.extras?.let { extras ->
+                        extras.keySet().sorted().map { key ->
+                            @Suppress("DEPRECATION")
+                            key to extras.get(key)?.toString()
+                        }
+                    },
+                )
+            }.hashCode()
+
+        /** Records what a car browser was last given for root, so unchanged refreshes can be skipped. */
+        private fun recordDeliveredRoot(
+            browser: MediaSession.ControllerInfo,
+            items: List<MediaItem>,
+        ) {
+            deliveredRootSignatures[browser] = items.browseSignature()
+            deliveredRootChildIds[browser] = items.mapTo(HashSet(items.size)) { it.mediaId }
+        }
+
+        private fun markAutoSearchActive(browser: MediaSession.ControllerInfo) {
+            if (isAndroidAuto(browser)) autoSearchActivityAt[browser] = SystemClock.elapsedRealtime()
+        }
+
+        private fun isShowingAutoSearch(browser: MediaSession.ControllerInfo): Boolean {
+            val since = autoSearchActivityAt[browser] ?: return false
+            return SystemClock.elapsedRealtime() - since < AUTO_SEARCH_REFRESH_HOLD_MS
+        }
+
+        /**
+         * Holds [parentIds] back until the car leaves its search results: when it browses root or a
+         * top-level folder again, or once [AUTO_SEARCH_REFRESH_HOLD_MS] pass without search activity.
+         */
+        private fun deferBrowseRefresh(
+            browser: MediaSession.ControllerInfo,
+            parentIds: List<String>,
+        ) {
+            deferredBrowseRefreshes.getOrPut(browser) { ConcurrentHashMap.newKeySet() }.addAll(parentIds)
+            if (deferredBrowseFlushJobs[browser]?.isActive == true) return
+            deferredBrowseFlushJobs[browser] =
+                scope.launch {
+                    while (true) {
+                        val since = autoSearchActivityAt[browser] ?: break
+                        val remaining = since + AUTO_SEARCH_REFRESH_HOLD_MS - SystemClock.elapsedRealtime()
+                        if (remaining <= 0L) break
+                        delay(remaining)
+                    }
+                    deferredBrowseFlushJobs.remove(browser)
+                    flushDeferredBrowseRefreshes(browser, excludedParentId = null)
+                }
+        }
+
+        /** Called when a car browser browses root or a top-level folder: its search results are gone. */
+        private fun endAutoSearch(
+            browser: MediaSession.ControllerInfo,
+            fetchedParentId: String,
+        ) {
+            scope.launch {
+                val since = autoSearchActivityAt[browser] ?: return@launch
+                // A top-level node still loading right after the search started (the car fills
+                // its tabs lazily) is not the listener leaving the results.
+                if (SystemClock.elapsedRealtime() - since < AUTO_SEARCH_END_GRACE_MS) return@launch
+                if (!autoSearchActivityAt.remove(browser, since)) return@launch
+                deferredBrowseFlushJobs.remove(browser)?.cancel()
+                flushDeferredBrowseRefreshes(browser, excludedParentId = fetchedParentId)
+            }
+        }
+
+        private suspend fun flushDeferredBrowseRefreshes(
+            browser: MediaSession.ControllerInfo,
+            excludedParentId: String?,
+        ) {
+            val pending = deferredBrowseRefreshes.remove(browser) ?: return
+            val session = activeAutoBrowsers[browser] ?: return
+            val subscribed = autoSubscriptions[browser].orEmpty()
+            // The node being fetched right now is already current; announcing it again would only
+            // make the car fetch it twice.
+            val parentIds = pending.filter { it != excludedParentId && it in subscribed }
+            if (parentIds.isNotEmpty()) notifyBrowseParents(session, browser, parentIds)
+        }
+
         fun release() {
             activeAutoBrowsers.clear()
             autoSubscriptions.clear()
+            autoSearchActivityAt.clear()
+            deferredBrowseRefreshes.clear()
+            deferredBrowseFlushJobs.clear()
+            deliveredRootSignatures.clear()
+            deliveredRootChildIds.clear()
             pendingSearchJobs.clear()
             searchFailures.clear()
             browseItems.clear()
@@ -542,6 +697,7 @@ class MediaLibrarySessionCallback
         ): ListenableFuture<LibraryResult<Void>> =
             Futures.immediateFuture(LibraryResult.ofVoid(params)).also {
                 val q = query.trim()
+                markAutoSearchActive(browser)
                 pendingSearchJobs.remove(browser)?.cancel()
                 pendingSearchJobs[browser] =
                     scope.launch(Dispatchers.IO) {
@@ -585,6 +741,7 @@ class MediaLibrarySessionCallback
         ): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> =
             scope.future(Dispatchers.IO) {
                 val q = query.trim()
+                markAutoSearchActive(browser)
                 val safePage = page.coerceAtLeast(0)
                 val safePageSize = pageSize.coerceIn(1, 50)
                 if (q.isBlank()) {
@@ -744,6 +901,15 @@ class MediaLibrarySessionCallback
                     }
                     val showPlayAll = context.dataStore.get(AutoShowPlayAllItemKey, true)
                     val items = withPlayAllItem(resolvedParentId, browseChildren(session, resolvedParentId), showPlayAll)
+                    if (isAndroidAuto(browser)) {
+                        // Root or a top-level folder means the car is browsing again, not showing
+                        // search results (opening an artist or album from the results is neither).
+                        val isTopLevel =
+                            resolvedParentId == MusicService.ROOT ||
+                                resolvedParentId in deliveredRootChildIds[browser].orEmpty()
+                        if (resolvedParentId == MusicService.ROOT) recordDeliveredRoot(browser, items)
+                        if (isTopLevel) endAutoSearch(browser, parentId)
+                    }
                     LibraryResult.ofItemList(items.paged(page, pageSize), params)
                 } catch (cancellation: CancellationException) {
                     throw cancellation
@@ -1658,6 +1824,9 @@ class MediaLibrarySessionCallback
         ): ListenableFuture<MediaSession.MediaItemsWithStartPosition> =
             scope.future(Dispatchers.IO) {
                 // Play from Android Auto
+                // Playing a result keeps the search results open behind the player, so it counts as
+                // search activity and keeps browse refreshes held back.
+                if (isShowingAutoSearch(controller)) markAutoSearchActive(controller)
                 val defaultResult =
                     MediaSession.MediaItemsWithStartPosition(emptyList(), startIndex, startPositionMs)
                 val firstItem = mediaItems.firstOrNull() ?: return@future defaultResult
@@ -4247,6 +4416,15 @@ class MediaLibrarySessionCallback
 
             /** How long a failed search keeps returning its error before it is retried. */
             private const val SEARCH_FAILURE_RETENTION_MILLIS = 60_000L
+
+            /**
+             * How long after the last search activity (search, result page, playing a result) a car
+             * browser is treated as still showing its search results, so browse refreshes are held back.
+             */
+            private const val AUTO_SEARCH_REFRESH_HOLD_MS = 10L * 60L * 1000L
+
+            /** Top-level fetches this soon after search activity do not end the search hold. */
+            private const val AUTO_SEARCH_END_GRACE_MS = 3_000L
 
             private val ANDROID_AUTO_PACKAGES =
                 setOf(

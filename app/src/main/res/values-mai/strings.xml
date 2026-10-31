@@ -159,4 +159,12 @@
     <string name="playback_error_reason_no_format">चलाबऽ योग्य फॉर्मेट नहि</string>
     <string name="playback_error_reason_unavailable">वीडियो उपलब्ध नहि</string>
     <string name="update_failed">अपडेट विफल भेल</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="one">%d गीत YouTube पर नहि बजि सकैत अछि</item>
+        <item quantity="other">%d गीत YouTube पर नहि बजि सकैत अछि</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="one">एहि प्लेलिस्टसँ %d नहि बजय बला गीत हटाबी?</item>
+        <item quantity="other">एहि प्लेलिस्टसँ %d नहि बजय बला गीत हटाबी?</item>
+    </plurals>
 </resources>

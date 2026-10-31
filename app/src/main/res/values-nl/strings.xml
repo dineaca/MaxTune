@@ -403,4 +403,12 @@
     <string name="playback_error_reason_no_format">Geen afspeelbaar formaat</string>
     <string name="playback_error_reason_unavailable">Video niet beschikbaar</string>
     <string name="update_failed">Bijwerken mislukt</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="one">%d nummer kan niet worden afgespeeld op YouTube</item>
+        <item quantity="other">%d nummers kunnen niet worden afgespeeld op YouTube</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="one">%d onafspeelbaar nummer uit deze afspeellijst verwijderen?</item>
+        <item quantity="other">%d onafspeelbare nummers uit deze afspeellijst verwijderen?</item>
+    </plurals>
 </resources>

@@ -691,4 +691,14 @@
     <string name="playback_error_reason_no_format">Nessun formato riproducibile</string>
     <string name="playback_error_reason_unavailable">Video non disponibile</string>
     <string name="update_failed">Aggiornamento non riuscito</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="one">%d brano non può essere riprodotto su YouTube</item>
+        <item quantity="many">%d brani non possono essere riprodotti su YouTube</item>
+        <item quantity="other">%d brani non possono essere riprodotti su YouTube</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="one">Rimuovere da questa playlist %d brano non riproducibile?</item>
+        <item quantity="many">Rimuovere da questa playlist %d brani non riproducibili?</item>
+        <item quantity="other">Rimuovere da questa playlist %d brani non riproducibili?</item>
+    </plurals>
 </resources>

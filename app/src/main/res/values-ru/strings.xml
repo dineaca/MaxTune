@@ -858,4 +858,16 @@
     <string name="playback_error_reason_no_format">Нет воспроизводимого формата</string>
     <string name="playback_error_reason_unavailable">Видео недоступно</string>
     <string name="update_failed">Не удалось обновить</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="one">%d песню нельзя воспроизвести на YouTube</item>
+        <item quantity="few">%d песни нельзя воспроизвести на YouTube</item>
+        <item quantity="many">%d песен нельзя воспроизвести на YouTube</item>
+        <item quantity="other">%d песни нельзя воспроизвести на YouTube</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="one">Удалить из плейлиста %d песню, которую нельзя воспроизвести?</item>
+        <item quantity="few">Удалить из плейлиста %d песни, которые нельзя воспроизвести?</item>
+        <item quantity="many">Удалить из плейлиста %d песен, которые нельзя воспроизвести?</item>
+        <item quantity="other">Удалить из плейлиста %d песни, которые нельзя воспроизвести?</item>
+    </plurals>
 </resources>

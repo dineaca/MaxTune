@@ -203,4 +203,12 @@
     <string name="playback_error_reason_no_format">Ijro etiladigan format yo‘q</string>
     <string name="playback_error_reason_unavailable">Video mavjud emas</string>
     <string name="update_failed">Yangilab bo‘lmadi</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="one">%d ta qo‘shiqni YouTube’da ijro etib bo‘lmaydi</item>
+        <item quantity="other">%d ta qo‘shiqni YouTube’da ijro etib bo‘lmaydi</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="one">Ijro etib bo‘lmaydigan %d ta qo‘shiq bu pleylistdan olib tashlansinmi?</item>
+        <item quantity="other">Ijro etib bo‘lmaydigan %d ta qo‘shiq bu pleylistdan olib tashlansinmi?</item>
+    </plurals>
 </resources>

@@ -1237,4 +1237,12 @@
     <string name="playback_error_reason_no_format">No playable format</string>
     <string name="playback_error_reason_unavailable">Video unavailable</string>
     <string name="update_failed">Update failed</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="one">%d song can\'t be played on YouTube</item>
+        <item quantity="other">%d songs can\'t be played on YouTube</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="one">Remove %d song that can\'t be played from this playlist?</item>
+        <item quantity="other">Remove %d songs that can\'t be played from this playlist?</item>
+    </plurals>
 </resources>

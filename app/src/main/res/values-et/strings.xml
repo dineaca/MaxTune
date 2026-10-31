@@ -430,4 +430,12 @@
     <string name="playback_error_reason_no_format">Esitatav vorming puudub</string>
     <string name="playback_error_reason_unavailable">Video pole saadaval</string>
     <string name="update_failed">Värskendamine ebaõnnestus</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="one">%d lugu ei saa YouTube\'is esitada</item>
+        <item quantity="other">%d lugu ei saa YouTube\'is esitada</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="one">Kas eemaldada sellest esitusloendist %d lugu, mida ei saa esitada?</item>
+        <item quantity="other">Kas eemaldada sellest esitusloendist %d lugu, mida ei saa esitada?</item>
+    </plurals>
 </resources>

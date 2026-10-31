@@ -1178,4 +1178,10 @@
     <string name="playback_error_reason_no_format">再生可能な形式がありません</string>
     <string name="playback_error_reason_unavailable">動画は利用できません</string>
     <string name="update_failed">アップデートに失敗しました</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="other">YouTube で再生できない曲が %d 曲あります</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="other">再生できない %d 曲をこのプレイリストから削除しますか？</item>
+    </plurals>
 </resources>

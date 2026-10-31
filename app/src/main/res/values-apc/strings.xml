@@ -171,4 +171,20 @@
     <string name="playback_error_reason_no_format">ما في صيغة قابلة للتشغيل</string>
     <string name="playback_error_reason_unavailable">الفيديو مش متاح</string>
     <string name="update_failed">التحديث ما زبط</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="zero">%d أغنية ما بتشتغل على YouTube</item>
+        <item quantity="one">%d أغنية ما بتشتغل على YouTube</item>
+        <item quantity="two">%d أغنيتين ما بيشتغلوا على YouTube</item>
+        <item quantity="few">%d أغاني ما بتشتغل على YouTube</item>
+        <item quantity="many">%d أغنية ما بتشتغل على YouTube</item>
+        <item quantity="other">%d أغنية ما بتشتغل على YouTube</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="zero">بدك تشيل %d أغنية ما بتشتغل من هالقائمة؟</item>
+        <item quantity="one">بدك تشيل %d أغنية ما بتشتغل من هالقائمة؟</item>
+        <item quantity="two">بدك تشيل %d أغنيتين ما بيشتغلوا من هالقائمة؟</item>
+        <item quantity="few">بدك تشيل %d أغاني ما بتشتغل من هالقائمة؟</item>
+        <item quantity="many">بدك تشيل %d أغنية ما بتشتغل من هالقائمة؟</item>
+        <item quantity="other">بدك تشيل %d أغنية ما بتشتغل من هالقائمة؟</item>
+    </plurals>
 </resources>

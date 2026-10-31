@@ -473,7 +473,7 @@ class MusicService :
     private val audioQuality by enumPreference(
         this,
         AudioQualityKey,
-        moe.rukamori.archivetune.constants.AudioQuality.HIGH,
+        moe.rukamori.archivetune.constants.AudioQuality.AUTO,
     )
     private val remotePlaybackTrackingUrlCache = ConcurrentHashMap<String, String>()
     private val cacheBypassMediaIds = ConcurrentHashMap.newKeySet<String>()
@@ -928,6 +928,21 @@ class MusicService :
     val autoAddedMediaIds: MutableSet<String> = java.util.Collections.synchronizedSet(mutableSetOf())
 
     private var consecutivePlaybackErr = 0
+
+    /**
+     * Songs auto-skipped in a row because YouTube refuses them (private, deleted, no format). Those
+     * fail at once and are never retried, so they do not feed the [consecutivePlaybackErr] runaway
+     * guard, which would stop playback on the third one even with playable songs left. Auto-skip
+     * instead stops once every queue item has failed in a row, which also ends a queue of only
+     * unplayable songs under repeat-all.
+     */
+    private var consecutiveUnavailableSkips = 0
+
+    /**
+     * Media ids whose next stream resolution must ask YouTube again even though a recent failure
+     * is recorded for them, set by the error dialog's Retry. See [throwIfKnownUnplayable].
+     */
+    private val forcedStreamRecheckMediaIds: MutableSet<String> = ConcurrentHashMap.newKeySet()
 
     /**
      * Direction of the last cross-track user seek. An auto-skip past an unplayable track should
@@ -4260,7 +4275,7 @@ class MusicService :
         waitingForNetworkConnection.value = true
     }
 
-    private fun skipOnError() {
+    private fun skipOnError(contentUnavailable: Boolean = false) {
         /**
          * Auto skip past the unplayable media item on error.
          *
@@ -4271,8 +4286,19 @@ class MusicService :
          *
          * To prevent a "runaway diesel engine" scenario, force the user to take action after too many
          * errors come up too quickly. Pause to show player "stopped" state.
+         *
+         * [contentUnavailable] marks a song YouTube refuses outright. Those fail without retries, so
+         * they are counted by [consecutiveUnavailableSkips] and stop auto-skip only after every
+         * queue item failed in a row, instead of after the third one.
          */
-        consecutivePlaybackErr += 2
+        val withinLimit =
+            if (contentUnavailable) {
+                consecutiveUnavailableSkips += 1
+                consecutiveUnavailableSkips < player.mediaItemCount
+            } else {
+                consecutivePlaybackErr += 2
+                consecutivePlaybackErr <= MAX_CONSECUTIVE_ERR
+            }
 
         val backwardIndex = player.previousMediaItemIndex
         val forwardIndex = player.nextMediaItemIndex
@@ -4285,7 +4311,7 @@ class MusicService :
                 backwardIndex
             }
 
-        if (consecutivePlaybackErr <= MAX_CONSECUTIVE_ERR && targetIndex != C.INDEX_UNSET) {
+        if (withinLimit && targetIndex != C.INDEX_UNSET) {
             player.seekTo(targetIndex, C.TIME_UNSET)
             player.prepare()
             player.play()
@@ -4294,10 +4320,21 @@ class MusicService :
 
         player.pause()
         consecutivePlaybackErr = 0
+        consecutiveUnavailableSkips = 0
     }
 
     private fun stopOnError() {
         player.pause()
+    }
+
+    /**
+     * Retries the current item after a playback error, asking YouTube again even when the song is
+     * recorded as recently unplayable, since the user explicitly asked for another attempt.
+     */
+    fun retryCurrentPlayback() {
+        player.currentMediaItem?.mediaId?.let(forcedStreamRecheckMediaIds::add)
+        player.prepare()
+        player.play()
     }
 
     private fun findStreamHttpFailure(
@@ -5187,6 +5224,7 @@ class MusicService :
         abandonAudioFocus()
         closeAudioEffectSession()
         consecutivePlaybackErr = 0
+        consecutiveUnavailableSkips = 0
         if (clearPersistentState) {
             clearPersistedQueueFiles()
         }
@@ -7866,6 +7904,7 @@ class MusicService :
             // stops skipping and leaves the error on screen (notably on Android Auto) even while
             // playable songs remain in the queue.
             consecutivePlaybackErr = 0
+            consecutiveUnavailableSkips = 0
             scheduleCrossfade()
         }
 
@@ -8449,6 +8488,21 @@ class MusicService :
                     ?.uri
                     ?.toString()
             if (error.isContentUnavailable()) {
+                val knownUnplayable =
+                    generateSequence(error as Throwable) { it.cause }
+                        .take(16)
+                        .filterIsInstance<KnownUnplayableContentException>()
+                        .firstOrNull()
+                if (knownUnplayable != null) {
+                    // Already archived when YouTube first refused it; archiving every repeat skip
+                    // would flood the error log with the same song.
+                    Timber.tag("MusicService").i(
+                        "Skipped %s again without re-checking: %s",
+                        mediaId ?: "unknown",
+                        knownUnplayable.message,
+                    )
+                    return@runCatching
+                }
                 // No stream client could play the item (deleted, private, region-blocked, or refused
                 // by every client), so it is skipped. The skip is visible to the listener and the
                 // brief error dialog closes with it, so it is archived as a playback error together
@@ -8565,7 +8619,7 @@ class MusicService :
             // No retry can help, so skip the whole recovery chain; still honour the user's
             // "skip to next on error" choice instead of always skipping.
             Timber.tag("MusicService").i("Unavailable content, not retrying: %s", currentMediaId)
-            if (dataStore.get(AutoSkipNextOnErrorKey, true)) skipOnError() else stopOnError()
+            if (dataStore.get(AutoSkipNextOnErrorKey, true)) skipOnError(contentUnavailable = true) else stopOnError()
             return
         }
 
@@ -9132,6 +9186,38 @@ class MusicService :
     @Volatile
     private var lastUnavailableMediaId: String? = null
 
+    /** Cause of a skip served from [PlaybackErrorStore] without asking YouTube again. */
+    private class KnownUnplayableContentException(
+        message: String,
+    ) : IOException(message)
+
+    /**
+     * Fails fast for a song YouTube recently refused for good (private, deleted, or refused to
+     * every client) instead of asking every stream client again: the answer is already known and
+     * asking again only delays the skip by several seconds per song. The failure surfaces exactly
+     * like a fresh refusal, so [handlePlaybackError] skips or stops as usual.
+     *
+     * A fresh lookup still happens once the record ages out (see
+     * [PlaybackErrorRecord.skipsStreamRecheck]), after the error dialog's Retry, and whenever any
+     * audio of the song is cached or downloaded.
+     */
+    private fun throwIfKnownUnplayable(mediaId: String) {
+        if (forcedStreamRecheckMediaIds.remove(mediaId)) return
+        val record = playbackErrorStore.get(mediaId) ?: return
+        if (!record.skipsStreamRecheck()) return
+        val hasCachedAudio =
+            runCatching { downloadCache.getCachedSpans(mediaId).isNotEmpty() }.getOrDefault(false) ||
+                runCatching { playerCache.getCachedSpans(mediaId).isNotEmpty() }.getOrDefault(false)
+        if (hasCachedAudio) return
+        lastUnavailableMediaId = mediaId
+        val message = record.message ?: getString(R.string.error_no_stream)
+        throw PlaybackException(
+            message,
+            KnownUnplayableContentException(message),
+            ERROR_CODE_CONTENT_UNAVAILABLE,
+        )
+    }
+
     private fun resolvePlaybackDataSpec(
         dataSpec: DataSpec,
         consumer: StreamResolutionConsumer = StreamResolutionConsumer.FOREGROUND,
@@ -9140,6 +9226,7 @@ class MusicService :
             return dataSpec
         }
         val mediaId = dataSpec.key ?: return dataSpec
+        throwIfKnownUnplayable(mediaId)
         val storedFormat = database.getFormatByIdBlocking(mediaId)
         storedFormat?.let { format ->
             format.toCastMimeType()?.let { castMimeTypeCache.put(mediaId, it) }

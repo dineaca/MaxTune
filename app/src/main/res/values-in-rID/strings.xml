@@ -1206,4 +1206,10 @@
     <string name="playback_error_reason_no_format">Tidak ada format yang dapat diputar</string>
     <string name="playback_error_reason_unavailable">Video tidak tersedia</string>
     <string name="update_failed">Pembaruan gagal</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="other">%d lagu tidak dapat diputar di YouTube</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="other">Hapus %d lagu yang tidak dapat diputar dari playlist ini?</item>
+    </plurals>
 </resources>

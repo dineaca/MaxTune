@@ -804,4 +804,16 @@
     <string name="playback_error_reason_no_format">Немає формату для відтворення</string>
     <string name="playback_error_reason_unavailable">Відео недоступне</string>
     <string name="update_failed">Не вдалося оновити</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="one">%d пісню не можна відтворити на YouTube</item>
+        <item quantity="few">%d пісні не можна відтворити на YouTube</item>
+        <item quantity="many">%d пісень не можна відтворити на YouTube</item>
+        <item quantity="other">%d пісні не можна відтворити на YouTube</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="one">Видалити зі списку відтворення %d пісню, яку не можна відтворити?</item>
+        <item quantity="few">Видалити зі списку відтворення %d пісні, які не можна відтворити?</item>
+        <item quantity="many">Видалити зі списку відтворення %d пісень, які не можна відтворити?</item>
+        <item quantity="other">Видалити зі списку відтворення %d пісні, які не можна відтворити?</item>
+    </plurals>
 </resources>

@@ -1063,4 +1063,14 @@
     <string name="playback_error_reason_no_format">אין פורמט שניתן להשמיע</string>
     <string name="playback_error_reason_unavailable">הסרטון לא זמין</string>
     <string name="update_failed">העדכון נכשל</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="one">%d שיר לא זמין להשמעה ב-YouTube</item>
+        <item quantity="two">%d שירים לא זמינים להשמעה ב-YouTube</item>
+        <item quantity="other">%d שירים לא זמינים להשמעה ב-YouTube</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="one">להסיר מהפלייליסט %d שיר שלא ניתן להשמיע?</item>
+        <item quantity="two">להסיר מהפלייליסט %d שירים שלא ניתן להשמיע?</item>
+        <item quantity="other">להסיר מהפלייליסט %d שירים שלא ניתן להשמיע?</item>
+    </plurals>
 </resources>

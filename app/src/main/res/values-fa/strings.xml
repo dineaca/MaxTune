@@ -232,4 +232,12 @@
     <string name="playback_error_reason_no_format">قالب قابل پخش وجود ندارد</string>
     <string name="playback_error_reason_unavailable">ویدیو در دسترس نیست</string>
     <string name="update_failed">به‌روزرسانی ناموفق بود</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="one">%d آهنگ در YouTube پخش نمی‌شود</item>
+        <item quantity="other">%d آهنگ در YouTube پخش نمی‌شوند</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="one">%d آهنگ غیرقابل پخش از این فهرست پخش حذف شود؟</item>
+        <item quantity="other">%d آهنگ غیرقابل پخش از این فهرست پخش حذف شوند؟</item>
+    </plurals>
 </resources>

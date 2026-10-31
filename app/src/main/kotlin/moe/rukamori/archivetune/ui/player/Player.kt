@@ -327,10 +327,7 @@ fun BottomSheetPlayer(
     val currentRoute = navBackStackEntry?.destination?.route
     val retryPlayback =
         remember(playerConnection) {
-            {
-                playerConnection.player.prepare()
-                playerConnection.player.play()
-            }
+            playerConnection::retryPlayback
         }
     val dismissPlaybackError =
         remember(playerConnection) {

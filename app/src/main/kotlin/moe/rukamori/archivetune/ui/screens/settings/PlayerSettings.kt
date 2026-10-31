@@ -155,7 +155,7 @@ fun PlayerSettings(navController: NavController) {
     val (audioQuality, onAudioQualityChange) =
         rememberEnumPreference(
             AudioQualityKey,
-            defaultValue = AudioQuality.HIGH,
+            defaultValue = AudioQuality.AUTO,
         )
     val (persistentQueue, onPersistentQueueChange) =
         rememberPreference(

@@ -270,4 +270,16 @@
     <string name="playback_error_reason_no_format">Brak odtwarzalnego formatu</string>
     <string name="playback_error_reason_unavailable">Film niedostępny</string>
     <string name="update_failed">Aktualizacja nie powiodła się</string>
+    <plurals name="playlist_unplayable_songs">
+        <item quantity="one">%d utworu nie można odtworzyć w YouTube</item>
+        <item quantity="few">%d utworów nie można odtworzyć w YouTube</item>
+        <item quantity="many">%d utworów nie można odtworzyć w YouTube</item>
+        <item quantity="other">%d utworu nie można odtworzyć w YouTube</item>
+    </plurals>
+    <plurals name="remove_unplayable_songs_confirm">
+        <item quantity="one">Usunąć z tej playlisty %d utwór, którego nie można odtworzyć?</item>
+        <item quantity="few">Usunąć z tej playlisty %d utwory, których nie można odtworzyć?</item>
+        <item quantity="many">Usunąć z tej playlisty %d utworów, których nie można odtworzyć?</item>
+        <item quantity="other">Usunąć z tej playlisty %d utworu, których nie można odtworzyć?</item>
+    </plurals>
 </resources>
