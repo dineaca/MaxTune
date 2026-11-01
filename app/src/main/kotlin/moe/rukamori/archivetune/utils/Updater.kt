@@ -81,11 +81,12 @@ object Updater {
             "app-$releaseArtifactPrefix${BuildConfig.DEVICE}-$architecture-release.apk"
         }
 
-    private fun stableReleaseArtifactName(): String = releaseArtifactName(BuildConfig.ARCHITECTURE)
+    private fun stableReleaseArtifactName(): String =
+        releaseArtifactName(InstalledApkArchitecture.get(App.instance))
 
     // Releases publish some distributions (e.g. FOSS) only as a universal APK, which also runs on
     // this build's architecture; it is used when no architecture-specific asset exists.
-    private fun universalReleaseArtifactName(): String = releaseArtifactName("universal")
+    private fun universalReleaseArtifactName(): String = releaseArtifactName(InstalledApkArchitecture.UNIVERSAL)
 
     private data class SemVer(
         val major: Int,

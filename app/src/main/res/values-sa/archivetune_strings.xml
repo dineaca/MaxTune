@@ -253,10 +253,15 @@
     <string name="about_tagline">निःशुल्कं मुक्तस्रोतं YouTube सङ्गीतवादकम्</string>
     <string name="about_section_support_community">सहायता समुदायः च</string>
     <string name="about_section_legal">विधिविषयकम्</string>
-    <string name="about_donate_subtitle">Ko-fi इत्यत्र विकासं समर्थयतु</string>
+    <string name="about_donate_subtitle">MaxTune निःशुल्कं वर्धमानं च स्थापयितुं साहाय्यं करोतु</string>
     <string name="about_github_subtitle">मूलसङ्केतः, समस्याः, संस्करणानि च</string>
     <string name="about_telegram_subtitle">समुदायः घोषणाः च</string>
     <string name="about_privacy_subtitle">गोपनीयतानीतिः</string>
     <string name="about_legal_notice_subtitle">GNU GPL v3 · प्रत्याभूतिः नास्ति</string>
     <string name="about_license_subtitle">मुक्तस्रोतग्रन्थालयाः</string>
+    <string name="download_report_title">डाउनलोड् समाप्तम्</string>
+    <plurals name="download_report_failed">
+        <item quantity="one">%d गीतं डाउनलोड् कर्तुं न शक्तम्। “डाउनलोड्स् प्रबन्धयतु” इत्यत्र द्रष्टुं स्पृशतु।</item>
+        <item quantity="other">%d गीतानि डाउनलोड् कर्तुं न शक्तानि। “डाउनलोड्स् प्रबन्धयतु” इत्यत्र द्रष्टुं स्पृशतु।</item>
+    </plurals>
 </resources>

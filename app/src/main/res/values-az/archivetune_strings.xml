@@ -431,10 +431,15 @@
     <string name="about_tagline">Pulsuz və açıq mənbəli YouTube musiqi pleyeri</string>
     <string name="about_section_support_community">Dəstək və icma</string>
     <string name="about_section_legal">Hüquqi</string>
-    <string name="about_donate_subtitle">Ko-fi-da inkişafı dəstəklə</string>
+    <string name="about_donate_subtitle">MaxTune-un pulsuz qalmasına və inkişafına kömək et</string>
     <string name="about_github_subtitle">Mənbə kodu, problemlər və buraxılışlar</string>
     <string name="about_telegram_subtitle">İcma və elanlar</string>
     <string name="about_privacy_subtitle">Məxfilik siyasəti</string>
     <string name="about_legal_notice_subtitle">GNU GPL v3 · zəmanət yoxdur</string>
     <string name="about_license_subtitle">Açıq mənbəli kitabxanalar</string>
+    <string name="download_report_title">Yükləmələr tamamlandı</string>
+    <plurals name="download_report_failed">
+        <item quantity="one">%d mahnı yüklənə bilmədi. Onu «Yükləmələri idarə et» bölməsində görmək üçün toxunun.</item>
+        <item quantity="other">%d mahnı yüklənə bilmədi. Onları «Yükləmələri idarə et» bölməsində görmək üçün toxunun.</item>
+    </plurals>
 </resources>

@@ -544,10 +544,17 @@
     <string name="about_tagline">Безкоштовний музичний плеєр YouTube з відкритим кодом</string>
     <string name="about_section_support_community">Підтримка та спільнота</string>
     <string name="about_section_legal">Правова інформація</string>
-    <string name="about_donate_subtitle">Підтримати розробку на Ko-fi</string>
+    <string name="about_donate_subtitle">Допоможіть MaxTune залишатися безкоштовним і розвиватися</string>
     <string name="about_github_subtitle">Вихідний код, задачі та випуски</string>
     <string name="about_telegram_subtitle">Спільнота та оголошення</string>
     <string name="about_privacy_subtitle">Політика конфіденційності</string>
     <string name="about_legal_notice_subtitle">GNU GPL v3 · без гарантій</string>
     <string name="about_license_subtitle">Бібліотеки з відкритим кодом</string>
+    <string name="download_report_title">Завантаження завершено</string>
+    <plurals name="download_report_failed">
+        <item quantity="one">Не вдалося завантажити %d пісню. Торкніться, щоб побачити її в розділі «Керування завантаженнями».</item>
+        <item quantity="few">Не вдалося завантажити %d пісні. Торкніться, щоб побачити їх у розділі «Керування завантаженнями».</item>
+        <item quantity="many">Не вдалося завантажити %d пісень. Торкніться, щоб побачити їх у розділі «Керування завантаженнями».</item>
+        <item quantity="other">Не вдалося завантажити %d пісні. Торкніться, щоб побачити їх у розділі «Керування завантаженнями».</item>
+    </plurals>
 </resources>

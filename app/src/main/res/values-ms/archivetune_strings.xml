@@ -305,10 +305,14 @@
     <string name="about_tagline">Pemain muzik YouTube percuma dan sumber terbuka</string>
     <string name="about_section_support_community">Sokongan &amp; komuniti</string>
     <string name="about_section_legal">Undang-undang</string>
-    <string name="about_donate_subtitle">Sokong pembangunan di Ko-fi</string>
+    <string name="about_donate_subtitle">Bantu MaxTune kekal percuma dan terus bertambah baik</string>
     <string name="about_github_subtitle">Kod sumber, isu dan keluaran</string>
     <string name="about_telegram_subtitle">Komuniti dan pengumuman</string>
     <string name="about_privacy_subtitle">Dasar privasi</string>
     <string name="about_legal_notice_subtitle">GNU GPL v3 · tiada waranti</string>
     <string name="about_license_subtitle">Pustaka sumber terbuka</string>
+    <string name="download_report_title">Muat turun selesai</string>
+    <plurals name="download_report_failed">
+        <item quantity="other">%d lagu tidak dapat dimuat turun. Ketik untuk melihatnya dalam “Urus muat turun”.</item>
+    </plurals>
 </resources>

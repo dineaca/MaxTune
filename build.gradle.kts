@@ -39,9 +39,9 @@ subprojects {
 }
 
 subprojects {
-    tasks.matching { task ->
-        task.name.startsWith("assemble") &&
-            (task.name.endsWith("Debug") || task.name.endsWith("Nightly"))
+    // Filter on the name only, so tasks that never run are not realized.
+    tasks.named { name ->
+        name.startsWith("assemble") && (name.endsWith("Debug") || name.endsWith("Nightly"))
     }.configureEach {
         dependsOn(rootProject.tasks.named("spotlessApply"))
     }
@@ -58,15 +58,6 @@ subprojects {
                     )
                 }
             }
-        }
-    }
-}
-
-// Force Gradle to fetch fresh SNAPSHOTs instead of turning off the build cache
-subprojects {
-    configurations.configureEach {
-        resolutionStrategy {
-            cacheChangingModulesFor(0, "seconds")
         }
     }
 }

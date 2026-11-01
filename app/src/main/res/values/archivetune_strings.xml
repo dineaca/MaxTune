@@ -1007,10 +1007,15 @@
     <string name="about_tagline">Free and open-source YouTube music player</string>
     <string name="about_section_support_community">Support &amp; community</string>
     <string name="about_section_legal">Legal</string>
-    <string name="about_donate_subtitle">Support development on Ko-fi</string>
+    <string name="about_donate_subtitle">Help keep MaxTune free and improving</string>
     <string name="about_github_subtitle">Source code, issues and releases</string>
     <string name="about_telegram_subtitle">Community and announcements</string>
     <string name="about_privacy_subtitle">Privacy policy</string>
     <string name="about_legal_notice_subtitle">GNU GPL v3 · no warranty</string>
     <string name="about_license_subtitle">Open-source libraries</string>
+    <string name="download_report_title">Downloads finished</string>
+    <plurals name="download_report_failed">
+        <item quantity="one">%d song couldn\'t be downloaded. Tap to see it in Manage downloads.</item>
+        <item quantity="other">%d songs couldn\'t be downloaded. Tap to see them in Manage downloads.</item>
+    </plurals>
 </resources>

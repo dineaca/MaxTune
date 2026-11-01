@@ -957,10 +957,16 @@
     <string name="about_tagline">Lecteur de musique YouTube libre et open source</string>
     <string name="about_section_support_community">Soutien et communauté</string>
     <string name="about_section_legal">Mentions légales</string>
-    <string name="about_donate_subtitle">Soutenir le développement sur Ko-fi</string>
+    <string name="about_donate_subtitle">Aidez MaxTune à rester gratuit et à progresser</string>
     <string name="about_github_subtitle">Code source, signalements et versions</string>
     <string name="about_telegram_subtitle">Communauté et annonces</string>
     <string name="about_privacy_subtitle">Politique de confidentialité</string>
     <string name="about_legal_notice_subtitle">GNU GPL v3 · sans garantie</string>
     <string name="about_license_subtitle">Bibliothèques open source</string>
+    <string name="download_report_title">Téléchargements terminés</string>
+    <plurals name="download_report_failed">
+        <item quantity="one">%d titre n’a pas pu être téléchargé. Touchez pour le voir dans « Gérer les téléchargements ».</item>
+        <item quantity="many">%d titres n’ont pas pu être téléchargés. Touchez pour les voir dans « Gérer les téléchargements ».</item>
+        <item quantity="other">%d titres n’ont pas pu être téléchargés. Touchez pour les voir dans « Gérer les téléchargements ».</item>
+    </plurals>
 </resources>

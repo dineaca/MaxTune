@@ -936,10 +936,14 @@
     <string name="about_tagline">免費開源的 YouTube 音樂播放器</string>
     <string name="about_section_support_community">支援與社群</string>
     <string name="about_section_legal">法律資訊</string>
-    <string name="about_donate_subtitle">在 Ko-fi 上支持開發</string>
+    <string name="about_donate_subtitle">幫助 MaxTune 保持免費並持續改進</string>
     <string name="about_github_subtitle">原始碼、問題回報與版本發佈</string>
     <string name="about_telegram_subtitle">社群與公告</string>
     <string name="about_privacy_subtitle">隱私權政策</string>
     <string name="about_legal_notice_subtitle">GNU GPL v3 · 不提供任何擔保</string>
     <string name="about_license_subtitle">開源程式庫</string>
+    <string name="download_report_title">下載已完成</string>
+    <plurals name="download_report_failed">
+        <item quantity="other">%d 首歌曲無法下載。輕觸即可在「管理下載」中查看。</item>
+    </plurals>
 </resources>

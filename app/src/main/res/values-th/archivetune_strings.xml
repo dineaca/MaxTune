@@ -385,10 +385,14 @@
     <string name="about_tagline">เครื่องเล่นเพลง YouTube ฟรีและโอเพนซอร์ส</string>
     <string name="about_section_support_community">การสนับสนุนและชุมชน</string>
     <string name="about_section_legal">ข้อมูลทางกฎหมาย</string>
-    <string name="about_donate_subtitle">สนับสนุนการพัฒนาบน Ko-fi</string>
+    <string name="about_donate_subtitle">ช่วยให้ MaxTune ใช้ฟรีและพัฒนาต่อไป</string>
     <string name="about_github_subtitle">ซอร์สโค้ด ปัญหา และรุ่นที่เผยแพร่</string>
     <string name="about_telegram_subtitle">ชุมชนและประกาศ</string>
     <string name="about_privacy_subtitle">นโยบายความเป็นส่วนตัว</string>
     <string name="about_legal_notice_subtitle">GNU GPL v3 · ไม่มีการรับประกัน</string>
     <string name="about_license_subtitle">ไลบรารีโอเพนซอร์ส</string>
+    <string name="download_report_title">ดาวน์โหลดเสร็จสิ้น</string>
+    <plurals name="download_report_failed">
+        <item quantity="other">ดาวน์โหลดเพลงไม่ได้ %d เพลง แตะเพื่อดูใน “จัดการการดาวน์โหลด”</item>
+    </plurals>
 </resources>

@@ -896,10 +896,19 @@
     <string name="about_tagline">مشغّل موسيقى YouTube مجاني ومفتوح المصدر</string>
     <string name="about_section_support_community">الدعم والمجتمع</string>
     <string name="about_section_legal">المعلومات القانونية</string>
-    <string name="about_donate_subtitle">ادعم التطوير عبر Ko-fi</string>
+    <string name="about_donate_subtitle">ساعد في إبقاء MaxTune مجانيًا ومواصلة تحسينه</string>
     <string name="about_github_subtitle">الشيفرة المصدرية والمشكلات والإصدارات</string>
     <string name="about_telegram_subtitle">المجتمع والإعلانات</string>
     <string name="about_privacy_subtitle">سياسة الخصوصية</string>
     <string name="about_legal_notice_subtitle">GNU GPL v3 · بلا أي ضمان</string>
     <string name="about_license_subtitle">مكتبات مفتوحة المصدر</string>
+    <string name="download_report_title">اكتملت التنزيلات</string>
+    <plurals name="download_report_failed">
+        <item quantity="zero">تعذّر تنزيل %d أغنية. انقر لعرضها في «إدارة التنزيلات».</item>
+        <item quantity="one">تعذّر تنزيل %d أغنية. انقر لعرضها في «إدارة التنزيلات».</item>
+        <item quantity="two">تعذّر تنزيل %d أغنيتين. انقر لعرضهما في «إدارة التنزيلات».</item>
+        <item quantity="few">تعذّر تنزيل %d أغانٍ. انقر لعرضها في «إدارة التنزيلات».</item>
+        <item quantity="many">تعذّر تنزيل %d أغنية. انقر لعرضها في «إدارة التنزيلات».</item>
+        <item quantity="other">تعذّر تنزيل %d أغنية. انقر لعرضها في «إدارة التنزيلات».</item>
+    </plurals>
 </resources>

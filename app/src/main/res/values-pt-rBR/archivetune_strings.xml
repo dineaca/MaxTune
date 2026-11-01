@@ -956,10 +956,16 @@
     <string name="about_tagline">Player de música do YouTube gratuito e de código aberto</string>
     <string name="about_section_support_community">Apoio e comunidade</string>
     <string name="about_section_legal">Informações legais</string>
-    <string name="about_donate_subtitle">Apoie o desenvolvimento no Ko-fi</string>
+    <string name="about_donate_subtitle">Ajude o MaxTune a continuar gratuito e evoluindo</string>
     <string name="about_github_subtitle">Código-fonte, problemas e versões</string>
     <string name="about_telegram_subtitle">Comunidade e anúncios</string>
     <string name="about_privacy_subtitle">Política de privacidade</string>
     <string name="about_legal_notice_subtitle">GNU GPL v3 · sem garantia</string>
     <string name="about_license_subtitle">Bibliotecas de código aberto</string>
+    <string name="download_report_title">Downloads concluídos</string>
+    <plurals name="download_report_failed">
+        <item quantity="one">Não foi possível baixar %d música. Toque para vê-la em “Gerenciar downloads”.</item>
+        <item quantity="many">Não foi possível baixar %d músicas. Toque para vê-las em “Gerenciar downloads”.</item>
+        <item quantity="other">Não foi possível baixar %d músicas. Toque para vê-las em “Gerenciar downloads”.</item>
+    </plurals>
 </resources>

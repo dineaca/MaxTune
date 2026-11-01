@@ -642,10 +642,16 @@
     <string name="about_tagline">נגן מוזיקת YouTube חינמי בקוד פתוח</string>
     <string name="about_section_support_community">תמיכה וקהילה</string>
     <string name="about_section_legal">מידע משפטי</string>
-    <string name="about_donate_subtitle">תמיכה בפיתוח דרך Ko-fi</string>
+    <string name="about_donate_subtitle">עזרו ל-MaxTune להישאר חינמי ולהשתפר</string>
     <string name="about_github_subtitle">קוד מקור, דיווחי באגים וגרסאות</string>
     <string name="about_telegram_subtitle">קהילה והודעות</string>
     <string name="about_privacy_subtitle">מדיניות פרטיות</string>
     <string name="about_legal_notice_subtitle">GNU GPL v3 · ללא אחריות</string>
     <string name="about_license_subtitle">ספריות קוד פתוח</string>
+    <string name="download_report_title">ההורדות הסתיימו</string>
+    <plurals name="download_report_failed">
+        <item quantity="one">לא ניתן היה להוריד %d שיר. אפשר להקיש כדי לראות אותו ב„ניהול הורדות”.</item>
+        <item quantity="two">לא ניתן היה להוריד %d שירים. אפשר להקיש כדי לראות אותם ב„ניהול הורדות”.</item>
+        <item quantity="other">לא ניתן היה להוריד %d שירים. אפשר להקיש כדי לראות אותם ב„ניהול הורדות”.</item>
+    </plurals>
 </resources>

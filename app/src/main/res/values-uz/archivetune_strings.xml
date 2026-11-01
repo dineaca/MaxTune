@@ -256,10 +256,15 @@
     <string name="about_tagline">Bepul va ochiq kodli YouTube musiqa pleyeri</string>
     <string name="about_section_support_community">Qoʻllab-quvvatlash va hamjamiyat</string>
     <string name="about_section_legal">Huquqiy maʼlumot</string>
-    <string name="about_donate_subtitle">Ko-fi orqali ishlab chiqishni qoʻllab-quvvatlang</string>
+    <string name="about_donate_subtitle">MaxTune bepul qolishi va rivojlanishiga yordam bering</string>
     <string name="about_github_subtitle">Manba kodi, muammolar va relizlar</string>
     <string name="about_telegram_subtitle">Hamjamiyat va eʼlonlar</string>
     <string name="about_privacy_subtitle">Maxfiylik siyosati</string>
     <string name="about_legal_notice_subtitle">GNU GPL v3 · kafolatsiz</string>
     <string name="about_license_subtitle">Ochiq kodli kutubxonalar</string>
+    <string name="download_report_title">Yuklab olish tugadi</string>
+    <plurals name="download_report_failed">
+        <item quantity="one">%d ta qo‘shiqni yuklab olib bo‘lmadi. Uni “Yuklab olinganlarni boshqarish” bo‘limida ko‘rish uchun bosing.</item>
+        <item quantity="other">%d ta qo‘shiqni yuklab olib bo‘lmadi. Ularni “Yuklab olinganlarni boshqarish” bo‘limida ko‘rish uchun bosing.</item>
+    </plurals>
 </resources>

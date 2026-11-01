@@ -24,6 +24,7 @@ import androidx.media3.exoplayer.scheduler.PlatformScheduler
 import androidx.media3.exoplayer.scheduler.Scheduler
 import dagger.hilt.android.AndroidEntryPoint
 import moe.rukamori.archivetune.R
+import moe.rukamori.archivetune.downloads.DownloadReportNotifier
 import moe.rukamori.archivetune.downloads.RestoredDownloadsNotifications
 import moe.rukamori.archivetune.downloads.RestoredDownloadsRepository
 import timber.log.Timber
@@ -43,6 +44,10 @@ class ExoDownloadService :
 
     @Inject
     lateinit var restoredDownloads: RestoredDownloadsRepository
+
+    // Injected only to exist before any download runs; it reports finished runs on its own.
+    @Inject
+    lateinit var downloadReport: DownloadReportNotifier
 
     override fun onStartCommand(
         intent: Intent?,

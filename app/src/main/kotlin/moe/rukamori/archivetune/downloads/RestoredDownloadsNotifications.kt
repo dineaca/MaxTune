@@ -135,7 +135,7 @@ internal class RestoredDownloadsNotifications(
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
             )
 
-        private fun openManageDownloadsIntent(context: Context): PendingIntent =
+        fun openManageDownloadsIntent(context: Context): PendingIntent =
             PendingIntent.getActivity(
                 context,
                 REQUEST_OPEN,

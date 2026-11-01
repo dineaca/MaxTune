@@ -322,10 +322,15 @@
     <string name="about_tagline">இலவச, திறந்த மூல YouTube இசை இயக்கி</string>
     <string name="about_section_support_community">ஆதரவு மற்றும் சமூகம்</string>
     <string name="about_section_legal">சட்டத் தகவல்</string>
-    <string name="about_donate_subtitle">Ko-fi-இல் மேம்பாட்டை ஆதரியுங்கள்</string>
+    <string name="about_donate_subtitle">MaxTune-ஐ இலவசமாகவும் மேம்பட்டு வருவதாகவும் வைத்திருக்க உதவுங்கள்</string>
     <string name="about_github_subtitle">மூலக் குறியீடு, சிக்கல்கள் மற்றும் வெளியீடுகள்</string>
     <string name="about_telegram_subtitle">சமூகம் மற்றும் அறிவிப்புகள்</string>
     <string name="about_privacy_subtitle">தனியுரிமைக் கொள்கை</string>
     <string name="about_legal_notice_subtitle">GNU GPL v3 · உத்தரவாதம் இல்லை</string>
     <string name="about_license_subtitle">திறந்த மூல நூலகங்கள்</string>
+    <string name="download_report_title">பதிவிறக்கங்கள் முடிந்தன</string>
+    <plurals name="download_report_failed">
+        <item quantity="one">%d பாடலைப் பதிவிறக்க முடியவில்லை. “பதிவிறக்கங்களை நிர்வகி” இல் பார்க்க தட்டவும்.</item>
+        <item quantity="other">%d பாடல்களைப் பதிவிறக்க முடியவில்லை. “பதிவிறக்கங்களை நிர்வகி” இல் பார்க்க தட்டவும்.</item>
+    </plurals>
 </resources>

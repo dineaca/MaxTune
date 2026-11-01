@@ -880,10 +880,19 @@
     <string name="about_tagline">مشغّل مزيكا YouTube مجاني ومفتوح المصدر</string>
     <string name="about_section_support_community">الدعم والمجتمع</string>
     <string name="about_section_legal">قانوني</string>
-    <string name="about_donate_subtitle">ادعم التطوير على Ko-fi</string>
+    <string name="about_donate_subtitle">ساعد MaxTune يفضل مجاني ويفضل يتحسّن</string>
     <string name="about_github_subtitle">الكود المصدري والمشاكل والإصدارات</string>
     <string name="about_telegram_subtitle">المجتمع والإعلانات</string>
     <string name="about_privacy_subtitle">سياسة الخصوصية</string>
     <string name="about_legal_notice_subtitle">GNU GPL v3 · من غير ضمان</string>
     <string name="about_license_subtitle">مكتبات مفتوحة المصدر</string>
+    <string name="download_report_title">التنزيلات خلصت</string>
+    <plurals name="download_report_failed">
+        <item quantity="zero">%d أغنية ماتنزلتش. دوس عشان تشوفها في «إدارة التنزيلات».</item>
+        <item quantity="one">%d أغنية ماتنزلتش. دوس عشان تشوفها في «إدارة التنزيلات».</item>
+        <item quantity="two">%d أغنيتين ماتنزلوش. دوس عشان تشوفهم في «إدارة التنزيلات».</item>
+        <item quantity="few">%d أغاني ماتنزلوش. دوس عشان تشوفهم في «إدارة التنزيلات».</item>
+        <item quantity="many">%d أغنية ماتنزلوش. دوس عشان تشوفهم في «إدارة التنزيلات».</item>
+        <item quantity="other">%d أغنية ماتنزلوش. دوس عشان تشوفهم في «إدارة التنزيلات».</item>
+    </plurals>
 </resources>

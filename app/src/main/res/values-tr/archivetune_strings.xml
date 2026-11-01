@@ -938,10 +938,15 @@
     <string name="about_tagline">Ücretsiz ve açık kaynaklı YouTube müzik çalar</string>
     <string name="about_section_support_community">Destek ve topluluk</string>
     <string name="about_section_legal">Yasal</string>
-    <string name="about_donate_subtitle">Geliştirmeyi Ko-fi\'da destekle</string>
+    <string name="about_donate_subtitle">MaxTune\'un ücretsiz kalmasına ve gelişmesine yardım et</string>
     <string name="about_github_subtitle">Kaynak kodu, sorunlar ve sürümler</string>
     <string name="about_telegram_subtitle">Topluluk ve duyurular</string>
     <string name="about_privacy_subtitle">Gizlilik politikası</string>
     <string name="about_legal_notice_subtitle">GNU GPL v3 · garanti yok</string>
     <string name="about_license_subtitle">Açık kaynaklı kütüphaneler</string>
+    <string name="download_report_title">İndirmeler tamamlandı</string>
+    <plurals name="download_report_failed">
+        <item quantity="one">%d şarkı indirilemedi. “İndirilenleri yönet” bölümünde görmek için dokunun.</item>
+        <item quantity="other">%d şarkı indirilemedi. “İndirilenleri yönet” bölümünde görmek için dokunun.</item>
+    </plurals>
 </resources>

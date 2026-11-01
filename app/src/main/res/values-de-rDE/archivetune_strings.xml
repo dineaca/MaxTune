@@ -848,10 +848,15 @@
     <string name="about_tagline">Kostenloser Open-Source-YouTube-Musikplayer</string>
     <string name="about_section_support_community">Unterstützung &amp; Community</string>
     <string name="about_section_legal">Rechtliches</string>
-    <string name="about_donate_subtitle">Die Entwicklung auf Ko-fi unterstützen</string>
+    <string name="about_donate_subtitle">Hilf mit, MaxTune kostenlos zu halten und weiter zu verbessern</string>
     <string name="about_github_subtitle">Quellcode, Issues und Releases</string>
     <string name="about_telegram_subtitle">Community und Ankündigungen</string>
     <string name="about_privacy_subtitle">Datenschutzerklärung</string>
     <string name="about_legal_notice_subtitle">GNU GPL v3 · keine Gewährleistung</string>
     <string name="about_license_subtitle">Open-Source-Bibliotheken</string>
+    <string name="download_report_title">Downloads abgeschlossen</string>
+    <plurals name="download_report_failed">
+        <item quantity="one">%d Song konnte nicht heruntergeladen werden. Tippe, um ihn unter „Downloads verwalten“ zu sehen.</item>
+        <item quantity="other">%d Songs konnten nicht heruntergeladen werden. Tippe, um sie unter „Downloads verwalten“ zu sehen.</item>
+    </plurals>
 </resources>

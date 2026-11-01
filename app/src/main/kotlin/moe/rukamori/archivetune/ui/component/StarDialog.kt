@@ -68,7 +68,8 @@ fun StarDialog(
 
             Button(
                 onClick = {
-                    uriHandler.openUri("https://ko-fi.com/dineaca")
+                    // README "💖 Support MaxTune" section, same target as the About screen's Donate row.
+                    uriHandler.openUri("https://github.com/dineaca/MaxTune#-support-maxtune")
                     onSupport()
                 },
                 modifier = Modifier.fillMaxWidth(),

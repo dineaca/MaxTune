@@ -150,10 +150,17 @@ class DownloadUtil
         val downloads = MutableStateFlow<Map<String, Download>>(emptyMap())
 
         private val resolvedNetworkDataSourceFactory =
-            ResolvingDataSource.Factory(
-                OkHttpDataSource.Factory(mediaOkHttpClient),
-                ::resolveDownloadDataSpec,
-            )
+            OkHttpDataSource.Factory(mediaOkHttpClient).let { httpFactory ->
+                ResolvingDataSource.Factory(
+                    // googlevideo throttles one request for a whole stream to about twice real time,
+                    // which makes a long mix take most of an hour; bounded ranges, as playback
+                    // uses, are served at full speed.
+                    DataSource.Factory {
+                        ChunkedDataSource(httpFactory.createDataSource(), MusicService.CHUNK_LENGTH)
+                    },
+                    ::resolveDownloadDataSpec,
+                )
+            }
 
         private val invalidatingNetworkDataSourceFactory =
             DataSource.Factory {
@@ -233,11 +240,14 @@ class DownloadUtil
                                 playbackCacheReuseIds.remove(download.request.id)
                                 invalidateResolvedStream(download.request.id)
                                 if (finalException.isContentUnavailable()) {
-                                    // Deleted, private or region-blocked on YouTube: no retry or app
-                                    // change can download it, so it is not recorded as an error.
-                                    Timber.tag(TAG).w(
-                                        "Download skipped for %s: content is unavailable on YouTube",
+                                    // Deleted, private or region-blocked on YouTube: it is not retried,
+                                    // but it is still archived, since otherwise nothing explains the
+                                    // failed download left in Manage downloads.
+                                    Timber.tag(TAG).e(
+                                        "Download failed for %s: the video is unavailable on YouTube " +
+                                            "(deleted, private or region-blocked), so it is not retried (cause=%s)",
                                         download.request.id,
+                                        finalException.sanitizedCauseChain(),
                                     )
                                 } else {
                                     Timber.tag(TAG).e(

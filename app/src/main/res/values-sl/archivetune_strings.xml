@@ -265,10 +265,17 @@
     <string name="about_tagline">Brezplačen odprtokodni predvajalnik glasbe YouTube</string>
     <string name="about_section_support_community">Podpora in skupnost</string>
     <string name="about_section_legal">Pravne informacije</string>
-    <string name="about_donate_subtitle">Podprite razvoj na Ko-fi</string>
+    <string name="about_donate_subtitle">Pomagajte, da MaxTune ostane brezplačen in se izboljšuje</string>
     <string name="about_github_subtitle">Izvorna koda, težave in izdaje</string>
     <string name="about_telegram_subtitle">Skupnost in obvestila</string>
     <string name="about_privacy_subtitle">Pravilnik o zasebnosti</string>
     <string name="about_legal_notice_subtitle">GNU GPL v3 · brez garancije</string>
     <string name="about_license_subtitle">Odprtokodne knjižnice</string>
+    <string name="download_report_title">Prenosi so končani</string>
+    <plurals name="download_report_failed">
+        <item quantity="one">Ni bilo mogoče prenesti %d skladbe. Tapnite, da jo vidite v razdelku »Upravljanje prenosov«.</item>
+        <item quantity="two">Ni bilo mogoče prenesti %d skladb. Tapnite, da ju vidite v razdelku »Upravljanje prenosov«.</item>
+        <item quantity="few">Ni bilo mogoče prenesti %d skladb. Tapnite, da jih vidite v razdelku »Upravljanje prenosov«.</item>
+        <item quantity="other">Ni bilo mogoče prenesti %d skladb. Tapnite, da jih vidite v razdelku »Upravljanje prenosov«.</item>
+    </plurals>
 </resources>

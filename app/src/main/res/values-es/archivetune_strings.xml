@@ -957,10 +957,16 @@
     <string name="about_tagline">Reproductor de música de YouTube libre y de código abierto</string>
     <string name="about_section_support_community">Apoyo y comunidad</string>
     <string name="about_section_legal">Información legal</string>
-    <string name="about_donate_subtitle">Apoya el desarrollo en Ko-fi</string>
+    <string name="about_donate_subtitle">Ayuda a que MaxTune siga siendo gratis y mejorando</string>
     <string name="about_github_subtitle">Código fuente, incidencias y versiones</string>
     <string name="about_telegram_subtitle">Comunidad y anuncios</string>
     <string name="about_privacy_subtitle">Política de privacidad</string>
     <string name="about_legal_notice_subtitle">GNU GPL v3 · sin garantía</string>
     <string name="about_license_subtitle">Bibliotecas de código abierto</string>
+    <string name="download_report_title">Descargas finalizadas</string>
+    <plurals name="download_report_failed">
+        <item quantity="one">No se pudo descargar %d canción. Toca para verla en «Administrar descargas».</item>
+        <item quantity="many">No se pudieron descargar %d canciones. Toca para verlas en «Administrar descargas».</item>
+        <item quantity="other">No se pudieron descargar %d canciones. Toca para verlas en «Administrar descargas».</item>
+    </plurals>
 </resources>

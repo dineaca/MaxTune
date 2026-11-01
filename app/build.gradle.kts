@@ -59,6 +59,8 @@ val hasReleaseSigningConfig =
         releaseStorePassword != null &&
         releaseKeyAlias != null &&
         releaseKeyPassword != null
+val abiSplitsEnabled =
+    providers.gradleProperty("maxtune.abiSplits").orNull?.trim()?.toBooleanStrictOrNull() ?: true
 android {
     namespace = "moe.rukamori.archivetune"
     compileSdk = 37
@@ -135,7 +137,7 @@ android {
         buildConfigField("String", "RELEASE_GITHUB_REPO", releaseGithubRepo.asBuildConfigString())
     }
 
-    flavorDimensions += listOf("distribution", "device", "abi")
+    flavorDimensions += listOf("distribution", "device")
     productFlavors {
         create("gms") {
             dimension = "distribution"
@@ -164,32 +166,17 @@ android {
             dimension = "device"
             buildConfigField("String", "DEVICE", "\"tv\"")
         }
-        create("universal") {
-            dimension = "abi"
-            ndk {
-                abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
-            }
-            buildConfigField("String", "ARCHITECTURE", "\"universal\"")
-        }
-        create("arm64") {
-            dimension = "abi"
-            ndk { abiFilters += "arm64-v8a" }
-            buildConfigField("String", "ARCHITECTURE", "\"arm64\"")
-        }
-        create("armeabi") {
-            dimension = "abi"
-            ndk { abiFilters += "armeabi-v7a" }
-            buildConfigField("String", "ARCHITECTURE", "\"armeabi\"")
-        }
-        create("x86") {
-            dimension = "abi"
-            ndk { abiFilters += "x86" }
-            buildConfigField("String", "ARCHITECTURE", "\"x86\"")
-        }
-        create("x86_64") {
-            dimension = "abi"
-            ndk { abiFilters += "x86_64" }
-            buildConfigField("String", "ARCHITECTURE", "\"x86_64\"")
+    }
+
+    // One compile per variant produces an APK for each ABI plus a universal APK. The installed
+    // APK's ABI is read at runtime (InstalledApkArchitecture), as the splits share one BuildConfig.
+    // Set maxtune.abiSplits=false (e.g. in ~/.gradle/gradle.properties) for a single universal APK.
+    splits {
+        abi {
+            isEnable = abiSplitsEnabled
+            reset()
+            include("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+            isUniversalApk = true
         }
     }
 
@@ -251,8 +238,8 @@ android {
     sourceSets {
         // LeakCanary wiring is identical for the two variants that bundle the library; keeping one
         // copy is what stops them from drifting apart.
-        getByName("debug") { kotlin.srcDir("src/leakcanary/kotlin") }
-        getByName("nightly") { kotlin.srcDir("src/leakcanary/kotlin") }
+        getByName("debug") { kotlin.directories.add("src/leakcanary/kotlin") }
+        getByName("nightly") { kotlin.directories.add("src/leakcanary/kotlin") }
     }
 
     compileOptions {
@@ -288,7 +275,9 @@ android {
             useLegacyPackaging = false
             keepDebugSymbols += listOf(
                 "**/libandroidx.graphics.path.so",
-                "**/libdatastore_shared_counter.so"
+                "**/libdatastore_shared_counter.so",
+                // Shipped by quickjs-kt; AGP cannot strip it and packages it as-is anyway.
+                "**/libquickjs.so",
             )
         }
         resources {
@@ -310,7 +299,7 @@ ksp {
 }
 
 dependencies {
-    implementation("androidx.car.app:app:1.7.0")
+    implementation(libs.androidx.car.app)
     implementation(libs.guava)
     implementation(libs.coroutines.guava)
     implementation(libs.concurrent.futures)
@@ -320,14 +309,14 @@ dependencies {
     implementation(libs.hilt.navigation)
     implementation(libs.datastore)
     implementation(libs.work.runtime)
-    implementation("androidx.browser:browser:1.10.0")
+    implementation(libs.androidx.browser)
 
     implementation(libs.compose.runtime)
     implementation(libs.compose.foundation)
     implementation(libs.compose.ui)
     implementation(libs.compose.ui.util)
-    compileOnly("androidx.compose.ui:ui-tooling-preview:${libs.versions.compose.get()}")
-    debugImplementation("androidx.compose.ui:ui-tooling-preview:${libs.versions.compose.get()}")
+    compileOnly(libs.compose.ui.tooling.preview)
+    debugImplementation(libs.compose.ui.tooling.preview)
     debugImplementation(libs.compose.ui.tooling)
     debugImplementation(libs.leakcanary.android)
     add("nightlyImplementation", libs.leakcanary.android)
@@ -360,19 +349,19 @@ dependencies {
     implementation(libs.shimmer)
 
     // Glance Widget support
-    implementation("androidx.glance:glance:1.1.1")
-    implementation("androidx.glance:glance-appwidget:1.1.1")
-    implementation("androidx.glance:glance-material3:1.1.1")
+    implementation(libs.glance)
+    implementation(libs.glance.appwidget)
+    implementation(libs.glance.material3)
 
     implementation(libs.media3)
-    implementation("androidx.media3:media3-exoplayer-hls:${libs.versions.media3.get()}")
+    implementation(libs.media3.exoplayer.hls)
     implementation(libs.media3.session)
     implementation(libs.media3.okhttp)
-    implementation("androidx.media3:media3-ui:${libs.versions.media3.get()}")
-    implementation("androidx.media3:media3-ui-compose:${libs.versions.media3.get()}")
+    implementation(libs.media3.ui)
+    implementation(libs.media3.ui.compose)
     add("gmsImplementation", libs.media3.cast)
     add("gmsImplementation", libs.mediarouter)
-    add("gmsImplementation", "com.google.android.gms:play-services-auth:22.0.0")
+    add("gmsImplementation", libs.play.services.auth)
     implementation(libs.squigglyslider)
 
 
@@ -402,7 +391,7 @@ dependencies {
     implementation(project(":shazamkit"))
     implementation(project(":spotifycore"))
     implementation(project(":morideobfuscator"))
-    implementation("com.materialkolor:material-kolor:5.0.0-alpha07")
+    implementation(libs.material.kolor)
 
     implementation(libs.webkit)
     implementation(libs.ktor.client.core)
@@ -419,10 +408,10 @@ dependencies {
     implementation(libs.timber)
     testImplementation(libs.junit)
     testImplementation(libs.turbine)
-    testImplementation("org.json:json:20240303")
+    testImplementation(libs.org.json)
     implementation(libs.translator)
-    implementation("androidx.lifecycle:lifecycle-process:2.11.0")
-    implementation("androidx.compose.material3.adaptive:adaptive:1.3.0-rc01")
+    implementation(libs.lifecycle.process)
+    implementation(libs.compose.material3.adaptive)
     implementation(libs.accompanist.lyrics.ui)
     implementation(libs.accompanist.lyrics.core)
 }

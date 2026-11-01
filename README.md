@@ -17,6 +17,8 @@
     <a href="#screenshots"><b>Screenshots</b></a> •
     <a href="PRIVACY.md"><b>Privacy</b></a> •
     <a href="#download"><b>Download</b></a> •
+    <a href="#donate"><b>Donate</b></a> •
+    <a href="#faq"><b>FAQ</b></a> •
     <a href="https://github.com/dineaca/MaxTune/issues/new/choose"><b>Support</b></a>
   </p>
 
@@ -34,9 +36,6 @@
 > It is not affiliated with, endorsed by, or supported by the ArchiveTune maintainers. Please report MaxTune issues to [this repository](https://github.com/dineaca/MaxTune/issues), not to the upstream project.
 
 **MaxTune** is a YouTube Music and local music player for Android, built with Kotlin, Jetpack Compose and Material 3. It keeps everything ArchiveTune does well and adds a deeper Android Auto experience, ten more AI providers, in-app updates, safer backups and a long list of playback and library fixes.
-
-> [!IMPORTANT]
-> **Geographic availability:** if YouTube Music is not supported in your region, a VPN or proxy set to a supported region is required for initial data fetching.
 
 ---
 
@@ -387,6 +386,104 @@ AI is used for lyrics translation and Top mixes.
 > [!WARNING]
 > Only the sources listed above are trusted. We are not responsible for risks from builds downloaded elsewhere.
 
+---
+
+<a name="donate"></a>
+## 💖 Support MaxTune
+
+I build and maintain MaxTune on my own, in my free time and with my own money, and that includes the top-tier AI models I use to build new features. Every donation helps cover these costs and, just as importantly, keeps me motivated to keep making MaxTune better.
+
+There are three ways to support MaxTune, from a single click to funding a whole feature. Pick whichever suits you best:
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <h3>⭐ Stargazer</h3>
+      <p><sub>Free, and takes one click</sub></p>
+      <p>Can't or don't want to donate? No problem at all. A star on GitHub costs nothing and helps more people find MaxTune. Telling a friend about it helps too.</p>
+      <p><a href="https://github.com/dineaca/MaxTune"><b>⭐ Star on GitHub</b></a></p>
+    </td>
+    <td width="33%" valign="top">
+      <h3>💜 Supporter</h3>
+      <p><sub>Say thanks for MaxTune as it is today</sub></p>
+      <p>You enjoy MaxTune and want to say thank you. A donation of any size, even the price of a coffee, means a lot to me and helps pay for what comes next.</p>
+      <p><a href="https://ko-fi.com/dineaca"><b>☕ Donate on Ko-fi</b></a></p>
+    </td>
+    <td width="33%" valign="top">
+      <h3>🚀 Small investor</h3>
+      <p><sub>Help shape where MaxTune goes next</sub></p>
+      <p>It's not a financial investment, but it pays off in a different way: an even better YouTube Music player, for you and for everyone who uses it. You can also sponsor a specific feature you'd like to see in the app.</p>
+      <p><a href="https://ko-fi.com/dineaca"><b>☕ Donate on Ko-fi</b></a> • <a href="#sponsor-a-feature">Sponsor a feature ↓</a></p>
+    </td>
+  </tr>
+</table>
+
+<a name="sponsor-a-feature"></a>
+### 🛠️ Sponsor a feature
+
+Is there a feature you'd love to see in MaxTune? You can fund it. Your contribution pays for building it with top-tier AI models, so it gets done properly. Here is how it works:
+
+1. **Tell me your idea.** Send me a private message on [Telegram](https://t.me/maxtune) describing the feature and how much you'd like to contribute.
+2. **I check that it fits.** I only take on features that are useful for other MaxTune users too, not just for one person.
+3. **You get a plan.** I send you a short description of how I'd build the feature and how it would look, and together we agree on a price and a release date.
+4. **You decide.** If you like the plan, you pay and I build it, and the feature is released in MaxTune by the agreed date. If you don't, that's fine, and you owe nothing.
+
+> [!TIP]
+> You never pay before you've seen and agreed to the plan. Every sponsored feature ships in the public app under the GPLv3, so every MaxTune user benefits from your support.
+
+---
+
+<a name="faq"></a>
+## 💬 Frequently asked questions
+
+<details>
+<summary><b>Why did I start MaxTune?</b></summary>
+
+For a long time I wanted the best possible YouTube Music experience in my car, through Android Auto. I tried every option I could find, but none of them was good enough:
+
+1. Many apps have no Android Auto support at all.
+2. Some have basic support, but with playback problems that leave many songs unplayable.
+3. None of them offers more than a handful of Android Auto features or settings, and most offer none.
+
+So I started investing my own time and money in a fork of the best open-source YouTube Music player I could find, [ArchiveTune](https://github.com/rukamori/ArchiveTune), to build the Android Auto support I had always wanted. What is in the app today is only the beginning, so expect even more. 😉
+
+</details>
+
+<details>
+<summary><b>Why a fork instead of contributing to ArchiveTune?</b></summary>
+
+There are two main reasons:
+
+- **AI policy.** ArchiveTune does not accept pull requests made with the help of AI, not even translations. I understand that policy up to a point, but I don't fully agree with it, and AI is a central part of how I build MaxTune (see below).
+- **Freedom to decide.** I had a long list of features I wanted to add, built in a specific way, and I wanted to make those decisions myself instead of asking for approval for every change through pull requests.
+
+A fork makes both possible, while ArchiveTune keeps its credit and MaxTune stays under the same GPLv3 licence.
+
+</details>
+
+<details>
+<summary><b>Will MaxTune be supported for the long term?</b></summary>
+
+Yes. MaxTune is one of my hobby projects, I have already invested a lot of time and money in it, and I plan to keep supporting it for a long time, because I want it to give the best experience of any YouTube Music player. If you want to help with that, see [Support MaxTune](#donate).
+
+</details>
+
+<details>
+<summary><b>Was AI used to develop MaxTune?</b></summary>
+
+Yes, and I'm not ashamed of it. AI was used extensively to build MaxTune's changes.
+
+Even with more than 20 years of experience developing mobile, web and Windows apps, I find that top-tier AI models help me build better-quality software, and far faster than I could on my own. I wanted to deliver the best possible changes in the shortest possible time, and still have time for my family and life outside software. That is why I use top-tier AI models, which are not cheap, and will keep using them for MaxTune from now on.
+
+</details>
+
+<details>
+<summary><b>About me</b></summary>
+
+I've been building software for more than 20 years, and it's still one of my favourite hobbies. I'm lucky to have a beautiful family, I love technology (AI included) and software security, and whenever I get the chance I enjoy travelling and a good beer. 🍺
+
+</details>
+
 ## ❓ Need help?
 
 Open an [issue on GitHub](https://github.com/dineaca/MaxTune/issues) or join the [Telegram channel](https://t.me/maxtune).
@@ -409,4 +506,6 @@ MaxTune is a modified version of [ArchiveTune](https://github.com/rukamori/Archi
 Copyright © Rukamori and the ArchiveTune contributors for their original contributions.
 Modified by dineaca since 2026. The changes are recorded in this repository's git history.
 
-The **ArchiveTune™** name, logo, application icon and official branding are not licensed under the GPLv3. MaxTune does not present itself as an official ArchiveTune release. See [`LICENSE`](LICENSE) for the full terms.
+The **ArchiveTune™** name, logo, application icon, and official branding are not licensed under the GPLv3. Unofficial forks must not present themselves as official ArchiveTune releases or imply endorsement by the ArchiveTune maintainers.
+
+MaxTune does not present itself as an official ArchiveTune release. See the [`LICENSE`](LICENSE) file for the complete GPLv3 terms.

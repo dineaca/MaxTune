@@ -253,10 +253,15 @@
     <string name="about_tagline">Ingyenes, nyílt forráskódú YouTube-zenelejátszó</string>
     <string name="about_section_support_community">Támogatás és közösség</string>
     <string name="about_section_legal">Jogi információk</string>
-    <string name="about_donate_subtitle">A fejlesztés támogatása a Ko-fin</string>
+    <string name="about_donate_subtitle">Segíts, hogy a MaxTune ingyenes maradjon és tovább fejlődjön</string>
     <string name="about_github_subtitle">Forráskód, hibajegyek és kiadások</string>
     <string name="about_telegram_subtitle">Közösség és bejelentések</string>
     <string name="about_privacy_subtitle">Adatvédelmi irányelvek</string>
     <string name="about_legal_notice_subtitle">GNU GPL v3 · garancia nélkül</string>
     <string name="about_license_subtitle">Nyílt forráskódú könyvtárak</string>
+    <string name="download_report_title">A letöltések befejeződtek</string>
+    <plurals name="download_report_failed">
+        <item quantity="one">%d dalt nem sikerült letölteni. Koppints, hogy megnézd a „Letöltések kezelése” részben.</item>
+        <item quantity="other">%d dalt nem sikerült letölteni. Koppints, hogy megnézd őket a „Letöltések kezelése” részben.</item>
+    </plurals>
 </resources>

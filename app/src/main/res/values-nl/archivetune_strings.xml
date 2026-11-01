@@ -253,10 +253,15 @@
     <string name="about_tagline">Gratis en opensource YouTube-muziekspeler</string>
     <string name="about_section_support_community">Ondersteuning &amp; community</string>
     <string name="about_section_legal">Juridisch</string>
-    <string name="about_donate_subtitle">Steun de ontwikkeling via Ko-fi</string>
+    <string name="about_donate_subtitle">Help MaxTune gratis te houden en te verbeteren</string>
     <string name="about_github_subtitle">Broncode, issues en releases</string>
     <string name="about_telegram_subtitle">Community en aankondigingen</string>
     <string name="about_privacy_subtitle">Privacybeleid</string>
     <string name="about_legal_notice_subtitle">GNU GPL v3 · geen garantie</string>
     <string name="about_license_subtitle">Opensource bibliotheken</string>
+    <string name="download_report_title">Downloads voltooid</string>
+    <plurals name="download_report_failed">
+        <item quantity="one">%d nummer kon niet worden gedownload. Tik om het te zien in ‘Downloads beheren’.</item>
+        <item quantity="other">%d nummers konden niet worden gedownload. Tik om ze te zien in ‘Downloads beheren’.</item>
+    </plurals>
 </resources>

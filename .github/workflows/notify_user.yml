@@ -5,16 +5,18 @@ on:
 
 jobs:
   notify-issue:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
 
     permissions:
       issues: write
       pull-requests: write
       contents: read
+      actions: read
 
     steps:
       - name: Notify referenced issues
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           ISSUE_LABEL: CONFIRMED
           ISSUE_LABEL_COLOR: 8DF148
@@ -33,18 +35,51 @@ jobs:
             const labelColor = process.env.ISSUE_LABEL_COLOR;
             const labelDescription = process.env.ISSUE_LABEL_DESCRIPTION;
             const commentMarker = "<!-- maxtune-notify-user:nightly-reference -->";
-            const referencedIssuePattern = /#([1-9]\d*)\b/g;
+            // Only a closing keyword closes an issue ("Fixes #12", "closes: #12"); a plain
+            // mention such as "related to #12" is left alone.
+            const referencedIssuePattern = /\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s*:?\s+#([1-9]\d*)\b/gi;
             const issueClosedReason = "completed";
             const workflowRun = context.payload.workflow_run;
             const commits = Array.isArray(context.payload.commits)
               ? context.payload.commits
               : [];
             const headCommit = workflowRun?.head_commit ?? context.payload.head_commit;
+
+            // A manually started build carries no commits in its event, so the commits it covers
+            // are the ones since the last successful "Build APKs" run of the same branch.
+            const commitsSinceLastSuccessfulBuild = async () => {
+              const branch = context.ref.replace(/^refs\/heads\//, "");
+              const { data } = await github.rest.actions.listWorkflowRuns({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                workflow_id: "build.yml",
+                branch,
+                status: "success",
+                per_page: 10
+              });
+              const previous = data.workflow_runs.find((run) => run.id !== context.runId);
+              if (!previous) {
+                core.info(`No earlier successful build of ${branch}; nothing to compare against.`);
+                return [];
+              }
+              if (previous.head_sha === context.sha) {
+                core.info(`Commit ${context.sha.substring(0, 7)} was already built successfully.`);
+                return [];
+              }
+              const { data: comparison } = await github.rest.repos.compareCommitsWithBasehead({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                basehead: `${previous.head_sha}...${context.sha}`
+              });
+              core.info(`Checking ${comparison.commits.length} commit(s) since ${previous.head_sha.substring(0, 7)}.`);
+              return comparison.commits.map((commit) => commit.commit.message);
+            };
+
             const commitMessages = commits.length > 0
               ? commits.map((commit) => commit.message)
               : headCommit?.message
                 ? [headCommit.message]
-                : [];
+                : await commitsSinceLastSuccessfulBuild();
 
             const issueNumbers = [
               ...new Set(

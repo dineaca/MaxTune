@@ -253,10 +253,15 @@
     <string name="about_tagline">پخش‌کننده موسیقی YouTube رایگان و متن‌باز</string>
     <string name="about_section_support_community">پشتیبانی و جامعه</string>
     <string name="about_section_legal">حقوقی</string>
-    <string name="about_donate_subtitle">حمایت از توسعه در Ko-fi</string>
+    <string name="about_donate_subtitle">کمک کنید MaxTune رایگان بماند و بهتر شود</string>
     <string name="about_github_subtitle">کد منبع، گزارش مشکلات و نسخه‌ها</string>
     <string name="about_telegram_subtitle">جامعه و اطلاعیه‌ها</string>
     <string name="about_privacy_subtitle">سیاست حفظ حریم خصوصی</string>
     <string name="about_legal_notice_subtitle">GNU GPL v3 · بدون ضمانت</string>
     <string name="about_license_subtitle">کتابخانه‌های متن‌باز</string>
+    <string name="download_report_title">دانلودها تمام شد</string>
+    <plurals name="download_report_failed">
+        <item quantity="one">%d آهنگ دانلود نشد. برای دیدن آن در «مدیریت دانلودها» ضربه بزنید.</item>
+        <item quantity="other">%d آهنگ دانلود نشد. برای دیدن آن‌ها در «مدیریت دانلودها» ضربه بزنید.</item>
+    </plurals>
 </resources>

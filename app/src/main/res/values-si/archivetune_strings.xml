@@ -253,10 +253,15 @@
     <string name="about_tagline">නොමිලේ ලැබෙන විවෘත මූලාශ්‍ර YouTube සංගීත වාදකයක්</string>
     <string name="about_section_support_community">සහාය සහ ප්‍රජාව</string>
     <string name="about_section_legal">නීතිමය</string>
-    <string name="about_donate_subtitle">Ko-fi හරහා සංවර්ධනයට සහාය වන්න</string>
+    <string name="about_donate_subtitle">MaxTune නොමිලේ තබා ගැනීමට සහ වැඩිදියුණු කිරීමට උදව් වන්න</string>
     <string name="about_github_subtitle">මූලාශ්‍ර කේතය, ගැටලු සහ නිකුතු</string>
     <string name="about_telegram_subtitle">ප්‍රජාව සහ නිවේදන</string>
     <string name="about_privacy_subtitle">රහස්‍යතා ප්‍රතිපත්තිය</string>
     <string name="about_legal_notice_subtitle">GNU GPL v3 · වගකීමක් නැත</string>
     <string name="about_license_subtitle">විවෘත මූලාශ්‍ර පුස්තකාල</string>
+    <string name="download_report_title">ඩවුන්ලෝඩ් අවසන්</string>
+    <plurals name="download_report_failed">
+        <item quantity="one">ගීත %d ක් ඩවුන්ලෝඩ් කළ නොහැකි විය. “ඩවුන්ලෝඩ් කළමනාකරණය” තුළ බැලීමට තට්ටු කරන්න.</item>
+        <item quantity="other">ගීත %d ක් ඩවුන්ලෝඩ් කළ නොහැකි විය. “ඩවුන්ලෝඩ් කළමනාකරණය” තුළ බැලීමට තට්ටු කරන්න.</item>
+    </plurals>
 </resources>

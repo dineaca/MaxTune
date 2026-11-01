@@ -253,10 +253,15 @@
     <string name="about_tagline">സൗജന്യവും ഓപ്പൺ സോഴ്സുമായ YouTube മ്യൂസിക് പ്ലെയർ</string>
     <string name="about_section_support_community">പിന്തുണയും കമ്മ്യൂണിറ്റിയും</string>
     <string name="about_section_legal">നിയമപരം</string>
-    <string name="about_donate_subtitle">Ko-fi-ൽ വികസനത്തെ പിന്തുണയ്ക്കുക</string>
+    <string name="about_donate_subtitle">MaxTune സൗജന്യമായി നിലനിർത്താനും മെച്ചപ്പെടുത്താനും സഹായിക്കുക</string>
     <string name="about_github_subtitle">സോഴ്സ് കോഡ്, പ്രശ്നങ്ങൾ, റിലീസുകൾ</string>
     <string name="about_telegram_subtitle">കമ്മ്യൂണിറ്റിയും അറിയിപ്പുകളും</string>
     <string name="about_privacy_subtitle">സ്വകാര്യതാ നയം</string>
     <string name="about_legal_notice_subtitle">GNU GPL v3 · വാറന്റി ഇല്ല</string>
     <string name="about_license_subtitle">ഓപ്പൺ സോഴ്സ് ലൈബ്രറികൾ</string>
+    <string name="download_report_title">ഡൗൺലോഡുകൾ പൂർത്തിയായി</string>
+    <plurals name="download_report_failed">
+        <item quantity="one">%d പാട്ട് ഡൗൺലോഡ് ചെയ്യാനായില്ല. “ഡൗൺലോഡുകൾ നിയന്ത്രിക്കുക” എന്നതിൽ കാണാൻ ടാപ്പ് ചെയ്യുക.</item>
+        <item quantity="other">%d പാട്ടുകൾ ഡൗൺലോഡ് ചെയ്യാനായില്ല. “ഡൗൺലോഡുകൾ നിയന്ത്രിക്കുക” എന്നതിൽ കാണാൻ ടാപ്പ് ചെയ്യുക.</item>
+    </plurals>
 </resources>

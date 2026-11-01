@@ -19,6 +19,7 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
+import moe.rukamori.archivetune.constants.AiProvider
 import moe.rukamori.archivetune.db.InternalDatabase
 import moe.rukamori.archivetune.db.MusicDatabase
 import moe.rukamori.archivetune.downloads.RestoredDownloadsRepository
@@ -350,7 +351,10 @@ class BackupArchiveRepository
                     "spotify_access_token_expires_at",
                     "spotify_account_name",
                     "spotify_account_avatar_url",
-                )
+                    // The active AI provider's API key; the copies remembered for every provider
+                    // (AiIntegrationSettingsRepository.providerApiKeyKey) are added below.
+                    "ai_api_key",
+                ) + AiProvider.entries.map { provider -> "ai_api_key_${provider.name}" }
         }
     }
 

@@ -410,14 +410,7 @@ class PlayerConnection(
             // A song YouTube reports as unavailable is an expected content condition, not an app
             // failure: MusicService marks it with ERROR_CODE_CONTENT_UNAVAILABLE and handles it
             // (drops it from the queue or skips/stops). Log it as a warning instead of an error.
-            val isContentUnavailable =
-                generateSequence(playbackError as Throwable) { it.cause }
-                    .take(16)
-                    .any { cause ->
-                        cause is PlaybackException &&
-                            cause.errorCode == MusicService.ERROR_CODE_CONTENT_UNAVAILABLE
-                    }
-            if (isContentUnavailable) {
+            if (playbackError.isContentUnavailable()) {
                 Timber.tag("PlayerConnection").w("Unavailable content: %s", rootCause?.message)
             } else if (errorKey != lastReportedErrorKey || now - lastReportedErrorTimeMs > 2_000L) {
                 lastReportedErrorKey = errorKey
@@ -438,11 +431,22 @@ class PlayerConnection(
             }
 
             playbackError !== dismissedPlaybackError -> {
+                // A song YouTube refuses while nothing asked to play it, such as the current song of
+                // the queue restored at start, is silently dropped from the queue by MusicService.
+                if (!player.playWhenReady && playbackError.isContentUnavailable()) return
                 dismissedPlaybackError = null
                 error.value = playbackError
             }
         }
     }
+
+    private fun PlaybackException.isContentUnavailable(): Boolean =
+        generateSequence(this as Throwable) { it.cause }
+            .take(16)
+            .any { cause ->
+                cause is PlaybackException &&
+                    cause.errorCode == MusicService.ERROR_CODE_CONTENT_UNAVAILABLE
+            }
 
     private fun updateCanSkipPreviousAndNext() {
         if (!player.currentTimeline.isEmpty) {

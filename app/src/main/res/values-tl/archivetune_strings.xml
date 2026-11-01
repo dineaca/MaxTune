@@ -471,10 +471,15 @@
     <string name="about_tagline">Libre at open-source na YouTube music player</string>
     <string name="about_section_support_community">Suporta at komunidad</string>
     <string name="about_section_legal">Legal</string>
-    <string name="about_donate_subtitle">Suportahan ang development sa Ko-fi</string>
+    <string name="about_donate_subtitle">Tumulong na panatilihing libre at umuunlad ang MaxTune</string>
     <string name="about_github_subtitle">Source code, mga isyu at release</string>
     <string name="about_telegram_subtitle">Komunidad at mga anunsyo</string>
     <string name="about_privacy_subtitle">Patakaran sa privacy</string>
     <string name="about_legal_notice_subtitle">GNU GPL v3 · walang warranty</string>
     <string name="about_license_subtitle">Mga open-source na library</string>
+    <string name="download_report_title">Tapos na ang mga download</string>
+    <plurals name="download_report_failed">
+        <item quantity="one">Hindi na-download ang %d kanta. I-tap para makita ito sa “Pamahalaan ang mga download”.</item>
+        <item quantity="other">Hindi na-download ang %d kanta. I-tap para makita ang mga ito sa “Pamahalaan ang mga download”.</item>
+    </plurals>
 </resources>

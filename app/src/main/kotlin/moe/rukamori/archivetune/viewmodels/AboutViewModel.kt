@@ -21,6 +21,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import moe.rukamori.archivetune.App
 import moe.rukamori.archivetune.BuildConfig
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.about.AboutDependencyLicense
@@ -30,6 +31,7 @@ import moe.rukamori.archivetune.about.AboutTranslationContributorCollection
 import moe.rukamori.archivetune.about.FetchAboutDependencyLicensesUseCase
 import moe.rukamori.archivetune.about.FetchAboutTranslationContributorsUseCase
 import moe.rukamori.archivetune.currentBuildHash
+import moe.rukamori.archivetune.utils.InstalledApkArchitecture
 import javax.inject.Inject
 
 sealed interface AboutScreenState {
@@ -346,7 +348,12 @@ class AboutViewModel
                 taglineResId = R.string.about_tagline,
                 versionName = BuildConfig.VERSION_NAME,
                 buildHash = currentBuildHash,
-                buildVariant = if (BuildConfig.DEBUG) DebugBuildBadge else BuildConfig.ARCHITECTURE.uppercase(),
+                buildVariant =
+                    if (BuildConfig.DEBUG) {
+                        DebugBuildBadge
+                    } else {
+                        InstalledApkArchitecture.get(App.instance).uppercase()
+                    },
                 sections =
                     AboutActionSectionCollection.of(
                         AboutActionSection(
@@ -359,7 +366,7 @@ class AboutViewModel
                                         iconResId = R.drawable.coffee,
                                         labelResId = R.string.about_content_desc_donate,
                                         subtitleResId = R.string.about_donate_subtitle,
-                                        url = "https://ko-fi.com/dineaca",
+                                        url = SupportSectionUrl,
                                     ),
                                     AboutActionUiModel.Link(
                                         id = "github",
@@ -449,6 +456,9 @@ class AboutViewModel
         private companion object {
             const val DebugBuildBadge = "DEBUG"
             const val RepositoryUrl = "https://github.com/dineaca/MaxTune"
+
+            // GitHub anchor of the README heading "💖 Support MaxTune" (the emoji is dropped from the slug).
+            const val SupportSectionUrl = "$RepositoryUrl#-support-maxtune"
             const val LicenseTextUrl = "https://www.gnu.org/licenses/gpl-3.0.html"
         }
     }

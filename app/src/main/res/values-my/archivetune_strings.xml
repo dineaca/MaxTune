@@ -281,10 +281,14 @@
     <string name="about_tagline">အခမဲ့ open-source YouTube ဂီတဖွင့်စက်</string>
     <string name="about_section_support_community">ပံ့ပိုးမှုနှင့် အသိုင်းအဝိုင်း</string>
     <string name="about_section_legal">ဥပဒေဆိုင်ရာ</string>
-    <string name="about_donate_subtitle">Ko-fi တွင် ဖွံ့ဖြိုးရေးကို ပံ့ပိုးပါ</string>
+    <string name="about_donate_subtitle">MaxTune ကို အခမဲ့ဆက်ရှိပြီး တိုးတက်နေစေရန် ကူညီပါ</string>
     <string name="about_github_subtitle">ရင်းမြစ်ကုဒ်၊ ပြဿနာများနှင့် ထုတ်ဝေမှုများ</string>
     <string name="about_telegram_subtitle">အသိုင်းအဝိုင်းနှင့် ကြေညာချက်များ</string>
     <string name="about_privacy_subtitle">ကိုယ်ရေးကိုယ်တာ မူဝါဒ</string>
     <string name="about_legal_notice_subtitle">GNU GPL v3 · အာမခံချက်မရှိ</string>
     <string name="about_license_subtitle">Open-source စာကြည့်တိုက်များ</string>
+    <string name="download_report_title">ဒေါင်းလုဒ်များ ပြီးဆုံးပါပြီ</string>
+    <plurals name="download_report_failed">
+        <item quantity="other">သီချင်း %d ပုဒ် ဒေါင်းလုဒ်မလုပ်နိုင်ပါ။ “ဒေါင်းလုဒ်များ စီမံရန်” တွင် ကြည့်ရန် နှိပ်ပါ။</item>
+    </plurals>
 </resources>

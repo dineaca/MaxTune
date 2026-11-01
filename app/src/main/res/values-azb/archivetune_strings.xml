@@ -253,10 +253,15 @@
     <string name="about_tagline">پولسوز و آچیق منبع‌لی YouTube موسیقی اوخودوجوسو</string>
     <string name="about_section_support_community">دستک و ایجما</string>
     <string name="about_section_legal">حقوقی</string>
-    <string name="about_donate_subtitle">Ko-fi اوزرینده گلیشدیرمه‌نی دستکله</string>
+    <string name="about_donate_subtitle">MaxTune-ون پولسوز قالماسینا و گلیشمه‌سینه کؤمک ائت</string>
     <string name="about_github_subtitle">منبع کودو، سورونلار و نسخه‌لر</string>
     <string name="about_telegram_subtitle">ایجما و ائلانلار</string>
     <string name="about_privacy_subtitle">گیزلیلیک سیاستی</string>
     <string name="about_legal_notice_subtitle">GNU GPL v3 · ضمانت یوخدور</string>
     <string name="about_license_subtitle">آچیق منبع‌لی کیتابخانالار</string>
+    <string name="download_report_title">یوکلمه‌لر قورتولدو</string>
+    <plurals name="download_report_failed">
+        <item quantity="one">%d آهنگ یوکلنه بیلمه‌دی. اونو «یوکلمه‌لری ایداره ائت» بؤلومونده گؤرمک اوچون توخونون.</item>
+        <item quantity="other">%d آهنگ یوکلنه بیلمه‌دی. اونلاری «یوکلمه‌لری ایداره ائت» بؤلومونده گؤرمک اوچون توخونون.</item>
+    </plurals>
 </resources>

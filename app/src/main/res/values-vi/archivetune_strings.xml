@@ -933,10 +933,14 @@
     <string name="about_tagline">Trình phát nhạc YouTube miễn phí và mã nguồn mở</string>
     <string name="about_section_support_community">Hỗ trợ và cộng đồng</string>
     <string name="about_section_legal">Pháp lý</string>
-    <string name="about_donate_subtitle">Ủng hộ phát triển trên Ko-fi</string>
+    <string name="about_donate_subtitle">Giúp MaxTune luôn miễn phí và ngày càng tốt hơn</string>
     <string name="about_github_subtitle">Mã nguồn, báo lỗi và bản phát hành</string>
     <string name="about_telegram_subtitle">Cộng đồng và thông báo</string>
     <string name="about_privacy_subtitle">Chính sách quyền riêng tư</string>
     <string name="about_legal_notice_subtitle">GNU GPL v3 · không bảo hành</string>
     <string name="about_license_subtitle">Thư viện mã nguồn mở</string>
+    <string name="download_report_title">Đã tải xuống xong</string>
+    <plurals name="download_report_failed">
+        <item quantity="other">Không thể tải xuống %d bài hát. Nhấn để xem trong “Quản lý tải xuống”.</item>
+    </plurals>
 </resources>

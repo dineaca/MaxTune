@@ -373,10 +373,15 @@
     <string name="about_tagline">مفت اور اوپن سورس YouTube میوزک پلیئر</string>
     <string name="about_section_support_community">معاونت اور کمیونٹی</string>
     <string name="about_section_legal">قانونی</string>
-    <string name="about_donate_subtitle">Ko-fi پر ترقی میں مدد کریں</string>
+    <string name="about_donate_subtitle">MaxTune کو مفت اور بہتر بنائے رکھنے میں مدد کریں</string>
     <string name="about_github_subtitle">سورس کوڈ، مسائل اور ریلیز</string>
     <string name="about_telegram_subtitle">کمیونٹی اور اعلانات</string>
     <string name="about_privacy_subtitle">رازداری کی پالیسی</string>
     <string name="about_legal_notice_subtitle">GNU GPL v3 · کوئی ضمانت نہیں</string>
     <string name="about_license_subtitle">اوپن سورس لائبریریاں</string>
+    <string name="download_report_title">ڈاؤنلوڈز مکمل ہو گئے</string>
+    <plurals name="download_report_failed">
+        <item quantity="one">%d گانا ڈاؤنلوڈ نہیں ہو سکا۔ اسے «ڈاؤنلوڈیں منظم کریں» میں دیکھنے کے لیے تھپتھپائیں۔</item>
+        <item quantity="other">%d گانے ڈاؤنلوڈ نہیں ہو سکے۔ انہیں «ڈاؤنلوڈیں منظم کریں» میں دیکھنے کے لیے تھپتھپائیں۔</item>
+    </plurals>
 </resources>

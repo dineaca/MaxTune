@@ -329,10 +329,17 @@
     <string name="about_tagline">Darmowy odtwarzacz muzyki YouTube o otwartym kodzie</string>
     <string name="about_section_support_community">Wsparcie i społeczność</string>
     <string name="about_section_legal">Informacje prawne</string>
-    <string name="about_donate_subtitle">Wesprzyj rozwój na Ko-fi</string>
+    <string name="about_donate_subtitle">Pomóż, by MaxTune pozostał darmowy i wciąż się rozwijał</string>
     <string name="about_github_subtitle">Kod źródłowy, zgłoszenia i wydania</string>
     <string name="about_telegram_subtitle">Społeczność i ogłoszenia</string>
     <string name="about_privacy_subtitle">Polityka prywatności</string>
     <string name="about_legal_notice_subtitle">GNU GPL v3 · bez gwarancji</string>
     <string name="about_license_subtitle">Biblioteki open source</string>
+    <string name="download_report_title">Pobieranie zakończone</string>
+    <plurals name="download_report_failed">
+        <item quantity="one">Nie udało się pobrać %d utworu. Dotknij, aby zobaczyć go w sekcji „Zarządzaj pobranymi”.</item>
+        <item quantity="few">Nie udało się pobrać %d utworów. Dotknij, aby zobaczyć je w sekcji „Zarządzaj pobranymi”.</item>
+        <item quantity="many">Nie udało się pobrać %d utworów. Dotknij, aby zobaczyć je w sekcji „Zarządzaj pobranymi”.</item>
+        <item quantity="other">Nie udało się pobrać %d utworu. Dotknij, aby zobaczyć je w sekcji „Zarządzaj pobranymi”.</item>
+    </plurals>
 </resources>

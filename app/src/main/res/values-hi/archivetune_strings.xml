@@ -290,10 +290,15 @@
     <string name="about_tagline">मुफ़्त और ओपन-सोर्स YouTube म्यूज़िक प्लेयर</string>
     <string name="about_section_support_community">सहायता और समुदाय</string>
     <string name="about_section_legal">कानूनी</string>
-    <string name="about_donate_subtitle">Ko-fi पर विकास का समर्थन करें</string>
+    <string name="about_donate_subtitle">MaxTune को मुफ़्त और बेहतर बनाए रखने में मदद करें</string>
     <string name="about_github_subtitle">सोर्स कोड, समस्याएँ और रिलीज़</string>
     <string name="about_telegram_subtitle">समुदाय और घोषणाएँ</string>
     <string name="about_privacy_subtitle">गोपनीयता नीति</string>
     <string name="about_legal_notice_subtitle">GNU GPL v3 · कोई वारंटी नहीं</string>
     <string name="about_license_subtitle">ओपन-सोर्स लाइब्रेरी</string>
+    <string name="download_report_title">डाउनलोड पूरे हुए</string>
+    <plurals name="download_report_failed">
+        <item quantity="one">%d गाना डाउनलोड नहीं हो सका। उसे “डाउनलोड प्रबंधित करें” में देखने के लिए टैप करें।</item>
+        <item quantity="other">%d गाने डाउनलोड नहीं हो सके। उन्हें “डाउनलोड प्रबंधित करें” में देखने के लिए टैप करें।</item>
+    </plurals>
 </resources>

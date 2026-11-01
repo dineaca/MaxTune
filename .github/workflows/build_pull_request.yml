@@ -1,76 +1,74 @@
 name: Build Pull Request
 
+# Manual only: Actions -> Build Pull Request -> Run workflow, or
+# gh workflow run build_pull_request.yml -R dineaca/MaxTune -f pr-number=123
 on:
-  pull_request:
-    branches:
-      - "**"
+  workflow_dispatch:
+    inputs:
+      pr-number:
+        description: Pull request number to build (its merge result with the target branch, forks included)
+        required: true
+        type: number
+
+permissions:
+  contents: read
+
+# A newer run for the same pull request supersedes one that is still running.
+concurrency:
+  group: pr-${{ inputs.pr-number }}
+  cancel-in-progress: true
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    name: Build PR #${{ inputs.pr-number }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
 
     steps:
-      - uses: actions/checkout@v7
+      # refs/pull/<n>/merge exists only while the pull request is open and mergeable.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: refs/pull/${{ inputs.pr-number }}/merge
           submodules: true
           token: ${{ secrets.SUBMODULES_TOKEN || github.token }}
-
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v6
-        with:
-          python-version: '3.11'
+          persist-credentials: false
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
         with:
-          java-version: 21
-          distribution: "temurin"
+          java-version: '21'
+          distribution: 'temurin'
 
-      - name: Set Up Gradle
-        uses: gradle/actions/setup-gradle@v6
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
         with:
           cache-read-only: true
           cache-cleanup: on-success
 
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
-
-      - name: Generate debug.keystore if not exists
-        run: |
-          mkdir -p ~/.android
-          if [ ! -f ~/.android/debug.keystore ]; then
-            keytool -genkey -v \
-              -keystore ~/.android/debug.keystore \
-              -storepass android \
-              -alias androiddebugkey \
-              -keypass android \
-              -keyalg RSA \
-              -keysize 2048 \
-              -validity 10000 \
-              -dname "CN=Android Debug,O=Android,C=US"
-          fi
-
-      - name: Build and Lint Mobile Universal Debug APK
+      # The pull request's build scripts run in this repository's Actions, so review them (forks
+      # especially) before starting a build. No API secrets are passed to Gradle; the app treats
+      # the missing keys as "not configured".
+      - name: Build and lint mobile universal debug APK
         shell: bash
         run: |
           set -euo pipefail
-          ./gradlew --console=plain assembleGmsMobileUniversalDebug :app:lintGmsMobileUniversalDebug --warning-mode summary 2>&1 | python3 -c "import re,sys;p=re.compile(r'^(WARNING: )?\[CXX5202\] This app only has 32-bit \[(armeabi-v7a|x86)\] native libraries\. Beginning August 1, 2019 Google Play store requires that all apps that include native libraries must provide 64-bit versions\. For more information, visit https://g\.co/64-bit-requirement\$');[sys.stdout.write(l) for l in sys.stdin if not p.match(l.rstrip())]"
-        env:
-          GITHUB_EVENT_NAME: ${{ github.event_name }}
-          PULL_REQUEST: "true"
-          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
-          LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
-          API_BEARER_TOKEN: ${{ secrets.API_BEARER_TOKEN }}
-          TOGETHER_BEARER_TOKEN: ${{ secrets.TOGETHER_BEARER_TOKEN }}
-          CANVAS_BEARER_TOKEN: ${{ secrets.CANVAS_BEARER_TOKEN }}
-          EXTRACTOR_BEARER: ${{ secrets.EXTRACTOR_BEARER }}
+          chmod +x gradlew
+          ./gradlew --console=plain -Pmaxtune.abiSplits=false \
+            assembleGmsMobileDebug :app:lintGmsMobileDebug --warning-mode summary
 
       - name: Upload APK
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: app-mobile-universal-debug-pr-${{ github.event.number }}
-          path: |
-            app/build/outputs/apk/gms/mobile/universal/debug/*.apk
-            app/build/outputs/apk/gmsMobileUniversal/debug/*.apk
-            app/build/outputs/apk/mobile/universal/debug/*.apk
-            app/build/outputs/apk/mobileUniversal/debug/*.apk
+          name: app-mobile-universal-debug-pr-${{ inputs.pr-number }}
+          path: app/build/outputs/apk/**/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload lint report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lint-report-pr-${{ inputs.pr-number }}
+          path: app/build/reports/lint-results-*
+          if-no-files-found: warn
+          retention-days: 14

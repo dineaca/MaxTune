@@ -941,10 +941,14 @@
     <string name="about_tagline">無料のオープンソース YouTube 音楽プレーヤー</string>
     <string name="about_section_support_community">サポートとコミュニティ</string>
     <string name="about_section_legal">法的情報</string>
-    <string name="about_donate_subtitle">Ko-fi で開発を支援</string>
+    <string name="about_donate_subtitle">MaxTune を無料のまま改善し続けるために支援</string>
     <string name="about_github_subtitle">ソースコード、Issue、リリース</string>
     <string name="about_telegram_subtitle">コミュニティとお知らせ</string>
     <string name="about_privacy_subtitle">プライバシーポリシー</string>
     <string name="about_legal_notice_subtitle">GNU GPL v3 · 無保証</string>
     <string name="about_license_subtitle">オープンソースライブラリ</string>
+    <string name="download_report_title">ダウンロードが完了しました</string>
+    <plurals name="download_report_failed">
+        <item quantity="other">%d 曲をダウンロードできませんでした。タップすると「ダウンロードを管理」で確認できます。</item>
+    </plurals>
 </resources>

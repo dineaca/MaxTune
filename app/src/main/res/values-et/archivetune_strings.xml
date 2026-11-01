@@ -494,10 +494,15 @@
     <string name="about_tagline">Tasuta avatud lähtekoodiga YouTube\'i muusikapleier</string>
     <string name="about_section_support_community">Toetus ja kogukond</string>
     <string name="about_section_legal">Õigusteave</string>
-    <string name="about_donate_subtitle">Toeta arendust Ko-fis</string>
+    <string name="about_donate_subtitle">Aita hoida MaxTune tasuta ja arenevana</string>
     <string name="about_github_subtitle">Lähtekood, veateated ja väljalasked</string>
     <string name="about_telegram_subtitle">Kogukond ja teadaanded</string>
     <string name="about_privacy_subtitle">Privaatsuspoliitika</string>
     <string name="about_legal_notice_subtitle">GNU GPL v3 · garantiita</string>
     <string name="about_license_subtitle">Avatud lähtekoodiga teegid</string>
+    <string name="download_report_title">Allalaadimised on lõpetatud</string>
+    <plurals name="download_report_failed">
+        <item quantity="one">%d lugu ei õnnestunud alla laadida. Puuduta, et seda jaotises „Halda allalaaditut” näha.</item>
+        <item quantity="other">%d lugu ei õnnestunud alla laadida. Puuduta, et neid jaotises „Halda allalaaditut” näha.</item>
+    </plurals>
 </resources>

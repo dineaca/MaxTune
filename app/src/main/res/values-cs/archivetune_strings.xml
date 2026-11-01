@@ -266,10 +266,17 @@
     <string name="about_tagline">Bezplatný hudební přehrávač YouTube s otevřeným zdrojovým kódem</string>
     <string name="about_section_support_community">Podpora a komunita</string>
     <string name="about_section_legal">Právní informace</string>
-    <string name="about_donate_subtitle">Podpořte vývoj na Ko-fi</string>
+    <string name="about_donate_subtitle">Pomozte, aby MaxTune zůstal zdarma a dál se zlepšoval</string>
     <string name="about_github_subtitle">Zdrojový kód, hlášení chyb a vydání</string>
     <string name="about_telegram_subtitle">Komunita a oznámení</string>
     <string name="about_privacy_subtitle">Zásady ochrany soukromí</string>
     <string name="about_legal_notice_subtitle">GNU GPL v3 · bez záruky</string>
     <string name="about_license_subtitle">Open-source knihovny</string>
+    <string name="download_report_title">Stahování dokončeno</string>
+    <plurals name="download_report_failed">
+        <item quantity="one">%d skladbu se nepodařilo stáhnout. Klepnutím ji zobrazíte v sekci „Spravovat stažené“.</item>
+        <item quantity="few">%d skladby se nepodařilo stáhnout. Klepnutím je zobrazíte v sekci „Spravovat stažené“.</item>
+        <item quantity="many">%d skladby se nepodařilo stáhnout. Klepnutím je zobrazíte v sekci „Spravovat stažené“.</item>
+        <item quantity="other">%d skladeb se nepodařilo stáhnout. Klepnutím je zobrazíte v sekci „Spravovat stažené“.</item>
+    </plurals>
 </resources>

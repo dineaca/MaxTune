@@ -981,10 +981,14 @@
     <string name="about_tagline">Pemutar musik YouTube gratis dan sumber terbuka</string>
     <string name="about_section_support_community">Dukungan &amp; komunitas</string>
     <string name="about_section_legal">Legal</string>
-    <string name="about_donate_subtitle">Dukung pengembangan di Ko-fi</string>
+    <string name="about_donate_subtitle">Bantu MaxTune tetap gratis dan terus berkembang</string>
     <string name="about_github_subtitle">Kode sumber, laporan masalah, dan rilis</string>
     <string name="about_telegram_subtitle">Komunitas dan pengumuman</string>
     <string name="about_privacy_subtitle">Kebijakan privasi</string>
     <string name="about_legal_notice_subtitle">GNU GPL v3 · tanpa jaminan</string>
     <string name="about_license_subtitle">Pustaka sumber terbuka</string>
+    <string name="download_report_title">Unduhan selesai</string>
+    <plurals name="download_report_failed">
+        <item quantity="other">%d lagu tidak dapat diunduh. Ketuk untuk melihatnya di “Kelola unduhan”.</item>
+    </plurals>
 </resources>

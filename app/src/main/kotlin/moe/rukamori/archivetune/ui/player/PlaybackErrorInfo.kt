@@ -11,6 +11,7 @@ import androidx.media3.common.PlaybackException
 import androidx.media3.datasource.HttpDataSource
 import moe.rukamori.archivetune.morideobfuscator.youtubei.YoutubeiException
 import moe.rukamori.archivetune.morideobfuscator.youtubei.YoutubeiFailureKind
+import moe.rukamori.archivetune.playback.MusicService
 import moe.rukamori.archivetune.utils.YTPlayerUtils
 import java.net.ConnectException
 import java.net.SocketTimeoutException
@@ -53,6 +54,10 @@ internal fun PlaybackException.toPlaybackErrorInfo(): PlaybackErrorInfo {
             resolutionFailure?.kind in
                 setOf(YoutubeiFailureKind.NO_FORMAT, YoutubeiFailureKind.UNAVAILABLE, YoutubeiFailureKind.PO_TOKEN)
             -> PlaybackErrorKind.NoStream
+
+            // A song already known to be refused fails without asking YouTube again, so no resolver
+            // failure is attached; its wrapped error still carries the content-unavailable code.
+            hasContentUnavailableCode() -> PlaybackErrorKind.NoStream
 
             resolutionFailure?.kind in
                 setOf(YoutubeiFailureKind.DECIPHER, YoutubeiFailureKind.INVALID_RESPONSE)
@@ -117,6 +122,15 @@ private inline fun <reified T : Throwable> Throwable.findCause(): T? {
         throwable = throwable.cause
     }
     return null
+}
+
+private fun PlaybackException.hasContentUnavailableCode(): Boolean {
+    var throwable: Throwable? = this
+    while (throwable != null) {
+        if (throwable is PlaybackException && throwable.errorCode == MusicService.ERROR_CODE_CONTENT_UNAVAILABLE) return true
+        throwable = throwable.cause
+    }
+    return false
 }
 
 private fun PlaybackException.hasNetworkConnectionFailureCause(): Boolean =

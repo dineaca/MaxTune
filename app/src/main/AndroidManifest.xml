@@ -74,12 +74,12 @@
             android:launchMode="singleTask"
             android:theme="@style/Theme.ArchiveTune"
             android:windowSoftInputMode="adjustResize">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.INFO" />
-            </intent-filter>
-
+            <!--
+                No MAIN/INFO filter here: PackageManager.getLaunchIntentForPackage() prefers an INFO
+                activity over the launcher alias, and the system installer's "Open" button only starts
+                intents carrying CATEGORY_LAUNCHER, so an INFO filter makes "Open" do nothing. The
+                launcher entry is the generated activity-alias (GenerateIconPackTask).
+            -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <action android:name="android.intent.action.MUSIC_PLAYER" />

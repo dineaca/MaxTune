@@ -290,10 +290,15 @@
     <string name="about_tagline">मुफ्त आ ओपन-सोर्स YouTube म्यूजिक प्लेयर</string>
     <string name="about_section_support_community">सहयोग आ समुदाय</string>
     <string name="about_section_legal">कानूनी</string>
-    <string name="about_donate_subtitle">Ko-fi पर विकासक समर्थन करू</string>
+    <string name="about_donate_subtitle">MaxTune केँ मुफ्त आ बेहतर बनल रहबामे मदति करू</string>
     <string name="about_github_subtitle">सोर्स कोड, समस्या आ रिलीज</string>
     <string name="about_telegram_subtitle">समुदाय आ घोषणा</string>
     <string name="about_privacy_subtitle">गोपनीयता नीति</string>
     <string name="about_legal_notice_subtitle">GNU GPL v3 · कोनो वारंटी नहि</string>
     <string name="about_license_subtitle">ओपन-सोर्स लाइब्रेरी</string>
+    <string name="download_report_title">डाउनलोड पूरा भेल</string>
+    <plurals name="download_report_failed">
+        <item quantity="one">%d गीत डाउनलोड नहि भेल। ओकरा “डाउनलोड प्रबंधित करू” मे देखबाक लेल टैप करू।</item>
+        <item quantity="other">%d गीत डाउनलोड नहि भेल। ओकरा सभकेँ “डाउनलोड प्रबंधित करू” मे देखबाक लेल टैप करू।</item>
+    </plurals>
 </resources>

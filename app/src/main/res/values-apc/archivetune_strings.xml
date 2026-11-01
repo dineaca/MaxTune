@@ -277,10 +277,19 @@
     <string name="about_tagline">مشغّل موسيقى YouTube مجاني ومفتوح المصدر</string>
     <string name="about_section_support_community">الدعم والمجتمع</string>
     <string name="about_section_legal">قانوني</string>
-    <string name="about_donate_subtitle">ادعم التطوير على Ko-fi</string>
+    <string name="about_donate_subtitle">ساعد MaxTune يضل مجاني ويضل يتحسّن</string>
     <string name="about_github_subtitle">الكود المصدري والمشاكل والإصدارات</string>
     <string name="about_telegram_subtitle">المجتمع والإعلانات</string>
     <string name="about_privacy_subtitle">سياسة الخصوصية</string>
     <string name="about_legal_notice_subtitle">GNU GPL v3 · بدون ضمان</string>
     <string name="about_license_subtitle">مكتبات مفتوحة المصدر</string>
+    <string name="download_report_title">خلصت التنزيلات</string>
+    <plurals name="download_report_failed">
+        <item quantity="zero">%d أغنية ما انتزلت. اضغط لتشوفها في «إدارة التنزيلات».</item>
+        <item quantity="one">%d أغنية ما انتزلت. اضغط لتشوفها في «إدارة التنزيلات».</item>
+        <item quantity="two">%d أغنيتين ما انتزلوا. اضغط لتشوفهن في «إدارة التنزيلات».</item>
+        <item quantity="few">%d أغاني ما انتزلوا. اضغط لتشوفهن في «إدارة التنزيلات».</item>
+        <item quantity="many">%d أغنية ما انتزلوا. اضغط لتشوفهن في «إدارة التنزيلات».</item>
+        <item quantity="other">%d أغنية ما انتزلوا. اضغط لتشوفهن في «إدارة التنزيلات».</item>
+    </plurals>
 </resources>

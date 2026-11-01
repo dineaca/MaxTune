@@ -4328,6 +4328,26 @@ class MusicService :
     }
 
     /**
+     * Drops a song YouTube refuses from a queue that is prepared but not playing, then prepares the
+     * next song without starting it. When nothing is left the queue is cleared, including its saved
+     * copy, so the next start does not restore the same song again.
+     */
+    private suspend fun removeUnavailablePreparedItem(mediaId: String) {
+        val indices = (0 until player.mediaItemCount).filter { index -> player.getMediaItemAt(index).mediaId == mediaId }
+        if (indices.isEmpty()) return
+        Timber.tag("MusicService").i("Removing unavailable %s from the paused queue", mediaId)
+        indices.sortedDescending().forEach { index -> player.removeMediaItem(index) }
+        if (player.mediaItemCount == 0) {
+            stopAndClearPlayback(clearPersistentState = true)
+        }
+        // Prepare clears the player error; with songs left it loads the next one, still paused.
+        player.prepare()
+        if (player.mediaItemCount > 0 && dataStore.get(PersistentQueueKey, true)) {
+            saveQueueToDisk()
+        }
+    }
+
+    /**
      * Retries the current item after a playback error, asking YouTube again even when the song is
      * recorded as recently unplayable, since the user explicitly asked for another attempt.
      */
@@ -8614,6 +8634,18 @@ class MusicService :
                 upcomingIndices.sortedDescending().forEach { index -> player.removeMediaItem(index) }
                 if (preparePlaybackFromSnapshot(recoverySnapshot)) return
             }
+        }
+        if (!isLocalMedia &&
+            !isFullyDownloadedMedia &&
+            isContentUnavailable &&
+            !recoverySnapshot.playWhenReady &&
+            !isTogetherGuestSession()
+        ) {
+            // Nothing asked to play this song: it was only prepared, typically as the current song
+            // of the queue restored at app start. It can never play, so it leaves the queue instead
+            // of greeting every start with an error dialog.
+            removeUnavailablePreparedItem(currentMediaId)
+            return
         }
         if (!isLocalMedia && !isFullyDownloadedMedia && isContentUnavailable) {
             // No retry can help, so skip the whole recovery chain; still honour the user's
