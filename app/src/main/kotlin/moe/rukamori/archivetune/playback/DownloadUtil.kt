@@ -240,13 +240,15 @@ class DownloadUtil
                                 playbackCacheReuseIds.remove(download.request.id)
                                 invalidateResolvedStream(download.request.id)
                                 if (finalException.isContentUnavailable()) {
-                                    // Deleted, private or region-blocked on YouTube: it is not retried,
-                                    // but it is still archived, since otherwise nothing explains the
-                                    // failed download left in Manage downloads.
+                                    // YouTube refuses to serve it (deleted, private, region-blocked,
+                                    // Premium-only, removed...): it is not retried, but it is still
+                                    // archived with YouTube's own reason, since otherwise nothing
+                                    // explains the failed download left in Manage downloads.
                                     Timber.tag(TAG).e(
                                         "Download failed for %s: the video is unavailable on YouTube " +
-                                            "(deleted, private or region-blocked), so it is not retried (cause=%s)",
+                                            "(%s), so it is not retried (cause=%s)",
                                         download.request.id,
+                                        finalException.youTubeUnavailableReason() ?: "no reason given",
                                         finalException.sanitizedCauseChain(),
                                     )
                                 } else {
@@ -799,6 +801,25 @@ class DownloadUtil
                     }
                 }.ifBlank { "unknown" }
 
+        /**
+         * YouTube's playability reason for an unavailable video (for example "This video is
+         * private" or "This video is only available to Music Premium members"), as the resolver
+         * reported it together with the clients it tried.
+         */
+        private fun Throwable?.youTubeUnavailableReason(): String? =
+            generateSequence(this) { throwable -> throwable.cause }
+                .take(MAX_LOGGED_CAUSE_DEPTH)
+                .filterIsInstance<YoutubeiException>()
+                .firstOrNull { throwable ->
+                    throwable.kind == YoutubeiFailureKind.UNAVAILABLE ||
+                        throwable.kind == YoutubeiFailureKind.NO_FORMAT
+                }
+                ?.message
+                ?.replace(Regex("\\s+"), " ")
+                ?.trim()
+                ?.take(MAX_LOGGED_UNAVAILABLE_REASON_LENGTH)
+                ?.takeIf(String::isNotEmpty)
+
         private fun Throwable?.isContentUnavailable(): Boolean =
             generateSequence(this) { throwable -> throwable.cause }
                 .take(MAX_LOGGED_CAUSE_DEPTH)
@@ -835,5 +856,6 @@ class DownloadUtil
             private const val DOWNLOAD_CONNECTION_KEEP_ALIVE_MINUTES = 5L
             private const val DOWNLOAD_WRITE_BUFFER_SIZE = 256 * 1024
             private const val MAX_LOGGED_CAUSE_DEPTH = 6
+            private const val MAX_LOGGED_UNAVAILABLE_REASON_LENGTH = 400
         }
     }

@@ -173,11 +173,41 @@ class YoutubeiStreamRepository
             }
 
             if (!authState.hasLoginCookie || !shouldAvoidAuthenticatedClient(request.mediaId)) {
-                return resolveWithAccount(request, authState, priority)
+                try {
+                    return resolveWithAccount(request, authState, priority)
+                } catch (failure: YoutubeiException) {
+                    if (!authState.hasLoginCookie || !failure.isRejectedStream()) throw failure
+                    // googlevideo refused the WEB_CREATOR stream and none of the logged-out
+                    // clients was served either: their URLs carry no PO token, so googlevideo
+                    // stops them after the first megabyte. The refused URL carried the PO token
+                    // cached for this track, so the account is retried once with a fresh one.
+                    // The client is not marked rejected here: a stale token is not a refusal
+                    // of the client, and the logged-out clients could not have served it.
+                    Timber.tag("YoutubeiResolver").w(
+                        "WEB_CREATOR stream of %s was rejected and no fallback client was served; retrying with a fresh PO token",
+                        request.mediaId,
+                    )
+                    // Only the token-carrying clients are retried: the fallback clients were just
+                    // tried without a PO token, and repeating them would double the resolution
+                    // time on the playback-start path.
+                    return resolveWithAccount(
+                        request = request,
+                        authState =
+                            YTPlayerUtils.ensureYoutubeiPoTokensForPlayback(
+                                videoId = request.mediaId,
+                                authState = authState,
+                                forceRefresh = true,
+                            ),
+                        priority = priority,
+                        skipFallbackClients = true,
+                    )
+                }
             }
 
             // googlevideo refused the WEB_CREATOR stream: the logged-out clients (VISIONOS, then
-            // ANDROID_VR / TV / WEB_EMBEDDED, each probed by the bundle) need no PO token.
+            // ANDROID_VR / TV / WEB_EMBEDDED) are tried first. They carry no PO token, so
+            // googlevideo may serve only the first megabyte of their streams; the bundle probes
+            // each one past that window and only returns a stream that is served in full.
             try {
                 return resolveLoggedOut(request, priority)
             } catch (cancellation: CancellationException) {
@@ -246,6 +276,7 @@ class YoutubeiStreamRepository
             request: AudioStreamRequest,
             authState: PlaybackAuthState,
             priority: StreamResolutionPriority,
+            skipFallbackClients: Boolean = false,
         ): ResolvedAudioStream {
             val locale = YouTube.locale
             val avoidMusicClient = shouldAvoidMusicClient(request.mediaId)
@@ -272,6 +303,7 @@ class YoutubeiStreamRepository
                                 location = locale.gl,
                                 timezone = TimeZone.getDefault().id,
                                 avoidMusicClient = avoidMusicClient,
+                                skipFallbackClients = skipFallbackClients,
                             ),
                         priority = priority.toYoutubeiPriority(),
                         videoPoTokenProvider = { replacementMediaId ->
@@ -390,6 +422,13 @@ internal enum class StreamResolutionPriority {
 }
 
 private const val HTTP_FORBIDDEN = 403
+
+/**
+ * The bundle reports a primary stream that googlevideo refused, with no fallback client served
+ * either, as an HTTP 403 failure (its `recoverFromRejectedStream`).
+ */
+private fun YoutubeiException.isRejectedStream(): Boolean =
+    kind == YoutubeiFailureKind.HTTP && httpStatus == HTTP_FORBIDDEN
 
 /** Value of the `c` query parameter on googlevideo URLs issued to the WEB_REMIX client. */
 private const val MUSIC_CLIENT_URL_NAME = "WEB_REMIX"

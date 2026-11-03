@@ -298,6 +298,7 @@ import moe.rukamori.archivetune.utils.isLowDataModeActive
 import moe.rukamori.archivetune.utils.reportException
 import moe.rukamori.archivetune.utils.retryWithoutPlaybackLoginContext
 import moe.rukamori.archivetune.widget.LoadWidgetInsightsUseCase
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
 import timber.log.Timber
 import java.io.EOFException
@@ -8570,15 +8571,57 @@ class MusicService :
                 )
                 return@runCatching
             }
+            val streamHttpFailure = findStreamHttpFailure(error)
+            if (streamHttpFailure != null && streamHttpFailure.responseCode in RETRYABLE_STREAM_RESPONSE_CODES) {
+                // handlePlaybackError re-resolves the stream and retries; only a failure it cannot
+                // recover from is archived as a playback error (logStreamHttpFailure).
+                Timber.tag("MusicService").w(
+                    "Stream HTTP %d for %s; re-resolving the stream (%s)",
+                    streamHttpFailure.responseCode,
+                    mediaId ?: "unknown",
+                    streamUrl?.let { redactStreamUrlForLog(it) } ?: "not resolved",
+                )
+                return@runCatching
+            }
             Timber.tag("MusicService").e(
                 error,
                 "Playback error for %s (%s, code %d); stream URL: %s",
                 mediaId ?: "unknown",
                 error.errorCodeName,
                 error.errorCode,
-                streamUrl ?: "not resolved",
+                streamUrl?.let { redactStreamUrlForLog(it) } ?: "not resolved",
             )
         }
+    }
+
+    /**
+     * Archives a stream HTTP failure that [handlePlaybackError] could not recover from by
+     * re-resolving the stream. Logged at error level under the MusicService tag, like
+     * [logPlaybackFailure], which deferred it.
+     */
+    private fun logStreamHttpFailure(
+        error: PlaybackException,
+        mediaId: String,
+        responseException: HttpDataSource.InvalidResponseCodeException,
+    ) {
+        Timber.tag("MusicService").e(
+            error,
+            "Playback error for %s (%s, code %d) after stream recovery failed; stream URL: %s",
+            mediaId,
+            error.errorCodeName,
+            error.errorCode,
+            redactStreamUrlForLog(responseException.dataSpec.uri.toString()),
+        )
+    }
+
+    /** Drops the listener's IP and the PO token from a googlevideo URL before it is logged. */
+    private fun redactStreamUrlForLog(url: String): String {
+        val parsed = url.toHttpUrlOrNull() ?: return url
+        val present = LOGGED_STREAM_URL_REDACTED_PARAMETERS.filter { parsed.queryParameter(it) != null }
+        if (present.isEmpty()) return url
+        val builder = parsed.newBuilder()
+        present.forEach { name -> builder.setQueryParameter(name, "REDACTED") }
+        return builder.build().toString()
     }
 
     private suspend fun handlePlaybackError(
@@ -8698,12 +8741,13 @@ class MusicService :
         }
 
         val streamHttpFailure = findStreamHttpFailure(error)
-        if (streamHttpFailure != null) {
-            if (streamHttpFailure.responseCode in RETRYABLE_STREAM_RESPONSE_CODES &&
-                retryPlaybackAfterStreamFailure(currentMediaId, isFullyDownloadedMedia, streamHttpFailure)
-            ) {
+        if (streamHttpFailure != null && streamHttpFailure.responseCode in RETRYABLE_STREAM_RESPONSE_CODES) {
+            if (retryPlaybackAfterStreamFailure(currentMediaId, isFullyDownloadedMedia, streamHttpFailure)) {
                 return
             }
+            // No retry was possible (retries exhausted, or nothing to re-resolve): this is the
+            // failure logPlaybackFailure deferred.
+            logStreamHttpFailure(error, currentMediaId, streamHttpFailure)
         }
 
         if (!isLocalMedia && !isFullyDownloadedMedia && YTPlayerUtils.isBotDetectionException(error)) {
@@ -10378,6 +10422,9 @@ class MusicService :
         private const val PREMIUM_UPGRADE_CHECKED_METADATA_KEY = "archivetune_premium_upgrade_checked"
         const val CHUNK_LENGTH = 8 * 1024 * 1024L
         val RETRYABLE_STREAM_RESPONSE_CODES = setOf(403, 404, 410, 416)
+
+        /** Stream URL query parameters left out of logged URLs: the listener's IP and the PO token. */
+        private val LOGGED_STREAM_URL_REDACTED_PARAMETERS = listOf("ip", "pot")
         const val PERSISTENT_QUEUE_FILE = "persistent_queue.data"
         const val PERSISTENT_AUTOMIX_FILE = "persistent_automix.data"
         const val PERSISTENT_PLAYER_STATE_FILE = "persistent_player_state.data"
