@@ -333,4 +333,9 @@
         <item quantity="one">%d பாடலைப் பதிவிறக்க முடியவில்லை. “பதிவிறக்கங்களை நிர்வகி” இல் பார்க்க தட்டவும்.</item>
         <item quantity="other">%d பாடல்களைப் பதிவிறக்க முடியவில்லை. “பதிவிறக்கங்களை நிர்வகி” இல் பார்க்க தட்டவும்.</item>
     </plurals>
+    <string name="auto_download_on_like_mode">எப்போது பதிவிறக்க வேண்டும்</string>
+    <string name="auto_download_on_like_mode_liked">விரும்பிய பாடல்களைப் பதிவிறக்கு</string>
+    <string name="auto_download_on_like_mode_liked_more">மிகவும் விரும்பிய பாடல்களைப் பதிவிறக்கு</string>
+    <string name="auto_download_on_like_enable_liked_more">இந்த விருப்பத்திற்கு \"மிகவும் விரும்பிய பாடல்கள்\" இயக்கப்பட்டிருக்க வேண்டும். தானாக இயக்கவா?</string>
+    <string name="auto_download_on_like_liked_more_off">\"மிகவும் விரும்பிய பாடல்கள்\" முடக்கப்பட்டுள்ளதால் எந்தப் பாடலும் பதிவிறக்கப்படாது</string>
 </resources>

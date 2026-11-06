@@ -278,4 +278,9 @@
         <item quantity="few">Ni bilo mogoče prenesti %d skladb. Tapnite, da jih vidite v razdelku »Upravljanje prenosov«.</item>
         <item quantity="other">Ni bilo mogoče prenesti %d skladb. Tapnite, da jih vidite v razdelku »Upravljanje prenosov«.</item>
     </plurals>
+    <string name="auto_download_on_like_mode">Kdaj prenesti</string>
+    <string name="auto_download_on_like_mode_liked">Prenesi všečkane skladbe</string>
+    <string name="auto_download_on_like_mode_liked_more">Prenesi \"Bolj všečkane skladbe\"</string>
+    <string name="auto_download_on_like_enable_liked_more">Ta možnost zahteva, da je vklopljeno \"Bolj všečkane skladbe\". Ali naj se vklopi samodejno?</string>
+    <string name="auto_download_on_like_liked_more_off">\"Bolj všečkane skladbe\" je izklopljeno, zato se nobena skladba ne prenese</string>
 </resources>

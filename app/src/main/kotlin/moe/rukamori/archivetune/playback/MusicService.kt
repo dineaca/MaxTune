@@ -148,6 +148,8 @@ import moe.rukamori.archivetune.constants.AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_DEF
 import moe.rukamori.archivetune.constants.AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_MAX
 import moe.rukamori.archivetune.constants.AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_MIN
 import moe.rukamori.archivetune.constants.AutoDownloadOnLikeKey
+import moe.rukamori.archivetune.constants.AutoDownloadOnLikeMode
+import moe.rukamori.archivetune.constants.AutoDownloadOnLikeModeKey
 import moe.rukamori.archivetune.constants.LikedMoreSongsKey
 import moe.rukamori.archivetune.constants.AutoDownloadOnRepeatKey
 import moe.rukamori.archivetune.constants.AutoDownloadOnRepeatPercentageKey
@@ -228,6 +230,7 @@ import moe.rukamori.archivetune.db.entities.Song
 import moe.rukamori.archivetune.db.entities.SongEntity
 import moe.rukamori.archivetune.di.DownloadCache
 import moe.rukamori.archivetune.di.PlayerCache
+import moe.rukamori.archivetune.downloads.FrequentlyPlayedDownloads
 import moe.rukamori.archivetune.extensions.REPEAT_MODE_SONG_INFINITE
 import moe.rukamori.archivetune.extensions.SilentHandler
 import moe.rukamori.archivetune.extensions.collect
@@ -243,6 +246,7 @@ import moe.rukamori.archivetune.extensions.repeatModeIconRes
 import moe.rukamori.archivetune.extensions.repeatModeLabelRes
 import moe.rukamori.archivetune.extensions.setOffloadEnabled
 import moe.rukamori.archivetune.extensions.toContinuationQueue
+import moe.rukamori.archivetune.extensions.toEnum
 import moe.rukamori.archivetune.extensions.toMediaItem
 import moe.rukamori.archivetune.extensions.toPersistQueue
 import moe.rukamori.archivetune.extensions.toQueue
@@ -470,6 +474,10 @@ class MusicService :
     private var cacheNextTrackEnabled = false
     private var maxSongCacheSizeMb = 1024
     private var castConnectedForCaching = false
+
+    // Songs whose stream recently could not be resolved at all; "Auto skip to next song when error
+    // occurs" passes over them, so the whole-song cache prepares the song after them instead.
+    private var knownUnplayableMediaIds: Set<String> = emptySet()
 
     private val audioQuality by enumPreference(
         this,
@@ -1592,8 +1600,20 @@ class MusicService :
                 scope = ioScope,
                 isFullyCached = ::isNextTrackFullyCached,
                 createWriter = ::createNextTrackCacheWriter,
+                startDelayMs = NEXT_TRACK_CACHE_START_DELAY_MS,
             )
         reconcileNextTrackCaching()
+
+        // A failed next-song lookup records the song here, which moves the cache on to the song
+        // playback will skip to. The store is read off the main thread (observeAll uses IO).
+        playbackErrorStore
+            .observeAll()
+            .map { records -> records.keys }
+            .distinctUntilChanged()
+            .collect(scope) { mediaIds ->
+                knownUnplayableMediaIds = mediaIds
+                reconcileNextTrackCaching()
+            }
 
         playerVolume.debounce(1000).collect(ioScope) { volume ->
             dataStore.edit { settings ->
@@ -6998,8 +7018,28 @@ class MusicService :
                         return@launch
                     }
 
-                // Check if auto-download on like is enabled and the song is now liked
-                if (!song.isLocal && dataStore.get(AutoDownloadOnLikeKey, false) && song.liked) {
+                // Check if auto-download on like is enabled and the song now has the like state the
+                // chosen mode reacts to. A download that is completed or still in progress is left
+                // alone: re-adding it would move a completed download back to QUEUED (e.g. liked ->
+                // liked more). Failed or stopped downloads are re-added so liking retries them.
+                val autoDownloadOnLikeMode =
+                    dataStore[AutoDownloadOnLikeModeKey].toEnum(AutoDownloadOnLikeMode.LIKED)
+                val likeTriggersDownload =
+                    when (autoDownloadOnLikeMode) {
+                        AutoDownloadOnLikeMode.LIKED -> song.liked
+                        AutoDownloadOnLikeMode.LIKED_MORE -> song.likedMore
+                    }
+                val existingDownloadState = downloadUtil.downloads.value[song.id]?.state
+                val alreadyDownloading =
+                    existingDownloadState == androidx.media3.exoplayer.offline.Download.STATE_COMPLETED ||
+                        existingDownloadState == androidx.media3.exoplayer.offline.Download.STATE_DOWNLOADING ||
+                        existingDownloadState == androidx.media3.exoplayer.offline.Download.STATE_QUEUED ||
+                        existingDownloadState == androidx.media3.exoplayer.offline.Download.STATE_RESTARTING
+                if (!song.isLocal &&
+                    dataStore.get(AutoDownloadOnLikeKey, false) &&
+                    likeTriggersDownload &&
+                    !alreadyDownloading
+                ) {
                     // Trigger download for the liked song
                     val downloadRequest =
                         androidx.media3.exoplayer.offline.DownloadRequest
@@ -7594,6 +7634,8 @@ class MusicService :
             val qualifyingPlays = database.countPlaysReachingDurationPercentage(mediaId, percentage)
             if (qualifyingPlays < requiredPlays) return
 
+            // Recorded so a backup restore downloads it again even when "Auto download on like" skips it.
+            FrequentlyPlayedDownloads.mark(this, mediaId)
             val downloadRequest =
                 androidx.media3.exoplayer.offline.DownloadRequest
                     .Builder(mediaId, mediaId.toUri())
@@ -9160,7 +9202,7 @@ class MusicService :
         // Keep the target through transient buffering, but cancel on pause or policy changes.
 
         val currentIndex = player.currentMediaItemIndex
-        val nextIndex = player.nextMediaItemIndex
+        val nextIndex = nextPlayableMediaItemIndex(currentIndex)
         val currentMediaId =
             currentIndex.takeIf { it in 0 until player.mediaItemCount }
                 ?.let(player::getMediaItemAt)
@@ -9194,10 +9236,39 @@ class MusicService :
                 ),
             )
         coordinator.reconcile(
-            targetIndex
-                ?.takeIf { it == nextIndex }
-                ?.let { nextMediaId },
+            mediaId =
+                targetIndex
+                    ?.takeIf { it == nextIndex }
+                    ?.let { nextMediaId },
+            // A new target waits until the current song is ready, so its own stream resolution and
+            // first bytes never queue behind a background download of the next one.
+            startAllowed = player.playbackState == Player.STATE_READY,
         )
+    }
+
+    /**
+     * The queue item playback actually reaches after the current one: the next item in play order
+     * (shuffle and repeat-all included), passing over songs already known to be unplayable, which
+     * "Auto skip to next song when error occurs" skips. [C.INDEX_UNSET] when no such item exists.
+     */
+    private fun nextPlayableMediaItemIndex(currentIndex: Int): Int {
+        val firstNextIndex = player.nextMediaItemIndex
+        val unplayable = knownUnplayableMediaIds
+        if (unplayable.isEmpty() || firstNextIndex == C.INDEX_UNSET) return firstNextIndex
+        val timeline = player.currentTimeline
+        if (currentIndex !in 0 until timeline.windowCount) return firstNextIndex
+        // Navigation treats repeat-one like repeat-off; this also keeps the walk from standing still.
+        val navigationRepeatMode =
+            if (player.repeatMode == Player.REPEAT_MODE_ONE) Player.REPEAT_MODE_OFF else player.repeatMode
+        var index = firstNextIndex
+        repeat(timeline.windowCount) {
+            if (index == C.INDEX_UNSET || index == currentIndex) return C.INDEX_UNSET
+            val item = player.getMediaItemAt(index)
+            val cacheKey = item.localConfiguration?.customCacheKey ?: item.mediaId
+            if (cacheKey !in unplayable && item.mediaId !in unplayable) return index
+            index = timeline.getNextWindowIndex(index, navigationRepeatMode, player.shuffleModeEnabled)
+        }
+        return C.INDEX_UNSET
     }
 
     private fun String?.toCastMimeType(): String? {
@@ -10421,6 +10492,9 @@ class MusicService :
          */
         private const val PREMIUM_UPGRADE_CHECKED_METADATA_KEY = "archivetune_premium_upgrade_checked"
         const val CHUNK_LENGTH = 8 * 1024 * 1024L
+
+        /** How long a song plays before the whole next song starts downloading into the cache. */
+        private const val NEXT_TRACK_CACHE_START_DELAY_MS = 5_000L
         val RETRYABLE_STREAM_RESPONSE_CODES = setOf(403, 404, 410, 416)
 
         /** Stream URL query parameters left out of logged URLs: the listener's IP and the PO token. */

@@ -264,4 +264,9 @@
         <item quantity="one">%d nummer kon niet worden gedownload. Tik om het te zien in ‘Downloads beheren’.</item>
         <item quantity="other">%d nummers konden niet worden gedownload. Tik om ze te zien in ‘Downloads beheren’.</item>
     </plurals>
+    <string name="auto_download_on_like_mode">Wanneer downloaden</string>
+    <string name="auto_download_on_like_mode_liked">Downloaden bij leuk gevonden nummers</string>
+    <string name="auto_download_on_like_mode_liked_more">Downloaden bij \"Extra leuk gevonden nummers\"</string>
+    <string name="auto_download_on_like_enable_liked_more">Voor deze optie moet \"Extra leuk gevonden nummers\" aanstaan. Automatisch inschakelen?</string>
+    <string name="auto_download_on_like_liked_more_off">\"Extra leuk gevonden nummers\" staat uit, dus er worden geen nummers gedownload</string>
 </resources>

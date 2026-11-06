@@ -301,4 +301,9 @@
         <item quantity="one">%d गीत डाउनलोड नहि भेल। ओकरा “डाउनलोड प्रबंधित करू” मे देखबाक लेल टैप करू।</item>
         <item quantity="other">%d गीत डाउनलोड नहि भेल। ओकरा सभकेँ “डाउनलोड प्रबंधित करू” मे देखबाक लेल टैप करू।</item>
     </plurals>
+    <string name="auto_download_on_like_mode">कखन डाउनलोड करी</string>
+    <string name="auto_download_on_like_mode_liked">पसिन्न कएल गीत पर डाउनलोड करू</string>
+    <string name="auto_download_on_like_mode_liked_more">\"आरो पसिन्न कएल गीत\" पर डाउनलोड करू</string>
+    <string name="auto_download_on_like_enable_liked_more">एहि विकल्पक लेल \"आरो पसिन्न कएल गीत\" चालू हेबाक चाही। एकरा स्वचालित रूपसँ चालू करी?</string>
+    <string name="auto_download_on_like_liked_more_off">\"आरो पसिन्न कएल गीत\" बंद अछि, तेँ कोनो गीत डाउनलोड नहि होयत</string>
 </resources>

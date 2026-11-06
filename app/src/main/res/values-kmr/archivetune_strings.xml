@@ -264,4 +264,9 @@
         <item quantity="one">%d stran nehat daxistin. Ji bo dîtina wê li “Rêvebirina daxistinan” bitikîne.</item>
         <item quantity="other">%d stran nehatin daxistin. Ji bo dîtina wan li “Rêvebirina daxistinan” bitikîne.</item>
     </plurals>
+    <string name="auto_download_on_like_mode">Kengê dakêşe</string>
+    <string name="auto_download_on_like_mode_liked">Stranên hezkirî dakêşe</string>
+    <string name="auto_download_on_like_mode_liked_more">\"Stranên bêtir hezkirî\" dakêşe</string>
+    <string name="auto_download_on_like_enable_liked_more">Ev vebijêrk dixwaze ku \"Stranên bêtir hezkirî\" çalak be. Bi xweserî çalak bibe?</string>
+    <string name="auto_download_on_like_liked_more_off">\"Stranên bêtir hezkirî\" neçalak e, ji ber vê yekê tu stran nayên daxistin</string>
 </resources>

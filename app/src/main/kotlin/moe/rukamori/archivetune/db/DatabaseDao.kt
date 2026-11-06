@@ -80,6 +80,11 @@ interface DatabaseDao {
     @Query("SELECT song.* FROM song INNER JOIN format ON format.id = song.id WHERE song.isLocal = 0")
     fun downloadedSongsList(): List<Song>
 
+    // Songs that are liked but not "liked more": the ones "Auto download on like" ignores in the
+    // "Download on liked more songs" mode.
+    @Query("SELECT id FROM song WHERE liked AND NOT likedMore")
+    fun likedButNotLikedMoreSongIds(): List<String>
+
     @Transaction
     @Query("SELECT * FROM song WHERE inLibrary IS NOT NULL ORDER BY rowId")
     fun songsByRowIdAsc(): Flow<List<Song>>

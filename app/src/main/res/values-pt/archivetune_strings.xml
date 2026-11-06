@@ -271,4 +271,9 @@
         <item quantity="many">Não foi possível transferir %d músicas. Toque para vê-las em “Gerir transferências”.</item>
         <item quantity="other">Não foi possível transferir %d músicas. Toque para vê-las em “Gerir transferências”.</item>
     </plurals>
+    <string name="auto_download_on_like_mode">Quando transferir</string>
+    <string name="auto_download_on_like_mode_liked">Transferir ao gostar de músicas</string>
+    <string name="auto_download_on_like_mode_liked_more">Transferir as \"Músicas favoritas\"</string>
+    <string name="auto_download_on_like_enable_liked_more">Esta opção requer que \"Músicas favoritas\" esteja ativado. Ativar automaticamente?</string>
+    <string name="auto_download_on_like_liked_more_off">\"Músicas favoritas\" está desativado, por isso não são transferidas músicas</string>
 </resources>

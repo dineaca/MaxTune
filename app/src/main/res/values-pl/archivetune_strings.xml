@@ -342,4 +342,9 @@
         <item quantity="many">Nie udało się pobrać %d utworów. Dotknij, aby zobaczyć je w sekcji „Zarządzaj pobranymi”.</item>
         <item quantity="other">Nie udało się pobrać %d utworu. Dotknij, aby zobaczyć je w sekcji „Zarządzaj pobranymi”.</item>
     </plurals>
+    <string name="auto_download_on_like_mode">Kiedy pobierać</string>
+    <string name="auto_download_on_like_mode_liked">Pobieraj polubione piosenki</string>
+    <string name="auto_download_on_like_mode_liked_more">Pobieraj \"Bardziej polubione piosenki\"</string>
+    <string name="auto_download_on_like_enable_liked_more">Ta opcja wymaga włączenia funkcji \"Bardziej polubione piosenki\". Włączyć automatycznie?</string>
+    <string name="auto_download_on_like_liked_more_off">Funkcja \"Bardziej polubione piosenki\" jest wyłączona, więc żadne piosenki nie będą pobierane</string>
 </resources>

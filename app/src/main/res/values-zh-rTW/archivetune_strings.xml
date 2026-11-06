@@ -946,4 +946,9 @@
     <plurals name="download_report_failed">
         <item quantity="other">%d 首歌曲無法下載。輕觸即可在「管理下載」中查看。</item>
     </plurals>
+    <string name="auto_download_on_like_mode">下載時機</string>
+    <string name="auto_download_on_like_mode_liked">下載喜歡的歌曲</string>
+    <string name="auto_download_on_like_mode_liked_more">下載更多喜歡的歌曲</string>
+    <string name="auto_download_on_like_enable_liked_more">此選項需要開啟\"更多喜歡的歌曲\"。要自動開啟嗎？</string>
+    <string name="auto_download_on_like_liked_more_off">\"更多喜歡的歌曲\"已關閉，因此不會下載任何歌曲</string>
 </resources>

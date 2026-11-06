@@ -505,4 +505,9 @@
         <item quantity="one">%d lugu ei õnnestunud alla laadida. Puuduta, et seda jaotises „Halda allalaaditut” näha.</item>
         <item quantity="other">%d lugu ei õnnestunud alla laadida. Puuduta, et neid jaotises „Halda allalaaditut” näha.</item>
     </plurals>
+    <string name="auto_download_on_like_mode">Millal alla laadida</string>
+    <string name="auto_download_on_like_mode_liked">Laadi meeldivaks märgitud lood alla</string>
+    <string name="auto_download_on_like_mode_liked_more">Laadi rohkem meeldivaks märgitud lood alla</string>
+    <string name="auto_download_on_like_enable_liked_more">See valik nõuab, et \"Rohkem meeldivaks märgitud lood\" oleks kasutusel. Kas võtta see automaatselt kasutusele?</string>
+    <string name="auto_download_on_like_liked_more_off">\"Rohkem meeldivaks märgitud lood\" pole kasutusel, seega ühtegi lugu alla ei laadita</string>
 </resources>

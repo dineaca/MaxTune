@@ -264,4 +264,9 @@
         <item quantity="one">%d آهنگ یوکلنه بیلمه‌دی. اونو «یوکلمه‌لری ایداره ائت» بؤلومونده گؤرمک اوچون توخونون.</item>
         <item quantity="other">%d آهنگ یوکلنه بیلمه‌دی. اونلاری «یوکلمه‌لری ایداره ائت» بؤلومونده گؤرمک اوچون توخونون.</item>
     </plurals>
+    <string name="auto_download_on_like_mode">نه زامان یوکلنسین</string>
+    <string name="auto_download_on_like_mode_liked">بگنیلن آهنگلاری یوکله</string>
+    <string name="auto_download_on_like_mode_liked_more">داها چوخ بگنیلن آهنگلاری یوکله</string>
+    <string name="auto_download_on_like_enable_liked_more">بو سئچیم اوچون \"داها چوخ بگنیلن آهنگلار\" فعال اولمالیدیر. اوتوماتیک فعال ائدیلسین؟</string>
+    <string name="auto_download_on_like_liked_more_off">\"داها چوخ بگنیلن آهنگلار\" دایاندیریلیب، بونا گؤره هئچ بیر آهنگ یوکلنمیر</string>
 </resources>

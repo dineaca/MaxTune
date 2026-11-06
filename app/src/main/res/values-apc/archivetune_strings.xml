@@ -292,4 +292,9 @@
         <item quantity="many">%d أغنية ما انتزلوا. اضغط لتشوفهن في «إدارة التنزيلات».</item>
         <item quantity="other">%d أغنية ما انتزلوا. اضغط لتشوفهن في «إدارة التنزيلات».</item>
     </plurals>
+    <string name="auto_download_on_like_mode">وقت التنزيل</string>
+    <string name="auto_download_on_like_mode_liked">نزّل الأغاني اللي عجبتني</string>
+    <string name="auto_download_on_like_mode_liked_more">نزّل أغاني أحبّيتها أكتر</string>
+    <string name="auto_download_on_like_enable_liked_more">هالخيار بدّو تفعيل \"أغاني أحبّيتها أكتر\". بدك نفعّله تلقائياً؟</string>
+    <string name="auto_download_on_like_liked_more_off">\"أغاني أحبّيتها أكتر\" معطّل، فما رح تنزّل أي أغنية</string>
 </resources>

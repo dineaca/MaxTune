@@ -22,6 +22,7 @@ import kotlinx.coroutines.withContext
 import moe.rukamori.archivetune.constants.AiProvider
 import moe.rukamori.archivetune.db.InternalDatabase
 import moe.rukamori.archivetune.db.MusicDatabase
+import moe.rukamori.archivetune.downloads.FrequentlyPlayedDownloads
 import moe.rukamori.archivetune.downloads.RestoredDownloadsRepository
 import moe.rukamori.archivetune.errorlog.ErrorLogArchiveRepository
 import moe.rukamori.archivetune.extensions.zipOutputStream
@@ -227,9 +228,13 @@ class BackupArchiveRepository
             }
         }
 
-        /** The songs whose download is complete, read straight from the download index. */
-        private fun completedDownloads(): List<RestoredDownloadsRepository.RestoredSong> =
-            buildList {
+        /**
+         * The songs whose download is complete, read straight from the download index, each marked
+         * when "Auto download frequently played" downloaded it.
+         */
+        private fun completedDownloads(): List<RestoredDownloadsRepository.RestoredSong> {
+            val frequentlyPlayedIds = FrequentlyPlayedDownloads.songIds(context)
+            return buildList {
                 DefaultDownloadIndex(downloadDatabaseProvider).getDownloads(Download.STATE_COMPLETED).use { cursor ->
                     while (cursor.moveToNext()) {
                         val request = cursor.download.request
@@ -237,11 +242,13 @@ class BackupArchiveRepository
                             RestoredDownloadsRepository.RestoredSong(
                                 id = request.id,
                                 title = request.data.toString(Charsets.UTF_8),
+                                frequentlyPlayed = request.id in frequentlyPlayedIds,
                             ),
                         )
                     }
                 }
             }
+        }
 
         private suspend fun writeSettingsToXml(
             outputStream: OutputStream,

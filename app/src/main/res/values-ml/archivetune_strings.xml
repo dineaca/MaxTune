@@ -264,4 +264,9 @@
         <item quantity="one">%d പാട്ട് ഡൗൺലോഡ് ചെയ്യാനായില്ല. “ഡൗൺലോഡുകൾ നിയന്ത്രിക്കുക” എന്നതിൽ കാണാൻ ടാപ്പ് ചെയ്യുക.</item>
         <item quantity="other">%d പാട്ടുകൾ ഡൗൺലോഡ് ചെയ്യാനായില്ല. “ഡൗൺലോഡുകൾ നിയന്ത്രിക്കുക” എന്നതിൽ കാണാൻ ടാപ്പ് ചെയ്യുക.</item>
     </plurals>
+    <string name="auto_download_on_like_mode">എപ്പോൾ ഡൗൺലോഡ് ചെയ്യണം</string>
+    <string name="auto_download_on_like_mode_liked">ഇഷ്ടപ്പെട്ട പാട്ടുകൾ ഡൗൺലോഡ് ചെയ്യുക</string>
+    <string name="auto_download_on_like_mode_liked_more">\"കൂടുതൽ ഇഷ്ടപ്പെട്ട പാട്ടുകൾ\" ഡൗൺലോഡ് ചെയ്യുക</string>
+    <string name="auto_download_on_like_enable_liked_more">ഈ ഓപ്ഷന് \"കൂടുതൽ ഇഷ്ടപ്പെട്ട പാട്ടുകൾ\" ഓൺ ആക്കേണ്ടതുണ്ട്. സ്വയമേവ ഓൺ ആക്കണോ?</string>
+    <string name="auto_download_on_like_liked_more_off">\"കൂടുതൽ ഇഷ്ടപ്പെട്ട പാട്ടുകൾ\" ഓഫ് ആയതിനാൽ ഒരു പാട്ടും ഡൗൺലോഡ് ചെയ്യപ്പെടുന്നില്ല</string>
 </resources>

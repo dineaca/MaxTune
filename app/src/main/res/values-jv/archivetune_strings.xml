@@ -736,4 +736,9 @@
     <plurals name="download_report_failed">
         <item quantity="other">%d lagu ora bisa diunduh. Tutul kanggo ndeleng ing “Kelola unduhan”.</item>
     </plurals>
+    <string name="auto_download_on_like_mode">Kapan ngunduh</string>
+    <string name="auto_download_on_like_mode_liked">Unduh lagu sing disukai</string>
+    <string name="auto_download_on_like_mode_liked_more">Unduh \"Lagu sing luwih disenengi\"</string>
+    <string name="auto_download_on_like_enable_liked_more">Opsi iki mbutuhake \"Lagu sing luwih disenengi\" diaktifake. Diaktifake kanthi otomatis?</string>
+    <string name="auto_download_on_like_liked_more_off">\"Lagu sing luwih disenengi\" dipateni, mula ora ana lagu sing diunduh</string>
 </resources>

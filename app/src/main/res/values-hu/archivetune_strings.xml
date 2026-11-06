@@ -264,4 +264,9 @@
         <item quantity="one">%d dalt nem sikerült letölteni. Koppints, hogy megnézd a „Letöltések kezelése” részben.</item>
         <item quantity="other">%d dalt nem sikerült letölteni. Koppints, hogy megnézd őket a „Letöltések kezelése” részben.</item>
     </plurals>
+    <string name="auto_download_on_like_mode">Mikor töltsön le</string>
+    <string name="auto_download_on_like_mode_liked">Letöltés a kedvelt számoknál</string>
+    <string name="auto_download_on_like_mode_liked_more">Letöltés a \"Még jobban kedvelt számok\" esetén</string>
+    <string name="auto_download_on_like_enable_liked_more">Ehhez a beállításhoz be kell kapcsolni a \"Még jobban kedvelt számok\" funkciót. Bekapcsolod automatikusan?</string>
+    <string name="auto_download_on_like_liked_more_off">A \"Még jobban kedvelt számok\" ki van kapcsolva, ezért egyetlen szám sem töltődik le</string>
 </resources>

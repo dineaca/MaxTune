@@ -264,4 +264,9 @@
         <item quantity="one">ගීත %d ක් ඩවුන්ලෝඩ් කළ නොහැකි විය. “ඩවුන්ලෝඩ් කළමනාකරණය” තුළ බැලීමට තට්ටු කරන්න.</item>
         <item quantity="other">ගීත %d ක් ඩවුන්ලෝඩ් කළ නොහැකි විය. “ඩවුන්ලෝඩ් කළමනාකරණය” තුළ බැලීමට තට්ටු කරන්න.</item>
     </plurals>
+    <string name="auto_download_on_like_mode">ඩවුන්ලෝඩ් කරන්නේ කවදාද</string>
+    <string name="auto_download_on_like_mode_liked">කැමති සින්දු ඩවුන්ලෝඩ් කරන්න</string>
+    <string name="auto_download_on_like_mode_liked_more">\"තව ගොඩක් කැමති සින්දු\" ඩවුන්ලෝඩ් කරන්න</string>
+    <string name="auto_download_on_like_enable_liked_more">මෙම විකල්පයට \"තව ගොඩක් කැමති සින්දු\" සක්‍රිය කර තිබිය යුතුයි. ස්වයංක්‍රීයව සක්‍රිය කරන්නද?</string>
+    <string name="auto_download_on_like_liked_more_off">\"තව ගොඩක් කැමති සින්දු\" අක්‍රියයි, ඒ නිසා කිසිදු සින්දුවක් ඩවුන්ලෝඩ් නොවේ</string>
 </resources>

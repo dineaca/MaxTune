@@ -125,6 +125,45 @@ class NextTrackCacheCoordinatorTest {
     }
 
     @Test
+    fun bufferingKeepsRunningTargetButDoesNotStartNewOne() = runBlocking {
+        withTimeout(5_000L) {
+            val started = CompletableDeferred<Unit>()
+            val release = CountDownLatch(1)
+            val writerIds = mutableListOf<String>()
+            val coordinator = NextTrackCacheCoordinator(
+                scope = this,
+                isFullyCached = { false },
+                createWriter = { id ->
+                    writerIds += id
+                    object : NextTrackCacheWriter {
+                        override fun cache() {
+                            started.complete(Unit)
+                            release.await()
+                        }
+
+                        override fun cancel() = release.countDown()
+                    }
+                },
+            )
+
+            // Not ready yet: nothing may start.
+            coordinator.reconcile("next", startAllowed = false)
+            assertTrue(coroutineContext.job.children.toList().isEmpty())
+
+            coordinator.reconcile("next")
+            started.await()
+            // Transient buffering of the current song keeps the running target.
+            coordinator.reconcile("next", startAllowed = false)
+            assertEquals(listOf("next"), writerIds)
+
+            // A different target while buffering stops the old writer and waits for readiness.
+            coordinator.reconcile("following", startAllowed = false)
+            coroutineContext.job.children.toList().joinAll()
+            assertEquals(listOf("next"), writerIds)
+        }
+    }
+
+    @Test
     fun policyUsesQueueNextIndexAndRejectsSameCacheIdentity() {
         val input = policyInput()
         assertEquals(2, resolveNextTrackCacheIndex(input))

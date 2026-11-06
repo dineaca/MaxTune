@@ -395,4 +395,9 @@
     <plurals name="download_report_failed">
         <item quantity="other">ดาวน์โหลดเพลงไม่ได้ %d เพลง แตะเพื่อดูใน “จัดการการดาวน์โหลด”</item>
     </plurals>
+    <string name="auto_download_on_like_mode">ดาวน์โหลดเมื่อใด</string>
+    <string name="auto_download_on_like_mode_liked">ดาวน์โหลดเพลงที่ถูกใจ</string>
+    <string name="auto_download_on_like_mode_liked_more">ดาวน์โหลดเพลงที่ชอบมากขึ้น</string>
+    <string name="auto_download_on_like_enable_liked_more">ตัวเลือกนี้ต้องเปิดใช้ \"เพลงที่ชอบมากขึ้น\" ก่อน ต้องการเปิดให้อัตโนมัติหรือไม่</string>
+    <string name="auto_download_on_like_liked_more_off">\"เพลงที่ชอบมากขึ้น\" ปิดอยู่ จึงไม่มีการดาวน์โหลดเพลง</string>
 </resources>

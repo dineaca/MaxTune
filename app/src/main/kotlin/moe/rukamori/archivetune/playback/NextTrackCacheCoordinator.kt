@@ -58,6 +58,10 @@ internal class NextTrackCacheCoordinator(
     private val scope: CoroutineScope,
     private val isFullyCached: suspend (String) -> Boolean,
     private val createWriter: (String) -> NextTrackCacheWriter,
+    // Settle time before a new target resolves its stream. Cancelling a stream resolution that is
+    // already running discards the shared resolver runtime, so a skip shortly after a song starts
+    // must find nothing to cancel.
+    private val startDelayMs: Long = 0L,
 ) {
     private val lock = Any()
     private var generation = 0L
@@ -66,18 +70,27 @@ internal class NextTrackCacheCoordinator(
     private var activeWriter: NextTrackCacheWriter? = null
     private var failedMediaId: String? = null
 
-    fun reconcile(mediaId: String?) {
+    /**
+     * Makes [mediaId] the only caching target. With [startAllowed] false, a target that is already
+     * being cached is kept, but a different one is not started yet: the current song is still
+     * buffering and must not compete with a background download for the resolver or bandwidth.
+     */
+    fun reconcile(
+        mediaId: String?,
+        startAllowed: Boolean = true,
+    ) {
         synchronized(lock) {
             if (mediaId != null && (mediaId == activeMediaId || mediaId == failedMediaId)) return
             cancelLocked()
             failedMediaId = null
-            if (mediaId == null) return
+            if (mediaId == null || !startAllowed) return
 
             val requestGeneration = generation
             activeMediaId = mediaId
             activeJob =
                 scope.launch {
                     try {
+                        if (startDelayMs > 0L) delay(startDelayMs)
                         for (attempt in 1..3) {
                             coroutineContext.ensureActive()
                             try {

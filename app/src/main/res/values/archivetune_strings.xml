@@ -1018,4 +1018,9 @@
         <item quantity="one">%d song couldn\'t be downloaded. Tap to see it in Manage downloads.</item>
         <item quantity="other">%d songs couldn\'t be downloaded. Tap to see them in Manage downloads.</item>
     </plurals>
+    <string name="auto_download_on_like_mode">When to download</string>
+    <string name="auto_download_on_like_mode_liked">Download on liked songs</string>
+    <string name="auto_download_on_like_mode_liked_more">Download on liked more songs</string>
+    <string name="auto_download_on_like_enable_liked_more">This option needs \"Liked more songs\" to be turned on. Turn it on automatically?</string>
+    <string name="auto_download_on_like_liked_more_off">\"Liked more songs\" is turned off, so no songs are downloaded</string>
 </resources>

@@ -968,4 +968,9 @@
         <item quantity="many">Não foi possível baixar %d músicas. Toque para vê-las em “Gerenciar downloads”.</item>
         <item quantity="other">Não foi possível baixar %d músicas. Toque para vê-las em “Gerenciar downloads”.</item>
     </plurals>
+    <string name="auto_download_on_like_mode">Quando baixar</string>
+    <string name="auto_download_on_like_mode_liked">Baixar ao curtir músicas</string>
+    <string name="auto_download_on_like_mode_liked_more">Baixar as \"Mais curtidas\"</string>
+    <string name="auto_download_on_like_enable_liked_more">Esta opção exige que \"Mais curtidas\" esteja ativado. Ativar automaticamente?</string>
+    <string name="auto_download_on_like_liked_more_off">\"Mais curtidas\" está desativado, então nenhuma música é baixada</string>
 </resources>

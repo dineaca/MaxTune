@@ -18,7 +18,8 @@ spotless {
             fileTree("app/src/nightly") { include("**/*.kt") },
             fileTree("app/src/leakcanary") { include("**/*.kt") },
         )
-        targetExclude("**/build/**", "**/.gradle/**")
+        // No string targetExclude: Spotless resolves string patterns as a fileTree
+        // over the project root, which snapshots every build/ dir and races KSP.
         lineEndings = com.diffplug.spotless.LineEnding.UNIX
         ktfmt("0.54").googleStyle()
     }

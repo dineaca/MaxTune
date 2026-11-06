@@ -969,4 +969,9 @@
         <item quantity="many">%d titres n’ont pas pu être téléchargés. Touchez pour les voir dans « Gérer les téléchargements ».</item>
         <item quantity="other">%d titres n’ont pas pu être téléchargés. Touchez pour les voir dans « Gérer les téléchargements ».</item>
     </plurals>
+    <string name="auto_download_on_like_mode">Quand télécharger</string>
+    <string name="auto_download_on_like_mode_liked">Télécharger les titres aimés</string>
+    <string name="auto_download_on_like_mode_liked_more">Télécharger les coups de cœur</string>
+    <string name="auto_download_on_like_enable_liked_more">Cette option nécessite d\'activer \"Coups de cœur\". L\'activer automatiquement ?</string>
+    <string name="auto_download_on_like_liked_more_off">\"Coups de cœur\" est désactivé, aucun titre ne sera donc téléchargé</string>
 </resources>

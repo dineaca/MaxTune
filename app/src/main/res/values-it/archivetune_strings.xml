@@ -601,4 +601,9 @@
         <item quantity="one">Impossibile scaricare %d brano. Tocca per vederlo in “Gestisci download”.</item>
         <item quantity="other">Impossibile scaricare %d brani. Tocca per vederli in “Gestisci download”.</item>
     </plurals>
+    <string name="auto_download_on_like_mode">Quando scaricare</string>
+    <string name="auto_download_on_like_mode_liked">Scarica i brani con Mi piace</string>
+    <string name="auto_download_on_like_mode_liked_more">Scarica i \"Brani che piacciono di più\"</string>
+    <string name="auto_download_on_like_enable_liked_more">Questa opzione richiede che \"Brani che piacciono di più\" sia attivato. Attivarlo automaticamente?</string>
+    <string name="auto_download_on_like_liked_more_off">\"Brani che piacciono di più\" è disattivato, quindi non viene scaricato nessun brano</string>
 </resources>

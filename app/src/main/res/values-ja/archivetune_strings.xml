@@ -951,4 +951,9 @@
     <plurals name="download_report_failed">
         <item quantity="other">%d 曲をダウンロードできませんでした。タップすると「ダウンロードを管理」で確認できます。</item>
     </plurals>
+    <string name="auto_download_on_like_mode">ダウンロードするタイミング</string>
+    <string name="auto_download_on_like_mode_liked">「いいね！」した曲をダウンロード</string>
+    <string name="auto_download_on_like_mode_liked_more">\"さらに気に入った曲\"をダウンロード</string>
+    <string name="auto_download_on_like_enable_liked_more">このオプションには\"さらに気に入った曲\"をオンにする必要があります。自動的にオンにしますか？</string>
+    <string name="auto_download_on_like_liked_more_off">\"さらに気に入った曲\"がオフのため、曲はダウンロードされません</string>
 </resources>

@@ -442,4 +442,9 @@
         <item quantity="one">%d mahnı yüklənə bilmədi. Onu «Yükləmələri idarə et» bölməsində görmək üçün toxunun.</item>
         <item quantity="other">%d mahnı yüklənə bilmədi. Onları «Yükləmələri idarə et» bölməsində görmək üçün toxunun.</item>
     </plurals>
+    <string name="auto_download_on_like_mode">Nə vaxt yüklənsin</string>
+    <string name="auto_download_on_like_mode_liked">Bəyənilən mahnıları yüklə</string>
+    <string name="auto_download_on_like_mode_liked_more">Daha çox bəyənilən mahnıları yüklə</string>
+    <string name="auto_download_on_like_enable_liked_more">Bu seçim üçün \"Daha çox bəyənilən mahnılar\" aktiv edilməlidir. Avtomatik aktiv edilsin?</string>
+    <string name="auto_download_on_like_liked_more_off">\"Daha çox bəyənilən mahnılar\" deaktiv edilib, ona görə heç bir mahnı yüklənmir</string>
 </resources>

@@ -291,4 +291,9 @@
     <plurals name="download_report_failed">
         <item quantity="other">သီချင်း %d ပုဒ် ဒေါင်းလုဒ်မလုပ်နိုင်ပါ။ “ဒေါင်းလုဒ်များ စီမံရန်” တွင် ကြည့်ရန် နှိပ်ပါ။</item>
     </plurals>
+    <string name="auto_download_on_like_mode">ဒေါင်းလုဒ်လုပ်မည့်အချိန်</string>
+    <string name="auto_download_on_like_mode_liked">ကြိုက်သော သီချင်းများကို ဒေါင်းလုဒ်လုပ်ရန်</string>
+    <string name="auto_download_on_like_mode_liked_more">\"ပိုကြိုက်သော သီချင်းများ\" ကို ဒေါင်းလုဒ်လုပ်ရန်</string>
+    <string name="auto_download_on_like_enable_liked_more">ဤရွေးချယ်မှုအတွက် \"ပိုကြိုက်သော သီချင်းများ\" ကို ဖွင့်ထားရန် လိုအပ်သည်။ အလိုအလျောက် ဖွင့်မလား။</string>
+    <string name="auto_download_on_like_liked_more_off">\"ပိုကြိုက်သော သီချင်းများ\" ကို ပိတ်ထားသောကြောင့် သီချင်းများ ဒေါင်းလုဒ်လုပ်မည် မဟုတ်ပါ</string>
 </resources>

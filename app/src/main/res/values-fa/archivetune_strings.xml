@@ -264,4 +264,9 @@
         <item quantity="one">%d آهنگ دانلود نشد. برای دیدن آن در «مدیریت دانلودها» ضربه بزنید.</item>
         <item quantity="other">%d آهنگ دانلود نشد. برای دیدن آن‌ها در «مدیریت دانلودها» ضربه بزنید.</item>
     </plurals>
+    <string name="auto_download_on_like_mode">زمان دانلود</string>
+    <string name="auto_download_on_like_mode_liked">دانلود آهنگ‌های پسندیده</string>
+    <string name="auto_download_on_like_mode_liked_more">دانلود آهنگ‌های بیشتر پسندیده</string>
+    <string name="auto_download_on_like_enable_liked_more">این گزینه نیاز دارد که \"آهنگ‌های بیشتر پسندیده\" فعال باشد. به‌طور خودکار فعال شود؟</string>
+    <string name="auto_download_on_like_liked_more_off">\"آهنگ‌های بیشتر پسندیده\" غیرفعال است، بنابراین هیچ آهنگی دانلود نمی‌شود</string>
 </resources>

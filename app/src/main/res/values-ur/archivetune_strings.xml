@@ -384,4 +384,9 @@
         <item quantity="one">%d گانا ڈاؤنلوڈ نہیں ہو سکا۔ اسے «ڈاؤنلوڈیں منظم کریں» میں دیکھنے کے لیے تھپتھپائیں۔</item>
         <item quantity="other">%d گانے ڈاؤنلوڈ نہیں ہو سکے۔ انہیں «ڈاؤنلوڈیں منظم کریں» میں دیکھنے کے لیے تھپتھپائیں۔</item>
     </plurals>
+    <string name="auto_download_on_like_mode">ڈاؤنلوڈ کب کریں</string>
+    <string name="auto_download_on_like_mode_liked">پسندیدہ گیتوں کو ڈاؤنلوڈ کریں</string>
+    <string name="auto_download_on_like_mode_liked_more">مزید پسندیدہ گیت ڈاؤنلوڈ کریں</string>
+    <string name="auto_download_on_like_enable_liked_more">اس اختیار کے لیے \"مزید پسندیدہ گیت\" آن ہونا ضروری ہے۔ کیا اسے خودکار طور پر آن کریں؟</string>
+    <string name="auto_download_on_like_liked_more_off">\"مزید پسندیدہ گیت\" بند ہے، اس لیے کوئی گیت ڈاؤنلوڈ نہیں ہوگا</string>
 </resources>

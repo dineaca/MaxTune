@@ -943,4 +943,9 @@
     <plurals name="download_report_failed">
         <item quantity="other">Không thể tải xuống %d bài hát. Nhấn để xem trong “Quản lý tải xuống”.</item>
     </plurals>
+    <string name="auto_download_on_like_mode">Thời điểm tải xuống</string>
+    <string name="auto_download_on_like_mode_liked">Tải xuống khi thích bài hát</string>
+    <string name="auto_download_on_like_mode_liked_more">Tải xuống khi thích nhiều hơn</string>
+    <string name="auto_download_on_like_enable_liked_more">Tùy chọn này cần bật \"Thích nhiều hơn\". Tự động bật?</string>
+    <string name="auto_download_on_like_liked_more_off">\"Thích nhiều hơn\" đang tắt nên không có bài hát nào được tải xuống</string>
 </resources>

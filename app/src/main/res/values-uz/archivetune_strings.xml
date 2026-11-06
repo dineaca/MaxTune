@@ -267,4 +267,9 @@
         <item quantity="one">%d ta qo‘shiqni yuklab olib bo‘lmadi. Uni “Yuklab olinganlarni boshqarish” bo‘limida ko‘rish uchun bosing.</item>
         <item quantity="other">%d ta qo‘shiqni yuklab olib bo‘lmadi. Ularni “Yuklab olinganlarni boshqarish” bo‘limida ko‘rish uchun bosing.</item>
     </plurals>
+    <string name="auto_download_on_like_mode">Qachon yuklab olinsin</string>
+    <string name="auto_download_on_like_mode_liked">Yoqqan qo\'shiqlarni yuklab olish</string>
+    <string name="auto_download_on_like_mode_liked_more">Ko\'proq yoqqan qo\'shiqlarni yuklab olish</string>
+    <string name="auto_download_on_like_enable_liked_more">Bu variant uchun \"Ko\'proq yoqqan qo\'shiqlar\" yoqilgan bo\'lishi kerak. Avtomatik yoqilsinmi?</string>
+    <string name="auto_download_on_like_liked_more_off">\"Ko\'proq yoqqan qo\'shiqlar\" o\'chirilgan, shuning uchun hech qanday qo\'shiq yuklab olinmaydi</string>
 </resources>

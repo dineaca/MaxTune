@@ -315,4 +315,9 @@
     <plurals name="download_report_failed">
         <item quantity="other">%d lagu tidak dapat dimuat turun. Ketik untuk melihatnya dalam “Urus muat turun”.</item>
     </plurals>
+    <string name="auto_download_on_like_mode">Bila untuk memuat turun</string>
+    <string name="auto_download_on_like_mode_liked">Muat turun apabila lagu disukai</string>
+    <string name="auto_download_on_like_mode_liked_more">Muat turun untuk \"Lagu lebih disukai\"</string>
+    <string name="auto_download_on_like_enable_liked_more">Pilihan ini memerlukan \"Lagu lebih disukai\" dihidupkan. Hidupkan secara automatik?</string>
+    <string name="auto_download_on_like_liked_more_off">\"Lagu lebih disukai\" dimatikan, jadi tiada lagu dimuat turun</string>
 </resources>

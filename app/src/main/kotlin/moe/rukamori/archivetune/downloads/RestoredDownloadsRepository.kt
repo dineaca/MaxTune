@@ -14,6 +14,7 @@ import android.os.Looper
 import android.util.AtomicFile
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
+import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.media3.exoplayer.offline.Download
 import androidx.media3.exoplayer.offline.DownloadManager
@@ -32,8 +33,12 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
+import moe.rukamori.archivetune.constants.AutoDownloadOnLikeKey
+import moe.rukamori.archivetune.constants.AutoDownloadOnLikeMode
+import moe.rukamori.archivetune.constants.AutoDownloadOnLikeModeKey
 import moe.rukamori.archivetune.constants.RedownloadOnRestoreKey
 import moe.rukamori.archivetune.db.MusicDatabase
+import moe.rukamori.archivetune.extensions.toEnum
 import moe.rukamori.archivetune.playback.DownloadUtil
 import moe.rukamori.archivetune.playback.ExoDownloadService
 import moe.rukamori.archivetune.utils.dataStore
@@ -354,6 +359,11 @@ class RestoredDownloadsRepository
             songId: String,
         ) {
             ensureLoaded()
+            // A removed download is no longer one "Auto download frequently played" made, unless the
+            // song only went back to the restored queue (e.g. remove all pending downloads).
+            val stillQueued = synchronized(lock) { songId in pending || songId in failed }
+            // Off the listener (main) thread: the first access reads the marks from disk.
+            if (!stillQueued) scope.launch(diskDispatcher) { FrequentlyPlayedDownloads.unmark(context, songId) }
             synchronized(lock) {
                 // Removed by the user: the song leaves the restored queue.
                 if (handedOff.remove(songId) == null) return
@@ -382,8 +392,9 @@ class RestoredDownloadsRepository
         }
 
         private suspend fun importPendingRestore() {
-            if (context.dataStore.data.first()[RedownloadOnRestoreKey] != true) return
-            val restoredSongs = loadPendingRestore()
+            val storedSettings = context.dataStore.data.first()
+            if (storedSettings[RedownloadOnRestoreKey] != true) return
+            val restoredSongs = withoutSongsSkippedByAutoDownloadOnLike(loadPendingRestore(), storedSettings)
             synchronized(lock) {
                 var added = 0
                 restoredSongs.forEach { song ->
@@ -455,10 +466,39 @@ class RestoredDownloadsRepository
                     // too, so this also lists songs that were only played.
                     database.downloadedSongsList().map { song -> RestoredSong(song.id, song.title) }
                 }
+            // Keeps them known as frequently played, so the next backup records them again. Done before
+            // songs already in the download manager are left out, since those stay downloaded too.
+            FrequentlyPlayedDownloads.mark(
+                context,
+                restoredSongs.filter(RestoredSong::frequentlyPlayed).map(RestoredSong::id),
+            )
             val trackedIds = trackedDownloadIds()
             return restoredSongs
                 .filter { song -> song.id.isNotBlank() && song.id !in trackedIds }
                 .distinctBy(RestoredSong::id)
+        }
+
+        /**
+         * With "Auto download on like" set to "liked more songs only", a restore downloads the
+         * restored "Liked more songs" but not songs that are only liked, the same as liking does.
+         * Songs that are not liked at all were downloaded for another reason and are kept, and so are
+         * songs that "Auto download frequently played" downloaded.
+         */
+        private fun withoutSongsSkippedByAutoDownloadOnLike(
+            songs: List<RestoredSong>,
+            settings: Preferences,
+        ): List<RestoredSong> {
+            if (songs.isEmpty()) return songs
+            if (settings[AutoDownloadOnLikeKey] != true) return songs
+            val mode = settings[AutoDownloadOnLikeModeKey].toEnum(AutoDownloadOnLikeMode.LIKED)
+            if (mode != AutoDownloadOnLikeMode.LIKED_MORE) return songs
+            val likedOnlyIds = database.likedButNotLikedMoreSongIds().toHashSet()
+            if (likedOnlyIds.isEmpty()) return songs
+            // Also covers restores without a manifest, which carry no frequently played marks.
+            val frequentlyPlayedIds = FrequentlyPlayedDownloads.songIds(context)
+            return songs.filter { song ->
+                song.frequentlyPlayed || song.id in frequentlyPlayedIds || song.id !in likedOnlyIds
+            }
         }
 
         private fun trackedDownloadIds(): Set<String> {
@@ -649,6 +689,8 @@ class RestoredDownloadsRepository
         data class RestoredSong(
             val id: String,
             val title: String,
+            /** Downloaded by "Auto download frequently played"; see [FrequentlyPlayedDownloads]. */
+            val frequentlyPlayed: Boolean = false,
         )
 
         companion object {
@@ -671,6 +713,9 @@ class RestoredDownloadsRepository
             private const val FAILED_SECTION = "#failed"
             private const val PENDING_MANIFEST_FILE_NAME = "restored_downloads_pending.tsv"
             private const val MANIFEST_HEADER = "#downloaded-songs-v1"
+
+            // Starts a manifest line naming a song that "Auto download frequently played" downloaded.
+            private const val FREQUENTLY_PLAYED_PREFIX = "#frequently-played\t"
             private const val PERSIST_DELAY_MS = 500L
             private const val LEGACY_REMOVAL_BATCH_SIZE = 20
             private const val LEGACY_REMOVAL_BATCH_DELAY_MS = 250L
@@ -695,6 +740,12 @@ class RestoredDownloadsRepository
                     writer.write(encodeEntry(song.id, song.title))
                     writer.write("\n")
                 }
+                // Comment lines, so versions that do not know them still read the list above.
+                songs.filter(RestoredSong::frequentlyPlayed).forEach { song ->
+                    writer.write(FREQUENTLY_PLAYED_PREFIX)
+                    writer.write(song.id.sanitized())
+                    writer.write("\n")
+                }
                 // Flushed, not closed: the caller owns the stream (e.g. a zip entry).
                 writer.flush()
             }
@@ -709,12 +760,29 @@ class RestoredDownloadsRepository
                     .setData(title.toByteArray())
                     .build()
 
-            private fun parseManifest(lines: Sequence<String>): List<RestoredSong> =
-                lines
-                    .filter { line -> line.isNotBlank() && !line.startsWith("#") }
-                    .map { line -> RestoredSong(decodeEntryId(line), decodeEntryTitle(line)) }
-                    .filter { song -> song.id.isNotEmpty() }
-                    .toList()
+            private fun parseManifest(lines: Sequence<String>): List<RestoredSong> {
+                val songs = ArrayList<RestoredSong>()
+                val frequentlyPlayedIds = HashSet<String>()
+                lines.forEach { line ->
+                    when {
+                        line.startsWith(FREQUENTLY_PLAYED_PREFIX) -> {
+                            val songId = line.removePrefix(FREQUENTLY_PLAYED_PREFIX).trim()
+                            if (songId.isNotEmpty()) frequentlyPlayedIds += songId
+                        }
+
+                        line.isBlank() || line.startsWith("#") -> Unit
+
+                        else -> {
+                            val songId = decodeEntryId(line)
+                            if (songId.isNotEmpty()) songs += RestoredSong(songId, decodeEntryTitle(line))
+                        }
+                    }
+                }
+                if (frequentlyPlayedIds.isEmpty()) return songs
+                return songs.map { song ->
+                    if (song.id in frequentlyPlayedIds) song.copy(frequentlyPlayed = true) else song
+                }
+            }
 
             private fun encodeEntry(
                 songId: String,

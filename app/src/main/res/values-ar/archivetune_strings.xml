@@ -911,4 +911,9 @@
         <item quantity="many">تعذّر تنزيل %d أغنية. انقر لعرضها في «إدارة التنزيلات».</item>
         <item quantity="other">تعذّر تنزيل %d أغنية. انقر لعرضها في «إدارة التنزيلات».</item>
     </plurals>
+    <string name="auto_download_on_like_mode">وقت التنزيل</string>
+    <string name="auto_download_on_like_mode_liked">تنزيل الأغاني التي أعجبتك</string>
+    <string name="auto_download_on_like_mode_liked_more">تنزيل الأغاني الأكثر إعجابًا</string>
+    <string name="auto_download_on_like_enable_liked_more">يتطلب هذا الخيار تشغيل \"الأغاني الأكثر إعجابًا\". هل تريد تشغيله تلقائيًا؟</string>
+    <string name="auto_download_on_like_liked_more_off">\"الأغاني الأكثر إعجابًا\" معطّل، لذا لن يتم تنزيل أي أغنية</string>
 </resources>

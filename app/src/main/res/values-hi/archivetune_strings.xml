@@ -301,4 +301,9 @@
         <item quantity="one">%d गाना डाउनलोड नहीं हो सका। उसे “डाउनलोड प्रबंधित करें” में देखने के लिए टैप करें।</item>
         <item quantity="other">%d गाने डाउनलोड नहीं हो सके। उन्हें “डाउनलोड प्रबंधित करें” में देखने के लिए टैप करें।</item>
     </plurals>
+    <string name="auto_download_on_like_mode">कब डाउनलोड करें</string>
+    <string name="auto_download_on_like_mode_liked">पसंद किए गए गानों पर डाउनलोड करें</string>
+    <string name="auto_download_on_like_mode_liked_more">\"और अधिक पसंद किए गए गाने\" पर डाउनलोड करें</string>
+    <string name="auto_download_on_like_enable_liked_more">इस विकल्प के लिए \"और अधिक पसंद किए गए गाने\" चालू होना ज़रूरी है। क्या इसे अपने-आप चालू करें?</string>
+    <string name="auto_download_on_like_liked_more_off">\"और अधिक पसंद किए गए गाने\" बंद है, इसलिए कोई गाना डाउनलोड नहीं होगा</string>
 </resources>

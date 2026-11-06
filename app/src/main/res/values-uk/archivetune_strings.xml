@@ -557,4 +557,9 @@
         <item quantity="many">Не вдалося завантажити %d пісень. Торкніться, щоб побачити їх у розділі «Керування завантаженнями».</item>
         <item quantity="other">Не вдалося завантажити %d пісні. Торкніться, щоб побачити їх у розділі «Керування завантаженнями».</item>
     </plurals>
+    <string name="auto_download_on_like_mode">Коли завантажувати</string>
+    <string name="auto_download_on_like_mode_liked">Завантажувати вподобані пісні</string>
+    <string name="auto_download_on_like_mode_liked_more">Завантажувати особливо улюблені пісні</string>
+    <string name="auto_download_on_like_enable_liked_more">Для цього параметра потрібно ввімкнути \"Особливо улюблені пісні\". Увімкнути автоматично?</string>
+    <string name="auto_download_on_like_liked_more_off">\"Особливо улюблені пісні\" вимкнено, тому жодна пісня не завантажуватиметься</string>
 </resources>

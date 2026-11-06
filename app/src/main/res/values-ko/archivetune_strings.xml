@@ -814,4 +814,9 @@
     <plurals name="download_report_failed">
         <item quantity="other">노래 %d곡을 다운로드하지 못했습니다. 탭하여 ‘다운로드 관리’에서 확인하세요.</item>
     </plurals>
+    <string name="auto_download_on_like_mode">다운로드 시점</string>
+    <string name="auto_download_on_like_mode_liked">좋아요 한 곡 다운로드</string>
+    <string name="auto_download_on_like_mode_liked_more">\"더 좋아요 한 곡\" 다운로드</string>
+    <string name="auto_download_on_like_enable_liked_more">이 옵션을 사용하려면 \"더 좋아요 한 곡\"을 켜야 합니다. 자동으로 켤까요?</string>
+    <string name="auto_download_on_like_liked_more_off">\"더 좋아요 한 곡\"이 꺼져 있어 곡이 다운로드되지 않습니다</string>
 </resources>

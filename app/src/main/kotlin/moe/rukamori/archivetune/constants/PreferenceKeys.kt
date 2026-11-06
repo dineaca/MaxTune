@@ -363,6 +363,15 @@ val CrossfadeGaplessKey = booleanPreferencesKey("crossfadeGapless")
 val AutoLoadMoreKey = booleanPreferencesKey("autoLoadMore")
 val AutoDownloadOnLikeKey = booleanPreferencesKey("autoDownloadOnLike")
 
+// Which likes start an "Auto download on like" download: every liked song, or only songs that are
+// marked "liked more" (requires LikedMoreSongsKey).
+val AutoDownloadOnLikeModeKey = stringPreferencesKey("autoDownloadOnLikeMode")
+
+enum class AutoDownloadOnLikeMode {
+    LIKED,
+    LIKED_MORE,
+}
+
 // When enabled, the like/heart control cycles through three states
 // (not liked -> liked -> liked more) so songs can also be added to the "Liked more songs" playlist.
 val LikedMoreSongsKey = booleanPreferencesKey("likedMoreSongs")

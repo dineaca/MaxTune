@@ -991,4 +991,9 @@
     <plurals name="download_report_failed">
         <item quantity="other">%d lagu tidak dapat diunduh. Ketuk untuk melihatnya di “Kelola unduhan”.</item>
     </plurals>
+    <string name="auto_download_on_like_mode">Kapan mengunduh</string>
+    <string name="auto_download_on_like_mode_liked">Unduh saat lagu disukai</string>
+    <string name="auto_download_on_like_mode_liked_more">Unduh untuk \"Lagu lebih disukai\"</string>
+    <string name="auto_download_on_like_enable_liked_more">Opsi ini memerlukan \"Lagu lebih disukai\" diaktifkan. Aktifkan secara otomatis?</string>
+    <string name="auto_download_on_like_liked_more_off">\"Lagu lebih disukai\" dinonaktifkan, sehingga tidak ada lagu yang diunduh</string>
 </resources>
