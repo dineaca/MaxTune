@@ -1071,7 +1071,6 @@ private fun DownloadEntry(
                                 style = MaterialTheme.typography.bodySmall,
                             )
                         }
-                        SortValueChips(entry = entry, sortChain = sortChain)
                     }
                 }
             },
@@ -1138,6 +1137,18 @@ private fun DownloadEntry(
             },
             colors = ListItemDefaults.colors(containerColor = containerColor),
         )
+        if (!inProgress) {
+            // Below the list item rather than in its supporting text, so the values reach the card's
+            // end instead of stopping at the trailing buttons, and wrap only once that line is full.
+            SortValueChips(
+                entry = entry,
+                sortChain = sortChain,
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(start = 96.dp, end = 16.dp, bottom = 12.dp),
+            )
+        }
         if (isExpanded && entry.children.isNotEmpty()) {
             HorizontalDivider(
                 modifier = Modifier.padding(horizontal = 16.dp),
@@ -1160,21 +1171,14 @@ private fun DownloadEntry(
                             )
                         },
                         supportingContent =
-                            if (child.supportingText != null || sortChain.hasVisibleSortValues()) {
+                            child.supportingText?.let { supportingText ->
                                 {
-                                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                        child.supportingText?.let { supportingText ->
-                                            Text(
-                                                text = supportingText,
-                                                maxLines = 1,
-                                                overflow = TextOverflow.Ellipsis,
-                                            )
-                                        }
-                                        SortValueChips(entry = child, sortChain = sortChain)
-                                    }
+                                    Text(
+                                        text = supportingText,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
                                 }
-                            } else {
-                                null
                             },
                         leadingContent = {
                             AsyncImage(
@@ -1206,6 +1210,15 @@ private fun DownloadEntry(
                             }
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                    )
+                    // Like the entry's own values: across the full row, up to its end margin.
+                    SortValueChips(
+                        entry = child,
+                        sortChain = sortChain,
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .padding(start = 80.dp, end = 16.dp, bottom = 8.dp),
                     )
                 }
             }
@@ -1300,8 +1313,8 @@ private fun SortValueChips(
                             ),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = if (isPrimary) FontWeight.SemiBold else FontWeight.Normal,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        // Wraps instead of being cut off, so the whole value stays readable.
+                        softWrap = true,
                     )
                 }
             }
@@ -1312,8 +1325,6 @@ private fun SortValueChips(
 /** Name and artist are already visible as the entry's title and supporting line. */
 private fun StoredSongSortType.hasVisibleSortValue(): Boolean =
     this != StoredSongSortType.NAME && this != StoredSongSortType.ARTIST
-
-private fun List<StoredSongSortKey>.hasVisibleSortValues(): Boolean = any { key -> key.type.hasVisibleSortValue() }
 
 /** Formats the exact value [DownloadLibraryViewModel] compares for [type]. */
 @Composable

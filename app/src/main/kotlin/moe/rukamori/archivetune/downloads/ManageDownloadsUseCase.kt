@@ -51,7 +51,7 @@ data class DownloadEntryUiModel(
     val playTimeMs: Long = 0L,
     /** Summed duration of [songIds], in seconds. */
     val totalDurationSeconds: Long = 0L,
-    /** Most recent download update time of [songIds], in epoch milliseconds. */
+    /** Most recent date one of [songIds] was first downloaded, in epoch milliseconds. */
     val downloadedAtMs: Long = 0L,
     /** Stream bitrate in bits per second; the average over [songIds] with a known format, 0 if unknown. */
     val bitrate: Int = 0,
@@ -105,8 +105,9 @@ class ManageDownloadsUseCase
         fun observe(): Flow<DownloadLibraryUiModel> =
             repository
                 .observeDownloads()
-                .combine(restoredDownloads.status) { snapshot, restoredStatus ->
-                    mapSnapshot(snapshot).copy(restoredQueue = restoredStatus?.toUiModel())
+                .combine(restoredDownloads.status) { snapshot, restoredStatus -> snapshot to restoredStatus }
+                .combine(restoredDownloads.restoredDownloadDates) { (snapshot, restoredStatus), restoredDates ->
+                    mapSnapshot(snapshot, restoredDates).copy(restoredQueue = restoredStatus?.toUiModel())
                 }.flowOn(Dispatchers.Default)
 
         fun pause(songIds: Collection<String>) = repository.pause(songIds)
@@ -129,7 +130,10 @@ class ManageDownloadsUseCase
                 progress = if (totalCount > 0) (completedCount.toFloat() / totalCount).coerceIn(0f, 1f) else 0f,
             )
 
-        private fun mapSnapshot(snapshot: DownloadRepositorySnapshot): DownloadLibraryUiModel {
+        private fun mapSnapshot(
+            snapshot: DownloadRepositorySnapshot,
+            restoredDates: Map<String, Long>,
+        ): DownloadLibraryUiModel {
             val now = SystemClock.elapsedRealtime()
             val speeds = calculateSpeeds(snapshot.downloads, now)
             val songsById = snapshot.songs.associateBy { it.song.id }
@@ -188,7 +192,7 @@ class ManageDownloadsUseCase
                     section.copy(
                         entries =
                             section.entries.map { entry ->
-                                entry.withSortMetrics(songsById, snapshot.downloads, snapshot.playCounts)
+                                entry.withSortMetrics(songsById, snapshot.downloads, snapshot.playCounts, restoredDates)
                             },
                     )
                 }
@@ -432,6 +436,7 @@ class ManageDownloadsUseCase
             songsById: Map<String, Song>,
             downloads: Map<String, Download>,
             playCounts: Map<String, Long>,
+            restoredDates: Map<String, Long>,
         ): DownloadEntryUiModel =
             copy(
                 sizeBytes =
@@ -450,7 +455,10 @@ class ManageDownloadsUseCase
                     songIds.sumOf { songId ->
                         (songsById[songId]?.song?.duration ?: 0).coerceAtLeast(0).toLong()
                     },
-                downloadedAtMs = songIds.maxOfOrNull { songId -> downloads[songId]?.updateTimeMs ?: 0L } ?: 0L,
+                downloadedAtMs =
+                    songIds.maxOfOrNull { songId ->
+                        addedAtMs(restoredDates[songId], downloads[songId])
+                    } ?: 0L,
                 bitrate =
                     songIds
                         .mapNotNull { songId -> songsById[songId]?.format?.bitrate?.takeIf { it > 0 } }
@@ -458,8 +466,30 @@ class ManageDownloadsUseCase
                         ?.average()
                         ?.roundToInt()
                         ?: 0,
-                children = children.map { child -> child.withSortMetrics(songsById, downloads, playCounts) },
+                children =
+                    children.map { child -> child.withSortMetrics(songsById, downloads, playCounts, restoredDates) },
             )
+
+        /**
+         * When the song was first downloaded: the date a restored backup recorded for it (see
+         * [RestoredDownloadDates]), since downloading it again after the restore starts a new
+         * download, otherwise when its download was started. Not the song's database date, which is
+         * set the first time the song is seen, e.g. played, long before it may be downloaded.
+         */
+        private fun addedAtMs(
+            restoredDate: Long?,
+            download: Download?,
+        ): Long {
+            val downloadStartedAtMs =
+                download?.startTimeMs?.takeIf { it > 0L }
+                    ?: download?.updateTimeMs?.takeIf { it > 0L }
+            val restoredAtMs = restoredDate?.takeIf { it > 0L }
+            return when {
+                restoredAtMs == null -> downloadStartedAtMs ?: 0L
+                downloadStartedAtMs == null -> restoredAtMs
+                else -> minOf(restoredAtMs, downloadStartedAtMs)
+            }
+        }
 
         private fun calculateSpeeds(
             downloads: Map<String, Download>,

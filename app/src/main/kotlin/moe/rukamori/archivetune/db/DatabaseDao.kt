@@ -2322,6 +2322,17 @@ interface DatabaseDao {
     @Query("DELETE FROM playCount WHERE song NOT IN (SELECT id FROM song)")
     fun prunePlayCounts()
 
+    /** The song rows alone, without artists or album; keep [songIds] under SQLite's variable limit. */
+    @Query("SELECT * FROM song WHERE id IN (:songIds)")
+    fun songEntitiesByIds(songIds: List<String>): List<SongEntity>
+
+    /** Every monthly play count of [songIds]; keep [songIds] under SQLite's variable limit. */
+    @Query("SELECT * FROM playCount WHERE song IN (:songIds)")
+    fun playCountsOfSongs(songIds: List<String>): List<PlayCountEntity>
+
+    @Upsert
+    fun upsert(playCount: PlayCountEntity)
+
     @Delete
     fun delete(song: SongEntity)
 

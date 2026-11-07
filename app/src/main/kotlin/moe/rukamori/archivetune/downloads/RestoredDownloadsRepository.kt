@@ -26,6 +26,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -38,6 +39,8 @@ import moe.rukamori.archivetune.constants.AutoDownloadOnLikeMode
 import moe.rukamori.archivetune.constants.AutoDownloadOnLikeModeKey
 import moe.rukamori.archivetune.constants.RedownloadOnRestoreKey
 import moe.rukamori.archivetune.db.MusicDatabase
+import moe.rukamori.archivetune.db.entities.PlayCountEntity
+import moe.rukamori.archivetune.db.entities.SongEntity
 import moe.rukamori.archivetune.extensions.toEnum
 import moe.rukamori.archivetune.playback.DownloadUtil
 import moe.rukamori.archivetune.playback.ExoDownloadService
@@ -48,6 +51,9 @@ import java.io.FileNotFoundException
 import java.io.FileOutputStream
 import java.io.IOException
 import java.io.OutputStream
+import java.time.Instant
+import java.time.LocalDateTime
+import java.time.ZoneOffset
 import java.util.concurrent.atomic.AtomicBoolean
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -236,6 +242,10 @@ class RestoredDownloadsRepository
             persist()
         }
 
+        /** The first download date of each restored song; see [RestoredDownloadDates]. */
+        val restoredDownloadDates: Flow<Map<String, Long>>
+            get() = RestoredDownloadDates.observe(context)
+
         /** Whether the download service notification should offer to pause and skip the restored queue. */
         fun isDownloading(): Boolean = status.value?.mode == RestoredQueueMode.RESUMED
 
@@ -362,8 +372,14 @@ class RestoredDownloadsRepository
             // A removed download is no longer one "Auto download frequently played" made, unless the
             // song only went back to the restored queue (e.g. remove all pending downloads).
             val stillQueued = synchronized(lock) { songId in pending || songId in failed }
-            // Off the listener (main) thread: the first access reads the marks from disk.
-            if (!stillQueued) scope.launch(diskDispatcher) { FrequentlyPlayedDownloads.unmark(context, songId) }
+            // Off the listener (main) thread: the first access reads the marks from disk. A song
+            // downloaded again after its removal counts as newly added.
+            if (!stillQueued) {
+                scope.launch(diskDispatcher) {
+                    FrequentlyPlayedDownloads.unmark(context, songId)
+                    RestoredDownloadDates.remove(context, songId)
+                }
+            }
             synchronized(lock) {
                 // Removed by the user: the song leaves the restored queue.
                 if (handedOff.remove(songId) == null) return
@@ -394,6 +410,15 @@ class RestoredDownloadsRepository
         private suspend fun importPendingRestore() {
             val storedSettings = context.dataStore.data.first()
             if (storedSettings[RedownloadOnRestoreKey] != true) return
+            // Before the songs are downloaded again, so each keeps the date it was first added.
+            try {
+                restorePendingSongHistory()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // The history is a bonus; the songs are still queued for download without it.
+                reportException(e)
+            }
             val restoredSongs = withoutSongsSkippedByAutoDownloadOnLike(loadPendingRestore(), storedSettings)
             synchronized(lock) {
                 var added = 0
@@ -448,6 +473,80 @@ class RestoredDownloadsRepository
             }
             preferences.edit().remove(LEGACY_KEY_SONG_IDS).apply()
         }
+
+        /**
+         * Gives the songs of the restored backup back the date they were first added, their
+         * listening time and their monthly play counts, which "Date added", "Play time" and
+         * "Play count" show and sort by. What this device already has is merged, not replaced: the
+         * earlier date and the larger value win, so restoring the library database as well changes
+         * nothing, and plays made on this device since are kept.
+         */
+        private suspend fun restorePendingSongHistory() {
+            val manifest = pendingManifestFile(context)
+            if (!manifest.isFile) return
+            val lines = manifest.readLines(Charsets.UTF_8)
+            val histories = parseHistories(lines.asSequence()).distinctBy(SongHistory::id)
+            if (histories.isEmpty()) return
+            // Downloading the songs again gives them a new download date; Downloads shows this one.
+            RestoredDownloadDates.keepEarliest(
+                context,
+                histories.mapNotNull { history -> history.downloadedAtMs?.let { date -> history.id to date } }.toMap(),
+            )
+            val libraryHistories = histories.filter(SongHistory::hasLibraryData)
+            if (libraryHistories.isEmpty()) return
+            val titles = parseManifest(lines.asSequence()).associate { song -> song.id to song.title }
+            database.withTransaction {
+                libraryHistories.chunked(SONG_QUERY_CHUNK_SIZE).forEach { chunk ->
+                    val songIds = chunk.map(SongHistory::id)
+                    val existingSongs = songEntitiesByIds(songIds).associateBy(SongEntity::id)
+                    val existingCounts =
+                        playCountsOfSongs(songIds).associate { playCount ->
+                            Triple(playCount.song, playCount.year, playCount.month) to playCount.count
+                        }
+                    chunk.forEach { history ->
+                        val existing = existingSongs[history.id]
+                        if (existing == null) {
+                            // Not known here yet: a row carries the history until the download fills
+                            // in the rest of the song. Left out of the library, as before the restore.
+                            insert(
+                                SongEntity(
+                                    id = history.id,
+                                    title = titles[history.id]?.takeIf { it.isNotBlank() } ?: history.id,
+                                    totalPlayTime = history.totalPlayTime,
+                                    dateDownload = history.dateDownload,
+                                ),
+                            )
+                        } else {
+                            val merged =
+                                existing.copy(
+                                    dateDownload = earliest(existing.dateDownload, history.dateDownload),
+                                    // Only an earlier date for a song already in the library; the
+                                    // library itself is restored with the library database.
+                                    inLibrary = existing.inLibrary?.let { current -> earliest(current, history.inLibrary) },
+                                    totalPlayTime = maxOf(existing.totalPlayTime, history.totalPlayTime),
+                                )
+                            if (merged != existing) update(merged)
+                        }
+                        history.playCounts.forEach { playCount ->
+                            val current = existingCounts[Triple(history.id, playCount.year, playCount.month)] ?: 0
+                            if (playCount.count > current) {
+                                upsert(PlayCountEntity(history.id, playCount.year, playCount.month, playCount.count))
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        private fun earliest(
+            first: LocalDateTime?,
+            second: LocalDateTime?,
+        ): LocalDateTime? =
+            when {
+                first == null -> second
+                second == null -> first
+                else -> minOf(first, second)
+            }
 
         private fun loadPendingRestore(): List<RestoredSong> {
             val manifest = pendingManifestFile(context)
@@ -693,6 +792,37 @@ class RestoredDownloadsRepository
             val frequentlyPlayed: Boolean = false,
         )
 
+        /**
+         * What a backup keeps of a downloaded song besides the download itself, so a restore gives it
+         * back even without the library database.
+         */
+        data class SongHistory(
+            val id: String,
+            /** When the song was first added; what "Date added" shows and sorts by. */
+            val dateDownload: LocalDateTime?,
+            /** When the song was added to the library, or null when it is not in it. */
+            val inLibrary: LocalDateTime?,
+            /** Listening time, in milliseconds. */
+            val totalPlayTime: Long,
+            val playCounts: List<MonthlyPlayCount>,
+            /**
+             * When the song was first downloaded, in epoch milliseconds; what "Date added" shows in
+             * Downloads. See [RestoredDownloadDates].
+             */
+            val downloadedAtMs: Long? = null,
+        ) {
+            /** Whether there is anything to keep in the song's database row. */
+            val hasLibraryData: Boolean
+                get() = dateDownload != null || inLibrary != null || totalPlayTime > 0L || playCounts.isNotEmpty()
+        }
+
+        /** Plays of a song in one month, as the `playCount` table counts them. */
+        data class MonthlyPlayCount(
+            val year: Int,
+            val month: Int,
+            val count: Int,
+        )
+
         companion object {
             /** Name of the backup entry listing the songs that were downloaded when the backup was made. */
             const val DOWNLOADED_SONGS_BACKUP_ENTRY = "downloaded_songs.tsv"
@@ -716,6 +846,12 @@ class RestoredDownloadsRepository
 
             // Starts a manifest line naming a song that "Auto download frequently played" downloaded.
             private const val FREQUENTLY_PLAYED_PREFIX = "#frequently-played\t"
+
+            // Starts a manifest line with a song's date added, listening time and play counts.
+            private const val SONG_HISTORY_PREFIX = "#song-history\t"
+
+            // Songs read or written per query, below SQLite's limit of 999 bound variables.
+            private const val SONG_QUERY_CHUNK_SIZE = 500
             private const val PERSIST_DELAY_MS = 500L
             private const val LEGACY_REMOVAL_BATCH_SIZE = 20
             private const val LEGACY_REMOVAL_BATCH_DELAY_MS = 250L
@@ -732,6 +868,7 @@ class RestoredDownloadsRepository
             fun writeManifest(
                 output: OutputStream,
                 songs: List<RestoredSong>,
+                histories: Collection<SongHistory> = emptyList(),
             ) {
                 val writer = output.bufferedWriter(Charsets.UTF_8)
                 writer.write(MANIFEST_HEADER)
@@ -746,9 +883,72 @@ class RestoredDownloadsRepository
                     writer.write(song.id.sanitized())
                     writer.write("\n")
                 }
+                histories.forEach { history ->
+                    writer.write(encodeHistory(history))
+                    writer.write("\n")
+                }
                 // Flushed, not closed: the caller owns the stream (e.g. a zip entry).
                 writer.flush()
             }
+
+            /**
+             * One comment line per song: `#song-history`, id, date added, library date (both in the
+             * database's UTC epoch milliseconds, empty when unknown), listening time in milliseconds,
+             * the monthly play counts as `year-month:count` joined by commas, then the date the song
+             * was first downloaded in epoch milliseconds (empty when unknown).
+             */
+            private fun encodeHistory(history: SongHistory): String =
+                buildString {
+                    append(SONG_HISTORY_PREFIX)
+                    append(history.id.sanitized())
+                    append('\t').append(history.dateDownload?.toEpochMillis()?.toString().orEmpty())
+                    append('\t').append(history.inLibrary?.toEpochMillis()?.toString().orEmpty())
+                    append('\t').append(history.totalPlayTime.coerceAtLeast(0L))
+                    append('\t')
+                    history.playCounts
+                        .filter { it.count > 0 }
+                        .joinTo(this, ",") { "${it.year}-${it.month}:${it.count}" }
+                    append('\t').append(history.downloadedAtMs?.takeIf { it > 0L }?.toString().orEmpty())
+                }
+
+            /** Reads the lines written by [encodeHistory]; unreadable values are left out. */
+            private fun parseHistories(lines: Sequence<String>): List<SongHistory> =
+                lines
+                    .filter { line -> line.startsWith(SONG_HISTORY_PREFIX) }
+                    .mapNotNull { line ->
+                        val fields = line.removePrefix(SONG_HISTORY_PREFIX).split('\t')
+                        val songId = fields.getOrNull(0)?.trim().orEmpty()
+                        if (songId.isEmpty()) return@mapNotNull null
+                        SongHistory(
+                            id = songId,
+                            dateDownload = fields.getOrNull(1)?.trim()?.toLongOrNull()?.toLocalDateTime(),
+                            inLibrary = fields.getOrNull(2)?.trim()?.toLongOrNull()?.toLocalDateTime(),
+                            totalPlayTime = fields.getOrNull(3)?.trim()?.toLongOrNull()?.coerceAtLeast(0L) ?: 0L,
+                            playCounts =
+                                fields
+                                    .getOrNull(4)
+                                    .orEmpty()
+                                    .split(',')
+                                    .mapNotNull { value ->
+                                        val month = value.substringBefore(':').trim()
+                                        val count = value.substringAfter(':', "").trim().toIntOrNull()
+                                        val year = month.substringBefore('-').toIntOrNull()
+                                        val monthValue = month.substringAfter('-', "").toIntOrNull()
+                                        if (count == null || count <= 0 || year == null || monthValue == null) {
+                                            null
+                                        } else {
+                                            MonthlyPlayCount(year, monthValue, count)
+                                        }
+                                    },
+                            downloadedAtMs = fields.getOrNull(5)?.trim()?.toLongOrNull()?.takeIf { it > 0L },
+                        )
+                    }.toList()
+
+            // The same conversion as the database's Converters, so a date reads back unchanged.
+            private fun LocalDateTime.toEpochMillis(): Long = atZone(ZoneOffset.UTC).toInstant().toEpochMilli()
+
+            private fun Long.toLocalDateTime(): LocalDateTime? =
+                runCatching { LocalDateTime.ofInstant(Instant.ofEpochMilli(this), ZoneOffset.UTC) }.getOrNull()
 
             private fun downloadRequest(
                 songId: String,

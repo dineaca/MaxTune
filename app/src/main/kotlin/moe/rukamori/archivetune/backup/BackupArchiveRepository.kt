@@ -23,6 +23,7 @@ import moe.rukamori.archivetune.constants.AiProvider
 import moe.rukamori.archivetune.db.InternalDatabase
 import moe.rukamori.archivetune.db.MusicDatabase
 import moe.rukamori.archivetune.downloads.FrequentlyPlayedDownloads
+import moe.rukamori.archivetune.downloads.RestoredDownloadDates
 import moe.rukamori.archivetune.downloads.RestoredDownloadsRepository
 import moe.rukamori.archivetune.errorlog.ErrorLogArchiveRepository
 import moe.rukamori.archivetune.extensions.zipOutputStream
@@ -150,16 +151,29 @@ class BackupArchiveRepository
                         )
                         // Without the list a restore falls back to its older guess, so a failed read only
                         // leaves the entry out instead of failing the whole backup.
-                        val downloadedSongs =
+                        val completed =
                             try {
                                 completedDownloads()
                             } catch (e: IOException) {
                                 reportException(e)
                                 null
                             }
-                        if (downloadedSongs != null) {
+                        if (completed != null) {
+                            val downloadedSongs = completed.map(CompletedDownload::song)
+                            // Their download date, date added, listening time and play counts, so a
+                            // restore keeps them even without the library database. A failed read only
+                            // leaves them out.
+                            val histories =
+                                try {
+                                    songHistories(completed)
+                                } catch (cancellation: kotlinx.coroutines.CancellationException) {
+                                    throw cancellation
+                                } catch (e: Exception) {
+                                    reportException(e)
+                                    emptyList()
+                                }
                             zipStream.putNextEntry(ZipEntry(RestoredDownloadsRepository.DOWNLOADED_SONGS_BACKUP_ENTRY))
-                            RestoredDownloadsRepository.writeManifest(zipStream, downloadedSongs)
+                            RestoredDownloadsRepository.writeManifest(zipStream, downloadedSongs, histories)
                             zipStream.closeEntry()
                         }
                         completedUnits++
@@ -232,23 +246,73 @@ class BackupArchiveRepository
          * The songs whose download is complete, read straight from the download index, each marked
          * when "Auto download frequently played" downloaded it.
          */
-        private fun completedDownloads(): List<RestoredDownloadsRepository.RestoredSong> {
+        private fun completedDownloads(): List<CompletedDownload> {
             val frequentlyPlayedIds = FrequentlyPlayedDownloads.songIds(context)
             return buildList {
                 DefaultDownloadIndex(downloadDatabaseProvider).getDownloads(Download.STATE_COMPLETED).use { cursor ->
                     while (cursor.moveToNext()) {
-                        val request = cursor.download.request
+                        val download = cursor.download
+                        val request = download.request
                         add(
-                            RestoredDownloadsRepository.RestoredSong(
-                                id = request.id,
-                                title = request.data.toString(Charsets.UTF_8),
-                                frequentlyPlayed = request.id in frequentlyPlayedIds,
+                            CompletedDownload(
+                                song =
+                                    RestoredDownloadsRepository.RestoredSong(
+                                        id = request.id,
+                                        title = request.data.toString(Charsets.UTF_8),
+                                        frequentlyPlayed = request.id in frequentlyPlayedIds,
+                                    ),
+                                startTimeMs = download.startTimeMs,
                             ),
                         )
                     }
                 }
             }
         }
+
+        /**
+         * The download date, date added, listening time and monthly play counts of [downloads]. The
+         * download date is the one a restore brought back when it is earlier than the download's own.
+         */
+        private fun songHistories(downloads: List<CompletedDownload>): List<RestoredDownloadsRepository.SongHistory> {
+            val restoredDates = RestoredDownloadDates.dates(context)
+            return downloads.distinctBy { download -> download.song.id }.chunked(SONG_QUERY_CHUNK_SIZE).flatMap { chunk ->
+                val ids = chunk.map { download -> download.song.id }
+                val playCounts = database.playCountsOfSongs(ids).groupBy { playCount -> playCount.song }
+                val songs = database.songEntitiesByIds(ids).associateBy { song -> song.id }
+                chunk.map { download ->
+                    val songId = download.song.id
+                    val song = songs[songId]
+                    RestoredDownloadsRepository.SongHistory(
+                        id = songId,
+                        dateDownload = song?.dateDownload,
+                        inLibrary = song?.inLibrary,
+                        totalPlayTime = song?.totalPlayTime ?: 0L,
+                        playCounts =
+                            playCounts[songId]
+                                .orEmpty()
+                                .filter { playCount -> playCount.count > 0 }
+                                .map { playCount ->
+                                    RestoredDownloadsRepository.MonthlyPlayCount(
+                                        year = playCount.year,
+                                        month = playCount.month,
+                                        count = playCount.count,
+                                    )
+                                },
+                        downloadedAtMs =
+                            listOfNotNull(
+                                restoredDates[songId],
+                                download.startTimeMs.takeIf { it > 0L },
+                            ).minOrNull(),
+                    )
+                }
+            }
+        }
+
+        /** A completed download: its song and when the download was first started, in epoch milliseconds. */
+        private data class CompletedDownload(
+            val song: RestoredDownloadsRepository.RestoredSong,
+            val startTimeMs: Long,
+        )
 
         private suspend fun writeSettingsToXml(
             outputStream: OutputStream,
@@ -313,6 +377,9 @@ class BackupArchiveRepository
             const val SETTINGS_XML_FILENAME = "settings.xml"
             const val HOME_XML_FILENAME = "home.xml"
             private const val BUFFER_SIZE = 64 * 1024
+
+            // Songs read per query, below SQLite's limit of 999 bound variables.
+            private const val SONG_QUERY_CHUNK_SIZE = 500
 
             /**
              * Preferences holding the Home screen items: the feed snapshot (every shelf with its

@@ -555,6 +555,11 @@ class DownloadUtil
                             if (existing != null) {
                                 existing.copy(
                                     thumbnailUrl = existing.thumbnailUrl?.takeIf { it.isNotBlank() } ?: resolvedThumbnailUrl,
+                                    // A song a restored backup listed has no duration until it is downloaded.
+                                    duration =
+                                        existing.duration.takeIf { it > 0 }
+                                            ?: resolved.durationSeconds?.takeIf { it > 0 }
+                                            ?: existing.duration,
                                     dateDownload = existing.dateDownload ?: now,
                                 )
                             } else {
