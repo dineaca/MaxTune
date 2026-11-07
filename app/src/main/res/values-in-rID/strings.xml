@@ -1212,4 +1212,5 @@
     <plurals name="remove_unplayable_songs_confirm">
         <item quantity="other">Hapus %d lagu yang tidak dapat diputar dari playlist ini?</item>
     </plurals>
+    <string name="sort_by_average_played">Rata-rata diputar</string>
 </resources>

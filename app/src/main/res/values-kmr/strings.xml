@@ -172,4 +172,5 @@
         <item quantity="one">Bila %d strana ku nayê lêdan ji vê lîsteyê were rakirin?</item>
         <item quantity="other">Bila %d stranên ku nayên lêdan ji vê lîsteyê bên rakirin?</item>
     </plurals>
+    <string name="sort_by_average_played">Rêjeya navîn a lêdanê</string>
 </resources>

@@ -73,6 +73,7 @@ import moe.rukamori.archivetune.ui.component.NewAction
 import moe.rukamori.archivetune.ui.component.NewActionGrid
 import moe.rukamori.archivetune.ui.utils.HeaderDownloadItem
 import moe.rukamori.archivetune.ui.utils.sendAddMissingDownloads
+import moe.rukamori.archivetune.utils.AppToast
 import java.time.LocalDateTime
 
 @SuppressLint("MutableCollectionMutableState")
@@ -171,7 +172,7 @@ fun SelectionSongMenu(
                         context.getString(R.string.added_n_songs_to_n_playlists, songCount, playlistNames.size)
                     }
                 }
-            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+            AppToast.show(context, message, Toast.LENGTH_SHORT)
         },
     )
 
@@ -428,7 +429,7 @@ fun SelectionSongMenu(
                                         onDismiss()
                                         clearAction()
                                         if (failedSongIds.isNotEmpty()) {
-                                            Toast.makeText(context, R.string.error_unknown, Toast.LENGTH_SHORT).show()
+                                            AppToast.show(context, R.string.error_unknown, Toast.LENGTH_SHORT)
                                         }
                                     }
                                 }
@@ -663,7 +664,7 @@ fun SelectionMediaMetadataMenu(
                         context.getString(R.string.added_n_songs_to_n_playlists, songCount, playlistNames.size)
                     }
                 }
-            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+            AppToast.show(context, message, Toast.LENGTH_SHORT)
         },
     )
 
@@ -954,7 +955,7 @@ fun SelectionMediaMetadataMenu(
                                         onDismiss()
                                         clearAction()
                                         if (failedSongIds.isNotEmpty()) {
-                                            Toast.makeText(context, R.string.error_unknown, Toast.LENGTH_SHORT).show()
+                                            AppToast.show(context, R.string.error_unknown, Toast.LENGTH_SHORT)
                                         }
                                     }
                                 }

@@ -816,4 +816,5 @@
         <item quantity="many">Видалити зі списку відтворення %d пісень, які не можна відтворити?</item>
         <item quantity="other">Видалити зі списку відтворення %d пісні, які не можна відтворити?</item>
     </plurals>
+    <string name="sort_by_average_played">У середньому прослухано</string>
 </resources>

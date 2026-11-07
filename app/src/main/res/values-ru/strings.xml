@@ -870,4 +870,5 @@
         <item quantity="many">Удалить из плейлиста %d песен, которые нельзя воспроизвести?</item>
         <item quantity="other">Удалить из плейлиста %d песни, которые нельзя воспроизвести?</item>
     </plurals>
+    <string name="sort_by_average_played">В среднем прослушано</string>
 </resources>

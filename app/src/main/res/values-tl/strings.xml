@@ -167,4 +167,5 @@
         <item quantity="one">Alisin ang %d kantang hindi mapatugtog mula sa playlist na ito?</item>
         <item quantity="other">Alisin ang %d kantang hindi mapatugtog mula sa playlist na ito?</item>
     </plurals>
+    <string name="sort_by_average_played">Karaniwang bahaging napatugtog</string>
 </resources>

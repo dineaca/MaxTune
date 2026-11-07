@@ -56,6 +56,7 @@ import moe.rukamori.archivetune.ui.component.DefaultDialog
 import moe.rukamori.archivetune.ui.component.IconButton
 import moe.rukamori.archivetune.ui.component.NavigationTitle
 import moe.rukamori.archivetune.ui.component.YouTubeListItem
+import moe.rukamori.archivetune.utils.AppToast
 import moe.rukamori.archivetune.viewmodels.LocalPlaylistViewModel
 
 @Composable
@@ -115,7 +116,7 @@ fun PlaylistSuggestionsSection(
                                 } else {
                                     context.getString(R.string.add_to_playlist)
                                 }
-                            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+                            AppToast.show(context, message, Toast.LENGTH_SHORT)
                         }
                         showDuplicateDialog = false
                         songToCheck = null
@@ -229,14 +230,14 @@ fun PlaylistSuggestionsSection(
                                                     } else {
                                                         context.getString(R.string.add_to_playlist)
                                                     }
-                                                Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+                                                AppToast.show(context, message, Toast.LENGTH_SHORT)
                                             } else {
-                                                Toast.makeText(context, R.string.error_unknown, Toast.LENGTH_SHORT).show()
+                                                AppToast.show(context, R.string.error_unknown, Toast.LENGTH_SHORT)
                                             }
                                         }
                                     }
                                 } else {
-                                    Toast.makeText(context, R.string.error_unknown, Toast.LENGTH_SHORT).show()
+                                    AppToast.show(context, R.string.error_unknown, Toast.LENGTH_SHORT)
                                 }
                             },
                             onLongClick = {},

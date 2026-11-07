@@ -15,6 +15,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
 import moe.rukamori.archivetune.db.entities.Song
+import moe.rukamori.archivetune.db.entities.SongPlayedShare
+import moe.rukamori.archivetune.db.entities.averagePlayedFraction
 import moe.rukamori.archivetune.models.MediaMetadata
 import moe.rukamori.archivetune.models.toMediaMetadata
 import javax.inject.Inject
@@ -49,6 +51,11 @@ data class DownloadEntryUiModel(
     val playCount: Long = 0L,
     /** Summed listening time of [songIds], in milliseconds. */
     val playTimeMs: Long = 0L,
+    /**
+     * Average share of a song played per recorded play of [songIds] (0 to 1), every play
+     * weighing the same; null when none of them has a recorded play.
+     */
+    val averagePlayedFraction: Double? = null,
     /** Summed duration of [songIds], in seconds. */
     val totalDurationSeconds: Long = 0L,
     /** Most recent date one of [songIds] was first downloaded, in epoch milliseconds. */
@@ -192,7 +199,13 @@ class ManageDownloadsUseCase
                     section.copy(
                         entries =
                             section.entries.map { entry ->
-                                entry.withSortMetrics(songsById, snapshot.downloads, snapshot.playCounts, restoredDates)
+                                entry.withSortMetrics(
+                                    songsById,
+                                    snapshot.downloads,
+                                    snapshot.playCounts,
+                                    snapshot.playedShares,
+                                    restoredDates,
+                                )
                             },
                     )
                 }
@@ -436,6 +449,7 @@ class ManageDownloadsUseCase
             songsById: Map<String, Song>,
             downloads: Map<String, Download>,
             playCounts: Map<String, Long>,
+            playedShares: Map<String, SongPlayedShare>,
             restoredDates: Map<String, Long>,
         ): DownloadEntryUiModel =
             copy(
@@ -451,6 +465,17 @@ class ManageDownloadsUseCase
                     },
                 playCount = songIds.sumOf { songId -> playCounts[songId] ?: 0L },
                 playTimeMs = songIds.sumOf { songId -> songsById[songId]?.song?.totalPlayTime ?: 0L },
+                // Pooled over every recorded play of the group, so each play weighs the same.
+                averagePlayedFraction =
+                    songIds
+                        .mapNotNull { songId -> playedShares[songId] }
+                        .let { shares ->
+                            SongPlayedShare(
+                                songId = id,
+                                plays = shares.sumOf { it.plays },
+                                playedFractionSum = shares.sumOf { it.playedFractionSum },
+                            ).averagePlayedFraction()
+                        },
                 totalDurationSeconds =
                     songIds.sumOf { songId ->
                         (songsById[songId]?.song?.duration ?: 0).coerceAtLeast(0).toLong()
@@ -467,7 +492,9 @@ class ManageDownloadsUseCase
                         ?.roundToInt()
                         ?: 0,
                 children =
-                    children.map { child -> child.withSortMetrics(songsById, downloads, playCounts, restoredDates) },
+                    children.map { child ->
+                        child.withSortMetrics(songsById, downloads, playCounts, playedShares, restoredDates)
+                    },
             )
 
         /**

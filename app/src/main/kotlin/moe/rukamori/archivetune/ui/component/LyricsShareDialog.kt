@@ -87,6 +87,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.models.MediaMetadata
+import moe.rukamori.archivetune.utils.AppToast
 import moe.rukamori.archivetune.utils.ComposeToImage
 
 @Immutable
@@ -185,7 +186,7 @@ fun LyricsShareImageDialog(
 
     val handleShare: () -> Unit = {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
-            Toast.makeText(context, R.string.lyrics_share_export_not_supported, Toast.LENGTH_SHORT).show()
+            AppToast.show(context, R.string.lyrics_share_export_not_supported, Toast.LENGTH_SHORT)
         } else {
             isSharing = true
             scope.launch {

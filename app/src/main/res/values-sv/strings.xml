@@ -167,4 +167,5 @@
         <item quantity="one">Ta bort %d låt som inte kan spelas upp från den här spellistan?</item>
         <item quantity="other">Ta bort %d låtar som inte kan spelas upp från den här spellistan?</item>
     </plurals>
+    <string name="sort_by_average_played">Genomsnittligt spelat</string>
 </resources>

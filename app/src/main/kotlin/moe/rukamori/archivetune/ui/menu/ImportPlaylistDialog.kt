@@ -43,6 +43,7 @@ import moe.rukamori.archivetune.db.entities.PlaylistEntity
 import moe.rukamori.archivetune.db.entities.PlaylistSongMap
 import moe.rukamori.archivetune.ui.component.DefaultDialog
 import moe.rukamori.archivetune.ui.component.TextFieldDialog
+import moe.rukamori.archivetune.utils.AppToast
 import java.time.LocalDateTime
 
 @Composable
@@ -71,7 +72,7 @@ fun ImportPlaylistDialog(
                 snackbarHostState.showSnackbar(message)
             } else {
                 withContext(Dispatchers.Main) {
-                    Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+                    AppToast.show(context, message, Toast.LENGTH_SHORT)
                 }
             }
         }

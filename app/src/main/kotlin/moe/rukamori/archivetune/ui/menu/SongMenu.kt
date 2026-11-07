@@ -104,6 +104,7 @@ import moe.rukamori.archivetune.ui.component.TextFieldDialog
 import moe.rukamori.archivetune.ui.utils.ShowMediaInfo
 import moe.rukamori.archivetune.ui.utils.YtimgResizePolicy
 import moe.rukamori.archivetune.ui.utils.resize
+import moe.rukamori.archivetune.utils.AppToast
 import moe.rukamori.archivetune.utils.ExternalDownloaderLaunchResult
 import moe.rukamori.archivetune.utils.SpeedDialPin
 import moe.rukamori.archivetune.utils.SpeedDialPinType
@@ -292,7 +293,7 @@ fun SongMenu(
                     playlistNames.size == 1 -> context.getString(R.string.added_to_playlist, playlistNames.first())
                     else -> context.getString(R.string.added_to_n_playlists, playlistNames.size)
                 }
-            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+            AppToast.show(context, message, Toast.LENGTH_SHORT)
         },
     )
 
@@ -404,7 +405,7 @@ fun SongMenu(
                                 syncUtils.likeSong(requestedSong).onFailure { error ->
                                     Timber.w(error, "Failed to update liked song ${song.id}")
                                     withContext(Dispatchers.Main) {
-                                        Toast.makeText(context, R.string.error_unknown, Toast.LENGTH_SHORT).show()
+                                        AppToast.show(context, R.string.error_unknown, Toast.LENGTH_SHORT)
                                     }
                                 }
                             } catch (error: CancellationException) {
@@ -412,7 +413,7 @@ fun SongMenu(
                             } catch (error: Exception) {
                                 Timber.e(error, "Failed to prepare liked song ${song.id}")
                                 withContext(Dispatchers.Main) {
-                                    Toast.makeText(context, R.string.error_unknown, Toast.LENGTH_SHORT).show()
+                                    AppToast.show(context, R.string.error_unknown, Toast.LENGTH_SHORT)
                                 }
                             }
                         }

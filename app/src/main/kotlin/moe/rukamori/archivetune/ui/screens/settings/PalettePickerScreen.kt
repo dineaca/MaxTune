@@ -117,6 +117,7 @@ import moe.rukamori.archivetune.ui.theme.ThemeSeedPalette
 import moe.rukamori.archivetune.ui.theme.ThemeSeedPaletteCodec
 import moe.rukamori.archivetune.ui.theme.palette.TonalPalettes
 import moe.rukamori.archivetune.ui.utils.backToMain
+import moe.rukamori.archivetune.utils.AppToast
 import moe.rukamori.archivetune.utils.rememberPreference
 
 private enum class SeedRole {
@@ -993,10 +994,10 @@ fun PalettePickerScreen(navController: NavController) {
                 if (imported != null) {
                     val name = ThemeSeedPaletteCodec.extractNameFromJsonOrNull(text)
                     onCustomThemeColorChange(ThemeSeedPaletteCodec.encodeForPreference(imported, name))
-                    Toast.makeText(context, context.getString(R.string.theme_import_success), Toast.LENGTH_SHORT).show()
+                    AppToast.show(context, context.getString(R.string.theme_import_success), Toast.LENGTH_SHORT)
                     navController.navigate("settings/appearance/theme_creator")
                 } else {
-                    Toast.makeText(context, context.getString(R.string.theme_import_failed), Toast.LENGTH_SHORT).show()
+                    AppToast.show(context, context.getString(R.string.theme_import_failed), Toast.LENGTH_SHORT)
                 }
             }
         }
@@ -1116,7 +1117,7 @@ fun ThemeCreatorScreen(navController: NavController) {
     fun applyThemeToPrefs() {
         setDynamicThemeEnabled(false)
         setCustomThemeValue(ThemeSeedPaletteCodec.encodeForPreference(currentPalette, themeName.takeIf { it.isNotBlank() }))
-        Toast.makeText(context, context.getString(R.string.theme_applied), Toast.LENGTH_SHORT).show()
+        AppToast.show(context, context.getString(R.string.theme_applied), Toast.LENGTH_SHORT)
     }
 
     val exportLauncher =
@@ -1134,9 +1135,9 @@ fun ThemeCreatorScreen(navController: NavController) {
                         }.isSuccess
                     }
                 if (ok) {
-                    Toast.makeText(context, context.getString(R.string.theme_export_success), Toast.LENGTH_SHORT).show()
+                    AppToast.show(context, context.getString(R.string.theme_export_success), Toast.LENGTH_SHORT)
                 } else {
-                    Toast.makeText(context, context.getString(R.string.theme_export_failed), Toast.LENGTH_SHORT).show()
+                    AppToast.show(context, context.getString(R.string.theme_export_failed), Toast.LENGTH_SHORT)
                 }
             }
         }
@@ -1160,7 +1161,7 @@ fun ThemeCreatorScreen(navController: NavController) {
                     val name = ThemeSeedPaletteCodec.extractNameFromJsonOrNull(text)
                     setDynamicThemeEnabled(false)
                     setCustomThemeValue(ThemeSeedPaletteCodec.encodeForPreference(importedPalette, name))
-                    Toast.makeText(context, context.getString(R.string.theme_import_success), Toast.LENGTH_SHORT).show()
+                    AppToast.show(context, context.getString(R.string.theme_import_success), Toast.LENGTH_SHORT)
                 } else {
                     importErrorText = text.take(1200)
                     showImportErrorDialog = true
@@ -1685,7 +1686,7 @@ private fun SeedColorEditor(
                             Modifier
                                 .clickable {
                                     clipboard.setText(AnnotatedString(hex))
-                                    Toast.makeText(context, context.getString(R.string.copied), Toast.LENGTH_SHORT).show()
+                                    AppToast.show(context, context.getString(R.string.copied), Toast.LENGTH_SHORT)
                                 }.padding(horizontal = 12.dp, vertical = 10.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp),

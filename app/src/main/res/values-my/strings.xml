@@ -162,4 +162,5 @@
     <plurals name="remove_unplayable_songs_confirm">
         <item quantity="other">ဖွင့်၍မရသော သီချင်း %d ပုဒ်ကို ဤပလေးလစ်မှ ဖယ်ရှားမလား?</item>
     </plurals>
+    <string name="sort_by_average_played">ပျမ်းမျှ ဖွင့်ထားသည့် ရာခိုင်နှုန်း</string>
 </resources>

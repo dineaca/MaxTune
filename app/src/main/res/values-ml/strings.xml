@@ -171,4 +171,5 @@
         <item quantity="one">പ്ലേ ചെയ്യാനാകാത്ത %d പാട്ട് ഈ പ്ലേലിസ്റ്റിൽ നിന്ന് നീക്കം ചെയ്യണോ?</item>
         <item quantity="other">പ്ലേ ചെയ്യാനാകാത്ത %d പാട്ടുകൾ ഈ പ്ലേലിസ്റ്റിൽ നിന്ന് നീക്കം ചെയ്യണോ?</item>
     </plurals>
+    <string name="sort_by_average_played">ശരാശരി പ്ലേ ശതമാനം</string>
 </resources>

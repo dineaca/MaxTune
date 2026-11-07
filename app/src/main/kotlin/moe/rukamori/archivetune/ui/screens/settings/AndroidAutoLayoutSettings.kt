@@ -95,6 +95,7 @@ import moe.rukamori.archivetune.constants.serializeAutoHomeChildOrder
 import moe.rukamori.archivetune.playback.AutoArtworkRepository
 import moe.rukamori.archivetune.ui.component.IconButton
 import moe.rukamori.archivetune.ui.utils.backToMain
+import moe.rukamori.archivetune.utils.AppToast
 import moe.rukamori.archivetune.utils.rememberPreference
 import moe.rukamori.archivetune.viewmodels.AutoFoldersViewModel
 import moe.rukamori.archivetune.viewmodels.AutoPlaceableItem
@@ -646,11 +647,11 @@ internal fun ReorderRow(
                 if (imported != null) {
                     artwork = imported
                 } else {
-                    Toast.makeText(
+                    AppToast.show(
                         context,
                         context.getString(R.string.android_auto_artwork_decode_failed),
                         Toast.LENGTH_LONG,
-                    ).show()
+                    )
                 }
                 artworkLoading = false
             }

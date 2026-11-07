@@ -14,6 +14,7 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
@@ -67,7 +68,6 @@ import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
 import moe.rukamori.archivetune.LocalPlayerConnection
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.constants.AppBarHeight
-import moe.rukamori.archivetune.constants.CachedSongSortChainKey
 import moe.rukamori.archivetune.constants.HideExplicitKey
 import moe.rukamori.archivetune.extensions.toMediaItem
 import moe.rukamori.archivetune.extensions.togglePlayPause
@@ -79,6 +79,8 @@ import moe.rukamori.archivetune.ui.component.LocalMenuState
 import moe.rukamori.archivetune.ui.component.MediaDetailHero
 import moe.rukamori.archivetune.ui.component.CollectionDownloadActions
 import moe.rukamori.archivetune.ui.component.SongListItem
+import moe.rukamori.archivetune.ui.component.SongSortValueChips
+import moe.rukamori.archivetune.ui.component.SongSortValueChipsStartPadding
 import moe.rukamori.archivetune.ui.component.SortChainHeader
 import moe.rukamori.archivetune.ui.menu.SelectionSongMenu
 import moe.rukamori.archivetune.ui.menu.SongMenu
@@ -86,8 +88,6 @@ import moe.rukamori.archivetune.ui.utils.ItemWrapper
 import moe.rukamori.archivetune.ui.utils.backToMain
 import moe.rukamori.archivetune.ui.utils.HeaderDownloadItem
 import moe.rukamori.archivetune.utils.rememberPreference
-import moe.rukamori.archivetune.utils.rememberStoredSongSortChain
-import moe.rukamori.archivetune.utils.sortedForStorage
 import moe.rukamori.archivetune.viewmodels.CachePlaylistViewModel
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class)
@@ -104,17 +104,17 @@ fun CachePlaylistScreen(
 
     val isPlaying by playerConnection.isPlaying.collectAsState()
     val mediaMetadata by playerConnection.mediaMetadata.collectAsState()
-    val cachedSongs by viewModel.cachedSongs.collectAsState()
+    // Sorted in the view model, as on the Downloaded tab; the chain lasts while this screen is open.
+    val sortedSongs by viewModel.sortedSongs.collectAsState()
+    val sortChain by viewModel.sortChain.collectAsState()
     val playCounts by viewModel.playCounts.collectAsState()
+    val playedShares by viewModel.playedShares.collectAsState()
 
-    val (sortChain, onSortChainChange) = rememberStoredSongSortChain(CachedSongSortChainKey)
     val hideExplicit by rememberPreference(key = HideExplicitKey, defaultValue = false)
 
     val wrappedSongs =
-        remember(cachedSongs, playCounts, sortChain) {
-            cachedSongs
-                .sortedForStorage(sortChain, playCounts)
-                .map { song -> ItemWrapper(song) }
+        remember(sortedSongs) {
+            sortedSongs.map { song -> ItemWrapper(song) }
         }.toMutableStateList()
 
     var selection by remember { mutableStateOf(false) }
@@ -258,7 +258,7 @@ fun CachePlaylistScreen(
                             onToggleAdd = null,
                             additionalPrimaryActions = { contentColor ->
                                 CollectionDownloadActions(navController, contentColor) {
-                                    cachedSongs.map { HeaderDownloadItem(it.id, it.song.title) }
+                                    sortedSongs.map { HeaderDownloadItem(it.id, it.song.title) }
                                 }
                             },
                         )
@@ -270,7 +270,7 @@ fun CachePlaylistScreen(
                     item(key = "sortHeader") {
                         SortChainHeader(
                             chain = sortChain,
-                            onChainChange = onSortChainChange,
+                            onChainChange = viewModel::setSortChain,
                             modifier = Modifier.padding(horizontal = 16.dp),
                         )
                     }
@@ -278,60 +278,76 @@ fun CachePlaylistScreen(
 
                 // Song items
                 itemsIndexed(filteredSongs, key = { _, song -> song.item.id }) { index, songWrapper ->
-                    SongListItem(
-                        song = songWrapper.item,
-                        isActive = songWrapper.item.id == mediaMetadata?.id,
-                        isPlaying = isPlaying,
-                        isSelected = songWrapper.isSelected && selection,
-                        showInLibraryIcon = true,
-                        trailingContent = {
-                            androidx.compose.material3.IconButton(onClick = {
-                                menuState.show {
-                                    SongMenu(
-                                        originalSong = songWrapper.item,
-                                        navController = navController,
-                                        onDismiss = menuState::dismiss,
-                                        isFromCache = true,
+                    Column(modifier = Modifier.fillMaxWidth().animateItem()) {
+                        SongListItem(
+                            song = songWrapper.item,
+                            isActive = songWrapper.item.id == mediaMetadata?.id,
+                            isPlaying = isPlaying,
+                            isSelected = songWrapper.isSelected && selection,
+                            showInLibraryIcon = true,
+                            trailingContent = {
+                                androidx.compose.material3.IconButton(onClick = {
+                                    menuState.show {
+                                        SongMenu(
+                                            originalSong = songWrapper.item,
+                                            navController = navController,
+                                            onDismiss = menuState::dismiss,
+                                            isFromCache = true,
+                                        )
+                                    }
+                                }) {
+                                    Icon(
+                                        painter = painterResource(R.drawable.more_vert),
+                                        contentDescription = null,
                                     )
                                 }
-                            }) {
-                                Icon(
-                                    painter = painterResource(R.drawable.more_vert),
-                                    contentDescription = null,
-                                )
-                            }
-                        },
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .combinedClickable(
-                                    onClick = {
-                                        if (!selection) {
-                                            if (songWrapper.item.id == mediaMetadata?.id) {
-                                                playerConnection.player.togglePlayPause()
+                            },
+                            modifier =
+                                Modifier
+                                    .fillMaxWidth()
+                                    .combinedClickable(
+                                        onClick = {
+                                            if (!selection) {
+                                                if (songWrapper.item.id == mediaMetadata?.id) {
+                                                    playerConnection.player.togglePlayPause()
+                                                } else {
+                                                    // The queue follows the list as shown (sorted and
+                                                    // searched), like the Downloaded tab's.
+                                                    playerConnection.playQueue(
+                                                        ListQueue(
+                                                            title = "Cache Songs",
+                                                            items = filteredSongs.map { it.item.toMediaItem() },
+                                                            startIndex = filteredSongs.indexOfFirst { it.item.id == songWrapper.item.id },
+                                                        ),
+                                                    )
+                                                }
                                             } else {
-                                                playerConnection.playQueue(
-                                                    ListQueue(
-                                                        title = "Cache Songs",
-                                                        items = cachedSongs.map { it.toMediaItem() },
-                                                        startIndex = cachedSongs.indexOfFirst { it.id == songWrapper.item.id },
-                                                    ),
-                                                )
+                                                songWrapper.isSelected = !songWrapper.isSelected
                                             }
-                                        } else {
-                                            songWrapper.isSelected = !songWrapper.isSelected
-                                        }
-                                    },
-                                    onLongClick = {
-                                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                        if (!selection) {
-                                            selection = true
-                                            wrappedSongs.forEach { it.isSelected = false }
-                                            songWrapper.isSelected = true
-                                        }
-                                    },
-                                ).animateItem(),
-                    )
+                                        },
+                                        onLongClick = {
+                                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                            if (!selection) {
+                                                selection = true
+                                                wrappedSongs.forEach { it.isSelected = false }
+                                                songWrapper.isSelected = true
+                                            }
+                                        },
+                                    ),
+                        )
+                        // Below the row, as on the Downloaded tab, so each song shows the values
+                        // it was ordered by; aligned with the title, across to the row's end.
+                        SongSortValueChips(
+                            song = songWrapper.item,
+                            sortChain = sortChain,
+                            playCounts = playCounts,
+                            playedShares = playedShares,
+                            modifier =
+                                Modifier
+                                    .fillMaxWidth()
+                                    .padding(start = SongSortValueChipsStartPadding, end = 16.dp, bottom = 8.dp),
+                        )
+                    }
                 }
             }
         }

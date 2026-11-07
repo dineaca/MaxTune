@@ -1140,4 +1140,5 @@
     <plurals name="remove_unplayable_songs_confirm">
         <item quantity="other">Xóa %d bài hát không thể phát khỏi danh sách phát này?</item>
     </plurals>
+    <string name="sort_by_average_played">Tỷ lệ phát trung bình</string>
 </resources>

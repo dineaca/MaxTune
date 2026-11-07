@@ -8,6 +8,7 @@
 package moe.rukamori.archivetune.viewmodels
 
 import android.content.Context
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.media3.datasource.cache.Cache
@@ -21,12 +22,17 @@ import moe.rukamori.archivetune.constants.HideExplicitKey
 import moe.rukamori.archivetune.constants.HideVideoKey
 import moe.rukamori.archivetune.db.MusicDatabase
 import moe.rukamori.archivetune.db.entities.Song
+import moe.rukamori.archivetune.db.entities.SongPlayedShare
 import moe.rukamori.archivetune.di.DownloadCache
 import moe.rukamori.archivetune.di.PlayerCache
 import moe.rukamori.archivetune.extensions.filterExplicit
 import moe.rukamori.archivetune.extensions.filterVideo
+import moe.rukamori.archivetune.utils.StoredSongSortKey
 import moe.rukamori.archivetune.utils.dataStore
 import moe.rukamori.archivetune.utils.get
+import moe.rukamori.archivetune.utils.serializeSortChain
+import moe.rukamori.archivetune.utils.sortedForStorage
+import moe.rukamori.archivetune.utils.toStoredSongSortChain
 import java.time.LocalDateTime
 import javax.inject.Inject
 
@@ -35,6 +41,7 @@ class CachePlaylistViewModel
     @Inject
     constructor(
         @ApplicationContext private val context: Context,
+        private val savedStateHandle: SavedStateHandle,
         private val database: MusicDatabase,
         @PlayerCache private val playerCache: Cache,
         @DownloadCache private val downloadCache: Cache,
@@ -49,6 +56,46 @@ class CachePlaylistViewModel
                 .map { counts -> counts.associate { it.songId to it.playCount } }
                 .flowOn(Dispatchers.IO)
                 .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000L), emptyMap())
+
+        /** Recorded plays and played share per song id, for sorting by the average share played. */
+        val playedShares: StateFlow<Map<String, SongPlayedShare>> =
+            database
+                .songPlayedShares()
+                .map { shares -> shares.associateBy { it.songId } }
+                .flowOn(Dispatchers.IO)
+                .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000L), emptyMap())
+
+        /**
+         * The chained sort of the screen that owns this view model. Like the Downloaded tab's, it
+         * only lasts while that screen is open: it lives in the screen's saved state (so it survives
+         * rotation and process death) and the next visit starts from the default chain. Kept per
+         * screen rather than in a shared preference, so the Cached playlist and Manage cached songs
+         * do not change each other's order.
+         */
+        val sortChain: StateFlow<List<StoredSongSortKey>> =
+            savedStateHandle
+                .getStateFlow(SortChainStateKey, "")
+                .map { serialized -> serialized.toStoredSongSortChain() }
+                .stateIn(
+                    viewModelScope,
+                    SharingStarted.Eagerly,
+                    savedStateHandle.get<String>(SortChainStateKey).toStoredSongSortChain(),
+                )
+
+        /**
+         * [cachedSongs] in [sortChain] order, sorted here (as the Downloaded tab sorts in its view
+         * model) so the order, the sort values shown on each row and the play queue all come from
+         * the same chain and play counts.
+         */
+        val sortedSongs: StateFlow<List<Song>> =
+            combine(_cachedSongs, playCounts, playedShares, sortChain) { songs, counts, shares, chain ->
+                songs.sortedForStorage(chain, counts, shares)
+            }.flowOn(Dispatchers.Default)
+                .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000L), emptyList())
+
+        fun setSortChain(chain: List<StoredSongSortKey>) {
+            savedStateHandle[SortChainStateKey] = chain.serializeSortChain()
+        }
 
         init {
             viewModelScope.launch(Dispatchers.IO) {
@@ -112,5 +159,7 @@ class CachePlaylistViewModel
         private companion object {
             /** Ids per `IN (…)` lookup, kept under SQLite's 999 bind-variable limit. */
             const val SqlBatchSize = 900
+
+            const val SortChainStateKey = "cachedSongSortChain"
         }
     }

@@ -1045,4 +1045,5 @@
     <plurals name="remove_unplayable_songs_confirm">
         <item quantity="other">재생할 수 없는 %d곡을 이 재생목록에서 삭제할까요?</item>
     </plurals>
+    <string name="sort_by_average_played">평균 재생 비율순</string>
 </resources>

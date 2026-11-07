@@ -176,4 +176,5 @@
         <item quantity="one">இயக்க முடியாத %d பாடலை இந்தப் பிளேலிஸ்ட்டிலிருந்து நீக்கவா?</item>
         <item quantity="other">இயக்க முடியாத %d பாடல்களை இந்தப் பிளேலிஸ்ட்டிலிருந்து நீக்கவா?</item>
     </plurals>
+    <string name="sort_by_average_played">சராசரி இசைத்த சதவீதம்</string>
 </resources>

@@ -107,6 +107,7 @@ import moe.rukamori.archivetune.ui.component.MenuSurfaceSection
 import moe.rukamori.archivetune.ui.component.NewAction
 import moe.rukamori.archivetune.ui.component.NewActionGrid
 import moe.rukamori.archivetune.ui.player.rememberDeviceMusicVolumeController
+import moe.rukamori.archivetune.utils.AppToast
 import moe.rukamori.archivetune.utils.ExternalDownloaderLaunchResult
 import moe.rukamori.archivetune.utils.SpeedDialPin
 import moe.rukamori.archivetune.utils.SpeedDialPinType
@@ -232,7 +233,7 @@ fun PlayerMenu(
                     playlistNames.size == 1 -> context.getString(R.string.added_to_playlist, playlistNames.first())
                     else -> context.getString(R.string.added_to_n_playlists, playlistNames.size)
                 }
-            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+            AppToast.show(context, message, Toast.LENGTH_SHORT)
         },
     )
 

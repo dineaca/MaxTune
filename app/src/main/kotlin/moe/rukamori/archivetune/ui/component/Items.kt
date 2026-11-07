@@ -148,6 +148,7 @@ import moe.rukamori.archivetune.ui.utils.getNextFallbackUrl
 import moe.rukamori.archivetune.ui.utils.preferredThumbnailRatio
 import moe.rukamori.archivetune.ui.utils.resize
 import moe.rukamori.archivetune.ui.utils.thumbnailSourceRatio
+import moe.rukamori.archivetune.utils.AppToast
 import moe.rukamori.archivetune.utils.joinByBullet
 import moe.rukamori.archivetune.utils.likedMusicAwareSubtitle
 import moe.rukamori.archivetune.utils.likedMusicAwareTitle
@@ -2291,13 +2292,13 @@ fun SwipeToSongBox(
                         when {
                             offset.value >= threshold -> {
                                 player?.playNext(listOf(mediaItem))
-                                Toast.makeText(ctx, R.string.play_next, Toast.LENGTH_SHORT).show()
+                                AppToast.show(ctx, R.string.play_next, Toast.LENGTH_SHORT)
                                 reset(offset, scope)
                             }
 
                             offset.value <= -threshold -> {
                                 player?.addToQueue(listOf(mediaItem))
-                                Toast.makeText(ctx, R.string.add_to_queue, Toast.LENGTH_SHORT).show()
+                                AppToast.show(ctx, R.string.add_to_queue, Toast.LENGTH_SHORT)
                                 reset(offset, scope)
                             }
 

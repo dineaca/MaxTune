@@ -39,6 +39,7 @@ import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.innertube.utils.hasCompleteYouTubeLoginCookies
 import moe.rukamori.archivetune.ui.component.IconButton
 import moe.rukamori.archivetune.ui.utils.backToMain
+import moe.rukamori.archivetune.utils.AppToast
 import moe.rukamori.archivetune.utils.resetAuthWebViewSession
 import moe.rukamori.archivetune.viewmodels.LoginScreenState
 import moe.rukamori.archivetune.viewmodels.LoginViewModel
@@ -84,7 +85,7 @@ fun LoginScreen(
 
     LaunchedEffect(screenState, loginSuccessMessage) {
         if (screenState is LoginScreenState.Success) {
-            Toast.makeText(context, loginSuccessMessage, Toast.LENGTH_SHORT).show()
+            AppToast.show(context, loginSuccessMessage, Toast.LENGTH_SHORT)
             if (onLoginComplete != null) {
                 onLoginComplete()
             } else {

@@ -103,6 +103,7 @@ import moe.rukamori.archivetune.ui.component.PreferenceEntry
 import moe.rukamori.archivetune.ui.component.PreferenceGroup
 import moe.rukamori.archivetune.ui.component.SwitchPreference
 import moe.rukamori.archivetune.ui.utils.backToMain
+import moe.rukamori.archivetune.utils.AppToast
 import moe.rukamori.archivetune.viewmodels.AiIntegrationSettingsScreenState
 import moe.rukamori.archivetune.viewmodels.AiIntegrationSettingsUiModel
 import moe.rukamori.archivetune.viewmodels.AiIntegrationSettingsViewModel
@@ -161,7 +162,7 @@ fun AiIntegrationSettings(
 
     LaunchedEffect(viewModel, context) {
         viewModel.events.collect { messageResId ->
-            Toast.makeText(context, context.getString(messageResId), Toast.LENGTH_SHORT).show()
+            AppToast.show(context, context.getString(messageResId), Toast.LENGTH_SHORT)
         }
     }
 

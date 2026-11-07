@@ -1208,4 +1208,5 @@
         <item quantity="many">تشيل %d أغنية مش بتشتغل من البلاي ليست دي؟</item>
         <item quantity="other">تشيل %d أغنية مش بتشتغل من البلاي ليست دي؟</item>
     </plurals>
+    <string name="sort_by_average_played">متوسط نسبة التشغيل</string>
 </resources>

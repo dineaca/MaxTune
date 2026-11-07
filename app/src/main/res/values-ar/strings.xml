@@ -1252,4 +1252,5 @@
         <item quantity="many">حذف %d أغنية لا يمكن تشغيلها من قائمة التشغيل هذه؟</item>
         <item quantity="other">حذف %d أغنية لا يمكن تشغيلها من قائمة التشغيل هذه؟</item>
     </plurals>
+    <string name="sort_by_average_played">متوسط نسبة التشغيل</string>
 </resources>

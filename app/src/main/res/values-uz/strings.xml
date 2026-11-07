@@ -211,4 +211,5 @@
         <item quantity="one">Ijro etib bo‘lmaydigan %d ta qo‘shiq bu pleylistdan olib tashlansinmi?</item>
         <item quantity="other">Ijro etib bo‘lmaydigan %d ta qo‘shiq bu pleylistdan olib tashlansinmi?</item>
     </plurals>
+    <string name="sort_by_average_played">O‘rtacha ijro ulushi</string>
 </resources>

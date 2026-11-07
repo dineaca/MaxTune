@@ -249,4 +249,5 @@
         <item quantity="one">इस प्लेलिस्ट से %d न चलने वाला गाना हटाएँ?</item>
         <item quantity="other">इस प्लेलिस्ट से %d न चलने वाले गाने हटाएँ?</item>
     </plurals>
+    <string name="sort_by_average_played">औसत प्ले प्रतिशत</string>
 </resources>

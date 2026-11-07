@@ -60,6 +60,7 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.media3.common.PlaybackException
 import moe.rukamori.archivetune.BuildConfig
 import moe.rukamori.archivetune.R
+import moe.rukamori.archivetune.utils.AppToast
 
 @Composable
 fun PlaybackErrorDialog(
@@ -161,7 +162,7 @@ fun PlaybackErrorDialog(
         remember(clipboard, context, details, copiedText) {
             {
                 clipboard.setText(AnnotatedString(details))
-                Toast.makeText(context, copiedText, Toast.LENGTH_SHORT).show()
+                AppToast.show(context, copiedText, Toast.LENGTH_SHORT)
             }
         }
 

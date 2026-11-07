@@ -438,4 +438,5 @@
         <item quantity="one">Kas eemaldada sellest esitusloendist %d lugu, mida ei saa esitada?</item>
         <item quantity="other">Kas eemaldada sellest esitusloendist %d lugu, mida ei saa esitada?</item>
     </plurals>
+    <string name="sort_by_average_played">Keskmiselt esitatud</string>
 </resources>

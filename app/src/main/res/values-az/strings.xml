@@ -197,4 +197,5 @@
         <item quantity="one">Səsləndirilə bilməyən %d mahnı bu pleylistdən silinsin?</item>
         <item quantity="other">Səsləndirilə bilməyən %d mahnı bu pleylistdən silinsin?</item>
     </plurals>
+    <string name="sort_by_average_played">Orta dinlənmə faizi</string>
 </resources>

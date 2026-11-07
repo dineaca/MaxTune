@@ -57,6 +57,7 @@ import moe.rukamori.archivetune.db.entities.SongAlbumMap
 import moe.rukamori.archivetune.db.entities.SongArtistMap
 import moe.rukamori.archivetune.db.entities.SongEntity
 import moe.rukamori.archivetune.db.entities.SongPlayCount
+import moe.rukamori.archivetune.db.entities.SongPlayedShare
 import moe.rukamori.archivetune.db.entities.SongWithStats
 import moe.rukamori.archivetune.db.entities.TagEntity
 import moe.rukamori.archivetune.extensions.reversed
@@ -1538,6 +1539,23 @@ interface DatabaseDao {
 
     @Query("SELECT song AS songId, SUM(count) AS playCount FROM playCount GROUP BY song")
     fun songPlayCounts(): Flow<List<SongPlayCount>>
+
+    /**
+     * Per song with a known length: its listen-history plays and the summed share of the song
+     * each one played, capped at the whole song (a play can run longer when the song repeats).
+     */
+    @Query(
+        """
+        SELECT event.songId AS songId,
+            COUNT(*) AS plays,
+            SUM(MIN(event.playTime / (song.duration * 1000.0), 1.0)) AS playedFractionSum
+        FROM event
+        JOIN song ON song.id = event.songId
+        WHERE song.duration > 0
+        GROUP BY event.songId
+        """,
+    )
+    fun songPlayedShares(): Flow<List<SongPlayedShare>>
 
     @Transaction
     @Query(

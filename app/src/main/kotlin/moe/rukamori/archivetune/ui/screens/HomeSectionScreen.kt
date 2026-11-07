@@ -67,6 +67,7 @@ import moe.rukamori.archivetune.constants.visibleLibraryShortcuts
 import moe.rukamori.archivetune.home.isFromYourLibraryShelf
 import moe.rukamori.archivetune.ui.screens.library.libraryShortcutIconRes
 import moe.rukamori.archivetune.ui.screens.library.libraryShortcutTitleRes
+import moe.rukamori.archivetune.utils.AppToast
 import moe.rukamori.archivetune.utils.rememberPreference
 import moe.rukamori.archivetune.db.entities.PlaylistEntity
 import moe.rukamori.archivetune.db.entities.PlaylistSongMap
@@ -270,7 +271,7 @@ fun HomeSectionScreen(
         scope.launch {
             val needsLoading = hasSubContainers || libraryShortcuts.isNotEmpty()
             if (needsLoading) {
-                Toast.makeText(context, loadingQueueMessage, Toast.LENGTH_SHORT).show()
+                AppToast.show(context, loadingQueueMessage, Toast.LENGTH_SHORT)
             }
             val seen = HashSet<String>()
             var started = false
@@ -297,7 +298,7 @@ fun HomeSectionScreen(
                 collectYtSongsInBatches(otherItems, shuffle) { batch, _ -> emit(batch) }
             }
             if (!started) {
-                Toast.makeText(context, noResultsMessage, Toast.LENGTH_SHORT).show()
+                AppToast.show(context, noResultsMessage, Toast.LENGTH_SHORT)
             }
         }
     }
@@ -314,11 +315,11 @@ fun HomeSectionScreen(
                     database.query { delete(saved) }
                 } else {
                     scope.launch {
-                        Toast.makeText(context, loadingQueueMessage, Toast.LENGTH_SHORT).show()
+                        AppToast.show(context, loadingQueueMessage, Toast.LENGTH_SHORT)
                         val songs = withContext(Dispatchers.IO) { collectYtSongsRecursively(ytItems) }
                         val songMetadata = songs.mapNotNull { it.metadata }
                         if (songMetadata.isEmpty()) {
-                            Toast.makeText(context, noResultsMessage, Toast.LENGTH_SHORT).show()
+                            AppToast.show(context, noResultsMessage, Toast.LENGTH_SHORT)
                             return@launch
                         }
                         val playlist = PlaylistEntity(name = title, bookmarkedAt = LocalDateTime.now())

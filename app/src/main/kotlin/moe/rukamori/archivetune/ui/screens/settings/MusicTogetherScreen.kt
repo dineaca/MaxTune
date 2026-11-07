@@ -99,6 +99,7 @@ import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.ui.component.TextFieldDialog
 import moe.rukamori.archivetune.ui.utils.appBarScrollBehavior
 import moe.rukamori.archivetune.ui.utils.backToMain
+import moe.rukamori.archivetune.utils.AppToast
 import moe.rukamori.archivetune.viewmodels.MusicTogetherActivityLogItemUiModel
 import moe.rukamori.archivetune.viewmodels.MusicTogetherActivityLogUiModels
 import moe.rukamori.archivetune.viewmodels.MusicTogetherDialogUiState
@@ -152,7 +153,7 @@ fun MusicTogetherScreen(
                 }
 
                 is MusicTogetherEffect.ToastMessage -> {
-                    Toast.makeText(context, effect.messageResId, Toast.LENGTH_SHORT).show()
+                    AppToast.show(context, effect.messageResId, Toast.LENGTH_SHORT)
                 }
             }
         }

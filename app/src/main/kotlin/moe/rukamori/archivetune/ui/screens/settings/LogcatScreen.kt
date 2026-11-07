@@ -52,8 +52,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MediumFlexibleTopAppBar
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.SegmentedListItem
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -90,6 +90,7 @@ import moe.rukamori.archivetune.viewmodels.LogcatUiEntry
 import moe.rukamori.archivetune.viewmodels.LogcatUiModel
 import moe.rukamori.archivetune.viewmodels.LogcatViewModel
 import moe.rukamori.archivetune.ui.component.IconButton as ArchiveTuneIconButton
+import moe.rukamori.archivetune.ui.component.PlayerAwareSnackbarHost
 
 @Composable
 fun LogcatScreen(
@@ -274,7 +275,17 @@ private fun LogcatScreenContent(
             }
         },
         snackbarHost = {
-            SnackbarHost(hostState = snackbarHostState)
+            // The Scaffold already lifts snackbars above a visible FAB, which clears the mini-player.
+            val isJumpToLatestVisible = model?.isAutoScrollPaused == true && model.entries.isNotEmpty()
+            PlayerAwareSnackbarHost(
+                hostState = snackbarHostState,
+                alreadyAppliedInsets =
+                    if (isJumpToLatestVisible) {
+                        LocalPlayerAwareWindowInsets.current
+                    } else {
+                        ScaffoldDefaults.contentWindowInsets
+                    },
+            )
         },
     ) { innerPadding ->
         Box(

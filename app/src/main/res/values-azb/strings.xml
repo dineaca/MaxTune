@@ -167,4 +167,5 @@
         <item quantity="one">پخش اولونا بیلمه‌ین %d ماهنی بو پلی‌لیستدن سیلینسین؟</item>
         <item quantity="other">پخش اولونا بیلمه‌ین %d ماهنی بو پلی‌لیستدن سیلینسین؟</item>
     </plurals>
+    <string name="sort_by_average_played">اورتا چالما فایضی</string>
 </resources>

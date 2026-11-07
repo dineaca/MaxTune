@@ -1188,4 +1188,5 @@
         <item quantity="one">اس پلے لسٹ سے %d نہ چلنے والا گانا ہٹائیں؟</item>
         <item quantity="other">اس پلے لسٹ سے %d نہ چلنے والے گانے ہٹائیں؟</item>
     </plurals>
+    <string name="sort_by_average_played">اوسط سننے کی شرح</string>
 </resources>

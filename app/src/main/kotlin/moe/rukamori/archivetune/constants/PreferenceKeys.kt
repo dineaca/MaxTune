@@ -516,9 +516,6 @@ val MixSortDescendingKey = booleanPreferencesKey("albumSortDescending")
 /** Chained sort levels for downloaded songs, e.g. `NAME:asc,BITRATE:desc`. */
 val DownloadedSongSortChainKey = stringPreferencesKey("downloadedSongSortChain")
 
-/** Chained sort levels for cached songs, e.g. `NAME:asc,BITRATE:desc`. */
-val CachedSongSortChainKey = stringPreferencesKey("cachedSongSortChain")
-
 val SongFilterKey = stringPreferencesKey("songFilter")
 val ArtistFilterKey = stringPreferencesKey("artistFilter")
 val AlbumFilterKey = stringPreferencesKey("albumFilter")
@@ -592,6 +589,9 @@ enum class StoredSongSortType {
     ARTIST,
     PLAY_COUNT,
     PLAY_TIME,
+
+    /** Average share of the song played per recorded play. */
+    AVERAGE_PLAYED,
     SIZE,
     DURATION,
     BITRATE,

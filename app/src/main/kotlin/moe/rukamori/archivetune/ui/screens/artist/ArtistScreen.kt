@@ -150,6 +150,7 @@ import moe.rukamori.archivetune.ui.utils.YtimgResizePolicy
 import moe.rukamori.archivetune.ui.utils.backToMain
 import moe.rukamori.archivetune.ui.utils.formatCompactCount
 import moe.rukamori.archivetune.ui.utils.resize
+import moe.rukamori.archivetune.utils.AppToast
 import moe.rukamori.archivetune.utils.rememberPreference
 import moe.rukamori.archivetune.viewmodels.ArtistAction
 import moe.rukamori.archivetune.viewmodels.ArtistBlockState
@@ -217,7 +218,7 @@ fun ArtistScreen(
                 is ArtistEvent.CopyLink -> {
                     val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                     clipboard.setPrimaryClip(ClipData.newPlainText(context.getString(R.string.copy_link), event.link))
-                    Toast.makeText(context, R.string.link_copied, Toast.LENGTH_SHORT).show()
+                    AppToast.show(context, R.string.link_copied, Toast.LENGTH_SHORT)
                 }
 
                 is ArtistEvent.ShowMessage -> {

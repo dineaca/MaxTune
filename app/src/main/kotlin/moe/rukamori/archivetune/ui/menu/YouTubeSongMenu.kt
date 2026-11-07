@@ -95,6 +95,7 @@ import moe.rukamori.archivetune.ui.component.MenuSurfaceSection
 import moe.rukamori.archivetune.ui.component.NewAction
 import moe.rukamori.archivetune.ui.component.NewActionGrid
 import moe.rukamori.archivetune.ui.utils.ShowMediaInfo
+import moe.rukamori.archivetune.utils.AppToast
 import moe.rukamori.archivetune.utils.ExternalDownloaderLaunchResult
 import moe.rukamori.archivetune.utils.SpeedDialPin
 import moe.rukamori.archivetune.utils.SpeedDialPinType
@@ -191,7 +192,7 @@ fun YouTubeSongMenu(
                     playlistNames.size == 1 -> context.getString(R.string.added_to_playlist, playlistNames.first())
                     else -> context.getString(R.string.added_to_n_playlists, playlistNames.size)
                 }
-            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+            AppToast.show(context, message, Toast.LENGTH_SHORT)
         },
     )
 
@@ -298,7 +299,7 @@ fun YouTubeSongMenu(
                                 syncUtils.likeSong(requestedSong).onFailure { error ->
                                     Timber.w(error, "Failed to update liked song ${song.id}")
                                     withContext(Dispatchers.Main) {
-                                        Toast.makeText(context, R.string.error_unknown, Toast.LENGTH_SHORT).show()
+                                        AppToast.show(context, R.string.error_unknown, Toast.LENGTH_SHORT)
                                     }
                                 }
                             } catch (error: CancellationException) {
@@ -306,7 +307,7 @@ fun YouTubeSongMenu(
                             } catch (error: Exception) {
                                 Timber.e(error, "Failed to prepare liked song ${song.id}")
                                 withContext(Dispatchers.Main) {
-                                    Toast.makeText(context, R.string.error_unknown, Toast.LENGTH_SHORT).show()
+                                    AppToast.show(context, R.string.error_unknown, Toast.LENGTH_SHORT)
                                 }
                             }
                         }
@@ -516,7 +517,7 @@ fun YouTubeSongMenu(
                                     syncUtils.likeSong(requestedSong).onFailure { error ->
                                         Timber.w(error, "Failed to update song library state ${song.id}")
                                         withContext(Dispatchers.Main) {
-                                            Toast.makeText(context, R.string.error_unknown, Toast.LENGTH_SHORT).show()
+                                            AppToast.show(context, R.string.error_unknown, Toast.LENGTH_SHORT)
                                         }
                                     }
                                 } catch (error: CancellationException) {
@@ -524,7 +525,7 @@ fun YouTubeSongMenu(
                                 } catch (error: Exception) {
                                     Timber.e(error, "Failed to prepare song library state ${song.id}")
                                     withContext(Dispatchers.Main) {
-                                        Toast.makeText(context, R.string.error_unknown, Toast.LENGTH_SHORT).show()
+                                        AppToast.show(context, R.string.error_unknown, Toast.LENGTH_SHORT)
                                     }
                                 }
                             }

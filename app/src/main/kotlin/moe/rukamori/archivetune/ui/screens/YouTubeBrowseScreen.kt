@@ -81,6 +81,7 @@ import moe.rukamori.archivetune.ui.menu.YouTubePlaylistMenu
 import moe.rukamori.archivetune.ui.menu.YouTubeSongMenu
 import moe.rukamori.archivetune.ui.utils.backToMain
 import moe.rukamori.archivetune.ui.utils.HeaderDownloadItem
+import moe.rukamori.archivetune.utils.AppToast
 import moe.rukamori.archivetune.utils.collectYtSongsInBatches
 import moe.rukamori.archivetune.utils.collectYtSongsRecursively
 import moe.rukamori.archivetune.utils.rememberPreference
@@ -136,7 +137,7 @@ fun YouTubeBrowseScreen(
             // silent for a long time (or for good when the page was left first), so the queue is
             // started with the first container that resolves and the rest is appended as it loads.
             coroutineScope.launch {
-                Toast.makeText(context, loadingQueueMessage, Toast.LENGTH_SHORT).show()
+                AppToast.show(context, loadingQueueMessage, Toast.LENGTH_SHORT)
                 var started = false
                 collectYtSongsInBatches(allItems, shuffle) { batch, isFirst ->
                     if (isFirst) {
@@ -147,7 +148,7 @@ fun YouTubeBrowseScreen(
                     started = true
                 }
                 if (!started) {
-                    Toast.makeText(context, noResultsMessage, Toast.LENGTH_SHORT).show()
+                    AppToast.show(context, noResultsMessage, Toast.LENGTH_SHORT)
                 }
             }
         }

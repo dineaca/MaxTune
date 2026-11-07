@@ -1073,4 +1073,5 @@
         <item quantity="two">להסיר מהפלייליסט %d שירים שלא ניתן להשמיע?</item>
         <item quantity="other">להסיר מהפלייליסט %d שירים שלא ניתן להשמיע?</item>
     </plurals>
+    <string name="sort_by_average_played">אחוז השמעה ממוצע</string>
 </resources>

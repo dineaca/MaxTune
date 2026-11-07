@@ -89,6 +89,7 @@ import moe.rukamori.archivetune.mediainfo.MediaInfoState
 import moe.rukamori.archivetune.mediainfo.MediaInfoTab
 import moe.rukamori.archivetune.mediainfo.MediaInfoUiModel
 import moe.rukamori.archivetune.ui.component.LocalBottomSheetPageState
+import moe.rukamori.archivetune.utils.AppToast
 import moe.rukamori.archivetune.viewmodels.MediaInfoViewModel
 
 @Composable
@@ -659,7 +660,7 @@ private fun copyToClipboard(
 ) {
     val clipboardManager = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
     clipboardManager.setPrimaryClip(ClipData.newPlainText("text", value))
-    Toast.makeText(context, R.string.copied, Toast.LENGTH_SHORT).show()
+    AppToast.show(context, R.string.copied, Toast.LENGTH_SHORT)
 }
 
 private fun shareMediaLink(

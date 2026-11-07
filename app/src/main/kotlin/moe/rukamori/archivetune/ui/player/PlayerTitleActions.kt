@@ -18,6 +18,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavController
 import moe.rukamori.archivetune.models.MediaMetadata
 import moe.rukamori.archivetune.ui.component.BottomSheetState
+import moe.rukamori.archivetune.utils.AppToast
 
 /**
  * Centralized *behavior* for the title/artist block shared by every player design style.
@@ -78,13 +79,13 @@ fun rememberPlayerTitleActions(
                 clipboardManager.setPrimaryClip(
                     ClipData.newPlainText("Copied Title", mediaMetadata.title)
                 )
-                Toast.makeText(context, "Copied Title", Toast.LENGTH_SHORT).show()
+                AppToast.show(context, "Copied Title", Toast.LENGTH_SHORT)
             },
             onCopyArtists = {
                 clipboardManager.setPrimaryClip(
                     ClipData.newPlainText("Copied Artist", artistLine)
                 )
-                Toast.makeText(context, "Copied Artist", Toast.LENGTH_SHORT).show()
+                AppToast.show(context, "Copied Artist", Toast.LENGTH_SHORT)
             },
         )
     }

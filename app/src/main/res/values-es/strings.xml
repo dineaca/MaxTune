@@ -1204,4 +1204,5 @@
         <item quantity="many">¿Quitar de esta lista de reproducción %d canciones que no se pueden reproducir?</item>
         <item quantity="other">¿Quitar de esta lista de reproducción %d canciones que no se pueden reproducir?</item>
     </plurals>
+    <string name="sort_by_average_played">Media reproducida</string>
 </resources>

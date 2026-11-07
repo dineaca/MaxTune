@@ -1173,4 +1173,5 @@
     <plurals name="remove_unplayable_songs_confirm">
         <item quantity="other">要從此播放清單中移除 %d 首無法播放的歌曲嗎？</item>
     </plurals>
+    <string name="sort_by_average_played">平均播放比例</string>
 </resources>

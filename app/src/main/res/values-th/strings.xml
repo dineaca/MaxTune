@@ -508,4 +508,5 @@
     <plurals name="remove_unplayable_songs_confirm">
         <item quantity="other">นำ %d เพลงที่เล่นไม่ได้ออกจากเพลย์ลิสต์นี้ไหม</item>
     </plurals>
+    <string name="sort_by_average_played">เปอร์เซ็นต์การเล่นเฉลี่ย</string>
 </resources>

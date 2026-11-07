@@ -167,4 +167,5 @@
         <item quantity="one">एहि प्लेलिस्टसँ %d नहि बजय बला गीत हटाबी?</item>
         <item quantity="other">एहि प्लेलिस्टसँ %d नहि बजय बला गीत हटाबी?</item>
     </plurals>
+    <string name="sort_by_average_played">औसत बजाओल प्रतिशत</string>
 </resources>

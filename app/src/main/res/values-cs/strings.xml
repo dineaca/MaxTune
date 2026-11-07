@@ -261,4 +261,5 @@
         <item quantity="many">Odebrat z tohoto playlistu %d skladby, které nelze přehrát?</item>
         <item quantity="other">Odebrat z tohoto playlistu %d skladeb, které nelze přehrát?</item>
     </plurals>
+    <string name="sort_by_average_played">Průměrně přehráno</string>
 </resources>

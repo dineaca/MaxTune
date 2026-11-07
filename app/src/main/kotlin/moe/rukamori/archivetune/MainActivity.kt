@@ -108,6 +108,7 @@ import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
@@ -157,6 +158,8 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.datastore.preferences.core.edit
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.media3.common.MediaItem
@@ -297,6 +300,7 @@ import moe.rukamori.archivetune.ui.theme.extractWallpaperThemeColor
 import moe.rukamori.archivetune.ui.utils.appBarScrollBehavior
 import moe.rukamori.archivetune.ui.utils.backToMain
 import moe.rukamori.archivetune.ui.utils.resetHeightOffset
+import moe.rukamori.archivetune.utils.AppToast
 import moe.rukamori.archivetune.utils.AppUpdateRestart
 import moe.rukamori.archivetune.utils.PreferenceStore
 import moe.rukamori.archivetune.utils.SyncUtils
@@ -600,7 +604,7 @@ class MainActivity : ComponentActivity() {
             val gatekeeperViewModel: GatekeeperViewModel = hiltViewModel()
             LaunchedEffect(Unit) {
                 gatekeeperViewModel.blockedMessages.collect { message ->
-                    Toast.makeText(this@MainActivity, message, Toast.LENGTH_LONG).show()
+                    AppToast.show(this@MainActivity, message, Toast.LENGTH_LONG)
                 }
             }
 
@@ -1154,20 +1158,24 @@ class MainActivity : ComponentActivity() {
                         }
                     }
 
+                    // Height of the app chrome drawn over the bottom of every screen (floating
+                    // navigation bar and mini-player), above the system navigation bar. Shared by
+                    // the player-aware insets and the toast offset so the two cannot drift apart.
+                    var bottomChromeHeight = 0.dp
+                    if (shouldShowNavigationBar && !useRail) {
+                        bottomChromeHeight += getBottomNavPadding() + floatingBarsBottomPadding
+                    }
+                    if (!playerBottomSheetState.isDismissed) {
+                        bottomChromeHeight += MiniPlayerHeight + MiniPlayerBottomSpacing
+                    }
+
                     val playerAwareWindowInsets =
                         remember(
                             useRail,
                             bottomInset,
-                            shouldShowNavigationBar,
-                            playerBottomSheetState.isDismissed,
+                            bottomChromeHeight,
                         ) {
-                            var bottom = bottomInset
-                            if (shouldShowNavigationBar && !useRail) {
-                                bottom += getBottomNavPadding() + floatingBarsBottomPadding
-                            }
-                            if (!playerBottomSheetState.isDismissed) {
-                                bottom += MiniPlayerHeight + MiniPlayerBottomSpacing
-                            }
+                            val bottom = bottomInset + bottomChromeHeight
                             windowsInsets
                                 .only(
                                     (
@@ -1179,6 +1187,47 @@ class MainActivity : ComponentActivity() {
                                     ) + WindowInsetsSides.Top,
                                 ).add(WindowInsets(top = AppBarHeight, bottom = bottom))
                         }
+
+                    // Toasts are drawn where the mini-player and floating navigation bar sit, so
+                    // AppToast lifts them above that chrome while this activity is visible.
+                    val toastBottomObstruction =
+                        if (playerBottomSheetState.isExpanded) 0.dp else bottomChromeHeight
+                    val toastBottomObstructionPx = with(density) { toastBottomObstruction.roundToPx() }
+                    // The color scheme animates frame by frame on theme changes, so the colors are
+                    // published separately and do not restart the lifecycle effect below.
+                    val toastContainerColor = MaterialTheme.colorScheme.inverseSurface.toArgb()
+                    val toastContentColor = MaterialTheme.colorScheme.inverseOnSurface.toArgb()
+                    SideEffect {
+                        AppToast.setColors(
+                            containerColor = toastContainerColor,
+                            contentColor = toastContentColor,
+                        )
+                    }
+                    DisposableEffect(toastBottomObstructionPx) {
+                        val activityLifecycle = this@MainActivity.lifecycle
+                        val observer =
+                            LifecycleEventObserver { _, event ->
+                                when (event) {
+                                    Lifecycle.Event.ON_START -> {
+                                        AppToast.setBottomObstruction(toastBottomObstructionPx)
+                                    }
+
+                                    Lifecycle.Event.ON_STOP -> {
+                                        AppToast.clearBottomObstruction()
+                                    }
+
+                                    else -> {
+                                        Unit
+                                    }
+                                }
+                            }
+                        // addObserver replays ON_START when the activity is already started.
+                        activityLifecycle.addObserver(observer)
+                        onDispose {
+                            activityLifecycle.removeObserver(observer)
+                            AppToast.clearBottomObstruction()
+                        }
+                    }
 
                     val homeScrollBehavior =
                         appBarScrollBehavior(

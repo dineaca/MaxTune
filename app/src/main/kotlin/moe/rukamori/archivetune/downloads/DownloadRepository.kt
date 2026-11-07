@@ -20,6 +20,7 @@ import moe.rukamori.archivetune.db.entities.Album
 import moe.rukamori.archivetune.db.entities.Playlist
 import moe.rukamori.archivetune.db.entities.PlaylistSongMap
 import moe.rukamori.archivetune.db.entities.Song
+import moe.rukamori.archivetune.db.entities.SongPlayedShare
 import moe.rukamori.archivetune.playback.DownloadUtil
 import moe.rukamori.archivetune.playback.ExoDownloadService
 import javax.inject.Inject
@@ -33,6 +34,8 @@ data class DownloadRepositorySnapshot(
     val downloads: Map<String, Download>,
     /** Lifetime play count per song id; songs never played are absent. */
     val playCounts: Map<String, Long> = emptyMap(),
+    /** Recorded plays and played share per song id; songs without a recorded play are absent. */
+    val playedShares: Map<String, SongPlayedShare> = emptyMap(),
 )
 
 interface DownloadRepository {
@@ -69,6 +72,8 @@ class Media3DownloadRepository
                     downloads = emptyMap(),
                     playCounts = playCounts.associate { it.songId to it.playCount },
                 )
+            }.combine(database.songPlayedShares()) { snapshot, playedShares ->
+                snapshot.copy(playedShares = playedShares.associateBy { it.songId })
             }.combine(downloadUtil.downloads) { snapshot, downloads ->
                 snapshot.copy(downloads = downloads)
             }.flowOn(Dispatchers.IO)

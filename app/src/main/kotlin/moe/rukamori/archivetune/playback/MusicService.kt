@@ -283,6 +283,7 @@ import moe.rukamori.archivetune.storage.StorageLocationRepository
 import moe.rukamori.archivetune.together.TogetherPlaybackSync
 import moe.rukamori.archivetune.ui.screens.settings.DiscordPresenceManager
 import moe.rukamori.archivetune.ui.screens.settings.ListenBrainzManager
+import moe.rukamori.archivetune.utils.AppToast
 import moe.rukamori.archivetune.utils.CoilBitmapLoader
 import moe.rukamori.archivetune.utils.NetworkConnectivityObserver
 import moe.rukamori.archivetune.utils.PendingYouTubeSyncStore
@@ -1040,7 +1041,7 @@ class MusicService :
         lastTogetherNoticeKey = normalizedKey
         lastTogetherNoticeAtElapsedMs = now
         scope.launch(SilentHandler) {
-            Toast.makeText(this@MusicService, message, Toast.LENGTH_SHORT).show()
+            AppToast.show(this@MusicService, message, Toast.LENGTH_SHORT)
         }
     }
 
@@ -7013,7 +7014,7 @@ class MusicService :
                     result.getOrElse { error ->
                         reportException(error)
                         withContext(Dispatchers.Main) {
-                            Toast.makeText(this@MusicService, R.string.error_unknown, Toast.LENGTH_SHORT).show()
+                            AppToast.show(this@MusicService, R.string.error_unknown, Toast.LENGTH_SHORT)
                         }
                         return@launch
                     }

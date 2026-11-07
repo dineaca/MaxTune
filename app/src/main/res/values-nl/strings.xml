@@ -411,4 +411,5 @@
         <item quantity="one">%d onafspeelbaar nummer uit deze afspeellijst verwijderen?</item>
         <item quantity="other">%d onafspeelbare nummers uit deze afspeellijst verwijderen?</item>
     </plurals>
+    <string name="sort_by_average_played">Gemiddeld beluisterd</string>
 </resources>

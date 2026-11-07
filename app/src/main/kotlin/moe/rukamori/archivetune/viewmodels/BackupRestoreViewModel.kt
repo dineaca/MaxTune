@@ -69,6 +69,7 @@ import moe.rukamori.archivetune.playback.MusicService.Companion.PERSISTENT_QUEUE
 import moe.rukamori.archivetune.playlistexport.ExportPlaylistAsCsvUseCase
 import moe.rukamori.archivetune.playlistexport.ExportablePlaylist
 import moe.rukamori.archivetune.playlistexport.ObserveExportablePlaylistsUseCase
+import moe.rukamori.archivetune.utils.AppToast
 import moe.rukamori.archivetune.utils.dataStore
 import moe.rukamori.archivetune.utils.readableTreePath
 import moe.rukamori.archivetune.utils.reportException
@@ -796,7 +797,7 @@ class BackupRestoreViewModel
                             )
 
                             withContext(Dispatchers.Main) {
-                                Toast.makeText(context, R.string.restore_success, Toast.LENGTH_SHORT).show()
+                                AppToast.show(context, R.string.restore_success, Toast.LENGTH_SHORT)
                             }
 
                             try {
@@ -820,7 +821,7 @@ class BackupRestoreViewModel
                     } catch (e: Exception) {
                         reportException(e)
                         withContext(Dispatchers.Main) {
-                            Toast.makeText(context, e.message ?: context.getString(R.string.restore_failed), Toast.LENGTH_LONG).show()
+                            AppToast.show(context, e.message ?: context.getString(R.string.restore_failed), Toast.LENGTH_LONG)
                         }
                     } finally {
                         _backupRestoreProgress.value = null

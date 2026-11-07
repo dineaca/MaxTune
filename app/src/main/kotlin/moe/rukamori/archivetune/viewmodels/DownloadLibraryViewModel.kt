@@ -40,6 +40,7 @@ import moe.rukamori.archivetune.downloads.DownloadMediaType
 import moe.rukamori.archivetune.downloads.DownloadSectionUiModel
 import moe.rukamori.archivetune.downloads.ManageDownloadsUseCase
 import moe.rukamori.archivetune.models.MediaMetadata
+import moe.rukamori.archivetune.utils.NotPlayedSortValue
 import moe.rukamori.archivetune.utils.StoredSongSortKey
 import moe.rukamori.archivetune.utils.dataStore
 import moe.rukamori.archivetune.utils.reportException
@@ -497,6 +498,8 @@ class DownloadLibraryViewModel
                     compareBy<DownloadEntryUiModel, String>(String.CASE_INSENSITIVE_ORDER) { it.supportingText.orEmpty() }
                 StoredSongSortType.PLAY_COUNT -> compareBy<DownloadEntryUiModel> { it.playCount }
                 StoredSongSortType.PLAY_TIME -> compareBy<DownloadEntryUiModel> { it.playTimeMs }
+                StoredSongSortType.AVERAGE_PLAYED ->
+                    compareBy<DownloadEntryUiModel> { it.averagePlayedFraction ?: NotPlayedSortValue }
                 StoredSongSortType.SIZE -> compareBy<DownloadEntryUiModel> { it.sizeBytes }
                 StoredSongSortType.DURATION -> compareBy<DownloadEntryUiModel> { it.totalDurationSeconds }
                 StoredSongSortType.BITRATE -> compareBy<DownloadEntryUiModel> { it.bitrate }

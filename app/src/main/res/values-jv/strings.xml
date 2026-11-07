@@ -834,4 +834,5 @@
     <plurals name="remove_unplayable_songs_confirm">
         <item quantity="other">Busak %d lagu sing ora bisa diputer saka playlist iki?</item>
     </plurals>
+    <string name="sort_by_average_played">Rata-rata diputer</string>
 </resources>

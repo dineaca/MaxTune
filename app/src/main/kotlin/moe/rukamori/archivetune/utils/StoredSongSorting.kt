@@ -15,6 +15,8 @@ import androidx.datastore.preferences.core.Preferences
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.constants.StoredSongSortType
 import moe.rukamori.archivetune.db.entities.Song
+import moe.rukamori.archivetune.db.entities.SongPlayedShare
+import moe.rukamori.archivetune.db.entities.averagePlayedFraction
 import java.time.LocalDateTime
 
 /** One level of a chained sort: the criterion and its direction. */
@@ -36,6 +38,7 @@ fun StoredSongSortType.labelRes(): Int =
         StoredSongSortType.ARTIST -> R.string.sort_by_artist
         StoredSongSortType.PLAY_COUNT -> R.string.sort_by_play_count
         StoredSongSortType.PLAY_TIME -> R.string.sort_by_play_time
+        StoredSongSortType.AVERAGE_PLAYED -> R.string.sort_by_average_played
         StoredSongSortType.SIZE -> R.string.sort_by_size
         StoredSongSortType.DURATION -> R.string.sort_by_duration
         StoredSongSortType.BITRATE -> R.string.sort_by_bitrate
@@ -97,14 +100,24 @@ fun rememberStoredSongSortChain(
     return chain to { newChain -> onSerializedChange(newChain.serializeSortChain()) }
 }
 
-/** Sorts songs held on the device by the given chain of criteria. */
+/**
+ * Value [StoredSongSortType.AVERAGE_PLAYED] compares when an item has no recorded play: below
+ * every real share (0 to 1), so unplayed items sit after played ones in descending order.
+ */
+const val NotPlayedSortValue: Double = -1.0
+
+/**
+ * Sorts songs held on the device by the given chain of criteria. [playCounts] and
+ * [playedShares] are keyed by song id; songs missing from them count as never played.
+ */
 fun List<Song>.sortedForStorage(
     chain: List<StoredSongSortKey>,
     playCounts: Map<String, Long>,
+    playedShares: Map<String, SongPlayedShare>,
 ): List<Song> {
     val comparator =
         chain.toComparator(
-            criterion = { type -> songComparator(type, playCounts) },
+            criterion = { type -> songComparator(type, playCounts, playedShares) },
             tieBreak = compareBy<Song, String>(String.CASE_INSENSITIVE_ORDER) { it.song.title },
         )
     return sortedWith(comparator)
@@ -113,6 +126,7 @@ fun List<Song>.sortedForStorage(
 private fun songComparator(
     type: StoredSongSortType,
     playCounts: Map<String, Long>,
+    playedShares: Map<String, SongPlayedShare>,
 ): Comparator<Song> =
     when (type) {
         StoredSongSortType.DATE_ADDED -> compareBy<Song> { it.song.dateDownload ?: LocalDateTime.MIN }
@@ -123,6 +137,8 @@ private fun songComparator(
             }
         StoredSongSortType.PLAY_COUNT -> compareBy<Song> { playCounts[it.id] ?: 0L }
         StoredSongSortType.PLAY_TIME -> compareBy<Song> { it.song.totalPlayTime }
+        StoredSongSortType.AVERAGE_PLAYED ->
+            compareBy<Song> { playedShares[it.id].averagePlayedFraction() ?: NotPlayedSortValue }
         StoredSongSortType.SIZE -> compareBy<Song> { it.format?.contentLength ?: 0L }
         StoredSongSortType.DURATION -> compareBy<Song> { it.song.duration }
         StoredSongSortType.BITRATE -> compareBy<Song> { it.format?.bitrate ?: 0 }

@@ -701,4 +701,5 @@
         <item quantity="many">Rimuovere da questa playlist %d brani non riproducibili?</item>
         <item quantity="other">Rimuovere da questa playlist %d brani non riproducibili?</item>
     </plurals>
+    <string name="sort_by_average_played">Media ascoltata</string>
 </resources>

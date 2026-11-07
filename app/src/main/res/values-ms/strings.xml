@@ -166,4 +166,5 @@
     <plurals name="remove_unplayable_songs_confirm">
         <item quantity="other">Alih keluar %d lagu yang tidak dapat dimainkan daripada senarai main ini?</item>
     </plurals>
+    <string name="sort_by_average_played">Purata dimainkan</string>
 </resources>

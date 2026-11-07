@@ -173,4 +173,5 @@
         <item quantity="two">अस्याः गीतसूच्याः %d अवादनीये गीते निष्कासयतु किम्?</item>
         <item quantity="other">अस्याः गीतसूच्याः %d अवादनीयानि गीतानि निष्कासयतु किम्?</item>
     </plurals>
+    <string name="sort_by_average_played">मध्यमवादनप्रतिशतम्</string>
 </resources>

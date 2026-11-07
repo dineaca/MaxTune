@@ -21,8 +21,6 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -63,7 +61,6 @@ import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SearchBar
 import androidx.compose.material3.SearchBarDefaults
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
@@ -82,7 +79,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -113,11 +109,13 @@ import moe.rukamori.archivetune.downloads.RestoredQueueMode
 import moe.rukamori.archivetune.extensions.toMediaItem
 import moe.rukamori.archivetune.playback.queues.ListQueue
 import moe.rukamori.archivetune.ui.component.EmptyPlaceholder
+import moe.rukamori.archivetune.ui.component.PlayerAwareSnackbarHost
 import moe.rukamori.archivetune.ui.component.SortChainHeader
+import moe.rukamori.archivetune.ui.component.SortValueChips
+import moe.rukamori.archivetune.ui.component.averagePlayedText
 import moe.rukamori.archivetune.ui.utils.backToMain
 import moe.rukamori.archivetune.ui.utils.formatFileSize
 import moe.rukamori.archivetune.utils.StoredSongSortKey
-import moe.rukamori.archivetune.utils.labelRes
 import moe.rukamori.archivetune.utils.makeTimeString
 import moe.rukamori.archivetune.utils.rememberStoredSongSortChain
 import moe.rukamori.archivetune.viewmodels.DownloadLibraryEvent
@@ -402,7 +400,7 @@ private fun DownloadLibraryScreenContent(
                 }
             }
         },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
+        snackbarHost = { PlayerAwareSnackbarHost(snackbarHostState) },
         contentWindowInsets = WindowInsets(0.dp),
     ) { innerPadding ->
         when (state) {
@@ -1141,8 +1139,8 @@ private fun DownloadEntry(
             // Below the list item rather than in its supporting text, so the values reach the card's
             // end instead of stopping at the trailing buttons, and wrap only once that line is full.
             SortValueChips(
-                entry = entry,
                 sortChain = sortChain,
+                valueText = { type -> entry.sortValueText(type) },
                 modifier =
                     Modifier
                         .fillMaxWidth()
@@ -1213,8 +1211,8 @@ private fun DownloadEntry(
                     )
                     // Like the entry's own values: across the full row, up to its end margin.
                     SortValueChips(
-                        entry = child,
                         sortChain = sortChain,
+                        valueText = { type -> child.sortValueText(type) },
                         modifier =
                             Modifier
                                 .fillMaxWidth()
@@ -1249,83 +1247,6 @@ private fun PrimaryFilledIconButton(
     }
 }
 
-/**
- * Shows the value [entry] has for each level of the active sort chain, in chain order, so the
- * position of an item in the Downloaded list can be traced back to the criteria picked in the
- * sort header. The primary level uses the same accent as its header chip, and each chip carries
- * the level's direction arrow. Name and artist are omitted: the title and supporting line
- * already show exactly the text those levels compare.
- */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun SortValueChips(
-    entry: DownloadEntryUiModel,
-    sortChain: List<StoredSongSortKey>,
-    modifier: Modifier = Modifier,
-) {
-    val levels = sortChain.withIndex().filter { (_, key) -> key.type.hasVisibleSortValue() }
-    if (levels.isEmpty()) return
-
-    FlowRow(
-        modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        levels.forEach { (index, key) ->
-            val isPrimary = index == 0
-            Surface(
-                shape = MaterialTheme.shapes.small,
-                color =
-                    if (isPrimary) {
-                        MaterialTheme.colorScheme.secondaryContainer
-                    } else {
-                        MaterialTheme.colorScheme.surfaceContainerHighest
-                    },
-                contentColor =
-                    if (isPrimary) {
-                        MaterialTheme.colorScheme.onSecondaryContainer
-                    } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant
-                    },
-            ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Icon(
-                        painter = painterResource(R.drawable.arrow_downward),
-                        contentDescription =
-                            stringResource(
-                                if (key.descending) R.string.sort_order_descending else R.string.sort_order_ascending,
-                            ),
-                        modifier =
-                            Modifier
-                                .size(12.dp)
-                                .rotate(if (key.descending) 0f else 180f),
-                    )
-                    Spacer(Modifier.size(4.dp))
-                    Text(
-                        text =
-                            stringResource(
-                                R.string.sort_value_format,
-                                stringResource(key.type.labelRes()),
-                                entry.sortValueText(key.type),
-                            ),
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = if (isPrimary) FontWeight.SemiBold else FontWeight.Normal,
-                        // Wraps instead of being cut off, so the whole value stays readable.
-                        softWrap = true,
-                    )
-                }
-            }
-        }
-    }
-}
-
-/** Name and artist are already visible as the entry's title and supporting line. */
-private fun StoredSongSortType.hasVisibleSortValue(): Boolean =
-    this != StoredSongSortType.NAME && this != StoredSongSortType.ARTIST
-
 /** Formats the exact value [DownloadLibraryViewModel] compares for [type]. */
 @Composable
 private fun DownloadEntryUiModel.sortValueText(type: StoredSongSortType): String =
@@ -1349,6 +1270,7 @@ private fun DownloadEntryUiModel.sortValueText(type: StoredSongSortType): String
             )
 
         StoredSongSortType.PLAY_TIME -> makeTimeString(playTimeMs)
+        StoredSongSortType.AVERAGE_PLAYED -> averagePlayedText(averagePlayedFraction)
         StoredSongSortType.SIZE -> formatFileSize(sizeBytes)
         StoredSongSortType.DURATION -> makeTimeString(totalDurationSeconds * 1_000L)
         StoredSongSortType.BITRATE ->

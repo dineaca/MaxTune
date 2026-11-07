@@ -20,7 +20,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -62,6 +62,7 @@ import moe.rukamori.archivetune.ui.component.CrossfadeSliderPreference
 import moe.rukamori.archivetune.ui.component.IconButton
 import moe.rukamori.archivetune.ui.component.ListPreference
 import moe.rukamori.archivetune.ui.component.MultiSelectListPreference
+import moe.rukamori.archivetune.ui.component.PlayerAwareSnackbarHost
 import moe.rukamori.archivetune.ui.component.PreferenceEntry
 import moe.rukamori.archivetune.ui.component.PreferenceGroup
 import moe.rukamori.archivetune.ui.component.PreferenceGroupScope
@@ -226,7 +227,12 @@ fun PlayerSettings(navController: NavController) {
     )
 
     Scaffold(
-        snackbarHost = { SnackbarHost(playerSettingsSnackbarHostState) },
+        snackbarHost = {
+            PlayerAwareSnackbarHost(
+                hostState = playerSettingsSnackbarHostState,
+                alreadyAppliedInsets = ScaffoldDefaults.contentWindowInsets,
+            )
+        },
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.settings_playback_audio_title)) },

@@ -1205,4 +1205,5 @@
         <item quantity="many">Remover desta playlist %d músicas que não podem ser reproduzidas?</item>
         <item quantity="other">Remover desta playlist %d músicas que não podem ser reproduzidas?</item>
     </plurals>
+    <string name="sort_by_average_played">Média reproduzida</string>
 </resources>

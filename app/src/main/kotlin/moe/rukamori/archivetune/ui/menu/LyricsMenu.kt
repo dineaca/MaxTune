@@ -108,6 +108,7 @@ import moe.rukamori.archivetune.ui.component.NewAction
 import moe.rukamori.archivetune.ui.component.NewActionGrid
 import moe.rukamori.archivetune.ui.component.NewMenuItem
 import moe.rukamori.archivetune.ui.component.TextFieldDialog
+import moe.rukamori.archivetune.utils.AppToast
 import moe.rukamori.archivetune.utils.TranslatorLang
 import moe.rukamori.archivetune.utils.TranslatorLanguages
 import moe.rukamori.archivetune.utils.rememberEnumPreference
@@ -222,7 +223,7 @@ fun LyricsMenu(
 
     LaunchedEffect(Unit) {
         viewModel.aiTranslationEvents.collect { message ->
-            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+            AppToast.show(context, message, Toast.LENGTH_SHORT)
         }
     }
 
@@ -240,7 +241,7 @@ fun LyricsMenu(
                         is LyricsTranslationError.UnsupportedLanguage ->
                             context.getString(R.string.unsupported_language, error.languageName)
                     }
-                Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+                AppToast.show(context, message, Toast.LENGTH_SHORT)
                 viewModel.clearLyricsTranslationResult()
             }
 
@@ -294,7 +295,7 @@ fun LyricsMenu(
                 showSearchResultDialog = true
 
                 if (!isNetworkAvailable) {
-                    Toast.makeText(context, context.getString(R.string.error_no_internet), Toast.LENGTH_SHORT).show()
+                    AppToast.show(context, context.getString(R.string.error_no_internet), Toast.LENGTH_SHORT)
                 }
             },
         )

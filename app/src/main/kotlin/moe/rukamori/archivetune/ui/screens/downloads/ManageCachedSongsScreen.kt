@@ -10,6 +10,7 @@ package moe.rukamori.archivetune.ui.screens.downloads
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.asPaddingValues
@@ -45,14 +46,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
 import moe.rukamori.archivetune.R
-import moe.rukamori.archivetune.constants.CachedSongSortChainKey
 import moe.rukamori.archivetune.ui.component.EmptyPlaceholder
 import moe.rukamori.archivetune.ui.component.IconButton
 import moe.rukamori.archivetune.ui.component.SongListItem
+import moe.rukamori.archivetune.ui.component.SongSortValueChips
+import moe.rukamori.archivetune.ui.component.SongSortValueChipsStartPadding
 import moe.rukamori.archivetune.ui.component.SortChainHeader
 import moe.rukamori.archivetune.ui.utils.backToMain
-import moe.rukamori.archivetune.utils.rememberStoredSongSortChain
-import moe.rukamori.archivetune.utils.sortedForStorage
 import moe.rukamori.archivetune.viewmodels.CachePlaylistViewModel
 
 /**
@@ -66,16 +66,12 @@ fun ManageCachedSongsScreen(
     navController: NavController,
     viewModel: CachePlaylistViewModel = hiltViewModel(),
 ) {
-    val cachedSongs by viewModel.cachedSongs.collectAsStateWithLifecycle()
+    // Sorted in the view model, as on the Downloaded tab; the chain lasts while this screen is open.
+    val sortedSongs by viewModel.sortedSongs.collectAsStateWithLifecycle()
+    val sortChain by viewModel.sortChain.collectAsStateWithLifecycle()
     val playCounts by viewModel.playCounts.collectAsStateWithLifecycle()
+    val playedShares by viewModel.playedShares.collectAsStateWithLifecycle()
     val haptic = LocalHapticFeedback.current
-
-    val (sortChain, onSortChainChange) = rememberStoredSongSortChain(CachedSongSortChainKey)
-
-    val sortedSongs =
-        remember(cachedSongs, playCounts, sortChain) {
-            cachedSongs.sortedForStorage(sortChain, playCounts)
-        }
 
     var selectedIds by remember { mutableStateOf(emptySet<String>()) }
     // Songs that left the cache (evicted here or elsewhere) drop out of the selection.
@@ -173,7 +169,7 @@ fun ManageCachedSongsScreen(
                 item(key = "sortHeader") {
                     SortChainHeader(
                         chain = sortChain,
-                        onChainChange = onSortChainChange,
+                        onChainChange = viewModel::setSortChain,
                         modifier = Modifier.padding(horizontal = 16.dp),
                     )
                 }
@@ -186,29 +182,7 @@ fun ManageCachedSongsScreen(
                         selectedIds =
                             if (isSelected) visibleSelectedIds - song.id else visibleSelectedIds + song.id
                     }
-                    SongListItem(
-                        song = song,
-                        showDownloadIcon = false,
-                        isSwipeable = false,
-                        isSelected = isSelected,
-                        trailingContent = {
-                            if (selectionMode) {
-                                Checkbox(
-                                    checked = isSelected,
-                                    onCheckedChange = { toggle() },
-                                )
-                            } else {
-                                androidx.compose.material3.IconButton(
-                                    onClick = { viewModel.removeSongFromCache(song.id) },
-                                ) {
-                                    Icon(
-                                        painter = painterResource(R.drawable.delete),
-                                        contentDescription = stringResource(R.string.remove_from_cache),
-                                        tint = MaterialTheme.colorScheme.error,
-                                    )
-                                }
-                            }
-                        },
+                    Column(
                         modifier =
                             Modifier
                                 .fillMaxWidth()
@@ -221,7 +195,45 @@ fun ManageCachedSongsScreen(
                                         }
                                     },
                                 ).animateItem(),
-                    )
+                    ) {
+                        SongListItem(
+                            song = song,
+                            showDownloadIcon = false,
+                            isSwipeable = false,
+                            isSelected = isSelected,
+                            trailingContent = {
+                                if (selectionMode) {
+                                    Checkbox(
+                                        checked = isSelected,
+                                        onCheckedChange = { toggle() },
+                                    )
+                                } else {
+                                    androidx.compose.material3.IconButton(
+                                        onClick = { viewModel.removeSongFromCache(song.id) },
+                                    ) {
+                                        Icon(
+                                            painter = painterResource(R.drawable.delete),
+                                            contentDescription = stringResource(R.string.remove_from_cache),
+                                            tint = MaterialTheme.colorScheme.error,
+                                        )
+                                    }
+                                }
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                        // Below the row, as on the Downloaded tab, so each song shows the values
+                        // it was ordered by; aligned with the title, across to the row's end.
+                        SongSortValueChips(
+                            song = song,
+                            sortChain = sortChain,
+                            playCounts = playCounts,
+                            playedShares = playedShares,
+                            modifier =
+                                Modifier
+                                    .fillMaxWidth()
+                                    .padding(start = SongSortValueChipsStartPadding, end = 16.dp, bottom = 8.dp),
+                        )
+                    }
                 }
             }
         }

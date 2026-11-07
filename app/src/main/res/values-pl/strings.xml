@@ -282,4 +282,5 @@
         <item quantity="many">Usunąć z tej playlisty %d utworów, których nie można odtworzyć?</item>
         <item quantity="other">Usunąć z tej playlisty %d utworu, których nie można odtworzyć?</item>
     </plurals>
+    <string name="sort_by_average_played">Średnio odtworzono</string>
 </resources>

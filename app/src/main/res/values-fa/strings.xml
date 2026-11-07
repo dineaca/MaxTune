@@ -240,4 +240,5 @@
         <item quantity="one">%d آهنگ غیرقابل پخش از این فهرست پخش حذف شود؟</item>
         <item quantity="other">%d آهنگ غیرقابل پخش از این فهرست پخش حذف شوند؟</item>
     </plurals>
+    <string name="sort_by_average_played">میانگین درصد پخش</string>
 </resources>

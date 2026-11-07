@@ -120,6 +120,7 @@ import moe.rukamori.archivetune.ui.component.TextFieldDialog
 import moe.rukamori.archivetune.ui.menu.AddToPlaylistDialog
 import moe.rukamori.archivetune.ui.menu.PlayerMenu
 import moe.rukamori.archivetune.ui.utils.ShowMediaInfo
+import moe.rukamori.archivetune.utils.AppToast
 import moe.rukamori.archivetune.utils.oem.SystemMediaControlResolver
 import moe.rukamori.archivetune.utils.rememberEnumPreference
 import moe.rukamori.archivetune.utils.rememberPreference
@@ -234,7 +235,7 @@ fun Queue(
                         context.getString(R.string.added_n_songs_to_n_playlists, songCount, playlistNames.size)
                     }
                 }
-            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+            AppToast.show(context, message, Toast.LENGTH_SHORT)
             clearSelection()
         },
     )
@@ -287,7 +288,7 @@ fun Queue(
                             } else {
                                 context.getString(R.string.added_n_songs_to_playlist, songs.size, playlistName)
                             }
-                        Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+                        AppToast.show(context, message, Toast.LENGTH_SHORT)
                         clearSelection()
                     }
                 }
@@ -905,7 +906,7 @@ fun Queue(
                     },
                     onLockClick = {
                         if (togetherForcesLock) {
-                            Toast.makeText(context, R.string.not_allowed, Toast.LENGTH_SHORT).show()
+                            AppToast.show(context, R.string.not_allowed, Toast.LENGTH_SHORT)
                         } else {
                             locked = !locked
                         }

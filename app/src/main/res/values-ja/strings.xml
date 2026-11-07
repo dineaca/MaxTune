@@ -1184,4 +1184,5 @@
     <plurals name="remove_unplayable_songs_confirm">
         <item quantity="other">再生できない %d 曲をこのプレイリストから削除しますか？</item>
     </plurals>
+    <string name="sort_by_average_played">平均再生率</string>
 </resources>

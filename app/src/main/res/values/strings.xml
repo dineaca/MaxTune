@@ -1245,4 +1245,5 @@
         <item quantity="one">Remove %d song that can\'t be played from this playlist?</item>
         <item quantity="other">Remove %d songs that can\'t be played from this playlist?</item>
     </plurals>
+    <string name="sort_by_average_played">Average played</string>
 </resources>

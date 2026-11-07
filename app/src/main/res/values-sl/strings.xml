@@ -239,4 +239,5 @@
         <item quantity="few">Odstranim s tega seznama predvajanja %d skladbe, ki jih ni mogoče predvajati?</item>
         <item quantity="other">Odstranim s tega seznama predvajanja %d skladb, ki jih ni mogoče predvajati?</item>
     </plurals>
+    <string name="sort_by_average_played">Povprečno predvajano</string>
 </resources>
