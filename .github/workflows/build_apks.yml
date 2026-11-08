@@ -1,0 +1,173 @@
+name: Build signed release APKs
+
+# Reusable workflow shared by "Build APKs" (build.yml) and "Bump to new version" (release.yml).
+# Each target is one Gradle variant (distribution + device). ABI splits make a single compile of a
+# variant produce every per-ABI APK plus the universal APK; `abis` picks which of them are signed and
+# uploaded. Uploaded files keep the names the in-app updater looks for:
+# app-<distribution>-<device>-<abi>-release.apk.
+#
+# Forks can run it too. Their builds look for updates in the fork's own releases, and without the
+# fork's own KEYSTORE/KEY_ALIAS/KEYSTORE_PASSWORD/KEY_PASSWORD secrets the APKs are signed with a
+# throwaway key, so they install but cannot update official MaxTune installs (or each other).
+
+on:
+  workflow_call:
+    inputs:
+      targets:
+        description: >-
+          JSON array of {"distribution": "gms|foss", "device": "mobile|tv", "abis": "<space-separated
+          list of arm64, armeabi, x86, x86_64, universal>"}.
+        required: true
+        type: string
+      stamp-build-hash:
+        description: Embed the short commit hash as NIGHTLY_BUILD_HASH.
+        type: boolean
+        default: false
+      cache-read-only:
+        description: Do not write the Gradle cache.
+        type: boolean
+        default: true
+      retention-days:
+        description: Days to keep the uploaded APKs (0 = repository default).
+        type: number
+        default: 1
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.distribution }}-${{ matrix.device }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(inputs.targets) }}
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: true
+          token: ${{ secrets.SUBMODULES_TOKEN || github.token }}
+          persist-credentials: false
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-cleanup: on-success
+          cache-read-only: ${{ inputs.cache-read-only }}
+
+      - name: Build release APKs
+        shell: bash
+        env:
+          DISTRIBUTION: ${{ matrix.distribution }}
+          DEVICE: ${{ matrix.device }}
+          STAMP_BUILD_HASH: ${{ inputs.stamp-build-hash }}
+          # The in-app updater and repository links follow the repository that built the APK, so a
+          # fork's build is updated from that fork's releases (which carry its signature).
+          GITHUB_OWNER: ${{ github.repository_owner }}
+          GITHUB_REPO: ${{ github.event.repository.name }}
+          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+          LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
+          API_BEARER_TOKEN: ${{ secrets.API_BEARER_TOKEN }}
+          TOGETHER_BEARER_TOKEN: ${{ secrets.TOGETHER_BEARER_TOKEN }}
+        run: |
+          set -euo pipefail
+          capitalize() { printf '%s%s' "$(tr '[:lower:]' '[:upper:]' <<< "${1:0:1}")" "${1:1}"; }
+          if [ "$STAMP_BUILD_HASH" = "true" ]; then
+            export NIGHTLY_BUILD_HASH="${GITHUB_SHA::7}"
+          fi
+          chmod +x gradlew
+          ./gradlew --console=plain "assemble$(capitalize "$DISTRIBUTION")$(capitalize "$DEVICE")Release"
+
+      - name: Sign APKs
+        shell: bash
+        env:
+          DISTRIBUTION: ${{ matrix.distribution }}
+          DEVICE: ${{ matrix.device }}
+          ABIS: ${{ matrix.abis }}
+          KEYSTORE: ${{ secrets.KEYSTORE }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          OFFICIAL_REPOSITORY: ${{ github.repository == 'dineaca/MaxTune' }}
+        run: |
+          set -euo pipefail
+          MISSING=()
+          for secret in KEYSTORE KEY_ALIAS KEYSTORE_PASSWORD KEY_PASSWORD; do
+            if [ -z "${!secret:-}" ]; then
+              MISSING+=("$secret")
+            fi
+          done
+
+          METADATA="$(find app/build/outputs/apk -path '*/release/output-metadata.json' -print -quit)"
+          if [ -z "$METADATA" ]; then
+            echo "::error::No release output-metadata.json under app/build/outputs/apk."
+            find app/build/outputs/apk -maxdepth 4 -print || true
+            exit 1
+          fi
+          RELEASE_DIR="$(dirname "$METADATA")"
+          BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
+          KEYSTORE_FILE="$RUNNER_TEMP/release.jks"
+          OUT_DIR="$RUNNER_TEMP/apks"
+          mkdir -p "$OUT_DIR"
+          trap 'rm -f "$KEYSTORE_FILE" "$RUNNER_TEMP/aligned.apk"' EXIT
+
+          if [ "${#MISSING[@]}" -eq 0 ]; then
+            base64 -d <<< "$KEYSTORE" > "$KEYSTORE_FILE"
+          elif [ "$OFFICIAL_REPOSITORY" = "true" ]; then
+            # Official APKs must keep the release signature, or existing installs cannot update.
+            echo "::error::Repository secret(s) not set: ${MISSING[*]}."
+            exit 1
+          else
+            echo "::warning title=Unofficial signing::Signing secrets not set (${MISSING[*]}). The APKs are signed with a throwaway key: they install, but cannot update official MaxTune installs or other builds. Add KEYSTORE (base64), KEY_ALIAS, KEYSTORE_PASSWORD and KEY_PASSWORD secrets to sign with your own key."
+            export KEY_ALIAS="fork-build" KEYSTORE_PASSWORD="$(openssl rand -hex 16)"
+            export KEY_PASSWORD="$KEYSTORE_PASSWORD"
+            keytool -genkeypair -noprompt \
+              -keystore "$KEYSTORE_FILE" -storetype PKCS12 \
+              -storepass "$KEYSTORE_PASSWORD" -keypass "$KEY_PASSWORD" \
+              -alias "$KEY_ALIAS" -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Unofficial MaxTune build (${GITHUB_REPOSITORY})"
+          fi
+
+          for abi in $ABIS; do
+            case "$abi" in
+              universal) filter='(.filters | length) == 0' ;;
+              arm64) filter='any(.filters[]; .value == "arm64-v8a")' ;;
+              armeabi) filter='any(.filters[]; .value == "armeabi-v7a")' ;;
+              x86 | x86_64) filter="any(.filters[]; .value == \"$abi\")" ;;
+              *) echo "::error::Unknown ABI '$abi'."; exit 1 ;;
+            esac
+            UNSIGNED="$(jq -r "first(.elements[] | select($filter) | .outputFile) // empty" "$METADATA")"
+            if [ -z "$UNSIGNED" ] || [ ! -f "$RELEASE_DIR/$UNSIGNED" ]; then
+              echo "::error::No $abi APK listed in $METADATA."
+              cat "$METADATA"
+              exit 1
+            fi
+            TARGET="$OUT_DIR/app-$DISTRIBUTION-$DEVICE-$abi-release.apk"
+            "$BUILD_TOOLS/zipalign" -f -p 4 "$RELEASE_DIR/$UNSIGNED" "$RUNNER_TEMP/aligned.apk"
+            "$BUILD_TOOLS/apksigner" sign \
+              --ks "$KEYSTORE_FILE" \
+              --ks-key-alias "$KEY_ALIAS" \
+              --ks-pass env:KEYSTORE_PASSWORD \
+              --key-pass env:KEY_PASSWORD \
+              --out "$TARGET" \
+              "$RUNNER_TEMP/aligned.apk"
+            "$BUILD_TOOLS/apksigner" verify "$TARGET"
+            echo "Signed $(basename "$TARGET") from $UNSIGNED"
+          done
+
+      - name: Upload APKs
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: apks-${{ matrix.distribution }}-${{ matrix.device }}
+          path: ${{ runner.temp }}/apks/*.apk
+          if-no-files-found: error
+          retention-days: ${{ inputs.retention-days }}

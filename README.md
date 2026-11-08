@@ -37,6 +37,10 @@
 
 **MaxTune** is a YouTube Music and local music player for Android, built with Kotlin, Jetpack Compose and Material 3. It keeps everything ArchiveTune does well and adds a deeper Android Auto experience, ten more AI providers, in-app updates, safer backups and a long list of playback and library fixes.
 
+🍴 **A heavily polished fork, built with care.** MaxTune starts from the original [ArchiveTune](https://github.com/rukamori/ArchiveTune) project and builds on everything its contributors created. The fork has two goals: to refine the experience you already know from upstream, with more polish and many more ways to customise the app to your liking, and to add new, unique features that are genuinely useful in everyday listening.
+
+🔄 **Keeping up with upstream.** MaxTune keeps up with ArchiveTune and includes most of the changes from each of its stable releases. Not every upstream change makes it into MaxTune, though: some are left out or reworked for different reasons, for example when they clash with a MaxTune feature, change behaviour that MaxTune deliberately handles differently, or would not fit the app's direction. Each MaxTune changelog states which ArchiveTune release it includes.
+
 ---
 
 <a name="whats-new"></a>

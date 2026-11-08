@@ -124,7 +124,7 @@ jobs:
         {"distribution":"gms","device":"tv","abis":"universal"},
         {"distribution":"foss","device":"mobile","abis":"universal"}]
       cache-read-only: false
-      retention-days: 7
+      retention-days: 1
     secrets: inherit
 
   create-release:

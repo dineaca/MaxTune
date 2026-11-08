@@ -62,7 +62,7 @@ jobs:
           name: app-mobile-universal-debug-pr-${{ inputs.pr-number }}
           path: app/build/outputs/apk/**/debug/*.apk
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 1
 
       - name: Upload lint report
         if: ${{ !cancelled() }}
@@ -71,4 +71,4 @@ jobs:
           name: lint-report-pr-${{ inputs.pr-number }}
           path: app/build/reports/lint-results-*
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 1
