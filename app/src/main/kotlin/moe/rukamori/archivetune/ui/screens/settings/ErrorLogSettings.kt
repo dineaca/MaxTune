@@ -180,7 +180,9 @@ fun ErrorLogSettings(
                         description = stringResource(R.string.error_log_export_now_description),
                         icon = { Icon(painterResource(R.drawable.backup), null) },
                         onClick = viewModel::exportNow,
-                        isEnabled = settings.hasDirectory && settings.storedCount > 0,
+                        // Kept enabled without a usable folder so the tap explains what is missing
+                        // (no folder chosen, or its access revoked) instead of doing nothing.
+                        isEnabled = settings.storedCount > 0,
                     )
                 }
 

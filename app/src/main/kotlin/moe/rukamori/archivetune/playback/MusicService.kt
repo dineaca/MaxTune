@@ -841,6 +841,32 @@ class MusicService :
     private fun Throwable.isTransientNetworkFailure(): Boolean =
         isRequestTimeout() || isNetworkConnectionFailure()
 
+    /**
+     * A stream connection that broke after it was opened: reset or aborted by the network or the
+     * server (a Wi-Fi/mobile handover, a long-lived connection closed by the server, a socket torn
+     * down while the device sleeps). Reopening the stream at the same position recovers from it;
+     * treating it as a broken song skipped the rest of it, which mostly hit long songs.
+     */
+    private fun Throwable.isInterruptedStreamConnection(): Boolean {
+        if (this is PlaybackException &&
+            (
+                errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED ||
+                    errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT
+            )
+        ) {
+            return true
+        }
+        return generateSequence(this) { it.cause }
+            .take(16)
+            .any { cause ->
+                cause is java.net.SocketException ||
+                    cause is javax.net.ssl.SSLException ||
+                    cause is java.net.ProtocolException ||
+                    cause is java.io.InterruptedIOException ||
+                    cause.javaClass.name == OKHTTP_STREAM_RESET_EXCEPTION
+            }
+    }
+
     /** A failure worth queueing a remote history entry for: a lost connection or a 5xx/429 from YouTube. */
     private fun Throwable.isRetryableRemoteHistoryFailure(): Boolean =
         isTransientNetworkFailure() || with(YTPlayerUtils) { isTransientServerError() }
@@ -1283,9 +1309,41 @@ class MusicService :
         stopSelf()
     }
 
+    /**
+     * Playback is meant to go on, but the player sits in IDLE meanwhile: a failed song is being
+     * retried, re-resolved or auto-skipped, or playback waits for the network to come back.
+     *
+     * It only counts while playback is still wanted. Once the user pauses, a network wait could last
+     * as long as the device stays offline and would keep the service in the foreground the whole
+     * time, and a retry in progress gives up on its own (see [retryPlaybackAfterNetworkFailure]).
+     * The pause event then arms the normal idle stop.
+     */
+    private fun isRecoveringPlayback(): Boolean =
+        player.mediaItemCount > 0 &&
+            player.currentMediaItem != null &&
+            player.playWhenReady &&
+            (
+                waitingForNetworkConnection.value ||
+                    playbackErrorRecoveryJob?.isActive == true ||
+                    (player.playbackState == Player.STATE_IDLE && player.playerError != null)
+            )
+
+    /**
+     * The queue still holds something to play although the player is IDLE (stopped by an error)
+     * or ENDED before the last item. The notification is the way back to it, so it must not vanish
+     * within seconds.
+     */
+    private fun hasPendingQueuedPlayback(): Boolean =
+        player.mediaItemCount > 0 &&
+            player.currentMediaItem != null &&
+            (player.playbackState == Player.STATE_IDLE || player.hasNextMediaItem())
+
     private fun scheduleStopIfIdle() {
         if (hasBoundClients) return
-        if (hasResumablePlaybackNotification()) {
+        // Recovery runs with the player in IDLE. Stopping the service then (with the screen locked
+        // no client is bound) closed the app between two songs although the queue went on, and
+        // the recovery could never resume what it was retrying.
+        if (hasResumablePlaybackNotification() || isRecoveringPlayback()) {
             cancelIdleStop()
             promoteToStartedService()
             ensureStartedAsForeground()
@@ -1299,8 +1357,9 @@ class MusicService :
 
         val state = player.playbackState
         val delayMs =
-            when (state) {
-                Player.STATE_ENDED, Player.STATE_IDLE -> 30_000L
+            when {
+                hasPendingQueuedPlayback() -> QUEUED_PLAYBACK_IDLE_STOP_DELAY_MS
+                state == Player.STATE_ENDED || state == Player.STATE_IDLE -> 30_000L
                 else -> 60_000L
             }
 
@@ -1310,6 +1369,7 @@ class MusicService :
                 delay(delayMs)
                 if (hasBoundClients) return@launch
                 if (hasResumablePlaybackNotification()) return@launch
+                if (isRecoveringPlayback()) return@launch
                 if (togetherSessionState.value !is moe.rukamori.archivetune.together.TogetherSessionState.Idle) return@launch
                 stopForegroundAndSelf()
             }
@@ -1565,6 +1625,10 @@ class MusicService :
                             player.prepare()
                         }
                         player.play()
+                    } else {
+                        // Nothing resumes, so no player event follows: re-arm the idle stop that
+                        // the network wait was holding back.
+                        scheduleStopIfIdle()
                     }
                 }
             }
@@ -3053,7 +3117,6 @@ class MusicService :
         }
 
         val currentIndex = player.currentMediaItemIndex
-        val triggerAt = duration - effectiveDuration - CROSSFADE_END_GUARD_MS
 
         crossfadeTriggerJob =
             scope.launch {
@@ -3067,6 +3130,18 @@ class MusicService :
                         return@launch
                     }
 
+                    // The duration is read on every pass instead of once when the song became ready.
+                    // It can still change afterwards (a length first estimated, then corrected), and
+                    // a stale, shorter value started the fade, and so the next song, before the
+                    // current one had ended.
+                    val liveDuration = player.duration
+                    val liveEffectiveDuration = effectiveCrossfadeDuration(liveDuration)
+                    if (liveEffectiveDuration == null) {
+                        delay(1_000L)
+                        continue
+                    }
+                    val triggerAt = liveDuration - liveEffectiveDuration - CROSSFADE_END_GUARD_MS
+
                     val remainingToTrigger = triggerAt - player.currentPosition
                     if (!hasPreparedSecondaryPlayer && remainingToTrigger <= CROSSFADE_PREPARE_AHEAD_MS) {
                         prepareSecondaryCrossfadePlayer(target)
@@ -3074,8 +3149,8 @@ class MusicService :
                     }
                     if (remainingToTrigger <= 0L) {
                         val adjustedDuration =
-                            (duration - player.currentPosition - CROSSFADE_END_GUARD_MS)
-                                .coerceAtMost(effectiveDuration)
+                            (liveDuration - player.currentPosition - CROSSFADE_END_GUARD_MS)
+                                .coerceAtMost(liveEffectiveDuration)
                         if (adjustedDuration >= MIN_CROSSFADE_DURATION_MS) {
                             startCrossfade(target, adjustedDuration)
                         }
@@ -4505,9 +4580,10 @@ class MusicService :
         return preparePlaybackFromSnapshot(recoverySnapshot)
     }
 
-    private fun retryPlaybackAfterNetworkFailure(
+    private suspend fun retryPlaybackAfterNetworkFailure(
         mediaId: String,
         isFullyDownloadedMedia: Boolean,
+        error: PlaybackException,
     ): Boolean {
         if (isFullyDownloadedMedia) return false
 
@@ -4516,12 +4592,36 @@ class MusicService :
         resolveAudioStream.invalidate(mediaId)
         YTPlayerUtils.invalidateCachedStreamUrls(mediaId)
 
-        if (!playbackStreamRecoveryTracker.registerRetryAttempt(mediaId)) {
+        if (!playbackStreamRecoveryTracker.registerRetryAttempt(mediaId, MAX_NETWORK_RETRY_ATTEMPTS)) {
             return false
         }
 
-        Timber.tag("MusicService").i("Retrying playback for %s after a transient network failure", mediaId)
-        return preparePlaybackFromSnapshot(recoverySnapshot)
+        // A connection that just dropped often fails again right away (the handover is still in
+        // progress), so later attempts wait a little before reopening the stream.
+        val attempt = playbackStreamRecoveryTracker.attemptsFor(mediaId)
+        val retryDelayMs = NETWORK_RETRY_DELAYS_MS.getOrElse(attempt - 1) { NETWORK_RETRY_DELAYS_MS.last() }
+        var retrySnapshot = recoverySnapshot
+        if (retryDelayMs > 0L) {
+            delay(retryDelayMs)
+            // A skip, a new error or the user took over meanwhile: there is nothing left to retry.
+            if (player.currentMediaItem?.mediaId != mediaId || player.playerError !== error) return true
+            // Pausing an errored player keeps its error, so a pause during the wait is only seen
+            // here. Retrying would otherwise start playback again against the user's wish.
+            if (!player.playWhenReady) return true
+            if (!isNetworkCurrentlyConnected()) {
+                waitOnNetworkError()
+                return true
+            }
+            // Taken again so a seek made during the wait is kept instead of replaying the old spot.
+            retrySnapshot = capturePlaybackRecoverySnapshot()
+        }
+
+        Timber.tag("MusicService").i(
+            "Retrying playback for %s after a transient network failure (attempt %d)",
+            mediaId,
+            attempt,
+        )
+        return preparePlaybackFromSnapshot(retrySnapshot)
     }
 
     private fun capturePlaybackRecoverySnapshot(): PlaybackRecoverySnapshot? {
@@ -8777,8 +8877,8 @@ class MusicService :
 
         if (!isLocalMedia &&
             !isFullyDownloadedMedia &&
-            error.isTransientNetworkFailure() &&
-            retryPlaybackAfterNetworkFailure(currentMediaId, isFullyDownloadedMedia)
+            (error.isTransientNetworkFailure() || error.isInterruptedStreamConnection()) &&
+            retryPlaybackAfterNetworkFailure(currentMediaId, isFullyDownloadedMedia, error)
         ) {
             return
         }
@@ -10504,6 +10604,26 @@ class MusicService :
         const val PERSISTENT_AUTOMIX_FILE = "persistent_automix.data"
         const val PERSISTENT_PLAYER_STATE_FILE = "persistent_player_state.data"
         const val MAX_CONSECUTIVE_ERR = 5
+
+        /**
+         * How long the service outlives a queue that stopped on an error before it shuts down. It
+         * matches Media3's foreground-service timeout, so the notification stays available to resume
+         * for as long as the system keeps the service in the foreground anyway.
+         */
+        const val QUEUED_PLAYBACK_IDLE_STOP_DELAY_MS = 10 * 60_000L
+
+        /**
+         * Attempts to re-open a stream that lost its connection, per song, before giving up on it.
+         * Long songs keep one connection open for a long time, so a single dropped connection (a
+         * network handover, a reset from the server) must not end them.
+         */
+        const val MAX_NETWORK_RETRY_ATTEMPTS = 3
+
+        /** Wait before each network retry, by attempt (the first retry is immediate). */
+        val NETWORK_RETRY_DELAYS_MS = longArrayOf(0L, 2_000L, 5_000L)
+
+        /** OkHttp's HTTP/2 stream reset; matched by name because the class is OkHttp-internal. */
+        private const val OKHTTP_STREAM_RESET_EXCEPTION = "okhttp3.internal.http2.StreamResetException"
         const val AUDIO_ROUTE_CHANGE_DEBOUNCE_MS = 350L
         const val AUDIO_EFFECT_ROUTE_REBIND_DELAY_MS = 200L
         const val AUDIO_ROUTE_RECOVERY_MIN_INTERVAL_MS = 1_500L

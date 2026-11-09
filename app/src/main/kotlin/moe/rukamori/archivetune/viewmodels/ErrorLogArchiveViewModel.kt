@@ -22,6 +22,7 @@ import kotlinx.coroutines.launch
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.errorlog.ClearStoredErrorLogsUseCase
 import moe.rukamori.archivetune.errorlog.ErrorLogArchiveSettings
+import moe.rukamori.archivetune.errorlog.ErrorLogFolderStatus
 import moe.rukamori.archivetune.errorlog.ErrorType
 import moe.rukamori.archivetune.errorlog.ExportErrorLogsNowUseCase
 import moe.rukamori.archivetune.errorlog.ObserveErrorLogArchiveSettingsUseCase
@@ -102,13 +103,19 @@ class ErrorLogArchiveViewModel
         }
 
         private suspend fun exportNowInternal() {
-            if (!settings.value.hasDirectory) {
-                messageChannel.send(ErrorLogArchiveMessage(R.string.error_log_export_no_folder))
-                return
-            }
+            // The folder state is taken from the export run itself rather than from [settings]:
+            // that snapshot can still be the initial value or predate a folder just chosen, and it
+            // cannot tell a missing folder apart from one whose access was revoked. Both used to
+            // fall through to "No errors to export" while errors were waiting in the database.
             val result = exportErrorLogsNow()
             val message =
                 when {
+                    result.folderStatus == ErrorLogFolderStatus.NOT_SELECTED ->
+                        ErrorLogArchiveMessage(R.string.error_log_export_no_folder)
+
+                    result.folderStatus == ErrorLogFolderStatus.PERMISSION_LOST ->
+                        ErrorLogArchiveMessage(R.string.error_log_archive_permission_lost)
+
                     result.failedDays > 0 -> ErrorLogArchiveMessage(R.string.error_log_export_failed)
                     result.exportedDays == 0 -> ErrorLogArchiveMessage(R.string.error_log_export_nothing)
                     else ->

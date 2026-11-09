@@ -80,9 +80,26 @@ data class ErrorLogArchiveSettings(
     val isRecordingEnabled: Boolean get() = enabledTypes.isNotEmpty()
 }
 
-/** Outcome of an export run, used to give the user precise feedback. */
+/** Whether the archive folder could be used for an export run. */
+enum class ErrorLogFolderStatus {
+    AVAILABLE,
+
+    /** No folder was ever chosen. */
+    NOT_SELECTED,
+
+    /** A folder was chosen, but its persisted write permission is gone. */
+    PERMISSION_LOST,
+}
+
+/**
+ * Outcome of an export run, used to give the user precise feedback.
+ *
+ * @param folderStatus why nothing was exported when the folder could not be used. Without it a run
+ *   that never reached the folder looks exactly like one that found no errors to export.
+ */
 data class ErrorLogExportResult(
     val exportedDays: Int,
     val exportedEntries: Int,
     val failedDays: Int,
+    val folderStatus: ErrorLogFolderStatus = ErrorLogFolderStatus.AVAILABLE,
 )

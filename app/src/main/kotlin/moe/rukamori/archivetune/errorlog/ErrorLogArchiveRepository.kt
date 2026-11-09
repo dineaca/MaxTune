@@ -231,16 +231,26 @@ class ErrorLogArchiveRepository
         ): ErrorLogExportResult {
             val preferences = context.dataStore.data.first()
 
-            val storedUri =
+            val selectedUri =
                 preferences[ErrorLogDirectoryUriKey]
                     ?.takeIf(String::isNotBlank)
                     ?.let(Uri::parse)
-                    ?.takeIf(::hasPersistedWriteAccess)
+            val storedUri = selectedUri?.takeIf(::hasPersistedWriteAccess)
             if (storedUri == null) {
                 // No folder, or its permission was revoked: nothing will ever export these
                 // records, so the database is kept short instead of growing without bound.
                 pruneOlderThan(UNARCHIVED_RETENTION_DAYS)
-                return ErrorLogExportResult(0, 0, 0)
+                return ErrorLogExportResult(
+                    exportedDays = 0,
+                    exportedEntries = 0,
+                    failedDays = 0,
+                    folderStatus =
+                        if (selectedUri == null) {
+                            ErrorLogFolderStatus.NOT_SELECTED
+                        } else {
+                            ErrorLogFolderStatus.PERMISSION_LOST
+                        },
+                )
             }
 
             val autoExportEnabled = preferences[ErrorLogAutoExportKey] ?: true
