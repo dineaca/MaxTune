@@ -819,4 +819,7 @@
     <string name="auto_download_on_like_mode_liked_more">\"더 좋아요 한 곡\" 다운로드</string>
     <string name="auto_download_on_like_enable_liked_more">이 옵션을 사용하려면 \"더 좋아요 한 곡\"을 켜야 합니다. 자동으로 켤까요?</string>
     <string name="auto_download_on_like_liked_more_off">\"더 좋아요 한 곡\"이 꺼져 있어 곡이 다운로드되지 않습니다</string>
+    <string name="auto_like_on_repeat">자주 재생한 곡 자동 좋아요</string>
+    <string name="auto_like_on_repeat_desc">곡을 충분히 자주 재생하면 자동으로 좋아요를 누릅니다. 곡의 선택한 비율 이상을 재생한 경우에만 1회 재생으로 계산됩니다. 재생 횟수는 음악 시청 기록을 기준으로 집계되며, 이 방식으로는 곡마다 한 번만 좋아요가 적용됩니다. 하트를 직접 누를 때와 마찬가지로 좋아요는 계정에 동기화됩니다</string>
+    <string name="auto_like_on_repeat_play_count">좋아요 전 재생 횟수</string>
 </resources>

@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -34,6 +35,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -50,11 +52,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
 import moe.rukamori.archivetune.R
+import moe.rukamori.archivetune.constants.AUTO_LIKE_ON_REPEAT_PERCENTAGE_DEFAULT
+import moe.rukamori.archivetune.constants.AUTO_LIKE_ON_REPEAT_PERCENTAGE_MAX
+import moe.rukamori.archivetune.constants.AUTO_LIKE_ON_REPEAT_PERCENTAGE_MIN
+import moe.rukamori.archivetune.constants.AUTO_LIKE_ON_REPEAT_PLAY_COUNT_DEFAULT
+import moe.rukamori.archivetune.constants.AUTO_LIKE_ON_REPEAT_PLAY_COUNT_MAX
+import moe.rukamori.archivetune.constants.AUTO_LIKE_ON_REPEAT_PLAY_COUNT_MIN
+import moe.rukamori.archivetune.constants.AutoLikeOnRepeatKey
+import moe.rukamori.archivetune.constants.AutoLikeOnRepeatPercentageKey
+import moe.rukamori.archivetune.constants.AutoLikeOnRepeatPlayCountKey
 import moe.rukamori.archivetune.constants.BackdropBlurAmountKey
 import moe.rukamori.archivetune.constants.BackdropEnabledKey
 import moe.rukamori.archivetune.constants.CropThumbnailToSquareKey
@@ -177,6 +189,37 @@ fun PlayerScreenSettings(navController: NavController) {
             LikedMoreSongsKey,
             defaultValue = false,
         )
+    val (autoLikeOnRepeat, onAutoLikeOnRepeatChange) =
+        rememberPreference(
+            AutoLikeOnRepeatKey,
+            defaultValue = false,
+        )
+    val (autoLikeOnRepeatPercentage, onAutoLikeOnRepeatPercentageChange) =
+        rememberPreference(
+            AutoLikeOnRepeatPercentageKey,
+            defaultValue = AUTO_LIKE_ON_REPEAT_PERCENTAGE_DEFAULT,
+        )
+    val (autoLikeOnRepeatPlayCount, onAutoLikeOnRepeatPlayCountChange) =
+        rememberPreference(
+            AutoLikeOnRepeatPlayCountKey,
+            defaultValue = AUTO_LIKE_ON_REPEAT_PLAY_COUNT_DEFAULT,
+        )
+    var showAutoLikeOnRepeatDialog by rememberSaveable { mutableStateOf(false) }
+
+    if (showAutoLikeOnRepeatDialog) {
+        AutoLikeOnRepeatDialog(
+            enabled = autoLikeOnRepeat,
+            percentage = autoLikeOnRepeatPercentage,
+            playCount = autoLikeOnRepeatPlayCount,
+            onConfirm = { enabled, percentage, playCount ->
+                onAutoLikeOnRepeatPercentageChange(percentage)
+                onAutoLikeOnRepeatPlayCountChange(playCount)
+                onAutoLikeOnRepeatChange(enabled)
+                showAutoLikeOnRepeatDialog = false
+            },
+            onDismiss = { showAutoLikeOnRepeatDialog = false },
+        )
+    }
 
     val availableBackgroundStyles =
         PlayerBackgroundStyle.entries.filter {
@@ -538,6 +581,25 @@ fun PlayerScreenSettings(navController: NavController) {
                 }
 
                 item {
+                    PreferenceEntry(
+                        title = { Text(stringResource(R.string.auto_like_on_repeat)) },
+                        description =
+                            if (autoLikeOnRepeat) {
+                                pluralStringResource(
+                                    R.plurals.auto_download_on_repeat_summary,
+                                    autoLikeOnRepeatPlayCount,
+                                    autoLikeOnRepeatPercentage,
+                                    autoLikeOnRepeatPlayCount,
+                                )
+                            } else {
+                                stringResource(R.string.auto_download_on_repeat_off)
+                            },
+                        icon = { Icon(painterResource(R.drawable.favorite), null) },
+                        onClick = { showAutoLikeOnRepeatDialog = true },
+                    )
+                }
+
+                item {
                     val itemContext = LocalContext.current
                     val disabledLabel = stringResource(R.string.previous_restart_threshold_disabled)
                     val thresholdText =
@@ -738,3 +800,111 @@ private fun sliderStyleLabel(sliderStyle: SliderStyle): String =
         SliderStyle.Circular -> stringResource(R.string.slider_style_circular)
         SliderStyle.Simple -> stringResource(R.string.slider_style_simple)
     }
+
+@Composable
+private fun AutoLikeOnRepeatDialog(
+    enabled: Boolean,
+    percentage: Int,
+    playCount: Int,
+    onConfirm: (enabled: Boolean, percentage: Int, playCount: Int) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    var draftEnabled by remember { mutableStateOf(enabled) }
+    var draftPercentage by remember {
+        mutableFloatStateOf(
+            percentage.coerceIn(AUTO_LIKE_ON_REPEAT_PERCENTAGE_MIN, AUTO_LIKE_ON_REPEAT_PERCENTAGE_MAX).toFloat(),
+        )
+    }
+    var draftPlayCount by remember {
+        mutableFloatStateOf(
+            playCount.coerceIn(AUTO_LIKE_ON_REPEAT_PLAY_COUNT_MIN, AUTO_LIKE_ON_REPEAT_PLAY_COUNT_MAX).toFloat(),
+        )
+    }
+    val roundedPercentage =
+        draftPercentage.roundToInt().coerceIn(AUTO_LIKE_ON_REPEAT_PERCENTAGE_MIN, AUTO_LIKE_ON_REPEAT_PERCENTAGE_MAX)
+    val roundedPlayCount =
+        draftPlayCount.roundToInt().coerceIn(AUTO_LIKE_ON_REPEAT_PLAY_COUNT_MIN, AUTO_LIKE_ON_REPEAT_PLAY_COUNT_MAX)
+
+    DefaultDialog(
+        onDismiss = onDismiss,
+        title = { Text(stringResource(R.string.auto_like_on_repeat)) },
+        horizontalAlignment = Alignment.Start,
+        contentScrollable = true,
+        buttons = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.cancel))
+            }
+            TextButton(onClick = { onConfirm(draftEnabled, roundedPercentage, roundedPlayCount) }) {
+                Text(stringResource(android.R.string.ok))
+            }
+        },
+    ) {
+        Text(
+            text = stringResource(R.string.auto_like_on_repeat_desc),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+
+        Spacer(Modifier.height(16.dp))
+
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .clickable { draftEnabled = !draftEnabled }
+                    .padding(vertical = 8.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.auto_download_on_repeat_enabled),
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier.weight(1f),
+            )
+            Spacer(Modifier.width(16.dp))
+            Switch(
+                checked = draftEnabled,
+                onCheckedChange = { draftEnabled = it },
+            )
+        }
+
+        if (draftEnabled) {
+            Spacer(Modifier.height(16.dp))
+            Text(
+                text = stringResource(R.string.auto_download_on_repeat_percentage),
+                style = MaterialTheme.typography.titleSmall,
+            )
+            Text(
+                text = stringResource(R.string.percentage_format, roundedPercentage),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            Slider(
+                value = draftPercentage,
+                onValueChange = { draftPercentage = it },
+                valueRange =
+                    AUTO_LIKE_ON_REPEAT_PERCENTAGE_MIN.toFloat()..AUTO_LIKE_ON_REPEAT_PERCENTAGE_MAX.toFloat(),
+                steps = AUTO_LIKE_ON_REPEAT_PERCENTAGE_MAX - AUTO_LIKE_ON_REPEAT_PERCENTAGE_MIN - 1,
+                modifier = Modifier.fillMaxWidth(),
+            )
+
+            Spacer(Modifier.height(16.dp))
+            Text(
+                text = stringResource(R.string.auto_like_on_repeat_play_count),
+                style = MaterialTheme.typography.titleSmall,
+            )
+            Text(
+                text = pluralStringResource(R.plurals.auto_download_on_repeat_plays, roundedPlayCount, roundedPlayCount),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            Slider(
+                value = draftPlayCount,
+                onValueChange = { draftPlayCount = it },
+                valueRange =
+                    AUTO_LIKE_ON_REPEAT_PLAY_COUNT_MIN.toFloat()..AUTO_LIKE_ON_REPEAT_PLAY_COUNT_MAX.toFloat(),
+                steps = AUTO_LIKE_ON_REPEAT_PLAY_COUNT_MAX - AUTO_LIKE_ON_REPEAT_PLAY_COUNT_MIN - 1,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+    }
+}

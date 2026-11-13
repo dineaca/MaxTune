@@ -447,4 +447,7 @@
     <string name="auto_download_on_like_mode_liked_more">Daha çox bəyənilən mahnıları yüklə</string>
     <string name="auto_download_on_like_enable_liked_more">Bu seçim üçün \"Daha çox bəyənilən mahnılar\" aktiv edilməlidir. Avtomatik aktiv edilsin?</string>
     <string name="auto_download_on_like_liked_more_off">\"Daha çox bəyənilən mahnılar\" deaktiv edilib, ona görə heç bir mahnı yüklənmir</string>
+    <string name="auto_like_on_repeat">Tez-tez dinlənilənləri avtomatik bəyən</string>
+    <string name="auto_like_on_repeat_desc">Mahnı kifayət qədər tez-tez dinlənildikdə avtomatik bəyənilir. Dinləmə yalnız mahnının seçilmiş faizi qədəri səsləndirildikdə sayılır. Dinləmələr dinləmə tarixçənizdən hesablanır və mahnı bu yolla yalnız bir dəfə bəyənilir. Ürək işarəsinə toxunduğunuz kimi, bəyənmə hesabınızla sinxronlaşdırılır</string>
+    <string name="auto_like_on_repeat_play_count">Bəyənmədən əvvəl dinləmə sayı</string>
 </resources>

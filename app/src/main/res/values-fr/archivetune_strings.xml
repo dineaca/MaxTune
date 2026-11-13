@@ -974,4 +974,7 @@
     <string name="auto_download_on_like_mode_liked_more">Télécharger les coups de cœur</string>
     <string name="auto_download_on_like_enable_liked_more">Cette option nécessite d\'activer \"Coups de cœur\". L\'activer automatiquement ?</string>
     <string name="auto_download_on_like_liked_more_off">\"Coups de cœur\" est désactivé, aucun titre ne sera donc téléchargé</string>
+    <string name="auto_like_on_repeat">J\'aime automatique des titres fréquemment lus</string>
+    <string name="auto_like_on_repeat_desc">Ajoute automatiquement un J\'aime à un titre une fois que vous l\'avez suffisamment écouté. Une lecture n\'est comptée que si au moins le pourcentage choisi du titre a été lu. Les lectures sont comptées à partir de votre historique d\'écoute, et un titre n\'est aimé de cette façon qu\'une seule fois. Comme en touchant le cœur, le J\'aime est synchronisé avec votre compte</string>
+    <string name="auto_like_on_repeat_play_count">Lectures avant le J\'aime</string>
 </resources>

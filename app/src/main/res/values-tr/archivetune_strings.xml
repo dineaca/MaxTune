@@ -954,4 +954,7 @@
     <string name="auto_download_on_like_mode_liked_more">Daha çok beğenilen şarkılarda indir</string>
     <string name="auto_download_on_like_enable_liked_more">Bu seçenek için \"Daha çok beğenilen şarkılar\" açık olmalıdır. Otomatik olarak açılsın mı?</string>
     <string name="auto_download_on_like_liked_more_off">\"Daha çok beğenilen şarkılar\" kapalı olduğundan hiçbir şarkı indirilmeyecek</string>
+    <string name="auto_like_on_repeat">Sık çalınanları otomatik beğen</string>
+    <string name="auto_like_on_repeat_desc">Bir şarkıyı yeterince sık çaldığınızda otomatik olarak beğenir. Bir oynatma, yalnızca şarkının seçilen yüzdesi kadarı çalındığında sayılır. Oynatmalar dinleme geçmişinizden sayılır ve bir şarkı bu yolla yalnızca bir kez beğenilir. Kalbe dokunmakta olduğu gibi, beğeni hesabınızla eşitlenir</string>
+    <string name="auto_like_on_repeat_play_count">Beğenmeden önceki oynatma sayısı</string>
 </resources>

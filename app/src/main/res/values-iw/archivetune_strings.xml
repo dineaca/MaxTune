@@ -659,4 +659,7 @@
     <string name="auto_download_on_like_mode_liked_more">הורדה של \"שירים שאהבתי יותר\"</string>
     <string name="auto_download_on_like_enable_liked_more">אפשרות זו דורשת שהאפשרות \"שירים שאהבתי יותר\" תהיה מופעלת. להפעיל אותה אוטומטית?</string>
     <string name="auto_download_on_like_liked_more_off">האפשרות \"שירים שאהבתי יותר\" מושבתת, ולכן לא יורדים שירים</string>
+    <string name="auto_like_on_repeat">לייק אוטומטי לשירים שמושמעים הרבה</string>
+    <string name="auto_like_on_repeat_desc">מסמן שיר בלייק אוטומטית לאחר שהושמע מספיק פעמים. השמעה נספרת רק אם הושמע לפחות אחוז השיר שנבחר. ההשמעות נספרות לפי היסטוריית ההאזנה שלך, ושיר מסומן כך בלייק פעם אחת בלבד. כמו בלחיצה על הלב, הלייק מסונכרן עם החשבון שלך</string>
+    <string name="auto_like_on_repeat_play_count">השמעות לפני הלייק</string>
 </resources>

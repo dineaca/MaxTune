@@ -606,4 +606,7 @@
     <string name="auto_download_on_like_mode_liked_more">Scarica i \"Brani che piacciono di più\"</string>
     <string name="auto_download_on_like_enable_liked_more">Questa opzione richiede che \"Brani che piacciono di più\" sia attivato. Attivarlo automaticamente?</string>
     <string name="auto_download_on_like_liked_more_off">\"Brani che piacciono di più\" è disattivato, quindi non viene scaricato nessun brano</string>
+    <string name="auto_like_on_repeat">Mi piace automatico sui brani riprodotti spesso</string>
+    <string name="auto_like_on_repeat_desc">Mette automaticamente Mi piace a un brano dopo che lo hai riprodotto abbastanza volte. Una riproduzione conta solo se è stata ascoltata almeno la percentuale scelta del brano. Le riproduzioni vengono contate dalla cronologia di ascolto e un brano riceve Mi piace in questo modo una sola volta. Come toccando il cuore, il Mi piace viene sincronizzato con il tuo account</string>
+    <string name="auto_like_on_repeat_play_count">Riproduzioni prima del Mi piace</string>
 </resources>

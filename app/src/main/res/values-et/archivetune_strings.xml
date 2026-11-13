@@ -510,4 +510,7 @@
     <string name="auto_download_on_like_mode_liked_more">Laadi rohkem meeldivaks märgitud lood alla</string>
     <string name="auto_download_on_like_enable_liked_more">See valik nõuab, et \"Rohkem meeldivaks märgitud lood\" oleks kasutusel. Kas võtta see automaatselt kasutusele?</string>
     <string name="auto_download_on_like_liked_more_off">\"Rohkem meeldivaks märgitud lood\" pole kasutusel, seega ühtegi lugu alla ei laadita</string>
+    <string name="auto_like_on_repeat">Märgi sageli esitatud lood automaatselt meeldivaks</string>
+    <string name="auto_like_on_repeat_desc">Märgib loo automaatselt meeldivaks, kui oled seda piisavalt tihti esitanud. Esitus loetakse ainult siis, kui loost on mängitud vähemalt valitud protsent. Esitusi loetakse sinu kuulamiste ajaloo põhjal ja lugu märgitakse sel viisil meeldivaks ainult üks kord. Nagu südamele puudutamisel, sünkroonitakse meeldivaks märkimine sinu kontoga</string>
+    <string name="auto_like_on_repeat_play_count">Esitusi enne meeldivaks märkimist</string>
 </resources>

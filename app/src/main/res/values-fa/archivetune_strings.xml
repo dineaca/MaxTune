@@ -269,4 +269,7 @@
     <string name="auto_download_on_like_mode_liked_more">دانلود آهنگ‌های بیشتر پسندیده</string>
     <string name="auto_download_on_like_enable_liked_more">این گزینه نیاز دارد که \"آهنگ‌های بیشتر پسندیده\" فعال باشد. به‌طور خودکار فعال شود؟</string>
     <string name="auto_download_on_like_liked_more_off">\"آهنگ‌های بیشتر پسندیده\" غیرفعال است، بنابراین هیچ آهنگی دانلود نمی‌شود</string>
+    <string name="auto_like_on_repeat">پسندیدن خودکار آهنگ‌های پرپخش</string>
+    <string name="auto_like_on_repeat_desc">آهنگ را پس از آن‌که به‌اندازه کافی پخش کردید، خودکار می‌پسندد. یک پخش فقط وقتی حساب می‌شود که دست‌کم درصد انتخاب‌شده از آهنگ پخش شده باشد. پخش‌ها از تاریخچه شنیدن شما شمرده می‌شوند و هر آهنگ به این روش فقط یک بار پسندیده می‌شود. مانند ضربه زدن روی قلب، پسندیدن با حساب شما همگام‌سازی می‌شود</string>
+    <string name="auto_like_on_repeat_play_count">تعداد پخش پیش از پسندیدن</string>
 </resources>

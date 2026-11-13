@@ -31,10 +31,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
@@ -146,14 +148,22 @@ class BottomSheetState(
     private val animatable: Animatable<Dp, AnimationVector1D>,
     private val onAnchorChanged: (Int) -> Unit,
     private val animationsDisabled: Boolean,
-    val collapsedBound: Dp,
+    initialDismissedBound: Dp,
+    initialExpandedBound: Dp,
+    initialCollapsedBound: Dp,
     initialAnchor: Int = DISMISSED_ANCHOR,
 ) : DraggableState by draggableState {
-    val dismissedBound: Dp
-        get() = animatable.lowerBound!!
+    // Bounds are snapshot state on a single long-lived instance so that every holder of this
+    // state (callbacks, gesture handlers, effects) always sees the current bounds. Recreating the
+    // state on every bound change let stale instances animate the sheet to an outdated position.
+    var dismissedBound by mutableStateOf(initialDismissedBound.coerceAtMost(initialExpandedBound))
+        private set
 
-    val expandedBound: Dp
-        get() = animatable.upperBound!!
+    var expandedBound by mutableStateOf(initialExpandedBound)
+        private set
+
+    var collapsedBound by mutableStateOf(initialCollapsedBound)
+        private set
 
     val value by animatable.asState()
 
@@ -161,7 +171,7 @@ class BottomSheetState(
         private set
 
     val isDismissed by derivedStateOf {
-        value == animatable.lowerBound!!
+        value == dismissedBound
     }
 
     val isCollapsed by derivedStateOf {
@@ -169,14 +179,44 @@ class BottomSheetState(
     }
 
     val isExpanded by derivedStateOf {
-        value == animatable.upperBound
+        value == expandedBound
     }
 
     val isExpandedOrExpanding: Boolean
         get() = targetAnchor == EXPANDED_ANCHOR
 
     val progress by derivedStateOf {
-        1f - (animatable.upperBound!! - animatable.value) / (animatable.upperBound!! - collapsedBound)
+        1f - (expandedBound - animatable.value) / (expandedBound - collapsedBound)
+    }
+
+    internal fun updateBounds(
+        dismissed: Dp,
+        expanded: Dp,
+        collapsed: Dp,
+    ) {
+        val coercedDismissed = dismissed.coerceAtMost(expanded)
+        if (coercedDismissed != dismissedBound || expanded != expandedBound) {
+            animatable.updateBounds(coercedDismissed, expanded)
+        }
+        dismissedBound = coercedDismissed
+        expandedBound = expanded
+        collapsedBound = collapsed
+    }
+
+    private fun boundFor(anchor: Int): Dp =
+        when (anchor) {
+            EXPANDED_ANCHOR -> expandedBound
+            COLLAPSED_ANCHOR -> collapsedBound
+            DISMISSED_ANCHOR -> dismissedBound
+            else -> error("Unknown BottomSheet anchor")
+        }
+
+    /** Moves the sheet to the current bound of its target anchor, e.g. after the bounds changed. */
+    internal suspend fun settleToTargetAnchor() {
+        val target = boundFor(targetAnchor)
+        if (animatable.value != target || animatable.targetValue != target) {
+            animatable.animateTo(target, if (animationsDisabled) snap() else BottomSheetAnimationSpec)
+        }
     }
 
     private fun updateAnchor(anchor: Int) {
@@ -194,7 +234,7 @@ class BottomSheetState(
     fun expand(animationSpec: AnimationSpec<Dp>) {
         updateAnchor(EXPANDED_ANCHOR)
         coroutineScope.launch(start = CoroutineStart.UNDISPATCHED) {
-            animatable.animateTo(animatable.upperBound!!, animationSpec)
+            animatable.animateTo(expandedBound, animationSpec)
         }
     }
 
@@ -217,7 +257,7 @@ class BottomSheetState(
     fun dismiss() {
         updateAnchor(DISMISSED_ANCHOR)
         coroutineScope.launch(start = CoroutineStart.UNDISPATCHED) {
-            animatable.animateTo(animatable.lowerBound!!, if (animationsDisabled) snap() else BottomSheetAnimationSpec)
+            animatable.animateTo(dismissedBound, if (animationsDisabled) snap() else BottomSheetAnimationSpec)
         }
     }
 
@@ -348,7 +388,7 @@ fun rememberBottomSheetState(
     collapsedBound: Dp = dismissedBound,
     initialAnchor: Int = DISMISSED_ANCHOR,
 ): BottomSheetState {
-    val density = LocalDensity.current
+    val density by rememberUpdatedState(LocalDensity.current)
     val coroutineScope = rememberCoroutineScope()
     val animationsDisabled = LocalAnimationsDisabled.current
 
@@ -360,35 +400,39 @@ fun rememberBottomSheetState(
             Animatable(0.dp, Dp.VectorConverter)
         }
 
-    return remember(dismissedBound, expandedBound, collapsedBound, coroutineScope, animationsDisabled) {
-        val initialValue =
-            when (previousAnchor) {
-                EXPANDED_ANCHOR -> expandedBound
-                COLLAPSED_ANCHOR -> collapsedBound
-                DISMISSED_ANCHOR -> dismissedBound
-                else -> error("Unknown BottomSheet anchor")
-            }
+    val state =
+        remember(coroutineScope, animationsDisabled) {
+            animatable.updateBounds(dismissedBound.coerceAtMost(expandedBound), expandedBound)
 
-        animatable.updateBounds(dismissedBound.coerceAtMost(expandedBound), expandedBound)
-        coroutineScope.launch(start = CoroutineStart.UNDISPATCHED) {
-            animatable.animateTo(initialValue, if (animationsDisabled) snap() else BottomSheetAnimationSpec)
+            BottomSheetState(
+                draggableState =
+                    DraggableState { delta ->
+                        coroutineScope.launch(start = CoroutineStart.UNDISPATCHED) {
+                            animatable.snapTo(animatable.value - with(density) { delta.toDp() })
+                        }
+                    },
+                onAnchorChanged = { previousAnchor = it },
+                coroutineScope = coroutineScope,
+                animatable = animatable,
+                animationsDisabled = animationsDisabled,
+                initialDismissedBound = dismissedBound,
+                initialExpandedBound = expandedBound,
+                initialCollapsedBound = collapsedBound,
+                initialAnchor = previousAnchor,
+            )
         }
 
-        BottomSheetState(
-            draggableState =
-                DraggableState { delta ->
-                    coroutineScope.launch(start = CoroutineStart.UNDISPATCHED) {
-                        animatable.snapTo(animatable.value - with(density) { delta.toDp() })
-                    }
-                },
-            onAnchorChanged = { previousAnchor = it },
-            coroutineScope = coroutineScope,
-            animatable = animatable,
-            animationsDisabled = animationsDisabled,
-            collapsedBound = collapsedBound,
-            initialAnchor = previousAnchor,
-        )
+    // Keep the single state instance in sync with the latest bounds (same pattern as rememberUpdatedState).
+    state.updateBounds(dismissedBound, expandedBound, collapsedBound)
+
+    // Whenever a bound changes (system insets arriving, navigation bar shown/hidden, window resize),
+    // move the sheet to the new position of its current anchor so the collapsed mini player always
+    // sits right above the bottom navigation bar.
+    LaunchedEffect(state, state.dismissedBound, state.expandedBound, state.collapsedBound) {
+        state.settleToTargetAnchor()
     }
+
+    return state
 }
 
 private class BottomSheetGestureRegion(private val view: View) {

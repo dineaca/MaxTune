@@ -956,4 +956,7 @@
     <string name="auto_download_on_like_mode_liked_more">\"さらに気に入った曲\"をダウンロード</string>
     <string name="auto_download_on_like_enable_liked_more">このオプションには\"さらに気に入った曲\"をオンにする必要があります。自動的にオンにしますか？</string>
     <string name="auto_download_on_like_liked_more_off">\"さらに気に入った曲\"がオフのため、曲はダウンロードされません</string>
+    <string name="auto_like_on_repeat">よく再生する曲を自動で「いいね！」</string>
+    <string name="auto_like_on_repeat_desc">一定回数以上再生した曲に自動的に「いいね！」を付けます。選択した割合以上を再生した場合のみ 1 回として数えます。再生回数は視聴履歴から集計され、この方法で「いいね！」が付くのは 1 曲につき 1 回だけです。ハートをタップしたときと同様に、「いいね！」はアカウントに同期されます</string>
+    <string name="auto_like_on_repeat_play_count">「いいね！」までの再生回数</string>
 </resources>

@@ -306,4 +306,7 @@
     <string name="auto_download_on_like_mode_liked_more">\"आरो पसिन्न कएल गीत\" पर डाउनलोड करू</string>
     <string name="auto_download_on_like_enable_liked_more">एहि विकल्पक लेल \"आरो पसिन्न कएल गीत\" चालू हेबाक चाही। एकरा स्वचालित रूपसँ चालू करी?</string>
     <string name="auto_download_on_like_liked_more_off">\"आरो पसिन्न कएल गीत\" बंद अछि, तेँ कोनो गीत डाउनलोड नहि होयत</string>
+    <string name="auto_like_on_repeat">बेर-बेर बजाओल गेल गीत स्वचालित रूपसँ पसिन्न करू</string>
+    <string name="auto_like_on_repeat_desc">गीत पर्याप्त बेर बजाओल गेलापर ओकरा स्वचालित रूपसँ पसिन्न करैत अछि। एक बेर बजाओल गेल तखने गिनल जाइत अछि जँ गीतक कम सँ कम चुनल प्रतिशत बाजल हुअय। बजाओल गेल बेर अहाँक सुनबाक इतिहाससँ गिनल जाइत अछि, आ कोनो गीत एहि तरहेँ मात्र एक बेर पसिन्न कएल जाइत अछि। हृदय पर टैप करबाक जकाँ, ई पसिन्न अहाँक खातासँ सिंक होइत अछि</string>
+    <string name="auto_like_on_repeat_play_count">पसिन्न करबासँ पहिने बजाओल गेल बेर</string>
 </resources>

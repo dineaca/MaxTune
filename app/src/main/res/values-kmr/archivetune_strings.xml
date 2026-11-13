@@ -269,4 +269,7 @@
     <string name="auto_download_on_like_mode_liked_more">\"Stranên bêtir hezkirî\" dakêşe</string>
     <string name="auto_download_on_like_enable_liked_more">Ev vebijêrk dixwaze ku \"Stranên bêtir hezkirî\" çalak be. Bi xweserî çalak bibe?</string>
     <string name="auto_download_on_like_liked_more_off">\"Stranên bêtir hezkirî\" neçalak e, ji ber vê yekê tu stran nayên daxistin</string>
+    <string name="auto_like_on_repeat">Stranên pir hatine lêdan bi xweserî hez bike</string>
+    <string name="auto_like_on_repeat_desc">Dema ku te stranek têra xwe lê da, wê bi xweserî hez dike. Lêdan tenê dema tê hesibandin ku herî kêm sedeya hilbijartî ji stranê hatibe lêdan. Lêdan ji dîroka guhdariya te têne hesibandin û stran bi vî rengî tenê carekê tê hezkirin. Mîna tikandina li dil, hezkirin bi hesabê te re tê hevdemkirin</string>
+    <string name="auto_like_on_repeat_play_count">Lêdan berî hezkirinê</string>
 </resources>

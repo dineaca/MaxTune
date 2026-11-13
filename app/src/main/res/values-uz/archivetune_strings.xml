@@ -272,4 +272,7 @@
     <string name="auto_download_on_like_mode_liked_more">Ko\'proq yoqqan qo\'shiqlarni yuklab olish</string>
     <string name="auto_download_on_like_enable_liked_more">Bu variant uchun \"Ko\'proq yoqqan qo\'shiqlar\" yoqilgan bo\'lishi kerak. Avtomatik yoqilsinmi?</string>
     <string name="auto_download_on_like_liked_more_off">\"Ko\'proq yoqqan qo\'shiqlar\" o\'chirilgan, shuning uchun hech qanday qo\'shiq yuklab olinmaydi</string>
+    <string name="auto_like_on_repeat">Tez-tez ijro etilganlarni avtomatik yoqtirish</string>
+    <string name="auto_like_on_repeat_desc">Qo\'shiq yetarlicha ko\'p ijro etilgandan keyin uni avtomatik yoqtiradi. Ijro faqat qo\'shiqning kamida tanlangan foizi ijro etilgandagina hisoblanadi. Ijrolar tinglash tarixingizdan hisoblanadi va qo\'shiq bu usulda faqat bir marta yoqtiriladi. Yurak tugmasini bosgandagi kabi, yoqtirish hisobingiz bilan sinxronlanadi</string>
+    <string name="auto_like_on_repeat_play_count">Yoqtirishdan oldingi ijrolar</string>
 </resources>

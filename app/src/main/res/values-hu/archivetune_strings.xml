@@ -269,4 +269,7 @@
     <string name="auto_download_on_like_mode_liked_more">Letöltés a \"Még jobban kedvelt számok\" esetén</string>
     <string name="auto_download_on_like_enable_liked_more">Ehhez a beállításhoz be kell kapcsolni a \"Még jobban kedvelt számok\" funkciót. Bekapcsolod automatikusan?</string>
     <string name="auto_download_on_like_liked_more_off">A \"Még jobban kedvelt számok\" ki van kapcsolva, ezért egyetlen szám sem töltődik le</string>
+    <string name="auto_like_on_repeat">Gyakran lejátszottak automatikus kedvelése</string>
+    <string name="auto_like_on_repeat_desc">Automatikusan kedvel egy számot, ha már elég sokszor lejátszottad. Lejátszásnak csak az számít, ha a szám legalább a kiválasztott százaléka lejátszásra került. A lejátszásokat a lejátszási előzményeid alapján számoljuk, és egy számot csak egyszer kedvel így az alkalmazás. Akárcsak a szívre koppintásnál, a kedvelés szinkronizálódik a fiókoddal</string>
+    <string name="auto_like_on_repeat_play_count">Lejátszások száma kedvelés előtt</string>
 </resources>

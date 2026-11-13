@@ -154,6 +154,15 @@ import moe.rukamori.archivetune.constants.LikedMoreSongsKey
 import moe.rukamori.archivetune.constants.AutoDownloadOnRepeatKey
 import moe.rukamori.archivetune.constants.AutoDownloadOnRepeatPercentageKey
 import moe.rukamori.archivetune.constants.AutoDownloadOnRepeatPlayCountKey
+import moe.rukamori.archivetune.constants.AUTO_LIKE_ON_REPEAT_PERCENTAGE_DEFAULT
+import moe.rukamori.archivetune.constants.AUTO_LIKE_ON_REPEAT_PERCENTAGE_MAX
+import moe.rukamori.archivetune.constants.AUTO_LIKE_ON_REPEAT_PERCENTAGE_MIN
+import moe.rukamori.archivetune.constants.AUTO_LIKE_ON_REPEAT_PLAY_COUNT_DEFAULT
+import moe.rukamori.archivetune.constants.AUTO_LIKE_ON_REPEAT_PLAY_COUNT_MAX
+import moe.rukamori.archivetune.constants.AUTO_LIKE_ON_REPEAT_PLAY_COUNT_MIN
+import moe.rukamori.archivetune.constants.AutoLikeOnRepeatKey
+import moe.rukamori.archivetune.constants.AutoLikeOnRepeatPercentageKey
+import moe.rukamori.archivetune.constants.AutoLikeOnRepeatPlayCountKey
 import moe.rukamori.archivetune.constants.AutoLoadMoreKey
 import moe.rukamori.archivetune.constants.CacheNextTrackKey
 import moe.rukamori.archivetune.constants.AutoPlaybackButton
@@ -284,6 +293,7 @@ import moe.rukamori.archivetune.together.TogetherPlaybackSync
 import moe.rukamori.archivetune.ui.screens.settings.DiscordPresenceManager
 import moe.rukamori.archivetune.ui.screens.settings.ListenBrainzManager
 import moe.rukamori.archivetune.utils.AppToast
+import moe.rukamori.archivetune.utils.AutoLikedSongs
 import moe.rukamori.archivetune.utils.CoilBitmapLoader
 import moe.rukamori.archivetune.utils.NetworkConnectivityObserver
 import moe.rukamori.archivetune.utils.PendingYouTubeSyncStore
@@ -658,6 +668,13 @@ class MusicService :
     private var crossfadeProgress = 0f
     private var crossfadeHandoffProgress = 0f
     private var crossfadePlaybackRequested = false
+
+    /**
+     * Why playWhenReady last changed. The Player API does not expose it, and it is what tells the
+     * pause the crossfade asks ExoPlayer for at the end of the outgoing song
+     * ([Player.PLAY_WHEN_READY_CHANGE_REASON_END_OF_MEDIA_ITEM]) apart from a user or system pause.
+     */
+    private var lastPlayWhenReadyChangeReason = Player.PLAY_WHEN_READY_CHANGE_REASON_USER_REQUEST
     private var crossfadeSuppressedMediaId: String? = null
     private val secondaryCrossfadeListener =
         object : Player.Listener {
@@ -3071,7 +3088,7 @@ class MusicService :
         sleepTimer.clear()
         crossfadeTriggerJob?.cancel()
         crossfadeTriggerJob = null
-        cancelCrossfade(resetVolume = true, resetPauseAtEnd = true)
+        cancelCrossfade(resetVolume = true, resetPauseAtEnd = true, resumeEndOfItemPause = false)
         releaseSecondaryCrossfadePlayer()
         player.pause()
         player.playWhenReady = false
@@ -3637,10 +3654,18 @@ class MusicService :
         return C.INDEX_UNSET
     }
 
+    /**
+     * @param resumeEndOfItemPause resume the song when the crossfade being cancelled had already
+     *   paused it at the end of the outgoing song. Callers that stop or replace playback anyway pass
+     *   `false`; for every other caller the cancelled crossfade was the only thing meant to resume it.
+     */
     private fun cancelCrossfade(
         resetVolume: Boolean,
         resetPauseAtEnd: Boolean,
+        resumeEndOfItemPause: Boolean = true,
     ) {
+        val wasCrossfadePlaying =
+            (isCrossfading || crossfadeHandoffInProgress) && crossfadePlaybackRequested
         crossfadeTriggerJob?.cancel()
         crossfadeTriggerJob = null
         crossfadeJob?.cancel()
@@ -3658,6 +3683,50 @@ class MusicService :
         if (resetVolume && ::player.isInitialized) {
             applyEffectiveVolumeImmediately()
         }
+        if (resumeEndOfItemPause && wasCrossfadePlaying) {
+            resumeIfPausedAtCrossfadeEnd("crossfade_cancelled")
+        }
+    }
+
+    /**
+     * Resumes a song that is paused only because a crossfade asked ExoPlayer to stop at the end of
+     * the outgoing song ([ExoPlayer.setPauseAtEndOfMediaItems]) and then never took over: it was
+     * cancelled (an audio route change, a seek, a queue change), or its own resume was swallowed
+     * because ExoPlayer had paused on the playback thread before the app thread learned of it.
+     * Nothing else in the app pauses with [Player.PLAY_WHEN_READY_CHANGE_REASON_END_OF_MEDIA_ITEM].
+     *
+     * Left alone, the queue stopped at a song change with the screen locked, and once Media3's
+     * foreground timeout ran out the system stopped the service and the app looked closed.
+     */
+    private fun resumeIfPausedAtCrossfadeEnd(source: String) {
+        if (!::player.isInitialized || !::sleepTimer.isInitialized) return
+        if (player.playWhenReady) return
+        if (lastPlayWhenReadyChangeReason != Player.PLAY_WHEN_READY_CHANGE_REASON_END_OF_MEDIA_ITEM) return
+        if (isCrossfading || crossfadeHandoffInProgress) return
+        val mediaId = player.currentMediaItem?.mediaId ?: return
+        // "Pause at the end of the song" from the sleep timer is a pause the user asked for.
+        if (sleepTimer.pauseWhenSongEnd) return
+
+        val duration = player.duration
+        val atEndOfItem =
+            player.playbackState == Player.STATE_ENDED ||
+                (duration != C.TIME_UNSET && duration > 0L && player.currentPosition >= duration - CROSSFADE_END_GUARD_MS)
+        val nextIndex = player.nextMediaItemIndex
+        // The last song of the queue ends here like it would without a crossfade.
+        if (atEndOfItem && nextIndex == C.INDEX_UNSET) return
+
+        // Logged as an error so it reaches the error log archive: it marks a crossfade path that
+        // failed to hand over, which is otherwise invisible.
+        Timber.tag(TAG).e(
+            "Playback paused itself at the end of %s after a crossfade (%s); resuming%s",
+            mediaId,
+            source,
+            if (atEndOfItem) " with the next song" else "",
+        )
+        if (atEndOfItem) {
+            player.seekTo(nextIndex, 0L)
+        }
+        player.play()
     }
 
     private fun abortCrossfadeAndResumePrimary(reason: String) {
@@ -3673,7 +3742,8 @@ class MusicService :
         crossfadeSuppressedMediaId = currentMediaId
 
         Timber.tag(TAG).w("Falling back to primary playback after crossfade failure: reason=%s", reason)
-        cancelCrossfade(resetVolume = true, resetPauseAtEnd = true)
+        // Resumes below on its own, moving to the next song when the outgoing one already ended.
+        cancelCrossfade(resetVolume = true, resetPauseAtEnd = true, resumeEndOfItemPause = false)
 
         if (!shouldResumePlayback || player.currentMediaItem == null) return
 
@@ -4864,7 +4934,7 @@ class MusicService :
         cancelPendingPlaybackResumes()
         wasAutoPausedByDeviceMute = false
         unregisterMuteRecoveryObserver()
-        cancelCrossfade(resetVolume = true, resetPauseAtEnd = true)
+        cancelCrossfade(resetVolume = true, resetPauseAtEnd = true, resumeEndOfItemPause = false)
         player.playWhenReady = false
         player.pause()
         abandonAudioFocus()
@@ -5000,7 +5070,7 @@ class MusicService :
         }
         cancelRestoredQueueHydration()
         ensureScopesActive()
-        cancelCrossfade(resetVolume = true, resetPauseAtEnd = true)
+        cancelCrossfade(resetVolume = true, resetPauseAtEnd = true, resumeEndOfItemPause = false)
         cancelInfiniteQueueBootstrap()
         suppressAutoPlayback = false
         currentQueue = queue
@@ -5353,7 +5423,7 @@ class MusicService :
         cancelRestoredQueueHydration()
         cancelInfiniteQueueBootstrap()
         suppressAutoPlayback = true
-        cancelCrossfade(resetVolume = true, resetPauseAtEnd = true)
+        cancelCrossfade(resetVolume = true, resetPauseAtEnd = true, resumeEndOfItemPause = false)
         clearAutomix()
         currentQueue = EmptyQueue
         queueTitle = null
@@ -5434,7 +5504,7 @@ class MusicService :
         // A blocked or hidden song is not played, exactly as when it is added with "Play next".
         if (allowedItems.isEmpty()) return true
         suppressAutoPlayback = false
-        cancelCrossfade(resetVolume = true, resetPauseAtEnd = true)
+        cancelCrossfade(resetVolume = true, resetPauseAtEnd = true, resumeEndOfItemPause = false)
         val insertionIndex = player.currentMediaItemIndex + 1
         val playNextShuffleOrder =
             if (player.shuffleModeEnabled) {
@@ -7119,47 +7189,53 @@ class MusicService :
                         return@launch
                     }
 
-                // Check if auto-download on like is enabled and the song now has the like state the
-                // chosen mode reacts to. A download that is completed or still in progress is left
-                // alone: re-adding it would move a completed download back to QUEUED (e.g. liked ->
-                // liked more). Failed or stopped downloads are re-added so liking retries them.
-                val autoDownloadOnLikeMode =
-                    dataStore[AutoDownloadOnLikeModeKey].toEnum(AutoDownloadOnLikeMode.LIKED)
-                val likeTriggersDownload =
-                    when (autoDownloadOnLikeMode) {
-                        AutoDownloadOnLikeMode.LIKED -> song.liked
-                        AutoDownloadOnLikeMode.LIKED_MORE -> song.likedMore
-                    }
-                val existingDownloadState = downloadUtil.downloads.value[song.id]?.state
-                val alreadyDownloading =
-                    existingDownloadState == androidx.media3.exoplayer.offline.Download.STATE_COMPLETED ||
-                        existingDownloadState == androidx.media3.exoplayer.offline.Download.STATE_DOWNLOADING ||
-                        existingDownloadState == androidx.media3.exoplayer.offline.Download.STATE_QUEUED ||
-                        existingDownloadState == androidx.media3.exoplayer.offline.Download.STATE_RESTARTING
-                if (!song.isLocal &&
-                    dataStore.get(AutoDownloadOnLikeKey, false) &&
-                    likeTriggersDownload &&
-                    !alreadyDownloading
-                ) {
-                    // Trigger download for the liked song
-                    val downloadRequest =
-                        androidx.media3.exoplayer.offline.DownloadRequest
-                            .Builder(song.id, song.id.toUri())
-                            .setCustomCacheKey(song.id)
-                            .setData(song.title.toByteArray())
-                            .build()
-                    androidx.media3.exoplayer.offline.DownloadService.sendAddDownload(
-                        this@MusicService,
-                        ExoDownloadService::class.java,
-                        downloadRequest,
-                        false,
-                    )
-                }
+                maybeAutoDownloadLikedSong(song)
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
                 reportException(error)
             }
+        }
+    }
+
+    /**
+     * Starts the "Auto download on like" download for [song] when that option is enabled and the
+     * song now has the like state the chosen mode reacts to. A download that is completed or still
+     * in progress is left alone: re-adding it would move a completed download back to QUEUED (e.g.
+     * liked -> liked more). Failed or stopped downloads are re-added so liking retries them.
+     */
+    private fun maybeAutoDownloadLikedSong(song: SongEntity) {
+        val autoDownloadOnLikeMode =
+            dataStore[AutoDownloadOnLikeModeKey].toEnum(AutoDownloadOnLikeMode.LIKED)
+        val likeTriggersDownload =
+            when (autoDownloadOnLikeMode) {
+                AutoDownloadOnLikeMode.LIKED -> song.liked
+                AutoDownloadOnLikeMode.LIKED_MORE -> song.likedMore
+            }
+        val existingDownloadState = downloadUtil.downloads.value[song.id]?.state
+        val alreadyDownloading =
+            existingDownloadState == androidx.media3.exoplayer.offline.Download.STATE_COMPLETED ||
+                existingDownloadState == androidx.media3.exoplayer.offline.Download.STATE_DOWNLOADING ||
+                existingDownloadState == androidx.media3.exoplayer.offline.Download.STATE_QUEUED ||
+                existingDownloadState == androidx.media3.exoplayer.offline.Download.STATE_RESTARTING
+        if (!song.isLocal &&
+            dataStore.get(AutoDownloadOnLikeKey, false) &&
+            likeTriggersDownload &&
+            !alreadyDownloading
+        ) {
+            // Trigger download for the liked song
+            val downloadRequest =
+                androidx.media3.exoplayer.offline.DownloadRequest
+                    .Builder(song.id, song.id.toUri())
+                    .setCustomCacheKey(song.id)
+                    .setData(song.title.toByteArray())
+                    .build()
+            androidx.media3.exoplayer.offline.DownloadService.sendAddDownload(
+                this,
+                ExoDownloadService::class.java,
+                downloadRequest,
+                false,
+            )
         }
     }
 
@@ -7756,6 +7832,71 @@ class MusicService :
         }
     }
 
+    /**
+     * Likes a song the listener keeps coming back to.
+     *
+     * A play qualifies once it covered at least [AutoLikeOnRepeatPercentageKey] percent of the track,
+     * and the song is liked as soon as [AutoLikeOnRepeatPlayCountKey] such plays are on record. The
+     * tally is read from the listen history, so a song only makes progress towards the threshold
+     * while history recording is enabled.
+     *
+     * Only ever adds a like, and at most once per song: songs that are already liked (or liked more)
+     * are left untouched, and a song whose auto-like the listener removed is never liked again by
+     * this option ([AutoLikedSongs]). The like goes through [SyncUtils.likeSong] like a tap on the
+     * heart, so it reaches YouTube Music when sync is enabled, and it can start an "Auto download on
+     * like" download.
+     *
+     * Called after the current session's event has been written, so this play is already counted.
+     */
+    private suspend fun maybeAutoLikeFrequentlyPlayedSong(mediaId: String) {
+        try {
+            if (!dataStore.get(AutoLikeOnRepeatKey, false)) return
+            if (AutoLikedSongs.contains(this, mediaId)) return
+
+            val song = database.song(mediaId).first() ?: return
+            if (song.song.liked || song.song.isPodcast) return
+
+            val percentage =
+                dataStore
+                    .get(AutoLikeOnRepeatPercentageKey, AUTO_LIKE_ON_REPEAT_PERCENTAGE_DEFAULT)
+                    .coerceIn(
+                        AUTO_LIKE_ON_REPEAT_PERCENTAGE_MIN,
+                        AUTO_LIKE_ON_REPEAT_PERCENTAGE_MAX,
+                    )
+            val requiredPlays =
+                dataStore
+                    .get(AutoLikeOnRepeatPlayCountKey, AUTO_LIKE_ON_REPEAT_PLAY_COUNT_DEFAULT)
+                    .coerceIn(
+                        AUTO_LIKE_ON_REPEAT_PLAY_COUNT_MIN,
+                        AUTO_LIKE_ON_REPEAT_PLAY_COUNT_MAX,
+                    )
+
+            val qualifyingPlays = database.countPlaysReachingDurationPercentage(mediaId, percentage)
+            if (qualifyingPlays < requiredPlays) return
+
+            val result =
+                toggleLikeMutex.withLock {
+                    // Re-read under the lock: the listener may have liked the song in the meantime,
+                    // and toggling that state would unlike it.
+                    val currentSong = database.getSongById(mediaId)?.song ?: return@withLock null
+                    if (currentSong.liked) return@withLock null
+                    syncUtils.likeSong(currentSong.toggleLike())
+                } ?: return
+
+            val likedSong =
+                result.getOrElse { error ->
+                    reportException(error)
+                    return
+                }
+            AutoLikedSongs.mark(this, mediaId)
+            maybeAutoDownloadLikedSong(likedSong)
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Throwable) {
+            reportException(error)
+        }
+    }
+
     private suspend fun insertPlaybackHistoryEvent(
         mediaId: String,
         playTimeMs: Long,
@@ -8049,7 +8190,8 @@ class MusicService :
         if (playbackState == Player.STATE_ENDED || playbackState == Player.STATE_IDLE) {
             enqueueCurrentHistorySessionForFinalization()
             if (!isCrossfading || playbackState == Player.STATE_IDLE) {
-                cancelCrossfade(resetVolume = true, resetPauseAtEnd = true)
+                // ENDED is the end of the queue and IDLE a failure that error recovery handles.
+                cancelCrossfade(resetVolume = true, resetPauseAtEnd = true, resumeEndOfItemPause = false)
             }
             if (playbackState == Player.STATE_ENDED &&
                 !suppressAutoPlayback &&
@@ -8088,6 +8230,7 @@ class MusicService :
         reason: Int,
     ) {
         super.onPlayWhenReadyChanged(playWhenReady, reason)
+        lastPlayWhenReadyChangeReason = reason
         if (!playWhenReady && !preservingPlaybackResume) {
             cancelPendingPlaybackResumes()
         }
@@ -8121,6 +8264,13 @@ class MusicService :
             crossfadeTriggerJob = null
             localPlayer.pauseAtEndOfMediaItems = false
             releaseSecondaryCrossfadePlayer()
+            if (reason == Player.PLAY_WHEN_READY_CHANGE_REASON_END_OF_MEDIA_ITEM) {
+                // ExoPlayer paused at the end of the outgoing song on its playback thread, but the
+                // pause reached this thread only after the crossfade had already finished or been
+                // cancelled, so nothing is left to take over. This used to be read as a user pause.
+                // Resumed from a fresh main-loop pass, outside the player's listener dispatch.
+                scope.launch { resumeIfPausedAtCrossfadeEnd("late_end_of_item_pause") }
+            }
         }
     }
 
@@ -9903,6 +10053,7 @@ class MusicService :
                 }
 
                 maybeAutoDownloadFrequentlyPlayedSong(mediaId)
+                maybeAutoLikeFrequentlyPlayedSong(mediaId)
 
                 if (pendingResult?.remoteRegistered != true) {
                     registerRemotePlaybackHistory(mediaId)
@@ -10265,7 +10416,7 @@ class MusicService :
         playbackErrorRecoveryJob?.cancel()
         effectiveVolumeRampJob?.cancel()
         effectiveVolumeRampJob = null
-        cancelCrossfade(resetVolume = false, resetPauseAtEnd = true)
+        cancelCrossfade(resetVolume = false, resetPauseAtEnd = true, resumeEndOfItemPause = false)
         audioRouteRecoveryJob?.cancel()
         if (audioDeviceCallbackRegistered) {
             audioManager.unregisterAudioDeviceCallback(audioDeviceCallback)

@@ -487,4 +487,7 @@
     <string name="auto_download_on_like_mode_liked_more">I-download ang mas marami pang nagustuhang kanta</string>
     <string name="auto_download_on_like_enable_liked_more">Kailangang naka-on ang \"Mas marami pang kantang nagustuhan\" para sa opsyong ito. I-on ito nang awtomatiko?</string>
     <string name="auto_download_on_like_liked_more_off">Naka-off ang \"Mas marami pang kantang nagustuhan\", kaya walang kantang made-download</string>
+    <string name="auto_like_on_repeat">Awtomatikong i-like ang madalas patugtugin</string>
+    <string name="auto_like_on_repeat_desc">Awtomatikong nila-like ang isang kanta kapag madalas mo na itong napatugtog. Mabibilang lang ang pagpapatugtog kapag napatugtog ang kahit man lang piniling porsyento ng kanta. Binibilang ang mga pagpapatugtog mula sa iyong kasaysayan ng pakikinig, at isang beses lang nila-like ang kanta sa ganitong paraan. Tulad ng pag-tap sa puso, sini-sync sa iyong account ang like</string>
+    <string name="auto_like_on_repeat_play_count">Mga pagpapatugtog bago mag-like</string>
 </resources>

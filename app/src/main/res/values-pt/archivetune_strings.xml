@@ -276,4 +276,7 @@
     <string name="auto_download_on_like_mode_liked_more">Transferir as \"Músicas favoritas\"</string>
     <string name="auto_download_on_like_enable_liked_more">Esta opção requer que \"Músicas favoritas\" esteja ativado. Ativar automaticamente?</string>
     <string name="auto_download_on_like_liked_more_off">\"Músicas favoritas\" está desativado, por isso não são transferidas músicas</string>
+    <string name="auto_like_on_repeat">Gostar automaticamente das mais tocadas</string>
+    <string name="auto_like_on_repeat_desc">Gosta de uma música automaticamente depois de a teres tocado vezes suficientes. Uma reprodução só conta quando pelo menos a percentagem escolhida da música foi tocada. As reproduções são contadas a partir do teu histórico de músicas ouvidas e uma música só recebe um gosto desta forma uma única vez. Tal como ao tocares no coração, o gosto é sincronizado com a tua conta</string>
+    <string name="auto_like_on_repeat_play_count">Reproduções antes de gostar</string>
 </resources>

@@ -948,4 +948,7 @@
     <string name="auto_download_on_like_mode_liked_more">Tải xuống khi thích nhiều hơn</string>
     <string name="auto_download_on_like_enable_liked_more">Tùy chọn này cần bật \"Thích nhiều hơn\". Tự động bật?</string>
     <string name="auto_download_on_like_liked_more_off">\"Thích nhiều hơn\" đang tắt nên không có bài hát nào được tải xuống</string>
+    <string name="auto_like_on_repeat">Tự động thích bài hát nghe thường xuyên</string>
+    <string name="auto_like_on_repeat_desc">Tự động thích một bài hát khi bạn đã phát nó đủ nhiều lần. Một lượt phát chỉ được tính khi bài hát được phát ít nhất theo phần trăm đã chọn. Lượt phát được tính từ lịch sử nghe của bạn và một bài hát chỉ được thích theo cách này một lần. Giống như khi nhấn vào biểu tượng trái tim, lượt thích được đồng bộ với tài khoản của bạn</string>
+    <string name="auto_like_on_repeat_play_count">Số lượt phát trước khi thích</string>
 </resources>

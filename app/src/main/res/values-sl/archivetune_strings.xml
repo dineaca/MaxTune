@@ -283,4 +283,7 @@
     <string name="auto_download_on_like_mode_liked_more">Prenesi \"Bolj všečkane skladbe\"</string>
     <string name="auto_download_on_like_enable_liked_more">Ta možnost zahteva, da je vklopljeno \"Bolj všečkane skladbe\". Ali naj se vklopi samodejno?</string>
     <string name="auto_download_on_like_liked_more_off">\"Bolj všečkane skladbe\" je izklopljeno, zato se nobena skladba ne prenese</string>
+    <string name="auto_like_on_repeat">Samodejno všečkanje pogosto predvajanih</string>
+    <string name="auto_like_on_repeat_desc">Skladbo samodejno všečka, ko jo predvajate dovolikrat. Predvajanje se šteje le, če je bil predvajan vsaj izbrani odstotek skladbe. Predvajanja se štejejo iz vaše zgodovine poslušanja, skladba pa se na ta način všečka le enkrat. Tako kot pri dotiku srca se všeček sinhronizira z vašim računom</string>
+    <string name="auto_like_on_repeat_play_count">Število predvajanj pred všečkanjem</string>
 </resources>

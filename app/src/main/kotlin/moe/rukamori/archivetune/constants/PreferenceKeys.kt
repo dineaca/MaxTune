@@ -400,6 +400,20 @@ const val AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_DEFAULT = 3
 const val AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_MIN = 1
 const val AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_MAX = 20
 
+// Auto-like a song once it has been listened to often enough: every play that reached at least
+// AutoLikeOnRepeatPercentageKey percent of the track counts, and the song is liked once
+// AutoLikeOnRepeatPlayCountKey such plays have been recorded. Songs are only ever liked, never unliked.
+val AutoLikeOnRepeatKey = booleanPreferencesKey("autoLikeOnRepeat")
+val AutoLikeOnRepeatPercentageKey = intPreferencesKey("autoLikeOnRepeatPercentage")
+val AutoLikeOnRepeatPlayCountKey = intPreferencesKey("autoLikeOnRepeatPlayCount")
+
+const val AUTO_LIKE_ON_REPEAT_PERCENTAGE_DEFAULT = 80
+const val AUTO_LIKE_ON_REPEAT_PERCENTAGE_MIN = 10
+const val AUTO_LIKE_ON_REPEAT_PERCENTAGE_MAX = 100
+const val AUTO_LIKE_ON_REPEAT_PLAY_COUNT_DEFAULT = 5
+const val AUTO_LIKE_ON_REPEAT_PLAY_COUNT_MIN = 1
+const val AUTO_LIKE_ON_REPEAT_PLAY_COUNT_MAX = 20
+
 // Whole-song caching of the upcoming track, so the change-over is not interrupted.
 val CacheNextTrackKey = booleanPreferencesKey("cacheNextTrack")
 

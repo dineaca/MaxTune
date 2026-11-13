@@ -269,4 +269,7 @@
     <string name="auto_download_on_like_mode_liked_more">Ladda ned \"Gillade fler låtar\"</string>
     <string name="auto_download_on_like_enable_liked_more">Det här alternativet kräver att \"Gillade fler låtar\" är aktiverat. Aktivera automatiskt?</string>
     <string name="auto_download_on_like_liked_more_off">\"Gillade fler låtar\" är avstängt, så inga låtar laddas ned</string>
+    <string name="auto_like_on_repeat">Gilla ofta spelade automatiskt</string>
+    <string name="auto_like_on_repeat_desc">Gillar en låt automatiskt när du har spelat den tillräckligt många gånger. En uppspelning räknas bara om minst den valda procentandelen av låten har spelats. Uppspelningar räknas från din lyssningshistorik, och en låt gillas på detta sätt bara en gång. Precis som när du trycker på hjärtat synkroniseras gillandet med ditt konto</string>
+    <string name="auto_like_on_repeat_play_count">Uppspelningar före gillande</string>
 </resources>

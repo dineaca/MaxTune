@@ -60,6 +60,13 @@ val settingsSearchIndex: List<SettingsSearchEntry> =
             route = "settings/player_screen",
         ),
         SettingsSearchEntry(
+            key = "settings/player_screen/auto_like_on_repeat",
+            titleRes = R.string.auto_like_on_repeat,
+            summaryRes = R.string.auto_like_on_repeat_desc,
+            screenTitleRes = R.string.settings_player_screen_title,
+            route = "settings/player_screen",
+        ),
+        SettingsSearchEntry(
             key = "settings/player_screen/previous_restart_threshold",
             titleRes = R.string.previous_restart_threshold_button,
             screenTitleRes = R.string.settings_player_screen_title,

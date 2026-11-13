@@ -973,4 +973,7 @@
     <string name="auto_download_on_like_mode_liked_more">Baixar as \"Mais curtidas\"</string>
     <string name="auto_download_on_like_enable_liked_more">Esta opção exige que \"Mais curtidas\" esteja ativado. Ativar automaticamente?</string>
     <string name="auto_download_on_like_liked_more_off">\"Mais curtidas\" está desativado, então nenhuma música é baixada</string>
+    <string name="auto_like_on_repeat">Curtir automaticamente músicas muito tocadas</string>
+    <string name="auto_like_on_repeat_desc">Curte uma música automaticamente depois que você a tocar vezes suficientes. Uma reprodução só conta quando pelo menos a porcentagem escolhida da música foi tocada. As reproduções são contadas a partir do seu histórico de escuta, e uma música só é curtida dessa forma uma única vez. Assim como ao tocar no coração, a curtida é sincronizada com a sua conta</string>
+    <string name="auto_like_on_repeat_play_count">Reproduções antes de curtir</string>
 </resources>

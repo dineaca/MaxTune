@@ -1023,4 +1023,7 @@
     <string name="auto_download_on_like_mode_liked_more">Download on liked more songs</string>
     <string name="auto_download_on_like_enable_liked_more">This option needs \"Liked more songs\" to be turned on. Turn it on automatically?</string>
     <string name="auto_download_on_like_liked_more_off">\"Liked more songs\" is turned off, so no songs are downloaded</string>
+    <string name="auto_like_on_repeat">Auto like frequently played</string>
+    <string name="auto_like_on_repeat_desc">Likes a song automatically once you have played it often enough. A play counts only when at least the chosen percent of the song was played. Plays are counted from your listen history, and a song is liked this way only once. As with a tap on the heart, the like is synced to your account</string>
+    <string name="auto_like_on_repeat_play_count">Plays before liking</string>
 </resources>

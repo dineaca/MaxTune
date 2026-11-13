@@ -996,4 +996,7 @@
     <string name="auto_download_on_like_mode_liked_more">Unduh untuk \"Lagu lebih disukai\"</string>
     <string name="auto_download_on_like_enable_liked_more">Opsi ini memerlukan \"Lagu lebih disukai\" diaktifkan. Aktifkan secara otomatis?</string>
     <string name="auto_download_on_like_liked_more_off">\"Lagu lebih disukai\" dinonaktifkan, sehingga tidak ada lagu yang diunduh</string>
+    <string name="auto_like_on_repeat">Sukai otomatis lagu yang sering diputar</string>
+    <string name="auto_like_on_repeat_desc">Menyukai lagu secara otomatis setelah Anda cukup sering memutarnya. Pemutaran dihitung hanya jika setidaknya persentase lagu yang dipilih telah diputar. Pemutaran dihitung dari riwayat mendengarkan Anda, dan lagu hanya disukai dengan cara ini satu kali. Seperti saat mengetuk ikon hati, suka ini disinkronkan ke akun Anda</string>
+    <string name="auto_like_on_repeat_play_count">Pemutaran sebelum disukai</string>
 </resources>

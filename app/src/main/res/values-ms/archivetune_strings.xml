@@ -320,4 +320,7 @@
     <string name="auto_download_on_like_mode_liked_more">Muat turun untuk \"Lagu lebih disukai\"</string>
     <string name="auto_download_on_like_enable_liked_more">Pilihan ini memerlukan \"Lagu lebih disukai\" dihidupkan. Hidupkan secara automatik?</string>
     <string name="auto_download_on_like_liked_more_off">\"Lagu lebih disukai\" dimatikan, jadi tiada lagu dimuat turun</string>
+    <string name="auto_like_on_repeat">Suka automatik lagu yang kerap dimainkan</string>
+    <string name="auto_like_on_repeat_desc">Menyukai lagu secara automatik setelah anda memainkannya cukup kerap. Satu main dikira hanya apabila sekurang-kurangnya peratusan lagu yang dipilih telah dimainkan. Bilangan main dikira daripada sejarah dengar anda, dan sesebuah lagu hanya disukai dengan cara ini sekali. Seperti ketukan pada ikon hati, sukaan itu disegerakkan ke akaun anda</string>
+    <string name="auto_like_on_repeat_play_count">Bilangan main sebelum menyukai</string>
 </resources>

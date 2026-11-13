@@ -347,4 +347,7 @@
     <string name="auto_download_on_like_mode_liked_more">Pobieraj \"Bardziej polubione piosenki\"</string>
     <string name="auto_download_on_like_enable_liked_more">Ta opcja wymaga włączenia funkcji \"Bardziej polubione piosenki\". Włączyć automatycznie?</string>
     <string name="auto_download_on_like_liked_more_off">Funkcja \"Bardziej polubione piosenki\" jest wyłączona, więc żadne piosenki nie będą pobierane</string>
+    <string name="auto_like_on_repeat">Automatycznie polub często odtwarzane</string>
+    <string name="auto_like_on_repeat_desc">Automatycznie polubi piosenkę, gdy odtworzysz ją odpowiednio wiele razy. Odtworzenie liczy się tylko wtedy, gdy odtworzono co najmniej wybrany procent piosenki. Odtworzenia są liczone na podstawie historii słuchania, a piosenka jest w ten sposób polubiona tylko raz. Tak jak po stuknięciu ikony serca, polubienie jest synchronizowane z kontem</string>
+    <string name="auto_like_on_repeat_play_count">Odtworzenia przed polubieniem</string>
 </resources>
