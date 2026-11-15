@@ -1,3 +1,4 @@
+import com.android.build.api.variant.FilterConfiguration
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.util.Properties
 
@@ -61,6 +62,22 @@ val hasReleaseSigningConfig =
         releaseKeyPassword != null
 val abiSplitsEnabled =
     providers.gradleProperty("maxtune.abiSplits").orNull?.trim()?.toBooleanStrictOrNull() ?: true
+
+// APK file names: <app name>-v<version>-<distribution>-<device>-<abi>-<build type>.apk, for example
+// MaxTune-v16.0.0-gms-mobile-arm64-release.apk. The ABI uses the release asset names (arm64, armeabi,
+// x86, x86_64, universal). .github/workflows/build_apks.yml publishes the APKs under these names, and
+// the in-app updater (Updater.kt) finds its release asset by APK_BASE_NAME and the part after the
+// version.
+fun String.asFileNamePart(): String = replace(Regex("[^A-Za-z0-9._-]"), "_")
+val apkBaseName = rootProject.name.asFileNamePart()
+val apkAbiNames =
+    mapOf(
+        "arm64-v8a" to "arm64",
+        "armeabi-v7a" to "armeabi",
+        "x86" to "x86",
+        "x86_64" to "x86_64",
+    )
+
 android {
     namespace = "moe.rukamori.archivetune"
     compileSdk = 37
@@ -135,6 +152,7 @@ android {
                 ?: githubRepo
         buildConfigField("String", "RELEASE_GITHUB_OWNER", releaseGithubOwner.asBuildConfigString())
         buildConfigField("String", "RELEASE_GITHUB_REPO", releaseGithubRepo.asBuildConfigString())
+        buildConfigField("String", "APK_BASE_NAME", apkBaseName.asBuildConfigString())
     }
 
     flavorDimensions += listOf("distribution", "device")
@@ -455,6 +473,35 @@ androidComponents {
             generateIconPack,
             GenerateIconPackTask::manifestOutputFile,
         )
+
+        // APK file names, see apkBaseName. output-metadata.json lists the renamed files.
+        val flavorNames =
+            listOf("distribution", "device").mapNotNull { dimension ->
+                variant.productFlavors.firstOrNull { (flavorDimension, _) -> flavorDimension == dimension }?.second
+            }
+        variant.outputs.forEach { output ->
+            val abi =
+                output.filters
+                    .firstOrNull { filter -> filter.filterType == FilterConfiguration.FilterType.ABI }
+                    ?.identifier
+            val abiName = abi?.let { apkAbiNames[it] ?: it } ?: "universal"
+            // "v" + version, as in the release tags (v16.0.0); a version that already starts with "v"
+            // keeps a single one.
+            val versionPart =
+                output.versionName.orNull
+                    ?.takeIf { it.isNotBlank() }
+                    ?.let { versionName -> "v${versionName.removePrefix("v")}" }
+                    .orEmpty()
+            val fileNameParts =
+                listOf(apkBaseName, versionPart) +
+                    flavorNames +
+                    listOf(abiName, variant.buildType.orEmpty())
+            output.outputFileName.set(
+                fileNameParts
+                    .filter { part -> part.isNotBlank() }
+                    .joinToString("-") { part -> part.asFileNamePart() } + ".apk",
+            )
+        }
     }
 }
 

@@ -142,7 +142,7 @@ By default every build produces one APK per ABI (`armeabi-v7a`, `arm64-v8a`, `x8
 | `./gradlew :app:testGmsMobileDebugUnitTest` | Unit tests in `app/src/test` |
 | `./gradlew spotlessApply` | Formats Kotlin with ktfmt (Google style). It covers `app/src/debug`, `app/src/nightly` and `app/src/leakcanary` and runs automatically before every debug and nightly build |
 
-APKs are written to `app/build/outputs/apk/`.
+APKs are written to `app/build/outputs/apk/` and named `MaxTune-v<version>-<distribution>-<device>-<abi>-<build type>.apk`, for example `MaxTune-v16.0.0-gms-mobile-arm64-release.apk`. Releases also publish each APK under its old name, `app-<distribution>-<device>-<abi>-release.apk`, because the in-app updater of older versions only looks for that name.
 
 ### Release signing
 

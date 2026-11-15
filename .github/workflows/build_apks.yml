@@ -3,8 +3,10 @@ name: Build signed release APKs
 # Reusable workflow shared by "Build APKs" (build.yml) and "Bump to new version" (release.yml).
 # Each target is one Gradle variant (distribution + device). ABI splits make a single compile of a
 # variant produce every per-ABI APK plus the universal APK; `abis` picks which of them are signed and
-# uploaded. Uploaded files keep the names the in-app updater looks for:
-# app-<distribution>-<device>-<abi>-release.apk.
+# uploaded. Uploaded files keep the names Gradle gives them (apkBaseName in app/build.gradle.kts):
+# <app name>-v<version>-<distribution>-<device>-<abi>-release.apk, e.g. MaxTune-v16.0.0-gms-mobile-arm64-release.apk.
+# With `legacy-file-names`, each APK is also uploaded as app-<distribution>-<device>-<abi>-release.apk,
+# the only name the in-app updater of older versions looks for.
 #
 # Forks can run it too. Their builds look for updates in the fork's own releases, and without the
 # fork's own KEYSTORE/KEY_ALIAS/KEYSTORE_PASSWORD/KEY_PASSWORD secrets the APKs are signed with a
@@ -31,6 +33,12 @@ on:
         description: Days to keep the uploaded APKs (0 = repository default).
         type: number
         default: 1
+      legacy-file-names:
+        description: >-
+          Also upload each APK as app-<distribution>-<device>-<abi>-release.apk, for the in-app
+          updater of older versions and for fixed ".../releases/latest/download/<name>" links.
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -98,6 +106,7 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
           OFFICIAL_REPOSITORY: ${{ github.repository == 'dineaca/MaxTune' }}
+          LEGACY_FILE_NAMES: ${{ inputs.legacy-file-names }}
         run: |
           set -euo pipefail
           MISSING=()
@@ -151,7 +160,15 @@ jobs:
               cat "$METADATA"
               exit 1
             fi
-            TARGET="$OUT_DIR/app-$DISTRIBUTION-$DEVICE-$abi-release.apk"
+            # Gradle names the APK (see apkBaseName in app/build.gradle.kts); drop an "-unsigned" marker.
+            TARGET_NAME="$(basename "$UNSIGNED")"
+            TARGET_NAME="${TARGET_NAME/%-unsigned.apk/.apk}"
+            case "$TARGET_NAME" in
+              app-*) echo "::error::$TARGET_NAME has the old file name; app/build.gradle.kts did not rename it."; exit 1 ;;
+              *-"$DISTRIBUTION-$DEVICE-$abi"-release.apk) ;;
+              *) echo "::error::$TARGET_NAME does not end with -$DISTRIBUTION-$DEVICE-$abi-release.apk."; exit 1 ;;
+            esac
+            TARGET="$OUT_DIR/$TARGET_NAME"
             "$BUILD_TOOLS/zipalign" -f -p 4 "$RELEASE_DIR/$UNSIGNED" "$RUNNER_TEMP/aligned.apk"
             "$BUILD_TOOLS/apksigner" sign \
               --ks "$KEYSTORE_FILE" \
@@ -162,6 +179,10 @@ jobs:
               "$RUNNER_TEMP/aligned.apk"
             "$BUILD_TOOLS/apksigner" verify "$TARGET"
             echo "Signed $(basename "$TARGET") from $UNSIGNED"
+            if [ "$LEGACY_FILE_NAMES" = "true" ]; then
+              cp -- "$TARGET" "$OUT_DIR/app-$DISTRIBUTION-$DEVICE-$abi-release.apk"
+              echo "Copied it to app-$DISTRIBUTION-$DEVICE-$abi-release.apk"
+            fi
           done
 
       - name: Upload APKs

@@ -125,6 +125,9 @@ jobs:
         {"distribution":"foss","device":"mobile","abis":"universal"}]
       cache-read-only: false
       retention-days: 1
+      # Installs of older versions update only from app-<distribution>-<device>-<abi>-release.apk,
+      # and the homepage links to .../releases/latest/download/app-*-release.apk.
+      legacy-file-names: true
     secrets: inherit
 
   create-release:
@@ -232,13 +235,23 @@ jobs:
         run: |
           set -euo pipefail
 
-          MOBILE_UNIVERSAL_APK="$(find downloaded_artifacts -type f -name app-gms-mobile-universal-release.apk -print -quit)"
+          # APKs are named <app name>-v<version>-<distribution>-<device>-<abi>-release.apk; the
+          # app-<distribution>-<device>-<abi>-release.apk copies are listed after them.
+          MOBILE_UNIVERSAL_NAME="*-v$NEW_VERSION-gms-mobile-universal-release.apk"
+          MOBILE_UNIVERSAL_APK="$(find downloaded_artifacts -type f -name "$MOBILE_UNIVERSAL_NAME" ! -name 'app-*' -print -quit)"
           if [ -z "$MOBILE_UNIVERSAL_APK" ]; then
-            echo "app-gms-mobile-universal-release.apk not found in downloaded_artifacts"
+            echo "$MOBILE_UNIVERSAL_NAME not found in downloaded_artifacts"
             find downloaded_artifacts -type f -print || true
             exit 1
           fi
-          mapfile -t OTHER_APKS < <(find downloaded_artifacts -type f -name 'app-*-release.apk' ! -name app-gms-mobile-universal-release.apk | sort)
+          if [ -z "$(find downloaded_artifacts -type f -name app-gms-mobile-universal-release.apk -print -quit)" ]; then
+            echo "app-gms-mobile-universal-release.apk not found in downloaded_artifacts; older installs could not update"
+            exit 1
+          fi
+          mapfile -t OTHER_APKS < <(
+            find downloaded_artifacts -type f -name '*-release.apk' ! -name 'app-*' ! -path "$MOBILE_UNIVERSAL_APK" | sort
+            find downloaded_artifacts -type f -name 'app-*-release.apk' | sort
+          )
 
           if [ -n "$CUSTOM_NOTES_FILE" ]; then
             cp "$CUSTOM_NOTES_FILE" release_notes.md

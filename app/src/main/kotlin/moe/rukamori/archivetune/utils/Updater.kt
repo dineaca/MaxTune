@@ -24,6 +24,7 @@ import moe.rukamori.archivetune.constants.GitHubReleasesJsonKey
 import moe.rukamori.archivetune.constants.GitHubReleasesLastCheckedAtKey
 import moe.rukamori.archivetune.constants.GitHubReleasesRepoKey
 import org.json.JSONArray
+import org.json.JSONObject
 
 data class ReleaseInfo(
     val tagName: String,
@@ -74,19 +75,49 @@ object Updater {
                 else -> ""
             }
 
-    private fun releaseArtifactName(architecture: String): String =
-        if (BuildConfig.IS_NIGHTLY_BUILD) {
-            "app-$releaseArtifactPrefix${BuildConfig.DEVICE}-$architecture-nightly.apk"
-        } else {
-            "app-$releaseArtifactPrefix${BuildConfig.DEVICE}-$architecture-release.apk"
-        }
+    private val releaseArtifactBuildType: String
+        get() = if (BuildConfig.IS_NIGHTLY_BUILD) "nightly" else "release"
 
-    private fun stableReleaseArtifactName(): String =
-        releaseArtifactName(InstalledApkArchitecture.get(App.instance))
+    // "<distribution>-<device>-<architecture>-<build type>.apk": the part both naming schemes share.
+    private fun releaseArtifactSuffix(architecture: String): String =
+        "$releaseArtifactPrefix${BuildConfig.DEVICE}-$architecture-$releaseArtifactBuildType.apk"
 
-    // Releases publish some distributions (e.g. FOSS) only as a universal APK, which also runs on
-    // this build's architecture; it is used when no architecture-specific asset exists.
-    private fun universalReleaseArtifactName(): String = releaseArtifactName(InstalledApkArchitecture.UNIVERSAL)
+    // Former name of the release assets, e.g. app-gms-mobile-arm64-release.apk. Releases keep
+    // publishing a copy under this name: older installs look only for it, and the fixed
+    // ".../releases/latest/download/<name>" links on the homepage rely on it.
+    private fun legacyReleaseArtifactName(architecture: String): String =
+        "app-${releaseArtifactSuffix(architecture)}"
+
+    // Current name, "<app name>-v<version>-<suffix>", e.g. MaxTune-v16.0.0-gms-mobile-arm64-release.apk
+    // (see apkBaseName in app/build.gradle.kts). Any version is accepted: an asset belongs to the
+    // release it is listed under, and the release's own version decides whether it is an update.
+    private fun isVersionedReleaseArtifactName(
+        name: String,
+        architecture: String,
+    ): Boolean {
+        val prefix = "${BuildConfig.APK_BASE_NAME}-"
+        val suffix = "-${releaseArtifactSuffix(architecture)}"
+        return name.length > prefix.length + suffix.length && name.startsWith(prefix) && name.endsWith(suffix)
+    }
+
+    private fun installedArchitecture(): String = InstalledApkArchitecture.get(App.instance)
+
+    /**
+     * The release asset for this build's distribution, device and [architecture]. Releases publish
+     * some distributions (e.g. FOSS) only as a universal APK, which also runs on this build's
+     * architecture; it is used when no architecture-specific asset exists. The versioned name is
+     * preferred over the legacy one, which older releases carry alone.
+     */
+    private fun findReleaseAsset(
+        assets: List<JSONObject>,
+        architecture: String,
+    ): JSONObject? {
+        fun find(candidate: String): JSONObject? =
+            assets.firstOrNull { asset -> isVersionedReleaseArtifactName(asset.optString("name"), candidate) }
+                ?: assets.firstOrNull { asset -> asset.optString("name") == legacyReleaseArtifactName(candidate) }
+
+        return find(architecture) ?: find(InstalledApkArchitecture.UNIVERSAL)
+    }
 
     private data class SemVer(
         val major: Int,
@@ -231,7 +262,7 @@ object Updater {
 
     private fun parseReleasesJson(
         json: String,
-        expectedArtifactName: String,
+        architecture: String,
     ): List<ReleaseInfo> {
         val jsonArray = JSONArray(json)
         val releases = ArrayList<ReleaseInfo>(jsonArray.length())
@@ -242,10 +273,7 @@ object Updater {
                 assets?.let { releaseAssets ->
                     val assetObjects =
                         (0 until releaseAssets.length()).mapNotNull(releaseAssets::optJSONObject)
-                    assetObjects.firstOrNull { asset -> asset.optString("name") == expectedArtifactName }
-                        ?: assetObjects.firstOrNull { asset ->
-                            asset.optString("name") == universalReleaseArtifactName()
-                        }
+                    findReleaseAsset(assetObjects, architecture)
                 }
             val assetDownloadUrl =
                 matchingAsset
@@ -349,7 +377,7 @@ object Updater {
         val cachedJson = App.instance.dataStore.getAsync(GitHubReleasesJsonKey)
         return cachedJson
             ?.takeIf { it.isNotBlank() }
-            ?.let { runCatching { parseReleasesJson(it, stableReleaseArtifactName()) }.getOrNull() }
+            ?.let { runCatching { parseReleasesJson(it, installedArchitecture()) }.getOrNull() }
             ?: emptyList()
     }
 
@@ -396,7 +424,9 @@ object Updater {
             return ""
         }
 
-        val artifactName = stableReleaseArtifactName()
+        // Fallback for a release without a matching asset: a fixed URL needs a fixed file name, so
+        // it uses the legacy name, which releases keep publishing.
+        val artifactName = legacyReleaseArtifactName(installedArchitecture())
         latestReleaseDownloadUrl?.let { return it }
         val tag = latestReleaseTag
         if (tag != null) {
@@ -424,7 +454,7 @@ object Updater {
             val cachedReleases =
                 cachedJson
                     ?.takeIf { it.isNotBlank() }
-                    ?.let { runCatching { parseReleasesJson(it, stableReleaseArtifactName()) }.getOrNull() }
+                    ?.let { runCatching { parseReleasesJson(it, installedArchitecture()) }.getOrNull() }
 
             val shouldCheckNetwork =
                 forceRefresh || cachedJson.isNullOrBlank() || (now - lastCheckedAt) >= ReleaseCacheCheckIntervalMs
@@ -471,7 +501,7 @@ object Updater {
 
                 networkResult.status.value in 200..299 && !networkResult.body.isNullOrBlank() -> {
                     val networkBody = networkResult.body
-                    val releases = parseReleasesJson(networkBody, stableReleaseArtifactName())
+                    val releases = parseReleasesJson(networkBody, installedArchitecture())
                     val newFingerprint = getTopReleaseFingerprint(releases)
                     val hasPayloadChanged = cachedJson != networkBody
                     val hasTopReleaseChanged = cachedFingerprint != newFingerprint
