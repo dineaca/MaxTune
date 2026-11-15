@@ -557,7 +557,6 @@
         <item quantity="many">Не вдалося завантажити %d пісень. Торкніться, щоб побачити їх у розділі «Керування завантаженнями».</item>
         <item quantity="other">Не вдалося завантажити %d пісні. Торкніться, щоб побачити їх у розділі «Керування завантаженнями».</item>
     </plurals>
-    <string name="auto_download_on_like_mode">Коли завантажувати</string>
     <string name="auto_download_on_like_mode_liked">Завантажувати вподобані пісні</string>
     <string name="auto_download_on_like_mode_liked_more">Завантажувати особливо улюблені пісні</string>
     <string name="auto_download_on_like_enable_liked_more">Для цього параметра потрібно ввімкнути \"Особливо улюблені пісні\". Увімкнути автоматично?</string>
@@ -565,4 +564,7 @@
     <string name="auto_like_on_repeat">Автовподобання часто відтворюваних</string>
     <string name="auto_like_on_repeat_desc">Автоматично вподобує пісню, коли Ви відтворили її достатньо разів. Відтворення зараховується, лише якщо відтворено принаймні вибраний відсоток пісні. Відтворення рахуються з історії прослуховувань, і пісня вподобується таким способом лише один раз. Як і після натискання на серце, вподобання синхронізується з Вашим обліковим записом</string>
     <string name="auto_like_on_repeat_play_count">Відтворень до вподобання</string>
+    <string name="auto_download_on_like_off_description">Вподобання пісні не завантажує її.</string>
+    <string name="auto_download_on_like_mode_liked_description">Кожна вподобана пісня одразу завантажується.</string>
+    <string name="auto_download_on_like_mode_liked_more_description">Завантажуються лише пісні з \"Особливо улюблені пісні\", що заощаджує місце. Потрібно ввімкнути \"Особливо улюблені пісні\".</string>
 </resources>

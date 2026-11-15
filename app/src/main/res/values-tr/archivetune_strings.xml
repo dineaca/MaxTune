@@ -949,7 +949,6 @@
         <item quantity="one">%d şarkı indirilemedi. “İndirilenleri yönet” bölümünde görmek için dokunun.</item>
         <item quantity="other">%d şarkı indirilemedi. “İndirilenleri yönet” bölümünde görmek için dokunun.</item>
     </plurals>
-    <string name="auto_download_on_like_mode">Ne zaman indirilsin</string>
     <string name="auto_download_on_like_mode_liked">Beğenilen şarkılarda indir</string>
     <string name="auto_download_on_like_mode_liked_more">Daha çok beğenilen şarkılarda indir</string>
     <string name="auto_download_on_like_enable_liked_more">Bu seçenek için \"Daha çok beğenilen şarkılar\" açık olmalıdır. Otomatik olarak açılsın mı?</string>
@@ -957,4 +956,7 @@
     <string name="auto_like_on_repeat">Sık çalınanları otomatik beğen</string>
     <string name="auto_like_on_repeat_desc">Bir şarkıyı yeterince sık çaldığınızda otomatik olarak beğenir. Bir oynatma, yalnızca şarkının seçilen yüzdesi kadarı çalındığında sayılır. Oynatmalar dinleme geçmişinizden sayılır ve bir şarkı bu yolla yalnızca bir kez beğenilir. Kalbe dokunmakta olduğu gibi, beğeni hesabınızla eşitlenir</string>
     <string name="auto_like_on_repeat_play_count">Beğenmeden önceki oynatma sayısı</string>
+    <string name="auto_download_on_like_off_description">Bir şarkıyı beğenmek onu indirmez.</string>
+    <string name="auto_download_on_like_mode_liked_description">Beğendiğiniz her şarkı hemen indirilir.</string>
+    <string name="auto_download_on_like_mode_liked_more_description">Yalnızca \"Daha çok beğenilen şarkılar\" içindeki şarkılar indirilir, bu da depolama alanından tasarruf sağlar. \"Daha çok beğenilen şarkılar\" açık olmalıdır.</string>
 </resources>

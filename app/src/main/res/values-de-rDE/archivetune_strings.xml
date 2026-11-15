@@ -859,7 +859,6 @@
         <item quantity="one">%d Song konnte nicht heruntergeladen werden. Tippe, um ihn unter „Downloads verwalten“ zu sehen.</item>
         <item quantity="other">%d Songs konnten nicht heruntergeladen werden. Tippe, um sie unter „Downloads verwalten“ zu sehen.</item>
     </plurals>
-    <string name="auto_download_on_like_mode">Wann herunterladen</string>
     <string name="auto_download_on_like_mode_liked">Gemochte Songs herunterladen</string>
     <string name="auto_download_on_like_mode_liked_more">Besonders gemochte Songs herunterladen</string>
     <string name="auto_download_on_like_enable_liked_more">Für diese Option muss \"Besonders gemochte Songs\" aktiviert sein. Automatisch aktivieren?</string>
@@ -867,4 +866,7 @@
     <string name="auto_like_on_repeat">Häufig gespielte Songs automatisch liken</string>
     <string name="auto_like_on_repeat_desc">Liked einen Song automatisch, sobald du ihn oft genug gespielt hast. Eine Wiedergabe zählt nur, wenn mindestens der gewählte Prozentsatz des Songs gespielt wurde. Wiedergaben werden anhand deines Hörverlaufs gezählt, und ein Song wird auf diese Weise nur einmal geliked. Wie beim Tippen auf das Herz wird der Like mit deinem Konto synchronisiert</string>
     <string name="auto_like_on_repeat_play_count">Wiedergaben vor dem Liken</string>
+    <string name="auto_download_on_like_off_description">Wenn Sie einen Song mögen, wird er nicht heruntergeladen.</string>
+    <string name="auto_download_on_like_mode_liked_description">Jeder Song, den Sie mögen, wird sofort heruntergeladen.</string>
+    <string name="auto_download_on_like_mode_liked_more_description">Nur Songs aus \"Besonders gemochte Songs\" werden heruntergeladen, das spart Speicherplatz. \"Besonders gemochte Songs\" muss aktiviert sein.</string>
 </resources>

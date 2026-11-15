@@ -264,7 +264,6 @@
         <item quantity="one">%d nummer kon niet worden gedownload. Tik om het te zien in ‘Downloads beheren’.</item>
         <item quantity="other">%d nummers konden niet worden gedownload. Tik om ze te zien in ‘Downloads beheren’.</item>
     </plurals>
-    <string name="auto_download_on_like_mode">Wanneer downloaden</string>
     <string name="auto_download_on_like_mode_liked">Downloaden bij leuk gevonden nummers</string>
     <string name="auto_download_on_like_mode_liked_more">Downloaden bij \"Extra leuk gevonden nummers\"</string>
     <string name="auto_download_on_like_enable_liked_more">Voor deze optie moet \"Extra leuk gevonden nummers\" aanstaan. Automatisch inschakelen?</string>
@@ -272,4 +271,8 @@
     <string name="auto_like_on_repeat">Vaak afgespeelde nummers automatisch leuk vinden</string>
     <string name="auto_like_on_repeat_desc">Vindt een nummer automatisch leuk zodra je het vaak genoeg hebt afgespeeld. Een afspeelbeurt telt alleen als minstens het gekozen percentage van het nummer is afgespeeld. Afspeelbeurten worden geteld op basis van je luistergeschiedenis en een nummer wordt op deze manier maar één keer leuk gevonden. Net als bij een tik op het hartje wordt de markering gesynchroniseerd met je account</string>
     <string name="auto_like_on_repeat_play_count">Aantal keer afspelen vóór leuk vinden</string>
+    <string name="auto_download_on_like_off_description">Een nummer leuk vinden downloadt het niet.</string>
+    <string name="auto_download_on_like_mode_liked_description">Elk nummer dat je leuk vindt, wordt meteen gedownload.</string>
+    <string name="auto_download_on_like_mode_liked_more_description">Alleen nummers uit \"Extra leuk gevonden nummers\" worden gedownload, wat opslagruimte bespaart. Hiervoor moet \"Extra leuk gevonden nummers\" aanstaan.</string>
+    <string name="auto_download_on_like_desc">Nummers automatisch downloaden wanneer je ze leuk vindt</string>
 </resources>

@@ -264,7 +264,6 @@
         <item quantity="one">%d dalt nem sikerült letölteni. Koppints, hogy megnézd a „Letöltések kezelése” részben.</item>
         <item quantity="other">%d dalt nem sikerült letölteni. Koppints, hogy megnézd őket a „Letöltések kezelése” részben.</item>
     </plurals>
-    <string name="auto_download_on_like_mode">Mikor töltsön le</string>
     <string name="auto_download_on_like_mode_liked">Letöltés a kedvelt számoknál</string>
     <string name="auto_download_on_like_mode_liked_more">Letöltés a \"Még jobban kedvelt számok\" esetén</string>
     <string name="auto_download_on_like_enable_liked_more">Ehhez a beállításhoz be kell kapcsolni a \"Még jobban kedvelt számok\" funkciót. Bekapcsolod automatikusan?</string>
@@ -272,4 +271,8 @@
     <string name="auto_like_on_repeat">Gyakran lejátszottak automatikus kedvelése</string>
     <string name="auto_like_on_repeat_desc">Automatikusan kedvel egy számot, ha már elég sokszor lejátszottad. Lejátszásnak csak az számít, ha a szám legalább a kiválasztott százaléka lejátszásra került. A lejátszásokat a lejátszási előzményeid alapján számoljuk, és egy számot csak egyszer kedvel így az alkalmazás. Akárcsak a szívre koppintásnál, a kedvelés szinkronizálódik a fiókoddal</string>
     <string name="auto_like_on_repeat_play_count">Lejátszások száma kedvelés előtt</string>
+    <string name="auto_download_on_like_off_description">Egy szám kedvelése nem tölti le.</string>
+    <string name="auto_download_on_like_mode_liked_description">Minden kedvelt szám azonnal letöltődik.</string>
+    <string name="auto_download_on_like_mode_liked_more_description">Csak a \"Még jobban kedvelt számok\" listában lévő számok töltődnek le, így kevesebb tárhely kell. Ehhez be kell kapcsolni a \"Még jobban kedvelt számok\" funkciót.</string>
+    <string name="auto_download_on_like_desc">Számok automatikus letöltése, amikor kedveled őket</string>
 </resources>

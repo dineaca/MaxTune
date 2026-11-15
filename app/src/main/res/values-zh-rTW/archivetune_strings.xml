@@ -946,7 +946,6 @@
     <plurals name="download_report_failed">
         <item quantity="other">%d 首歌曲無法下載。輕觸即可在「管理下載」中查看。</item>
     </plurals>
-    <string name="auto_download_on_like_mode">下載時機</string>
     <string name="auto_download_on_like_mode_liked">下載喜歡的歌曲</string>
     <string name="auto_download_on_like_mode_liked_more">下載更多喜歡的歌曲</string>
     <string name="auto_download_on_like_enable_liked_more">此選項需要開啟\"更多喜歡的歌曲\"。要自動開啟嗎？</string>
@@ -954,4 +953,7 @@
     <string name="auto_like_on_repeat">自動喜歡常播放的歌曲</string>
     <string name="auto_like_on_repeat_desc">歌曲播放達到足夠次數後自動標示為喜歡。僅當歌曲至少播放了所選百分比時，才會計為一次播放。播放次數依據您的聆聽歷史計算，且每首歌曲只會以這種方式被喜歡一次。與點按愛心一樣，喜歡狀態會同步到您的帳號</string>
     <string name="auto_like_on_repeat_play_count">喜歡前的播放次數</string>
+    <string name="auto_download_on_like_off_description">喜歡歌曲不會下載它。</string>
+    <string name="auto_download_on_like_mode_liked_description">你喜歡的每首歌曲都會立即下載。</string>
+    <string name="auto_download_on_like_mode_liked_more_description">只下載\"更多喜歡的歌曲\"中的歌曲，節省儲存空間。需要開啟\"更多喜歡的歌曲\"。</string>
 </resources>

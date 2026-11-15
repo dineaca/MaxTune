@@ -264,7 +264,6 @@
         <item quantity="one">ගීත %d ක් ඩවුන්ලෝඩ් කළ නොහැකි විය. “ඩවුන්ලෝඩ් කළමනාකරණය” තුළ බැලීමට තට්ටු කරන්න.</item>
         <item quantity="other">ගීත %d ක් ඩවුන්ලෝඩ් කළ නොහැකි විය. “ඩවුන්ලෝඩ් කළමනාකරණය” තුළ බැලීමට තට්ටු කරන්න.</item>
     </plurals>
-    <string name="auto_download_on_like_mode">ඩවුන්ලෝඩ් කරන්නේ කවදාද</string>
     <string name="auto_download_on_like_mode_liked">කැමති සින්දු ඩවුන්ලෝඩ් කරන්න</string>
     <string name="auto_download_on_like_mode_liked_more">\"තව ගොඩක් කැමති සින්දු\" ඩවුන්ලෝඩ් කරන්න</string>
     <string name="auto_download_on_like_enable_liked_more">මෙම විකල්පයට \"තව ගොඩක් කැමති සින්දු\" සක්‍රිය කර තිබිය යුතුයි. ස්වයංක්‍රීයව සක්‍රිය කරන්නද?</string>
@@ -272,4 +271,8 @@
     <string name="auto_like_on_repeat">නිතර අහන ඒවා ඉබේම කැමති කරන්න</string>
     <string name="auto_like_on_repeat_desc">ඔයා සින්දුවක් ඇති තරම් වාර ගණනක් ප්ලේ කළාම ඒක ඉබේම කැමති කරනවා. ප්ලේ එකක් ගණන් ගන්නේ සින්දුවෙන් තෝරපු ප්‍රතිශතයක්වත් ප්ලේ වුණොත් විතරයි. ප්ලේ වාර ගණන් කරන්නේ ඔයාගේ අහපු ඉතිහාසයෙන්, ඒ වගේම සින්දුවක් මේ විදිහට කැමති කරන්නේ එක පාරක් විතරයි. හදවත ඔබනවා වගේම, කැමති කිරීම ඔයාගේ ගිණුමත් එක්ක සමමුහුර්ත වෙනවා</string>
     <string name="auto_like_on_repeat_play_count">කැමති කරන්න කලින් ප්ලේ කළ වාර</string>
+    <string name="auto_download_on_like_off_description">සින්දුවකට කැමති වුණාට ඒක ඩවුන්ලෝඩ් වෙන්නේ නෑ.</string>
+    <string name="auto_download_on_like_mode_liked_description">ඔයා කැමති හැම සින්දුවක්ම වහාම ඩවුන්ලෝඩ් වෙනවා.</string>
+    <string name="auto_download_on_like_mode_liked_more_description">\"තව ගොඩක් කැමති සින්දු\" වල තියෙන සින්දු විතරයි ඩවුන්ලෝඩ් වෙන්නේ, ඒ නිසා ඉඩ ඉතිරි වෙනවා. \"තව ගොඩක් කැමති සින්දු\" ක්‍රියාත්මක කරලා තියෙන්න ඕනේ.</string>
+    <string name="auto_download_on_like_desc">සින්දුවලට කැමති වුණාම ඒවා ඉබේම ඩවුන්ලෝඩ් කරන්න</string>
 </resources>

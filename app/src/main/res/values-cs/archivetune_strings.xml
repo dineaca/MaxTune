@@ -279,7 +279,6 @@
         <item quantity="many">%d skladby se nepodařilo stáhnout. Klepnutím je zobrazíte v sekci „Spravovat stažené“.</item>
         <item quantity="other">%d skladeb se nepodařilo stáhnout. Klepnutím je zobrazíte v sekci „Spravovat stažené“.</item>
     </plurals>
-    <string name="auto_download_on_like_mode">Kdy stahovat</string>
     <string name="auto_download_on_like_mode_liked">Stahovat oblíbené skladby</string>
     <string name="auto_download_on_like_mode_liked_more">Stahovat více oblíbené skladby</string>
     <string name="auto_download_on_like_enable_liked_more">Tato možnost vyžaduje zapnutí položky \"Více oblíbené skladby\". Zapnout ji automaticky?</string>
@@ -287,4 +286,8 @@
     <string name="auto_like_on_repeat">Automaticky označovat často přehrávané jako oblíbené</string>
     <string name="auto_like_on_repeat_desc">Skladba se automaticky označí jako oblíbená, jakmile ji přehrajete dostatečně často. Přehrání se počítá, pouze pokud byla přehrána alespoň zvolená procentuální část skladby. Přehrání se počítají z historie poslechů a skladba se tímto způsobem označí pouze jednou. Stejně jako klepnutí na srdce se i toto označení synchronizuje s vaším účtem</string>
     <string name="auto_like_on_repeat_play_count">Počet přehrání před označením</string>
+    <string name="auto_download_on_like_off_description">Označení skladby jako oblíbené ji nestáhne.</string>
+    <string name="auto_download_on_like_mode_liked_description">Každá skladba, kterou označíte jako oblíbenou, se hned stáhne.</string>
+    <string name="auto_download_on_like_mode_liked_more_description">Stahují se jen skladby ze seznamu \"Více oblíbené skladby\", což šetří úložiště. Vyžaduje zapnuté \"Více oblíbené skladby\".</string>
+    <string name="auto_download_on_like_desc">Automaticky stahovat skladby, když je označíte jako oblíbené</string>
 </resources>

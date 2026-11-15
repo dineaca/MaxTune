@@ -395,7 +395,6 @@
     <plurals name="download_report_failed">
         <item quantity="other">ดาวน์โหลดเพลงไม่ได้ %d เพลง แตะเพื่อดูใน “จัดการการดาวน์โหลด”</item>
     </plurals>
-    <string name="auto_download_on_like_mode">ดาวน์โหลดเมื่อใด</string>
     <string name="auto_download_on_like_mode_liked">ดาวน์โหลดเพลงที่ถูกใจ</string>
     <string name="auto_download_on_like_mode_liked_more">ดาวน์โหลดเพลงที่ชอบมากขึ้น</string>
     <string name="auto_download_on_like_enable_liked_more">ตัวเลือกนี้ต้องเปิดใช้ \"เพลงที่ชอบมากขึ้น\" ก่อน ต้องการเปิดให้อัตโนมัติหรือไม่</string>
@@ -403,4 +402,8 @@
     <string name="auto_like_on_repeat">กดถูกใจเพลงที่เล่นบ่อยอัตโนมัติ</string>
     <string name="auto_like_on_repeat_desc">กดถูกใจเพลงโดยอัตโนมัติเมื่อคุณเล่นบ่อยพอ การเล่นจะนับก็ต่อเมื่อเล่นอย่างน้อยตามเปอร์เซ็นต์ที่เลือกของเพลง จำนวนครั้งที่เล่นนับจากประวัติการฟังของคุณ และเพลงจะถูกกดถูกใจด้วยวิธีนี้เพียงครั้งเดียว เช่นเดียวกับการแตะไอคอนหัวใจ การกดถูกใจจะซิงค์กับบัญชีของคุณ</string>
     <string name="auto_like_on_repeat_play_count">จำนวนครั้งที่เล่นก่อนกดถูกใจ</string>
+    <string name="auto_download_on_like_off_description">การกดถูกใจเพลงจะไม่ดาวน์โหลดเพลงนั้น</string>
+    <string name="auto_download_on_like_mode_liked_description">ทุกเพลงที่คุณกดถูกใจจะถูกดาวน์โหลดทันที</string>
+    <string name="auto_download_on_like_mode_liked_more_description">ดาวน์โหลดเฉพาะเพลงใน \"เพลงที่ชอบมากขึ้น\" ซึ่งช่วยประหยัดพื้นที่ ต้องเปิด \"เพลงที่ชอบมากขึ้น\" ไว้</string>
+    <string name="auto_download_on_like_desc">ดาวน์โหลดเพลงโดยอัตโนมัติเมื่อคุณกดถูกใจ</string>
 </resources>

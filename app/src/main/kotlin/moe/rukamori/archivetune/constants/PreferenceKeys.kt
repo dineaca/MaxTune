@@ -454,8 +454,14 @@ val EqualizerSelectedProfileIdKey = stringPreferencesKey("equalizerSelectedProfi
 val EqualizerCustomProfilesJsonKey = stringPreferencesKey("equalizerCustomProfilesJson")
 
 val MaxImageCacheSizeKey = intPreferencesKey("maxImageCacheSize")
+
+// Size in MB used while the user has not picked one. 0 disables the cache; -1 means unlimited.
+const val MAX_IMAGE_CACHE_SIZE_DEFAULT = 512
 val SmartTrimmerKey = booleanPreferencesKey("smartTrimmer")
 val MaxSongCacheSizeKey = intPreferencesKey("maxSongCacheSize")
+
+// Size in MB used while the user has not picked one. -1 means unlimited.
+const val MAX_SONG_CACHE_SIZE_DEFAULT = 1024
 val MaxCanvasCacheSizeKey = intPreferencesKey("maxCanvasCacheSize")
 val StorageFolderIdKey = stringPreferencesKey("storageFolderId")
 val StorageFolderTreeUriKey = stringPreferencesKey("storageFolderTreeUri")

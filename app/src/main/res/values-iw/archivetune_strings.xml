@@ -654,7 +654,6 @@
         <item quantity="two">לא ניתן היה להוריד %d שירים. אפשר להקיש כדי לראות אותם ב„ניהול הורדות”.</item>
         <item quantity="other">לא ניתן היה להוריד %d שירים. אפשר להקיש כדי לראות אותם ב„ניהול הורדות”.</item>
     </plurals>
-    <string name="auto_download_on_like_mode">מתי להוריד</string>
     <string name="auto_download_on_like_mode_liked">הורדה בשירים שסומנו בלייק</string>
     <string name="auto_download_on_like_mode_liked_more">הורדה של \"שירים שאהבתי יותר\"</string>
     <string name="auto_download_on_like_enable_liked_more">אפשרות זו דורשת שהאפשרות \"שירים שאהבתי יותר\" תהיה מופעלת. להפעיל אותה אוטומטית?</string>
@@ -662,4 +661,7 @@
     <string name="auto_like_on_repeat">לייק אוטומטי לשירים שמושמעים הרבה</string>
     <string name="auto_like_on_repeat_desc">מסמן שיר בלייק אוטומטית לאחר שהושמע מספיק פעמים. השמעה נספרת רק אם הושמע לפחות אחוז השיר שנבחר. ההשמעות נספרות לפי היסטוריית ההאזנה שלך, ושיר מסומן כך בלייק פעם אחת בלבד. כמו בלחיצה על הלב, הלייק מסונכרן עם החשבון שלך</string>
     <string name="auto_like_on_repeat_play_count">השמעות לפני הלייק</string>
+    <string name="auto_download_on_like_off_description">סימון לייק לשיר לא מוריד אותו.</string>
+    <string name="auto_download_on_like_mode_liked_description">כל שיר שתסמנו בלייק יורד מיד.</string>
+    <string name="auto_download_on_like_mode_liked_more_description">רק שירים מתוך \"שירים שאהבתי יותר\" יורדים, וכך נחסך מקום אחסון. נדרש להפעיל את \"שירים שאהבתי יותר\".</string>
 </resources>

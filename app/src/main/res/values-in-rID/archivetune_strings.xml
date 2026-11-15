@@ -991,7 +991,6 @@
     <plurals name="download_report_failed">
         <item quantity="other">%d lagu tidak dapat diunduh. Ketuk untuk melihatnya di “Kelola unduhan”.</item>
     </plurals>
-    <string name="auto_download_on_like_mode">Kapan mengunduh</string>
     <string name="auto_download_on_like_mode_liked">Unduh saat lagu disukai</string>
     <string name="auto_download_on_like_mode_liked_more">Unduh untuk \"Lagu lebih disukai\"</string>
     <string name="auto_download_on_like_enable_liked_more">Opsi ini memerlukan \"Lagu lebih disukai\" diaktifkan. Aktifkan secara otomatis?</string>
@@ -999,4 +998,7 @@
     <string name="auto_like_on_repeat">Sukai otomatis lagu yang sering diputar</string>
     <string name="auto_like_on_repeat_desc">Menyukai lagu secara otomatis setelah Anda cukup sering memutarnya. Pemutaran dihitung hanya jika setidaknya persentase lagu yang dipilih telah diputar. Pemutaran dihitung dari riwayat mendengarkan Anda, dan lagu hanya disukai dengan cara ini satu kali. Seperti saat mengetuk ikon hati, suka ini disinkronkan ke akun Anda</string>
     <string name="auto_like_on_repeat_play_count">Pemutaran sebelum disukai</string>
+    <string name="auto_download_on_like_off_description">Menyukai lagu tidak mengunduhnya.</string>
+    <string name="auto_download_on_like_mode_liked_description">Setiap lagu yang Anda sukai langsung diunduh.</string>
+    <string name="auto_download_on_like_mode_liked_more_description">Hanya lagu di \"Lagu lebih disukai\" yang diunduh, sehingga menghemat penyimpanan. Memerlukan \"Lagu lebih disukai\" aktif.</string>
 </resources>

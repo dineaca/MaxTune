@@ -342,7 +342,6 @@
         <item quantity="many">Nie udało się pobrać %d utworów. Dotknij, aby zobaczyć je w sekcji „Zarządzaj pobranymi”.</item>
         <item quantity="other">Nie udało się pobrać %d utworu. Dotknij, aby zobaczyć je w sekcji „Zarządzaj pobranymi”.</item>
     </plurals>
-    <string name="auto_download_on_like_mode">Kiedy pobierać</string>
     <string name="auto_download_on_like_mode_liked">Pobieraj polubione piosenki</string>
     <string name="auto_download_on_like_mode_liked_more">Pobieraj \"Bardziej polubione piosenki\"</string>
     <string name="auto_download_on_like_enable_liked_more">Ta opcja wymaga włączenia funkcji \"Bardziej polubione piosenki\". Włączyć automatycznie?</string>
@@ -350,4 +349,8 @@
     <string name="auto_like_on_repeat">Automatycznie polub często odtwarzane</string>
     <string name="auto_like_on_repeat_desc">Automatycznie polubi piosenkę, gdy odtworzysz ją odpowiednio wiele razy. Odtworzenie liczy się tylko wtedy, gdy odtworzono co najmniej wybrany procent piosenki. Odtworzenia są liczone na podstawie historii słuchania, a piosenka jest w ten sposób polubiona tylko raz. Tak jak po stuknięciu ikony serca, polubienie jest synchronizowane z kontem</string>
     <string name="auto_like_on_repeat_play_count">Odtworzenia przed polubieniem</string>
+    <string name="auto_download_on_like_off_description">Polubienie piosenki nie powoduje jej pobrania.</string>
+    <string name="auto_download_on_like_mode_liked_description">Każda polubiona piosenka jest od razu pobierana.</string>
+    <string name="auto_download_on_like_mode_liked_more_description">Pobierane są tylko piosenki z \"Bardziej polubione piosenki\", co oszczędza miejsce. Wymaga włączenia funkcji \"Bardziej polubione piosenki\".</string>
+    <string name="auto_download_on_like_desc">Automatycznie pobieraj piosenki, gdy je polubisz</string>
 </resources>

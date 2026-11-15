@@ -292,7 +292,6 @@
         <item quantity="many">%d أغنية ما انتزلوا. اضغط لتشوفهن في «إدارة التنزيلات».</item>
         <item quantity="other">%d أغنية ما انتزلوا. اضغط لتشوفهن في «إدارة التنزيلات».</item>
     </plurals>
-    <string name="auto_download_on_like_mode">وقت التنزيل</string>
     <string name="auto_download_on_like_mode_liked">نزّل الأغاني اللي عجبتني</string>
     <string name="auto_download_on_like_mode_liked_more">نزّل أغاني أحبّيتها أكتر</string>
     <string name="auto_download_on_like_enable_liked_more">هالخيار بدّو تفعيل \"أغاني أحبّيتها أكتر\". بدك نفعّله تلقائياً؟</string>
@@ -300,4 +299,8 @@
     <string name="auto_like_on_repeat">إعجاب تلقائي بالأغاني المتكررة</string>
     <string name="auto_like_on_repeat_desc">بتعمل إعجاب للأغنية تلقائياً بعد ما تسمعها كفاية. التشغيل بيتحسب بس إذا انشغّلت نسبة الأغنية المختارة على الأقل. التشغيلات بتنحسب من سجل الاستماع، والأغنية بتاخد إعجاب بهالطريقة مرة وحدة بس. متل الضغط على القلب، الإعجاب بيتزامن مع حسابك</string>
     <string name="auto_like_on_repeat_play_count">عدد التشغيلات قبل الإعجاب</string>
+    <string name="auto_download_on_like_off_description">الإعجاب بأغنية ما بينزّلها.</string>
+    <string name="auto_download_on_like_mode_liked_description">كل أغنية بتعجبك بتنزل فوراً.</string>
+    <string name="auto_download_on_like_mode_liked_more_description">بس الأغاني اللي بـ \"أغاني أحبّيتها أكتر\" بتنزل، وهيك بتوفّر مساحة. لازم يكون \"أغاني أحبّيتها أكتر\" مفعّل.</string>
+    <string name="auto_download_on_like_desc">نزّل الأغاني تلقائياً لما تعجبك</string>
 </resources>

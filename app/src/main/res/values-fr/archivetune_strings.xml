@@ -969,7 +969,6 @@
         <item quantity="many">%d titres n’ont pas pu être téléchargés. Touchez pour les voir dans « Gérer les téléchargements ».</item>
         <item quantity="other">%d titres n’ont pas pu être téléchargés. Touchez pour les voir dans « Gérer les téléchargements ».</item>
     </plurals>
-    <string name="auto_download_on_like_mode">Quand télécharger</string>
     <string name="auto_download_on_like_mode_liked">Télécharger les titres aimés</string>
     <string name="auto_download_on_like_mode_liked_more">Télécharger les coups de cœur</string>
     <string name="auto_download_on_like_enable_liked_more">Cette option nécessite d\'activer \"Coups de cœur\". L\'activer automatiquement ?</string>
@@ -977,4 +976,7 @@
     <string name="auto_like_on_repeat">J\'aime automatique des titres fréquemment lus</string>
     <string name="auto_like_on_repeat_desc">Ajoute automatiquement un J\'aime à un titre une fois que vous l\'avez suffisamment écouté. Une lecture n\'est comptée que si au moins le pourcentage choisi du titre a été lu. Les lectures sont comptées à partir de votre historique d\'écoute, et un titre n\'est aimé de cette façon qu\'une seule fois. Comme en touchant le cœur, le J\'aime est synchronisé avec votre compte</string>
     <string name="auto_like_on_repeat_play_count">Lectures avant le J\'aime</string>
+    <string name="auto_download_on_like_off_description">Aimer un titre ne le télécharge pas.</string>
+    <string name="auto_download_on_like_mode_liked_description">Chaque titre que vous aimez est téléchargé aussitôt.</string>
+    <string name="auto_download_on_like_mode_liked_more_description">Seuls les titres de \"Coups de cœur\" sont téléchargés, ce qui économise de l\'espace. Nécessite que \"Coups de cœur\" soit activé.</string>
 </resources>

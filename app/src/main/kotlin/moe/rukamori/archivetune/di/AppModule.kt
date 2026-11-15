@@ -22,6 +22,7 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import moe.rukamori.archivetune.constants.MAX_SONG_CACHE_SIZE_DEFAULT
 import moe.rukamori.archivetune.constants.MaxSongCacheSizeKey
 import moe.rukamori.archivetune.db.InternalDatabase
 import moe.rukamori.archivetune.db.MusicDatabase
@@ -167,7 +168,7 @@ object AppModule {
         databaseProvider: DatabaseProvider,
     ): Cache =
         LazyCache {
-            val cacheSize = context.dataStore.get(MaxSongCacheSizeKey, 1024)
+            val cacheSize = context.dataStore.get(MaxSongCacheSizeKey, MAX_SONG_CACHE_SIZE_DEFAULT)
             val evictor =
                 when (cacheSize) {
                     -1 -> NoOpCacheEvictor()

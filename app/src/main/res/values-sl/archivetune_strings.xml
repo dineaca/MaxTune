@@ -278,7 +278,6 @@
         <item quantity="few">Ni bilo mogoče prenesti %d skladb. Tapnite, da jih vidite v razdelku »Upravljanje prenosov«.</item>
         <item quantity="other">Ni bilo mogoče prenesti %d skladb. Tapnite, da jih vidite v razdelku »Upravljanje prenosov«.</item>
     </plurals>
-    <string name="auto_download_on_like_mode">Kdaj prenesti</string>
     <string name="auto_download_on_like_mode_liked">Prenesi všečkane skladbe</string>
     <string name="auto_download_on_like_mode_liked_more">Prenesi \"Bolj všečkane skladbe\"</string>
     <string name="auto_download_on_like_enable_liked_more">Ta možnost zahteva, da je vklopljeno \"Bolj všečkane skladbe\". Ali naj se vklopi samodejno?</string>
@@ -286,4 +285,8 @@
     <string name="auto_like_on_repeat">Samodejno všečkanje pogosto predvajanih</string>
     <string name="auto_like_on_repeat_desc">Skladbo samodejno všečka, ko jo predvajate dovolikrat. Predvajanje se šteje le, če je bil predvajan vsaj izbrani odstotek skladbe. Predvajanja se štejejo iz vaše zgodovine poslušanja, skladba pa se na ta način všečka le enkrat. Tako kot pri dotiku srca se všeček sinhronizira z vašim računom</string>
     <string name="auto_like_on_repeat_play_count">Število predvajanj pred všečkanjem</string>
+    <string name="auto_download_on_like_off_description">Všečkanje skladbe je ne prenese.</string>
+    <string name="auto_download_on_like_mode_liked_description">Vsaka skladba, ki jo všečkate, se takoj prenese.</string>
+    <string name="auto_download_on_like_mode_liked_more_description">Prenesejo se samo skladbe iz \"Bolj všečkane skladbe\", kar prihrani prostor. Potrebno je vklopiti \"Bolj všečkane skladbe\".</string>
+    <string name="auto_download_on_like_desc">Samodejno prenesi skladbe, ko jih všečkate</string>
 </resources>

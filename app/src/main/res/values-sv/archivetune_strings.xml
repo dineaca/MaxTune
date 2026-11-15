@@ -264,7 +264,6 @@
         <item quantity="one">%d låt kunde inte laddas ned. Tryck för att se den i ”Hantera nedladdningar”.</item>
         <item quantity="other">%d låtar kunde inte laddas ned. Tryck för att se dem i ”Hantera nedladdningar”.</item>
     </plurals>
-    <string name="auto_download_on_like_mode">När ska nedladdning ske</string>
     <string name="auto_download_on_like_mode_liked">Ladda ned gillade låtar</string>
     <string name="auto_download_on_like_mode_liked_more">Ladda ned \"Gillade fler låtar\"</string>
     <string name="auto_download_on_like_enable_liked_more">Det här alternativet kräver att \"Gillade fler låtar\" är aktiverat. Aktivera automatiskt?</string>
@@ -272,4 +271,8 @@
     <string name="auto_like_on_repeat">Gilla ofta spelade automatiskt</string>
     <string name="auto_like_on_repeat_desc">Gillar en låt automatiskt när du har spelat den tillräckligt många gånger. En uppspelning räknas bara om minst den valda procentandelen av låten har spelats. Uppspelningar räknas från din lyssningshistorik, och en låt gillas på detta sätt bara en gång. Precis som när du trycker på hjärtat synkroniseras gillandet med ditt konto</string>
     <string name="auto_like_on_repeat_play_count">Uppspelningar före gillande</string>
+    <string name="auto_download_on_like_off_description">Att gilla en låt laddar inte ned den.</string>
+    <string name="auto_download_on_like_mode_liked_description">Varje låt du gillar laddas ned direkt.</string>
+    <string name="auto_download_on_like_mode_liked_more_description">Bara låtar i \"Gillade fler låtar\" laddas ned, vilket sparar lagringsutrymme. Kräver att \"Gillade fler låtar\" är påslaget.</string>
+    <string name="auto_download_on_like_desc">Ladda ned låtar automatiskt när du gillar dem</string>
 </resources>

@@ -264,7 +264,6 @@
         <item quantity="one">%d गीतं डाउनलोड् कर्तुं न शक्तम्। “डाउनलोड्स् प्रबन्धयतु” इत्यत्र द्रष्टुं स्पृशतु।</item>
         <item quantity="other">%d गीतानि डाउनलोड् कर्तुं न शक्तानि। “डाउनलोड्स् प्रबन्धयतु” इत्यत्र द्रष्टुं स्पृशतु।</item>
     </plurals>
-    <string name="auto_download_on_like_mode">कदा डाउनलोड् करणीयम्</string>
     <string name="auto_download_on_like_mode_liked">रुचितानि गीतानि डाउनलोड् करोतु</string>
     <string name="auto_download_on_like_mode_liked_more">\"अधिकं रुचितानि गीतानि\" डाउनलोड् करोतु</string>
     <string name="auto_download_on_like_enable_liked_more">अस्य विकल्पस्य कृते \"अधिकं रुचितानि गीतानि\" सक्रियं भवितव्यम्। स्वयमेव सक्रियं करोतु?</string>
@@ -272,4 +271,8 @@
     <string name="auto_like_on_repeat">बहुवारं वादितानि स्वयं रुचितानि करोतु</string>
     <string name="auto_like_on_repeat_desc">गीतं पर्याप्तवारं वादितं चेत् स्वयं रुचितं करोति। वादनं तदैव गण्यते यदा गीतस्य चयनितं न्यूनतमं प्रतिशतं वादितम्। वादनानि श्रवणेतिहासात् गण्यन्ते, एवं च गीतम् एकवारमेव रुचितं भवति। हृदयचिह्ने स्पर्शवत् रुचिः भवतः खातेन सह सिङ्क् क्रियते</string>
     <string name="auto_like_on_repeat_play_count">रुचित-पूर्वं वादनानि</string>
+    <string name="auto_download_on_like_off_description">गीतस्य रुचिकरणेन तत् न डाउनलोड् क्रियते।</string>
+    <string name="auto_download_on_like_mode_liked_description">भवता रुचितं प्रत्येकं गीतं सद्यः डाउनलोड् क्रियते।</string>
+    <string name="auto_download_on_like_mode_liked_more_description">केवलं \"अधिकं रुचितानि गीतानि\" इत्यस्मिन् स्थितानि गीतानि डाउनलोड् क्रियन्ते, येन संग्रहस्थानं रक्ष्यते। \"अधिकं रुचितानि गीतानि\" सक्रियं भवेत्।</string>
+    <string name="auto_download_on_like_desc">गीतानि रुचितानि करणे स्वयमेव डाउनलोड् करोतु</string>
 </resources>

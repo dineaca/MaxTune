@@ -88,6 +88,7 @@ lint/tmp/
 
 .kotlin
 app/release
+app/*/release/
 output-metadata.json
 
 # VS Code

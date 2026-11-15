@@ -202,6 +202,7 @@ import moe.rukamori.archivetune.constants.LastFMSessionKey
 import moe.rukamori.archivetune.constants.LastFMUseNowPlaying
 import moe.rukamori.archivetune.constants.ListenBrainzEnabledKey
 import moe.rukamori.archivetune.constants.ListenBrainzTokenKey
+import moe.rukamori.archivetune.constants.MAX_SONG_CACHE_SIZE_DEFAULT
 import moe.rukamori.archivetune.constants.MaxSongCacheSizeKey
 import moe.rukamori.archivetune.constants.MediaSessionConstants.CommandToggleInfiniteQueue
 import moe.rukamori.archivetune.constants.MediaSessionConstants.CommandToggleLike
@@ -483,7 +484,7 @@ class MusicService :
 
     private var nextTrackCacheCoordinator: NextTrackCacheCoordinator? = null
     private var cacheNextTrackEnabled = false
-    private var maxSongCacheSizeMb = 1024
+    private var maxSongCacheSizeMb = MAX_SONG_CACHE_SIZE_DEFAULT
     private var castConnectedForCaching = false
 
     // Songs whose stream recently could not be resolved at all; "Auto skip to next song when error
@@ -1661,7 +1662,7 @@ class MusicService :
             dataStore.data.map { prefs ->
                 Triple(
                     prefs[CacheNextTrackKey] ?: false,
-                    prefs[MaxSongCacheSizeKey] ?: 1024,
+                    prefs[MaxSongCacheSizeKey] ?: MAX_SONG_CACHE_SIZE_DEFAULT,
                     // Never read back: it is only here so the flow re-emits when Low Data Mode flips.
                     isLowDataModeActive(),
                 )
@@ -1930,7 +1931,7 @@ class MusicService :
 
         dataStore.data
             .map { prefs ->
-                (prefs[SmartTrimmerKey] ?: false) to (prefs[MaxSongCacheSizeKey] ?: 1024)
+                (prefs[SmartTrimmerKey] ?: false) to (prefs[MaxSongCacheSizeKey] ?: MAX_SONG_CACHE_SIZE_DEFAULT)
             }.debounce(300)
             .distinctUntilChanged()
             .collectLatest(ioScope) { (enabled, maxSongCacheSizeMb) ->

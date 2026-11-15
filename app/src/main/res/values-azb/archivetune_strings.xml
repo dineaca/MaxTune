@@ -264,7 +264,6 @@
         <item quantity="one">%d آهنگ یوکلنه بیلمه‌دی. اونو «یوکلمه‌لری ایداره ائت» بؤلومونده گؤرمک اوچون توخونون.</item>
         <item quantity="other">%d آهنگ یوکلنه بیلمه‌دی. اونلاری «یوکلمه‌لری ایداره ائت» بؤلومونده گؤرمک اوچون توخونون.</item>
     </plurals>
-    <string name="auto_download_on_like_mode">نه زامان یوکلنسین</string>
     <string name="auto_download_on_like_mode_liked">بگنیلن آهنگلاری یوکله</string>
     <string name="auto_download_on_like_mode_liked_more">داها چوخ بگنیلن آهنگلاری یوکله</string>
     <string name="auto_download_on_like_enable_liked_more">بو سئچیم اوچون \"داها چوخ بگنیلن آهنگلار\" فعال اولمالیدیر. اوتوماتیک فعال ائدیلسین؟</string>
@@ -272,4 +271,8 @@
     <string name="auto_like_on_repeat">چوخ چالینانلاری اوتوماتیک بگن</string>
     <string name="auto_like_on_repeat_desc">بیر آهنگ کفایت قدر چالینینجا اوتوماتیک بگنیلیر. بیر چالما یالنیز آهنگین سئچیلمیش فایز قدری چالینارسا ساییلیر. چالمالار دینلمه تاریخچه‌سیندن ساییلیر و بیر آهنگ بو یوللا یالنیز بیر دفعه بگنیلیر. اورک اوزرینه توخونان کیمی، بگنمه حسابینیزلا همگام‌لشدیریلیر</string>
     <string name="auto_like_on_repeat_play_count">بگنمه‌دن اول چالما سایی</string>
+    <string name="auto_download_on_like_off_description">بیر آهنگی بگنمک اونو یوکلمیر.</string>
+    <string name="auto_download_on_like_mode_liked_description">بگندیگینیز هر آهنگ درحال یوکلنیر.</string>
+    <string name="auto_download_on_like_mode_liked_more_description">یالنیز \"داها چوخ بگنیلن آهنگلار\" ایچینده‌کی آهنگلار یوکلنیر، بو دا یادداشا قنائت ائدیر. \"داها چوخ بگنیلن آهنگلار\" آچیق اولمالیدیر.</string>
+    <string name="auto_download_on_like_desc">آهنگلاری بگننده اوتوماتیک یوکله</string>
 </resources>

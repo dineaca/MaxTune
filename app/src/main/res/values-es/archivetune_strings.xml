@@ -969,7 +969,6 @@
         <item quantity="many">No se pudieron descargar %d canciones. Toca para verlas en «Administrar descargas».</item>
         <item quantity="other">No se pudieron descargar %d canciones. Toca para verlas en «Administrar descargas».</item>
     </plurals>
-    <string name="auto_download_on_like_mode">Cuándo descargar</string>
     <string name="auto_download_on_like_mode_liked">Descargar canciones con me gusta</string>
     <string name="auto_download_on_like_mode_liked_more">Descargar las que me encantan</string>
     <string name="auto_download_on_like_enable_liked_more">Esta opción requiere activar \"Me encantan\". ¿Quieres activarla automáticamente?</string>
@@ -977,4 +976,7 @@
     <string name="auto_like_on_repeat">Me gusta automático en canciones muy reproducidas</string>
     <string name="auto_like_on_repeat_desc">Da me gusta a una canción automáticamente cuando la has reproducido las veces suficientes. Una reproducción cuenta solo si se ha reproducido al menos el porcentaje elegido de la canción. Las reproducciones se cuentan a partir de tu historial escuchado, y una canción recibe me gusta de este modo solo una vez. Como al tocar el corazón, el me gusta se sincroniza con tu cuenta</string>
     <string name="auto_like_on_repeat_play_count">Reproducciones antes de dar me gusta</string>
+    <string name="auto_download_on_like_off_description">Dar me gusta a una canción no la descarga.</string>
+    <string name="auto_download_on_like_mode_liked_description">Cada canción a la que das me gusta se descarga al instante.</string>
+    <string name="auto_download_on_like_mode_liked_more_description">Solo se descargan las canciones de \"Me encantan\", lo que ahorra espacio. Requiere tener activado \"Me encantan\".</string>
 </resources>

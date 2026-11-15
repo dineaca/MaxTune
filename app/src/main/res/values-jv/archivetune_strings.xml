@@ -736,7 +736,6 @@
     <plurals name="download_report_failed">
         <item quantity="other">%d lagu ora bisa diunduh. Tutul kanggo ndeleng ing “Kelola unduhan”.</item>
     </plurals>
-    <string name="auto_download_on_like_mode">Kapan ngunduh</string>
     <string name="auto_download_on_like_mode_liked">Unduh lagu sing disukai</string>
     <string name="auto_download_on_like_mode_liked_more">Unduh \"Lagu sing luwih disenengi\"</string>
     <string name="auto_download_on_like_enable_liked_more">Opsi iki mbutuhake \"Lagu sing luwih disenengi\" diaktifake. Diaktifake kanthi otomatis?</string>
@@ -744,4 +743,7 @@
     <string name="auto_like_on_repeat">Senengi otomatis lagu sing kerep diputer</string>
     <string name="auto_like_on_repeat_desc">Nyenengi lagu kanthi otomatis sawise Kowe kerep muter lagu kuwi. Pemutaran dianggep mung yen paling ora persentase sing dipilih saka lagu wis diputer. Pemutaran diitung saka riwayat mendengarkan Kowe, lan lagu mung disenengi kanthi cara iki sapisan. Kaya nalika ngetok ikon ati, rasa seneng iki disinkronake menyang akun Kowe</string>
     <string name="auto_like_on_repeat_play_count">Pemutaran sadurunge disenengi</string>
+    <string name="auto_download_on_like_off_description">Nyenengi lagu ora ngunduh lagu kasebut.</string>
+    <string name="auto_download_on_like_mode_liked_description">Saben lagu sing Kowe senengi langsung diunduh.</string>
+    <string name="auto_download_on_like_mode_liked_more_description">Mung lagu ing \"Lagu sing luwih disenengi\" sing diunduh, dadi ngirit panyimpenan. Mbutuhake \"Lagu sing luwih disenengi\" diuripake.</string>
 </resources>

@@ -895,7 +895,6 @@
         <item quantity="many">%d أغنية ماتنزلوش. دوس عشان تشوفهم في «إدارة التنزيلات».</item>
         <item quantity="other">%d أغنية ماتنزلوش. دوس عشان تشوفهم في «إدارة التنزيلات».</item>
     </plurals>
-    <string name="auto_download_on_like_mode">وقت التنزيل</string>
     <string name="auto_download_on_like_mode_liked">تنزيل الأغاني اللي عجبتني</string>
     <string name="auto_download_on_like_mode_liked_more">تنزيل الأغاني اللي عجبتني أكتر</string>
     <string name="auto_download_on_like_enable_liked_more">الخيار ده محتاج تفعّل \"أغاني عجبتني أكتر\". تحب نفعّله تلقائيًا؟</string>
@@ -903,4 +902,7 @@
     <string name="auto_like_on_repeat">إعجاب تلقائي بالأغاني اللي بتتشغل كتير</string>
     <string name="auto_like_on_repeat_desc">بيعمل إعجاب للأغنية تلقائياً لما تشغّلها كذا مرة. التشغيل بيتحسب بس لو اتشغل على الأقل النسبة المختارة من الأغنية. التشغيلات بتتحسب من سجل الاستماع، والأغنية بتتعمل لها إعجاب بالطريقة دي مرة واحدة بس. زي ما تدوس على القلب، الإعجاب بيتزامن مع حسابك</string>
     <string name="auto_like_on_repeat_play_count">عدد التشغيلات قبل الإعجاب</string>
+    <string name="auto_download_on_like_off_description">لما تعمل أعجبني لأغنية مش هتتنزّل.</string>
+    <string name="auto_download_on_like_mode_liked_description">أي أغنية تعجبك هتتنزّل على طول.</string>
+    <string name="auto_download_on_like_mode_liked_more_description">بس الأغاني اللي في \"أغاني عجبتني أكتر\" هتتنزّل، وده بيوفّر مساحة. لازم \"أغاني عجبتني أكتر\" يكون شغّال.</string>
 </resources>

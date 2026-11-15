@@ -9,6 +9,7 @@
 
 package moe.rukamori.archivetune.ui.screens.settings
 
+import androidx.annotation.StringRes
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -31,18 +32,12 @@ import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularWavyProgressIndicator
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.ExposedDropdownMenu
-import androidx.compose.material3.ExposedDropdownMenuAnchorType
-import androidx.compose.material3.ExposedDropdownMenuBox
-import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SheetState
 import androidx.compose.material3.Slider
@@ -98,6 +93,8 @@ import moe.rukamori.archivetune.constants.AutoDownloadOnRepeatPlayCountKey
 import moe.rukamori.archivetune.constants.ExternalDownloaderEnabledKey
 import moe.rukamori.archivetune.constants.ExternalDownloaderPackageKey
 import moe.rukamori.archivetune.constants.LikedMoreSongsKey
+import moe.rukamori.archivetune.constants.MAX_IMAGE_CACHE_SIZE_DEFAULT
+import moe.rukamori.archivetune.constants.MAX_SONG_CACHE_SIZE_DEFAULT
 import moe.rukamori.archivetune.constants.MaxImageCacheSizeKey
 import moe.rukamori.archivetune.constants.MaxSongCacheSizeKey
 import moe.rukamori.archivetune.constants.SmartTrimmerKey
@@ -181,12 +178,12 @@ fun StorageSettings(
     val (maxImageCacheSize, onMaxImageCacheSizeChange) =
         rememberPreference(
             key = MaxImageCacheSizeKey,
-            defaultValue = 512,
+            defaultValue = MAX_IMAGE_CACHE_SIZE_DEFAULT,
         )
     val (maxSongCacheSize, onMaxSongCacheSizeChange) =
         rememberPreference(
             key = MaxSongCacheSizeKey,
-            defaultValue = 1024,
+            defaultValue = MAX_SONG_CACHE_SIZE_DEFAULT,
         )
     val (autoDownloadOnLike, onAutoDownloadOnLikeChange) =
         rememberPreference(
@@ -230,20 +227,24 @@ fun StorageSettings(
         )
     var showExternalDownloaderPackageDialog by remember { mutableStateOf(false) }
     var showAutoDownloadOnRepeatDialog by remember { mutableStateOf(false) }
-    var showAutoDownloadOnLikeDialog by remember { mutableStateOf(false) }
+    var showEnableLikedMorePrompt by remember { mutableStateOf(false) }
 
-    if (showAutoDownloadOnLikeDialog) {
-        AutoDownloadOnLikeDialog(
-            enabled = autoDownloadOnLike,
-            mode = autoDownloadOnLikeMode,
-            likedMoreSongsEnabled = likedMoreSongs,
-            onConfirm = { enabled, mode, enableLikedMoreSongs ->
-                if (enableLikedMoreSongs) onLikedMoreSongsChange(true)
-                onAutoDownloadOnLikeModeChange(mode)
-                onAutoDownloadOnLikeChange(enabled)
-                showAutoDownloadOnLikeDialog = false
+    // "Liked more" downloads nothing while "Liked more songs" is off, so picking it then asks to turn
+    // that on first, and the choice is only applied when the user agrees.
+    if (showEnableLikedMorePrompt) {
+        ActionPromptDialog(
+            title = stringResource(R.string.liked_more_songs),
+            onDismiss = { showEnableLikedMorePrompt = false },
+            onConfirm = {
+                onLikedMoreSongsChange(true)
+                onAutoDownloadOnLikeModeChange(AutoDownloadOnLikeMode.LIKED_MORE)
+                onAutoDownloadOnLikeChange(true)
+                showEnableLikedMorePrompt = false
             },
-            onDismiss = { showAutoDownloadOnLikeDialog = false },
+            onCancel = { showEnableLikedMorePrompt = false },
+            content = {
+                Text(text = stringResource(R.string.auto_download_on_like_enable_liked_more))
+            },
         )
     }
 
@@ -428,24 +429,48 @@ fun StorageSettings(
                     )
                 }
                 item {
-                    PreferenceEntry(
+                    val selectedOption =
+                        when {
+                            !autoDownloadOnLike -> AutoDownloadOnLikeOption.OFF
+                            autoDownloadOnLikeMode == AutoDownloadOnLikeMode.LIKED_MORE -> AutoDownloadOnLikeOption.LIKED_MORE
+                            else -> AutoDownloadOnLikeOption.LIKED
+                        }
+                    val options = remember { AutoDownloadOnLikeOption.entries.toList() }
+
+                    ListPreference(
                         title = { Text(stringResource(R.string.auto_download_on_like)) },
                         description =
-                            when {
-                                !autoDownloadOnLike -> {
-                                    stringResource(R.string.auto_download_on_repeat_off)
-                                }
-
-                                autoDownloadOnLikeMode == AutoDownloadOnLikeMode.LIKED_MORE && !likedMoreSongs -> {
-                                    stringResource(R.string.auto_download_on_like_liked_more_off)
-                                }
-
-                                else -> {
-                                    autoDownloadOnLikeModeLabel(autoDownloadOnLikeMode)
-                                }
+                            if (selectedOption == AutoDownloadOnLikeOption.LIKED_MORE && !likedMoreSongs) {
+                                stringResource(R.string.auto_download_on_like_liked_more_off)
+                            } else {
+                                stringResource(R.string.auto_download_on_like_desc)
                             },
                         icon = { Icon(painterResource(R.drawable.download), null) },
-                        onClick = { showAutoDownloadOnLikeDialog = true },
+                        selectedValue = selectedOption,
+                        values = options,
+                        valueText = { option -> stringResource(option.titleRes) },
+                        valueDescription = { option -> stringResource(option.descriptionRes) },
+                        onValueSelected = { option ->
+                            when (option) {
+                                AutoDownloadOnLikeOption.OFF -> {
+                                    onAutoDownloadOnLikeChange(false)
+                                }
+
+                                AutoDownloadOnLikeOption.LIKED -> {
+                                    onAutoDownloadOnLikeModeChange(AutoDownloadOnLikeMode.LIKED)
+                                    onAutoDownloadOnLikeChange(true)
+                                }
+
+                                AutoDownloadOnLikeOption.LIKED_MORE -> {
+                                    if (likedMoreSongs) {
+                                        onAutoDownloadOnLikeModeChange(AutoDownloadOnLikeMode.LIKED_MORE)
+                                        onAutoDownloadOnLikeChange(true)
+                                    } else {
+                                        showEnableLikedMorePrompt = true
+                                    }
+                                }
+                            }
+                        },
                     )
                 }
 
@@ -1036,165 +1061,20 @@ private const val CacheSizeBytesPerMegabyte = 1024L * 1024L
 
 private fun cacheSizeMegabytesToBytes(sizeMegabytes: Int): Long = sizeMegabytes.toLong().coerceAtLeast(0L) * CacheSizeBytesPerMegabyte
 
-@Composable
-private fun autoDownloadOnLikeModeLabel(mode: AutoDownloadOnLikeMode): String =
-    when (mode) {
-        AutoDownloadOnLikeMode.LIKED -> stringResource(R.string.auto_download_on_like_mode_liked)
-        AutoDownloadOnLikeMode.LIKED_MORE -> stringResource(R.string.auto_download_on_like_mode_liked_more)
-    }
-
 /**
- * Settings for "Auto download on like": the on/off switch and which likes start a download.
- *
- * Choosing [AutoDownloadOnLikeMode.LIKED_MORE] while "Liked more songs" is off first asks the user
- * to turn it on; the mode is only selected when they agree, and "Liked more songs" is then enabled
- * together with the other values once the dialog is confirmed. When it is already on, nobody is asked.
+ * The choices of "Auto download on like", shown as one selection list. [OFF] maps to the switch
+ * being off; the other two turn it on and pick the matching [AutoDownloadOnLikeMode].
  */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun AutoDownloadOnLikeDialog(
-    enabled: Boolean,
-    mode: AutoDownloadOnLikeMode,
-    likedMoreSongsEnabled: Boolean,
-    onConfirm: (enabled: Boolean, mode: AutoDownloadOnLikeMode, enableLikedMoreSongs: Boolean) -> Unit,
-    onDismiss: () -> Unit,
+private enum class AutoDownloadOnLikeOption(
+    @StringRes val titleRes: Int,
+    @StringRes val descriptionRes: Int,
 ) {
-    var draftEnabled by remember { mutableStateOf(enabled) }
-    var draftMode by remember { mutableStateOf(mode) }
-    // Set once the user agreed, in this dialog, to turn "Liked more songs" on.
-    var likedMoreConsent by remember { mutableStateOf(false) }
-    var modeExpanded by remember { mutableStateOf(false) }
-    var showEnableLikedMorePrompt by remember { mutableStateOf(false) }
-
-    val enableLikedMoreSongs =
-        draftEnabled &&
-            draftMode == AutoDownloadOnLikeMode.LIKED_MORE &&
-            !likedMoreSongsEnabled &&
-            likedMoreConsent
-    val likedMoreMissing =
-        draftMode == AutoDownloadOnLikeMode.LIKED_MORE &&
-            !likedMoreSongsEnabled &&
-            !likedMoreConsent
-
-    if (showEnableLikedMorePrompt) {
-        ActionPromptDialog(
-            title = stringResource(R.string.liked_more_songs),
-            onDismiss = { showEnableLikedMorePrompt = false },
-            onConfirm = {
-                likedMoreConsent = true
-                draftMode = AutoDownloadOnLikeMode.LIKED_MORE
-                showEnableLikedMorePrompt = false
-            },
-            onCancel = { showEnableLikedMorePrompt = false },
-            content = {
-                Text(text = stringResource(R.string.auto_download_on_like_enable_liked_more))
-            },
-        )
-    }
-
-    DefaultDialog(
-        onDismiss = onDismiss,
-        title = { Text(stringResource(R.string.auto_download_on_like)) },
-        horizontalAlignment = Alignment.Start,
-        contentScrollable = true,
-        buttons = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.cancel))
-            }
-            TextButton(onClick = { onConfirm(draftEnabled, draftMode, enableLikedMoreSongs) }) {
-                Text(stringResource(android.R.string.ok))
-            }
-        },
-    ) {
-        Text(
-            text = stringResource(R.string.auto_download_on_like_desc),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-
-        Spacer(Modifier.height(16.dp))
-
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .clickable { draftEnabled = !draftEnabled }
-                    .padding(vertical = 8.dp),
-        ) {
-            Text(
-                text = stringResource(R.string.auto_download_on_repeat_enabled),
-                style = MaterialTheme.typography.bodyLarge,
-                modifier = Modifier.weight(1f),
-            )
-            Spacer(Modifier.width(16.dp))
-            Switch(
-                checked = draftEnabled,
-                onCheckedChange = { draftEnabled = it },
-            )
-        }
-
-        if (draftEnabled) {
-            Spacer(Modifier.height(16.dp))
-            Text(
-                text = stringResource(R.string.auto_download_on_like_mode),
-                style = MaterialTheme.typography.titleSmall,
-            )
-            Spacer(Modifier.height(8.dp))
-            ExposedDropdownMenuBox(
-                expanded = modeExpanded,
-                onExpandedChange = { modeExpanded = it },
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                OutlinedTextField(
-                    value = autoDownloadOnLikeModeLabel(draftMode),
-                    onValueChange = {},
-                    readOnly = true,
-                    singleLine = true,
-                    trailingIcon = {
-                        ExposedDropdownMenuDefaults.TrailingIcon(expanded = modeExpanded)
-                    },
-                    modifier =
-                        Modifier
-                            .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-                            .fillMaxWidth(),
-                )
-
-                ExposedDropdownMenu(
-                    expanded = modeExpanded,
-                    onDismissRequest = { modeExpanded = false },
-                ) {
-                    DropdownMenuItem(
-                        text = { Text(autoDownloadOnLikeModeLabel(AutoDownloadOnLikeMode.LIKED)) },
-                        onClick = {
-                            draftMode = AutoDownloadOnLikeMode.LIKED
-                            modeExpanded = false
-                        },
-                    )
-                    DropdownMenuItem(
-                        text = { Text(autoDownloadOnLikeModeLabel(AutoDownloadOnLikeMode.LIKED_MORE)) },
-                        onClick = {
-                            modeExpanded = false
-                            if (likedMoreSongsEnabled || likedMoreConsent) {
-                                draftMode = AutoDownloadOnLikeMode.LIKED_MORE
-                            } else {
-                                showEnableLikedMorePrompt = true
-                            }
-                        },
-                    )
-                }
-            }
-
-            if (likedMoreMissing) {
-                Spacer(Modifier.height(8.dp))
-                Text(
-                    text = stringResource(R.string.auto_download_on_like_liked_more_off),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.error,
-                )
-            }
-        }
-    }
+    OFF(R.string.auto_download_on_repeat_off, R.string.auto_download_on_like_off_description),
+    LIKED(R.string.auto_download_on_like_mode_liked, R.string.auto_download_on_like_mode_liked_description),
+    LIKED_MORE(
+        R.string.auto_download_on_like_mode_liked_more,
+        R.string.auto_download_on_like_mode_liked_more_description,
+    ),
 }
 
 @Composable

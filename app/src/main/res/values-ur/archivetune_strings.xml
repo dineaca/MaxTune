@@ -384,7 +384,6 @@
         <item quantity="one">%d گانا ڈاؤنلوڈ نہیں ہو سکا۔ اسے «ڈاؤنلوڈیں منظم کریں» میں دیکھنے کے لیے تھپتھپائیں۔</item>
         <item quantity="other">%d گانے ڈاؤنلوڈ نہیں ہو سکے۔ انہیں «ڈاؤنلوڈیں منظم کریں» میں دیکھنے کے لیے تھپتھپائیں۔</item>
     </plurals>
-    <string name="auto_download_on_like_mode">ڈاؤنلوڈ کب کریں</string>
     <string name="auto_download_on_like_mode_liked">پسندیدہ گیتوں کو ڈاؤنلوڈ کریں</string>
     <string name="auto_download_on_like_mode_liked_more">مزید پسندیدہ گیت ڈاؤنلوڈ کریں</string>
     <string name="auto_download_on_like_enable_liked_more">اس اختیار کے لیے \"مزید پسندیدہ گیت\" آن ہونا ضروری ہے۔ کیا اسے خودکار طور پر آن کریں؟</string>
@@ -392,4 +391,8 @@
     <string name="auto_like_on_repeat">کثرت سے بجائے گئے گیت خودکار پسند کریں</string>
     <string name="auto_like_on_repeat_desc">کسی گیت کو کافی بار سننے کے بعد اسے خودکار طور پر پسند کر لیتا ہے۔ بجانا صرف تب شمار ہوتا ہے جب گیت کا کم از کم منتخب فیصد بجایا گیا ہو۔ بجانے کی گنتی آپ کی سننے کی سرگزشت سے کی جاتی ہے، اور کوئی گیت اس طرح صرف ایک بار پسند کیا جاتا ہے۔ دل کے بٹن کو ٹیپ کرنے کی طرح، پسند آپ کے اکاؤنٹ کے ساتھ ہم آہنگ ہو جاتا ہے</string>
     <string name="auto_like_on_repeat_play_count">پسند کرنے سے پہلے بجانے کی تعداد</string>
+    <string name="auto_download_on_like_off_description">کسی گیت کو پسند کرنے سے وہ ڈاؤنلوڈ نہیں ہوتا۔</string>
+    <string name="auto_download_on_like_mode_liked_description">آپ کا پسند کیا ہوا ہر گیت فوراً ڈاؤنلوڈ ہو جاتا ہے۔</string>
+    <string name="auto_download_on_like_mode_liked_more_description">صرف \"مزید پسندیدہ گیت\" میں موجود گیت ڈاؤنلوڈ ہوتے ہیں، جس سے اسٹوریج بچتی ہے۔ اس کے لیے \"مزید پسندیدہ گیت\" آن ہونا ضروری ہے۔</string>
+    <string name="auto_download_on_like_desc">گیت پسند کرنے پر انہیں خودکار طور پر ڈاؤنلوڈ کریں</string>
 </resources>

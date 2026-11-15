@@ -770,7 +770,6 @@
     <plurals name="download_report_failed">
         <item quantity="other">%d 首歌曲未能下载。点按即可在“管理下载”中查看。</item>
     </plurals>
-    <string name="auto_download_on_like_mode">下载时机</string>
     <string name="auto_download_on_like_mode_liked">下载喜欢的歌曲</string>
     <string name="auto_download_on_like_mode_liked_more">下载更喜欢的歌曲</string>
     <string name="auto_download_on_like_enable_liked_more">此选项需要开启\"更喜欢的歌曲\"。要自动开启吗？</string>
@@ -778,4 +777,7 @@
     <string name="auto_like_on_repeat">自动喜欢常听歌曲</string>
     <string name="auto_like_on_repeat_desc">歌曲播放次数足够多时自动标记为喜欢。仅当播放进度至少达到所选百分比时才计为一次播放。播放次数根据您的收听历史统计，且每首歌曲只会以这种方式被喜欢一次。与点按爱心一样，喜欢状态会同步到您的账号</string>
     <string name="auto_like_on_repeat_play_count">喜欢前的播放次数</string>
+    <string name="auto_download_on_like_off_description">喜欢歌曲不会下载它。</string>
+    <string name="auto_download_on_like_mode_liked_description">你喜欢的每首歌曲都会立即下载。</string>
+    <string name="auto_download_on_like_mode_liked_more_description">只下载\"更喜欢的歌曲\"中的歌曲，节省存储空间。需要开启\"更喜欢的歌曲\"。</string>
 </resources>

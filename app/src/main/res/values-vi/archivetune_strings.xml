@@ -943,7 +943,6 @@
     <plurals name="download_report_failed">
         <item quantity="other">Không thể tải xuống %d bài hát. Nhấn để xem trong “Quản lý tải xuống”.</item>
     </plurals>
-    <string name="auto_download_on_like_mode">Thời điểm tải xuống</string>
     <string name="auto_download_on_like_mode_liked">Tải xuống khi thích bài hát</string>
     <string name="auto_download_on_like_mode_liked_more">Tải xuống khi thích nhiều hơn</string>
     <string name="auto_download_on_like_enable_liked_more">Tùy chọn này cần bật \"Thích nhiều hơn\". Tự động bật?</string>
@@ -951,4 +950,7 @@
     <string name="auto_like_on_repeat">Tự động thích bài hát nghe thường xuyên</string>
     <string name="auto_like_on_repeat_desc">Tự động thích một bài hát khi bạn đã phát nó đủ nhiều lần. Một lượt phát chỉ được tính khi bài hát được phát ít nhất theo phần trăm đã chọn. Lượt phát được tính từ lịch sử nghe của bạn và một bài hát chỉ được thích theo cách này một lần. Giống như khi nhấn vào biểu tượng trái tim, lượt thích được đồng bộ với tài khoản của bạn</string>
     <string name="auto_like_on_repeat_play_count">Số lượt phát trước khi thích</string>
+    <string name="auto_download_on_like_off_description">Thích một bài hát sẽ không tải bài đó xuống.</string>
+    <string name="auto_download_on_like_mode_liked_description">Mọi bài hát bạn thích đều được tải xuống ngay.</string>
+    <string name="auto_download_on_like_mode_liked_more_description">Chỉ tải xuống các bài hát trong \"Thích nhiều hơn\", giúp tiết kiệm dung lượng. Cần bật \"Thích nhiều hơn\".</string>
 </resources>

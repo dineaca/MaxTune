@@ -9,7 +9,7 @@
     <img src="assets/tagline-light.svg" width="560" alt="YouTube Music, tuned to the max.">
   </picture>
 
-  <p><em>High-performance, privacy-focused, and packed with features for people who really care about how their music player works.</em></p>
+  <p><em>Reliable, privacy-focused and highly customisable, packed with features for people who really care about how their music player works.</em></p>
 
   <p>
     <a href="#whats-new"><b>What's new</b></a> •
@@ -24,7 +24,7 @@
 
   <img src="https://img.shields.io/github/v/release/dineaca/MaxTune?style=for-the-badge&color=b221f0&labelColor=1e1e2e&logo=github&label=Latest%20release" alt="Latest release" />
   <img src="https://img.shields.io/github/release-date/dineaca/MaxTune?style=for-the-badge&color=b221f0&labelColor=1e1e2e&label=Release%20date" alt="Release date" />
-  <img src="https://img.shields.io/badge/Android_Auto-supported-b221f0?style=for-the-badge&labelColor=1e1e2e&logo=androidauto" alt="Android Auto supported" />
+  <img src="https://img.shields.io/badge/Android_Auto-customisable-1a7f37?style=for-the-badge&labelColor=1e1e2e&logo=androidauto" alt="Android Auto: customisable" />
   <img src="https://img.shields.io/github/downloads/dineaca/MaxTune/total?style=for-the-badge&color=b221f0&labelColor=1e1e2e&logo=github&label=Downloads" alt="Downloads" />
   <img src="https://img.shields.io/github/stars/dineaca/MaxTune?style=for-the-badge&color=b221f0&labelColor=1e1e2e&logo=github" alt="Stars" />
   <a href="https://github.com/dineaca/MaxTune/issues"><img src="https://img.shields.io/github/issues/dineaca/MaxTune?style=for-the-badge&color=b221f0&labelColor=1e1e2e&logo=github&label=Open%20issues" alt="Open issues" /></a>
@@ -37,7 +37,7 @@
 
 **MaxTune** is a YouTube Music and local music player for Android, built with Kotlin, Jetpack Compose and Material 3. It keeps everything ArchiveTune does well and adds a deeper Android Auto experience, ten more AI providers, in-app updates, safer backups and a long list of playback and library fixes.
 
-🍴 **A heavily polished fork, built with care.** MaxTune starts from the original [ArchiveTune](https://github.com/rukamori/ArchiveTune) project and builds on everything its contributors created. The fork has two goals: to refine the experience you already know from upstream, with more polish and many more ways to customise the app to your liking, and to add new, unique features that are genuinely useful in everyday listening.
+🍴 **A heavily polished fork, built with care.** MaxTune starts from the original [ArchiveTune](https://github.com/rukamori/ArchiveTune) project and builds on everything its contributors created. Work on MaxTune began around June 2026, and it has been growing steadily ever since. The fork has two goals: to refine the experience you already know from upstream, with more polish and many more ways to customise the app to your liking, and to add new, unique features that are genuinely useful in everyday listening.
 
 🔄 **Keeping up with upstream.** MaxTune keeps up with ArchiveTune and includes most of the changes from each of its stable releases. Not every upstream change makes it into MaxTune, though: some are left out or reworked for different reasons, for example when they clash with a MaxTune feature, change behaviour that MaxTune deliberately handles differently, or would not fit the app's direction. Each MaxTune changelog states which ArchiveTune release it includes.
 
@@ -77,6 +77,8 @@
   <dd>Five audio focus levels decide what happens during phone calls, when another app plays sound, and for short sounds such as notifications or navigation prompts: keep playing, lower the volume, or pause. Each level explains itself, and <em>Resume after call ends</em> continues playback once a call is over.</dd>
   <dt>Auto download frequently played</dt>
   <dd>Downloads a song automatically once you have played it often enough. You set how many plays are needed and the minimum percent of the song that must be played for a play to count.</dd>
+  <dt>Auto like frequently played</dt>
+  <dd>Likes a song automatically once you have played it often enough, using the same play count and minimum percent settings. A song is liked this way only once, so a like you remove stays removed, and the like is synced to your account. Off by default.</dd>
   <dt>Display audio details on player / in songs lists</dt>
   <dd>Choose which audio details to show (codec, bitrate, sample rate, file size, container and loudness) and in which order, separately for the player and for song lists.</dd>
   <dt>Share a YouTube Music link to MaxTune</dt>
@@ -119,7 +121,7 @@ AI is used for lyrics translation and Top mixes.
 
 - Custom endpoints let you browse and pick models, and models that only speak the Anthropic API format are detected automatically.
 - *Auto switch providers on error* retries a failed request with the next configured provider.
-- API keys and models are remembered per provider, and the provider list marks configured providers and those whose last request failed.
+- API keys and models are remembered per provider and saved in backups, and the provider list marks configured providers and those whose last request failed.
 
 </details>
 
@@ -150,9 +152,11 @@ AI is used for lyrics translation and Top mixes.
 <details>
 <summary><b>💾 Downloads, backups and settings</b></summary>
 
-- Multi-select delete and chained sorting by name, artist, date added, play count, play time, size, duration or bitrate. The sort chain on the Downloaded songs page is cleared when you close the page.
+- Multi-select delete and chained sorting by name, artist, date added, play count, play time, average played, size, duration or bitrate, with the sort value shown below each song. The sort chain is cleared when you close the page.
 - A screen for cached songs with the same chained sorting.
-- Scheduled backups run as a foreground service with catch-up runs, show when the last backup succeeded or why it failed, and restores re-queue your downloaded songs. Backups also include your Home layout and playlists. You can also restore during onboarding.
+- *Auto download on like* downloads every liked song or only your "Liked more songs".
+- A notification shows when a batch of downloads finishes, and long songs and mixes download much faster.
+- Scheduled backups run as a foreground service with catch-up runs, show when the last backup succeeded or why it failed, and restores re-queue your downloaded songs with their download date, listening time and play counts. Backups also include your Home layout and playlists. You can also restore during onboarding.
 - Settings are reorganised into Look &amp; feel, Listening, Content &amp; services, Data &amp; privacy and System. Settings search jumps to the setting and highlights it.
 
 </details>
@@ -160,7 +164,7 @@ AI is used for lyrics translation and Top mixes.
 <details>
 <summary><b>🩺 Error reports and 🔒 privacy</b></summary>
 
-- An error log records crashes and playback, network and Android Auto problems, and exports them as files to a folder you choose.
+- An error log records crashes and playback, network and Android Auto problems, and exports them as files to a folder you choose, with your IP address and access token hidden.
 - A song's details screen shows its last playback error, including when it happened and YouTube's explanation.
 - The microphone is asked for only the first time you use music recognition.
 - Android's automatic cloud backup is turned off, so a reinstall no longer restores a broken app state.
@@ -248,6 +252,8 @@ AI is used for lyrics translation and Top mixes.
         <li>Download manager with multi-select delete and chained sorting <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>Cached songs screen <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>Download all on Home shelves and artist pages <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Auto download on like for all or only "Liked more songs" <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Notification when a batch of downloads finishes <img src="assets/new-badge.svg" height="18" alt="New"></li>
       </ul>
     </td>
   </tr>
@@ -340,6 +346,7 @@ AI is used for lyrics translation and Top mixes.
         <li>Previous restarts the song after a set percentage <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>Five audio focus levels for calls and other apps <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>Auto download frequently played songs <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Auto like frequently played songs <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>Shared links play now and keep your queue <img src="assets/new-badge.svg" height="18" alt="New"></li>
       </ul>
     </td>
@@ -388,7 +395,7 @@ AI is used for lyrics translation and Top mixes.
 </div>
 
 > [!WARNING]
-> Only the sources listed above are trusted. We are not responsible for risks from builds downloaded elsewhere.
+> Only the sources listed above are trusted. I am not responsible for risks from builds downloaded elsewhere.
 
 ---
 
@@ -408,16 +415,16 @@ There are three ways to support MaxTune, from a single click to funding a whole 
       <p><a href="https://github.com/dineaca/MaxTune"><b>⭐ Star on GitHub</b></a></p>
     </td>
     <td width="33%" valign="top">
-      <h3>💜 Supporter</h3>
+      <h3>💚 Supporter</h3>
       <p><sub>Say thanks for MaxTune as it is today</sub></p>
       <p>You enjoy MaxTune and want to say thank you. A donation of any size, even the price of a coffee, means a lot to me and helps pay for what comes next.</p>
-      <p><a href="https://github.com/sponsors/dineaca"><b>💖 Sponsor on GitHub</b></a> • <a href="https://ko-fi.com/dineaca"><b>☕ Support on Ko-fi</b></a></p>
+      <p><a href="https://github.com/sponsors/dineaca"><b>💖 Sponsor on GitHub</b></a><br><a href="https://ko-fi.com/dineaca"><b>☕ Support on Ko-fi</b></a></p>
     </td>
     <td width="33%" valign="top">
       <h3>🚀 Small investor</h3>
       <p><sub>Help shape where MaxTune goes next</sub></p>
       <p>It's not a financial investment, but it pays off in a different way: an even better YouTube Music player, for you and for everyone who uses it. You can also sponsor a specific feature you'd like to see in the app.</p>
-      <p><a href="https://github.com/sponsors/dineaca"><b>💖 Sponsor on GitHub</b></a> • <a href="https://ko-fi.com/dineaca"><b>☕ Support on Ko-fi</b></a> • <a href="#sponsor-a-feature">Sponsor a feature ↓</a></p>
+      <p><a href="https://github.com/sponsors/dineaca"><b>💖 Sponsor on GitHub</b></a><br><a href="https://ko-fi.com/dineaca"><b>☕ Support on Ko-fi</b></a><br><a href="#sponsor-a-feature">Sponsor a feature ↓</a></p>
     </td>
   </tr>
 </table>
@@ -425,7 +432,7 @@ There are three ways to support MaxTune, from a single click to funding a whole 
 <a name="sponsor-a-feature"></a>
 ### 🛠️ Sponsor a feature
 
-Is there a feature you'd love to see in MaxTune? You can fund it. Your contribution pays for building it with top-tier AI models, so it gets done properly. Here is how it works:
+Is there a feature you'd love to see in MaxTune? You can fund it. Your contribution pays for my time and the top-tier AI models I use to build it, so it gets done properly. Here is how it works:
 
 1. **Tell me your idea.** Send me a private message on [Telegram](https://t.me/maxtune) describing the feature and how much you'd like to contribute.
 2. **I check that it fits.** I only take on features that are useful for other MaxTune users too, not just for one person.
@@ -458,7 +465,7 @@ So I started investing my own time and money in a fork of the best open-source Y
 
 There are two main reasons:
 
-- **AI policy.** ArchiveTune does not accept pull requests made with the help of AI, not even translations. I understand that policy up to a point, but I don't fully agree with it, and AI is a central part of how I build MaxTune (see below).
+- **AI policy.** ArchiveTune does not accept pull requests made with the help of AI, not even translations. I understand that policy up to a point, but I don't fully agree with it, and AI is an important tool in how I build MaxTune (see below).
 - **Freedom to decide.** I had a long list of features I wanted to add, built in a specific way, and I wanted to make those decisions myself instead of asking for approval for every change through pull requests.
 
 A fork makes both possible, while ArchiveTune keeps its credit and MaxTune stays under the same GPLv3 licence.
@@ -475,9 +482,9 @@ Yes. MaxTune is one of my hobby projects, I have already invested a lot of time 
 <details>
 <summary><b>Was AI used to develop MaxTune?</b></summary>
 
-Yes, and I'm not ashamed of it. AI was used extensively to build MaxTune's changes.
+Yes, AI is one of my main tools, and I use it a lot. The ideas and the direction behind MaxTune are my own, though: I decide what to build and how it should work and feel, guide the AI step by step, and review and test the result before it ships.
 
-Even with more than 20 years of experience developing mobile, web and Windows apps, I find that top-tier AI models help me build better-quality software, and far faster than I could on my own. I wanted to deliver the best possible changes in the shortest possible time, and still have time for my family and life outside software. That is why I use top-tier AI models, which are not cheap, and will keep using them for MaxTune from now on.
+As an experienced developer of mobile, web and Windows apps, I see AI as a great helper, not a replacement. It lets me turn my ideas into better-quality changes much faster than I could on my own, so I can bring you more improvements in less time and still have time for my family and life outside software. That is why I use top-tier AI models, which are not cheap, and will keep using them for MaxTune from now on.
 
 </details>
 

@@ -482,7 +482,6 @@
         <item quantity="one">Hindi na-download ang %d kanta. I-tap para makita ito sa “Pamahalaan ang mga download”.</item>
         <item quantity="other">Hindi na-download ang %d kanta. I-tap para makita ang mga ito sa “Pamahalaan ang mga download”.</item>
     </plurals>
-    <string name="auto_download_on_like_mode">Kailan magda-download</string>
     <string name="auto_download_on_like_mode_liked">I-download ang mga nagustuhang kanta</string>
     <string name="auto_download_on_like_mode_liked_more">I-download ang mas marami pang nagustuhang kanta</string>
     <string name="auto_download_on_like_enable_liked_more">Kailangang naka-on ang \"Mas marami pang kantang nagustuhan\" para sa opsyong ito. I-on ito nang awtomatiko?</string>
@@ -490,4 +489,8 @@
     <string name="auto_like_on_repeat">Awtomatikong i-like ang madalas patugtugin</string>
     <string name="auto_like_on_repeat_desc">Awtomatikong nila-like ang isang kanta kapag madalas mo na itong napatugtog. Mabibilang lang ang pagpapatugtog kapag napatugtog ang kahit man lang piniling porsyento ng kanta. Binibilang ang mga pagpapatugtog mula sa iyong kasaysayan ng pakikinig, at isang beses lang nila-like ang kanta sa ganitong paraan. Tulad ng pag-tap sa puso, sini-sync sa iyong account ang like</string>
     <string name="auto_like_on_repeat_play_count">Mga pagpapatugtog bago mag-like</string>
+    <string name="auto_download_on_like_off_description">Hindi nada-download ang kanta kapag ni-like mo ito.</string>
+    <string name="auto_download_on_like_mode_liked_description">Agad na nada-download ang bawat kantang ni-like mo.</string>
+    <string name="auto_download_on_like_mode_liked_more_description">Ang mga kanta lang sa \"Mas marami pang kantang nagustuhan\" ang nada-download, kaya nakakatipid ng storage. Kailangang naka-on ang \"Mas marami pang kantang nagustuhan\".</string>
+    <string name="auto_download_on_like_desc">Awtomatikong i-download ang mga kanta kapag ni-like mo ang mga ito</string>
 </resources>

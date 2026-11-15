@@ -51,6 +51,7 @@ import moe.rukamori.archivetune.constants.CacheNextTrackKey
 import moe.rukamori.archivetune.constants.CrossfadeDurationKey
 import moe.rukamori.archivetune.constants.CrossfadeEnabledKey
 import moe.rukamori.archivetune.constants.CrossfadeGaplessKey
+import moe.rukamori.archivetune.constants.MAX_SONG_CACHE_SIZE_DEFAULT
 import moe.rukamori.archivetune.constants.MaxSongCacheSizeKey
 import moe.rukamori.archivetune.constants.PermanentShuffleKey
 import moe.rukamori.archivetune.constants.PersistentQueueKey
@@ -106,7 +107,7 @@ fun PlayerSettings(navController: NavController) {
     val maxSongCacheSize by
         rememberPreference(
             MaxSongCacheSizeKey,
-            defaultValue = 1024,
+            defaultValue = MAX_SONG_CACHE_SIZE_DEFAULT,
         )
     val playerSettingsSnackbarHostState = remember { SnackbarHostState() }
     val playerSettingsCoroutineScope = rememberCoroutineScope()
