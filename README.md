@@ -9,7 +9,7 @@
     <img src="assets/tagline-light.svg" width="560" alt="YouTube Music, tuned to the max.">
   </picture>
 
-  <p><em>Reliable, privacy-focused and highly customisable, packed with features for people who really care about how their music player works.</em></p>
+  <p><em>Reliable, thoughtfully polished and built to your taste, packed with features for people who really care about how their music player works.</em></p>
 
   <p>
     <a href="#whats-new"><b>What's new</b></a> •
@@ -491,7 +491,7 @@ As an experienced developer of mobile, web and Windows apps, I see AI as a great
 <details>
 <summary><b>About me</b></summary>
 
-I've been building software for more than 20 years, and it's still one of my favourite hobbies. I'm lucky to have a beautiful family, I love technology (AI included) and software security, and whenever I get the chance I enjoy travelling and a good beer. 🍺
+I've been building software for more than 20 years, and it's still one of my favourite hobbies. I'm lucky to have a beautiful family, I love technology (AI included) and good apps in general: finding a genuinely helpful one, or making one better, is what I enjoy most. Whenever I get the chance I enjoy travelling and a good beer. 🍺
 
 </details>
 

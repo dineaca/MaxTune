@@ -1303,7 +1303,14 @@ fun NumberPickerPreference(
         title = title,
         description = valueText(value),
         icon = icon,
-        onClick = { if (isEnabled) showDialog = true },
+        onClick = {
+            if (isEnabled) {
+                // The stored value can arrive after the first composition (or change through a
+                // restore), so the dialog starts from the value shown on the row, not a stale one.
+                sliderValue = value.toFloat()
+                showDialog = true
+            }
+        },
         isEnabled = isEnabled,
     )
 }

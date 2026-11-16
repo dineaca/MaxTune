@@ -737,12 +737,21 @@ class BackupRestoreViewModel
                                         when (name) {
                                             SETTINGS_XML_FILENAME -> {
                                                 emit(context.getString(R.string.restore_step_restoring_settings), indeterminate = true)
-                                                restoreSettingsFromXml(context, zip, settingsExcludedKeys)
+                                                restoreSettingsFromXml(
+                                                    context = context,
+                                                    inputStream = zip,
+                                                    excludedKeyNames = settingsExcludedKeys,
+                                                    replacesKey = { key -> isRestoredBySettingsEntry(key) },
+                                                )
                                             }
 
                                             HOME_XML_FILENAME -> {
                                                 emit(context.getString(R.string.restore_step_restoring_file, name), indeterminate = true)
-                                                restoreSettingsFromXml(context, zip)
+                                                restoreSettingsFromXml(
+                                                    context = context,
+                                                    inputStream = zip,
+                                                    replacesKey = { key -> key in BackupArchiveRepository.HOME_PREFERENCE_KEYS },
+                                                )
                                             }
 
                                             SETTINGS_FILENAME -> {
@@ -830,10 +839,20 @@ class BackupRestoreViewModel
             }
         }
 
+        /**
+         * Applies the preferences stored in a backup entry.
+         *
+         * A backup only holds the preferences that had been saved on the device it came from; a
+         * setting still at its default is simply absent. For every key matched by [replacesKey]
+         * the backup is therefore authoritative: a value on this device that the backup does not
+         * hold is removed, so that setting returns to its default exactly as it was when the
+         * backup was made, instead of keeping whatever this device had chosen.
+         */
         private suspend fun restoreSettingsFromXml(
             context: Context,
             inputStream: java.io.InputStream,
             excludedKeyNames: Set<String> = emptySet(),
+            replacesKey: (String) -> Boolean = { false },
         ) {
             val content = inputStream.readBytes().toString(Charsets.UTF_8)
             if (content.isBlank()) return
@@ -914,18 +933,19 @@ class BackupRestoreViewModel
                 eventType = parser.next()
             }
 
-            if (
-                booleans.isEmpty() &&
-                ints.isEmpty() &&
-                longs.isEmpty() &&
-                floats.isEmpty() &&
-                strings.isEmpty() &&
-                stringSets.isEmpty()
-            ) {
-                return
-            }
+            val restoredKeyNames =
+                booleans.keys + ints.keys + longs.keys + floats.keys + strings.keys + stringSets.keys
 
             context.dataStore.edit { prefs ->
+                prefs
+                    .asMap()
+                    .entries
+                    .filter { (key, value) ->
+                        key.name !in restoredKeyNames &&
+                            key.name !in excludedKeyNames &&
+                            value.isBackedUpPreferenceValue() &&
+                            replacesKey(key.name)
+                    }.forEach { (key, _) -> prefs -= key }
                 booleans.forEach { (k, v) -> prefs[booleanPreferencesKey(k)] = v }
                 ints.forEach { (k, v) -> prefs[intPreferencesKey(k)] = v }
                 longs.forEach { (k, v) -> prefs[longPreferencesKey(k)] = v }
@@ -1149,5 +1169,21 @@ class BackupRestoreViewModel
             const val HOME_XML_FILENAME = BackupArchiveRepository.HOME_XML_FILENAME
 
             val ACCOUNT_PREF_KEYS: Set<String> = BackupArchiveRepository.ACCOUNT_PREFERENCE_KEYS
+
+            /**
+             * Whether the settings entry of a backup decides the value of [key], so that a value
+             * missing from it means "default". Keys a backup never carries in that entry keep this
+             * device's value: account data (kept unless the backup restores it), Home items (in
+             * their own entry), device-bound folders and schedules, and the pending re-download flag.
+             */
+            private fun isRestoredBySettingsEntry(key: String): Boolean =
+                key !in ACCOUNT_PREF_KEYS &&
+                    key !in BackupArchiveRepository.HOME_PREFERENCE_KEYS &&
+                    key != RedownloadOnRestoreKey.name &&
+                    BackupArchiveRepository.isPortablePreferenceKey(key)
+
+            /** The value types a backup writes; keys of any other type are never in a backup. */
+            private fun Any.isBackedUpPreferenceValue(): Boolean =
+                this is Boolean || this is Int || this is Long || this is Float || this is String || this is Set<*>
         }
     }

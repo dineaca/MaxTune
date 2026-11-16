@@ -329,12 +329,7 @@ class BackupArchiveRepository
             serializer.startTag(null, "Settings")
 
             preferences.forEach { (key, value) ->
-                if (
-                    includeKey(key.name) &&
-                    key.name !in ScheduledBackupRepository.NON_PORTABLE_PREFERENCE_KEYS &&
-                    // The selected error log folder is device-bound and must not travel in a backup.
-                    key.name !in ErrorLogArchiveRepository.NON_PORTABLE_PREFERENCE_KEYS
-                ) {
+                if (includeKey(key.name) && isPortablePreferenceKey(key.name)) {
                     serializer.writePreference(key, value)
                 }
             }
@@ -380,6 +375,15 @@ class BackupArchiveRepository
 
             // Songs read per query, below SQLite's limit of 999 bound variables.
             private const val SONG_QUERY_CHUNK_SIZE = 500
+
+            /**
+             * Whether the preference [name] may travel in a backup. Device-bound values (the scheduled
+             * backup folder and its run state, the selected error log folder) never do. A restore relies
+             * on the same rule to leave them untouched, so a new device-bound key belongs here only.
+             */
+            fun isPortablePreferenceKey(name: String): Boolean =
+                name !in ScheduledBackupRepository.NON_PORTABLE_PREFERENCE_KEYS &&
+                    name !in ErrorLogArchiveRepository.NON_PORTABLE_PREFERENCE_KEYS
 
             /**
              * Preferences holding the Home screen items: the feed snapshot (every shelf with its

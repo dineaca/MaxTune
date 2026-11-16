@@ -24,8 +24,8 @@ const val PREVIOUS_RESTART_THRESHOLD_DEFAULT = 10
 /**
  * "Previous" with the app's own rule instead of ExoPlayer's fixed 3-second window:
  *
- * - By default ([thresholdPercent] = [PREVIOUS_RESTART_THRESHOLD_DISABLED]) it goes to the previous
- *   song whenever there is one, and otherwise restarts the current song.
+ * - With [thresholdPercent] = [PREVIOUS_RESTART_THRESHOLD_DISABLED] it goes to the previous song
+ *   whenever there is one, and otherwise restarts the current song.
  * - With a threshold of 1..100, once at least that share of the current song has played it restarts
  *   the current song instead; before that it goes to the previous song (or restarts when there is
  *   none).
