@@ -4,7 +4,7 @@ name: Build signed release APKs
 # Each target is one Gradle variant (distribution + device). ABI splits make a single compile of a
 # variant produce every per-ABI APK plus the universal APK; `abis` picks which of them are signed and
 # uploaded. Uploaded files keep the names Gradle gives them (apkBaseName in app/build.gradle.kts):
-# <app name>-v<version>-<distribution>-<device>-<abi>-release.apk, e.g. MaxTune-v16.0.0-gms-mobile-arm64-release.apk.
+# <app name>-v<version>-<distribution>-<device>-<abi>-release.apk, e.g. MaxTune-v1.0.0-gms-mobile-arm64-release.apk.
 # With `legacy-file-names`, each APK is also uploaded as app-<distribution>-<device>-<abi>-release.apk,
 # the only name the in-app updater of older versions looks for.
 #

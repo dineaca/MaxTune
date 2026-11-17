@@ -197,6 +197,17 @@ abstract class InternalDatabase : RoomDatabase() {
                     msg.contains("room openhelper verification failed")
             }
 
+            // A database with a newer schema version than this build would be wiped by Room's
+            // downgrade fallback. That happens after restoring an ArchiveTune backup, whose schema
+            // numbers run ahead of MaxTune's (ArchiveTune 15.1.0 uses 37), or after installing an
+            // older build. Bring the file to this schema instead, keeping the columns both share.
+            val storedVersion = storedSchemaVersion(context, DB_NAME)
+            if (storedVersion > CURRENT_VERSION) {
+                Log.w(TAG, "Database schema $storedVersion is newer than $CURRENT_VERSION, repairing instead of recreating")
+                runCatching { SchemaTools.repairDatabaseFile(context = context, name = DB_NAME) }
+                    .onFailure { Log.e(TAG, "Repair of the newer database failed", it) }
+            }
+
             var db = build()
             try {
                 db.openHelper.writableDatabase
@@ -221,6 +232,27 @@ abstract class InternalDatabase : RoomDatabase() {
             }
 
             return MusicDatabase(delegate = db)
+        }
+
+        /**
+         * The schema version stored in the database file [name], or 0 when it is missing or unreadable.
+         * When SQLite cannot open the file read-only (e.g. a WAL file without its shared-memory file),
+         * the version is read from the file header (`user_version`, big-endian at offset 60).
+         */
+        private fun storedSchemaVersion(
+            context: Context,
+            name: String,
+        ): Int {
+            val file = context.getDatabasePath(name)
+            if (!file.isFile) return 0
+            return runCatching {
+                SQLiteDatabase.openDatabase(file.path, null, SQLiteDatabase.OPEN_READONLY).use { it.version }
+            }.recoverCatching {
+                java.io.RandomAccessFile(file, "r").use { raf ->
+                    raf.seek(60)
+                    raf.readInt()
+                }
+            }.getOrDefault(0)
         }
     }
 }

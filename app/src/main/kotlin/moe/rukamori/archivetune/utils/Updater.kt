@@ -88,7 +88,7 @@ object Updater {
     private fun legacyReleaseArtifactName(architecture: String): String =
         "app-${releaseArtifactSuffix(architecture)}"
 
-    // Current name, "<app name>-v<version>-<suffix>", e.g. MaxTune-v16.0.0-gms-mobile-arm64-release.apk
+    // Current name, "<app name>-v<version>-<suffix>", e.g. MaxTune-v1.0.0-gms-mobile-arm64-release.apk
     // (see apkBaseName in app/build.gradle.kts). Any version is accepted: an asset belongs to the
     // release it is listed under, and the release's own version decides whether it is an update.
     private fun isVersionedReleaseArtifactName(

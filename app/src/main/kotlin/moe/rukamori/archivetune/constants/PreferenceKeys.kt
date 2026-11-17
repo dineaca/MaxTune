@@ -1062,6 +1062,26 @@ val GitHubReleasesFingerprintKey = stringPreferencesKey("github_releases_fingerp
 // "owner/repo" the cached release list above was fetched from; a cache from another repo is discarded.
 val GitHubReleasesRepoKey = stringPreferencesKey("github_releases_repo")
 
+/**
+ * Update state of this installation: the last check, the release list cached from GitHub, and the
+ * versions found, skipped or dismissed. It belongs to the installed version and its release
+ * channel, so it never travels in a backup and a restore never overwrites it. A backup made by
+ * another version or another app (for example ArchiveTune, whose release list and version numbers
+ * differ) would otherwise announce updates that do not apply here.
+ */
+val UpdateStatePreferenceKeyNames: Set<String> =
+    setOf(
+        LastUpdateCheckKey.name,
+        AvailableUpdateVersionKey.name,
+        SkippedUpdateVersionKey.name,
+        DismissedUpdateBannerVersionKey.name,
+        GitHubReleasesEtagKey.name,
+        GitHubReleasesJsonKey.name,
+        GitHubReleasesLastCheckedAtKey.name,
+        GitHubReleasesFingerprintKey.name,
+        GitHubReleasesRepoKey.name,
+    )
+
 val TogetherOnlineEndpointCacheKey = stringPreferencesKey("together_online_endpoint_cache")
 val TogetherOnlineEndpointLastCheckedAtKey = longPreferencesKey("together_online_endpoint_last_checked_at")
 

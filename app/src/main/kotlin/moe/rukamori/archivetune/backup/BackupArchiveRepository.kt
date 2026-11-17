@@ -20,6 +20,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import moe.rukamori.archivetune.constants.AiProvider
+import moe.rukamori.archivetune.constants.UpdateStatePreferenceKeyNames
 import moe.rukamori.archivetune.db.InternalDatabase
 import moe.rukamori.archivetune.db.MusicDatabase
 import moe.rukamori.archivetune.downloads.FrequentlyPlayedDownloads
@@ -378,12 +379,14 @@ class BackupArchiveRepository
 
             /**
              * Whether the preference [name] may travel in a backup. Device-bound values (the scheduled
-             * backup folder and its run state, the selected error log folder) never do. A restore relies
-             * on the same rule to leave them untouched, so a new device-bound key belongs here only.
+             * backup folder and its run state, the selected error log folder) and the update state of
+             * this installation never do. A restore relies on the same rule to leave them untouched,
+             * also when an older backup still carries them, so a new device-bound key belongs here only.
              */
             fun isPortablePreferenceKey(name: String): Boolean =
                 name !in ScheduledBackupRepository.NON_PORTABLE_PREFERENCE_KEYS &&
-                    name !in ErrorLogArchiveRepository.NON_PORTABLE_PREFERENCE_KEYS
+                    name !in ErrorLogArchiveRepository.NON_PORTABLE_PREFERENCE_KEYS &&
+                    name !in UpdateStatePreferenceKeyNames
 
             /**
              * Preferences holding the Home screen items: the feed snapshot (every shelf with its

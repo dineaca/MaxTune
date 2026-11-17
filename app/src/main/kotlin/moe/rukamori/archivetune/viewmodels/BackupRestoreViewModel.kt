@@ -847,6 +847,10 @@ class BackupRestoreViewModel
          * the backup is therefore authoritative: a value on this device that the backup does not
          * hold is removed, so that setting returns to its default exactly as it was when the
          * backup was made, instead of keeping whatever this device had chosen.
+         *
+         * Device-bound keys and the update state ([BackupArchiveRepository.isPortablePreferenceKey])
+         * are skipped even when the entry holds them, as older backups and ArchiveTune backups do:
+         * they describe the installation the backup came from, not this one.
          */
         private suspend fun restoreSettingsFromXml(
             context: Context,
@@ -873,7 +877,11 @@ class BackupRestoreViewModel
                     val name = parser.name
                     val keyName = parser.getAttributeValue(null, "name")
 
-                    if (keyName != null && keyName !in excludedKeyNames) {
+                    if (
+                        keyName != null &&
+                        keyName !in excludedKeyNames &&
+                        BackupArchiveRepository.isPortablePreferenceKey(keyName)
+                    ) {
                         when (name) {
                             "boolean" -> {
                                 val value = parser.getAttributeValue(null, "value")?.toBoolean()

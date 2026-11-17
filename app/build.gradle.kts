@@ -64,7 +64,7 @@ val abiSplitsEnabled =
     providers.gradleProperty("maxtune.abiSplits").orNull?.trim()?.toBooleanStrictOrNull() ?: true
 
 // APK file names: <app name>-v<version>-<distribution>-<device>-<abi>-<build type>.apk, for example
-// MaxTune-v16.0.0-gms-mobile-arm64-release.apk. The ABI uses the release asset names (arm64, armeabi,
+// MaxTune-v1.0.0-gms-mobile-arm64-release.apk. The ABI uses the release asset names (arm64, armeabi,
 // x86, x86_64, universal). .github/workflows/build_apks.yml publishes the APKs under these names, and
 // the in-app updater (Updater.kt) finds its release asset by APK_BASE_NAME and the part after the
 // version.
@@ -86,8 +86,8 @@ android {
     applicationId = "com.dineaca.maxtune"
         minSdk = 26
         targetSdk = 37
-        versionCode = 142
-        versionName = "16.0.0"
+        versionCode = 1
+        versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
@@ -485,7 +485,7 @@ androidComponents {
                     .firstOrNull { filter -> filter.filterType == FilterConfiguration.FilterType.ABI }
                     ?.identifier
             val abiName = abi?.let { apkAbiNames[it] ?: it } ?: "universal"
-            // "v" + version, as in the release tags (v16.0.0); a version that already starts with "v"
+            // "v" + version, as in the release tags (v1.0.0); a version that already starts with "v"
             // keeps a single one.
             val versionPart =
                 output.versionName.orNull
