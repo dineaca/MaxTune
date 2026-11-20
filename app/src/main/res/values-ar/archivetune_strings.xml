@@ -921,4 +921,5 @@
     <string name="auto_download_on_like_off_description">لا يؤدي الإعجاب بأغنية إلى تنزيلها.</string>
     <string name="auto_download_on_like_mode_liked_description">يتم تنزيل كل أغنية تعجبك فورًا.</string>
     <string name="auto_download_on_like_mode_liked_more_description">يتم تنزيل الأغاني الموجودة في \"الأغاني الأكثر إعجابًا\" فقط، مما يوفّر مساحة التخزين. يتطلب تفعيل \"الأغاني الأكثر إعجابًا\".</string>
+    <string name="auto_loading_folder_songs">جارٍ تحميل كل الأغاني في هذا المجلد…</string>
 </resources>

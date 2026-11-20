@@ -406,4 +406,5 @@
     <string name="auto_download_on_like_mode_liked_description">ทุกเพลงที่คุณกดถูกใจจะถูกดาวน์โหลดทันที</string>
     <string name="auto_download_on_like_mode_liked_more_description">ดาวน์โหลดเฉพาะเพลงใน \"เพลงที่ชอบมากขึ้น\" ซึ่งช่วยประหยัดพื้นที่ ต้องเปิด \"เพลงที่ชอบมากขึ้น\" ไว้</string>
     <string name="auto_download_on_like_desc">ดาวน์โหลดเพลงโดยอัตโนมัติเมื่อคุณกดถูกใจ</string>
+    <string name="auto_loading_folder_songs">กำลังโหลดเพลงทั้งหมดในโฟลเดอร์นี้…</string>
 </resources>

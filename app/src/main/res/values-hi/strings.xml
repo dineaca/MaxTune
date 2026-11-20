@@ -250,4 +250,5 @@
         <item quantity="other">इस प्लेलिस्ट से %d न चलने वाले गाने हटाएँ?</item>
     </plurals>
     <string name="sort_by_average_played">औसत प्ले प्रतिशत</string>
+    <string name="scheduled_backup_restore_location_reminder">निर्धारित बैकअप फिर से शुरू करने के लिए बैकअप और पुनर्स्थापना में बैकअप स्थान फिर से चुनें।</string>
 </resources>

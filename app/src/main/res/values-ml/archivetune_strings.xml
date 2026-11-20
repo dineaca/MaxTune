@@ -275,4 +275,5 @@
     <string name="auto_download_on_like_mode_liked_description">നിങ്ങൾ ഇഷ്ടപ്പെടുന്ന എല്ലാ പാട്ടുകളും ഉടൻ ഡൗൺലോഡ് ചെയ്യും.</string>
     <string name="auto_download_on_like_mode_liked_more_description">\"കൂടുതൽ ഇഷ്ടപ്പെട്ട പാട്ടുകൾ\" എന്നതിലുള്ള പാട്ടുകൾ മാത്രം ഡൗൺലോഡ് ചെയ്യുന്നു, ഇത് സ്റ്റോറേജ് ലാഭിക്കുന്നു. \"കൂടുതൽ ഇഷ്ടപ്പെട്ട പാട്ടുകൾ\" ഓണാക്കിയിരിക്കണം.</string>
     <string name="auto_download_on_like_desc">പാട്ടുകൾ ഇഷ്ടപ്പെടുമ്പോൾ അവ സ്വയം ഡൗൺലോഡ് ചെയ്യുക</string>
+    <string name="auto_loading_folder_songs">ഈ ഫോൾഡറിലെ എല്ലാ പാട്ടുകളും ലോഡ് ചെയ്യുന്നു…</string>
 </resources>

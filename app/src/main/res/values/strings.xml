@@ -1246,4 +1246,5 @@
         <item quantity="other">Remove %d songs that can\'t be played from this playlist?</item>
     </plurals>
     <string name="sort_by_average_played">Average played</string>
+    <string name="scheduled_backup_restore_location_reminder">Choose the backup location again in Backup and restore to resume scheduled backups.</string>
 </resources>

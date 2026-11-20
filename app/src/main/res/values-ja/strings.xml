@@ -1185,4 +1185,5 @@
         <item quantity="other">再生できない %d 曲をこのプレイリストから削除しますか？</item>
     </plurals>
     <string name="sort_by_average_played">平均再生率</string>
+    <string name="scheduled_backup_restore_location_reminder">スケジュールバックアップを再開するには、「バックアップと復元」でバックアップ先を選び直してください。</string>
 </resources>

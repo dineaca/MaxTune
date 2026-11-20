@@ -1028,4 +1028,5 @@
     <string name="auto_download_on_like_off_description">Liking a song does not download it.</string>
     <string name="auto_download_on_like_mode_liked_description">Every song you like is downloaded right away.</string>
     <string name="auto_download_on_like_mode_liked_more_description">Only the songs in \"Liked more songs\" are downloaded, which saves storage. Needs \"Liked more songs\" to be turned on.</string>
+    <string name="auto_loading_folder_songs">Loading all songs in this folder…</string>
 </resources>

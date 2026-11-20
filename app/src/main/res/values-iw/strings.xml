@@ -1074,4 +1074,5 @@
         <item quantity="other">להסיר מהפלייליסט %d שירים שלא ניתן להשמיע?</item>
     </plurals>
     <string name="sort_by_average_played">אחוז השמעה ממוצע</string>
+    <string name="scheduled_backup_restore_location_reminder">בחר שוב את מיקום הגיבוי בגיבוי ושחזור כדי לחדש את הגיבויים המתוזמנים.</string>
 </resources>

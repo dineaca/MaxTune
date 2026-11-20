@@ -871,4 +871,5 @@
         <item quantity="other">Удалить из плейлиста %d песни, которые нельзя воспроизвести?</item>
     </plurals>
     <string name="sort_by_average_played">В среднем прослушано</string>
+    <string name="scheduled_backup_restore_location_reminder">Выберите расположение резервной копии снова в разделе «Резервное копирование и восстановление», чтобы возобновить резервное копирование по расписанию.</string>
 </resources>

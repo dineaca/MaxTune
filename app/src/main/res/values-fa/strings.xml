@@ -241,4 +241,5 @@
         <item quantity="other">%d آهنگ غیرقابل پخش از این فهرست پخش حذف شوند؟</item>
     </plurals>
     <string name="sort_by_average_played">میانگین درصد پخش</string>
+    <string name="scheduled_backup_restore_location_reminder">برای ازسرگیری پشتیبان‌گیری زمان‌بندی‌شده، محل پشتیبان‌گیری را دوباره در بخش پشتیبان‌گیری و بازیابی انتخاب کنید.</string>
 </resources>

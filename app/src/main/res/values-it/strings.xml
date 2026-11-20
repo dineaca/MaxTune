@@ -702,4 +702,5 @@
         <item quantity="other">Rimuovere da questa playlist %d brani non riproducibili?</item>
     </plurals>
     <string name="sort_by_average_played">Media ascoltata</string>
+    <string name="scheduled_backup_restore_location_reminder">Scegli di nuovo la posizione del backup in Backup e ripristino per riprendere i backup pianificati.</string>
 </resources>

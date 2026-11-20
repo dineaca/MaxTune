@@ -1144,4 +1144,5 @@
         <item quantity="other">%d nicht abspielbare Songs aus dieser Playlist entfernen?</item>
     </plurals>
     <string name="sort_by_average_played">Ø Wiedergabeanteil</string>
+    <string name="scheduled_backup_restore_location_reminder">Wähle den Sicherungsspeicherort unter „Sichern und Wiederherstellen“ erneut aus, um geplante Sicherungen fortzusetzen.</string>
 </resources>

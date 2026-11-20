@@ -24,6 +24,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import moe.rukamori.archivetune.utils.dataStore
+import java.io.IOException
 import java.time.LocalDate
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -62,7 +63,65 @@ class ScheduledBackupRepository
                 context.dataStore
                     .edit { preferences ->
                         preferences[ENABLED_KEY] = enabled
+                        // The user's own choice replaces the state a restored backup asked for.
+                        preferences.remove(REENABLE_AFTER_RESTORE_KEY)
+                        preferences.remove(RESTORE_REMINDER_PENDING_KEY)
                     }.toScheduledBackupSettings()
+            }
+
+        /**
+         * Applies the "Enable scheduled backup" state of a restored backup.
+         *
+         * The backup location is bound to the device it was chosen on and never travels with a
+         * backup. When the backup had the schedule on but this device has no usable location, the
+         * schedule is switched on as soon as a location is chosen ([updateDirectory]), and the user
+         * is reminded once to choose one after the app restarts ([consumeRestoreReminder]). A backup
+         * with the schedule off, or without that setting, leaves this device's schedule as it is.
+         * Performs I/O; call it off the main thread.
+         */
+        suspend fun applyRestoredEnabled(enabled: Boolean?): ScheduledBackupSettings =
+            updateMutex.withLock {
+                val directoryUri = context.dataStore.data.first()[DIRECTORY_URI_KEY]?.let(Uri::parse)
+                val locationUsable =
+                    enabled == true && directoryStatus(directoryUri) == ScheduledBackupDirectoryStatus.OK
+                context.dataStore
+                    .edit { preferences ->
+                        when {
+                            enabled != true -> {
+                                preferences.remove(REENABLE_AFTER_RESTORE_KEY)
+                                preferences.remove(RESTORE_REMINDER_PENDING_KEY)
+                            }
+
+                            locationUsable -> {
+                                preferences[ENABLED_KEY] = true
+                                preferences.remove(REENABLE_AFTER_RESTORE_KEY)
+                                preferences.remove(RESTORE_REMINDER_PENDING_KEY)
+                            }
+
+                            else -> {
+                                preferences[REENABLE_AFTER_RESTORE_KEY] = true
+                                preferences[RESTORE_REMINDER_PENDING_KEY] = true
+                            }
+                        }
+                    }.toScheduledBackupSettings()
+            }
+
+        /**
+         * Whether the reminder to choose a backup location after a restore is still due. Returns
+         * true only once per restore: the reminder is marked as shown by this call.
+         */
+        suspend fun consumeRestoreReminder(): Boolean =
+            try {
+                val preferences = context.dataStore.data.first()
+                if (preferences[RESTORE_REMINDER_PENDING_KEY] != true) {
+                    false
+                } else {
+                    context.dataStore.edit { it.remove(RESTORE_REMINDER_PENDING_KEY) }
+                    // A location chosen in the meantime already switched the schedule on.
+                    preferences[REENABLE_AFTER_RESTORE_KEY] == true
+                }
+            } catch (failure: IOException) {
+                false
             }
 
         suspend fun updateFrequency(frequency: ScheduledBackupFrequency): ScheduledBackupSettings =
@@ -166,6 +225,13 @@ class ScheduledBackupRepository
                     .edit { preferences ->
                         preferences[DIRECTORY_URI_KEY] = uri.toString()
                         preferences[DIRECTORY_NAME_KEY] = directoryName
+                        // A restored backup had the schedule on: switch it on again now that it has
+                        // a location on this device.
+                        if (preferences[REENABLE_AFTER_RESTORE_KEY] == true) {
+                            preferences[ENABLED_KEY] = true
+                            preferences.remove(REENABLE_AFTER_RESTORE_KEY)
+                            preferences.remove(RESTORE_REMINDER_PENDING_KEY)
+                        }
                     }.toScheduledBackupSettings()
             }
 
@@ -201,15 +267,35 @@ class ScheduledBackupRepository
             private val LAST_SUCCESSFUL_RUN_KEY = longPreferencesKey("scheduledBackupLastSuccessfulRunAt")
             private val LAST_FAILURE_AT_KEY = longPreferencesKey("scheduledBackupLastFailureAt")
             private val LAST_FAILURE_MESSAGE_KEY = stringPreferencesKey("scheduledBackupLastFailureMessage")
+            private val REENABLE_AFTER_RESTORE_KEY = booleanPreferencesKey("scheduledBackupReEnableAfterRestore")
+            private val RESTORE_REMINDER_PENDING_KEY = booleanPreferencesKey("scheduledBackupRestoreReminderPending")
+
+            /**
+             * Name of the "Enable scheduled backup" preference. It is device-bound (it needs this
+             * device's location), so a backup never carries it under this name.
+             */
+            val ENABLED_PREFERENCE_KEY_NAME: String = ENABLED_KEY.name
+
+            /**
+             * Name under which a backup records the "Enable scheduled backup" state, so that a restore
+             * can tell whether the schedule was on (see [applyRestoredEnabled]). It differs from
+             * [ENABLED_PREFERENCE_KEY_NAME] on purpose: ArchiveTune restores every key it finds, and
+             * the real name would switch its schedule on without a backup location. It is not a real
+             * preference, and a restore only reads it (it is listed in [NON_PORTABLE_PREFERENCE_KEYS]).
+             */
+            const val BACKUP_ENABLED_ENTRY_NAME: String = "maxtuneScheduledBackupWasEnabled"
 
             val NON_PORTABLE_PREFERENCE_KEYS: Set<String> =
                 setOf(
                     ENABLED_KEY.name,
+                    BACKUP_ENABLED_ENTRY_NAME,
                     DIRECTORY_URI_KEY.name,
                     DIRECTORY_NAME_KEY.name,
                     LAST_SUCCESSFUL_RUN_KEY.name,
                     LAST_FAILURE_AT_KEY.name,
                     LAST_FAILURE_MESSAGE_KEY.name,
+                    REENABLE_AFTER_RESTORE_KEY.name,
+                    RESTORE_REMINDER_PENDING_KEY.name,
                 )
 
             private fun androidx.datastore.preferences.core.Preferences.toScheduledBackupSettings(): ScheduledBackupSettings =

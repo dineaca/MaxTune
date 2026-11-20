@@ -216,6 +216,26 @@ class MediaLibrarySessionCallback
             )
         }
 
+        /**
+         * Shows a short message in the car while the songs of a folder, its sub-folders and
+         * playlists included, are collected for the queue, which can take a moment.
+         *
+         * The car has no other channel for app messages: a non-fatal session error only sets the
+         * message on the platform playback state (it is cleared right away and playback is not
+         * interrupted), and Android Auto shows it as a brief notice.
+         */
+        private suspend fun notifyFolderSongsLoading(
+            mediaSession: MediaSession,
+            controller: MediaSession.ControllerInfo,
+        ) {
+            val notice =
+                SessionError(
+                    SessionError.ERROR_UNKNOWN,
+                    context.getString(R.string.auto_loading_folder_songs),
+                )
+            withContext(Dispatchers.Main.immediate) { mediaSession.sendError(controller, notice) }
+        }
+
         private fun toSessionError(error: Throwable): SessionError {
             val causes = generateSequence(error) { it.cause }.take(16).toList()
             val authenticationRequired = causes.any {
@@ -1874,6 +1894,7 @@ class MediaLibrarySessionCallback
                     // every song it holds, sub-items included, in the order listed, from the first.
                     // With "Permanent shuffle" on, the collected songs are shuffled instead, like
                     // every queue started in the app.
+                    notifyFolderSongsLoading(mediaSession, controller)
                     val songs =
                         collectPlayAllSongs(mediaSession, resolvedMediaId.substringBeforeLast('/'))
                             .let { if (permanentShuffleEnabled()) it.shuffled() else it }
@@ -1898,6 +1919,7 @@ class MediaLibrarySessionCallback
                         // "Shuffle" always shuffles; "Play" keeps the listed order unless
                         // "Permanent shuffle" is on.
                         val shuffle = action == AUTO_FOLDER_ACTION_SHUFFLE || permanentShuffleEnabled()
+                        notifyFolderSongsLoading(mediaSession, controller)
                         val songs =
                             autoFolderSongs(folderId, subId)
                                 .let { if (shuffle) it.shuffled() else it }

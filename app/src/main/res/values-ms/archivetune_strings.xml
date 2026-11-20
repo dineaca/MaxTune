@@ -326,4 +326,5 @@
     <string name="auto_download_on_like_mode_liked_description">Setiap lagu yang anda sukai dimuat turun serta-merta.</string>
     <string name="auto_download_on_like_mode_liked_more_description">Hanya lagu dalam \"Lagu lebih disukai\" dimuat turun, jadi storan dijimatkan. Memerlukan \"Lagu lebih disukai\" dihidupkan.</string>
     <string name="auto_download_on_like_desc">Muat turun lagu secara automatik apabila anda menyukainya</string>
+    <string name="auto_loading_folder_songs">Memuatkan semua lagu dalam folder ini…</string>
 </resources>

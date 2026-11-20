@@ -824,4 +824,5 @@
     <string name="auto_download_on_like_off_description">곡에 좋아요를 표시해도 다운로드되지 않습니다.</string>
     <string name="auto_download_on_like_mode_liked_description">좋아요 한 모든 곡이 바로 다운로드됩니다.</string>
     <string name="auto_download_on_like_mode_liked_more_description">\"더 좋아요 한 곡\"에 있는 곡만 다운로드되어 저장 공간을 아낄 수 있습니다. \"더 좋아요 한 곡\"을 켜야 합니다.</string>
+    <string name="auto_loading_folder_songs">이 폴더의 모든 곡을 불러오는 중…</string>
 </resources>

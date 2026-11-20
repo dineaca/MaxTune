@@ -956,4 +956,5 @@
     <string name="auto_download_on_like_off_description">喜歡歌曲不會下載它。</string>
     <string name="auto_download_on_like_mode_liked_description">你喜歡的每首歌曲都會立即下載。</string>
     <string name="auto_download_on_like_mode_liked_more_description">只下載\"更多喜歡的歌曲\"中的歌曲，節省儲存空間。需要開啟\"更多喜歡的歌曲\"。</string>
+    <string name="auto_loading_folder_songs">正在載入此資料夾中的所有歌曲…</string>
 </resources>

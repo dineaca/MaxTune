@@ -239,4 +239,5 @@
         <item quantity="other">Eltávolítod ebből a lejátszási listából a(z) %d nem lejátszható dalt?</item>
     </plurals>
     <string name="sort_by_average_played">Átlagos lejátszási arány</string>
+    <string name="scheduled_backup_restore_location_reminder">Az ütemezett mentések folytatásához válaszd ki újra a mentési helyet a Mentés és visszaállítás menüben.</string>
 </resources>

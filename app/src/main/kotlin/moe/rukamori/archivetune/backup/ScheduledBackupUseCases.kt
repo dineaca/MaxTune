@@ -52,6 +52,12 @@ class UpdateScheduledBackupUseCase
         suspend fun setDirectory(uri: Uri): ScheduledBackupSettings = repository.updateDirectory(uri).also(scheduler::replace)
 
         suspend fun setOverwrite(overwriteExisting: Boolean): ScheduledBackupSettings = repository.updateOverwrite(overwriteExisting)
+
+        /**
+         * Applies the "Enable scheduled backup" state of a restored backup. Performs I/O. The app
+         * restarts after a restore, and [EnsureScheduledBackupUseCase] then schedules the result.
+         */
+        suspend fun applyRestoredEnabled(enabled: Boolean?): ScheduledBackupSettings = repository.applyRestoredEnabled(enabled)
     }
 
 /**

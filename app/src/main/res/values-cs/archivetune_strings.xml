@@ -290,4 +290,5 @@
     <string name="auto_download_on_like_mode_liked_description">Každá skladba, kterou označíte jako oblíbenou, se hned stáhne.</string>
     <string name="auto_download_on_like_mode_liked_more_description">Stahují se jen skladby ze seznamu \"Více oblíbené skladby\", což šetří úložiště. Vyžaduje zapnuté \"Více oblíbené skladby\".</string>
     <string name="auto_download_on_like_desc">Automaticky stahovat skladby, když je označíte jako oblíbené</string>
+    <string name="auto_loading_folder_songs">Načítání všech skladeb v této složce…</string>
 </resources>

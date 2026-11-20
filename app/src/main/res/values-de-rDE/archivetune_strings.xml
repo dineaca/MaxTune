@@ -869,4 +869,5 @@
     <string name="auto_download_on_like_off_description">Wenn Sie einen Song mögen, wird er nicht heruntergeladen.</string>
     <string name="auto_download_on_like_mode_liked_description">Jeder Song, den Sie mögen, wird sofort heruntergeladen.</string>
     <string name="auto_download_on_like_mode_liked_more_description">Nur Songs aus \"Besonders gemochte Songs\" werden heruntergeladen, das spart Speicherplatz. \"Besonders gemochte Songs\" muss aktiviert sein.</string>
+    <string name="auto_loading_folder_songs">Alle Titel in diesem Ordner werden geladen…</string>
 </resources>

@@ -835,4 +835,5 @@
         <item quantity="other">Busak %d lagu sing ora bisa diputer saka playlist iki?</item>
     </plurals>
     <string name="sort_by_average_played">Rata-rata diputer</string>
+    <string name="scheduled_backup_restore_location_reminder">Pilih maneh lokasi cadangan ing Pencadangan lan Pemulihan kanggo nerusake cadangan sing dijadwalake.</string>
 </resources>

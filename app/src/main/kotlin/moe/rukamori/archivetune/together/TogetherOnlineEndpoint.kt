@@ -19,6 +19,7 @@ import io.ktor.http.isSuccess
 import kotlinx.coroutines.CancellationException
 import moe.rukamori.archivetune.constants.TogetherOnlineEndpointCacheKey
 import moe.rukamori.archivetune.constants.TogetherOnlineEndpointLastCheckedAtKey
+import moe.rukamori.archivetune.utils.RepositoryMirror
 import moe.rukamori.archivetune.utils.getAsync
 import java.net.URI
 import java.util.concurrent.TimeUnit
@@ -89,16 +90,39 @@ object TogetherOnlineEndpoint {
         data object Unreachable : EndpointFetchResult
     }
 
+    /**
+     * Reads the source file from GitHub, or from the GitLab mirror when GitHub cannot be reached
+     * or no longer has the file. An empty or invalid file on GitHub is respected as switched off.
+     */
     private suspend fun fetchEndpointFromSource(): EndpointFetchResult {
+        // null: GitHub answered 404, i.e. the file (or the whole repository) is not there.
+        val primary = fetchEndpointFrom(EndpointSourceUrl)
+        if (primary != null && primary != EndpointFetchResult.Unreachable) return primary
+
+        val mirrorUrl =
+            RepositoryMirror.mirrorUrlOrNull(EndpointSourceUrl)
+                ?: return primary ?: EndpointFetchResult.NotConfigured
+        val mirror = fetchEndpointFrom(mirrorUrl)
+        return when {
+            mirror is EndpointFetchResult.Configured -> mirror
+            // GitHub is down and the mirror gives no endpoint: keep the cached one, as before.
+            primary == EndpointFetchResult.Unreachable -> EndpointFetchResult.Unreachable
+            mirror == EndpointFetchResult.Unreachable -> EndpointFetchResult.NotConfigured
+            else -> mirror ?: EndpointFetchResult.NotConfigured
+        }
+    }
+
+    /** The endpoint in the file at [sourceUrl]; null when the server answered 404. */
+    private suspend fun fetchEndpointFrom(sourceUrl: String): EndpointFetchResult? {
         val response =
             try {
-                httpClient.get(EndpointSourceUrl)
+                httpClient.get(sourceUrl)
             } catch (exception: CancellationException) {
                 throw exception
             } catch (exception: Exception) {
                 return EndpointFetchResult.Unreachable
             }
-        if (response.status == HttpStatusCode.NotFound) return EndpointFetchResult.NotConfigured
+        if (response.status == HttpStatusCode.NotFound) return null
         if (!response.status.isSuccess()) return EndpointFetchResult.Unreachable
 
         val text =

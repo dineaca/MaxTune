@@ -168,4 +168,5 @@
         <item quantity="other">پخش اولونا بیلمه‌ین %d ماهنی بو پلی‌لیستدن سیلینسین؟</item>
     </plurals>
     <string name="sort_by_average_played">اورتا چالما فایضی</string>
+    <string name="scheduled_backup_restore_location_reminder">پلانلانمیش یئدکلری داوام ائتدیرمک اوچون یئدک یئرینی «یئدک و بربا ائتمه» بؤلمه‌سینده یئنیدن سئچین.</string>
 </resources>

@@ -53,6 +53,7 @@ import moe.rukamori.archivetune.backup.ObserveScheduledBackupSettingsUseCase
 import moe.rukamori.archivetune.backup.PlaylistBackupRepository
 import moe.rukamori.archivetune.backup.ScheduledBackupDirectoryStatus
 import moe.rukamori.archivetune.backup.ScheduledBackupFrequency
+import moe.rukamori.archivetune.backup.ScheduledBackupRepository
 import moe.rukamori.archivetune.backup.ScheduledBackupRunStatus
 import moe.rukamori.archivetune.backup.ScheduledBackupSettings
 import moe.rukamori.archivetune.backup.UpdateScheduledBackupUseCase
@@ -725,6 +726,11 @@ class BackupRestoreViewModel
                             RestoredDownloadsRepository.pendingManifestFile(context).delete()
                             PlaylistBackupRepository.pendingFile(context).delete()
 
+                            // "Enable scheduled backup" as the settings entry held it; null when the
+                            // entry was not restored or does not carry it.
+                            var settingsEntryRestored = false
+                            var restoredScheduledBackupEnabled: Boolean? = null
+
                             context.applicationContext.contentResolver.openInputStream(uri)?.use { stream ->
                                 stream.zipInputStream().use { zip ->
                                     var entry = zip.nextEntry
@@ -737,12 +743,14 @@ class BackupRestoreViewModel
                                         when (name) {
                                             SETTINGS_XML_FILENAME -> {
                                                 emit(context.getString(R.string.restore_step_restoring_settings), indeterminate = true)
-                                                restoreSettingsFromXml(
-                                                    context = context,
-                                                    inputStream = zip,
-                                                    excludedKeyNames = settingsExcludedKeys,
-                                                    replacesKey = { key -> isRestoredBySettingsEntry(key) },
-                                                )
+                                                restoredScheduledBackupEnabled =
+                                                    restoreSettingsFromXml(
+                                                        context = context,
+                                                        inputStream = zip,
+                                                        excludedKeyNames = settingsExcludedKeys,
+                                                        replacesKey = { key -> isRestoredBySettingsEntry(key) },
+                                                    )
+                                                settingsEntryRestored = true
                                             }
 
                                             HOME_XML_FILENAME -> {
@@ -795,6 +803,17 @@ class BackupRestoreViewModel
                                         completedUnits++
                                         entry = zip.nextEntry
                                     }
+                                }
+                            }
+
+                            // The backup location never travels with a backup, so a schedule that was
+                            // on waits for a location on this device (and the user is reminded once
+                            // the app has restarted). A failure here must not fail the restore.
+                            if (settingsEntryRestored) {
+                                try {
+                                    updateScheduledBackup.applyRestoredEnabled(restoredScheduledBackupEnabled)
+                                } catch (e: Exception) {
+                                    reportException(e)
                                 }
                             }
 
@@ -851,20 +870,25 @@ class BackupRestoreViewModel
          * Device-bound keys and the update state ([BackupArchiveRepository.isPortablePreferenceKey])
          * are skipped even when the entry holds them, as older backups and ArchiveTune backups do:
          * they describe the installation the backup came from, not this one.
+         *
+         * Returns the "Enable scheduled backup" value the entry records
+         * ([ScheduledBackupRepository.BACKUP_ENABLED_ENTRY_NAME]), or null when it records none.
+         * It is device-bound, so it is only reported here and never applied.
          */
         private suspend fun restoreSettingsFromXml(
             context: Context,
             inputStream: java.io.InputStream,
             excludedKeyNames: Set<String> = emptySet(),
             replacesKey: (String) -> Boolean = { false },
-        ) {
+        ): Boolean? {
             val content = inputStream.readBytes().toString(Charsets.UTF_8)
-            if (content.isBlank()) return
+            if (content.isBlank()) return null
 
             val parser = android.util.Xml.newPullParser()
             parser.setInput(StringReader(content))
 
             var eventType = parser.eventType
+            var scheduledBackupEnabled: Boolean? = null
             val booleans = LinkedHashMap<String, Boolean>()
             val ints = LinkedHashMap<String, Int>()
             val longs = LinkedHashMap<String, Long>()
@@ -876,6 +900,12 @@ class BackupRestoreViewModel
                 if (eventType == XmlPullParser.START_TAG) {
                     val name = parser.name
                     val keyName = parser.getAttributeValue(null, "name")
+
+                    // Recorded under a MaxTune-only name (see BACKUP_ENABLED_ENTRY_NAME); the real key
+                    // in an older backup is device-bound and ignored like the rest.
+                    if (name == "boolean" && keyName == ScheduledBackupRepository.BACKUP_ENABLED_ENTRY_NAME) {
+                        scheduledBackupEnabled = parser.getAttributeValue(null, "value")?.toBoolean()
+                    }
 
                     if (
                         keyName != null &&
@@ -961,6 +991,7 @@ class BackupRestoreViewModel
                 strings.forEach { (k, v) -> prefs[stringPreferencesKey(k)] = v }
                 stringSets.forEach { (k, v) -> prefs[stringSetPreferencesKey(k)] = v }
             }
+            return scheduledBackupEnabled
         }
 
         private fun normalizeCsvHeaderCell(value: String): String =

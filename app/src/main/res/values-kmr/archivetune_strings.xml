@@ -275,4 +275,5 @@
     <string name="auto_download_on_like_mode_liked_description">Her strana ku tu jê hez dikî yekser tê daxistin.</string>
     <string name="auto_download_on_like_mode_liked_more_description">Tenê stranên di \"Stranên bêtir hezkirî\" de tên daxistin, ev cih diparêze. Divê \"Stranên bêtir hezkirî\" çalak be.</string>
     <string name="auto_download_on_like_desc">Dema ku tu ji stranan hez dikî, wan bi xweserî dakêşe</string>
+    <string name="auto_loading_folder_songs">Hemû stranên vê peldankê tên barkirin…</string>
 </resources>

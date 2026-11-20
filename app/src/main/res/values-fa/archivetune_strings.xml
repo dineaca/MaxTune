@@ -275,4 +275,5 @@
     <string name="auto_download_on_like_mode_liked_description">هر آهنگی که بپسندید، بلافاصله دانلود می‌شود.</string>
     <string name="auto_download_on_like_mode_liked_more_description">فقط آهنگ‌های \"آهنگ‌های بیشتر پسندیده\" دانلود می‌شوند و فضای ذخیره‌سازی کمتری مصرف می‌شود. باید \"آهنگ‌های بیشتر پسندیده\" روشن باشد.</string>
     <string name="auto_download_on_like_desc">دانلود خودکار آهنگ‌ها هنگام پسندیدن</string>
+    <string name="auto_loading_folder_songs">در حال بارگیری همه آهنگ‌های این پوشه…</string>
 </resources>

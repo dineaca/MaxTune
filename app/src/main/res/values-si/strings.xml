@@ -203,4 +203,5 @@
         <item quantity="other">වාදනය කළ නොහැකි ගීත %d ක් මෙම ප්ලේලිස්ට් එකෙන් ඉවත් කරන්නද?</item>
     </plurals>
     <string name="sort_by_average_played">සාමාන්‍ය ප්ලේ ප්‍රතිශතය</string>
+    <string name="scheduled_backup_restore_location_reminder">කාලසටහන් බැකප් ආයෙත් පටන් ගන්න බැකප් සහ රිස්ටෝර් එකේදී බැකප් ස්ථානය ආයෙත් තෝරන්න.</string>
 </resources>

@@ -32,6 +32,7 @@ import moe.rukamori.archivetune.about.FetchAboutDependencyLicensesUseCase
 import moe.rukamori.archivetune.about.FetchAboutTranslationContributorsUseCase
 import moe.rukamori.archivetune.currentBuildHash
 import moe.rukamori.archivetune.utils.InstalledApkArchitecture
+import moe.rukamori.archivetune.utils.RepositoryMirror
 import javax.inject.Inject
 
 sealed interface AboutScreenState {
@@ -269,7 +270,10 @@ class AboutViewModel
 
         fun openUri(uri: String) {
             if (uri.isBlank()) return
-            _effects.tryEmit(AboutScreenEffect.OpenUri(uri))
+            // Links into MaxTune's GitHub repository open its GitLab mirror while GitHub is unavailable.
+            viewModelScope.launch {
+                _effects.emit(AboutScreenEffect.OpenUri(RepositoryMirror.resolve(uri)))
+            }
         }
 
         private fun loadTranslationContributors(force: Boolean = false) {
@@ -396,7 +400,7 @@ class AboutViewModel
                                         iconResId = R.drawable.lock,
                                         labelResId = R.string.privacy,
                                         subtitleResId = R.string.about_privacy_subtitle,
-                                        url = "https://github.com/dineaca/MaxTune/blob/main/PRIVACY.md",
+                                        url = "$RepositoryUrl/blob/main/PRIVACY.md",
                                     ),
                                     // Required by GPL-3.0 section 5(d): the app itself must show the copyright,
                                     // the warranty disclaimer and how to read the license.
@@ -455,7 +459,7 @@ class AboutViewModel
 
         private companion object {
             const val DebugBuildBadge = "DEBUG"
-            const val RepositoryUrl = "https://github.com/dineaca/MaxTune"
+            const val RepositoryUrl = RepositoryMirror.PrimaryRepositoryUrl
 
             // GitHub anchor of the README heading "💖 Support MaxTune" (the emoji is dropped from the slug).
             const val SupportSectionUrl = "$RepositoryUrl#-support-maxtune"

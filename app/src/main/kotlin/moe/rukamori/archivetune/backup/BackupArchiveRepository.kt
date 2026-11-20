@@ -9,7 +9,6 @@ package moe.rukamori.archivetune.backup
 
 import android.content.Context
 import android.net.Uri
-import androidx.datastore.preferences.core.Preferences
 import androidx.media3.database.DatabaseProvider
 import androidx.media3.exoplayer.offline.DefaultDownloadIndex
 import androidx.media3.exoplayer.offline.Download
@@ -128,7 +127,16 @@ class BackupArchiveRepository
                     if (includeSettings) {
                         emit(BackupArchiveStep.EXPORT_SETTINGS, indeterminate = true)
                         zipStream.putNextEntry(ZipEntry(SETTINGS_XML_FILENAME))
-                        writeSettingsToXml(zipStream) { name -> name !in settingsExcludedKeys }
+                        // "Enable scheduled backup" goes along, under a MaxTune-only name, so a
+                        // restore can tell whether the schedule was on; it is never applied as is.
+                        writeSettingsToXml(
+                            outputStream = zipStream,
+                            renamedDeviceBoundKeys =
+                                mapOf(
+                                    ScheduledBackupRepository.ENABLED_PREFERENCE_KEY_NAME to
+                                        ScheduledBackupRepository.BACKUP_ENABLED_ENTRY_NAME,
+                                ),
+                        ) { name -> name !in settingsExcludedKeys }
                         zipStream.closeEntry()
                         completedUnits++
                     }
@@ -315,8 +323,15 @@ class BackupArchiveRepository
             val startTimeMs: Long,
         )
 
+        /**
+         * Writes the preferences accepted by [includeKey]. Device-bound preferences are left out,
+         * except the keys of [renamedDeviceBoundKeys], which are written under the mapped name: a
+         * restore only reads those names and never applies them, and apps that restore every key
+         * they find (ArchiveTune) do not know them.
+         */
         private suspend fun writeSettingsToXml(
             outputStream: OutputStream,
+            renamedDeviceBoundKeys: Map<String, String> = emptyMap(),
             includeKey: (String) -> Boolean,
         ) {
             val preferences =
@@ -330,8 +345,11 @@ class BackupArchiveRepository
             serializer.startTag(null, "Settings")
 
             preferences.forEach { (key, value) ->
-                if (includeKey(key.name) && isPortablePreferenceKey(key.name)) {
-                    serializer.writePreference(key, value)
+                if (!includeKey(key.name)) return@forEach
+                val renamed = renamedDeviceBoundKeys[key.name]
+                when {
+                    renamed != null -> serializer.writePreference(renamed, value)
+                    isPortablePreferenceKey(key.name) -> serializer.writePreference(key.name, value)
                 }
             }
 
@@ -342,7 +360,7 @@ class BackupArchiveRepository
         }
 
         private fun org.xmlpull.v1.XmlSerializer.writePreference(
-            key: Preferences.Key<*>,
+            name: String,
             value: Any,
         ) {
             val tagName =
@@ -356,7 +374,7 @@ class BackupArchiveRepository
                     else -> return
                 }
             startTag(null, tagName)
-            attribute(null, "name", key.name)
+            attribute(null, "name", name)
             if (value is Set<*>) {
                 value.forEach { item ->
                     startTag(null, "item")

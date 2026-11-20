@@ -275,4 +275,5 @@
     <string name="auto_download_on_like_mode_liked_description">Varje låt du gillar laddas ned direkt.</string>
     <string name="auto_download_on_like_mode_liked_more_description">Bara låtar i \"Gillade fler låtar\" laddas ned, vilket sparar lagringsutrymme. Kräver att \"Gillade fler låtar\" är påslaget.</string>
     <string name="auto_download_on_like_desc">Ladda ned låtar automatiskt när du gillar dem</string>
+    <string name="auto_loading_folder_songs">Läser in alla låtar i den här mappen…</string>
 </resources>

@@ -1141,4 +1141,5 @@
         <item quantity="other">Xóa %d bài hát không thể phát khỏi danh sách phát này?</item>
     </plurals>
     <string name="sort_by_average_played">Tỷ lệ phát trung bình</string>
+    <string name="scheduled_backup_restore_location_reminder">Hãy chọn lại vị trí sao lưu trong Sao lưu và khôi phục để tiếp tục sao lưu theo lịch.</string>
 </resources>

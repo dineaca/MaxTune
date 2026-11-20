@@ -453,4 +453,5 @@
     <string name="auto_download_on_like_mode_liked_description">Bəyəndiyiniz hər mahnı dərhal yüklənir.</string>
     <string name="auto_download_on_like_mode_liked_more_description">Yalnız \"Daha çox bəyənilən mahnılar\" siyahısındakı mahnılar yüklənir, bu da yaddaşa qənaət edir. \"Daha çox bəyənilən mahnılar\" aktiv olmalıdır.</string>
     <string name="auto_download_on_like_desc">Mahnıları bəyəndikdə avtomatik yüklə</string>
+    <string name="auto_loading_folder_songs">Bu qovluqdakı bütün mahnılar yüklənir…</string>
 </resources>

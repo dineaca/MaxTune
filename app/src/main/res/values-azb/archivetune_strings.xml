@@ -275,4 +275,5 @@
     <string name="auto_download_on_like_mode_liked_description">بگندیگینیز هر آهنگ درحال یوکلنیر.</string>
     <string name="auto_download_on_like_mode_liked_more_description">یالنیز \"داها چوخ بگنیلن آهنگلار\" ایچینده‌کی آهنگلار یوکلنیر، بو دا یادداشا قنائت ائدیر. \"داها چوخ بگنیلن آهنگلار\" آچیق اولمالیدیر.</string>
     <string name="auto_download_on_like_desc">آهنگلاری بگننده اوتوماتیک یوکله</string>
+    <string name="auto_loading_folder_songs">بو قوللوقداکی بوتون ماهنی‌لار یوکلنیر…</string>
 </resources>

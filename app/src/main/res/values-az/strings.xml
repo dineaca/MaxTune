@@ -198,4 +198,5 @@
         <item quantity="other">Səsləndirilə bilməyən %d mahnı bu pleylistdən silinsin?</item>
     </plurals>
     <string name="sort_by_average_played">Orta dinlənmə faizi</string>
+    <string name="scheduled_backup_restore_location_reminder">Planlaşdırılmış ehtiyat nüsxələri davam etdirmək üçün ehtiyat nüsxə yerini \"Ehtiyat nüsxə və bərpa\" bölməsində yenidən seçin.</string>
 </resources>

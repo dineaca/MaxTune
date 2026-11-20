@@ -1213,4 +1213,5 @@
         <item quantity="other">Hapus %d lagu yang tidak dapat diputar dari playlist ini?</item>
     </plurals>
     <string name="sort_by_average_played">Rata-rata diputar</string>
+    <string name="scheduled_backup_restore_location_reminder">Pilih lagi lokasi cadangan di Pencadangan dan Pemulihan untuk melanjutkan pencadangan terjadwal.</string>
 </resources>

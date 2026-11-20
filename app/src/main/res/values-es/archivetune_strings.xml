@@ -979,4 +979,5 @@
     <string name="auto_download_on_like_off_description">Dar me gusta a una canción no la descarga.</string>
     <string name="auto_download_on_like_mode_liked_description">Cada canción a la que das me gusta se descarga al instante.</string>
     <string name="auto_download_on_like_mode_liked_more_description">Solo se descargan las canciones de \"Me encantan\", lo que ahorra espacio. Requiere tener activado \"Me encantan\".</string>
+    <string name="auto_loading_folder_songs">Cargando todas las canciones de esta carpeta…</string>
 </resources>

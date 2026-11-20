@@ -275,4 +275,5 @@
     <string name="auto_download_on_like_mode_liked_description">भवता रुचितं प्रत्येकं गीतं सद्यः डाउनलोड् क्रियते।</string>
     <string name="auto_download_on_like_mode_liked_more_description">केवलं \"अधिकं रुचितानि गीतानि\" इत्यस्मिन् स्थितानि गीतानि डाउनलोड् क्रियन्ते, येन संग्रहस्थानं रक्ष्यते। \"अधिकं रुचितानि गीतानि\" सक्रियं भवेत्।</string>
     <string name="auto_download_on_like_desc">गीतानि रुचितानि करणे स्वयमेव डाउनलोड् करोतु</string>
+    <string name="auto_loading_folder_songs">अस्मिन् सञ्चिकाकोशे सर्वाणि गीतानि आरोप्यन्ते…</string>
 </resources>

@@ -1205,4 +1205,5 @@
         <item quantity="other">Remover desta lista %d músicas que não podem ser reproduzidas?</item>
     </plurals>
     <string name="sort_by_average_played">Média reproduzida</string>
+    <string name="scheduled_backup_restore_location_reminder">Escolhe novamente a localização da cópia de segurança em Cópia de segurança e restauração para retomar as cópias de segurança agendadas.</string>
 </resources>

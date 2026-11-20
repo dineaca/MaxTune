@@ -283,4 +283,5 @@
         <item quantity="other">Usunąć z tej playlisty %d utworu, których nie można odtworzyć?</item>
     </plurals>
     <string name="sort_by_average_played">Średnio odtworzono</string>
+    <string name="scheduled_backup_restore_location_reminder">Wybierz ponownie lokalizację kopii zapasowej w sekcji Kopia zapasowa i przywracanie, aby wznowić zaplanowane kopie zapasowe.</string>
 </resources>

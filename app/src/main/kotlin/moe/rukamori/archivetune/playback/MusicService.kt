@@ -993,6 +993,13 @@ class MusicService :
     private var consecutiveUnavailableSkips = 0
 
     /**
+     * Media ids auto-skipped in the current run of failures, reset with the counters above. An
+     * auto-skip never returns to one of them: going back to a song that just failed made two
+     * unplayable neighbours bounce into each other until the runaway guard paused playback.
+     */
+    private val consecutiveFailedMediaIds = mutableSetOf<String>()
+
+    /**
      * Media ids whose next stream resolution must ask YouTube again even though a recent failure
      * is recorded for them, set by the error dialog's Retry. See [throwIfKnownUnplayable].
      */
@@ -4450,7 +4457,8 @@ class MusicService :
          * The skip follows the direction the user was last navigating so that skipping past a track
          * reached with "previous" keeps moving backward instead of jumping forward to the origin. It
          * falls back to the other direction when the preferred one has no target (e.g. the first or
-         * last item of a non-repeating queue).
+         * last item of a non-repeating queue), and it never goes to a song that already failed in
+         * the same run ([consecutiveFailedMediaIds]).
          *
          * To prevent a "runaway diesel engine" scenario, force the user to take action after too many
          * errors come up too quickly. Pause to show player "stopped" state.
@@ -4468,15 +4476,37 @@ class MusicService :
                 consecutivePlaybackErr <= MAX_CONSECUTIVE_ERR
             }
 
-        val backwardIndex = player.previousMediaItemIndex
-        val forwardIndex = player.nextMediaItemIndex
+        player.currentMediaItem?.mediaId?.let(consecutiveFailedMediaIds::add)
+        // A song that already failed in this run would only fail again, so each direction is
+        // walked in play order past such songs to the first untried one. The skip takes the other
+        // direction when the preferred one has none, and stops only when neither has any.
+        val timeline = player.currentTimeline
+        val stepRepeatMode = if (player.repeatMode == REPEAT_MODE_ALL) REPEAT_MODE_ALL else REPEAT_MODE_OFF
+        val shuffle = player.shuffleModeEnabled
+
+        fun firstUntried(
+            start: Int,
+            step: (Int) -> Int,
+        ): Int {
+            var index = start
+            var steps = 0
+            while (index != C.INDEX_UNSET && index in 0 until player.mediaItemCount && steps < player.mediaItemCount) {
+                if (player.getMediaItemAt(index).mediaId !in consecutiveFailedMediaIds) return index
+                index = step(index)
+                steps++
+            }
+            return C.INDEX_UNSET
+        }
+
+        val forwardIndex =
+            firstUntried(player.nextMediaItemIndex) { timeline.getNextWindowIndex(it, stepRepeatMode, shuffle) }
+        val backwardIndex =
+            firstUntried(player.previousMediaItemIndex) { timeline.getPreviousWindowIndex(it, stepRepeatMode, shuffle) }
         val targetIndex =
-            if (lastCrossTrackSeekWasBackward && backwardIndex != C.INDEX_UNSET) {
-                backwardIndex
-            } else if (forwardIndex != C.INDEX_UNSET) {
-                forwardIndex
+            if (lastCrossTrackSeekWasBackward) {
+                backwardIndex.takeIf { it != C.INDEX_UNSET } ?: forwardIndex
             } else {
-                backwardIndex
+                forwardIndex.takeIf { it != C.INDEX_UNSET } ?: backwardIndex
             }
 
         if (withinLimit && targetIndex != C.INDEX_UNSET) {
@@ -4486,9 +4516,22 @@ class MusicService :
             return
         }
 
+        // Logged as an error so it reaches the error log: playback stops here and waits for the
+        // listener, which is otherwise invisible in the log.
+        Timber.tag("MusicService").e(
+            "Auto skip stopped on %s after %d failed songs in a row (%s)",
+            player.currentMediaItem?.mediaId ?: "unknown",
+            consecutiveFailedMediaIds.size,
+            if (withinLimit) "no untried song left in the queue" else "too many errors in a row",
+        )
         player.pause()
+        resetConsecutivePlaybackErrors()
+    }
+
+    private fun resetConsecutivePlaybackErrors() {
         consecutivePlaybackErr = 0
         consecutiveUnavailableSkips = 0
+        consecutiveFailedMediaIds.clear()
     }
 
     private fun stopOnError() {
@@ -5436,8 +5479,7 @@ class MusicService :
         player.clearMediaItems()
         abandonAudioFocus()
         closeAudioEffectSession()
-        consecutivePlaybackErr = 0
-        consecutiveUnavailableSkips = 0
+        resetConsecutivePlaybackErrors()
         if (clearPersistentState) {
             clearPersistedQueueFiles()
         }
@@ -8210,8 +8252,7 @@ class MusicService :
             // counting failures across the whole session, so after a few scattered bad tracks it
             // stops skipping and leaves the error on screen (notably on Android Auto) even while
             // playable songs remain in the queue.
-            consecutivePlaybackErr = 0
-            consecutiveUnavailableSkips = 0
+            resetConsecutivePlaybackErrors()
             scheduleCrossfade()
         }
 
@@ -8630,7 +8671,8 @@ class MusicService :
             // Record which way a cross-track seek went so an auto-skip past a failed track can keep
             // moving the same way the user just navigated.
             if (newPosition.mediaItemIndex != oldPosition.mediaItemIndex) {
-                lastCrossTrackSeekWasBackward = newPosition.mediaItemIndex < oldPosition.mediaItemIndex
+                lastCrossTrackSeekWasBackward =
+                    isBackwardInPlayOrder(oldPosition.mediaItemIndex, newPosition.mediaItemIndex)
             }
             if (!crossfadeHandoffInProgress) {
                 cancelCrossfade(resetVolume = true, resetPauseAtEnd = true)
@@ -8754,6 +8796,37 @@ class MusicService :
         if (!isCrossfading) {
             scheduleCrossfade()
         }
+    }
+
+    /**
+     * Whether a move from [fromIndex] to [toIndex] goes back in play order. The queue index alone
+     * cannot tell: with shuffle on, the next song often sits at a lower index, and a forward skip
+     * read as "previous" sent the next auto-skip back to the song that had just failed.
+     */
+    private fun isBackwardInPlayOrder(
+        fromIndex: Int,
+        toIndex: Int,
+    ): Boolean {
+        val timeline = player.currentTimeline
+        val count = timeline.windowCount
+        if (fromIndex !in 0 until count || toIndex !in 0 until count) return toIndex < fromIndex
+        val shuffle = player.shuffleModeEnabled
+        val stepRepeatMode = if (player.repeatMode == REPEAT_MODE_ALL) REPEAT_MODE_ALL else REPEAT_MODE_OFF
+        if (timeline.getNextWindowIndex(fromIndex, stepRepeatMode, shuffle) == toIndex) return false
+        if (timeline.getPreviousWindowIndex(fromIndex, stepRepeatMode, shuffle) == toIndex) return true
+        // A jump over several songs: compare both positions in play order.
+        var fromPosition = -1
+        var toPosition = -1
+        var index = timeline.getFirstWindowIndex(shuffle)
+        var position = 0
+        while (index != C.INDEX_UNSET && position < count && (fromPosition < 0 || toPosition < 0)) {
+            if (index == fromIndex) fromPosition = position
+            if (index == toIndex) toPosition = position
+            index = timeline.getNextWindowIndex(index, REPEAT_MODE_OFF, shuffle)
+            position++
+        }
+        if (fromPosition < 0 || toPosition < 0) return toIndex < fromIndex
+        return toPosition < fromPosition
     }
 
     override fun onPlayerError(error: PlaybackException) {

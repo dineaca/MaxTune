@@ -353,4 +353,5 @@
     <string name="auto_download_on_like_mode_liked_description">Każda polubiona piosenka jest od razu pobierana.</string>
     <string name="auto_download_on_like_mode_liked_more_description">Pobierane są tylko piosenki z \"Bardziej polubione piosenki\", co oszczędza miejsce. Wymaga włączenia funkcji \"Bardziej polubione piosenki\".</string>
     <string name="auto_download_on_like_desc">Automatycznie pobieraj piosenki, gdy je polubisz</string>
+    <string name="auto_loading_folder_songs">Wczytywanie wszystkich utworów z tego folderu…</string>
 </resources>

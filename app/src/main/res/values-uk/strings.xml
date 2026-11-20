@@ -817,4 +817,5 @@
         <item quantity="other">Видалити зі списку відтворення %d пісні, які не можна відтворити?</item>
     </plurals>
     <string name="sort_by_average_played">У середньому прослухано</string>
+    <string name="scheduled_backup_restore_location_reminder">Виберіть розташування резервних копій знову в розділі «Резервне копіювання та відновлення», щоб відновити резервне копіювання за розкладом.</string>
 </resources>

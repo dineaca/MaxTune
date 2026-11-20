@@ -979,4 +979,5 @@
     <string name="auto_download_on_like_off_description">Aimer un titre ne le télécharge pas.</string>
     <string name="auto_download_on_like_mode_liked_description">Chaque titre que vous aimez est téléchargé aussitôt.</string>
     <string name="auto_download_on_like_mode_liked_more_description">Seuls les titres de \"Coups de cœur\" sont téléchargés, ce qui économise de l\'espace. Nécessite que \"Coups de cœur\" soit activé.</string>
+    <string name="auto_loading_folder_songs">Chargement de tous les titres de ce dossier…</string>
 </resources>

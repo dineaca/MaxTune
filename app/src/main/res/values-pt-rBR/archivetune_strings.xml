@@ -978,4 +978,5 @@
     <string name="auto_download_on_like_off_description">Curtir uma música não faz o download dela.</string>
     <string name="auto_download_on_like_mode_liked_description">Toda música que você curte é baixada na hora.</string>
     <string name="auto_download_on_like_mode_liked_more_description">Só as músicas de \"Mais curtidas\" são baixadas, o que economiza espaço. É preciso ativar \"Mais curtidas\".</string>
+    <string name="auto_loading_folder_songs">Carregando todas as músicas desta pasta…</string>
 </resources>

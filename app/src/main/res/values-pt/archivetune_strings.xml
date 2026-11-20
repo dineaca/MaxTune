@@ -282,4 +282,5 @@
     <string name="auto_download_on_like_mode_liked_description">Cada música de que gostas é transferida de imediato.</string>
     <string name="auto_download_on_like_mode_liked_more_description">Só são transferidas as músicas em \"Músicas favoritas\", o que poupa espaço. É preciso ter \"Músicas favoritas\" ativado.</string>
     <string name="auto_download_on_like_desc">Transferir músicas automaticamente quando gostas delas</string>
+    <string name="auto_loading_folder_songs">A carregar todas as músicas desta pasta…</string>
 </resources>

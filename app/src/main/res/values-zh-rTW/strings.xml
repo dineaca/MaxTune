@@ -1174,4 +1174,5 @@
         <item quantity="other">要從此播放清單中移除 %d 首無法播放的歌曲嗎？</item>
     </plurals>
     <string name="sort_by_average_played">平均播放比例</string>
+    <string name="scheduled_backup_restore_location_reminder">請在「備份與還原」中重新選擇備份位置，以繼續排程備份。</string>
 </resources>

@@ -302,4 +302,5 @@
     <string name="auto_download_on_like_mode_liked_description">သင်ကြိုက်သော သီချင်းတိုင်းကို ချက်ချင်း ဒေါင်းလုဒ်လုပ်သည်။</string>
     <string name="auto_download_on_like_mode_liked_more_description">\"ပိုကြိုက်သော သီချင်းများ\" ထဲရှိ သီချင်းများကိုသာ ဒေါင်းလုဒ်လုပ်သဖြင့် သိုလှောင်နေရာ သက်သာသည်။ \"ပိုကြိုက်သော သီချင်းများ\" ကို ဖွင့်ထားရန် လိုအပ်သည်။</string>
     <string name="auto_download_on_like_desc">သီချင်းများကို ကြိုက်သည့်အခါ အလိုအလျောက် ဒေါင်းလုဒ်လုပ်ရန်</string>
+    <string name="auto_loading_folder_songs">ဤဖိုလ်ဒါရှိ သီချင်းအားလုံးကို ဖွင့်နေသည်…</string>
 </resources>

@@ -167,4 +167,5 @@
         <item quantity="other">Alih keluar %d lagu yang tidak dapat dimainkan daripada senarai main ini?</item>
     </plurals>
     <string name="sort_by_average_played">Purata dimainkan</string>
+    <string name="scheduled_backup_restore_location_reminder">Pilih semula lokasi sandaran dalam Sandaran dan pulihkan untuk menyambung semula sandaran berjadual.</string>
 </resources>

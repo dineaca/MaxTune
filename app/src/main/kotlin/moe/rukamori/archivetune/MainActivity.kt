@@ -347,6 +347,9 @@ class MainActivity : ComponentActivity() {
     @Inject
     lateinit var syncUtils: SyncUtils
 
+    @Inject
+    lateinit var scheduledBackupRepository: moe.rukamori.archivetune.backup.ScheduledBackupRepository
+
     private lateinit var navController: NavHostController
     private var pendingIntent: Intent? = null
     private var pendingDeepLinkQueue: Queue? = null
@@ -1226,6 +1229,18 @@ class MainActivity : ComponentActivity() {
                         onDispose {
                             activityLifecycle.removeObserver(observer)
                             AppToast.clearBottomObstruction()
+                        }
+                    }
+
+                    // A restored backup had "Enable scheduled backup" on, but this device has no
+                    // backup location for it yet: remind once, now that the app runs again.
+                    LaunchedEffect(Unit) {
+                        if (scheduledBackupRepository.consumeRestoreReminder()) {
+                            AppToast.show(
+                                this@MainActivity,
+                                R.string.scheduled_backup_restore_location_reminder,
+                                Toast.LENGTH_LONG,
+                            )
                         }
                     }
 

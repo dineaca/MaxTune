@@ -262,4 +262,5 @@
         <item quantity="other">Odebrat z tohoto playlistu %d skladeb, které nelze přehrát?</item>
     </plurals>
     <string name="sort_by_average_played">Průměrně přehráno</string>
+    <string name="scheduled_backup_restore_location_reminder">Chcete-li obnovit plánované zálohy, vyberte znovu umístění zálohy v části Záloha a obnovení.</string>
 </resources>

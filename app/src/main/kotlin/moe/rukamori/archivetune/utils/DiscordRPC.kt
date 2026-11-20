@@ -122,6 +122,8 @@ class DiscordRPC(
         val smallImageType = context.dataStore[DiscordSmallImageTypeKey] ?: "artist"
         val smallImageCustomUrl = context.dataStore[DiscordSmallImageCustomUrlKey] ?: ""
 
+        // Images hosted in MaxTune's GitHub repository come from its GitLab mirror while GitHub is unavailable.
+        // resolveCached never waits for the network: this runs under the presence update lock.
         val largeImage =
             when (largeImageType.lowercase()) {
                 "appicon" -> {
@@ -136,7 +138,7 @@ class DiscordRPC(
                         song = song,
                     )
                 }
-            }
+            }?.let(RepositoryMirror::resolveCached)
 
         val smallImage =
             when {
@@ -156,7 +158,7 @@ class DiscordRPC(
                         song = song,
                     )
                 }
-            }
+            }?.let(RepositoryMirror::resolveCached)
 
         val largeText = resolveLargeText(song, translatedMap)
         val smallText =
@@ -333,18 +335,24 @@ class DiscordRPC(
         val button2UrlSource = context.dataStore[DiscordActivityButton2UrlSourceKey] ?: "custom"
         val button2CustomUrl =
             context.dataStore[DiscordActivityButton2CustomUrlKey]
-                ?: "https://github.com/dineaca/MaxTune"
+                ?: RepositoryMirror.PrimaryRepositoryUrl
+
+        // A link into MaxTune's GitHub repository points to its GitLab mirror while GitHub is unavailable.
+        val button1Url =
+            if (button1Enabled) resolveUrl(button1UrlSource, song, button1CustomUrl)?.let(RepositoryMirror::resolveCached) else null
+        val button2Url =
+            if (button2Enabled) resolveUrl(button2UrlSource, song, button2CustomUrl)?.let(RepositoryMirror::resolveCached) else null
 
         return buildList {
             if (button1Enabled) {
-                val url = resolveUrl(button1UrlSource, song, button1CustomUrl)
+                val url = button1Url
                 if (button1Label.isNotBlank() && !url.isNullOrBlank()) {
                     add(DiscordPresenceButton(button1Label.toButtonLabel(), url))
                 }
             }
 
             if (button2Enabled) {
-                val url = resolveUrl(button2UrlSource, song, button2CustomUrl)
+                val url = button2Url
                 if (button2Label.isNotBlank() && !url.isNullOrBlank()) {
                     add(DiscordPresenceButton(button2Label.toButtonLabel(), url))
                 }

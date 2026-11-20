@@ -278,4 +278,5 @@
     <string name="auto_download_on_like_mode_liked_description">Siz yoqtirgan har bir qo\'shiq darhol yuklab olinadi.</string>
     <string name="auto_download_on_like_mode_liked_more_description">Faqat \"Ko\'proq yoqqan qo\'shiqlar\" ichidagi qo\'shiqlar yuklab olinadi, bu xotirani tejaydi. \"Ko\'proq yoqqan qo\'shiqlar\" yoqilgan bo\'lishi kerak.</string>
     <string name="auto_download_on_like_desc">Qo\'shiqlarni yoqtirganingizda ularni avtomatik yuklab olish</string>
+    <string name="auto_loading_folder_songs">Ushbu papkadagi barcha qo\'shiqlar yuklanmoqda…</string>
 </resources>

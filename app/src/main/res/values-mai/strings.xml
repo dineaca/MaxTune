@@ -168,4 +168,5 @@
         <item quantity="other">एहि प्लेलिस्टसँ %d नहि बजय बला गीत हटाबी?</item>
     </plurals>
     <string name="sort_by_average_played">औसत बजाओल प्रतिशत</string>
+    <string name="scheduled_backup_restore_location_reminder">निर्धारित बैकअप फेरसँ शुरू करबाक लेल बैकअप आ पुनर्स्थापनामे बैकअप स्थान फेरसँ चुनू।</string>
 </resources>

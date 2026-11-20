@@ -509,4 +509,5 @@
         <item quantity="other">นำ %d เพลงที่เล่นไม่ได้ออกจากเพลย์ลิสต์นี้ไหม</item>
     </plurals>
     <string name="sort_by_average_played">เปอร์เซ็นต์การเล่นเฉลี่ย</string>
+    <string name="scheduled_backup_restore_location_reminder">โปรดเลือกตำแหน่งสำรองข้อมูลอีกครั้งในส่วนสำรองและกู้คืนข้อมูลเพื่อให้การสำรองข้อมูลตามกำหนดเวลาทำงานต่อ</string>
 </resources>

@@ -312,4 +312,5 @@
     <string name="auto_download_on_like_mode_liked_description">अहाँक पसिन्न कएल प्रत्येक गीत तुरन्त डाउनलोड होइत अछि।</string>
     <string name="auto_download_on_like_mode_liked_more_description">केवल \"आरो पसिन्न कएल गीत\" मे राखल गीत डाउनलोड होइत अछि, जाहिसँ स्टोरेज बचैत अछि। एहि लेल \"आरो पसिन्न कएल गीत\" चालू हेबाक चाही।</string>
     <string name="auto_download_on_like_desc">गीत पसिन्न कएलापर ओकरा स्वतः डाउनलोड करू</string>
+    <string name="auto_loading_folder_songs">एहि फोल्डरक सभ गीत लोड भऽ रहल अछि…</string>
 </resources>

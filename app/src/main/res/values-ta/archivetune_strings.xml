@@ -344,4 +344,5 @@
     <string name="auto_download_on_like_mode_liked_description">நீங்கள் விரும்பும் ஒவ்வொரு பாடலும் உடனே பதிவிறக்கப்படும்.</string>
     <string name="auto_download_on_like_mode_liked_more_description">\"மிகவும் விரும்பிய பாடல்கள்\" இல் உள்ள பாடல்கள் மட்டுமே பதிவிறக்கப்படும், இதனால் சேமிப்பிடம் மிச்சமாகும். \"மிகவும் விரும்பிய பாடல்கள்\" இயக்கப்பட்டிருக்க வேண்டும்.</string>
     <string name="auto_download_on_like_desc">பாடல்களை விரும்பும்போது தானாகப் பதிவிறக்கு</string>
+    <string name="auto_loading_folder_songs">இந்தக் கோப்புறையில் உள்ள அனைத்துப் பாடல்களும் ஏற்றப்படுகின்றன…</string>
 </resources>

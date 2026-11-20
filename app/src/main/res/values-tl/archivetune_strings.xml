@@ -493,4 +493,5 @@
     <string name="auto_download_on_like_mode_liked_description">Agad na nada-download ang bawat kantang ni-like mo.</string>
     <string name="auto_download_on_like_mode_liked_more_description">Ang mga kanta lang sa \"Mas marami pang kantang nagustuhan\" ang nada-download, kaya nakakatipid ng storage. Kailangang naka-on ang \"Mas marami pang kantang nagustuhan\".</string>
     <string name="auto_download_on_like_desc">Awtomatikong i-download ang mga kanta kapag ni-like mo ang mga ito</string>
+    <string name="auto_loading_folder_songs">Nilo-load ang lahat ng kanta sa folder na ito…</string>
 </resources>

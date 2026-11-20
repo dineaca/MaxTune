@@ -746,4 +746,5 @@
     <string name="auto_download_on_like_off_description">Nyenengi lagu ora ngunduh lagu kasebut.</string>
     <string name="auto_download_on_like_mode_liked_description">Saben lagu sing Kowe senengi langsung diunduh.</string>
     <string name="auto_download_on_like_mode_liked_more_description">Mung lagu ing \"Lagu sing luwih disenengi\" sing diunduh, dadi ngirit panyimpenan. Mbutuhake \"Lagu sing luwih disenengi\" diuripake.</string>
+    <string name="auto_loading_folder_songs">Lagi ngemot kabeh lagu ing folder iki…</string>
 </resources>

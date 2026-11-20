@@ -961,4 +961,5 @@
     <string name="auto_download_on_like_off_description">曲に「いいね！」してもダウンロードされません。</string>
     <string name="auto_download_on_like_mode_liked_description">「いいね！」した曲はすぐにダウンロードされます。</string>
     <string name="auto_download_on_like_mode_liked_more_description">\"さらに気に入った曲\"の曲だけをダウンロードするため、ストレージを節約できます。\"さらに気に入った曲\"をオンにする必要があります。</string>
+    <string name="auto_loading_folder_songs">このフォルダ内のすべての曲を読み込んでいます…</string>
 </resources>

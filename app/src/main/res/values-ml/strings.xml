@@ -172,4 +172,5 @@
         <item quantity="other">പ്ലേ ചെയ്യാനാകാത്ത %d പാട്ടുകൾ ഈ പ്ലേലിസ്റ്റിൽ നിന്ന് നീക്കം ചെയ്യണോ?</item>
     </plurals>
     <string name="sort_by_average_played">ശരാശരി പ്ലേ ശതമാനം</string>
+    <string name="scheduled_backup_restore_location_reminder">ഷെഡ്യൂൾ ചെയ്ത ബാക്കപ്പുകൾ പുനരാരംഭിക്കാൻ ബാക്കപ്പും പുനഃസ്ഥാപനവും എന്നതിൽ ബാക്കപ്പ് സ്ഥാനം വീണ്ടും തിരഞ്ഞെടുക്കുക.</string>
 </resources>

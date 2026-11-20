@@ -35,8 +35,9 @@ import java.util.concurrent.TimeUnit
 import java.util.zip.ZipFile
 
 /**
- * Downloads the latest stable release APK from GitHub and hands it to the system package
- * installer, so the user does not have to download and install the update by hand.
+ * Downloads the latest stable release APK from GitHub (or its GitLab mirror when GitHub fails) and
+ * hands it to the system package installer, so the user does not have to download and install the
+ * update by hand.
  *
  * Installing requires the "install unknown apps" special access for this app
  * ([android.Manifest.permission.REQUEST_INSTALL_PACKAGES]); see [canInstallPackages] and
@@ -106,7 +107,7 @@ object AppUpdateInstaller {
         return try {
             val apkFile =
                 withContext(Dispatchers.IO) {
-                    downloadApk(context.applicationContext, url, onProgress)
+                    downloadApkWithMirrorFallback(context.applicationContext, url, onProgress)
                         .also { verifyApk(context.applicationContext, it) }
                 }
             Result.success(apkFile)
@@ -137,6 +138,31 @@ object AppUpdateInstaller {
 
         return runCatching { installApk(context, apkFile) }
     }
+
+    /**
+     * Downloads from [url]; when that fails and [url] is a GitHub release download of MaxTune's own
+     * repository, downloads the same file from the GitLab mirror instead.
+     */
+    private suspend fun downloadApkWithMirrorFallback(
+        context: Context,
+        url: String,
+        onProgress: (Progress) -> Unit,
+    ): File =
+        try {
+            downloadApk(context, url, onProgress)
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            val mirrorUrl = RepositoryMirror.mirrorUrlOrNull(url) ?: throw error
+            try {
+                downloadApk(context, mirrorUrl, onProgress)
+            } catch (mirrorError: CancellationException) {
+                throw mirrorError
+            } catch (mirrorError: Exception) {
+                error.addSuppressed(mirrorError)
+                throw error
+            }
+        }
 
     private suspend fun downloadApk(
         context: Context,

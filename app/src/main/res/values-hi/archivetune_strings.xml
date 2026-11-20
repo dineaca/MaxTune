@@ -312,4 +312,5 @@
     <string name="auto_download_on_like_mode_liked_description">आपका पसंद किया गया हर गाना तुरंत डाउनलोड होता है।</string>
     <string name="auto_download_on_like_mode_liked_more_description">केवल \"और अधिक पसंद किए गए गाने\" वाले गाने डाउनलोड होते हैं, जिससे स्टोरेज बचता है। इसके लिए \"और अधिक पसंद किए गए गाने\" चालू होना चाहिए।</string>
     <string name="auto_download_on_like_desc">गाने पसंद करने पर उन्हें अपने आप डाउनलोड करें</string>
+    <string name="auto_loading_folder_songs">इस फ़ोल्डर के सभी गाने लोड हो रहे हैं…</string>
 </resources>

@@ -959,4 +959,5 @@
     <string name="auto_download_on_like_off_description">Bir şarkıyı beğenmek onu indirmez.</string>
     <string name="auto_download_on_like_mode_liked_description">Beğendiğiniz her şarkı hemen indirilir.</string>
     <string name="auto_download_on_like_mode_liked_more_description">Yalnızca \"Daha çok beğenilen şarkılar\" içindeki şarkılar indirilir, bu da depolama alanından tasarruf sağlar. \"Daha çok beğenilen şarkılar\" açık olmalıdır.</string>
+    <string name="auto_loading_folder_songs">Bu klasördeki tüm şarkılar yükleniyor…</string>
 </resources>

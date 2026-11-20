@@ -1216,4 +1216,5 @@
         <item quantity="other">Supprimer de cette playlist %d titres impossibles à lire ?</item>
     </plurals>
     <string name="sort_by_average_played">Part moyenne écoutée</string>
+    <string name="scheduled_backup_restore_location_reminder">Choisissez de nouveau l\'emplacement de sauvegarde dans « Sauvegarde &amp; Restauration » pour reprendre les sauvegardes planifiées.</string>
 </resources>

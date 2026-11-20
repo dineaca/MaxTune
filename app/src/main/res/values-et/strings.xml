@@ -439,4 +439,5 @@
         <item quantity="other">Kas eemaldada sellest esitusloendist %d lugu, mida ei saa esitada?</item>
     </plurals>
     <string name="sort_by_average_played">Keskmiselt esitatud</string>
+    <string name="scheduled_backup_restore_location_reminder">Ajastatud varundamise jätkamiseks vali varukoopia asukoht uuesti jaotises Varundamine ja taastamine.</string>
 </resources>

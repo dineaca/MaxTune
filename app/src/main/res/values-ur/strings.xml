@@ -1189,4 +1189,5 @@
         <item quantity="other">اس پلے لسٹ سے %d نہ چلنے والے گانے ہٹائیں؟</item>
     </plurals>
     <string name="sort_by_average_played">اوسط سننے کی شرح</string>
+    <string name="scheduled_backup_restore_location_reminder">شیڈول شدہ بیک اپ دوبارہ شروع کرنے کے لیے بیک اپ اور بحالی میں بیک اپ کا مقام دوبارہ منتخب کریں۔</string>
 </resources>

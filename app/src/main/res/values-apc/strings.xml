@@ -188,4 +188,5 @@
         <item quantity="other">بدك تشيل %d أغنية ما بتشتغل من هالقائمة؟</item>
     </plurals>
     <string name="sort_by_average_played">متوسط نسبة التشغيل</string>
+    <string name="scheduled_backup_restore_location_reminder">اختار مكان النسخ الاحتياطي من جديد بقسم النسخ الاحتياطي والاستعادة لترجع تشغّل النسخ الاحتياطي المجدوَل.</string>
 </resources>

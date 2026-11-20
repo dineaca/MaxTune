@@ -27,12 +27,19 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
 import moe.rukamori.archivetune.R
+import moe.rukamori.archivetune.utils.RepositoryMirror
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -43,6 +50,24 @@ fun StarDialog(
 ) {
     val uriHandler = LocalUriHandler.current
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val coroutineScope = rememberCoroutineScope()
+    var isOpeningLink by remember { mutableStateOf(false) }
+
+    // Opens the GitHub link, or its GitLab mirror while GitHub is unavailable. onSupport closes this
+    // sheet, so it runs only after the link is open; otherwise the check would be cancelled with it.
+    val openRepositoryLink: (String) -> Unit = { url ->
+        if (!isOpeningLink) {
+            isOpeningLink = true
+            coroutineScope.launch {
+                try {
+                    uriHandler.openUri(RepositoryMirror.resolve(url))
+                } finally {
+                    isOpeningLink = false
+                }
+                onSupport()
+            }
+        }
+    }
 
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
@@ -69,8 +94,7 @@ fun StarDialog(
             Button(
                 onClick = {
                     // README "💖 Support MaxTune" section, same target as the About screen's Donate row.
-                    uriHandler.openUri("https://github.com/dineaca/MaxTune#-support-maxtune")
-                    onSupport()
+                    openRepositoryLink("${RepositoryMirror.PrimaryRepositoryUrl}#-support-maxtune")
                 },
                 modifier = Modifier.fillMaxWidth(),
             ) {
@@ -85,8 +109,7 @@ fun StarDialog(
 
             FilledTonalButton(
                 onClick = {
-                    uriHandler.openUri("https://github.com/dineaca/MaxTune")
-                    onSupport()
+                    openRepositoryLink(RepositoryMirror.PrimaryRepositoryUrl)
                 },
                 modifier = Modifier.fillMaxWidth(),
                 shapes = ButtonDefaults.shapes(),

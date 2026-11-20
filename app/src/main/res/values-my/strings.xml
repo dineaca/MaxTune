@@ -163,4 +163,5 @@
         <item quantity="other">ဖွင့်၍မရသော သီချင်း %d ပုဒ်ကို ဤပလေးလစ်မှ ဖယ်ရှားမလား?</item>
     </plurals>
     <string name="sort_by_average_played">ပျမ်းမျှ ဖွင့်ထားသည့် ရာခိုင်နှုန်း</string>
+    <string name="scheduled_backup_restore_location_reminder">အချိန်ဇယားဖြင့် အရန်သိမ်းခြင်းကို ပြန်စရန် အရန်သိမ်းခြင်းနှင့် ပြန်လည်ရယူခြင်းတွင် အရန်သိမ်းရာနေရာကို ထပ်ရွေးပါ။</string>
 </resources>

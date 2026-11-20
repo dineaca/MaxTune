@@ -1206,4 +1206,5 @@
         <item quantity="other">Remover desta playlist %d músicas que não podem ser reproduzidas?</item>
     </plurals>
     <string name="sort_by_average_played">Média reproduzida</string>
+    <string name="scheduled_backup_restore_location_reminder">Escolha novamente o local do backup em Backup e restauração para retomar os backups agendados.</string>
 </resources>

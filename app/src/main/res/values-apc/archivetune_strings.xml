@@ -303,4 +303,5 @@
     <string name="auto_download_on_like_mode_liked_description">كل أغنية بتعجبك بتنزل فوراً.</string>
     <string name="auto_download_on_like_mode_liked_more_description">بس الأغاني اللي بـ \"أغاني أحبّيتها أكتر\" بتنزل، وهيك بتوفّر مساحة. لازم يكون \"أغاني أحبّيتها أكتر\" مفعّل.</string>
     <string name="auto_download_on_like_desc">نزّل الأغاني تلقائياً لما تعجبك</string>
+    <string name="auto_loading_folder_songs">عم نحمّل كل الأغاني بهالمجلد…</string>
 </resources>

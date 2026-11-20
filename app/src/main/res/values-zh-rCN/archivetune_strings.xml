@@ -780,4 +780,5 @@
     <string name="auto_download_on_like_off_description">喜欢歌曲不会下载它。</string>
     <string name="auto_download_on_like_mode_liked_description">你喜欢的每首歌曲都会立即下载。</string>
     <string name="auto_download_on_like_mode_liked_more_description">只下载\"更喜欢的歌曲\"中的歌曲，节省存储空间。需要开启\"更喜欢的歌曲\"。</string>
+    <string name="auto_loading_folder_songs">正在加载此文件夹中的所有歌曲…</string>
 </resources>

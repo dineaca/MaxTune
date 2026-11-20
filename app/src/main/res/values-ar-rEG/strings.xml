@@ -1209,4 +1209,5 @@
         <item quantity="other">تشيل %d أغنية مش بتشتغل من البلاي ليست دي؟</item>
     </plurals>
     <string name="sort_by_average_played">متوسط نسبة التشغيل</string>
+    <string name="scheduled_backup_restore_location_reminder">اختار مكان النسخ الاحتياطي تاني من النسخ الاحتياطي والاستعادة عشان يرجع النسخ الاحتياطي المجدول.</string>
 </resources>

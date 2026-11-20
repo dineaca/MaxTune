@@ -275,4 +275,5 @@
     <string name="auto_download_on_like_mode_liked_description">Elk nummer dat je leuk vindt, wordt meteen gedownload.</string>
     <string name="auto_download_on_like_mode_liked_more_description">Alleen nummers uit \"Extra leuk gevonden nummers\" worden gedownload, wat opslagruimte bespaart. Hiervoor moet \"Extra leuk gevonden nummers\" aanstaan.</string>
     <string name="auto_download_on_like_desc">Nummers automatisch downloaden wanneer je ze leuk vindt</string>
+    <string name="auto_loading_folder_songs">Alle nummers in deze map worden geladen…</string>
 </resources>

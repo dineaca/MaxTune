@@ -212,4 +212,5 @@
         <item quantity="other">Ijro etib bo‘lmaydigan %d ta qo‘shiq bu pleylistdan olib tashlansinmi?</item>
     </plurals>
     <string name="sort_by_average_played">O‘rtacha ijro ulushi</string>
+    <string name="scheduled_backup_restore_location_reminder">Rejalashtirilgan zaxiralarni davom ettirish uchun zaxira joylashuvini “Zaxira va tiklash” bo\'limida qayta tanlang.</string>
 </resources>

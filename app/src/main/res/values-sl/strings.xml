@@ -240,4 +240,5 @@
         <item quantity="other">Odstranim s tega seznama predvajanja %d skladb, ki jih ni mogoče predvajati?</item>
     </plurals>
     <string name="sort_by_average_played">Povprečno predvajano</string>
+    <string name="scheduled_backup_restore_location_reminder">Za nadaljevanje načrtovanih varnostnih kopij znova izberite mesto varnostne kopije v razdelku Varnostno kopiranje in obnovitev.</string>
 </resources>

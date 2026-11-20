@@ -25,6 +25,8 @@ import moe.rukamori.archivetune.constants.GitHubReleasesLastCheckedAtKey
 import moe.rukamori.archivetune.constants.GitHubReleasesRepoKey
 import org.json.JSONArray
 import org.json.JSONObject
+import java.net.URI
+import java.net.URLDecoder
 
 data class ReleaseInfo(
     val tagName: String,
@@ -54,6 +56,11 @@ object Updater {
 
     private val stableReleaseBaseUrl: String
         get() = "https://github.com/$releaseOwner/$releaseRepo/releases"
+
+    // MaxTune's own repository has a GitLab mirror that is used when GitHub cannot be reached;
+    // other repositories (e.g. a fork set through RELEASE_GITHUB_OWNER) have none.
+    private val hasReleaseMirror: Boolean
+        get() = RepositoryMirror.isPrimaryRepository(releaseOwner, releaseRepo)
     var lastCheckTime = -1L
         private set
     private var latestReleaseTag: String? = null
@@ -347,6 +354,109 @@ object Updater {
     }
 
     /**
+     * Fetches the release list from the GitLab mirror and returns it in the shape of GitHub's
+     * releases API, so it is parsed and cached like GitHub's list. Null when there is no mirror for
+     * the release repository, the mirror cannot be reached, or it has no releases.
+     */
+    private suspend fun fetchMirrorReleasesJson(perPage: Int): String? {
+        if (!hasReleaseMirror) return null
+        return try {
+            val response: HttpResponse =
+                client.get("${RepositoryMirror.MirrorApiProjectUrl}/releases?per_page=$perPage") {
+                    headers {
+                        append("Accept", "application/json")
+                        append("User-Agent", "MaxTune")
+                    }
+                }
+            if (response.status.value !in 200..299) return null
+            val body = response.bodyAsText().takeIf { it.isNotBlank() } ?: return null
+            convertMirrorReleasesJson(body).takeIf { it.length() > 0 }?.toString()
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    // GitLab release -> the GitHub release fields that parseReleasesJson reads.
+    private fun convertMirrorReleasesJson(json: String): JSONArray {
+        val source = JSONArray(json)
+        val converted = JSONArray()
+        for (i in 0 until source.length()) {
+            val item = source.optJSONObject(i) ?: continue
+            if (item.optBoolean("upcoming_release", false)) continue
+            val tagName = item.optString("tag_name", "")
+
+            val assets = JSONArray()
+            val links = item.optJSONObject("assets")?.optJSONArray("links")
+            if (links != null) {
+                for (j in 0 until links.length()) {
+                    val link = links.optJSONObject(j) ?: continue
+                    val linkUrl = link.optString("url", "")
+                    val downloadUrl = link.optString("direct_asset_url", "").ifBlank { linkUrl }
+                    if (downloadUrl.isBlank()) continue
+                    // A link's display name may differ from the file name, so both are offered for matching.
+                    listOf(link.optString("name", ""), fileNameOf(downloadUrl), fileNameOf(linkUrl))
+                        .filter { it.isNotBlank() }
+                        .distinct()
+                        .forEach { name ->
+                            assets.put(
+                                JSONObject()
+                                    .put("name", name)
+                                    .put("browser_download_url", downloadUrl),
+                            )
+                        }
+                }
+            }
+
+            val htmlUrl =
+                item
+                    .optJSONObject("_links")
+                    ?.optString("self", "")
+                    .orEmpty()
+                    .ifBlank { "${RepositoryMirror.MirrorRepositoryUrl}/-/releases/$tagName" }
+            converted.put(
+                JSONObject()
+                    .put("tag_name", tagName)
+                    .put("name", item.optString("name", ""))
+                    .put("body", if (item.isNull("description")) JSONObject.NULL else item.optString("description"))
+                    .put("published_at", item.optString("released_at", "").ifBlank { item.optString("created_at", "") })
+                    .put("html_url", htmlUrl)
+                    .put("assets", assets),
+            )
+        }
+        return converted
+    }
+
+    private fun fileNameOf(url: String): String =
+        runCatching {
+            val lastSegment =
+                URI(url)
+                    .rawPath
+                    .orEmpty()
+                    .substringAfterLast('/')
+            URLDecoder.decode(lastSegment, "UTF-8")
+        }.getOrDefault("")
+
+    /** Fetches the mirror's release list and caches it in place of GitHub's; null when that fails. */
+    private suspend fun fetchAndCacheMirrorReleases(
+        perPage: Int,
+        now: Long,
+    ): List<ReleaseInfo>? {
+        val mirrorJson = fetchMirrorReleasesJson(perPage) ?: return null
+        val releases = parseReleasesJson(mirrorJson, installedArchitecture())
+        App.instance.dataStore.edit { settings ->
+            settings[GitHubReleasesLastCheckedAtKey] = now
+            // The ETag belongs to GitHub's response, which the cache no longer holds.
+            settings.remove(GitHubReleasesEtagKey)
+            settings[GitHubReleasesJsonKey] = mirrorJson
+            settings[GitHubReleasesFingerprintKey] = getTopReleaseFingerprint(releases)
+        }
+        lastCheckTime = now
+        return releases
+    }
+
+    /**
      * Drops the cached release list (and the update it announced) when it was fetched from another
      * repository than [releaseOwner]/[releaseRepo], e.g. upstream ArchiveTune before the release
      * channel moved. Without this, a failed fetch would keep serving the other repository's releases.
@@ -477,6 +587,7 @@ object Updater {
                 }
 
             if (networkResult == null) {
+                fetchAndCacheMirrorReleases(perPage, now)?.let { return@runCatchingCancellable it }
                 val fallback = cachedReleases
                 if (fallback != null) {
                     lastCheckTime = now
@@ -496,6 +607,7 @@ object Updater {
                         lastCheckTime = now
                         return@runCatchingCancellable fallback
                     }
+                    fetchAndCacheMirrorReleases(perPage, now)?.let { return@runCatchingCancellable it }
                     throw IllegalStateException("Release cache is empty")
                 }
 
@@ -519,7 +631,9 @@ object Updater {
                 }
 
                 else -> {
-                    val fallback = cachedReleases
+                    // GitHub answered with an error (rate limit, outage, repository gone): try the mirror.
+                    val mirrorReleases = fetchAndCacheMirrorReleases(perPage, now)
+                    val fallback = mirrorReleases ?: cachedReleases
                     if (fallback != null) {
                         lastCheckTime = now
                         fallback

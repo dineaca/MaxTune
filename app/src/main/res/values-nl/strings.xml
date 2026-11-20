@@ -412,4 +412,5 @@
         <item quantity="other">%d onafspeelbare nummers uit deze afspeellijst verwijderen?</item>
     </plurals>
     <string name="sort_by_average_played">Gemiddeld beluisterd</string>
+    <string name="scheduled_backup_restore_location_reminder">Kies de back-uplocatie opnieuw in Back-up en herstel om geplande back-ups te hervatten.</string>
 </resources>

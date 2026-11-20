@@ -173,4 +173,5 @@
         <item quantity="other">Bila %d stranên ku nayên lêdan ji vê lîsteyê bên rakirin?</item>
     </plurals>
     <string name="sort_by_average_played">Rêjeya navîn a lêdanê</string>
+    <string name="scheduled_backup_restore_location_reminder">Ji bo domandina yedekên plankirî, cihê yedekê di Yedek û vegerandin de dîsa hilbijêre.</string>
 </resources>

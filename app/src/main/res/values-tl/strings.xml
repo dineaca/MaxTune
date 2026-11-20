@@ -168,4 +168,5 @@
         <item quantity="other">Alisin ang %d kantang hindi mapatugtog mula sa playlist na ito?</item>
     </plurals>
     <string name="sort_by_average_played">Karaniwang bahaging napatugtog</string>
+    <string name="scheduled_backup_restore_location_reminder">Piliing muli ang lokasyon ng backup sa Backup at pagbabalik para maituloy ang mga naka-iskedyul na backup.</string>
 </resources>

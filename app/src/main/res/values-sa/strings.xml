@@ -174,4 +174,5 @@
         <item quantity="other">अस्याः गीतसूच्याः %d अवादनीयानि गीतानि निष्कासयतु किम्?</item>
     </plurals>
     <string name="sort_by_average_played">मध्यमवादनप्रतिशतम्</string>
+    <string name="scheduled_backup_restore_location_reminder">निर्धारितबैकअप् पुनः आरब्धुं बैकअप् पुनःस्थापनं च इत्यत्र बैकअप्-स्थानं पुनः चिनोतु।</string>
 </resources>

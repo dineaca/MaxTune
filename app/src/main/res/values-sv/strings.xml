@@ -168,4 +168,5 @@
         <item quantity="other">Ta bort %d låtar som inte kan spelas upp från den här spellistan?</item>
     </plurals>
     <string name="sort_by_average_played">Genomsnittligt spelat</string>
+    <string name="scheduled_backup_restore_location_reminder">Välj säkerhetskopieringsplatsen igen under Säkerhetskopiering och återställning för att återuppta schemalagda säkerhetskopior.</string>
 </resources>

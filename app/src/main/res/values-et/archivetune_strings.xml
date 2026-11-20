@@ -515,4 +515,5 @@
     <string name="auto_download_on_like_off_description">Loo meeldivaks märkimine ei laadi seda alla.</string>
     <string name="auto_download_on_like_mode_liked_description">Iga lugu, mille märgid meeldivaks, laaditakse kohe alla.</string>
     <string name="auto_download_on_like_mode_liked_more_description">Alla laaditakse ainult lood loendist \"Rohkem meeldivaks märgitud lood\", mis säästab salvestusruumi. \"Rohkem meeldivaks märgitud lood\" peab olema sisse lülitatud.</string>
+    <string name="auto_loading_folder_songs">Selle kausta kõigi lugude laadimine…</string>
 </resources>

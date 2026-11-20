@@ -757,4 +757,5 @@
         <item quantity="other">Çalınamayan %d şarkı bu oynatma listesinden kaldırılsın mı?</item>
     </plurals>
     <string name="sort_by_average_played">Ortalama dinlenme oranı</string>
+    <string name="scheduled_backup_restore_location_reminder">Zamanlanmış yedeklemeleri sürdürmek için Yedekleme ve geri yükleme bölümünden yedekleme konumunu yeniden seçin.</string>
 </resources>
