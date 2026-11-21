@@ -429,8 +429,10 @@ class RestoredDownloadsRepository
                     }
                 }
                 totalCount += added
-                // A new restore asks again, even if an earlier restored queue was skipped.
-                if (added > 0 && mode != RestoredQueueMode.RESUMED) mode = RestoredQueueMode.PAUSED
+                // A new restore asks again, even if an earlier restored queue was skipped. Songs of
+                // this backup that are still queued from an earlier restore count too: without them
+                // the same backup restored again added nothing, and a skipped queue never asked again.
+                if (restoredSongs.isNotEmpty() && mode != RestoredQueueMode.RESUMED) mode = RestoredQueueMode.PAUSED
             }
             persistNow()
             pendingManifestFile(context).delete()
@@ -858,6 +860,43 @@ class RestoredDownloadsRepository
 
             /** Where a restore leaves the downloaded-songs list of the backup until the next start. */
             fun pendingManifestFile(context: Context): File = File(context.filesDir, PENDING_MANIFEST_FILE_NAME)
+
+            /**
+             * The songs of the restored queue that are not downloaded again yet, also when the queue is
+             * paused or skipped. A backup lists them with the downloaded songs, so a backup made soon
+             * after a restore still offers to download them when it is restored.
+             *
+             * Read from what the queue keeps on disk rather than from the repository, so a backup
+             * running in the background does not create the download manager, which would start
+             * queued downloads without the download service. The queue writes its changes within
+             * [PERSIST_DELAY_MS]. Performs I/O.
+             */
+            fun queuedSongs(context: Context): List<RestoredSong> {
+                val preferences = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE)
+                if (preferences.getString(KEY_MODE, null) == null) return emptyList()
+                val queued = LinkedHashMap<String, String>()
+                preferences.getStringSet(KEY_HANDED_OFF, null).orEmpty().forEach { entry ->
+                    val songId = decodeEntryId(entry)
+                    if (songId.isNotEmpty()) queued[songId] = decodeEntryTitle(entry)
+                }
+                val lines =
+                    try {
+                        AtomicFile(File(context.filesDir, STATE_FILE_NAME)).readFully().toString(Charsets.UTF_8).lines()
+                    } catch (e: FileNotFoundException) {
+                        emptyList()
+                    }
+                // Pending and failed songs; the other lines starting with '#' mark the sections.
+                lines.forEach { line ->
+                    if (line.isBlank() || line.startsWith('#')) return@forEach
+                    val songId = decodeEntryId(line)
+                    if (songId.isNotEmpty()) queued.putIfAbsent(songId, decodeEntryTitle(line))
+                }
+                if (queued.isEmpty()) return emptyList()
+                val frequentlyPlayedIds = FrequentlyPlayedDownloads.songIds(context)
+                return queued.map { (songId, title) ->
+                    RestoredSong(id = songId, title = title, frequentlyPlayed = songId in frequentlyPlayedIds)
+                }
+            }
 
             /** Intent that makes the download service resume the restored queue in the foreground. */
             fun resumeIntent(context: Context): Intent =

@@ -160,21 +160,36 @@ class BackupArchiveRepository
                         )
                         // Without the list a restore falls back to its older guess, so a failed read only
                         // leaves the entry out instead of failing the whole backup.
-                        val completed =
+                        val indexed =
                             try {
-                                completedDownloads()
+                                indexedDownloads()
                             } catch (e: IOException) {
                                 reportException(e)
                                 null
                             }
-                        if (completed != null) {
-                            val downloadedSongs = completed.map(CompletedDownload::song)
+                        if (indexed != null) {
+                            // Songs of a restored backup that are not downloaded again yet are still
+                            // the user's downloads; without them a backup made soon after a restore
+                            // would offer nothing to download.
+                            val waiting =
+                                try {
+                                    RestoredDownloadsRepository.queuedSongs(context)
+                                } catch (cancellation: kotlinx.coroutines.CancellationException) {
+                                    throw cancellation
+                                } catch (e: Exception) {
+                                    reportException(e)
+                                    emptyList()
+                                }
+                            val backedUp =
+                                (indexed + waiting.map { song -> BackedUpDownload(song = song, startTimeMs = 0L) })
+                                    .distinctBy { download -> download.song.id }
+                            val downloadedSongs = backedUp.map(BackedUpDownload::song)
                             // Their download date, date added, listening time and play counts, so a
                             // restore keeps them even without the library database. A failed read only
                             // leaves them out.
                             val histories =
                                 try {
-                                    songHistories(completed)
+                                    songHistories(backedUp)
                                 } catch (cancellation: kotlinx.coroutines.CancellationException) {
                                     throw cancellation
                                 } catch (e: Exception) {
@@ -252,18 +267,21 @@ class BackupArchiveRepository
         }
 
         /**
-         * The songs whose download is complete, read straight from the download index, each marked
-         * when "Auto download frequently played" downloaded it.
+         * The songs in the download index, read straight from it, each marked when "Auto download
+         * frequently played" downloaded it. Downloads that are queued, paused, still running or
+         * failed are the user's downloads as much as finished ones: leaving them out lost them for
+         * good once such a backup was restored. Only downloads being removed are left out.
          */
-        private fun completedDownloads(): List<CompletedDownload> {
+        private fun indexedDownloads(): List<BackedUpDownload> {
             val frequentlyPlayedIds = FrequentlyPlayedDownloads.songIds(context)
             return buildList {
-                DefaultDownloadIndex(downloadDatabaseProvider).getDownloads(Download.STATE_COMPLETED).use { cursor ->
+                DefaultDownloadIndex(downloadDatabaseProvider).getDownloads().use { cursor ->
                     while (cursor.moveToNext()) {
                         val download = cursor.download
+                        if (download.state == Download.STATE_REMOVING) continue
                         val request = download.request
                         add(
-                            CompletedDownload(
+                            BackedUpDownload(
                                 song =
                                     RestoredDownloadsRepository.RestoredSong(
                                         id = request.id,
@@ -282,7 +300,7 @@ class BackupArchiveRepository
          * The download date, date added, listening time and monthly play counts of [downloads]. The
          * download date is the one a restore brought back when it is earlier than the download's own.
          */
-        private fun songHistories(downloads: List<CompletedDownload>): List<RestoredDownloadsRepository.SongHistory> {
+        private fun songHistories(downloads: List<BackedUpDownload>): List<RestoredDownloadsRepository.SongHistory> {
             val restoredDates = RestoredDownloadDates.dates(context)
             return downloads.distinctBy { download -> download.song.id }.chunked(SONG_QUERY_CHUNK_SIZE).flatMap { chunk ->
                 val ids = chunk.map { download -> download.song.id }
@@ -317,8 +335,11 @@ class BackupArchiveRepository
             }
         }
 
-        /** A completed download: its song and when the download was first started, in epoch milliseconds. */
-        private data class CompletedDownload(
+        /**
+         * A song the backup lists as downloaded: its song and when its download was first started, in
+         * epoch milliseconds, or 0 for a restored song that is not downloaded again yet.
+         */
+        private data class BackedUpDownload(
             val song: RestoredDownloadsRepository.RestoredSong,
             val startTimeMs: Long,
         )

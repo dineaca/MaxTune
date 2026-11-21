@@ -81,6 +81,7 @@ val apkAbiNames =
 android {
     namespace = "moe.rukamori.archivetune"
     compileSdk = 37
+    compileSdkMinor = 2
 
     defaultConfig {
     applicationId = "com.dineaca.maxtune"
