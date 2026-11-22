@@ -9,6 +9,7 @@
 
 package moe.rukamori.archivetune.ui.screens.settings
 
+import android.text.format.DateUtils
 import android.widget.Toast
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
@@ -93,6 +94,7 @@ import com.google.common.collect.ImmutableList
 import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.ai.AiModelOption
+import moe.rukamori.archivetune.ai.AiProviderFailure
 import moe.rukamori.archivetune.constants.AiApiValidationStatus
 import moe.rukamori.archivetune.constants.AiProvider
 import moe.rukamori.archivetune.ui.component.DefaultDialog
@@ -186,6 +188,9 @@ fun AiIntegrationSettings(
                 onFetchModels = viewModel::fetchModels,
                 onTestApi = viewModel::testApi,
                 onDismissApiTestError = viewModel::dismissApiTestError,
+                onShowProviderError = viewModel::showProviderError,
+                onDismissProviderError = viewModel::dismissProviderError,
+                onClearProviderError = viewModel::clearProviderError,
             )
         }
     }
@@ -209,12 +214,26 @@ private fun AiIntegrationSettingsContent(
     onFetchModels: () -> Unit,
     onTestApi: () -> Unit,
     onDismissApiTestError: () -> Unit,
+    onShowProviderError: (AiProvider) -> Unit,
+    onDismissProviderError: () -> Unit,
+    onClearProviderError: (AiProvider) -> Unit,
 ) {
     model.apiTestError?.let { details ->
         AiApiTestErrorDialog(
             details = details,
             onClose = onDismissApiTestError,
         )
+    }
+
+    model.shownProviderError?.let { provider ->
+        model.failedProviders[provider]?.let { failure ->
+            AiApiTestErrorDialog(
+                title = stringResource(R.string.ai_provider_last_error),
+                details = failure.detailsText(provider.label()),
+                onClose = onDismissProviderError,
+                onClear = { onClearProviderError(provider) },
+            )
+        }
     }
 
     if (model.editor.visible) {
@@ -437,6 +456,27 @@ private fun AiIntegrationSettingsContent(
             }
         }
 
+        // What the error icons in the provider list stand for: one entry per provider whose last
+        // request failed, with a summary and the time; tapping it opens the full error.
+        PreferenceGroup(title = stringResource(R.string.ai_provider_last_error)) {
+            model.failedProviders.forEach { (provider, failure) ->
+                item {
+                    PreferenceEntry(
+                        title = { Text(provider.label()) },
+                        description = failure.summaryText(),
+                        icon = {
+                            Icon(
+                                painter = painterResource(R.drawable.error),
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.error,
+                            )
+                        },
+                        onClick = { onShowProviderError(provider) },
+                    )
+                }
+            }
+        }
+
         PreferenceGroup(title = stringResource(R.string.ai_translation_settings)) {
             item {
                 PreferenceEntry(
@@ -486,6 +526,8 @@ private fun AiIntegrationTopAppBar(navController: NavController) {
 private fun AiApiTestErrorDialog(
     details: String,
     onClose: () -> Unit,
+    title: String = stringResource(R.string.ai_api_test_failed),
+    onClear: (() -> Unit)? = null,
 ) {
     val scrollState = rememberScrollState()
     val dialogModifier = remember { Modifier.widthIn(max = 760.dp).fillMaxWidth() }
@@ -507,8 +549,13 @@ private fun AiApiTestErrorDialog(
                 modifier = Modifier.size(24.dp),
             )
         },
-        title = { Text(stringResource(R.string.ai_api_test_failed)) },
+        title = { Text(title) },
         buttons = {
+            if (onClear != null) {
+                TextButton(onClick = onClear, shapes = ButtonDefaults.shapes()) {
+                    Text(stringResource(R.string.clear))
+                }
+            }
             TextButton(onClick = onClose, shapes = ButtonDefaults.shapes()) {
                 Text(stringResource(android.R.string.ok))
             }
@@ -680,6 +727,57 @@ private fun AiApiValidationStatus.label(): String =
         AiApiValidationStatus.SUCCESS -> stringResource(R.string.ai_api_status_success)
         AiApiValidationStatus.FAILED -> stringResource(R.string.ai_api_status_failed)
     }
+
+private const val MaxFailureSummaryLength = 140
+
+/** First line of the error, shortened, with how long ago it happened on a second line. */
+@Composable
+private fun AiProviderFailure.summaryText(): String {
+    val summary =
+        remember(message) {
+            val firstLine =
+                message
+                    .lineSequence()
+                    .firstOrNull { it.isNotBlank() }
+                    ?.replace(Regex("\\s+"), " ")
+                    ?.trim()
+                    .orEmpty()
+            if (firstLine.length <= MaxFailureSummaryLength) {
+                firstLine
+            } else {
+                firstLine.take(MaxFailureSummaryLength).trimEnd() + "…"
+            }
+        }
+    val relativeTime =
+        remember(timestampMillis) {
+            timestampMillis?.let {
+                DateUtils
+                    .getRelativeTimeSpanString(it, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS)
+                    .toString()
+            }
+        }
+    return if (relativeTime == null) summary else "$summary\n$relativeTime"
+}
+
+/** Provider, model and time of the failure, followed by the full recorded error. */
+@Composable
+private fun AiProviderFailure.detailsText(providerLabel: String): String {
+    val context = LocalContext.current
+    return remember(this, providerLabel, context) {
+        val time =
+            timestampMillis?.let {
+                DateUtils.formatDateTime(
+                    context,
+                    it,
+                    DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_ABBREV_MONTH,
+                )
+            }
+        val header =
+            listOfNotNull(providerLabel, model.takeIf(String::isNotBlank), time)
+                .joinToString(separator = "\n")
+        "$header\n\n$message"
+    }
+}
 
 @Composable
 private fun AiErrorHintRow(message: String) {

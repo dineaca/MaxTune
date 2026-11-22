@@ -32,6 +32,7 @@ import kotlinx.coroutines.launch
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.ai.AiIntegrationSettingsData
 import moe.rukamori.archivetune.ai.AiModelOption
+import moe.rukamori.archivetune.ai.AiProviderFailure
 import moe.rukamori.archivetune.ai.AiServiceConfig
 import moe.rukamori.archivetune.ai.FetchAiModelsUseCase
 import moe.rukamori.archivetune.ai.ObserveAiIntegrationSettingsUseCase
@@ -103,9 +104,12 @@ data class AiIntegrationSettingsUiModel(
     val configuredProviders: Set<AiProvider> = emptySet(),
     /**
      * Providers whose last AI request failed. The error icon is shown next to them in the provider
-     * list until a subsequent successful call clears the record.
+     * list, and the failure is listed on the screen, until a successful request or connection
+     * test, a change to the provider's setup, or the user clears the record.
      */
-    val failedProviders: Map<AiProvider, String> = emptyMap(),
+    val failedProviders: Map<AiProvider, AiProviderFailure> = emptyMap(),
+    /** Provider whose recorded failure is open in the details dialog, if any. */
+    val shownProviderError: AiProvider? = null,
 ) {
     /** Auto-switching has nothing to switch from while AI is turned off with "none (disabled)". */
     val canAutoSwitch: Boolean
@@ -146,6 +150,7 @@ private data class AiIntegrationTransientState(
     val editor: AiSettingsEditorUiModel = AiSettingsEditorUiModel(),
     val modelPickerVisible: Boolean = false,
     val modelSearchQuery: String = "",
+    val shownProviderError: AiProvider? = null,
 )
 
 private const val MaxInlineErrorLength = 140
@@ -362,6 +367,19 @@ class AiIntegrationSettingsViewModel
             transientState.update { it.copy(apiTestError = null) }
         }
 
+        fun showProviderError(provider: AiProvider) {
+            transientState.update { it.copy(shownProviderError = provider) }
+        }
+
+        fun dismissProviderError() {
+            transientState.update { it.copy(shownProviderError = null) }
+        }
+
+        fun clearProviderError(provider: AiProvider) {
+            dismissProviderError()
+            updateSetting { updateSettings.clearProviderError(provider) }
+        }
+
         fun setAutoSwitchOnError(enabled: Boolean) {
             // Disabled in the UI while the provider is "none (disabled)"; guard the call as well.
             if (enabled && currentModel()?.canAutoSwitch == false) return
@@ -484,6 +502,8 @@ private fun AiIntegrationSettingsData.toUiModel(
         apiTestError = transient.apiTestError,
         configuredProviders = configuredProviders,
         failedProviders = lastErrorPerProvider,
+        // A record cleared meanwhile (successful request, changed setup) closes its dialog.
+        shownProviderError = transient.shownProviderError?.takeIf { it in lastErrorPerProvider },
         editor = transient.editor,
         modelPicker =
             AiModelPickerUiModel(

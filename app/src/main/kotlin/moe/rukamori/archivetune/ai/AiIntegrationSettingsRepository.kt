@@ -34,6 +34,16 @@ import moe.rukamori.archivetune.utils.dataStore
 import javax.inject.Inject
 import javax.inject.Singleton
 
+/** The last failed AI request of one provider. */
+data class AiProviderFailure(
+    /** Error details: the exception chain, one "Name: message" block per cause. */
+    val message: String,
+    /** Wall-clock time of the failure, or `null` when it was not recorded. */
+    val timestampMillis: Long?,
+    /** Model the failed request was sent to; blank when unknown. */
+    val model: String = "",
+)
+
 data class AiIntegrationSettingsData(
     val provider: AiProvider,
     val apiKey: String,
@@ -47,10 +57,11 @@ data class AiIntegrationSettingsData(
     /** Providers whose stored setup is complete; see [AiIntegrationSettingsRepository]. */
     val configuredProviders: Set<AiProvider> = emptySet(),
     /**
-     * Providers whose last AI request failed. Maps provider → last error message.
-     * Cleared on a successful call; populated on any non-cancellation failure.
+     * Providers whose last AI request failed. Maps provider → what went wrong and when.
+     * Populated on any non-cancellation failure of a real request; cleared by a later successful
+     * request or connection test, and when the provider's API key, model or endpoint is changed.
      */
-    val lastErrorPerProvider: Map<AiProvider, String> = emptyMap(),
+    val lastErrorPerProvider: Map<AiProvider, AiProviderFailure> = emptyMap(),
 ) {
     fun toServiceConfig(): AiServiceConfig =
         AiServiceConfig(
@@ -132,6 +143,7 @@ class AiIntegrationSettingsRepository
             context.dataStore.edit { preferences ->
                 preferences[AiApiKeyKey] = apiKey.trim()
                 preferences[AiApiValidationStatusKey] = AiApiValidationStatus.UNKNOWN.name
+                forgetProviderError(preferences, preferences[AiProviderKey].toEnum(AiProvider.NONE))
             }
         }
 
@@ -139,6 +151,7 @@ class AiIntegrationSettingsRepository
             context.dataStore.edit { preferences ->
                 preferences[AiCustomEndpointKey] = endpoint.trim()
                 preferences[AiApiValidationStatusKey] = AiApiValidationStatus.UNKNOWN.name
+                forgetProviderError(preferences, AiProvider.CUSTOM)
             }
         }
 
@@ -156,6 +169,7 @@ class AiIntegrationSettingsRepository
                     preferences.remove(AiSelectedModelMaxTokensKey)
                 }
                 preferences[AiApiValidationStatusKey] = AiApiValidationStatus.UNKNOWN.name
+                forgetProviderError(preferences, preferences[AiProviderKey].toEnum(AiProvider.NONE))
             }
         }
 
@@ -163,6 +177,7 @@ class AiIntegrationSettingsRepository
             context.dataStore.edit { preferences ->
                 preferences[AiCustomModelKey] = model
                 preferences[AiApiValidationStatusKey] = AiApiValidationStatus.UNKNOWN.name
+                forgetProviderError(preferences, AiProvider.CUSTOM)
             }
         }
 
@@ -197,7 +212,7 @@ class AiIntegrationSettingsRepository
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
-                    recordProviderError(config.provider, e.message)
+                    recordProviderError(config.provider, e, config.model)
                     val next = nextConfiguredProvider(attempted) ?: throw e
                     setProvider(next)
                     val switched = currentSettings().toServiceConfig()
@@ -239,27 +254,55 @@ class AiIntegrationSettingsRepository
             }
         }
 
-        /** Records that the given provider's last AI request failed with [message]. */
+        /** Records that the given provider's last AI request, sent to [model], failed with [error]. */
         suspend fun recordProviderError(
             provider: AiProvider,
-            message: String?,
+            error: Throwable,
+            model: String = "",
         ) {
             if (provider == AiProvider.NONE) return
             context.dataStore.edit { preferences ->
-                preferences[providerLastErrorKey(provider)] =
-                    (message?.take(400)).orEmpty().ifBlank { "Unknown error" }
+                preferences[providerLastErrorKey(provider)] = error.providerErrorDetails()
                 preferences[providerLastErrorTimestampKey(provider)] = System.currentTimeMillis()
+                preferences[providerLastErrorModelKey(provider)] = model
             }
         }
 
-        /** Clears the last-error record for the given provider (called on success). */
+        /**
+         * Clears the last-error record for the given provider: after a successful request or
+         * connection test, or when the user dismisses it.
+         */
         suspend fun clearProviderError(provider: AiProvider) {
             if (provider == AiProvider.NONE) return
             context.dataStore.edit { preferences ->
-                preferences.remove(providerLastErrorKey(provider))
-                preferences.remove(providerLastErrorTimestampKey(provider))
+                forgetProviderError(preferences, provider)
             }
         }
+
+        /**
+         * Drops [provider]'s failure record. Also used when its API key, model or endpoint changes:
+         * the recorded error describes the previous setup and would otherwise stay forever on a
+         * provider that is not the active one.
+         */
+        private fun forgetProviderError(
+            preferences: androidx.datastore.preferences.core.MutablePreferences,
+            provider: AiProvider,
+        ) {
+            if (provider == AiProvider.NONE) return
+            preferences.remove(providerLastErrorKey(provider))
+            preferences.remove(providerLastErrorTimestampKey(provider))
+            preferences.remove(providerLastErrorModelKey(provider))
+        }
+
+        private fun Throwable.providerErrorDetails(): String =
+            generateSequence(this) { it.cause }
+                .take(MaxProviderErrorCauses)
+                .distinct()
+                .joinToString(separator = "\n\n") { throwable ->
+                    val name = throwable.javaClass.simpleName.ifBlank { throwable.javaClass.name }
+                    val message = throwable.message?.takeIf(String::isNotBlank)
+                    if (message == null) name else "$name: $message"
+                }.take(MaxProviderErrorLength)
 
         suspend fun fetchModels(config: AiServiceConfig): List<AiModelOption> =
             AiTextService.fetchModels(config)
@@ -285,6 +328,9 @@ class AiIntegrationSettingsRepository
         private fun providerLastErrorTimestampKey(provider: AiProvider) =
             longPreferencesKey("ai_last_error_ts_${provider.name}")
 
+        private fun providerLastErrorModelKey(provider: AiProvider) =
+            stringPreferencesKey("ai_last_error_model_${provider.name}")
+
         private fun settingsFromPreferences(preferences: Preferences): AiIntegrationSettingsData =
             AiIntegrationSettingsData(
                 provider = preferences[AiProviderKey].toEnum(AiProvider.NONE),
@@ -301,12 +347,17 @@ class AiIntegrationSettingsRepository
                 lastErrorPerProvider = preferences.lastErrorPerProvider(),
             )
 
-        private fun Preferences.lastErrorPerProvider(): Map<AiProvider, String> =
+        private fun Preferences.lastErrorPerProvider(): Map<AiProvider, AiProviderFailure> =
             AiProvider.entries.mapNotNull { provider ->
                 if (provider == AiProvider.NONE) return@mapNotNull null
                 val msg = this[providerLastErrorKey(provider)]?.takeIf(String::isNotBlank)
                     ?: return@mapNotNull null
-                provider to msg
+                provider to
+                    AiProviderFailure(
+                        message = msg,
+                        timestampMillis = this[providerLastErrorTimestampKey(provider)]?.takeIf { it > 0L },
+                        model = this[providerLastErrorModelKey(provider)].orEmpty(),
+                    )
             }.toMap(LinkedHashMap())
 
         /**
@@ -338,6 +389,9 @@ class AiIntegrationSettingsRepository
             }
         }
     }
+
+private const val MaxProviderErrorCauses = 5
+private const val MaxProviderErrorLength = 2_000
 
 /**
  * Stable rotation order used when auto-switching providers on error. [AiProvider.NONE] is absent

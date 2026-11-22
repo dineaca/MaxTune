@@ -56,6 +56,10 @@ class UpdateAiIntegrationSettingsUseCase
         suspend fun setAutoSwitchOnError(enabled: Boolean) {
             repository.setAutoSwitchOnError(enabled)
         }
+
+        suspend fun clearProviderError(provider: AiProvider) {
+            repository.clearProviderError(provider)
+        }
     }
 
 class FetchAiModelsUseCase
@@ -74,8 +78,11 @@ class TestAiIntegrationUseCase
     ) {
         suspend operator fun invoke() {
             try {
-                repository.test(repository.currentSettings().toServiceConfig())
+                val config = repository.currentSettings().toServiceConfig()
+                repository.test(config)
                 repository.setValidationStatus(AiApiValidationStatus.SUCCESS)
+                // The provider answered: a failure recorded by an earlier request is out of date.
+                repository.clearProviderError(config.provider)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {

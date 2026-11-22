@@ -121,7 +121,7 @@ AI is used for lyrics translation and Top mixes.
 
 - Custom endpoints let you browse and pick models, and models that only speak the Anthropic API format are detected automatically.
 - *Auto switch providers on error* retries a failed request with the next configured provider.
-- API keys and models are remembered per provider and saved in backups, and the provider list marks configured providers and those whose last request failed.
+- API keys and models are remembered per provider and saved in backups, and the provider list marks configured providers and those whose last request failed. Failed providers are listed with the reason and time of the error, and tapping one shows the full error.
 
 </details>
 
