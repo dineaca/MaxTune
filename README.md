@@ -418,13 +418,13 @@ There are three ways to support MaxTune, from a single click to funding a whole 
       <h3>💚 Supporter</h3>
       <p><sub>Say thanks for MaxTune as it is today</sub></p>
       <p>You enjoy MaxTune and want to say thank you. A donation of any size, even the price of a coffee, means a lot to me and helps pay for what comes next.</p>
-      <p><a href="https://github.com/sponsors/dineaca"><b>💖 Sponsor on GitHub</b></a><br><a href="https://ko-fi.com/dineaca"><b>☕ Support on Ko-fi</b></a></p>
+      <p><!-- GITHUB-SPONSORS-HIDDEN <a href="https://github.com/sponsors/dineaca"><b>💖 Sponsor on GitHub</b></a><br> --><a href="https://ko-fi.com/dineaca"><b>☕ Support on Ko-fi</b></a></p>
     </td>
     <td width="33%" valign="top">
       <h3>🚀 Small investor</h3>
       <p><sub>Help shape where MaxTune goes next</sub></p>
       <p>It's not a financial investment, but it pays off in a different way: an even better YouTube Music player, for you and for everyone who uses it. You can also sponsor a specific feature you'd like to see in the app.</p>
-      <p><a href="https://github.com/sponsors/dineaca"><b>💖 Sponsor on GitHub</b></a><br><a href="https://ko-fi.com/dineaca"><b>☕ Support on Ko-fi</b></a><br><a href="#sponsor-a-feature">Sponsor a feature ↓</a></p>
+      <p><!-- GITHUB-SPONSORS-HIDDEN <a href="https://github.com/sponsors/dineaca"><b>💖 Sponsor on GitHub</b></a><br> --><a href="https://ko-fi.com/dineaca"><b>☕ Support on Ko-fi</b></a><br><a href="#sponsor-a-feature">Sponsor a feature ↓</a></p>
     </td>
   </tr>
 </table>
@@ -437,7 +437,7 @@ Is there a feature you'd love to see in MaxTune? You can fund it. Your contribut
 1. **Tell me your idea.** Send me a private message on [Telegram](https://t.me/maxtune) describing the feature and how much you'd like to contribute.
 2. **I check that it fits.** I only take on features that are useful for other MaxTune users too, not just for one person.
 3. **You get a plan.** I send you a short description of how I'd build the feature and how it would look, and together we agree on a price and a release date.
-4. **You decide.** If you like the plan, you pay the agreed price as a one-time sponsorship with a custom amount on [GitHub Sponsors](https://github.com/sponsors/dineaca) or [Ko-fi](https://ko-fi.com/dineaca) and I build it, and the feature is released in MaxTune by the agreed date. If you don't, that's fine, and you owe nothing.
+4. **You decide.** If you like the plan, you pay the agreed price as a one-time sponsorship with a custom amount on <!-- GITHUB-SPONSORS-HIDDEN [GitHub Sponsors](https://github.com/sponsors/dineaca) or -->[Ko-fi](https://ko-fi.com/dineaca) and I build it, and the feature is released in MaxTune by the agreed date. If you don't, that's fine, and you owe nothing.
 
 > [!TIP]
 > You never pay before you've seen and agreed to the plan. Every sponsored feature ships in the public app under the GPLv3, so every MaxTune user benefits from your support.
@@ -465,10 +465,10 @@ So I started investing my own time and money in a fork of the best open-source Y
 
 There are two main reasons:
 
-- **AI policy.** ArchiveTune does not accept pull requests made with the help of AI, not even translations. I understand that policy up to a point, but I don't fully agree with it, and AI is an important tool in how I build MaxTune (see below).
-- **Freedom to decide.** I had a long list of features I wanted to add, built in a specific way, and I wanted to make those decisions myself instead of asking for approval for every change through pull requests.
+- **AI policy.** ArchiveTune does not accept pull requests made with the help of AI, translations included. That is the maintainers' decision to make, and I respect it: it is their project, and they have built something great with it. AI is an important tool in how I build MaxTune (see below), so my work simply would not fit their rules.
+- **Freedom to decide.** I had a long list of features I wanted to add, built in a specific way. I did not want to burden the maintainers with reviewing all of them, or to push their project in a direction they did not choose.
 
-A fork makes both possible, while ArchiveTune keeps its credit and MaxTune stays under the same GPLv3 licence.
+A fork lets both projects go their own way. I am grateful to the ArchiveTune developers for their work, without which MaxTune would not exist. ArchiveTune keeps its credit, and MaxTune stays under the same GPLv3 licence.
 
 </details>
 
