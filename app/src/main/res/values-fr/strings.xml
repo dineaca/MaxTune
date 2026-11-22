@@ -1217,4 +1217,35 @@
     </plurals>
     <string name="sort_by_average_played">Part moyenne écoutée</string>
     <string name="scheduled_backup_restore_location_reminder">Choisissez de nouveau l\'emplacement de sauvegarde dans « Sauvegarde &amp; Restauration » pour reprendre les sauvegardes planifiées.</string>
+    <string name="podcast">Podcast</string>
+    <string name="episodes">Épisodes</string>
+    <string name="podcast_has_no_episodes">Ce podcast n\'a aucun épisode disponible.</string>
+    <plurals name="n_episode">
+        <item quantity="one">%d épisode</item>
+        <item quantity="many">%d d\'épisodes</item>
+        <item quantity="other">%d épisodes</item>
+    </plurals>
+    <string name="wallpaper_permission">Autorisation de couleur du fond d\'écran</string>
+    <string name="wallpaper_permission_desc">Accordez l\'autorisation de stockage pour extraire les couleurs de votre fond d\'écran sur les anciens appareils</string>
+    <string name="preload_next_song_title">Mode de préchargement</string>
+    <string name="preload_next_song_warning">Utilise davantage de données, de batterie et de ressources de traitement en arrière-plan.</string>
+    <string name="sponsor_block_group">Sponsor Block</string>
+    <string name="sponsor_block_use">Utiliser SponsorBlock</string>
+    <string name="sponsor_block_categories">SponsorBlock</string>
+    <string name="sponsor_block_categories_desc">Sélectionner le filtrage SponsorBlock</string>
+    <string name="sponsor_block_api_url">URL de l\'API SponsorBlock</string>
+    <string name="sponsor_block_music_off_topic">Passages non musicaux et hors sujet</string>
+    <string name="sponsor_block_sponsors">Sponsors</string>
+    <string name="sponsor_block_intro">Intro</string>
+    <string name="sponsor_block_outro">Outro</string>
+    <string name="sponsor_block_self_promotions">Autopromotions</string>
+    <string name="sponsor_block_previews">Aperçus</string>
+    <string name="sponsor_block_fillers">Remplissage</string>
+    <string name="sponsor_block_subscription_reminders">Rappels d\'abonnement</string>
+    <string name="sponsor_block_hooks">Accroches/Salutations</string>
+    <string name="reset_listening_stats">Réinitialiser les statistiques d\'écoute</string>
+    <string name="reset_listening_stats_confirm">Réinitialiser toutes les statistiques d\'écoute sur cet appareil ? Cela supprime l\'historique d\'écoute, le nombre de lectures et le temps d\'écoute. Votre bibliothèque, vos playlists et vos téléchargements seront conservés. Cette action est irréversible.</string>
+    <string name="reset_listening_stats_progress">Réinitialisation des statistiques d\'écoute…</string>
+    <string name="reset_listening_stats_success">Statistiques d\'écoute réinitialisées</string>
+    <string name="reset_listening_stats_error">Impossible de réinitialiser les statistiques d\'écoute. Réessayez.</string>
 </resources>

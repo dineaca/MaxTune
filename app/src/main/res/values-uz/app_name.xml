@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Hozir ijro etilayotgan trekni ijro boshqaruvi bilan ko\'rsatadi</string>
+    <string name="widget_album_art_description">Suzuvchi ijro boshqaruvi bilan albom muqovasi vidjeti</string>
+    <string name="widget_now_playing_card_description">Muqova, jarayon va ijro boshqaruvi bilan hozir ijro etilayotgan kartochka</string>
+    <string name="widget_playback_deck_description">Muqova, jarayon va ijro boshqaruvi bilan katta hozir ijro etilayotgan panel</string>
+    <string name="widget_playback_capsule_description">Muqova, jarayon va ijro tugmalari bilan ifodali ijro kapsulasi</string>
+    <string name="widget_playback_spotlight_description">Ifodali ijro boshqaruvi bilan muqova diqqat markazidagi vidjet</string>
+    <string name="widget_playback_command_description">Muqova, jarayon va o\'tkazish tugmalari bilan boshqaruvga yo\'naltirilgan ijro vidjeti</string>
+    <string name="widget_listening_insights_description">So\'nggi qo\'shiqlar, janrlar va tavsiyalar bilan tinglash tahlili vidjeti</string>
+</resources>

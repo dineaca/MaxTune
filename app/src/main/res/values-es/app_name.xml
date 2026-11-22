@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Muestra la pista en reproducción con controles de reproducción</string>
+    <string name="widget_album_art_description">Widget de portada del álbum con controles de reproducción flotantes</string>
+    <string name="widget_now_playing_card_description">Tarjeta de reproducción actual con portada, progreso y controles de reproducción</string>
+    <string name="widget_playback_deck_description">Panel grande de reproducción actual con portada, progreso y controles de reproducción</string>
+    <string name="widget_playback_capsule_description">Cápsula de reproducción expresiva con portada, progreso y controles de reproducción</string>
+    <string name="widget_playback_spotlight_description">Widget destacado de portada con controles de reproducción expresivos</string>
+    <string name="widget_playback_command_description">Widget de reproducción centrado en los controles, con portada, progreso y botones de salto</string>
+    <string name="widget_listening_insights_description">Widget de estadísticas de escucha con canciones recientes, géneros y recomendaciones</string>
+</resources>

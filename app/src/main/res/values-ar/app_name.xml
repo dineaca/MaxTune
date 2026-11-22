@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">يعرض المقطع قيد التشغيل مع عناصر التحكم في التشغيل</string>
+    <string name="widget_album_art_description">أداة غلاف الألبوم مع عناصر تحكم عائمة في التشغيل</string>
+    <string name="widget_now_playing_card_description">بطاقة قيد التشغيل مع الغلاف والتقدم وعناصر التحكم في التشغيل</string>
+    <string name="widget_playback_deck_description">لوحة كبيرة لما يتم تشغيله مع الغلاف والتقدم وعناصر التحكم في التشغيل</string>
+    <string name="widget_playback_capsule_description">كبسولة تشغيل معبّرة مع الغلاف والتقدم وعناصر التحكم في التشغيل</string>
+    <string name="widget_playback_spotlight_description">أداة تسلّط الضوء على الغلاف مع عناصر تحكم معبّرة في التشغيل</string>
+    <string name="widget_playback_command_description">أداة تشغيل تركّز على التحكم مع الغلاف والتقدم وعناصر تخطي المقاطع</string>
+    <string name="widget_listening_insights_description">أداة رؤى الاستماع مع الأغاني الأخيرة والأنواع والتوصيات</string>
+</resources>

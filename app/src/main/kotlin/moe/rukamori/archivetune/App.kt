@@ -11,6 +11,7 @@ import android.app.ActivityManager
 import android.app.Application
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.os.Build
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -56,6 +57,7 @@ import moe.rukamori.archivetune.storage.StorageLocationRepository
 import moe.rukamori.archivetune.ui.screens.settings.ThemePalettes
 import moe.rukamori.archivetune.ui.theme.ThemeSeedPalette
 import moe.rukamori.archivetune.ui.theme.ThemeSeedPaletteCodec
+import moe.rukamori.archivetune.utils.AppLanguage
 import moe.rukamori.archivetune.utils.PlaylistCoverInterceptor
 import moe.rukamori.archivetune.utils.PreferenceStore
 import moe.rukamori.archivetune.utils.ProxyUtils
@@ -129,6 +131,8 @@ class App :
     override fun onCreate() {
         super.onCreate()
         instance = this
+        // Before anything asks for a string, so every process shows the chosen app language.
+        AppLanguage.initialize(this)
         if (currentProcessName()?.endsWith(":crash") == true) {
             Timber.plant(Timber.DebugTree())
             return
@@ -155,6 +159,33 @@ class App :
         initializeCriticalSync()
         initializeDeferredAsync()
         initializeLauncherEntry()
+        observeAppLanguage()
+    }
+
+    /**
+     * Keeps the app language in step with its two preferences. This is the only writer of
+     * [AppLanguage]: the settings screen just edits the preferences, and a restored backup is
+     * picked up the same way.
+     */
+    private fun observeAppLanguage() {
+        applicationScope.launch {
+            try {
+                dataStore.data
+                    .map { prefs -> AppLanguage.tagFor(prefs[UseSystemLanguageKey] ?: true, prefs[AppLanguageKey]) }
+                    .distinctUntilChanged()
+                    .collect { tag -> AppLanguage.update(this@App, tag) }
+            } catch (cancellation: CancellationException) {
+                throw cancellation
+            } catch (error: Exception) {
+                Timber.e(error, "Unable to observe the app language")
+                reportException(error)
+            }
+        }
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        AppLanguage.reapply(this)
     }
 
     private fun initializeLauncherEntry() {

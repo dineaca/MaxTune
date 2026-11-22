@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Ipinapakita ang kasalukuyang pinapatugtog na kanta kasama ang mga kontrol sa pagpapatugtog</string>
+    <string name="widget_album_art_description">Widget ng album art na may lumulutang na mga kontrol sa pagpapatugtog</string>
+    <string name="widget_now_playing_card_description">Card ng kasalukuyang pinapatugtog na may artwork, pag-usad, at mga kontrol sa pagpapatugtog</string>
+    <string name="widget_playback_deck_description">Malaking deck ng kasalukuyang pinapatugtog na may artwork, pag-usad, at mga kontrol sa pagpapatugtog</string>
+    <string name="widget_playback_capsule_description">Ekspresibong capsule ng pagpapatugtog na may artwork, pag-usad, at mga kontrol sa play</string>
+    <string name="widget_playback_spotlight_description">Widget na spotlight ng artwork na may ekspresibong mga kontrol sa pagpapatugtog</string>
+    <string name="widget_playback_command_description">Widget ng pagpapatugtog na nakatuon sa kontrol na may artwork, pag-usad, at mga kontrol sa paglaktaw</string>
+    <string name="widget_listening_insights_description">Widget ng insight sa pakikinig na may mga kamakailang kanta, genre, at rekomendasyon</string>
+</resources>

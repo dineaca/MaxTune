@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Mostra il brano in riproduzione con i controlli di riproduzione</string>
+    <string name="widget_album_art_description">Widget con copertina dell\'album e controlli di riproduzione flottanti</string>
+    <string name="widget_now_playing_card_description">Scheda In riproduzione con copertina, avanzamento e controlli di riproduzione</string>
+    <string name="widget_playback_deck_description">Ampio pannello In riproduzione con copertina, avanzamento e controlli di riproduzione</string>
+    <string name="widget_playback_capsule_description">Capsula di riproduzione espressiva con copertina, avanzamento e controlli di riproduzione</string>
+    <string name="widget_playback_spotlight_description">Widget con copertina in evidenza e controlli di riproduzione espressivi</string>
+    <string name="widget_playback_command_description">Widget di riproduzione incentrato sui controlli, con copertina, avanzamento e controlli per saltare</string>
+    <string name="widget_listening_insights_description">Widget con approfondimenti di ascolto, canzoni recenti, generi e consigli</string>
+</resources>

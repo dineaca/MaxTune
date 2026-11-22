@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">پلے بیک کنٹرولز کے ساتھ فی الحال چلتا ہوا گانا دکھاتا ہے</string>
+    <string name="widget_album_art_description">تیرتے پلے بیک کنٹرولز کے ساتھ البم آرٹ ویجیٹ</string>
+    <string name="widget_now_playing_card_description">آرٹ ورک، پیش رفت اور پلے بیک کنٹرولز کے ساتھ اب چلنے والے کا کارڈ</string>
+    <string name="widget_playback_deck_description">آرٹ ورک، پیش رفت اور پلے بیک کنٹرولز کے ساتھ بڑا اب چلنے والا ڈیک</string>
+    <string name="widget_playback_capsule_description">آرٹ ورک، پیش رفت اور پلے کنٹرولز کے ساتھ اظہاری پلے بیک کیپسول</string>
+    <string name="widget_playback_spotlight_description">اظہاری پلے بیک کنٹرولز کے ساتھ آرٹ ورک اسپاٹ لائٹ ویجیٹ</string>
+    <string name="widget_playback_command_description">آرٹ ورک، پیش رفت اور اسکپ کنٹرولز کے ساتھ کنٹرول پر مرکوز پلے بیک ویجیٹ</string>
+    <string name="widget_listening_insights_description">حالیہ گیت، انداز اور شفاعات کے ساتھ سننے کی بصیرت کا ویجیٹ</string>
+</resources>

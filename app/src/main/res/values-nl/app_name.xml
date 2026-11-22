@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Toont het huidige nummer met afspeelknoppen</string>
+    <string name="widget_album_art_description">Albumhoes-widget met zwevende afspeelknoppen</string>
+    <string name="widget_now_playing_card_description">Nu-aan-het-afspelen-kaart met albumhoes, voortgang en afspeelknoppen</string>
+    <string name="widget_playback_deck_description">Grote nu-aan-het-afspelen-widget met albumhoes, voortgang en afspeelknoppen</string>
+    <string name="widget_playback_capsule_description">Expressieve afspeelcapsule met albumhoes, voortgang en afspeelknoppen</string>
+    <string name="widget_playback_spotlight_description">Widget met albumhoes in de schijnwerpers en expressieve afspeelknoppen</string>
+    <string name="widget_playback_command_description">Widget met bediening voorop, met albumhoes, voortgang en knoppen om te springen</string>
+    <string name="widget_listening_insights_description">Widget met luisterinzichten, met recente liedjes, genres en aanbevelingen</string>
+</resources>

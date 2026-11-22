@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">දැන් වදින ට්‍රැක් එක ප්ලේබැක් පාලන සමඟ පෙන්වයි</string>
+    <string name="widget_album_art_description">පාවෙන ප්ලේබැක් පාලන සහිත ඇල්බම් කලා රූප විජට් එක</string>
+    <string name="widget_now_playing_card_description">කලා රූපය, ප්‍රගතිය සහ ප්ලේබැක් පාලන සහිත දැන් වදින කාඩ්පත</string>
+    <string name="widget_playback_deck_description">කලා රූපය, ප්‍රගතිය සහ ප්ලේබැක් පාලන සහිත විශාල දැන් වදින ඩෙක් එක</string>
+    <string name="widget_playback_capsule_description">කලා රූපය, ප්‍රගතිය සහ ප්ලේ පාලන සහිත ප්‍රකාශනශීලී ප්ලේබැක් කැප්සියුලය</string>
+    <string name="widget_playback_spotlight_description">ප්‍රකාශනශීලී ප්ලේබැක් පාලන සහිත කලා රූප ස්පොට්ලයිට් විජට් එක</string>
+    <string name="widget_playback_command_description">කලා රූපය, ප්‍රගතිය සහ මඟ හැරීමේ පාලන සහිත පාලනය-මුල් ප්ලේබැක් විජට් එක</string>
+    <string name="widget_listening_insights_description">මෑත සින්දු, ප්‍රභේද සහ නිර්දේශ සහිත සවන් දීමේ අවබෝධ විජට් එක</string>
+</resources>

@@ -1207,4 +1207,46 @@
     </plurals>
     <string name="sort_by_average_played">Média reproduzida</string>
     <string name="scheduled_backup_restore_location_reminder">Escolha novamente o local do backup em Backup e restauração para retomar os backups agendados.</string>
+    <string name="podcast">Podcast</string>
+    <string name="episodes">Episódios</string>
+    <string name="podcast_has_no_episodes">Este podcast não tem episódios disponíveis.</string>
+    <plurals name="n_episode">
+        <item quantity="one">%d episódio</item>
+        <item quantity="many">%d de episódios</item>
+        <item quantity="other">%d episódios</item>
+    </plurals>
+    <string name="remove_download_confirm">Tem certeza de que deseja remover este item baixado? Esta ação não pode ser desfeita.</string>
+    <string name="remove_download_section_confirm">Tem certeza de que deseja remover todos os downloads desta seção? Esta ação não pode ser desfeita.</string>
+    <string name="wallpaper_permission">Permissão de cor do papel de parede</string>
+    <string name="wallpaper_permission_desc">Conceda a permissão de armazenamento para extrair cores do seu papel de parede em dispositivos mais antigos</string>
+    <string name="preload_next_song_title">Modo de pré-carregamento</string>
+    <string name="preload_next_song_warning">Usa dados, bateria e processamento adicionais em segundo plano.</string>
+    <string name="sponsor_block_group">Sponsor Block</string>
+    <string name="sponsor_block_use">Usar o SponsorBlock</string>
+    <string name="sponsor_block_categories">SponsorBlock</string>
+    <string name="sponsor_block_categories_desc">Selecione a filtragem do SponsorBlock</string>
+    <string name="sponsor_block_api_url">URL da API do SponsorBlock</string>
+    <string name="sponsor_block_music_off_topic">Trechos sem música e fora do assunto</string>
+    <string name="sponsor_block_sponsors">Patrocinadores</string>
+    <string name="sponsor_block_intro">Introdução</string>
+    <string name="sponsor_block_outro">Encerramento</string>
+    <string name="sponsor_block_self_promotions">Autopromoção</string>
+    <string name="sponsor_block_previews">Prévias</string>
+    <string name="sponsor_block_fillers">Enrolação</string>
+    <string name="sponsor_block_subscription_reminders">Lembretes de inscrição</string>
+    <string name="sponsor_block_hooks">Gancho/Saudações</string>
+    <string name="reset_listening_stats">Redefinir estatísticas de escuta</string>
+    <string name="reset_listening_stats_confirm">Redefinir todas as estatísticas de escuta neste dispositivo? Isso exclui o histórico de escuta, o número de reproduções e o tempo de escuta. Sua biblioteca, suas playlists e seus downloads serão mantidos. Esta ação não pode ser desfeita.</string>
+    <string name="reset_listening_stats_progress">Redefinindo estatísticas de escuta…</string>
+    <string name="reset_listening_stats_success">Estatísticas de escuta redefinidas</string>
+    <string name="reset_listening_stats_error">Não foi possível redefinir as estatísticas de escuta. Tente novamente.</string>
+    <string name="onboarding_login_optional">Opcional. Você pode fazer login depois nas Configurações.</string>
+    <string name="onboarding_login_benefits_title">Sua conta ajuda o MaxTune</string>
+    <string name="onboarding_login_library_title">Sincronize sua biblioteca</string>
+    <string name="onboarding_login_library_desc">Mantenha suas músicas e playlists salvas disponíveis onde quer que você ouça.</string>
+    <string name="onboarding_login_history_title">Mantenha seu histórico</string>
+    <string name="onboarding_login_history_desc">Continue sua jornada musical em todos os dispositivos com o histórico sincronizado.</string>
+    <string name="onboarding_login_playback_title">Reprodução melhor</string>
+    <string name="onboarding_login_playback_desc">Use o contexto da sua conta para uma reprodução mais confiável.</string>
+    <string name="onboarding_login_skip">Pular por enquanto</string>
 </resources>

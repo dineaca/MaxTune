@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">প্লেবেক নিয়ন্ত্ৰণৰ সৈতে বৰ্তমান বজোৱা ট্ৰেক দেখুৱায়</string>
+    <string name="widget_album_art_description">ভাঁহি থকা প্লেবেক নিয়ন্ত্ৰণৰ সৈতে এলবাম আৰ্ট ৱিজেট</string>
+    <string name="widget_now_playing_card_description">আৰ্টৱৰ্ক, অগ্ৰগতি আৰু প্লেবেক নিয়ন্ত্ৰণৰ সৈতে এতিয়া বাজি থকা কাৰ্ড</string>
+    <string name="widget_playback_deck_description">আৰ্টৱৰ্ক, অগ্ৰগতি আৰু প্লেবেক নিয়ন্ত্ৰণৰ সৈতে ডাঙৰ এতিয়া বাজি থকা ডেক</string>
+    <string name="widget_playback_capsule_description">আৰ্টৱৰ্ক, অগ্ৰগতি আৰু বজোৱাৰ নিয়ন্ত্ৰণৰ সৈতে অভিব্যক্তিপূৰ্ণ প্লেবেক কেপচুল</string>
+    <string name="widget_playback_spotlight_description">অভিব্যক্তিপূৰ্ণ প্লেবেক নিয়ন্ত্ৰণৰ সৈতে আৰ্টৱৰ্ক স্পটলাইট ৱিজেট</string>
+    <string name="widget_playback_command_description">আৰ্টৱৰ্ক, অগ্ৰগতি আৰু এৰি যোৱাৰ নিয়ন্ত্ৰণৰ সৈতে নিয়ন্ত্ৰণ-কেন্দ্ৰিক প্লেবেক ৱিজেট</string>
+    <string name="widget_listening_insights_description">শেহতীয়া গীত, ধৰণ আৰু পৰামৰ্শৰ সৈতে শুনাৰ অন্তৰ্দৃষ্টি ৱিজেট</string>
+</resources>

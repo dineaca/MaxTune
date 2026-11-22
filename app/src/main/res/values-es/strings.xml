@@ -85,7 +85,7 @@
     <string name="together_ban">Bloquear</string>
     <string name="together_kick_confirm">¿Expulsar a %1$s?</string>
     <string name="together_ban_confirm">¿Bloquear a %1$s?</string>
-    <string name="together_requesting_song_change">Solicitando al anfitrión que cambie la canción 1�7</string>
+    <string name="together_requesting_song_change">Solicitando al anfitrión que cambie la canción…</string>
     <string name="together_song_change_failed">El cambio de canción no se ha aplicado. Inténtalo de nuevo.</string>
     <string name="remove_from_history">Quitar del historial</string>
     <string name="remove_from_playlist">Quitar de la lista de reproducción</string>
@@ -603,7 +603,7 @@
     <string name="external_downloader_package_desc">Nombre del paquete de la aplicación de descarga externa (por ejemplo, com.deniscerri.ytdl)</string>
     <string name="open_with_downloader">Abrir con Downloader</string>
     <string name="external_downloader_not_installed">No hay ninguna aplicación de descarga externa instalada</string>
-    <string name="external_downloader_not_configured">No hay ningún programa de descarga externo configurado. Configura uno en Ajustes ↄ1�7 Reproductor.</string>
+    <string name="external_downloader_not_configured">No hay ningún programa de descarga externo configurado. Configura uno en Ajustes → Reproductor.</string>
     <string name="sort_order_ascending">Ascendente</string>
     <string name="sort_order_descending">Descendente</string>
     <string name="sort_by_play_count">Reproducciones</string>
@@ -703,8 +703,8 @@
     <string name="all_songs">Todas las canciones</string>
     <string name="newest_first">Más recientes primero</string>
     <string name="oldest_first">Por orden de antigüedad</string>
-    <string name="sort_a_to_z">A ↄ1�7 Z</string>
-    <string name="sort_z_to_a">Z ↄ1�7 A</string>
+    <string name="sort_a_to_z">A → Z</string>
+    <string name="sort_z_to_a">Z → A</string>
     <string name="sort_artist">Artista</string>
     <string name="most_played_sort">Los más escuchados</string>
     <string name="most_played_album">Los más escuchados</string>
@@ -821,7 +821,7 @@
     <string name="widget_no_recent_songs">Aún no hay canciones recientes</string>
     <string name="widget_no_genres">Aún no hay géneros</string>
     <string name="widget_no_recommendations">Sin recomendaciones</string>
-    <string name="library_top_mixes_loading">Preparando tus mezclas de IA 1�7</string>
+    <string name="library_top_mixes_loading">Preparando tus mezclas de IA…</string>
     <string name="library_top_mixes_refresh">Actualizar las mezclas</string>
     <string name="library_top_mixes_step_reading">Leyendo tu historial de reproducciones…</string>
     <string name="library_top_mixes_step_verifying">Comprobando canciones en YouTube Music (%1$d/%2$d)</string>
@@ -1206,4 +1206,46 @@
     </plurals>
     <string name="sort_by_average_played">Media reproducida</string>
     <string name="scheduled_backup_restore_location_reminder">Elige de nuevo la ubicación de la copia de seguridad en Copia de seguridad y restauración para reanudar las copias programadas.</string>
+    <string name="podcast">Pódcast</string>
+    <string name="episodes">Episodios</string>
+    <string name="podcast_has_no_episodes">Este pódcast no tiene episodios disponibles.</string>
+    <plurals name="n_episode">
+        <item quantity="one">%d episodio</item>
+        <item quantity="many">%d episodios</item>
+        <item quantity="other">%d episodios</item>
+    </plurals>
+    <string name="remove_download_confirm">¿Seguro que quieres quitar este elemento descargado? Esta acción no se puede deshacer.</string>
+    <string name="remove_download_section_confirm">¿Seguro que quieres quitar todas las descargas de esta sección? Esta acción no se puede deshacer.</string>
+    <string name="wallpaper_permission">Permiso de color del fondo de pantalla</string>
+    <string name="wallpaper_permission_desc">Concede el permiso de almacenamiento para extraer los colores de tu fondo de pantalla en dispositivos antiguos</string>
+    <string name="preload_next_song_title">Modo de precarga</string>
+    <string name="preload_next_song_warning">Usa más datos, batería y procesamiento en segundo plano.</string>
+    <string name="sponsor_block_group">Sponsor Block</string>
+    <string name="sponsor_block_use">Usar SponsorBlock</string>
+    <string name="sponsor_block_categories">SponsorBlock</string>
+    <string name="sponsor_block_categories_desc">Selecciona el filtrado de SponsorBlock</string>
+    <string name="sponsor_block_api_url">URL de la API de SponsorBlock</string>
+    <string name="sponsor_block_music_off_topic">Partes sin música o ajenas al tema</string>
+    <string name="sponsor_block_sponsors">Patrocinadores</string>
+    <string name="sponsor_block_intro">Introducción</string>
+    <string name="sponsor_block_outro">Cierre</string>
+    <string name="sponsor_block_self_promotions">Autopromoción</string>
+    <string name="sponsor_block_previews">Avances</string>
+    <string name="sponsor_block_fillers">Relleno</string>
+    <string name="sponsor_block_subscription_reminders">Recordatorios de suscripción</string>
+    <string name="sponsor_block_hooks">Gancho/Saludos</string>
+    <string name="reset_listening_stats">Reiniciar estadísticas de escucha</string>
+    <string name="reset_listening_stats_confirm">¿Reiniciar todas las estadísticas de escucha de este dispositivo? Se eliminarán el historial de escucha, el recuento de reproducciones y el tiempo de escucha. Tu biblioteca, tus listas de reproducción y tus descargas se conservarán. Esta acción no se puede deshacer.</string>
+    <string name="reset_listening_stats_progress">Reiniciando estadísticas de escucha…</string>
+    <string name="reset_listening_stats_success">Estadísticas de escucha reiniciadas</string>
+    <string name="reset_listening_stats_error">No se pudieron reiniciar las estadísticas de escucha. Inténtalo de nuevo.</string>
+    <string name="onboarding_login_optional">Opcional. Puedes iniciar sesión más tarde desde Ajustes.</string>
+    <string name="onboarding_login_benefits_title">Tu cuenta ayuda a MaxTune</string>
+    <string name="onboarding_login_library_title">Sincroniza tu biblioteca</string>
+    <string name="onboarding_login_library_desc">Mantén tu música guardada y tus listas de reproducción disponibles dondequiera que escuches.</string>
+    <string name="onboarding_login_history_title">Conserva tu historial</string>
+    <string name="onboarding_login_history_desc">Continúa tu recorrido musical en todos tus dispositivos con el historial sincronizado.</string>
+    <string name="onboarding_login_playback_title">Mejor reproducción</string>
+    <string name="onboarding_login_playback_desc">Usa el contexto de tu cuenta para una reproducción más fiable.</string>
+    <string name="onboarding_login_skip">Omitir por ahora</string>
 </resources>

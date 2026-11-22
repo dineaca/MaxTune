@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">显示当前播放的曲目及播放控制</string>
+    <string name="widget_album_art_description">带悬浮播放控制的专辑封面小组件</string>
+    <string name="widget_now_playing_card_description">带封面、进度和播放控制的正在播放卡片</string>
+    <string name="widget_playback_deck_description">带封面、进度和播放控制的大型正在播放面板</string>
+    <string name="widget_playback_capsule_description">带封面、进度和播放控制的富有表现力的播放胶囊</string>
+    <string name="widget_playback_spotlight_description">带富有表现力播放控制的封面聚焦小组件</string>
+    <string name="widget_playback_command_description">以控制为先、带封面、进度和切歌控制的播放小组件</string>
+    <string name="widget_listening_insights_description">包含最近歌曲、曲风和推荐的听歌偏好小组件</string>
+</resources>

@@ -158,6 +158,8 @@ AI is used for lyrics translation and Top mixes.
 - A notification shows when a batch of downloads finishes, and long songs and mixes download much faster.
 - Scheduled backups run as a foreground service with catch-up runs, show when the last backup succeeded or why it failed, and restores re-queue your downloaded songs with their download date, listening time and play counts. Backups also include your Home layout and playlists. You can also restore during onboarding.
 - Settings are reorganised into Look &amp; feel, Listening, Content &amp; services, Data &amp; privacy and System. Settings search jumps to the setting and highlights it.
+- The app is fully translated into 47 languages, including the new Assamese, Romanian and Sardinian.
+- Choose the app language yourself from a searchable list, independent of the device language; notifications, widgets and Android Auto follow it.
 
 </details>
 
@@ -293,6 +295,8 @@ AI is used for lyrics translation and Top mixes.
         <li>Looping Canvas artwork from several sources</li>
         <li>Always-on-display player and screen saver</li>
         <li>Settings search that highlights the result <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Fully translated into 47 languages <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>App language picker with search <img src="assets/new-badge.svg" height="18" alt="New"></li>
       </ul>
     </td>
     <td width="50%" valign="top">

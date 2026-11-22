@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Hazırda səslənən mahnını səsləndirmə idarəetmələri ilə göstərir</string>
+    <string name="widget_album_art_description">Üzən səsləndirmə idarəetmələri olan albom örtüyü vidceti</string>
+    <string name="widget_now_playing_card_description">Örtük şəkli, irəliləyiş və səsləndirmə idarəetmələri olan indi səslənən kartı</string>
+    <string name="widget_playback_deck_description">Örtük şəkli, irəliləyiş və səsləndirmə idarəetmələri olan böyük indi səslənən paneli</string>
+    <string name="widget_playback_capsule_description">Örtük şəkli, irəliləyiş və səsləndirmə düymələri olan ekspressiv səsləndirmə kapsulu</string>
+    <string name="widget_playback_spotlight_description">Ekspressiv səsləndirmə idarəetmələri olan örtük şəkli diqqət mərkəzi vidceti</string>
+    <string name="widget_playback_command_description">Örtük şəkli, irəliləyiş və keçid düymələri olan idarəetmə prioritetli səsləndirmə vidceti</string>
+    <string name="widget_listening_insights_description">Son mahnılar, janrlar və tövsiyələr olan dinləmə təhlili vidceti</string>
+</resources>

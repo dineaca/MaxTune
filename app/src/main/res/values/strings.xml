@@ -646,7 +646,7 @@
     <string name="external_downloader_package_desc">Package name or app name of the external downloader (e.g. com.deniscerri.ytdl or YTDLnis)</string>
     <string name="open_with_downloader">Open with Downloader</string>
     <string name="external_downloader_not_installed">External downloader app is not installed</string>
-    <string name="external_downloader_not_configured">No external downloader configured. Set one in Settings â†’ Player.</string>
+    <string name="external_downloader_not_configured">No external downloader configured. Set one in Settings \u2192 Player.</string>
     <string name="add_symbol">Add symbol</string>
     <string name="enter_symbol">Enter symbol</string>
     <string name="equalizer">Equalizer</string>

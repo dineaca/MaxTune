@@ -1174,4 +1174,45 @@
     </plurals>
     <string name="sort_by_average_played">平均播放比例</string>
     <string name="scheduled_backup_restore_location_reminder">请在“备份与恢复”中重新选择备份位置，以恢复定时备份。</string>
+    <string name="podcast">播客</string>
+    <string name="episodes">单集</string>
+    <string name="podcast_has_no_episodes">此播客暂无可用单集。</string>
+    <plurals name="n_episode">
+        <item quantity="other">%d 集</item>
+    </plurals>
+    <string name="remove_download_confirm">确定要移除此已下载项目吗？此操作无法撤销。</string>
+    <string name="remove_download_section_confirm">确定要移除此部分中的所有下载吗？此操作无法撤销。</string>
+    <string name="wallpaper_permission">壁纸取色权限</string>
+    <string name="wallpaper_permission_desc">授予存储权限，以便在旧版设备上从壁纸中提取颜色</string>
+    <string name="enable_betterlyrics_portato">启用 BetterLyrics Portato</string>
+    <string name="preload_next_song_title">预加载模式</string>
+    <string name="preload_next_song_warning">会在后台额外消耗流量、电量和处理资源。</string>
+    <string name="sponsor_block_group">Sponsor Block</string>
+    <string name="sponsor_block_use">使用 SponsorBlock</string>
+    <string name="sponsor_block_categories">SponsorBlock</string>
+    <string name="sponsor_block_categories_desc">选择 SponsorBlock 过滤类别</string>
+    <string name="sponsor_block_api_url">SponsorBlock API 地址</string>
+    <string name="sponsor_block_music_off_topic">非音乐及离题部分</string>
+    <string name="sponsor_block_sponsors">赞助商</string>
+    <string name="sponsor_block_intro">片头</string>
+    <string name="sponsor_block_outro">片尾</string>
+    <string name="sponsor_block_self_promotions">自我宣传</string>
+    <string name="sponsor_block_previews">预览</string>
+    <string name="sponsor_block_fillers">填充内容</string>
+    <string name="sponsor_block_subscription_reminders">订阅提醒</string>
+    <string name="sponsor_block_hooks">开场白/问候语</string>
+    <string name="reset_listening_stats">重置收听统计</string>
+    <string name="reset_listening_stats_confirm">要重置此设备上的所有收听统计吗？这将删除收听历史、播放次数和收听时长。你的媒体库、播放列表和下载内容将被保留。此操作无法撤销。</string>
+    <string name="reset_listening_stats_progress">正在重置收听统计…</string>
+    <string name="reset_listening_stats_success">收听统计已重置</string>
+    <string name="reset_listening_stats_error">无法重置收听统计，请重试。</string>
+    <string name="onboarding_login_optional">可选。你可以稍后在设置中登录。</string>
+    <string name="onboarding_login_benefits_title">你的账号可帮助 MaxTune</string>
+    <string name="onboarding_login_library_title">同步你的媒体库</string>
+    <string name="onboarding_login_library_desc">无论在哪里收听，都能使用你收藏的音乐和播放列表。</string>
+    <string name="onboarding_login_history_title">保留你的历史</string>
+    <string name="onboarding_login_history_desc">通过同步历史，在不同设备上延续你的收听之旅。</string>
+    <string name="onboarding_login_playback_title">更好的播放体验</string>
+    <string name="onboarding_login_playback_desc">利用你的账号信息，获得更稳定可靠的播放体验。</string>
+    <string name="onboarding_login_skip">暂时跳过</string>
 </resources>

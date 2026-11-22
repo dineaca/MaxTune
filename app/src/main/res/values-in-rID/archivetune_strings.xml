@@ -1002,4 +1002,10 @@
     <string name="auto_download_on_like_mode_liked_description">Setiap lagu yang Anda sukai langsung diunduh.</string>
     <string name="auto_download_on_like_mode_liked_more_description">Hanya lagu di \"Lagu lebih disukai\" yang diunduh, sehingga menghemat penyimpanan. Memerlukan \"Lagu lebih disukai\" aktif.</string>
     <string name="auto_loading_folder_songs">Memuat semua lagu di folder ini…</string>
+    <string name="about_translation_contributors_error">Tidak dapat memuat kredit terjemahan.</string>
+    <string name="about_legal_notice_copyright">MaxTune\nHak Cipta © 2026 dineaca\n\nBerdasarkan ArchiveTune, Hak Cipta © Rukamori dan kontributor ArchiveTune.</string>
+    <string name="about_legal_notice_license">Program ini adalah perangkat lunak bebas: Anda dapat mendistribusikan ulang dan/atau memodifikasinya di bawah ketentuan GNU General Public License, versi 3, sebagaimana diterbitkan oleh Free Software Foundation.</string>
+    <string name="about_legal_notice_warranty">Program ini didistribusikan dengan harapan dapat bermanfaat, tetapi TANPA JAMINAN APA PUN; bahkan tanpa jaminan tersirat tentang KELAYAKAN UNTUK DIPERDAGANGKAN atau KESESUAIAN UNTUK TUJUAN TERTENTU. Lihat GNU General Public License untuk detail selengkapnya.</string>
+    <string name="about_legal_notice_source">Kode sumber lengkap aplikasi ini tersedia di repositori MaxTune di GitHub.</string>
+    <string name="about_legal_notice_trademark">MaxTune adalah versi modifikasi ArchiveTune yang tidak resmi dan dikelola secara independen. Aplikasi ini tidak berafiliasi dengan atau didukung oleh pengelola ArchiveTune. Nama dan merek ArchiveTune adalah milik pemiliknya dan tidak tercakup dalam GPL.</string>
 </resources>

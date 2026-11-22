@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Показує поточний трек з елементами керування відтворенням</string>
+    <string name="widget_album_art_description">Віджет обкладинки альбому з плаваючими елементами керування відтворенням</string>
+    <string name="widget_now_playing_card_description">Картка «Зараз грає» з обкладинкою, прогресом та елементами керування відтворенням</string>
+    <string name="widget_playback_deck_description">Великий віджет «Зараз грає» з обкладинкою, прогресом та елементами керування відтворенням</string>
+    <string name="widget_playback_capsule_description">Виразна капсула відтворення з обкладинкою, прогресом та кнопками керування</string>
+    <string name="widget_playback_spotlight_description">Віджет із виділеною обкладинкою та виразними елементами керування відтворенням</string>
+    <string name="widget_playback_command_description">Віджет відтворення з акцентом на керування, з обкладинкою, прогресом і кнопками перемикання</string>
+    <string name="widget_listening_insights_description">Віджет аналітики прослуховування з нещодавніми піснями, жанрами та рекомендаціями</string>
+</resources>

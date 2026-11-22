@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Prikazuje trenutno predvajano skladbo s kontrolniki predvajanja</string>
+    <string name="widget_album_art_description">Pripomoček z naslovnico albuma in lebdečimi kontrolniki predvajanja</string>
+    <string name="widget_now_playing_card_description">Kartica trenutnega predvajanja z naslovnico, napredkom in kontrolniki predvajanja</string>
+    <string name="widget_playback_deck_description">Velik pult trenutnega predvajanja z naslovnico, napredkom in kontrolniki predvajanja</string>
+    <string name="widget_playback_capsule_description">Izrazna kapsula predvajanja z naslovnico, napredkom in kontrolniki predvajanja</string>
+    <string name="widget_playback_spotlight_description">Pripomoček z žarometom na naslovnici in izraznimi kontrolniki predvajanja</string>
+    <string name="widget_playback_command_description">Pripomoček predvajanja s poudarkom na upravljanju z naslovnico, napredkom in kontrolniki preskoka</string>
+    <string name="widget_listening_insights_description">Pripomoček s vpogledom v poslušanje z nedavnimi skladbami, zvrstmi in priporočili</string>
+</resources>

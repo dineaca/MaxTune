@@ -236,6 +236,12 @@ val DnsOverHttpsProviderKey = stringPreferencesKey("dnsOverHttpsProvider")
 val StreamBypassProxyKey = booleanPreferencesKey("streamBypassProxy")
 val YtmSyncKey = booleanPreferencesKey("ytmSync")
 val ForceSyncOnAccountSwitchKey = booleanPreferencesKey("forceSyncOnAccountSwitch")
+
+/** Wall-clock time of the last completed full library sync with the YouTube account; absent if none. */
+val LastLibrarySyncTimeKey = longPreferencesKey("lastLibrarySyncTime")
+
+/** [DataSyncIdKey] value of the account [LastLibrarySyncTimeKey] belongs to. */
+val LastLibrarySyncAccountKey = stringPreferencesKey("lastLibrarySyncAccount")
 val SelectedYtmPlaylistsKey = stringPreferencesKey("ytm_selected_playlists")
 val ImportSourcePriorityKey = booleanPreferencesKey("import_local_first")
 val LocalSongsMinDurationSecondsKey = intPreferencesKey("local_songs_min_duration_seconds")

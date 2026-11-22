@@ -32,7 +32,10 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import moe.rukamori.archivetune.R
+import moe.rukamori.archivetune.constants.DataSyncIdKey
 import moe.rukamori.archivetune.constants.InnerTubeCookieKey
+import moe.rukamori.archivetune.constants.LastLibrarySyncAccountKey
+import moe.rukamori.archivetune.constants.LastLibrarySyncTimeKey
 import moe.rukamori.archivetune.constants.LikedMorePlaylistBrowseIdKey
 import moe.rukamori.archivetune.constants.LikedMoreSongsKey
 import moe.rukamori.archivetune.constants.LikedMoreSyncedPlaylistIdKey
@@ -148,9 +151,12 @@ class SyncUtils
                         return@withContext
                     }
 
+                    val generation = syncGeneration.get()
+                    val online = context.isNetworkConnected()
+
                     // Likes made while offline go out first, so the liked-songs sync below already sees
                     // them on YouTube instead of only being held back by the pending protection.
-                    if (context.isNetworkConnected()) {
+                    if (online) {
                         flushQueuedSongLikes()
                     }
 
@@ -171,12 +177,61 @@ class SyncUtils
                         // on every full sync, picking up changes made on YouTube or other devices.
                         syncLikedMoreSongs()
                     }
+
+                    // Remembered so the first sync of an account is repeated until one ran to the
+                    // end, and so [isFullSyncDue] can tell how old the local copy is. A run that was
+                    // offline, cancelled, or overtaken by a sign-out or account switch does not count.
+                    if (online && isSyncStillEnabled(generation)) {
+                        context.dataStore.edit { preferences ->
+                            preferences[LastLibrarySyncTimeKey] = System.currentTimeMillis()
+                            preferences[LastLibrarySyncAccountKey] = preferences[DataSyncIdKey].orEmpty()
+                        }
+                    }
                 } catch (e: Exception) {
                     Timber.e(e, "Error during full sync")
                 } finally {
                     syncMutex.unlock()
                 }
             }
+
+        /**
+         * Whether the library should be fetched from the YouTube account now: the user is signed in
+         * with sync turned on, and no full sync has completed yet. With [maxAgeMillis], a sync is
+         * also due when the last one was for another account or is older than that.
+         *
+         * YouTube Music offers no cheap "has anything changed" request, so changes made on YouTube
+         * or on other devices are found by running the sync again, which is why this is age-based.
+         */
+        suspend fun isFullSyncDue(maxAgeMillis: Long? = null): Boolean {
+            val preferences = context.dataStore.data.first()
+            if (!hasYouTubeLoginCookie(preferences[InnerTubeCookieKey])) return false
+            if (preferences[YtmSyncKey] == false) return false
+
+            val lastSyncTime = preferences[LastLibrarySyncTimeKey] ?: return true
+            if (maxAgeMillis == null) return false
+            if (preferences[LastLibrarySyncAccountKey].orEmpty() != preferences[DataSyncIdKey].orEmpty()) return true
+
+            val age = System.currentTimeMillis() - lastSyncTime
+            return age < 0 || age >= maxAgeMillis
+        }
+
+        /**
+         * Starts a full sync in the background when [isFullSyncDue]. It runs outside the caller's
+         * scope, so leaving the screen that asked for it does not cut the sync short.
+         */
+        fun requestFullSyncIfDue(maxAgeMillis: Long? = null) {
+            syncScope.launch {
+                try {
+                    if (isFullSyncDue(maxAgeMillis)) {
+                        performFullSync()
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Timber.e(e, "Error during automatic library sync")
+                }
+            }
+        }
 
         suspend fun clearRemoteLibraryState() =
             withContext(Dispatchers.IO) {
@@ -187,6 +242,10 @@ class SyncUtils
                         clearRemoteAlbumLibraryState()
                         clearRemoteArtistLibraryState()
                         clearRemotePlaylistLibraryState()
+                    }
+                    context.dataStore.edit { preferences ->
+                        preferences.remove(LastLibrarySyncTimeKey)
+                        preferences.remove(LastLibrarySyncAccountKey)
                     }
                 }
             }

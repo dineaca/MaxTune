@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">A most szóló számot mutatja lejátszásvezérlőkkel</string>
+    <string name="widget_album_art_description">Albumborítós widget lebegő lejátszásvezérlőkkel</string>
+    <string name="widget_now_playing_card_description">Most szól kártya borítóval, előrehaladással és lejátszásvezérlőkkel</string>
+    <string name="widget_playback_deck_description">Nagy most szól panel borítóval, előrehaladással és lejátszásvezérlőkkel</string>
+    <string name="widget_playback_capsule_description">Kifejező lejátszókapszula borítóval, előrehaladással és lejátszásvezérlőkkel</string>
+    <string name="widget_playback_spotlight_description">Borítókiemelő widget kifejező lejátszásvezérlőkkel</string>
+    <string name="widget_playback_command_description">Vezérlőközpontú lejátszási widget borítóval, előrehaladással és léptetőgombokkal</string>
+    <string name="widget_listening_insights_description">Hallgatási összefoglaló widget legutóbbi számokkal, műfajokkal és ajánlásokkal</string>
+</resources>

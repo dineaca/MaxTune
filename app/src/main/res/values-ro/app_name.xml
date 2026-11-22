@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Afișează piesa redată în prezent, cu comenzi de redare</string>
+    <string name="widget_album_art_description">Widget cu coperta albumului și comenzi de redare flotante</string>
+    <string name="widget_now_playing_card_description">Card „Se redă acum” cu copertă, progres și comenzi de redare</string>
+    <string name="widget_playback_deck_description">Panou mare „Se redă acum” cu copertă, progres și comenzi de redare</string>
+    <string name="widget_playback_capsule_description">Capsulă de redare expresivă cu copertă, progres și comenzi de redare</string>
+    <string name="widget_playback_spotlight_description">Widget cu coperta în prim-plan și comenzi de redare expresive</string>
+    <string name="widget_playback_command_description">Widget de redare centrat pe comenzi, cu copertă, progres și comenzi de trecere peste piese</string>
+    <string name="widget_listening_insights_description">Widget cu statistici de ascultare: melodii recente, genuri și recomandări</string>
+</resources>

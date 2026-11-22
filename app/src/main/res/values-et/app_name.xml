@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Kuvab praegu esitatavat lugu koos esitusjuhtnuppudega</string>
+    <string name="widget_album_art_description">Albumi kaanepildi vidin ujuvate esitusjuhtnuppudega</string>
+    <string name="widget_now_playing_card_description">Praegu esitatava loo kaart kaanepildi, edenemise ja esitusjuhtnuppudega</string>
+    <string name="widget_playback_deck_description">Suur praegu esitatava loo paneel kaanepildi, edenemise ja esitusjuhtnuppudega</string>
+    <string name="widget_playback_capsule_description">Ilmekas esituskapsel kaanepildi, edenemise ja esitusjuhtnuppudega</string>
+    <string name="widget_playback_spotlight_description">Kaanepildi esiletõstmise vidin ilmekate esitusjuhtnuppudega</string>
+    <string name="widget_playback_command_description">Juhtnuppudele keskenduv esitusvidin kaanepildi, edenemise ja vahelejätmisnuppudega</string>
+    <string name="widget_listening_insights_description">Kuulamisülevaate vidin hiljutiste lugude, žanrite ja soovitustega</string>
+</resources>

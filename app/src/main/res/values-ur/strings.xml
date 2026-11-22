@@ -1190,4 +1190,46 @@
     </plurals>
     <string name="sort_by_average_played">اوسط سننے کی شرح</string>
     <string name="scheduled_backup_restore_location_reminder">شیڈول شدہ بیک اپ دوبارہ شروع کرنے کے لیے بیک اپ اور بحالی میں بیک اپ کا مقام دوبارہ منتخب کریں۔</string>
+    <string name="podcast">پوڈکاسٹ</string>
+    <string name="episodes">اقساط</string>
+    <string name="podcast_has_no_episodes">اس پوڈکاسٹ کی کوئی قسط دستیاب نہیں۔</string>
+    <plurals name="n_episode">
+        <item quantity="one">%d قسط</item>
+        <item quantity="other">%d اقساط</item>
+    </plurals>
+    <string name="remove_download_confirm">کیا آپ واقعی اس ڈاؤنلوڈ کردہ آئٹم کو ہٹانا چاہتے ہیں؟ یہ عمل واپس نہیں کیا جا سکتا۔</string>
+    <string name="remove_download_section_confirm">کیا آپ واقعی اس حصے کی تمام ڈاؤنلوڈیں ہٹانا چاہتے ہیں؟ یہ عمل واپس نہیں کیا جا سکتا۔</string>
+    <string name="wallpaper_permission">وال پیپر کے رنگ کی اجازت</string>
+    <string name="wallpaper_permission_desc">پرانے آلات پر اپنے وال پیپر سے رنگ حاصل کرنے کے لیے اسٹوریج کی اجازت دیں</string>
+    <string name="enable_betterlyrics_portato">BetterLyrics Portato فعال کریں</string>
+    <string name="preload_next_song_title">پیشگی لوڈ موڈ</string>
+    <string name="preload_next_song_warning">پس منظر میں اضافی ڈیٹا، بیٹری اور پروسیسنگ استعمال کرتا ہے۔</string>
+    <string name="sponsor_block_group">اسپانسر بلاک</string>
+    <string name="sponsor_block_use">SponsorBlock استعمال کریں</string>
+    <string name="sponsor_block_categories">SponsorBlock</string>
+    <string name="sponsor_block_categories_desc">SponsorBlock کی فلٹرنگ منتخب کریں</string>
+    <string name="sponsor_block_api_url">SponsorBlock API URL</string>
+    <string name="sponsor_block_music_off_topic">غیر موسیقی اور موضوع سے ہٹے ہوئے حصے</string>
+    <string name="sponsor_block_sponsors">اسپانسرز</string>
+    <string name="sponsor_block_intro">تعارف</string>
+    <string name="sponsor_block_outro">اختتامیہ</string>
+    <string name="sponsor_block_self_promotions">اپنی تشہیر</string>
+    <string name="sponsor_block_previews">جھلکیاں</string>
+    <string name="sponsor_block_fillers">بھرتی کے حصے</string>
+    <string name="sponsor_block_subscription_reminders">سبسکرپشن کی یاد دہانیاں</string>
+    <string name="sponsor_block_hooks">ہُک/سلام دعا</string>
+    <string name="reset_listening_stats">سننے کے اعداد و شمار ری سیٹ کریں</string>
+    <string name="reset_listening_stats_confirm">کیا اس آلے پر سننے کے تمام اعداد و شمار ری سیٹ کریں؟ اس سے سرگزشت، بجانے کی تعداد اور سننے کا وقت حذف ہو جائے گا۔ آپ کی فہرست، مجموعہ گیت اور ڈاؤنلوڈیں محفوظ رہیں گی۔ یہ عمل واپس نہیں کیا جا سکتا۔</string>
+    <string name="reset_listening_stats_progress">سننے کے اعداد و شمار ری سیٹ ہو رہے ہیں…</string>
+    <string name="reset_listening_stats_success">سننے کے اعداد و شمار ری سیٹ ہو گئے</string>
+    <string name="reset_listening_stats_error">سننے کے اعداد و شمار ری سیٹ نہیں ہو سکے۔ دوبارہ کوشش کریں۔</string>
+    <string name="onboarding_login_optional">اختیاری۔ آپ بعد میں ترتیبات سے لاگ ان کر سکتے ہیں۔</string>
+    <string name="onboarding_login_benefits_title">آپ کا اکاؤنٹ MaxTune کی مدد کرتا ہے</string>
+    <string name="onboarding_login_library_title">اپنی فہرست ہم آہنگ کریں</string>
+    <string name="onboarding_login_library_desc">اپنی محفوظ کردہ موسیقی اور مجموعہ گیت جہاں بھی سنیں دستیاب رکھیں۔</string>
+    <string name="onboarding_login_history_title">اپنی سرگزشت محفوظ رکھیں</string>
+    <string name="onboarding_login_history_desc">ہم آہنگ سرگزشت کے ساتھ تمام آلات پر اپنا سننے کا سفر جاری رکھیں۔</string>
+    <string name="onboarding_login_playback_title">بہتر پلے بیک</string>
+    <string name="onboarding_login_playback_desc">زیادہ قابلِ اعتماد پلے بیک تجربے کے لیے اپنے اکاؤنٹ کی معلومات استعمال کریں۔</string>
+    <string name="onboarding_login_skip">فی الحال چھوڑیں</string>
 </resources>

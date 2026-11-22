@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Strana ku niha tê lêdan bi kontrolên lêdanê nîşan dide</string>
+    <string name="widget_album_art_description">Widgeta bergê albûmê bi kontrolên lêdanê yên gerok</string>
+    <string name="widget_now_playing_card_description">Karta lêdana niha bi berg, pêşveçûn û kontrolên lêdanê</string>
+    <string name="widget_playback_deck_description">Dek a mezin a lêdana niha bi berg, pêşveçûn û kontrolên lêdanê</string>
+    <string name="widget_playback_capsule_description">Kapsula lêdanê ya vegotî bi berg, pêşveçûn û kontrolên lêdanê</string>
+    <string name="widget_playback_spotlight_description">Widgeta ronîkirina bergê bi kontrolên lêdanê yên vegotî</string>
+    <string name="widget_playback_command_description">Widgeta lêdanê ya li ser kontrolê bi berg, pêşveçûn û kontrolên derbaskirinê</string>
+    <string name="widget_listening_insights_description">Widgeta têgihîştinên guhdariyê bi stranên dawî, cure û pêşniyaran</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Ammustrat sa tracia in riprodutzione cun is controllos</string>
+    <string name="widget_album_art_description">Widget de sa còpertina de s\'album cun controllos de riprodutzione flotantes</string>
+    <string name="widget_now_playing_card_description">Cartolina de riprodutzione currente cun còpertina, progressu e controllos de riprodutzione</string>
+    <string name="widget_playback_deck_description">Pannellu mannu de riprodutzione currente cun còpertina, progressu e controllos de riprodutzione</string>
+    <string name="widget_playback_capsule_description">Capsula espressiva de riprodutzione cun còpertina, progressu e controllos</string>
+    <string name="widget_playback_spotlight_description">Widget cun sa còpertina in evidèntzia e controllos de riprodutzione espressivos</string>
+    <string name="widget_playback_command_description">Widget de riprodutzione cun is controllos in primu pianu, còpertina, progressu e controllos pro brincare</string>
+    <string name="widget_listening_insights_description">Widget cun is intuitziones de ascurtu, cun cantones reghentes, generos e cussìgios</string>
+</resources>

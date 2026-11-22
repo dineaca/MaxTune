@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">بيعرض التراك اللي شغال دلوقتي مع أزرار التحكم في التشغيل</string>
+    <string name="widget_album_art_description">ويدجت غلاف الألبوم مع أزرار تحكم عائمة في التشغيل</string>
+    <string name="widget_now_playing_card_description">كارت التشغيل الحالي مع الغلاف والتقدم وأزرار التحكم في التشغيل</string>
+    <string name="widget_playback_deck_description">لوحة تشغيل كبيرة للتراك الحالي مع الغلاف والتقدم وأزرار التحكم في التشغيل</string>
+    <string name="widget_playback_capsule_description">كبسولة تشغيل معبّرة مع الغلاف والتقدم وأزرار التشغيل</string>
+    <string name="widget_playback_spotlight_description">ويدجت تسليط الضوء على الغلاف مع أزرار تحكم معبّرة في التشغيل</string>
+    <string name="widget_playback_command_description">ويدجت تشغيل بالتحكم أولاً مع الغلاف والتقدم وأزرار التخطي</string>
+    <string name="widget_listening_insights_description">ويدجت تحليلات الاستماع مع آخر الأغاني والأنواع والترشيحات</string>
+</resources>

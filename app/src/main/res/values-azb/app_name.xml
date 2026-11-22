@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">حاضیردا چالینان آهنگی پخش ایداره دوگمه‌لری ایله گؤستریر</string>
+    <string name="widget_album_art_description">اوزان پخش ایداره دوگمه‌لری ایله آلبوم اۆز قاپاغی ویجئتی</string>
+    <string name="widget_now_playing_card_description">اۆز قاپاغی، ایرلیله‌ییش و پخش ایداره دوگمه‌لری ایله ایندی چالینان کارتی</string>
+    <string name="widget_playback_deck_description">اۆز قاپاغی، ایرلیله‌ییش و پخش ایداره دوگمه‌لری ایله بؤیوک ایندی چالینان پانئل</string>
+    <string name="widget_playback_capsule_description">اۆز قاپاغی، ایرلیله‌ییش و چالما دوگمه‌لری ایله ایفاده‌لی پخش کاپسولو</string>
+    <string name="widget_playback_spotlight_description">ایفاده‌لی پخش ایداره دوگمه‌لری ایله اۆز قاپاغی پروژکتور ویجئتی</string>
+    <string name="widget_playback_command_description">اۆز قاپاغی، ایرلیله‌ییش و آتلا دوگمه‌لری ایله ایداره‌یه اؤنجولوک وئرن پخش ویجئتی</string>
+    <string name="widget_listening_insights_description">سون آهنگلار، ژانرلار و تؤوصیه‌لرله دینله‌مه تحلیلی ویجئتی</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">प्लेबैक नियंत्रणक संग एखन बजि रहल ट्रैक देखाबैत अछि</string>
+    <string name="widget_album_art_description">फ्लोटिंग प्लेबैक नियंत्रणक संग एल्बम आर्ट विजेट</string>
+    <string name="widget_now_playing_card_description">आर्टवर्क, प्रगति आ प्लेबैक नियंत्रणक संग एखन बजि रहल कार्ड</string>
+    <string name="widget_playback_deck_description">आर्टवर्क, प्रगति आ प्लेबैक नियंत्रणक संग पैघ एखन बजि रहल डेक</string>
+    <string name="widget_playback_capsule_description">आर्टवर्क, प्रगति आ प्ले नियंत्रणक संग अभिव्यंजक प्लेबैक कैप्सूल</string>
+    <string name="widget_playback_spotlight_description">अभिव्यंजक प्लेबैक नियंत्रणक संग आर्टवर्क स्पॉटलाइट विजेट</string>
+    <string name="widget_playback_command_description">आर्टवर्क, प्रगति आ स्किप नियंत्रणक संग नियंत्रण-प्रथम प्लेबैक विजेट</string>
+    <string name="widget_listening_insights_description">हालक गीत, विधा आ सुझावक संग सुनबाक अंतर्दृष्टि विजेट</string>
+</resources>

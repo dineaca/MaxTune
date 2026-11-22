@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">แสดงแทร็กที่กำลังเล่นพร้อมปุ่มควบคุมการเล่น</string>
+    <string name="widget_album_art_description">วิดเจ็ตภาพปกอัลบั้มพร้อมปุ่มควบคุมการเล่นแบบลอย</string>
+    <string name="widget_now_playing_card_description">การ์ดกำลังเล่นพร้อมภาพปก ความคืบหน้า และปุ่มควบคุมการเล่น</string>
+    <string name="widget_playback_deck_description">เด็คกำลังเล่นขนาดใหญ่พร้อมภาพปก ความคืบหน้า และปุ่มควบคุมการเล่น</string>
+    <string name="widget_playback_capsule_description">แคปซูลการเล่นแบบแสดงอารมณ์พร้อมภาพปก ความคืบหน้า และปุ่มเล่น</string>
+    <string name="widget_playback_spotlight_description">วิดเจ็ตสปอตไลต์ภาพปกพร้อมปุ่มควบคุมการเล่นแบบแสดงอารมณ์</string>
+    <string name="widget_playback_command_description">วิดเจ็ตการเล่นที่เน้นปุ่มควบคุมพร้อมภาพปก ความคืบหน้า และปุ่มข้าม</string>
+    <string name="widget_listening_insights_description">วิดเจ็ตข้อมูลเชิงลึกการฟังพร้อมเพลงล่าสุด แนวเพลง และข้อแนะนำ</string>
+</resources>

@@ -69,6 +69,7 @@ import androidx.core.graphics.toColorInt
 import androidx.navigation.NavController
 import kotlinx.coroutines.launch
 import moe.rukamori.archivetune.LocalDatabase
+import moe.rukamori.archivetune.LocalSyncUtils
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.constants.AppBarHeight
 import moe.rukamori.archivetune.constants.ChipSortTypeKey
@@ -90,6 +91,12 @@ import moe.rukamori.archivetune.utils.rememberPreference
 
 internal val LibraryHeaderContentPadding = 64.dp
 internal val LibraryPullToRefreshIndicatorOffset = 0.dp
+
+/**
+ * How old the last full sync with the YouTube account may be before opening the Library tab starts
+ * a new one. A sync re-reads the whole account library, so it is not repeated on every visit.
+ */
+private const val LibraryAutoSyncIntervalMillis = 10L * 60L * 1000L
 
 /**
  * Label of a Library tab chip. Shared with the "Customize tab content" editor so both screens name
@@ -125,6 +132,13 @@ fun libraryFilterIconRes(filter: LibraryFilter): Int =
 fun LibraryScreen(navController: NavController) {
     val defaultFilter by rememberEnumPreference(ChipSortTypeKey, LibraryFilter.LIBRARY)
     val database = LocalDatabase.current
+    val syncUtils = LocalSyncUtils.current
+
+    // Picks up changes made on YouTube Music or on other devices each time the Library tab is opened.
+    LaunchedEffect(syncUtils) {
+        syncUtils.requestFullSyncIfDue(LibraryAutoSyncIntervalMillis)
+    }
+
     val (selectedTagIds, onSelectedTagIdsChange) = rememberPlaylistTagFilterState(database)
     val allTags by database.allTags().collectAsState(initial = emptyList())
     val (showTagsInLibrary) = rememberPreference(ShowTagsInLibraryKey, defaultValue = true)

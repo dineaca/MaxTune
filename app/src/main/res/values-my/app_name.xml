@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">ယခုဖွင့်နေသော သီချင်းကို ဖွင့်ခြင်း ထိန်းချုပ်ခလုတ်များနှင့်အတူ ပြသည်</string>
+    <string name="widget_album_art_description">မျောနေသော ဖွင့်ခြင်း ထိန်းချုပ်ခလုတ်များပါသည့် အယ်လ်ဘမ်ပုံ ဝစ်ဂျက်</string>
+    <string name="widget_now_playing_card_description">အနုပညာပုံ၊ တိုးတက်မှုနှင့် ဖွင့်ခြင်း ထိန်းချုပ်ခလုတ်များပါသည့် ယခုဖွင့်နေသော ကတ်</string>
+    <string name="widget_playback_deck_description">အနုပညာပုံ၊ တိုးတက်မှုနှင့် ဖွင့်ခြင်း ထိန်းချုပ်ခလုတ်များပါသည့် ကြီးမားသော ယခုဖွင့်နေသော ဒက်ခ်</string>
+    <string name="widget_playback_capsule_description">အနုပညာပုံ၊ တိုးတက်မှုနှင့် ဖွင့်ခလုတ်များပါသည့် ခံစားမှုပြင်းသော ဖွင့်ခြင်း ကက်ပ်ဆူး</string>
+    <string name="widget_playback_spotlight_description">ခံစားမှုပြင်းသော ဖွင့်ခြင်း ထိန်းချုပ်ခလုတ်များပါသည့် အနုပညာပုံ စပေါ့တ်လိုက် ဝစ်ဂျက်</string>
+    <string name="widget_playback_command_description">အနုပညာပုံ၊ တိုးတက်မှုနှင့် ကျော်ခလုတ်များပါသည့် ထိန်းချုပ်မှုဦးစားပေး ဖွင့်ခြင်း ဝစ်ဂျက်</string>
+    <string name="widget_listening_insights_description">မကြာသေးမီ သီချင်းများ၊ ဘာသာရပ်များနှင့် အကြံပြုချက်များပါသည့် နားထောင်မှု ထိုးထွင်းသိမြင်မှု ဝစ်ဂျက်</string>
+</resources>

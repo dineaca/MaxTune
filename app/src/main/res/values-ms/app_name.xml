@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Menunjukkan lagu yang sedang dimainkan dengan kawalan main balik</string>
+    <string name="widget_album_art_description">Widget karya album dengan kawalan main balik terapung</string>
+    <string name="widget_now_playing_card_description">Kad kini memainkan dengan karya seni, kemajuan dan kawalan main balik</string>
+    <string name="widget_playback_deck_description">Dek kini memainkan besar dengan karya seni, kemajuan dan kawalan main balik</string>
+    <string name="widget_playback_capsule_description">Kapsul main balik ekspresif dengan karya seni, kemajuan dan kawalan main</string>
+    <string name="widget_playback_spotlight_description">Widget sorotan karya seni dengan kawalan main balik ekspresif</string>
+    <string name="widget_playback_command_description">Widget main balik mengutamakan kawalan dengan karya seni, kemajuan dan kawalan langkau</string>
+    <string name="widget_listening_insights_description">Widget cerapan pendengaran dengan lagu terkini, genre dan pengesyoran</string>
+</resources>

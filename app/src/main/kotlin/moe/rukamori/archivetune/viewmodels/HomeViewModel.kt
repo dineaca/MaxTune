@@ -1295,6 +1295,26 @@ class HomeViewModel
                                     return@collect
                                 }
 
+                                // The library is fetched on sign-in, and also whenever no sync has
+                                // completed yet for the signed-in account: this view model may be
+                                // created only after the sign-in, and an earlier attempt may have
+                                // been offline or interrupted. It is started before the home feed
+                                // loads so that a slow or failing feed cannot hold it back.
+                                if (loginTransition || syncUtils.isFullSyncDue()) {
+                                    launch {
+                                        try {
+                                            if (context.dataStore.get(YtmSyncKey, true)) {
+                                                syncUtils.performFullSync()
+                                            }
+                                        } catch (e: CancellationException) {
+                                            throw e
+                                        } catch (e: Exception) {
+                                            Timber.e(e, "Error during login-triggered sync")
+                                            reportException(e)
+                                        }
+                                    }
+                                }
+
                                 load()
 
                                 val refreshGeneration = beginAccountRefresh()
@@ -1302,19 +1322,6 @@ class HomeViewModel
                                     kotlinx.coroutines.delay(100)
                                     launch { refreshAccountIdentity(refreshGeneration) }
                                     launch { refreshAccountPlaylistsInternal(refreshGeneration) }
-                                }
-
-                                if (loginTransition) {
-                                    launch {
-                                        try {
-                                            if (context.dataStore.get(YtmSyncKey, true)) {
-                                                syncUtils.performFullSync()
-                                            }
-                                        } catch (e: Exception) {
-                                            Timber.e(e, "Error during login-triggered sync")
-                                            reportException(e)
-                                        }
-                                    }
                                 }
                             } else {
                                 syncUtils.clearRemoteLibraryState()

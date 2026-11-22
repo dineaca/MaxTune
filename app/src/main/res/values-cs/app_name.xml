@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Zobrazuje aktuálně přehrávanou skladbu s ovládáním přehrávání</string>
+    <string name="widget_album_art_description">Widget s obalem alba a plovoucím ovládáním přehrávání</string>
+    <string name="widget_now_playing_card_description">Karta aktuálně přehrávané skladby s obrázkem, průběhem a ovládáním přehrávání</string>
+    <string name="widget_playback_deck_description">Velký panel aktuálně přehrávané skladby s obrázkem, průběhem a ovládáním přehrávání</string>
+    <string name="widget_playback_capsule_description">Výrazná kapsle přehrávání s obrázkem, průběhem a ovládáním přehrávání</string>
+    <string name="widget_playback_spotlight_description">Widget s výrazným obrázkem a expresivním ovládáním přehrávání</string>
+    <string name="widget_playback_command_description">Widget přehrávání zaměřený na ovládání s obrázkem, průběhem a ovládáním přeskočení</string>
+    <string name="widget_listening_insights_description">Widget s přehledem poslechu, nedávnými skladbami, žánry a doporučeními</string>
+</resources>

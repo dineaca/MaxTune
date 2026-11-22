@@ -1186,4 +1186,43 @@
     </plurals>
     <string name="sort_by_average_played">平均再生率</string>
     <string name="scheduled_backup_restore_location_reminder">スケジュールバックアップを再開するには、「バックアップと復元」でバックアップ先を選び直してください。</string>
+    <string name="podcast">ポッドキャスト</string>
+    <string name="episodes">エピソード</string>
+    <string name="podcast_has_no_episodes">このポッドキャストには利用可能なエピソードがありません。</string>
+    <plurals name="n_episode">
+        <item quantity="one">%d 話</item>
+        <item quantity="other">%d エピソード</item>
+    </plurals>
+    <string name="wallpaper_permission">壁紙の色の許可</string>
+    <string name="wallpaper_permission_desc">古いデバイスの壁紙から色を抽出するためのストレージ権限を付与します。</string>
+    <string name="preload_next_song_title">プリロードモード</string>
+    <string name="preload_next_song_warning">追加のデータ、バッテリー、およびバックグラウンドでの処理を使用します。</string>
+    <string name="sponsor_block_group">スポンサーブロック</string>
+    <string name="sponsor_block_use">スポンサーブロックを使用する</string>
+    <string name="sponsor_block_categories">スポンサーブロック</string>
+    <string name="sponsor_block_categories_desc">スポンサーブロックフィルタリングを選択します</string>
+    <string name="sponsor_block_api_url">スポンサーブロック API URL</string>
+    <string name="sponsor_block_music_off_topic">音楽以外の部分や主題から外れた部分</string>
+    <string name="sponsor_block_sponsors">スポンサー</string>
+    <string name="sponsor_block_intro">イントロ</string>
+    <string name="sponsor_block_outro">アウトロ</string>
+    <string name="sponsor_block_self_promotions">セルフプロモーション</string>
+    <string name="sponsor_block_previews">プレビュー</string>
+    <string name="sponsor_block_fillers">フィラー</string>
+    <string name="sponsor_block_subscription_reminders">定期購読のリマインダー</string>
+    <string name="sponsor_block_hooks">Hook/Greetings</string>
+    <string name="reset_listening_stats">リスニング統計をリセットする</string>
+    <string name="reset_listening_stats_confirm">このデバイスのすべてのリスニング統計をリセットしますか?視聴履歴、再生回数、視聴時間が削除されます。ライブラリ、プレイリスト、ダウンロードは保持されます。これを元に戻すことはできません。</string>
+    <string name="reset_listening_stats_progress">リスニング統計をリセットしています…</string>
+    <string name="reset_listening_stats_success">リスニング統計のリセット</string>
+    <string name="reset_listening_stats_error">リスニング統計をリセットできませんでした。もう一度やり直してください。</string>
+    <string name="onboarding_login_optional">オプション。後で [設定] からログインできます。</string>
+    <string name="onboarding_login_benefits_title">アカウントがMaxTuneを便利にします</string>
+    <string name="onboarding_login_library_title">ライブラリを同期する</string>
+    <string name="onboarding_login_library_desc">保存した音楽やプレイリストをいつでもどこでも利用できるようにします。</string>
+    <string name="onboarding_login_history_title">履歴を保存してください</string>
+    <string name="onboarding_login_history_desc">同期された履歴を使用して、さまざまなデバイスで音楽を聴き続けましょう。</string>
+    <string name="onboarding_login_playback_title">より良い再生</string>
+    <string name="onboarding_login_playback_desc">より信頼性の高い再生エクスペリエンスを実現するには、アカウント コンテキストを使用します。</string>
+    <string name="onboarding_login_skip">今のところスキップしてください</string>
 </resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">再生中のトラックを再生コントロール付きで表示します</string>
+    <string name="widget_album_art_description">フローティング再生コントロール付きのアルバムアートウィジェット</string>
+    <string name="widget_now_playing_card_description">アートワーク、進行状況、再生コントロール付きの再生中カード</string>
+    <string name="widget_playback_deck_description">アートワーク、進行状況、再生コントロール付きの大型の再生中デッキ</string>
+    <string name="widget_playback_capsule_description">アートワーク、進行状況、再生コントロール付きの表現豊かな再生カプセル</string>
+    <string name="widget_playback_spotlight_description">表現豊かな再生コントロール付きのアートワークスポットライトウィジェット</string>
+    <string name="widget_playback_command_description">アートワーク、進行状況、スキップコントロール付きの操作重視の再生ウィジェット</string>
+    <string name="widget_listening_insights_description">最近の曲、ジャンル、おすすめを表示するリスニングインサイトウィジェット</string>
+</resources>

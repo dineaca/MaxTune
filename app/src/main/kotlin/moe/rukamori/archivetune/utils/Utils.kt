@@ -7,11 +7,8 @@
 
 package moe.rukamori.archivetune.utils
 
-import android.content.Context
-import android.content.res.Configuration
 import kotlinx.coroutines.CancellationException
 import timber.log.Timber
-import java.util.Locale
 
 private const val APP_PACKAGE_PREFIX = "moe.rukamori.archivetune"
 
@@ -51,14 +48,4 @@ private fun Throwable.originTag(): String {
                 !element.className.startsWith("$APP_PACKAGE_PREFIX.utils.UtilsKt")
         } ?: return javaClass.simpleName.ifBlank { "ReportedException" }
     return frame.className.substringAfterLast('.').substringBefore('$').ifBlank { "ReportedException" }
-}
-
-@Suppress("DEPRECATION")
-fun setAppLocale(
-    context: Context,
-    locale: Locale,
-) {
-    val config = Configuration(context.resources.configuration)
-    config.setLocale(locale)
-    context.resources.updateConfiguration(config, context.resources.displayMetrics)
 }

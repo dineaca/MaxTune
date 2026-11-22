@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">顯示目前播放的曲目及播放控制項</string>
+    <string name="widget_album_art_description">附有浮動播放控制項的專輯封面小工具</string>
+    <string name="widget_now_playing_card_description">附有封面、進度和播放控制項的播放中卡片</string>
+    <string name="widget_playback_deck_description">附有封面、進度和播放控制項的大型播放中面板</string>
+    <string name="widget_playback_capsule_description">附有封面、進度和播放控制項的表現力播放膠囊</string>
+    <string name="widget_playback_spotlight_description">附有表現力播放控制項的封面焦點小工具</string>
+    <string name="widget_playback_command_description">以控制為主、附有封面、進度和跳轉控制項的播放小工具</string>
+    <string name="widget_listening_insights_description">顯示最近歌曲、曲風和推薦內容的聆聽數據小工具</string>
+</resources>

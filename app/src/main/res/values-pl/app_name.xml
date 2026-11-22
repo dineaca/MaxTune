@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Pokazuje aktualnie odtwarzany utwór z przyciskami sterowania odtwarzaniem</string>
+    <string name="widget_album_art_description">Widżet okładki albumu z pływającymi przyciskami sterowania odtwarzaniem</string>
+    <string name="widget_now_playing_card_description">Karta aktualnie odtwarzanego utworu z okładką, postępem i przyciskami sterowania odtwarzaniem</string>
+    <string name="widget_playback_deck_description">Duży panel aktualnie odtwarzanego utworu z okładką, postępem i przyciskami sterowania odtwarzaniem</string>
+    <string name="widget_playback_capsule_description">Wyrazista kapsuła odtwarzania z okładką, postępem i przyciskami odtwarzania</string>
+    <string name="widget_playback_spotlight_description">Widżet z wyeksponowaną okładką i wyrazistymi przyciskami sterowania odtwarzaniem</string>
+    <string name="widget_playback_command_description">Widżet odtwarzania z naciskiem na sterowanie, okładką, postępem i przyciskami pomijania</string>
+    <string name="widget_listening_insights_description">Widżet statystyk słuchania z ostatnimi piosenkami, gatunkami i rekomendacjami</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">ഇപ്പോൾ പ്ലേ ചെയ്യുന്ന ട്രാക്ക് പ്ലേബാക്ക് നിയന്ത്രണങ്ങളോടെ കാണിക്കുന്നു</string>
+    <string name="widget_album_art_description">ഫ്ലോട്ടിംഗ് പ്ലേബാക്ക് നിയന്ത്രണങ്ങളുള്ള ആൽബം ആർട്ട് വിജറ്റ്</string>
+    <string name="widget_now_playing_card_description">ആർട്ട്വർക്ക്, പുരോഗതി, പ്ലേബാക്ക് നിയന്ത്രണങ്ങൾ എന്നിവയുള്ള ഇപ്പോൾ പ്ലേ ചെയ്യുന്ന കാർഡ്</string>
+    <string name="widget_playback_deck_description">ആർട്ട്വർക്ക്, പുരോഗതി, പ്ലേബാക്ക് നിയന്ത്രണങ്ങൾ എന്നിവയുള്ള വലിയ ഇപ്പോൾ പ്ലേ ചെയ്യുന്ന ഡെക്ക്</string>
+    <string name="widget_playback_capsule_description">ആർട്ട്വർക്ക്, പുരോഗതി, പ്ലേ നിയന്ത്രണങ്ങൾ എന്നിവയുള്ള എക്സ്പ്രസീവ് പ്ലേബാക്ക് ക്യാപ്സ്യൂൾ</string>
+    <string name="widget_playback_spotlight_description">എക്സ്പ്രസീവ് പ്ലേബാക്ക് നിയന്ത്രണങ്ങളുള്ള ആർട്ട്വർക്ക് സ്പോട്ട്ലൈറ്റ് വിജറ്റ്</string>
+    <string name="widget_playback_command_description">ആർട്ട്വർക്ക്, പുരോഗതി, ഒഴിവാക്കൽ നിയന്ത്രണങ്ങൾ എന്നിവയുള്ള നിയന്ത്രണ-കേന്ദ്രീകൃത പ്ലേബാക്ക് വിജറ്റ്</string>
+    <string name="widget_listening_insights_description">സമീപകാല പാട്ടുകൾ, വിഭാഗങ്ങൾ, ശുപാർശകൾ എന്നിവയുള്ള കേൾവി ഇൻസൈറ്റ്സ് വിജറ്റ്</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">재생 컨트롤과 함께 현재 재생 중인 곡을 표시합니다</string>
+    <string name="widget_album_art_description">플로팅 재생 컨트롤이 있는 앨범 아트 위젯</string>
+    <string name="widget_now_playing_card_description">아트워크, 진행률, 재생 컨트롤이 있는 현재 재생 중 카드</string>
+    <string name="widget_playback_deck_description">아트워크, 진행률, 재생 컨트롤이 있는 대형 현재 재생 중 덱</string>
+    <string name="widget_playback_capsule_description">아트워크, 진행률, 재생 컨트롤이 있는 표현력 있는 재생 캡슐</string>
+    <string name="widget_playback_spotlight_description">표현력 있는 재생 컨트롤이 있는 아트워크 스포트라이트 위젯</string>
+    <string name="widget_playback_command_description">아트워크, 진행률, 건너뛰기 컨트롤이 있는 컨트롤 중심 재생 위젯</string>
+    <string name="widget_listening_insights_description">최근 노래, 장르, 추천 음악이 표시되는 감상 통계 위젯</string>
+</resources>

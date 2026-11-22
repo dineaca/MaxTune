@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Показывает текущий трек с элементами управления воспроизведением</string>
+    <string name="widget_album_art_description">Виджет с обложкой альбома и плавающими элементами управления воспроизведением</string>
+    <string name="widget_now_playing_card_description">Карточка «Сейчас играет» с обложкой, прогрессом и элементами управления воспроизведением</string>
+    <string name="widget_playback_deck_description">Большая панель «Сейчас играет» с обложкой, прогрессом и элементами управления воспроизведением</string>
+    <string name="widget_playback_capsule_description">Выразительная капсула воспроизведения с обложкой, прогрессом и кнопками управления</string>
+    <string name="widget_playback_spotlight_description">Виджет с акцентом на обложку и выразительными элементами управления воспроизведением</string>
+    <string name="widget_playback_command_description">Виджет воспроизведения с упором на управление: обложка, прогресс и кнопки перемотки</string>
+    <string name="widget_listening_insights_description">Виджет статистики прослушивания с недавними песнями, жанрами и рекомендациями</string>
+</resources>

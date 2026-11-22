@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">بيعرض المقطع يلي عم يشتغل مع أزرار التحكم بالتشغيل</string>
+    <string name="widget_album_art_description">ويدجت غلاف الألبوم مع أزرار تحكم عائمة بالتشغيل</string>
+    <string name="widget_now_playing_card_description">بطاقة التشغيل الحالي مع الصورة والتقدّم وأزرار التحكم بالتشغيل</string>
+    <string name="widget_playback_deck_description">لوحة تشغيل حالي كبيرة مع الصورة والتقدّم وأزرار التحكم بالتشغيل</string>
+    <string name="widget_playback_capsule_description">كبسولة تشغيل تعبيرية مع الصورة والتقدّم وأزرار التشغيل</string>
+    <string name="widget_playback_spotlight_description">ويدجت تسليط الضوء على الصورة مع أزرار تحكم تعبيرية بالتشغيل</string>
+    <string name="widget_playback_command_description">ويدجت تشغيل يركّز على أزرار التحكم مع الصورة والتقدّم وأزرار التخطّي</string>
+    <string name="widget_listening_insights_description">ويدجت رؤى الاستماع مع الأغاني الأخيرة والأنواع والتوصيات</string>
+</resources>

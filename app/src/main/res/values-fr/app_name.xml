@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Affiche le titre en cours de lecture avec les commandes de lecture</string>
+    <string name="widget_album_art_description">Widget de pochette d\'album avec commandes de lecture flottantes</string>
+    <string name="widget_now_playing_card_description">Carte de lecture en cours avec pochette, progression et commandes de lecture</string>
+    <string name="widget_playback_deck_description">Grand panneau de lecture en cours avec pochette, progression et commandes de lecture</string>
+    <string name="widget_playback_capsule_description">Capsule de lecture expressive avec pochette, progression et commandes de lecture</string>
+    <string name="widget_playback_spotlight_description">Widget à pochette mise en avant avec commandes de lecture expressives</string>
+    <string name="widget_playback_command_description">Widget de lecture axé sur les commandes avec pochette, progression et boutons de saut</string>
+    <string name="widget_listening_insights_description">Widget de perspectives d\'écoute avec titres récents, genres et recommandations</string>
+</resources>

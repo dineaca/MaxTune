@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Şu anda çalan parçayı oynatma denetimleriyle gösterir</string>
+    <string name="widget_album_art_description">Yüzen oynatma denetimleri olan albüm kapağı widget\'ı</string>
+    <string name="widget_now_playing_card_description">Kapak görseli, ilerleme ve oynatma denetimleri olan şimdi çalıyor kartı</string>
+    <string name="widget_playback_deck_description">Kapak görseli, ilerleme ve oynatma denetimleri olan büyük şimdi çalıyor paneli</string>
+    <string name="widget_playback_capsule_description">Kapak görseli, ilerleme ve oynatma düğmeleri olan etkileyici oynatma kapsülü</string>
+    <string name="widget_playback_spotlight_description">Etkileyici oynatma denetimleri olan öne çıkan kapak görseli widget\'ı</string>
+    <string name="widget_playback_command_description">Kapak görseli, ilerleme ve atlama denetimleri olan denetim odaklı oynatma widget\'ı</string>
+    <string name="widget_listening_insights_description">Son şarkıları, türleri ve önerileri içeren dinleme içgörüleri widget\'ı</string>
+</resources>

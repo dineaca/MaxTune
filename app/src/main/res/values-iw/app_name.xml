@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">מציג את הרצועה המתנגנת כעת עם פקדי הפעלה</string>
+    <string name="widget_album_art_description">ווידג\'ט עטיפת אלבום עם פקדי הפעלה צפים</string>
+    <string name="widget_now_playing_card_description">כרטיס מתנגן כעת עם עטיפה, התקדמות ופקדי הפעלה</string>
+    <string name="widget_playback_deck_description">לוח גדול של מתנגן כעת עם עטיפה, התקדמות ופקדי הפעלה</string>
+    <string name="widget_playback_capsule_description">קפסולת הפעלה אקספרסיבית עם עטיפה, התקדמות ופקדי נגינה</string>
+    <string name="widget_playback_spotlight_description">ווידג\'ט זרקור עטיפה עם פקדי הפעלה אקספרסיביים</string>
+    <string name="widget_playback_command_description">ווידג\'ט הפעלה ממוקד בפקדים עם עטיפה, התקדמות ופקדי דילוג</string>
+    <string name="widget_listening_insights_description">ווידג\'ט תובנות האזנה עם שירים אחרונים, ז\'אנרים והמלצות</string>
+</resources>
