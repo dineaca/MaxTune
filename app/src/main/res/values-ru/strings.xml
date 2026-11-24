@@ -1265,4 +1265,6 @@
     <string name="scheduled_backup_load_failed">Не удалось загрузить настройки резервного копирования по расписанию</string>
     <string name="scheduled_backup_update_failed">Не удалось сохранить настройки резервного копирования по расписанию</string>
     <string name="gatekeeper_connection_blocked">Подключение заблокировано MaxTune Remote. Не удалось подтвердить, что это приложение является официальной сборкой MaxTune. Установите официальную сборку с https://github.com/dineaca/MaxTune или https://t.me/maxtune.</string>
+    <string name="content_language_desc">Язык контента, загружаемого из YouTube Music: заголовков разделов, названий плейлистов и имён исполнителей. Язык приложения не меняется.</string>
+    <string name="content_country_desc">Страна, рекомендации, чарты и новинки которой показывает YouTube Music. Не открывает треки, заблокированные в вашем регионе.</string>
 </resources>

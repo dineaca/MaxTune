@@ -1213,4 +1213,6 @@
     <string name="scheduled_backup_load_failed">Tetapan sandaran berjadual tidak dapat dimuatkan</string>
     <string name="scheduled_backup_update_failed">Tetapan sandaran berjadual tidak dapat disimpan</string>
     <string name="gatekeeper_connection_blocked">Sambungan disekat oleh MaxTune Remote. Aplikasi ini tidak dapat disahkan sebagai binaan MaxTune rasmi. Pasang binaan rasmi dari https://github.com/dineaca/MaxTune atau https://t.me/maxtune.</string>
+    <string name="content_language_desc">Bahasa kandungan yang dimuatkan daripada YouTube Music, seperti tajuk bahagian, nama senarai main dan nama artis. Tidak mengubah bahasa aplikasi.</string>
+    <string name="content_country_desc">Negara yang cadangan, carta dan keluaran baharunya dipaparkan oleh YouTube Music. Tidak membuka lagu yang disekat di lokasi anda.</string>
 </resources>

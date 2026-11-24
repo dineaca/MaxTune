@@ -1230,4 +1230,6 @@
     <string name="scheduled_backup_load_failed">Ajastatud varundamise seadistusi ei õnnestunud laadida</string>
     <string name="scheduled_backup_update_failed">Ajastatud varundamise seadistusi ei õnnestunud salvestada</string>
     <string name="gatekeeper_connection_blocked">MaxTune Remote blokeeris ühenduse. Seda rakendust ei õnnestunud kinnitada ametliku MaxTune\'i versioonina. Paigalda ametlik versioon aadressilt https://github.com/dineaca/MaxTune või https://t.me/maxtune.</string>
+    <string name="content_language_desc">YouTube Musicust laaditava sisu keel, näiteks jaotiste pealkirjad ning esitusloendite ja esitajate nimed. Rakenduse keelt see ei muuda.</string>
+    <string name="content_country_desc">Riik, mille soovitusi, edetabeleid ja uusi väljaandeid YouTube Music kuvab. See ei ava lugusid, mis on sinu asukohas blokeeritud.</string>
 </resources>

@@ -1265,4 +1265,6 @@
     <string name="scheduled_backup_load_failed">Nie można wczytać ustawień zaplanowanej kopii zapasowej</string>
     <string name="scheduled_backup_update_failed">Nie można zapisać ustawień zaplanowanej kopii zapasowej</string>
     <string name="gatekeeper_connection_blocked">Połączenie zablokowane przez MaxTune Remote. Nie udało się zweryfikować, że ta aplikacja jest oficjalną wersją MaxTune. Zainstaluj oficjalną wersję z https://github.com/dineaca/MaxTune lub https://t.me/maxtune.</string>
+    <string name="content_language_desc">Język zawartości wczytywanej z YouTube Music, np. tytułów sekcji oraz nazw playlist i wykonawców. Nie zmienia języka aplikacji.</string>
+    <string name="content_country_desc">Kraj, którego rekomendacje, listy przebojów i nowości pokazuje YouTube Music. Nie odblokowuje utworów zablokowanych w Twojej lokalizacji.</string>
 </resources>

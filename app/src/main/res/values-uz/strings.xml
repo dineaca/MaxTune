@@ -1231,4 +1231,6 @@
     <string name="scheduled_backup_load_failed">Rejalashtirilgan zaxira sozlamalarini yuklab bo\'lmadi</string>
     <string name="scheduled_backup_update_failed">Rejalashtirilgan zaxira sozlamalarini saqlab bo\'lmadi</string>
     <string name="gatekeeper_connection_blocked">Ulanish MaxTune Remote tomonidan bloklandi. Bu ilovani rasmiy MaxTune versiyasi sifatida tasdiqlab bo\'lmadi. Rasmiy versiyani https://github.com/dineaca/MaxTune yoki https://t.me/maxtune manzilidan o\'rnating.</string>
+    <string name="content_language_desc">YouTube Music\'dan yuklanadigan kontent tili, masalan, bo\'lim sarlavhalari, pleylist va ijrochi nomlari. Ilova tilini o\'zgartirmaydi.</string>
+    <string name="content_country_desc">YouTube Music tavsiyalari, chartlari va yangi relizlarini ko\'rsatadigan mamlakat. Siz turgan joyda bloklangan qo\'shiqlarni ochmaydi.</string>
 </resources>

@@ -1221,4 +1221,6 @@
     <string name="scheduled_backup_load_failed">Không thể tải cài đặt sao lưu theo lịch</string>
     <string name="scheduled_backup_update_failed">Không thể lưu cài đặt sao lưu theo lịch</string>
     <string name="gatekeeper_connection_blocked">Kết nối bị MaxTune Remote chặn. Không thể xác minh ứng dụng này là bản dựng MaxTune chính thức. Hãy cài đặt bản dựng chính thức từ https://github.com/dineaca/MaxTune hoặc https://t.me/maxtune.</string>
+    <string name="content_language_desc">Ngôn ngữ của nội dung tải từ YouTube Music, như tiêu đề mục, tên danh sách phát và tên nghệ sĩ. Không thay đổi ngôn ngữ của ứng dụng.</string>
+    <string name="content_country_desc">Quốc gia mà YouTube Music dùng để hiển thị đề xuất, bảng xếp hạng và bản phát hành mới. Không mở khóa các bài hát bị chặn tại nơi bạn ở.</string>
 </resources>

@@ -1247,4 +1247,6 @@
     </plurals>
     <string name="sort_by_average_played">Average played</string>
     <string name="scheduled_backup_restore_location_reminder">Choose the backup location again in Backup and restore to resume scheduled backups.</string>
+    <string name="content_language_desc">Language of the content loaded from YouTube Music, such as section titles, playlist names and artist names. It does not change the language of the app.</string>
+    <string name="content_country_desc">Country whose recommendations, charts and new releases YouTube Music shows. It does not unlock songs that are blocked where you are.</string>
 </resources>

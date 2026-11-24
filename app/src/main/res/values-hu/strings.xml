@@ -1230,4 +1230,6 @@
     <string name="scheduled_backup_load_failed">Az ütemezett mentés beállításait nem sikerült betölteni</string>
     <string name="scheduled_backup_update_failed">Az ütemezett mentés beállításait nem sikerült elmenteni</string>
     <string name="gatekeeper_connection_blocked">A kapcsolatot a MaxTune Remote blokkolta. Ezt az alkalmazást nem sikerült hivatalos MaxTune-buildként ellenőrizni. Telepíts hivatalos buildet innen: https://github.com/dineaca/MaxTune vagy https://t.me/maxtune.</string>
+    <string name="content_language_desc">A YouTube Music-ból betöltött tartalom nyelve, például a szakaszcímeké, a lejátszási listák és az előadók nevéé. Az alkalmazás nyelvét nem változtatja meg.</string>
+    <string name="content_country_desc">Az az ország, amelynek ajánlásait, slágerlistáit és új megjelenéseit a YouTube Music megjeleníti. Nem oldja fel a tartózkodási helyeden letiltott dalokat.</string>
 </resources>

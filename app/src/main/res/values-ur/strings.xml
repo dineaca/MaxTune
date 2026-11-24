@@ -1232,4 +1232,6 @@
     <string name="onboarding_login_playback_title">بہتر پلے بیک</string>
     <string name="onboarding_login_playback_desc">زیادہ قابلِ اعتماد پلے بیک تجربے کے لیے اپنے اکاؤنٹ کی معلومات استعمال کریں۔</string>
     <string name="onboarding_login_skip">فی الحال چھوڑیں</string>
+    <string name="content_language_desc">YouTube Music سے لوڈ ہونے والے مواد کی زبان، جیسے حصوں کے عنوانات اور پلے لسٹس اور فنکاروں کے نام۔ اس سے ایپ کی زبان نہیں بدلتی۔</string>
+    <string name="content_country_desc">وہ ملک جس کی تجاویز، چارٹس اور نئی ریلیزز YouTube Music دکھاتا ہے۔ اس سے آپ کے مقام پر مسدود گانے دستیاب نہیں ہوتے۔</string>
 </resources>

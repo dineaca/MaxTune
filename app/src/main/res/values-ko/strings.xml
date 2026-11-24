@@ -1215,4 +1215,6 @@
     <string name="scheduled_backup_load_failed">예약 백업 설정을 불러오지 못했습니다</string>
     <string name="scheduled_backup_update_failed">예약 백업 설정을 저장하지 못했습니다</string>
     <string name="gatekeeper_connection_blocked">MaxTune Remote에서 연결을 차단했습니다. 이 앱이 공식 MaxTune 빌드인지 확인할 수 없습니다. https://github.com/dineaca/MaxTune 또는 https://t.me/maxtune 에서 공식 빌드를 설치하세요.</string>
+    <string name="content_language_desc">섹션 제목, 재생목록 이름, 아티스트 이름 등 YouTube Music에서 불러오는 콘텐츠의 언어입니다. 앱의 언어는 바뀌지 않습니다.</string>
+    <string name="content_country_desc">YouTube Music이 추천, 차트, 새 음반을 표시할 때 기준으로 삼는 국가입니다. 현재 위치에서 차단된 곡이 풀리지는 않습니다.</string>
 </resources>

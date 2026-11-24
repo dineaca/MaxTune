@@ -1232,4 +1232,6 @@
     <string name="scheduled_backup_load_failed">De instellingen voor geplande back-ups konden niet worden geladen</string>
     <string name="scheduled_backup_update_failed">De instellingen voor geplande back-ups konden niet worden opgeslagen</string>
     <string name="gatekeeper_connection_blocked">Verbinding geblokkeerd door MaxTune Remote. Deze app kon niet worden geverifieerd als een officiële MaxTune-build. Installeer een officiële build via https://github.com/dineaca/MaxTune of https://t.me/maxtune.</string>
+    <string name="content_language_desc">Taal van de inhoud die uit YouTube Music wordt geladen, zoals sectietitels en namen van playlists en artiesten. De taal van de app verandert hierdoor niet.</string>
+    <string name="content_country_desc">Land waarvan YouTube Music de aanbevelingen, hitlijsten en nieuwe releases toont. Nummers die op jouw locatie geblokkeerd zijn, worden hierdoor niet beschikbaar.</string>
 </resources>

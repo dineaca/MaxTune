@@ -179,6 +179,7 @@ fun ContentSettings(
             item {
                 ListPreference(
                     title = { Text(stringResource(R.string.content_language)) },
+                    description = stringResource(R.string.content_language_desc),
                     icon = { Icon(painterResource(R.drawable.language), null) },
                     selectedValue = contentLanguage,
                     values = listOf(SYSTEM_DEFAULT) + LanguageCodeToName.keys.toList(),
@@ -206,6 +207,7 @@ fun ContentSettings(
             item {
                 ListPreference(
                     title = { Text(stringResource(R.string.content_country)) },
+                    description = stringResource(R.string.content_country_desc),
                     icon = { Icon(painterResource(R.drawable.location_on), null) },
                     selectedValue = contentCountry,
                     values = listOf(SYSTEM_DEFAULT) + CountryCodeToName.keys.toList(),

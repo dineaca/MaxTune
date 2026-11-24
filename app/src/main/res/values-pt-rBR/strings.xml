@@ -1249,4 +1249,6 @@
     <string name="onboarding_login_playback_title">Reprodução melhor</string>
     <string name="onboarding_login_playback_desc">Use o contexto da sua conta para uma reprodução mais confiável.</string>
     <string name="onboarding_login_skip">Pular por enquanto</string>
+    <string name="content_language_desc">Idioma do conteúdo carregado do YouTube Music, como títulos de seções e nomes de playlists e artistas. Não altera o idioma do app.</string>
+    <string name="content_country_desc">País cujas recomendações, paradas e lançamentos o YouTube Music mostra. Não desbloqueia músicas bloqueadas na sua localização.</string>
 </resources>

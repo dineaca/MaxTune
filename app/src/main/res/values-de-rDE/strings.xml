@@ -1231,4 +1231,6 @@
     <string name="onboarding_permission_network_desc">Musik streamen, Cover laden und Online-Inhalte der App prüfen.</string>
     <string name="onboarding_permission_playback_service_desc">Musik zuverlässig weiterspielen lassen, wenn MaxTune im Hintergrund läuft.</string>
     <string name="onboarding_permission_audio_settings_desc">Audioverhalten der Wiedergabe anpassen und leichtes haptisches Feedback geben.</string>
+    <string name="content_language_desc">Sprache der von YouTube Music geladenen Inhalte, etwa Abschnittstitel, Playlist-Namen und Künstlernamen. Die Sprache der App ändert sich dadurch nicht.</string>
+    <string name="content_country_desc">Land, dessen Empfehlungen, Charts und Neuerscheinungen YouTube Music anzeigt. Titel, die an deinem Standort gesperrt sind, werden dadurch nicht freigeschaltet.</string>
 </resources>

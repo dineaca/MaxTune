@@ -1231,4 +1231,6 @@
     <string name="scheduled_backup_load_failed">Planlı ehtiyat nüsxə parametrləri yüklənə bilmədi</string>
     <string name="scheduled_backup_update_failed">Planlı ehtiyat nüsxə parametrləri saxlanıla bilmədi</string>
     <string name="gatekeeper_connection_blocked">Bağlantı MaxTune Remote tərəfindən bloklandı. Bu tətbiqin rəsmi MaxTune quruluşu olduğunu yoxlamaq mümkün olmadı. Rəsmi quruluşu https://github.com/dineaca/MaxTune və ya https://t.me/maxtune ünvanından quraşdırın.</string>
+    <string name="content_language_desc">YouTube Music-dən yüklənən məzmunun dili, məsələn bölmə başlıqları, pleylist və ifaçı adları. Tətbiqin dilini dəyişmir.</string>
+    <string name="content_country_desc">YouTube Music-in tövsiyələrini, çartlarını və yeni buraxılışlarını göstərdiyi ölkə. Olduğunuz yerdə bloklanmış mahnıları açmır.</string>
 </resources>

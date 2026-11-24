@@ -1230,4 +1230,6 @@
     <string name="scheduled_backup_load_failed">திட்டமிட்ட காப்புப் பிரதி அமைப்புகளை ஏற்ற முடியவில்லை</string>
     <string name="scheduled_backup_update_failed">திட்டமிட்ட காப்புப் பிரதி அமைப்புகளைச் சேமிக்க முடியவில்லை</string>
     <string name="gatekeeper_connection_blocked">MaxTune Remote இணைப்பைத் தடுத்தது. இந்தச் செயலியை அதிகாரப்பூர்வ MaxTune பதிப்பாகச் சரிபார்க்க முடியவில்லை. https://github.com/dineaca/MaxTune அல்லது https://t.me/maxtune இலிருந்து அதிகாரப்பூர்வ பதிப்பை நிறுவவும்.</string>
+    <string name="content_language_desc">பிரிவுத் தலைப்புகள், பிளேலிஸ்ட் மற்றும் கலைஞர் பெயர்கள் போன்ற YouTube Music இலிருந்து ஏற்றப்படும் உள்ளடக்கத்தின் மொழி. செயலியின் மொழியை இது மாற்றாது.</string>
+    <string name="content_country_desc">YouTube Music எந்த நாட்டின் பரிந்துரைகள், தரவரிசைகள் மற்றும் புதிய வெளியீடுகளைக் காட்டும் என்பதைத் தீர்மானிக்கிறது. உங்கள் இடத்தில் தடுக்கப்பட்ட பாடல்களை இது திறக்காது.</string>
 </resources>

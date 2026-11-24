@@ -1214,4 +1214,6 @@
     </plurals>
     <string name="sort_by_average_played">Rata-rata diputar</string>
     <string name="scheduled_backup_restore_location_reminder">Pilih lagi lokasi cadangan di Pencadangan dan Pemulihan untuk melanjutkan pencadangan terjadwal.</string>
+    <string name="content_language_desc">Bahasa konten yang dimuat dari YouTube Music, seperti judul bagian, nama playlist, dan nama artis. Tidak mengubah bahasa aplikasi.</string>
+    <string name="content_country_desc">Negara yang rekomendasi, tangga lagu, dan rilis barunya ditampilkan YouTube Music. Tidak membuka lagu yang diblokir di lokasi Anda.</string>
 </resources>

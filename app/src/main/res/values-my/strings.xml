@@ -1214,4 +1214,6 @@
     <string name="scheduled_backup_load_failed">အချိန်ဇယားဖြင့် အရန်သိမ်းမှု ဆက်တင်များကို ဖွင့်၍ မရပါ</string>
     <string name="scheduled_backup_update_failed">အချိန်ဇယားဖြင့် အရန်သိမ်းမှု ဆက်တင်များကို သိမ်းဆည်း၍ မရပါ</string>
     <string name="gatekeeper_connection_blocked">MaxTune Remote က ချိတ်ဆက်မှုကို ပိတ်ပင်ထားသည်။ ဤအက်ပ်သည် တရားဝင် MaxTune ဗားရှင်းဖြစ်ကြောင်း အတည်မပြုနိုင်ပါ။ https://github.com/dineaca/MaxTune သို့မဟုတ် https://t.me/maxtune မှ တရားဝင်ဗားရှင်းကို ထည့်သွင်းပါ။</string>
+    <string name="content_language_desc">YouTube Music မှ ရယူသော အကြောင်းအရာ၏ ဘာသာစကား၊ ဥပမာ ကဏ္ဍခေါင်းစဉ်များ၊ ပလေးလစ်နှင့် အနုပညာရှင်အမည်များ။ အက်ပ်၏ ဘာသာစကားကို မပြောင်းပါ။</string>
+    <string name="content_country_desc">YouTube Music က အကြံပြုချက်များ၊ ချတ်များနှင့် အသစ်ထွက်များကို ပြသပေးမည့် နိုင်ငံ။ သင့်တည်နေရာတွင် ပိတ်ထားသော သီချင်းများကို ဖွင့်မပေးပါ။</string>
 </resources>

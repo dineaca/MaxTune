@@ -1231,4 +1231,6 @@
     <string name="scheduled_backup_load_failed">निर्धारित बैकअप सेटिंग्स लोड नहीं हो सकीं</string>
     <string name="scheduled_backup_update_failed">निर्धारित बैकअप सेटिंग्स सहेजी नहीं जा सकीं</string>
     <string name="gatekeeper_connection_blocked">MaxTune Remote ने कनेक्शन ब्लॉक कर दिया। इस ऐप को आधिकारिक MaxTune बिल्ड के रूप में सत्यापित नहीं किया जा सका। https://github.com/dineaca/MaxTune या https://t.me/maxtune से आधिकारिक बिल्ड इंस्टॉल करें।</string>
+    <string name="content_language_desc">YouTube Music से लोड होने वाली सामग्री की भाषा, जैसे अनुभागों के शीर्षक, प्लेलिस्ट और कलाकारों के नाम। इससे ऐप की भाषा नहीं बदलती।</string>
+    <string name="content_country_desc">वह देश जिसके सुझाव, चार्ट और नई रिलीज़ YouTube Music दिखाता है। इससे आपके स्थान पर अवरुद्ध गाने उपलब्ध नहीं होते।</string>
 </resources>

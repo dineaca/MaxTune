@@ -1230,4 +1230,6 @@
     </plurals>
     <string name="sort_by_average_played">Media de riprodutziones</string>
     <string name="scheduled_backup_restore_location_reminder">Sèbera de nou sa positzione de sa còpia de seguresa in Còpia de seguresa e ripristinu pro torrare a ativare is còpias programmadas.</string>
+    <string name="content_language_desc">Limba de su cuntenutu carrigadu dae YouTube Music, comente is tìtulos de is setziones e is nòmines de is playlist e de is artistas. Non càmbiat sa limba de s\'aplicatzione.</string>
+    <string name="content_country_desc">Paisu de su cale YouTube Music ammustrat is cussìgios, is classìficas e is essidas noas. Non isblocat is cantzones blocadas in ue ses tue.</string>
 </resources>

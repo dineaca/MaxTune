@@ -1230,4 +1230,6 @@
     <string name="scheduled_backup_load_failed">پروقرامی یئدک تنظیملرینی یوکلمک اولمادی</string>
     <string name="scheduled_backup_update_failed">پروقرامی یئدک تنظیملرینی ساخلاماق اولمادی</string>
     <string name="gatekeeper_connection_blocked">MaxTune Remote طرفیندن باغلانتی بلوکلاندی. بو برنامه‌نین رسمی MaxTune نسخه‌سی اولدوغونو یوخلاماق اولمادی. https://github.com/dineaca/MaxTune و یا https://t.me/maxtune ادرسیندن رسمی نسخه‌نی قورون.</string>
+    <string name="content_language_desc">YouTube Music-دن یوکلنن مزمونون دیلی، مثلاً بؤلوم باشلیقلاری، پلی‌لیست و صنعتچی آدلاری. برنامه‌نین دیلینی دَییشمیر.</string>
+    <string name="content_country_desc">YouTube Music-ین تؤصیه‌لرینی، چارتلارینی و یئنی بوراخیلیشلارینی گؤستردیگی اؤلکه. اولدوغونوز یئرده بلوکلانمیش ماهنیلاری آچمیر.</string>
 </resources>

@@ -1230,4 +1230,6 @@
     <string name="scheduled_backup_load_failed">Mîhengên yedekirina bi plan nehatin barkirin</string>
     <string name="scheduled_backup_update_failed">Mîhengên yedekirina bi plan nehatin tomarkirin</string>
     <string name="gatekeeper_connection_blocked">Girêdan ji aliyê MaxTune Remote ve hat astengkirin. Nehat piştrastkirin ku ev sepan çêkirinek fermî ya MaxTune ye. Çêkirinek fermî ji https://github.com/dineaca/MaxTune an https://t.me/maxtune saz bike.</string>
+    <string name="content_language_desc">Zimanê naveroka ku ji YouTube Music tê barkirin, wek sernavên beşan, navên lîsteyên lêdanê û hunermendan. Zimanê sepanê naguherîne.</string>
+    <string name="content_country_desc">Welatê ku YouTube Music pêşniyar, lîsteyên herî baş û weşanên nû yên wî nîşan dide. Stranên ku li cihê te hatine astengkirin venake.</string>
 </resources>

@@ -1215,4 +1215,6 @@
     <string name="onboarding_login_playback_title">更好的播放体验</string>
     <string name="onboarding_login_playback_desc">利用你的账号信息，获得更稳定可靠的播放体验。</string>
     <string name="onboarding_login_skip">暂时跳过</string>
+    <string name="content_language_desc">从 YouTube Music 加载的内容所用的语言，例如版块标题、播放列表名称和艺人名称。不会更改应用的语言。</string>
+    <string name="content_country_desc">YouTube Music 会显示该国家/地区的推荐、排行榜和新发行内容。不会解锁在你所在地区被屏蔽的歌曲。</string>
 </resources>
