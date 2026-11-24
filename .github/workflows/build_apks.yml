@@ -93,7 +93,13 @@ jobs:
             export NIGHTLY_BUILD_HASH="${GITHUB_SHA::7}"
           fi
           chmod +x gradlew
-          ./gradlew --console=plain "assemble$(capitalize "$DISTRIBUTION")$(capitalize "$DEVICE")Release"
+          # Hosted runners of a private repository have about 7 GB of memory. The 4 GB Gradle daemon
+          # plus the 4 GB Kotlin daemon of gradle.properties get the runner killed ("received a
+          # shutdown signal"), so CI compiles Kotlin inside the Gradle daemon and uses one heap.
+          ./gradlew --console=plain --max-workers=2 \
+            "-Dorg.gradle.jvmargs=-Xmx4608M -Dfile.encoding=UTF-8 -Djava.awt.headless=true -XX:+UseParallelGC" \
+            -Pkotlin.compiler.execution.strategy=in-process \
+            "assemble$(capitalize "$DISTRIBUTION")$(capitalize "$DEVICE")Release"
 
       - name: Sign APKs
         shell: bash

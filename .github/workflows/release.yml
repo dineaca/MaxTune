@@ -96,7 +96,11 @@ jobs:
           # Builds every GMS mobile APK (per-ABI splits and universal) and records their checksums.
           # --no-build-cache: the second build must recompile, not reuse the first build's outputs.
           build_and_hash() {
-            ./gradlew --console=plain --no-build-cache clean assembleGmsMobileRelease
+            # Same memory limits as build_apks.yml: one 4.5 GB heap fits a private repository's runner.
+            ./gradlew --console=plain --no-build-cache --max-workers=2 \
+              "-Dorg.gradle.jvmargs=-Xmx4608M -Dfile.encoding=UTF-8 -Djava.awt.headless=true -XX:+UseParallelGC" \
+              -Pkotlin.compiler.execution.strategy=in-process \
+              clean assembleGmsMobileRelease
             local metadata
             metadata="$(find app/build/outputs/apk -path '*/release/output-metadata.json' -print -quit)"
             if [ -z "$metadata" ]; then
