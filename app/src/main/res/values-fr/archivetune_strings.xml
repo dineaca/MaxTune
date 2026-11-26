@@ -1030,4 +1030,15 @@
     <string name="canvas_cache_desc">Les vidéos sont lues hors ligne. Les plus anciennes sont supprimées lorsque le cache est plein.</string>
     <string name="canvas_settings_load_failed">Impossible de charger les paramètres du canvas</string>
     <string name="canvas_settings_update_failed">Impossible de mettre à jour les paramètres du canvas</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="one">En pause — %d titre de la sauvegarde restaurée attend d\'être téléchargé</item>
+        <item quantity="many">En pause — %d titres de la sauvegarde restaurée attendent d\'être téléchargés</item>
+        <item quantity="other">En pause — %d titres de la sauvegarde restaurée attendent d\'être téléchargés</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">Téléchargement des titres de la sauvegarde restaurée</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="one">Téléchargement des titres de la sauvegarde restaurée — %d titre n\'a pas pu être téléchargé</item>
+        <item quantity="many">Téléchargement des titres de la sauvegarde restaurée — %d titres n\'ont pas pu être téléchargés</item>
+        <item quantity="other">Téléchargement des titres de la sauvegarde restaurée — %d titres n\'ont pas pu être téléchargés</item>
+    </plurals>
 </resources>

@@ -1267,4 +1267,5 @@
     <string name="gatekeeper_connection_blocked">Povezavo je blokiral MaxTune Remote. Te aplikacije ni bilo mogoče preveriti kot uradne različice MaxTune. Namestite uradno različico z https://github.com/dineaca/MaxTune ali https://t.me/maxtune.</string>
     <string name="content_language_desc">Jezik vsebine, naložene iz YouTube Music, na primer naslovov razdelkov ter imen seznamov predvajanja in izvajalcev. Jezika aplikacije ne spremeni.</string>
     <string name="content_country_desc">Država, katere priporočila, lestvice in nove izdaje prikazuje YouTube Music. Ne odklene skladb, ki so blokirane na vaši lokaciji.</string>
+    <string name="login_use_device_account">Uporabi račun v tej napravi</string>
 </resources>

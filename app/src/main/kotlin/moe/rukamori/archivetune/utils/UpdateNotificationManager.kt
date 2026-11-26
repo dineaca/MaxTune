@@ -115,7 +115,8 @@ object UpdateNotificationManager {
                     appContext.dataStore.edit { it.remove(AvailableUpdateVersionKey) }
                 }
 
-                if (preferences[AutoCheckUpdatesKey] != true) {
+                // Enabled by default: only an explicit "off" disables the automatic check.
+                if (preferences[AutoCheckUpdatesKey] == false) {
                     cancelPeriodicUpdateCheck(appContext)
                     return@launch
                 }

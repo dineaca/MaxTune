@@ -1019,4 +1019,13 @@
     <string name="canvas_cache_desc">Vîdyo negirêdayî tên lêdan. Gava pêşbîr tije be, vîdyoyên herî kevn tên rakirin.</string>
     <string name="canvas_settings_load_failed">Mîhengên canvas nehatin barkirin</string>
     <string name="canvas_settings_update_failed">Mîhengên canvas nehatin nûkirin</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="one">Rawestiyaye — %d stran ji yedeka vegerandî li benda daxistinê ye</item>
+        <item quantity="other">Rawestiyaye — %d stran ji yedeka vegerandî li benda daxistinê ne</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">Stranên ji yedeka vegerandî têne daxistin</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="one">Stranên ji yedeka vegerandî têne daxistin — %d stran nehat daxistin</item>
+        <item quantity="other">Stranên ji yedeka vegerandî têne daxistin — %d stran nehatin daxistin</item>
+    </plurals>
 </resources>

@@ -1018,4 +1018,13 @@
     <string name="canvas_cache_desc">Video\'s worden offline afgespeeld. De oudste video\'s worden verwijderd wanneer de cache vol is.</string>
     <string name="canvas_settings_load_failed">Canvasinstellingen laden mislukt</string>
     <string name="canvas_settings_update_failed">Canvasinstellingen bijwerken mislukt</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="one">Gepauzeerd — %d nummer uit de herstelde back-up wacht om te downloaden</item>
+        <item quantity="other">Gepauzeerd — %d nummers uit de herstelde back-up wachten om te downloaden</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">Nummers uit herstelde back-up downloaden</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="one">Nummers uit herstelde back-up downloaden — %d nummer mislukt</item>
+        <item quantity="other">Nummers uit herstelde back-up downloaden — %d nummers mislukt</item>
+    </plurals>
 </resources>

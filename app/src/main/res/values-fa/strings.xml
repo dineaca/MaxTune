@@ -1233,4 +1233,5 @@
     <string name="gatekeeper_connection_blocked">اتصال توسط MaxTune Remote مسدود شد. تأیید نشد که این برنامه یک نسخه رسمی MaxTune است. یک نسخه رسمی را از https://github.com/dineaca/MaxTune یا https://t.me/maxtune نصب کنید.</string>
     <string name="content_language_desc">زبان محتوایی که از YouTube Music بارگیری می‌شود، مانند عنوان بخش‌ها و نام فهرست‌های پخش و هنرمندان. زبان برنامه را تغییر نمی‌دهد.</string>
     <string name="content_country_desc">کشوری که YouTube Music پیشنهادها، جدول‌های برتر و انتشارهای جدید آن را نشان می‌دهد. آهنگ‌هایی را که در محل شما مسدود هستند باز نمی‌کند.</string>
+    <string name="login_use_device_account">استفاده از حساب موجود در این دستگاه</string>
 </resources>

@@ -1029,4 +1029,13 @@
     <string name="auto_download_on_like_mode_liked_description">Every song you like is downloaded right away.</string>
     <string name="auto_download_on_like_mode_liked_more_description">Only the songs in \"Liked more songs\" are downloaded, which saves storage. Needs \"Liked more songs\" to be turned on.</string>
     <string name="auto_loading_folder_songs">Loading all songs in this folder…</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="one">Paused — %d song from the restored backup is waiting to be downloaded</item>
+        <item quantity="other">Paused — %d songs from the restored backup are waiting to be downloaded</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">Downloading restored songs from backup</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="one">Downloading restored songs from backup — %d song failed</item>
+        <item quantity="other">Downloading restored songs from backup — %d songs failed</item>
+    </plurals>
 </resources>

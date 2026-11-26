@@ -1029,4 +1029,15 @@
     <string name="canvas_cache_desc">הסרטונים מתנגנים במצב לא מקוון. הסרטונים הישנים ביותר נמחקים כשהמטמון מלא.</string>
     <string name="canvas_settings_load_failed">לא ניתן לטעון את הגדרות Canvas</string>
     <string name="canvas_settings_update_failed">לא ניתן לעדכן את הגדרות Canvas</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="one">מושהה — %d שיר מהגיבוי ששוחזר ממתין להורדה</item>
+        <item quantity="two">מושהה — %d שירים מהגיבוי ששוחזר ממתינים להורדה</item>
+        <item quantity="other">מושהה — %d שירים מהגיבוי ששוחזר ממתינים להורדה</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">מוריד שירים מגיבוי ששוחזר</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="one">מוריד שירים מגיבוי ששוחזר — הורדת %d שיר נכשלה</item>
+        <item quantity="two">מוריד שירים מגיבוי ששוחזר — הורדת %d שירים נכשלה</item>
+        <item quantity="other">מוריד שירים מגיבוי ששוחזר — הורדת %d שירים נכשלה</item>
+    </plurals>
 </resources>

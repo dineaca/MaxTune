@@ -1008,4 +1008,11 @@
     <string name="about_legal_notice_warranty">Program ini didistribusikan dengan harapan dapat bermanfaat, tetapi TANPA JAMINAN APA PUN; bahkan tanpa jaminan tersirat tentang KELAYAKAN UNTUK DIPERDAGANGKAN atau KESESUAIAN UNTUK TUJUAN TERTENTU. Lihat GNU General Public License untuk detail selengkapnya.</string>
     <string name="about_legal_notice_source">Kode sumber lengkap aplikasi ini tersedia di repositori MaxTune di GitHub.</string>
     <string name="about_legal_notice_trademark">MaxTune adalah versi modifikasi ArchiveTune yang tidak resmi dan dikelola secara independen. Aplikasi ini tidak berafiliasi dengan atau didukung oleh pengelola ArchiveTune. Nama dan merek ArchiveTune adalah milik pemiliknya dan tidak tercakup dalam GPL.</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="other">Dijeda — %d lagu dari cadangan yang dipulihkan menunggu untuk diunduh</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">Mengunduh lagu dari cadangan yang dipulihkan</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="other">Mengunduh lagu dari cadangan yang dipulihkan — %d lagu gagal diunduh</item>
+    </plurals>
 </resources>

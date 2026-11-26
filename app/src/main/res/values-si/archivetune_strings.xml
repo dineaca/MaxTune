@@ -1019,4 +1019,13 @@
     <string name="canvas_cache_desc">වීඩියෝ ඔෆ්ලයින් ප්ලේ වෙනවා. කෑෂ් එක පිරුණාම පරණම වීඩියෝ ඉවත් කරයි.</string>
     <string name="canvas_settings_load_failed">කැන්වස් සෙටින්ග්ස් ලෝඩ් කරන්න බැරි වුණා</string>
     <string name="canvas_settings_update_failed">කැන්වස් සෙටින්ග්ස් අප්ඩේට් කරන්න බැරි වුණා</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="one">විරාමයි — රිස්ටෝර් කළ බැකප් එකේ සින්දු %d ක් ඩවුන්ලෝඩ් වෙන්න බලාගෙන ඉන්නවා</item>
+        <item quantity="other">විරාමයි — රිස්ටෝර් කළ බැකප් එකේ සින්දු %d ක් ඩවුන්ලෝඩ් වෙන්න බලාගෙන ඉන්නවා</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">රිස්ටෝර් කළ බැකප් එකේ සින්දු ඩවුන්ලෝඩ් වෙමින්</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="one">රිස්ටෝර් කළ බැකප් එකේ සින්දු ඩවුන්ලෝඩ් වෙමින් — සින්දු %d ක් අසාර්ථක වුණා</item>
+        <item quantity="other">රිස්ටෝර් කළ බැකප් එකේ සින්දු ඩවුන්ලෝඩ් වෙමින් — සින්දු %d ක් අසාර්ථක වුණා</item>
+    </plurals>
 </resources>

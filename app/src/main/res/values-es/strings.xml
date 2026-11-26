@@ -1250,4 +1250,5 @@
     <string name="onboarding_login_skip">Omitir por ahora</string>
     <string name="content_language_desc">Idioma del contenido cargado desde YouTube Music, como los títulos de las secciones y los nombres de listas y artistas. No cambia el idioma de la aplicación.</string>
     <string name="content_country_desc">País cuyas recomendaciones, listas de éxitos y novedades muestra YouTube Music. No desbloquea las canciones bloqueadas en tu ubicación.</string>
+    <string name="login_use_device_account">Usar una cuenta de este dispositivo</string>
 </resources>

@@ -1217,4 +1217,5 @@
     <string name="gatekeeper_connection_blocked">Sambungan diblokir dening MaxTune Remote. Aplikasi iki ora bisa diverifikasi minangka build MaxTune resmi. Instal build resmi saka https://github.com/dineaca/MaxTune utawa https://t.me/maxtune.</string>
     <string name="content_language_desc">Basa konten sing dimuat saka YouTube Music, kayata judhul bagean, jeneng dhaptar lagu, lan jeneng artis. Ora ngowahi basa aplikasi.</string>
     <string name="content_country_desc">Negara sing rekomendasi, tangga lagu, lan rilis anyare ditampilake YouTube Music. Ora mbukak lagu sing diblokir ing panggonanmu.</string>
+    <string name="login_use_device_account">Gunakake akun ing piranti iki</string>
 </resources>

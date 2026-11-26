@@ -26,6 +26,8 @@ import moe.rukamori.archivetune.innertube.models.Artist
 import moe.rukamori.archivetune.innertube.models.PlaylistItem
 import moe.rukamori.archivetune.innertube.models.SongItem
 import moe.rukamori.archivetune.innertube.models.WatchEndpoint
+import moe.rukamori.archivetune.library.LibraryTopMix
+import moe.rukamori.archivetune.models.MediaMetadata
 import moe.rukamori.archivetune.models.SimilarRecommendation
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -282,6 +284,83 @@ class HomeAutoParityTest {
     }
 
     @Test
+    fun browseTree_listsNoHomeShelves_whenHomeReportedItselfEmpty() {
+        // Logged out with nothing listened to, Home is empty. The car listed its default shelves
+        // then, because an empty Home was treated like a Home that had never been opened.
+        val tree =
+            listOf(
+                AutoCustomFolder(
+                    id = AutoCustomFolder.HOME_FOLDER_ID,
+                    title = "Home",
+                    children =
+                        listOf(
+                            item("a", HomeSectionKeys.LIBRARY_TOP_MIXES),
+                            item("b", HomeSectionKeys.QUICK_PICKS),
+                            item("c", AutoItemKeys.topLevel(AutoTopLevelEntry.LIKED)),
+                        ),
+                ),
+            )
+
+        val reconciled = tree.withCurrentHomeSections(emptyList(), reported = true)
+
+        assertEquals(listOf(AutoItemKeys.topLevel(AutoTopLevelEntry.LIKED)), reconciled.childKeys())
+    }
+
+    @Test
+    fun browseTree_listsTopMixes_onlyWhenHomeReportsThem() {
+        val tree =
+            listOf(
+                AutoCustomFolder(
+                    id = AutoCustomFolder.HOME_FOLDER_ID,
+                    title = "Home",
+                    children =
+                        listOf(
+                            item("a", HomeSectionKeys.LIBRARY_TOP_MIXES),
+                            item("b", HomeSectionKeys.QUICK_PICKS),
+                        ),
+                ),
+            )
+
+        // Before Home has reported, nothing says whether there are mixes.
+        assertEquals(listOf(HomeSectionKeys.QUICK_PICKS), tree.withCurrentHomeSections(emptyList()).childKeys())
+        assertEquals(
+            listOf(HomeSectionKeys.QUICK_PICKS),
+            tree.withCurrentHomeSections(listOf(HomeSectionKeys.QUICK_PICKS)).childKeys(),
+        )
+        assertEquals(
+            listOf(HomeSectionKeys.LIBRARY_TOP_MIXES, HomeSectionKeys.QUICK_PICKS),
+            tree
+                .withCurrentHomeSections(listOf(HomeSectionKeys.LIBRARY_TOP_MIXES, HomeSectionKeys.QUICK_PICKS))
+                .childKeys(),
+        )
+    }
+
+    @Test
+    fun topMixesShelf_holdsOnePlayableEntryPerMix_andIsAbsentWithoutMixes() {
+        assertEquals(null, topMixesSnapshotSection(emptyList()))
+        assertEquals(null, topMixesSnapshotSection(listOf(topMix("empty", "Empty mix"))))
+
+        val shelf = topMixesSnapshotSection(listOf(topMix("m1", "Morning", "s1", "s2"), topMix("empty", "Empty mix")))!!
+
+        assertEquals(HomeSectionKeys.LIBRARY_TOP_MIXES, shelf.key)
+        assertTrue(shelf.items.isEmpty())
+        assertEquals(listOf("${HomeSectionKeys.LIBRARY_TOP_MIXES}/m1"), shelf.children.map { it.key })
+        val mix = shelf.children.single()
+        assertEquals("Morning", mix.title)
+        assertEquals(listOf("s1", "s2"), mix.items.map { it.id })
+        assertTrue(mix.items.all { it.type == HomeSnapshotItemType.LOCAL_SONG })
+        // Recorded and read back unchanged, so the car plays the songs the phone lists.
+        assertEquals(listOf(shelf), deserializeHomeContentSnapshot(serializeHomeContentSnapshot(listOf(shelf))))
+    }
+
+    @Test
+    fun emptyHome_isRecordedAsReported() {
+        // A blank preference means Home never reported; an empty Home must not look like that.
+        assertTrue(serializeHomeContentSnapshot(emptyList()).isNotBlank())
+        assertTrue(deserializeHomeContentSnapshot(serializeHomeContentSnapshot(emptyList())).isEmpty())
+    }
+
+    @Test
     fun androidAutoOnlyLabels_doNotSuppressTheMatchingYouTubeShelf() {
         // Reserving a label deletes the shelf of that name from the feed. Reserving one that only
         // Android Auto renders removed it from both surfaces at once.
@@ -303,6 +382,22 @@ class HomeAutoParityTest {
         id: String,
         key: String,
     ) = AutoFolderChild.Item(id = id, key = key)
+
+    private fun topMix(
+        id: String,
+        title: String,
+        vararg songIds: String,
+    ) = LibraryTopMix(
+        id = id,
+        title = title,
+        description = "",
+        tracks =
+            ImmutableList.copyOf(
+                songIds.map { songId ->
+                    MediaMetadata(id = songId, title = "Song $songId", artists = emptyList(), duration = 0)
+                },
+            ),
+    )
 
     private fun playlistItem(
         id: String,

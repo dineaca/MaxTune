@@ -1029,4 +1029,15 @@
     <string name="canvas_cache_desc">Os vídeos são reproduzidos offline. Os vídeos mais antigos são removidos quando o cache fica cheio.</string>
     <string name="canvas_settings_load_failed">Não foi possível carregar as configurações do canvas</string>
     <string name="canvas_settings_update_failed">Não foi possível atualizar as configurações do canvas</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="one">Pausado — %d música do backup restaurado aguardando download</item>
+        <item quantity="many">Pausado — %d músicas do backup restaurado aguardando download</item>
+        <item quantity="other">Pausado — %d músicas do backup restaurado aguardando download</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">Baixando músicas do backup restaurado</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="one">Baixando músicas do backup restaurado — %d música com falha</item>
+        <item quantity="many">Baixando músicas do backup restaurado — %d músicas com falha</item>
+        <item quantity="other">Baixando músicas do backup restaurado — %d músicas com falha</item>
+    </plurals>
 </resources>

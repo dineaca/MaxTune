@@ -7,9 +7,12 @@
 
 package moe.rukamori.archivetune.playback.stream
 
+import android.content.Context
 import android.os.Looper
 import android.os.SystemClock
 import androidx.annotation.WorkerThread
+import androidx.datastore.preferences.core.edit
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
@@ -19,7 +22,12 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.guava.future
+import moe.rukamori.archivetune.constants.InnerTubeCookieKey
+import moe.rukamori.archivetune.constants.VisitorDataKey
+import moe.rukamori.archivetune.innertube.PlaybackAuthState
+import moe.rukamori.archivetune.innertube.utils.hasYouTubeLoginCookie
 import moe.rukamori.archivetune.utils.YTPlayerUtils
+import moe.rukamori.archivetune.utils.dataStore
 import timber.log.Timber
 import java.io.InterruptedIOException
 import java.net.SocketTimeoutException
@@ -35,6 +43,7 @@ import kotlin.coroutines.coroutineContext
 class ResolveAudioStreamUseCase
     @Inject
     constructor(
+        @ApplicationContext private val context: Context,
         private val youtubeiRepository: YoutubeiStreamRepository,
     ) {
         private data class CacheKey(
@@ -354,7 +363,11 @@ class ResolveAudioStreamUseCase
                         authState = request.authState,
                     )
                 } else {
-                    request.authState
+                    // Logged out, the visitor ID is the whole identity of the player request, and
+                    // YouTube refuses nearly every track that arrives without one.
+                    YTPlayerUtils
+                        .ensureLoggedOutVisitorData(request.mediaId, request.authState)
+                        .also { persistLoggedOutVisitorData(request.authState, it) }
                 }
             return try {
                 youtubeiRepository.resolve(
@@ -363,9 +376,31 @@ class ResolveAudioStreamUseCase
                 )
             } catch (failure: Exception) {
                 coroutineContext.ensureActive()
-                if (!request.authState.hasLoginCookie ||
-                    (failure !is YTPlayerUtils.LoginRequiredForPlaybackException &&
-                        failure !is YTPlayerUtils.BotDetectionPlaybackException)
+                if (!request.authState.hasLoginCookie) {
+                    // "Sign in to confirm you're not a bot": YouTube no longer accepts this visitor
+                    // ID. A new one is requested and the track is resolved once more. Other login
+                    // demands (age-restricted or private tracks) are not caused by the ID.
+                    if (failure !is YTPlayerUtils.BotDetectionPlaybackException) throw failure
+                    val refreshedAuthState =
+                        YTPlayerUtils.ensureLoggedOutVisitorData(
+                            videoId = request.mediaId,
+                            authState = resolvedAuthState,
+                            rejected = true,
+                        )
+                    if (refreshedAuthState.hasLoginCookie ||
+                        refreshedAuthState.visitorData == resolvedAuthState.visitorData
+                    ) {
+                        throw failure
+                    }
+                    Timber.tag(TAG).i("Retrying logged-out playback of %s with a new visitor ID", request.mediaId)
+                    persistLoggedOutVisitorData(resolvedAuthState, refreshedAuthState)
+                    return youtubeiRepository.resolve(
+                        request = request.copy(authState = refreshedAuthState),
+                        priority = priority,
+                    )
+                }
+                if (failure !is YTPlayerUtils.LoginRequiredForPlaybackException &&
+                    failure !is YTPlayerUtils.BotDetectionPlaybackException
                 ) {
                     throw failure
                 }
@@ -381,6 +416,29 @@ class ResolveAudioStreamUseCase
                     request = request.copy(authState = refreshedAuthState),
                     priority = priority,
                 )
+            }
+        }
+
+        /**
+         * Saves a visitor ID obtained during logged-out resolution, so the next app start does not
+         * begin with the missing or refused one again. Nothing is written once an account is logged
+         * in: its visitor ID belongs to the login.
+         */
+        private suspend fun persistLoggedOutVisitorData(
+            previous: PlaybackAuthState,
+            current: PlaybackAuthState,
+        ) {
+            val visitorData = current.visitorData?.takeIf { it.isNotBlank() } ?: return
+            if (current.hasLoginCookie || visitorData == previous.visitorData) return
+            try {
+                context.dataStore.edit { preferences ->
+                    if (hasYouTubeLoginCookie(preferences[InnerTubeCookieKey])) return@edit
+                    preferences[VisitorDataKey] = visitorData
+                }
+            } catch (cancellation: CancellationException) {
+                throw cancellation
+            } catch (failure: Exception) {
+                Timber.tag(TAG).w(failure, "Could not save the logged-out visitor ID")
             }
         }
 

@@ -1250,4 +1250,5 @@
     <string name="scheduled_backup_restore_location_reminder">Alege din nou locația copiei de rezervă în Copie de rezervă și restaurare pentru a relua copiile de rezervă programate.</string>
     <string name="content_language_desc">Limba conținutului încărcat din YouTube Music, cum ar fi titlurile secțiunilor și numele playlisturilor și ale artiștilor. Nu schimbă limba aplicației.</string>
     <string name="content_country_desc">Țara ale cărei recomandări, topuri și lansări noi le afișează YouTube Music. Nu deblochează melodiile blocate în locul în care te afli.</string>
+    <string name="login_use_device_account">Folosește un cont de pe acest dispozitiv</string>
 </resources>

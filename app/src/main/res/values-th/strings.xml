@@ -1217,4 +1217,5 @@
     <string name="gatekeeper_connection_blocked">MaxTune Remote บล็อกการเชื่อมต่อ ไม่สามารถยืนยันได้ว่าแอปนี้เป็นบิลด์ MaxTune อย่างเป็นทางการ โปรดติดตั้งบิลด์อย่างเป็นทางการจาก https://github.com/dineaca/MaxTune หรือ https://t.me/maxtune</string>
     <string name="content_language_desc">ภาษาของเนื้อหาที่โหลดจาก YouTube Music เช่น ชื่อหมวด ชื่อเพลย์ลิสต์ และชื่อศิลปิน ไม่เปลี่ยนภาษาของแอป</string>
     <string name="content_country_desc">ประเทศที่ YouTube Music ใช้แสดงคำแนะนำ ชาร์ต และผลงานใหม่ ไม่ได้ปลดล็อกเพลงที่ถูกบล็อกในพื้นที่ของคุณ</string>
+    <string name="login_use_device_account">ใช้บัญชีบนอุปกรณ์นี้</string>
 </resources>

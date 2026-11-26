@@ -1019,4 +1019,13 @@
     <string name="canvas_cache_desc">ویدیوها به‌صورت آفلاین پخش می‌شوند. هنگام پر شدن کش، قدیمی‌ترین ویدیوها حذف می‌شوند.</string>
     <string name="canvas_settings_load_failed">بارگذاری تنظیمات کنواس ممکن نشد</string>
     <string name="canvas_settings_update_failed">به‌روزرسانی تنظیمات کنواس ممکن نشد</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="one">مکث شد — %d آهنگ از نسخه پشتیبان بازیابی‌شده در انتظار دانلود است</item>
+        <item quantity="other">مکث شد — %d آهنگ از نسخه پشتیبان بازیابی‌شده در انتظار دانلود هستند</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">در حال دانلود آهنگ‌های نسخه پشتیبان بازیابی‌شده</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="one">در حال دانلود آهنگ‌های نسخه پشتیبان بازیابی‌شده — دانلود %d آهنگ ناموفق بود</item>
+        <item quantity="other">در حال دانلود آهنگ‌های نسخه پشتیبان بازیابی‌شده — دانلود %d آهنگ ناموفق بود</item>
+    </plurals>
 </resources>

@@ -1232,4 +1232,5 @@
     <string name="gatekeeper_connection_blocked">A kapcsolatot a MaxTune Remote blokkolta. Ezt az alkalmazást nem sikerült hivatalos MaxTune-buildként ellenőrizni. Telepíts hivatalos buildet innen: https://github.com/dineaca/MaxTune vagy https://t.me/maxtune.</string>
     <string name="content_language_desc">A YouTube Music-ból betöltött tartalom nyelve, például a szakaszcímeké, a lejátszási listák és az előadók nevéé. Az alkalmazás nyelvét nem változtatja meg.</string>
     <string name="content_country_desc">Az az ország, amelynek ajánlásait, slágerlistáit és új megjelenéseit a YouTube Music megjeleníti. Nem oldja fel a tartózkodási helyeden letiltott dalokat.</string>
+    <string name="login_use_device_account">Az eszközön lévő fiók használata</string>
 </resources>

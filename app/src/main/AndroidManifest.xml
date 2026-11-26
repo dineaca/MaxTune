@@ -47,6 +47,10 @@
         <package android:name="com.google.android.apps.youtube.music" />
         <package android:name="com.google.android.youtube" />
         <package android:name="com.google.android.projection.gearhead" />
+        <!-- Lets the login screen see whether a Google account provider is installed (Play services
+             or MicroG RE), so it can offer the device's accounts in the system account chooser. -->
+        <package android:name="com.google.android.gms" />
+        <package android:name="app.revanced.android.gms" />
     </queries>
     <application
         android:name=".App"

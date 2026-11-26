@@ -1019,4 +1019,13 @@
     <string name="canvas_cache_desc">വീഡിയോകൾ ഓഫ്‌ലൈനിൽ പ്ലേ ചെയ്യും. കാഷെ നിറയുമ്പോൾ ഏറ്റവും പഴയ വീഡിയോകൾ നീക്കം ചെയ്യപ്പെടും.</string>
     <string name="canvas_settings_load_failed">കാൻവാസ് ക്രമീകരണങ്ങൾ ലോഡ് ചെയ്യാനായില്ല</string>
     <string name="canvas_settings_update_failed">കാൻവാസ് ക്രമീകരണങ്ങൾ അപ്ഡേറ്റ് ചെയ്യാനായില്ല</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="one">താൽക്കാലികമായി നിർത്തി — പുനഃസ്ഥാപിച്ച ബാക്കപ്പിലെ %d പാട്ട് ഡൗൺലോഡിനായി കാത്തിരിക്കുന്നു</item>
+        <item quantity="other">താൽക്കാലികമായി നിർത്തി — പുനഃസ്ഥാപിച്ച ബാക്കപ്പിലെ %d പാട്ടുകൾ ഡൗൺലോഡിനായി കാത്തിരിക്കുന്നു</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">പുനഃസ്ഥാപിച്ച ബാക്കപ്പിലെ പാട്ടുകൾ ഡൗൺലോഡ് ചെയ്യുന്നു</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="one">പുനഃസ്ഥാപിച്ച ബാക്കപ്പിലെ പാട്ടുകൾ ഡൗൺലോഡ് ചെയ്യുന്നു — %d പാട്ട് ഡൗൺലോഡ് ചെയ്യാനായില്ല</item>
+        <item quantity="other">പുനഃസ്ഥാപിച്ച ബാക്കപ്പിലെ പാട്ടുകൾ ഡൗൺലോഡ് ചെയ്യുന്നു — %d പാട്ടുകൾ ഡൗൺലോഡ് ചെയ്യാനായില്ല</item>
+    </plurals>
 </resources>

@@ -1019,4 +1019,13 @@
     <string name="canvas_cache_desc">वीडियो ऑफलाइन बजैत अछि। कैश भरि गेला पर सभसँ पुरान वीडियो हटाओल जाइत अछि।</string>
     <string name="canvas_settings_load_failed">कैनवस सेटिंग्स लोड नहि कएल जा सकल</string>
     <string name="canvas_settings_update_failed">कैनवस सेटिंग्स अपडेट नहि कएल जा सकल</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="one">रोकल गेल — पुनर्स्थापित बैकअपक %d गीत डाउनलोडक प्रतीक्षामे</item>
+        <item quantity="other">रोकल गेल — पुनर्स्थापित बैकअपक %d गीत डाउनलोडक प्रतीक्षामे</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">पुनर्स्थापित बैकअपक गीत डाउनलोड कएल जा रहल अछि</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="one">पुनर्स्थापित बैकअपक गीत डाउनलोड कएल जा रहल अछि — %d गीत डाउनलोड नहि भेल</item>
+        <item quantity="other">पुनर्स्थापित बैकअपक गीत डाउनलोड कएल जा रहल अछि — %d गीत डाउनलोड नहि भेल</item>
+    </plurals>
 </resources>

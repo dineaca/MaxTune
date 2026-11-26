@@ -1267,4 +1267,5 @@
     <string name="gatekeeper_connection_blocked">Připojení zablokováno službou MaxTune Remote. Tuto aplikaci se nepodařilo ověřit jako oficiální sestavení MaxTune. Nainstalujte oficiální sestavení z https://github.com/dineaca/MaxTune nebo https://t.me/maxtune.</string>
     <string name="content_language_desc">Jazyk obsahu načítaného z YouTube Music, například názvů sekcí, playlistů a interpretů. Jazyk aplikace se tím nemění.</string>
     <string name="content_country_desc">Země, jejíž doporučení, žebříčky a novinky YouTube Music zobrazuje. Neodemkne skladby, které jsou ve vaší oblasti blokované.</string>
+    <string name="login_use_device_account">Použít účet v tomto zařízení</string>
 </resources>

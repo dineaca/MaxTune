@@ -1007,4 +1007,11 @@
     <string name="canvas_cache_desc">วิดีโอเล่นแบบออฟไลน์ได้ วิดีโอที่เก่าที่สุดจะถูกลบเมื่อแคชเต็ม</string>
     <string name="canvas_settings_load_failed">ไม่สามารถโหลดการตั้งค่า Canvas ได้</string>
     <string name="canvas_settings_update_failed">ไม่สามารถอัปเดตการตั้งค่า Canvas ได้</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="other">หยุดชั่วคราว — %d เพลงจากข้อมูลสำรองที่กู้คืนกำลังรอดาวน์โหลด</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">กำลังดาวน์โหลดเพลงจากข้อมูลสำรองที่กู้คืน</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="other">กำลังดาวน์โหลดเพลงจากข้อมูลสำรองที่กู้คืน — ดาวน์โหลดไม่สำเร็จ %d เพลง</item>
+    </plurals>
 </resources>

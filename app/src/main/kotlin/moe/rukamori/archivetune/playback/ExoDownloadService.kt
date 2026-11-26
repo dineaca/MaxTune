@@ -23,12 +23,23 @@ import androidx.media3.exoplayer.offline.DownloadService
 import androidx.media3.exoplayer.scheduler.PlatformScheduler
 import androidx.media3.exoplayer.scheduler.Scheduler
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import moe.rukamori.archivetune.R
+import moe.rukamori.archivetune.db.MusicDatabase
+import moe.rukamori.archivetune.downloads.AutoDownloadTriggers
 import moe.rukamori.archivetune.downloads.DownloadReportNotifier
 import moe.rukamori.archivetune.downloads.RestoredDownloadsNotifications
 import moe.rukamori.archivetune.downloads.RestoredDownloadsRepository
+import moe.rukamori.archivetune.utils.reportException
 import timber.log.Timber
 import javax.inject.Inject
+import kotlin.coroutines.cancellation.CancellationException
 
 @AndroidEntryPoint
 class ExoDownloadService :
@@ -48,6 +59,15 @@ class ExoDownloadService :
     // Injected only to exist before any download runs; it reports finished runs on its own.
     @Inject
     lateinit var downloadReport: DownloadReportNotifier
+
+    @Inject
+    lateinit var database: MusicDatabase
+
+    private val labelScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+
+    // Main thread only, like the notification updates that read them.
+    private val songLabels = HashMap<String, String>()
+    private val loadingSongLabels = HashSet<String>()
 
     override fun onStartCommand(
         intent: Intent?,
@@ -112,16 +132,26 @@ class ExoDownloadService :
             Notification
                 .Builder(this, CHANNEL_ID)
                 .setSmallIcon(R.drawable.download)
-                .setContentTitle(getString(R.string.downloading))
-                .setContentText(contentText)
-                .setProgress(
-                    100 * activeDownloads.size,
-                    totalPercentage,
-                    !hasKnownProgress && activeDownloads.isNotEmpty(),
-                ).setOngoing(true)
+                .setOngoing(true)
                 .setShowWhen(false)
+        // The song named in the notification: the one being downloaded, else the next one waiting.
+        val currentDownload =
+            activeDownloads.firstOrNull { it.state == Download.STATE_DOWNLOADING } ?: activeDownloads.firstOrNull()
         val restoredStatus = restoredDownloads.status.value
+        val autoDownloadTrigger = currentDownload?.let { AutoDownloadTriggers.triggerOf(it.request.id) }
         if (restoredStatus != null && restoredDownloads.isDownloading()) {
+            // MaxTune • X of Y downloaded / Downloading restored songs from backup[ — K songs failed] /
+            // title - artist / progress
+            val downloadingText =
+                if (restoredStatus.failedCount > 0) {
+                    resources.getQuantityString(
+                        R.plurals.restored_downloads_notification_downloading_failed,
+                        restoredStatus.failedCount,
+                        restoredStatus.failedCount,
+                    )
+                } else {
+                    getString(R.string.restored_downloads_notification_downloading)
+                }
             builder
                 .setSubText(
                     getString(
@@ -129,6 +159,12 @@ class ExoDownloadService :
                         restoredStatus.completedCount,
                         restoredStatus.totalCount,
                     ),
+                ).setContentTitle(downloadingText)
+                .setContentText(currentDownload?.let(::songLabel))
+                .setProgress(
+                    100 * activeDownloads.size,
+                    totalPercentage,
+                    !hasKnownProgress && activeDownloads.isNotEmpty(),
                 ).addAction(
                     Notification.Action
                         .Builder(
@@ -144,8 +180,64 @@ class ExoDownloadService :
                             RestoredDownloadsNotifications.skipPendingIntent(this),
                         ).build(),
                 )
+        } else if (currentDownload != null && autoDownloadTrigger != null) {
+            // MaxTune • X of Y downloaded / name of the setting that started the download / title - artist / progress
+            val progress = AutoDownloadTriggers.progress(downloadUtil.downloads.value)
+            builder
+                .setSubText(
+                    getString(R.string.restored_downloads_summary, progress.completedCount, progress.totalCount),
+                ).setContentTitle(getString(autoDownloadTrigger.settingName))
+                .setContentText(songLabel(currentDownload))
+                .setProgress(
+                    100 * activeDownloads.size,
+                    totalPercentage,
+                    !hasKnownProgress && activeDownloads.isNotEmpty(),
+                )
+        } else {
+            builder
+                .setContentTitle(getString(R.string.downloading))
+                .setContentText(contentText)
+                .setProgress(
+                    100 * activeDownloads.size,
+                    totalPercentage,
+                    !hasKnownProgress && activeDownloads.isNotEmpty(),
+                )
         }
         return builder.build()
+    }
+
+    /**
+     * "Title - Artist" of the song [download] is for. The artist is read from the library off the main
+     * thread, so the first notification of a song shows its title only and the next update adds it.
+     */
+    private fun songLabel(download: Download): String {
+        val songId = download.request.id
+        songLabels[songId]?.let { return it }
+        val title = Util.fromUtf8Bytes(download.request.data)
+        if (loadingSongLabels.add(songId)) {
+            labelScope.launch {
+                val song =
+                    try {
+                        withContext(Dispatchers.IO) { database.song(songId).first() }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        reportException(e)
+                        null
+                    }
+                val songTitle = title.ifBlank { song?.song?.title.orEmpty() }
+                val artists = song?.artists?.joinToString { it.name }.orEmpty()
+                if (songLabels.size >= MAX_SONG_LABELS) songLabels.clear()
+                songLabels[songId] = if (artists.isBlank()) songTitle else "$songTitle - $artists"
+                loadingSongLabels -= songId
+            }
+        }
+        return title
+    }
+
+    override fun onDestroy() {
+        labelScope.cancel()
+        super.onDestroy()
     }
 
     /**
@@ -185,6 +277,7 @@ class ExoDownloadService :
         const val CHANNEL_ID = "download"
         const val NOTIFICATION_ID = 1
         const val JOB_ID = 1
+        private const val MAX_SONG_LABELS = 200
         const val REMOVE_ALL_PENDING_DOWNLOADS = "REMOVE_ALL_PENDING_DOWNLOADS"
         const val ACTION_RESUME_RESTORED_DOWNLOADS = "moe.rukamori.archivetune.action.RESUME_RESTORED_DOWNLOADS"
     }

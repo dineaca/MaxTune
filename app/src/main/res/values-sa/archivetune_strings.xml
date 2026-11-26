@@ -1019,4 +1019,13 @@
     <string name="canvas_cache_desc">चलचित्राणि ऑफ़्लाइन् वाद्यन्ते। कैश् पूर्णे सति प्राचीनतमानि चलचित्राणि निष्कास्यन्ते।</string>
     <string name="canvas_settings_load_failed">कैन्वास्-सेटिङ्ग्स् आरोपयितुं न शक्ताः</string>
     <string name="canvas_settings_update_failed">कैन्वास्-सेटिङ्ग्स् अद्यतनीकर्तुं न शक्ताः</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="one">विरामितम् — पुनःस्थापितबैकअपतः %d गीतं डाउनलोडार्थं प्रतीक्षते</item>
+        <item quantity="other">विरामितम् — पुनःस्थापितबैकअपतः %d गीतानि डाउनलोडार्थं प्रतीक्षन्ते</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">पुनःस्थापितबैकअपतः गीतानि डाउनलोड्यन्ते</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="one">पुनःस्थापितबैकअपतः गीतानि डाउनलोड्यन्ते — %d गीतं विफलम्</item>
+        <item quantity="other">पुनःस्थापितबैकअपतः गीतानि डाउनलोड्यन्ते — %d गीतानि विफलानि</item>
+    </plurals>
 </resources>

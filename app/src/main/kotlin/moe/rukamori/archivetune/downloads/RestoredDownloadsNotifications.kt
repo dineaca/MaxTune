@@ -45,20 +45,21 @@ internal class RestoredDownloadsNotifications(
         val manager = notificationManager ?: return
         if (!canPostNotifications()) return
         ensureChannel(manager)
+        val pausedText =
+            context.resources.getQuantityString(
+                R.plurals.restored_downloads_notification_paused,
+                status.remainingCount,
+                status.remainingCount,
+            )
         val notification =
             NotificationCompat
                 .Builder(context, ExoDownloadService.CHANNEL_ID)
                 .setSmallIcon(R.drawable.download)
-                .setContentTitle(context.getString(R.string.restored_downloads_title))
-                .setContentText(
-                    context.resources.getQuantityString(
-                        R.plurals.restored_downloads_paused,
-                        status.remainingCount,
-                        status.remainingCount,
-                    ),
-                ).setSubText(
+                // The header reads "MaxTune • X of Y downloaded"; the text below it is the whole body.
+                .setSubText(
                     context.getString(R.string.restored_downloads_summary, status.completedCount, status.totalCount),
-                ).setProgress(status.totalCount, status.completedCount, false)
+                ).setContentText(pausedText)
+                .setStyle(NotificationCompat.BigTextStyle().bigText(pausedText))
                 .setOnlyAlertOnce(true)
                 .setShowWhen(false)
                 .setAutoCancel(false)

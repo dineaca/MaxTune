@@ -1019,4 +1019,13 @@
     <string name="canvas_cache_desc">வீடியோக்கள் ஆஃப்லைனில் இசைக்கும். கேச் நிரம்பியதும் பழைய வீடியோக்கள் அகற்றப்படும்.</string>
     <string name="canvas_settings_load_failed">கேன்வாஸ் அமைப்புகளை ஏற்ற முடியவில்லை</string>
     <string name="canvas_settings_update_failed">கேன்வாஸ் அமைப்புகளைப் புதுப்பிக்க முடியவில்லை</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="one">இடைநிறுத்தப்பட்டது — மீட்டமைத்த காப்புப் பிரதியிலிருந்து %d பாடல் பதிவிறக்கத்திற்காகக் காத்திருக்கிறது</item>
+        <item quantity="other">இடைநிறுத்தப்பட்டது — மீட்டமைத்த காப்புப் பிரதியிலிருந்து %d பாடல்கள் பதிவிறக்கத்திற்காகக் காத்திருக்கின்றன</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">மீட்டமைத்த காப்புப் பிரதியிலிருந்து பாடல்கள் பதிவிறக்கப்படுகின்றன</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="one">மீட்டமைத்த காப்புப் பிரதியிலிருந்து பாடல்கள் பதிவிறக்கப்படுகின்றன — %d பாடலைப் பதிவிறக்க முடியவில்லை</item>
+        <item quantity="other">மீட்டமைத்த காப்புப் பிரதியிலிருந்து பாடல்கள் பதிவிறக்கப்படுகின்றன — %d பாடல்களைப் பதிவிறக்க முடியவில்லை</item>
+    </plurals>
 </resources>

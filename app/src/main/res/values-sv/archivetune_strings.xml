@@ -1019,4 +1019,13 @@
     <string name="canvas_cache_desc">Videor spelas upp offline. De äldsta videorna tas bort när cachen är full.</string>
     <string name="canvas_settings_load_failed">Det gick inte att läsa in canvas-inställningarna</string>
     <string name="canvas_settings_update_failed">Det gick inte att uppdatera canvas-inställningarna</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="one">Pausad — %d låt från den återställda säkerhetskopian väntar på nedladdning</item>
+        <item quantity="other">Pausad — %d låtar från den återställda säkerhetskopian väntar på nedladdning</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">Laddar ned låtar från återställd säkerhetskopia</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="one">Laddar ned låtar från återställd säkerhetskopia — %d låt misslyckades</item>
+        <item quantity="other">Laddar ned låtar från återställd säkerhetskopia — %d låtar misslyckades</item>
+    </plurals>
 </resources>

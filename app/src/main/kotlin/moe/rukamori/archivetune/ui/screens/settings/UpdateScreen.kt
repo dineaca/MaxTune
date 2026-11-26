@@ -140,7 +140,7 @@ fun UpdateScreen(
     val (autoCheckUpdates, onAutoCheckUpdatesChange) =
         rememberPreference(
             AutoCheckUpdatesKey,
-            defaultValue = false,
+            defaultValue = true,
         )
     val (updateCheckFrequency, onUpdateCheckFrequencyChange) =
         rememberEnumPreference(

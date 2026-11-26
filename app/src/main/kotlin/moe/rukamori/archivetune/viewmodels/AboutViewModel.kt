@@ -10,10 +10,12 @@ package moe.rukamori.archivetune.viewmodels
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Immutable
+import androidx.datastore.preferences.core.edit
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -21,6 +23,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import moe.rukamori.archivetune.App
 import moe.rukamori.archivetune.BuildConfig
 import moe.rukamori.archivetune.R
@@ -30,9 +33,13 @@ import moe.rukamori.archivetune.about.AboutTranslationContributor
 import moe.rukamori.archivetune.about.AboutTranslationContributorCollection
 import moe.rukamori.archivetune.about.FetchAboutDependencyLicensesUseCase
 import moe.rukamori.archivetune.about.FetchAboutTranslationContributorsUseCase
+import moe.rukamori.archivetune.constants.HasPressedStarKey
+import moe.rukamori.archivetune.constants.RemindAfterKey
 import moe.rukamori.archivetune.currentBuildHash
 import moe.rukamori.archivetune.utils.InstalledApkArchitecture
 import moe.rukamori.archivetune.utils.RepositoryMirror
+import moe.rukamori.archivetune.utils.dataStore
+import moe.rukamori.archivetune.utils.reportException
 import javax.inject.Inject
 
 sealed interface AboutScreenState {
@@ -272,6 +279,21 @@ class AboutViewModel
             if (uri.isBlank()) return
             // Links into MaxTune's GitHub repository open its GitLab mirror while GitHub is unavailable.
             viewModelScope.launch {
+                // Using the Donate or GitHub entry counts like the buttons of the "Support development"
+                // sheet (StarDialog): the sheet is not shown again.
+                if (uri == SupportSectionUrl || uri == RepositoryUrl) {
+                    try {
+                        withContext(Dispatchers.IO) {
+                            App.instance.dataStore.edit { prefs ->
+                                prefs[HasPressedStarKey] = true
+                                prefs[RemindAfterKey] = Int.MAX_VALUE
+                            }
+                        }
+                    } catch (throwable: Throwable) {
+                        if (throwable is CancellationException) throw throwable
+                        reportException(throwable)
+                    }
+                }
                 _effects.emit(AboutScreenEffect.OpenUri(RepositoryMirror.resolve(uri)))
             }
         }

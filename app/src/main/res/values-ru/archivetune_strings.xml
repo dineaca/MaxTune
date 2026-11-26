@@ -1041,4 +1041,17 @@
     <string name="canvas_cache_desc">Видео воспроизводятся офлайн. Когда кэш заполнен, самые старые видео удаляются.</string>
     <string name="canvas_settings_load_failed">Не удалось загрузить настройки анимированных обложек</string>
     <string name="canvas_settings_update_failed">Не удалось обновить настройки анимированных обложек</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="one">Пауза — %d песня из восстановленной копии ожидает скачивания</item>
+        <item quantity="few">Пауза — %d песни из восстановленной копии ожидают скачивания</item>
+        <item quantity="many">Пауза — %d песен из восстановленной копии ожидают скачивания</item>
+        <item quantity="other">Пауза — %d песни из восстановленной копии ожидают скачивания</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">Скачивание песен из восстановленной копии</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="one">Скачивание песен из восстановленной копии — не удалось скачать %d песню</item>
+        <item quantity="few">Скачивание песен из восстановленной копии — не удалось скачать %d песни</item>
+        <item quantity="many">Скачивание песен из восстановленной копии — не удалось скачать %d песен</item>
+        <item quantity="other">Скачивание песен из восстановленной копии — не удалось скачать %d песни</item>
+    </plurals>
 </resources>

@@ -1041,4 +1041,17 @@
     <string name="canvas_cache_desc">Videi se predvajajo brez povezave. Najstarejši videi se odstranijo, ko je predpomnilnik poln.</string>
     <string name="canvas_settings_load_failed">Nastavitev platna ni bilo mogoče naložiti</string>
     <string name="canvas_settings_update_failed">Nastavitev platna ni bilo mogoče posodobiti</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="one">Začasno ustavljeno — %d skladba iz obnovljene varnostne kopije čaka na prenos</item>
+        <item quantity="two">Začasno ustavljeno — %d skladbi iz obnovljene varnostne kopije čakata na prenos</item>
+        <item quantity="few">Začasno ustavljeno — %d skladbe iz obnovljene varnostne kopije čakajo na prenos</item>
+        <item quantity="other">Začasno ustavljeno — %d skladb iz obnovljene varnostne kopije čaka na prenos</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">Prenašanje skladb iz obnovljene varnostne kopije</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="one">Prenašanje skladb iz obnovljene varnostne kopije — %d skladba ni uspela</item>
+        <item quantity="two">Prenašanje skladb iz obnovljene varnostne kopije — %d skladbi nista uspeli</item>
+        <item quantity="few">Prenašanje skladb iz obnovljene varnostne kopije — %d skladbe niso uspele</item>
+        <item quantity="other">Prenašanje skladb iz obnovljene varnostne kopije — %d skladb ni uspelo</item>
+    </plurals>
 </resources>

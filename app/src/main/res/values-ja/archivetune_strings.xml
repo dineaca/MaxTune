@@ -1012,4 +1012,11 @@
     <string name="canvas_cache_desc">ビデオはオフラインで再生されます。キャッシュがいっぱいになると、最も古いビデオが削除されます。</string>
     <string name="canvas_settings_load_failed">キャンバス設定を読み込めませんでした</string>
     <string name="canvas_settings_update_failed">キャンバス設定を更新できませんでした</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="other">一時停止中 — 復元したバックアップの %d 曲がダウンロード待ち</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">復元したバックアップの曲をダウンロード中</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="other">復元したバックアップの曲をダウンロード中 — %d 曲のダウンロードに失敗しました</item>
+    </plurals>
 </resources>

@@ -1233,4 +1233,5 @@
     <string name="gatekeeper_connection_blocked">MaxTune Remote കണക്ഷൻ തടഞ്ഞു. ഈ ആപ്പ് ഒരു ഔദ്യോഗിക MaxTune ബിൽഡ് ആണെന്ന് സ്ഥിരീകരിക്കാൻ കഴിഞ്ഞില്ല. https://github.com/dineaca/MaxTune അല്ലെങ്കിൽ https://t.me/maxtune എന്നതിൽ നിന്ന് ഒരു ഔദ്യോഗിക ബിൽഡ് ഇൻസ്റ്റാൾ ചെയ്യുക.</string>
     <string name="content_language_desc">YouTube Music-ൽ നിന്ന് ലോഡ് ചെയ്യുന്ന ഉള്ളടക്കത്തിന്റെ ഭാഷ, ഉദാ. വിഭാഗ ശീർഷകങ്ങൾ, പ്ലേലിസ്റ്റുകളുടെയും കലാകാരന്മാരുടെയും പേരുകൾ. ആപ്പിന്റെ ഭാഷ മാറ്റില്ല.</string>
     <string name="content_country_desc">YouTube Music ശുപാർശകളും ചാർട്ടുകളും പുതിയ റിലീസുകളും കാണിക്കുന്ന രാജ്യം. നിങ്ങളുടെ സ്ഥലത്ത് തടഞ്ഞിരിക്കുന്ന ഗാനങ്ങൾ ഇത് ലഭ്യമാക്കില്ല.</string>
+    <string name="login_use_device_account">ഈ ഉപകരണത്തിലെ അക്കൗണ്ട് ഉപയോഗിക്കുക</string>
 </resources>

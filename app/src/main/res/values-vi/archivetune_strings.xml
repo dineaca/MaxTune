@@ -1002,4 +1002,11 @@
     <string name="canvas_cache_desc">Video phát ngoại tuyến. Các video cũ nhất sẽ bị xóa khi bộ nhớ đệm đầy.</string>
     <string name="canvas_settings_load_failed">Không thể tải cài đặt Canvas</string>
     <string name="canvas_settings_update_failed">Không thể cập nhật cài đặt Canvas</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="other">Đã tạm dừng — %d bài hát từ bản sao lưu đã khôi phục đang chờ tải xuống</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">Đang tải xuống bài hát từ bản sao lưu đã khôi phục</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="other">Đang tải xuống bài hát từ bản sao lưu đã khôi phục — không tải xuống được %d bài hát</item>
+    </plurals>
 </resources>

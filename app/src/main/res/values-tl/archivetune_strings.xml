@@ -1019,4 +1019,13 @@
     <string name="canvas_cache_desc">Napapatugtog offline ang mga video. Inaalis ang pinakalumang video kapag puno na ang cache.</string>
     <string name="canvas_settings_load_failed">Hindi ma-load ang mga setting ng canvas</string>
     <string name="canvas_settings_update_failed">Hindi ma-update ang mga setting ng canvas</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="one">Naka-pause — %d kanta mula sa naibalik na backup ang naghihintay na ma-download</item>
+        <item quantity="other">Naka-pause — %d kanta mula sa naibalik na backup ang naghihintay na ma-download</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">Dina-download ang mga kanta mula sa naibalik na backup</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="one">Dina-download ang mga kanta mula sa naibalik na backup — %d kanta ang nabigong ma-download</item>
+        <item quantity="other">Dina-download ang mga kanta mula sa naibalik na backup — %d kanta ang nabigong ma-download</item>
+    </plurals>
 </resources>

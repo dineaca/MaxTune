@@ -1233,4 +1233,5 @@
     <string name="onboarding_permission_audio_settings_desc">Audioverhalten der Wiedergabe anpassen und leichtes haptisches Feedback geben.</string>
     <string name="content_language_desc">Sprache der von YouTube Music geladenen Inhalte, etwa Abschnittstitel, Playlist-Namen und Künstlernamen. Die Sprache der App ändert sich dadurch nicht.</string>
     <string name="content_country_desc">Land, dessen Empfehlungen, Charts und Neuerscheinungen YouTube Music anzeigt. Titel, die an deinem Standort gesperrt sind, werden dadurch nicht freigeschaltet.</string>
+    <string name="login_use_device_account">Konto auf diesem Gerät verwenden</string>
 </resources>

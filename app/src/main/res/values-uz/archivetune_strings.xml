@@ -1019,4 +1019,13 @@
     <string name="canvas_cache_desc">Videolar oflayn ijro etiladi. Kesh to\'lganda eng eski videolar o\'chiriladi.</string>
     <string name="canvas_settings_load_failed">Canvas sozlamalarini yuklab bo\'lmadi</string>
     <string name="canvas_settings_update_failed">Canvas sozlamalarini yangilab bo\'lmadi</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="one">Pauza — tiklangan zaxiradagi %d ta qo\'shiq yuklab olinishini kutmoqda</item>
+        <item quantity="other">Pauza — tiklangan zaxiradagi %d ta qo\'shiq yuklab olinishini kutmoqda</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">Tiklangan zaxiradagi qo\'shiqlar yuklab olinmoqda</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="one">Tiklangan zaxiradagi qo\'shiqlar yuklab olinmoqda — %d ta qo\'shiqni yuklab olib bo\'lmadi</item>
+        <item quantity="other">Tiklangan zaxiradagi qo\'shiqlar yuklab olinmoqda — %d ta qo\'shiqni yuklab olib bo\'lmadi</item>
+    </plurals>
 </resources>

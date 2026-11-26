@@ -1041,4 +1041,17 @@
     <string name="canvas_cache_desc">Відео відтворюються офлайн. Найстаріші відео видаляються, коли кеш заповнений.</string>
     <string name="canvas_settings_load_failed">Не вдалося завантажити налаштування Canvas</string>
     <string name="canvas_settings_update_failed">Не вдалося оновити налаштування Canvas</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="one">Призупинено — %d пісня з відновленої резервної копії очікує завантаження</item>
+        <item quantity="few">Призупинено — %d пісні з відновленої резервної копії очікують завантаження</item>
+        <item quantity="many">Призупинено — %d пісень з відновленої резервної копії очікують завантаження</item>
+        <item quantity="other">Призупинено — %d пісні з відновленої резервної копії очікують завантаження</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">Завантаження пісень із відновленої резервної копії</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="one">Завантаження пісень із відновленої резервної копії — не вдалося завантажити %d пісню</item>
+        <item quantity="few">Завантаження пісень із відновленої резервної копії — не вдалося завантажити %d пісні</item>
+        <item quantity="many">Завантаження пісень із відновленої резервної копії — не вдалося завантажити %d пісень</item>
+        <item quantity="other">Завантаження пісень із відновленої резервної копії — не вдалося завантажити %d пісні</item>
+    </plurals>
 </resources>

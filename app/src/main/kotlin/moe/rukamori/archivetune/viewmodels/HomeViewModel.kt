@@ -18,6 +18,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.channels.Channel
@@ -40,6 +41,7 @@ import moe.rukamori.archivetune.constants.HideExplicitKey
 import moe.rukamori.archivetune.constants.HideVideoKey
 import moe.rukamori.archivetune.constants.HomeSectionCatalogKey
 import moe.rukamori.archivetune.constants.HomeSectionDescriptor
+import moe.rukamori.archivetune.constants.HomeSectionKeys
 import moe.rukamori.archivetune.constants.InnerTubeCookieKey
 import moe.rukamori.archivetune.constants.LibraryShortcut
 import moe.rukamori.archivetune.constants.MyTopFilter
@@ -59,12 +61,14 @@ import moe.rukamori.archivetune.home.HomeContentSnapshotKey
 import moe.rukamori.archivetune.home.HomeEvent
 import moe.rukamori.archivetune.home.HomePresentationPreferences
 import moe.rukamori.archivetune.home.HomeScreenState
+import moe.rukamori.archivetune.home.HomeSnapshotSection
 import moe.rukamori.archivetune.home.HomeUiState
 import moe.rukamori.archivetune.home.LoadPersonalizedQuickPicksUseCase
 import moe.rukamori.archivetune.home.ObserveHomePresentationPreferencesUseCase
 import moe.rukamori.archivetune.home.homeContentSnapshot
 import moe.rukamori.archivetune.home.reservedHomeSectionTitles
 import moe.rukamori.archivetune.home.serializeHomeContentSnapshot
+import moe.rukamori.archivetune.home.topMixesSnapshotSection
 import moe.rukamori.archivetune.innertube.YouTube
 import moe.rukamori.archivetune.innertube.models.AccountChannel
 import moe.rukamori.archivetune.innertube.models.EpisodeItem
@@ -77,6 +81,7 @@ import moe.rukamori.archivetune.innertube.models.filterVideo
 import moe.rukamori.archivetune.innertube.pages.HomePage
 import moe.rukamori.archivetune.innertube.utils.completed
 import moe.rukamori.archivetune.innertube.utils.hasYouTubeLoginCookie
+import moe.rukamori.archivetune.library.ObserveLibraryTopMixesUseCase
 import moe.rukamori.archivetune.models.SimilarRecommendation
 import moe.rukamori.archivetune.models.toMediaMetadata
 import moe.rukamori.archivetune.playback.DownloadUtil
@@ -93,6 +98,9 @@ import moe.rukamori.archivetune.utils.toPlaybackAuthState
 import timber.log.Timber
 import java.util.concurrent.atomic.AtomicLong
 import javax.inject.Inject
+
+/** How long Home has to stay empty before Android Auto is told that it has no shelves. */
+private const val EMPTY_HOME_SETTLE_MILLIS = 5_000L
 
 /** SQLite's limit on bound variables: id lists are queried in chunks of this size. */
 private const val SONGS_BY_ID_BATCH_SIZE = 900
@@ -222,6 +230,7 @@ class HomeViewModel
         private val filterAiContent: FilterAiContentUseCase,
         private val loadPersonalizedQuickPicksUseCase: LoadPersonalizedQuickPicksUseCase,
         private val downloadUtil: DownloadUtil,
+        private val observeLibraryTopMixes: ObserveLibraryTopMixesUseCase,
     ) : ViewModel() {
         private val isRefreshing = MutableStateFlow(false)
         private val isLoading = MutableStateFlow(false)
@@ -581,33 +590,68 @@ class HomeViewModel
             }
         }
 
+        /**
+         * Records what Home currently draws, for Android Auto to replay.
+         *
+         * An empty Home is recorded as well, as a snapshot without shelves. Leaving the previous
+         * snapshot in place then (or none at all) made the car list shelves the phone does not have,
+         * for example after logging out. While Home is loading or failed to load, nothing is known
+         * about its shelves and the last record stays.
+         */
+        @OptIn(FlowPreview::class)
         private fun publishHomeContentSnapshot() {
             viewModelScope.launch(Dispatchers.IO) {
                 val quickPicksLabel = context.getString(R.string.quick_picks)
                 val reservedTitles = reservedHomeSectionTitles { res -> context.getString(res) }
-                screenState
-                    .filterIsInstance<HomeScreenState.Success>()
-                    .filterNot { it.uiState.isRefreshing }
-                    .combine(libraryCollectionSnapshotItems()) { state, libraryCollections ->
-                        homeContentSnapshot(
-                            uiState = state.uiState,
-                            quickPicksLabel = quickPicksLabel,
-                            reservedTitles = reservedTitles,
-                            libraryCollections = libraryCollections,
-                        )
-                    }.filter { it.isNotEmpty() }
-                    .distinctUntilChanged()
+                val drawnHome =
+                    screenState
+                        .transform<HomeScreenState, HomeUiState?> { state ->
+                            if (state is HomeScreenState.Success) {
+                                if (!state.uiState.isRefreshing) emit(state.uiState)
+                            } else if (state is HomeScreenState.Empty) {
+                                emit(null)
+                            }
+                        }
+                        // Home is briefly empty between the end of a load and the arrival of shelves
+                        // that load after it; only an empty Home that lasts is recorded.
+                        .debounce { uiState -> if (uiState == null) EMPTY_HOME_SETTLE_MILLIS else 0L }
+                val topMixes =
+                    observeLibraryTopMixes().catch { throwable ->
+                        if (throwable is CancellationException) throw throwable
+                        reportException(throwable)
+                        emit(emptyList())
+                    }
+                combine(drawnHome, libraryCollectionSnapshotItems(), topMixes) { uiState, libraryCollections, mixes ->
+                    if (uiState == null) {
+                        emptyList<HomeSnapshotSection>()
+                    } else {
+                        // Home lists "Top mixes for you" first, and only while there are mixes.
+                        listOfNotNull(topMixesSnapshotSection(mixes)) +
+                            homeContentSnapshot(
+                                uiState = uiState,
+                                quickPicksLabel = quickPicksLabel,
+                                reservedTitles = reservedTitles,
+                                libraryCollections = libraryCollections,
+                            )
+                    }
+                }.distinctUntilChanged()
                     .collect { snapshot ->
                         runCatching {
                             val serialized = serializeHomeContentSnapshot(snapshot)
+                            // The catalog keeps listing the shelves of the Home feed only, as before:
+                            // Home adds "Top mixes for you" to them itself, and an empty catalog
+                            // reads back as the built-in shelves.
+                            val feedSections = snapshot.filterNot { it.key == HomeSectionKeys.LIBRARY_TOP_MIXES }
                             context.dataStore.edit { preferences ->
                                 if (preferences[HomeContentSnapshotKey] != serialized) {
                                     preferences[HomeContentSnapshotKey] = serialized
                                 }
-                                preferences[HomeSectionCatalogKey] =
-                                    serializeHomeSectionCatalog(
-                                        snapshot.map { HomeSectionDescriptor(it.key, it.title) },
-                                    )
+                                if (feedSections.isNotEmpty()) {
+                                    preferences[HomeSectionCatalogKey] =
+                                        serializeHomeSectionCatalog(
+                                            feedSections.map { HomeSectionDescriptor(it.key, it.title) },
+                                        )
+                                }
                             }
                         }.onFailure(::reportException)
                     }

@@ -1019,4 +1019,13 @@
     <string name="canvas_cache_desc">वीडियो ऑफ़लाइन चलते हैं। कैश भर जाने पर सबसे पुराने वीडियो हटा दिए जाते हैं।</string>
     <string name="canvas_settings_load_failed">कैनवास सेटिंग्स लोड नहीं हो सकीं</string>
     <string name="canvas_settings_update_failed">कैनवास सेटिंग्स अपडेट नहीं हो सकीं</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="one">रुका हुआ — पुनर्स्थापित बैकअप का %d गाना डाउनलोड होने की प्रतीक्षा में है</item>
+        <item quantity="other">रुका हुआ — पुनर्स्थापित बैकअप के %d गाने डाउनलोड होने की प्रतीक्षा में हैं</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">पुनर्स्थापित बैकअप के गाने डाउनलोड हो रहे हैं</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="one">पुनर्स्थापित बैकअप के गाने डाउनलोड हो रहे हैं — %d गाना डाउनलोड नहीं हो सका</item>
+        <item quantity="other">पुनर्स्थापित बैकअप के गाने डाउनलोड हो रहे हैं — %d गाने डाउनलोड नहीं हो सके</item>
+    </plurals>
 </resources>

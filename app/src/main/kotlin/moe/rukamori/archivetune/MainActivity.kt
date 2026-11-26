@@ -787,9 +787,15 @@ class MainActivity : ComponentActivity() {
                     }
 
                 if (shouldShowOnboarding) {
+                    // The main screen, which normally sets this, is not composed during onboarding.
+                    LaunchedEffect(useDarkTheme) {
+                        setSystemBarAppearance(useDarkTheme)
+                    }
                     if (showOnboardingLogin) {
                         CompositionLocalProvider(
-                            LocalPlayerAwareWindowInsets provides WindowInsets.systemBars,
+                            // The login page sits below its top bar, as it does in the main screen.
+                            LocalPlayerAwareWindowInsets provides
+                                WindowInsets.systemBars.add(WindowInsets(top = AppBarHeight)),
                         ) {
                             LoginScreen(
                                 navController = navController,
@@ -1489,7 +1495,9 @@ class MainActivity : ComponentActivity() {
                         val shouldShow =
                             withContext(Dispatchers.IO) {
                                 val hasPressed = dataStore[HasPressedStarKey] ?: false
-                                val remindAfter = dataStore[RemindAfterKey] ?: 3
+                                // Fresh install: first shown at the 30th launch. Later and dismiss move this
+                                // threshold forward; using a Donate/GitHub link sets hasPressed for good.
+                                val remindAfter = dataStore[RemindAfterKey] ?: 30
                                 !hasPressed && (dataStore[LaunchCountKey] ?: 0) >= remindAfter
                             }
 
@@ -1505,9 +1513,27 @@ class MainActivity : ComponentActivity() {
                         }
                     }
 
+                    // Hides the sheet and shows it again once that many more launches have passed.
+                    val postponeStarDialog: (Int) -> Unit = { launches ->
+                        coroutineScope.launch {
+                            try {
+                                withContext(Dispatchers.IO) {
+                                    dataStore.edit { prefs ->
+                                        prefs[RemindAfterKey] = (prefs[LaunchCountKey] ?: 0) + launches
+                                    }
+                                }
+                            } catch (e: Exception) {
+                                reportException(e)
+                            } finally {
+                                showStarDialog = false
+                            }
+                        }
+                    }
+
                     if (showStarDialog) {
                         StarDialog(
-                            onDismissRequest = { showStarDialog = false },
+                            // Swipe down, tap outside or back.
+                            onDismissRequest = { postponeStarDialog(10) },
                             onSupport = {
                                 coroutineScope.launch {
                                     try {
@@ -1524,22 +1550,7 @@ class MainActivity : ComponentActivity() {
                                     }
                                 }
                             },
-                            onLater = {
-                                coroutineScope.launch {
-                                    try {
-                                        val launch = withContext(Dispatchers.IO) { dataStore[LaunchCountKey] ?: 0 }
-                                        withContext(Dispatchers.IO) {
-                                            dataStore.edit { prefs ->
-                                                prefs[RemindAfterKey] = launch + 20
-                                            }
-                                        }
-                                    } catch (e: Exception) {
-                                        reportException(e)
-                                    } finally {
-                                        showStarDialog = false
-                                    }
-                                }
-                            },
+                            onLater = { postponeStarDialog(30) },
                         )
                     }
 

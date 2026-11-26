@@ -1018,4 +1018,13 @@
     <string name="canvas_cache_desc">ویڈیوز آف لائن چلتی ہیں۔ کیش بھر جانے پر سب سے پرانی ویڈیوز ہٹا دی جاتی ہیں۔</string>
     <string name="canvas_settings_load_failed">کینوس کی سیٹنگز لوڈ نہیں ہو سکیں</string>
     <string name="canvas_settings_update_failed">کینوس کی سیٹنگز اپ ڈیٹ نہیں ہو سکیں</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="one">وقفہ — بحال شدہ بیک اپ کا %d گیت ڈاؤنلوڈ ہونے کا منتظر ہے</item>
+        <item quantity="other">وقفہ — بحال شدہ بیک اپ کے %d گیت ڈاؤنلوڈ ہونے کے منتظر ہیں</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">بحال شدہ بیک اپ کے گیت ڈاؤنلوڈ ہو رہے ہیں</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="one">بحال شدہ بیک اپ کے گیت ڈاؤنلوڈ ہو رہے ہیں — %d گیت ڈاؤنلوڈ نہیں ہو سکا</item>
+        <item quantity="other">بحال شدہ بیک اپ کے گیت ڈاؤنلوڈ ہو رہے ہیں — %d گیت ڈاؤنلوڈ نہیں ہو سکے</item>
+    </plurals>
 </resources>

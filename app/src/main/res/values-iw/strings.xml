@@ -1251,4 +1251,5 @@
     <string name="gatekeeper_connection_blocked">החיבור נחסם על ידי MaxTune Remote. לא ניתן היה לאמת שהאפליקציה היא גרסה רשמית של MaxTune. התקן גרסה רשמית מ-https://github.com/dineaca/MaxTune או מ-https://t.me/maxtune.</string>
     <string name="content_language_desc">שפת התוכן שנטען מ-YouTube Music, כגון כותרות מקטעים ושמות של פלייליסטים ואמנים. אינה משנה את שפת האפליקציה.</string>
     <string name="content_country_desc">המדינה שאת ההמלצות, המצעדים והשחרורים החדשים שלה YouTube Music מציג. אינה פותחת שירים שחסומים במקום שבו אתה נמצא.</string>
+    <string name="login_use_device_account">שימוש בחשבון שבמכשיר הזה</string>
 </resources>

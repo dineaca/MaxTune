@@ -1019,4 +1019,13 @@
     <string name="canvas_cache_desc">A videók offline is lejátszhatók. A gyorsítótár megtelésekor a legrégebbi videók törlődnek.</string>
     <string name="canvas_settings_load_failed">A canvas-beállítások nem tölthetők be</string>
     <string name="canvas_settings_update_failed">A canvas-beállítások nem frissíthetők</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="one">Szüneteltetve — a visszaállított mentésből %d szám letöltésre vár</item>
+        <item quantity="other">Szüneteltetve — a visszaállított mentésből %d szám letöltésre vár</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">Visszaállított mentésből származó számok letöltése</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="one">Visszaállított mentésből származó számok letöltése — %d szám letöltése sikertelen</item>
+        <item quantity="other">Visszaállított mentésből származó számok letöltése — %d szám letöltése sikertelen</item>
+    </plurals>
 </resources>

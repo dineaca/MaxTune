@@ -1051,7 +1051,9 @@ class MediaLibrarySessionCallback
                                         null, drawableUri(homeSectionIconRes(key)), MediaMetadata.MEDIA_TYPE_FOLDER_MIXED)
                                 }
                             }.ifEmpty {
-                                listOf(
+                                // These stand in only until Home has recorded its shelves. A recorded
+                                // Home without shelves is empty on the phone and stays empty here.
+                                if (isHomeSnapshotReported()) emptyList<MediaItem>() else listOf(
                                 queueMediaItem(
                                     MusicService.HOME_QUICK_PICKS,
                                     context.getString(R.string.quick_picks),
@@ -2708,11 +2710,19 @@ class MediaLibrarySessionCallback
             return parsed
         }
 
+        /**
+         * Whether Home has recorded its shelves. A recorded snapshot without shelves is an empty
+         * Home, which is different from Home never having been opened.
+         */
+        private fun isHomeSnapshotReported(): Boolean =
+            context.dataStore.get(HomeContentSnapshotKey, "").isNotBlank()
+
         private suspend fun hydrateHomeForAuto() {
-            // A phone snapshot is authoritative, including its mixed shelves and recommendation groups.
-            if (homeHydrationStarted || homeSnapshot().isNotEmpty()) return
+            // A phone snapshot is authoritative, including its mixed shelves and recommendation groups,
+            // and including an empty one: the car must not fill a Home that the phone shows empty.
+            if (homeHydrationStarted || isHomeSnapshotReported()) return
             homeHydrationMutex.withLock {
-                if (homeHydrationStarted || homeSnapshot().isNotEmpty()) return
+                if (homeHydrationStarted || isHomeSnapshotReported()) return
                 runCatching {
                     val page = YouTube.home().getOrThrow()
                     val complete = loadHomeFeedContinuations(page) { continuation ->
@@ -2764,7 +2774,7 @@ class MediaLibrarySessionCallback
                     }
                     if (sections.isNotEmpty()) context.dataStore.edit { preferences ->
                         // The phone may publish while the network request is in flight.
-                        if (deserializeHomeContentSnapshot(preferences[HomeContentSnapshotKey]).isNotEmpty()) return@edit
+                        if (!preferences[HomeContentSnapshotKey].isNullOrBlank()) return@edit
                         preferences[HomeContentSnapshotKey] = serializeHomeContentSnapshot(sections)
                         preferences[HomeSectionCatalogKey] = serializeHomeSectionCatalog(
                             sections.map { HomeSectionDescriptor(it.key, it.title) },
@@ -3001,7 +3011,9 @@ class MediaLibrarySessionCallback
                     similarRecommendationSongs().map { it.toMediaItem(parentId) }
 
                 HomeSectionKeys.AUTO_SUGGESTED_SONGS -> homeSuggestedSongs().map { it.toMediaItem(parentId) }
-                HomeSectionKeys.LIBRARY_TOP_MIXES -> homeMixesAndRadios()
+                // The mixes exist only in Home's snapshot. Without them the shelf has nothing of its
+                // own; listing playlists here instead showed content the phone does not have there.
+                HomeSectionKeys.LIBRARY_TOP_MIXES -> emptyList<MediaItem>()
                 else -> {
                     val remoteParentId = "${MusicService.HOME_REMOTE_SHELF}/${Uri.encode(key)}"
                     homeRemoteShelfChildren(remoteParentId).map { item ->
@@ -3601,6 +3613,7 @@ class MediaLibrarySessionCallback
                 .withCurrentHomeSections(
                     keys = homeSnapshot().autoHomeSections().map { it.key }.toList(),
                     rootKeys = autoHomeRootKeys(homeSnapshot().map { it.key }),
+                    reported = isHomeSnapshotReported(),
                 )
                 .filter { !it.hidden && it.hasVisibleChildren }
 

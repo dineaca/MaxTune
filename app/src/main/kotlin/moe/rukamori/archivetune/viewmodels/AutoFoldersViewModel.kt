@@ -99,13 +99,25 @@ class AutoFoldersViewModel
             context.dataStore.data.map { preferences ->
                 val catalog = deserializeHomeSectionCatalog(preferences[HomeSectionCatalogKey])
                 val snapshot = deserializeHomeContentSnapshot(preferences[HomeContentSnapshotKey])
+                // Once Home has recorded its shelves, that record decides what the car lists, also
+                // when it is empty. The catalog only stands in before the first record.
+                val reported = !preferences[HomeContentSnapshotKey].isNullOrBlank()
+                val keys =
+                    snapshot.autoHomeSections().map { it.key }.toList().let { snapshotKeys ->
+                        if (reported) snapshotKeys else snapshotKeys.ifEmpty { catalog.map { it.key } }
+                    }
+                val rootKeys =
+                    snapshot.map { it.key }.let { snapshotKeys ->
+                        if (reported) snapshotKeys else snapshotKeys.ifEmpty { catalog.map { it.key } }
+                    }
                 deserializeAutoCustomFolders(preferences[AutoCustomFoldersKey])
                     .withHomeFolder(
                         homeTitle = context.getString(R.string.home),
                         libraryTitle = context.getString(R.string.filter_library),
                     ).withCurrentHomeSections(
-                        keys = snapshot.autoHomeSections().map { it.key }.toList().ifEmpty { catalog.map { it.key } },
-                        rootKeys = autoHomeRootKeys(snapshot.map { it.key }.ifEmpty { catalog.map { it.key } }),
+                        keys = keys,
+                        rootKeys = autoHomeRootKeys(rootKeys),
+                        reported = reported || keys.isNotEmpty(),
                     )
             }
 
@@ -140,25 +152,20 @@ class AutoFoldersViewModel
                         },
                 )
                 buildList {
-                    // "Top mixes for you" is a Home shelf on the phone but is produced by the AI mix
-                    // generator instead of the InnerTube feed, so it never arrives through the feed
-                    // snapshot; offer it explicitly so it can be placed/hidden/reordered in the car.
-                    add(
-                        AutoPlaceableItem(
-                            key = HomeSectionKeys.LIBRARY_TOP_MIXES,
-                            title = context.getString(R.string.home_section_library_top_mixes),
-                            iconRes = homeSectionIconRes(HomeSectionKeys.LIBRARY_TOP_MIXES),
-                            group = AutoPlaceableGroup.HOME_SHELF,
-                        ),
-                    )
-
-                    // Exactly the shelves the Home feed reported, in feed order. Padding this with
-                    // every built-in offered shelves the phone does not draw, which then appeared in
-                    // the car — an empty "Your YouTube playlists" being the usual one.
+                    // Exactly the shelves Home recorded, in its order. Padding this with every
+                    // built-in offered shelves the phone does not draw, which then appeared in the
+                    // car — an empty "Your YouTube playlists" being the usual one. "Top mixes for
+                    // you" is part of Home's record while there are mixes, so it is offered then and
+                    // only then. Before the first record the catalog stands in; a recorded empty
+                    // Home offers no shelves.
                     val catalogByKey = catalog.associateBy { it.key }
+                    val reported = !preferences[HomeContentSnapshotKey].isNullOrBlank()
                     val shelfKeys = autoHomeRootKeys(
-                        snapshot.map { it.key }.ifEmpty { catalog.map { it.key } }
-                            .ifEmpty { HomeSectionKeys.BUILT_IN },
+                        if (reported) {
+                            snapshot.map { it.key }
+                        } else {
+                            catalog.map { it.key }.ifEmpty { HomeSectionKeys.BUILT_IN }
+                        },
                     )
 
                     shelfKeys.forEach { key ->

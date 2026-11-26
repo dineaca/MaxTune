@@ -1234,4 +1234,5 @@
     <string name="gatekeeper_connection_blocked">MaxTune Remote द्वारा संयोजनं निरुद्धम्। एषः एप् अधिकृतः MaxTune निर्माणः इति सत्यापयितुं न शक्तः। https://github.com/dineaca/MaxTune अथवा https://t.me/maxtune इत्यतः अधिकृतं निर्माणं संस्थापयतु।</string>
     <string name="content_language_desc">YouTube Music इत्यतः आनीतायाः सामग्र्याः भाषा, यथा विभागशीर्षकाणि, गीतसूचीनां कलाकाराणां च नामानि। एषा एप् इत्यस्य भाषां न परिवर्तयति।</string>
     <string name="content_country_desc">यस्य देशस्य अनुशंसाः, चार्ट्, नवप्रकाशनानि च YouTube Music दर्शयति। भवतः स्थाने निरुद्धानि गीतानि अनेन न उद्घाट्यन्ते।</string>
+    <string name="login_use_device_account">अस्मिन् उपकरणे विद्यमानां खातां प्रयोजयतु</string>
 </resources>

@@ -8,6 +8,7 @@
 package moe.rukamori.archivetune.utils
 
 import android.net.ConnectivityManager
+import android.os.SystemClock
 import androidx.media3.common.PlaybackException
 import io.ktor.client.plugins.ClientRequestException
 import io.ktor.client.plugins.ServerResponseException
@@ -52,6 +53,17 @@ object YTPlayerUtils {
     private const val PLAYBACK_DATA_RESOLUTION_MUTEX_COUNT = 32
     const val STREAM_URL_EXPIRY_SAFETY_MS = 60_000L
     private val RETRYABLE_STREAM_RESPONSE_CODES = setOf(403, 404, 410, 416)
+
+    /** Shortest time between two replacements of a visitor ID that YouTube refused. */
+    private const val LOGGED_OUT_VISITOR_DATA_REFRESH_INTERVAL_MS = 10 * 60 * 1000L
+
+    /** Shortest time before a visitor ID is requested again after a request that brought no new one. */
+    private const val LOGGED_OUT_VISITOR_DATA_RETRY_INTERVAL_MS = 60 * 1000L
+    private val loggedOutVisitorDataMutex = Mutex()
+
+    @Volatile private var loggedOutVisitorDataRefreshedAtElapsedMs = 0L
+
+    @Volatile private var loggedOutVisitorDataFailedAtElapsedMs = 0L
 
     private fun extractExpireTimestampMsFromUrl(url: String): Long? {
         val expireTimestamp =
@@ -235,6 +247,67 @@ object YTPlayerUtils {
         }
 
         return authState
+    }
+
+    /**
+     * Gives logged-out stream resolution a visitor ID that YouTube issued.
+     *
+     * Without a login the visitor ID is the only identity a player request carries. YouTube answers
+     * a request with no ID, or with one it no longer accepts, with "Sign in to confirm you're not a
+     * bot" for nearly every track, so a missing ID is fetched before resolving and a [rejected] one is
+     * replaced. Replacement is limited to once per [LOGGED_OUT_VISITOR_DATA_REFRESH_INTERVAL_MS]: when
+     * YouTube refuses the fresh ID as well, the cause is not the ID, and every further track would
+     * only cost another request. A request that brought no new ID (no connection, or an answer that
+     * could not be read) is not repeated for [LOGGED_OUT_VISITOR_DATA_RETRY_INTERVAL_MS], whether the
+     * ID was missing or refused, so the tracks resolved meanwhile do not each wait for it again.
+     *
+     * @return [authState] with the ID to use; unchanged when it is logged in, already has an
+     * accepted ID, or no other ID could be obtained.
+     */
+    suspend fun ensureLoggedOutVisitorData(
+        videoId: String,
+        authState: PlaybackAuthState,
+        rejected: Boolean = false,
+    ): PlaybackAuthState {
+        if (authState.hasLoginCookie) return authState
+        val usedVisitorData = authState.visitorData?.takeIf { it.isNotBlank() }
+        if (!rejected && usedVisitorData != null) return authState
+        return loggedOutVisitorDataMutex.withLock {
+            val current = YouTube.currentPlaybackAuthState()
+            if (current.hasLoginCookie) return@withLock authState
+            // Another resolution replaced the ID while this one was waiting.
+            current.visitorData
+                ?.takeIf { it.isNotBlank() && it != usedVisitorData }
+                ?.let { return@withLock authState.copy(visitorData = it).normalized() }
+
+            val now = SystemClock.elapsedRealtime()
+            val refreshedAt = loggedOutVisitorDataRefreshedAtElapsedMs
+            if (usedVisitorData != null &&
+                refreshedAt != 0L &&
+                now - refreshedAt < LOGGED_OUT_VISITOR_DATA_REFRESH_INTERVAL_MS
+            ) {
+                return@withLock authState
+            }
+            val failedAt = loggedOutVisitorDataFailedAtElapsedMs
+            if (failedAt != 0L && now - failedAt < LOGGED_OUT_VISITOR_DATA_RETRY_INTERVAL_MS) {
+                return@withLock authState
+            }
+            val refreshed =
+                ensureVisitorDataReady(
+                    videoId = videoId,
+                    authState = authState,
+                    forceRefresh = true,
+                    reason = if (rejected) "logged-out playback was refused" else "logged-out playback has no visitor ID",
+                )
+            if (refreshed.visitorData != authState.visitorData) {
+                loggedOutVisitorDataRefreshedAtElapsedMs = now
+                loggedOutVisitorDataFailedAtElapsedMs = 0L
+            } else {
+                // Counted from the end of the request, which can take several seconds to fail.
+                loggedOutVisitorDataFailedAtElapsedMs = SystemClock.elapsedRealtime()
+            }
+            refreshed
+        }
     }
 
     private suspend fun repairAuthStateAfterBotDetection(

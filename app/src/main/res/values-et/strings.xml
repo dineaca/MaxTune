@@ -1232,4 +1232,5 @@
     <string name="gatekeeper_connection_blocked">MaxTune Remote blokeeris ühenduse. Seda rakendust ei õnnestunud kinnitada ametliku MaxTune\'i versioonina. Paigalda ametlik versioon aadressilt https://github.com/dineaca/MaxTune või https://t.me/maxtune.</string>
     <string name="content_language_desc">YouTube Musicust laaditava sisu keel, näiteks jaotiste pealkirjad ning esitusloendite ja esitajate nimed. Rakenduse keelt see ei muuda.</string>
     <string name="content_country_desc">Riik, mille soovitusi, edetabeleid ja uusi väljaandeid YouTube Music kuvab. See ei ava lugusid, mis on sinu asukohas blokeeritud.</string>
+    <string name="login_use_device_account">Kasuta selles seadmes olevat kasutajakontot</string>
 </resources>

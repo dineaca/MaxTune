@@ -1041,4 +1041,17 @@
     <string name="canvas_cache_desc">Videa se přehrávají offline. Když je mezipaměť plná, nejstarší videa se odstraní.</string>
     <string name="canvas_settings_load_failed">Nastavení Canvas se nepodařilo načíst</string>
     <string name="canvas_settings_update_failed">Nastavení Canvas se nepodařilo aktualizovat</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="one">Pozastaveno — %d skladba z obnovené zálohy čeká na stažení</item>
+        <item quantity="few">Pozastaveno — %d skladby z obnovené zálohy čekají na stažení</item>
+        <item quantity="many">Pozastaveno — %d skladeb z obnovené zálohy čeká na stažení</item>
+        <item quantity="other">Pozastaveno — %d skladeb z obnovené zálohy čeká na stažení</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">Stahují se skladby z obnovené zálohy</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="one">Stahují se skladby z obnovené zálohy — %d skladbu se nepodařilo stáhnout</item>
+        <item quantity="few">Stahují se skladby z obnovené zálohy — %d skladby se nepodařilo stáhnout</item>
+        <item quantity="many">Stahují se skladby z obnovené zálohy — %d skladeb se nepodařilo stáhnout</item>
+        <item quantity="other">Stahují se skladby z obnovené zálohy — %d skladeb se nepodařilo stáhnout</item>
+    </plurals>
 </resources>

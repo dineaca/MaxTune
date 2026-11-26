@@ -1007,4 +1007,11 @@
     <string name="canvas_cache_desc">동영상을 오프라인에서 재생합니다. 캐시가 가득 차면 가장 오래된 동영상부터 삭제됩니다.</string>
     <string name="canvas_settings_load_failed">캔버스 설정을 불러올 수 없습니다</string>
     <string name="canvas_settings_update_failed">캔버스 설정을 업데이트할 수 없습니다</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="other">일시정지됨 — 복원된 백업의 %d곡이 다운로드 대기 중</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">복원된 백업의 곡 다운로드 중</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="other">복원된 백업의 곡 다운로드 중 — %d곡 다운로드 실패</item>
+    </plurals>
 </resources>

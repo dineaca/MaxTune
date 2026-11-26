@@ -1250,4 +1250,5 @@
     <string name="reset_listening_stats_error">Impossible de réinitialiser les statistiques d\'écoute. Réessayez.</string>
     <string name="content_language_desc">Langue du contenu chargé depuis YouTube Music, comme les titres de sections, les noms de playlists et les noms d\'artistes. Elle ne change pas la langue de l\'application.</string>
     <string name="content_country_desc">Pays dont YouTube Music affiche les recommandations, les classements et les nouveautés. Cela ne débloque pas les titres bloqués là où vous vous trouvez.</string>
+    <string name="login_use_device_account">Utiliser un compte de cet appareil</string>
 </resources>

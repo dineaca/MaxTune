@@ -1046,4 +1046,21 @@
     <string name="canvas_cache_desc">الفيديوهات بتشتغل من غير إنترنت. بتتشال أقدم الفيديوهات لما التخزين المؤقت يمتلي.</string>
     <string name="canvas_settings_load_failed">معرفناش نحمّل إعدادات الخلفية المتحركة</string>
     <string name="canvas_settings_update_failed">معرفناش نحدّث إعدادات الخلفية المتحركة</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="zero">متوقف مؤقتاً — %d أغنية من النسخة الاحتياطية المستعادة مستنية التنزيل</item>
+        <item quantity="one">متوقف مؤقتاً — %d أغنية من النسخة الاحتياطية المستعادة مستنية التنزيل</item>
+        <item quantity="two">متوقف مؤقتاً — أغنيتين (%d) من النسخة الاحتياطية المستعادة مستنيين التنزيل</item>
+        <item quantity="few">متوقف مؤقتاً — %d أغاني من النسخة الاحتياطية المستعادة مستنية التنزيل</item>
+        <item quantity="many">متوقف مؤقتاً — %d أغنية من النسخة الاحتياطية المستعادة مستنية التنزيل</item>
+        <item quantity="other">متوقف مؤقتاً — %d أغنية من النسخة الاحتياطية المستعادة مستنية التنزيل</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">بيتنزّل أغاني من النسخة الاحتياطية المستعادة</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="zero">بيتنزّل أغاني من النسخة الاحتياطية المستعادة — فشل تنزيل %d أغنية</item>
+        <item quantity="one">بيتنزّل أغاني من النسخة الاحتياطية المستعادة — فشل تنزيل %d أغنية</item>
+        <item quantity="two">بيتنزّل أغاني من النسخة الاحتياطية المستعادة — فشل تنزيل أغنيتين (%d)</item>
+        <item quantity="few">بيتنزّل أغاني من النسخة الاحتياطية المستعادة — فشل تنزيل %d أغاني</item>
+        <item quantity="many">بيتنزّل أغاني من النسخة الاحتياطية المستعادة — فشل تنزيل %d أغنية</item>
+        <item quantity="other">بيتنزّل أغاني من النسخة الاحتياطية المستعادة — فشل تنزيل %d أغنية</item>
+    </plurals>
 </resources>

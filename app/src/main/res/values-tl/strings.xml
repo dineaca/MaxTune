@@ -1232,4 +1232,5 @@
     <string name="gatekeeper_connection_blocked">Hinarang ng MaxTune Remote ang koneksyon. Hindi ma-verify na opisyal na build ng MaxTune ang app na ito. Mag-install ng opisyal na build mula sa https://github.com/dineaca/MaxTune o https://t.me/maxtune.</string>
     <string name="content_language_desc">Wika ng nilalamang nilo-load mula sa YouTube Music, gaya ng mga pamagat ng seksyon at pangalan ng playlist at artist. Hindi nito binabago ang wika ng app.</string>
     <string name="content_country_desc">Bansang pinagbabatayan ng mga rekomendasyon, chart, at bagong release na ipinapakita ng YouTube Music. Hindi nito binubuksan ang mga kantang naka-block sa kinaroroonan mo.</string>
+    <string name="login_use_device_account">Gumamit ng account sa device na ito</string>
 </resources>

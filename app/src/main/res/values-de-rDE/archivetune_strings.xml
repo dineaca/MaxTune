@@ -1019,4 +1019,13 @@
     <string name="canvas_cache_desc">Videos werden offline abgespielt. Die ältesten Videos werden entfernt, wenn der Cache voll ist.</string>
     <string name="canvas_settings_load_failed">Canvas-Einstellungen konnten nicht geladen werden</string>
     <string name="canvas_settings_update_failed">Canvas-Einstellungen konnten nicht aktualisiert werden</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="one">Pausiert — %d Song aus der wiederhergestellten Sicherung wartet auf den Download</item>
+        <item quantity="other">Pausiert — %d Songs aus der wiederhergestellten Sicherung warten auf den Download</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">Songs aus wiederhergestellter Sicherung werden heruntergeladen</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="one">Songs aus wiederhergestellter Sicherung werden heruntergeladen — %d Song konnte nicht heruntergeladen werden</item>
+        <item quantity="other">Songs aus wiederhergestellter Sicherung werden heruntergeladen — %d Songs konnten nicht heruntergeladen werden</item>
+    </plurals>
 </resources>

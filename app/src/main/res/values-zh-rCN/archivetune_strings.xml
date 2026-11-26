@@ -1007,4 +1007,11 @@
     <string name="canvas_cache_desc">视频可离线播放。缓存已满时，最旧的视频将被移除。</string>
     <string name="canvas_settings_load_failed">无法加载动态封面设置</string>
     <string name="canvas_settings_update_failed">无法更新动态封面设置</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="other">已暂停 — 已恢复备份中的 %d 首歌曲等待下载</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">正在下载已恢复备份中的歌曲</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="other">正在下载已恢复备份中的歌曲 — %d 首歌曲下载失败</item>
+    </plurals>
 </resources>

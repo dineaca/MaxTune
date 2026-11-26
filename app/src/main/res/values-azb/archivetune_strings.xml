@@ -1019,4 +1019,13 @@
     <string name="canvas_cache_desc">ویدئولار افلاین چالینیر. کئش دولدوقدا ان کؤهنه ویدئولار سیلینیر.</string>
     <string name="canvas_settings_load_failed">کانواس تنظیملرینی یوکلمک اولمادی</string>
     <string name="canvas_settings_update_failed">کانواس تنظیملرینی یئنیلمک اولمادی</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="one">دایاندیریلدی — بربا اولونموش یئدکدن %d آهنگ یوکلنمگی گؤزله‌ییر</item>
+        <item quantity="other">دایاندیریلدی — بربا اولونموش یئدکدن %d آهنگ یوکلنمگی گؤزله‌ییر</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">بربا اولونموش یئدکدن گلن آهنگلار یوکلنیر</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="one">بربا اولونموش یئدکدن گلن آهنگلار یوکلنیر — %d آهنگین یوکلنمه‌سی اوغورسوز اولدو</item>
+        <item quantity="other">بربا اولونموش یئدکدن گلن آهنگلار یوکلنیر — %d آهنگین یوکلنمه‌سی اوغورسوز اولدو</item>
+    </plurals>
 </resources>

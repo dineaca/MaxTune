@@ -1232,4 +1232,5 @@
     <string name="gatekeeper_connection_blocked">MaxTune Remote द्वारा कनेक्शन अवरुद्ध कएल गेल। ई ऐप आधिकारिक MaxTune बिल्डक रूपमे सत्यापित नहि कएल जा सकल। https://github.com/dineaca/MaxTune वा https://t.me/maxtune सँ आधिकारिक बिल्ड इंस्टॉल करू।</string>
     <string name="content_language_desc">YouTube Music सँ लोड होबय बला सामग्रीक भाषा, जेना खंडक शीर्षक, प्लेलिस्ट आ कलाकारक नाम। ई ऐपक भाषा नहि बदलैत अछि।</string>
     <string name="content_country_desc">ओ देश जकर सुझाव, चार्ट आ नव रिलीज़ YouTube Music देखबैत अछि। अहाँक स्थान पर अवरुद्ध गीत एहिसँ नहि खुजैत अछि।</string>
+    <string name="login_use_device_account">एहि डिवाइसपर मौजूद खाताक उपयोग करू</string>
 </resources>

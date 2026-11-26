@@ -1019,4 +1019,13 @@
     <string name="auto_download_on_like_mode_liked_description">আপুনি পছন্দ কৰা প্ৰতিটো গীত তৎক্ষণাৎ ডাউনল\'ড কৰা হয়।</string>
     <string name="auto_download_on_like_mode_liked_more_description">কেৱল \"অধিক পছন্দ কৰা গীত\"ৰ গীতবোৰহে ডাউনল\'ড কৰা হয়, যিয়ে সঞ্চয়স্থান বচায়। \"অধিক পছন্দ কৰা গীত\" অন কৰা প্ৰয়োজন।</string>
     <string name="auto_loading_folder_songs">এই ফোল্ডাৰৰ সকলো গীত লোড কৰি আছে…</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="one">বিৰতি দিয়া হ\'ল — পুনৰুদ্ধাৰ কৰা বেকআপৰ %d টা গীত ডাউনল\'ডৰ বাবে অপেক্ষাত</item>
+        <item quantity="other">বিৰতি দিয়া হ\'ল — পুনৰুদ্ধাৰ কৰা বেকআপৰ %d টা গীত ডাউনল\'ডৰ বাবে অপেক্ষাত</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">পুনৰুদ্ধাৰ কৰা বেকআপৰ গীত ডাউনল\'ড হৈ আছে</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="one">পুনৰুদ্ধাৰ কৰা বেকআপৰ গীত ডাউনল\'ড হৈ আছে — %d টা গীতৰ ডাউনল\'ড ব্যৰ্থ হ\'ল</item>
+        <item quantity="other">পুনৰুদ্ধাৰ কৰা বেকআপৰ গীত ডাউনল\'ড হৈ আছে — %d টা গীতৰ ডাউনল\'ড ব্যৰ্থ হ\'ল</item>
+    </plurals>
 </resources>

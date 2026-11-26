@@ -24,7 +24,7 @@ class UpdateCheckWorker(
         }
 
         return try {
-            val isEnabled = applicationContext.dataStore.data.first()[AutoCheckUpdatesKey] ?: false
+            val isEnabled = applicationContext.dataStore.data.first()[AutoCheckUpdatesKey] ?: true
             if (!isEnabled) return Result.success()
 
             if (UpdateNotificationManager.runAutomaticCheck(applicationContext)) {

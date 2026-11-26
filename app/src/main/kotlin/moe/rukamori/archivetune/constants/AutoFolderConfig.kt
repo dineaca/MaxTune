@@ -453,20 +453,22 @@ fun List<HomeSnapshotSection>.autoHomeSections(): Sequence<HomeSnapshotSection> 
  *
  * Applies to built-in shelves as well as remote ones: "Your YouTube playlists" is built-in but only
  * has content while signed in, and Android Auto offering a shelf the phone does not show is the
- * mismatch this exists to prevent. An empty [keys] means the feed has not reported yet — filtering
- * then would empty the car's Home folder, so the stored tree is passed through untouched apart from
- * the shelves in [RemovedHomeShelfKeys], which are never shown.
+ * mismatch this exists to prevent. "Top mixes for you" follows the same rule: Home records it with
+ * its other shelves while there are mixes (see `topMixesSnapshotSection`).
+ *
+ * @param reported whether Home has recorded its shelves at all. Before that, filtering would empty
+ * the car's Home folder on a fresh install, so the stored tree is passed through, apart from the
+ * shelves in [UnreportedHomeShelfKeys]. Once Home has reported, an empty [keys] is an empty Home,
+ * and the car shows none of its shelves either.
  */
 fun List<AutoCustomFolder>.withCurrentHomeSections(
     keys: List<String>,
     rootKeys: List<String> = autoHomeRootKeys(keys),
+    reported: Boolean = keys.isNotEmpty(),
 ): List<AutoCustomFolder> {
-    if (keys.isEmpty()) return withoutRemovedHomeShelves()
-    // "Top mixes for you" is an always-available Home shelf backed by the AI mix generator rather
-    // than the InnerTube home feed, so it never appears in [keys]. Keep it addressable in the car and
-    // exempt from the feed-parity filter that would otherwise drop it.
+    if (!reported) return withoutHomeShelves(UnreportedHomeShelfKeys)
     val effectiveRootKeys =
-        (listOf(HomeSectionKeys.LIBRARY_TOP_MIXES) + rootKeys)
+        rootKeys
             .filterNot { it in RemovedHomeShelfKeys }
             .distinct()
     val availableKeys = (keys.filterNot { it in RemovedHomeShelfKeys } + effectiveRootKeys).toHashSet()
@@ -492,16 +494,23 @@ fun List<AutoCustomFolder>.withCurrentHomeSections(
  */
 private val RemovedHomeShelfKeys = setOf(HomeSectionKeys.ACCOUNT_PLAYLISTS)
 
-private fun List<AutoCustomFolder>.withoutRemovedHomeShelves(): List<AutoCustomFolder> =
+/**
+ * Shelves the car does not list before Home has recorded its shelves. The other built-in shelves
+ * can be filled from the library until then; "Top mixes for you" cannot, because only Home's record
+ * says whether there are mixes and what they hold.
+ */
+private val UnreportedHomeShelfKeys = RemovedHomeShelfKeys + HomeSectionKeys.LIBRARY_TOP_MIXES
+
+private fun List<AutoCustomFolder>.withoutHomeShelves(keys: Set<String>): List<AutoCustomFolder> =
     map { folder ->
         folder.copy(
             children =
                 folder.children.mapNotNull { child ->
                     when (child) {
-                        is AutoFolderChild.Item -> child.takeUnless { it.key in RemovedHomeShelfKeys }
+                        is AutoFolderChild.Item -> child.takeUnless { it.key in keys }
 
                         is AutoFolderChild.SubFolder ->
-                            child.copy(items = child.items.filterNot { it.key in RemovedHomeShelfKeys })
+                            child.copy(items = child.items.filterNot { it.key in keys })
                     }
                 },
         )

@@ -1232,4 +1232,5 @@
     <string name="scheduled_backup_restore_location_reminder">সময়সূচীবদ্ধ বেকআপ পুনৰ আৰম্ভ কৰিবলৈ বেকআপ আৰু পুনৰুদ্ধাৰত বেকআপৰ অৱস্থান পুনৰ বাছনি কৰক।</string>
     <string name="content_language_desc">YouTube Music-ৰ পৰা লোড হোৱা বিষয়বস্তুৰ ভাষা, যেনে শাখাৰ শিৰোনাম, প্লেলিষ্টৰ নাম আৰু শিল্পীৰ নাম। ই এপৰ ভাষা সলনি নকৰে।</string>
     <string name="content_country_desc">যি দেশৰ পৰামৰ্শ, চাৰ্ট আৰু নতুন মুক্তি YouTube Music-এ দেখুৱায়। আপুনি থকা ঠাইত অৱৰুদ্ধ গীতসমূহ ই মুকলি নকৰে।</string>
+    <string name="login_use_device_account">এই ডিভাইচত থকা একাউণ্ট ব্যৱহাৰ কৰক</string>
 </resources>

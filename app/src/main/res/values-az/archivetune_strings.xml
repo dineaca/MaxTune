@@ -1019,4 +1019,13 @@
     <string name="canvas_cache_desc">Videolar oflayn səslənir. Keş dolduqda ən köhnə videolar silinir.</string>
     <string name="canvas_settings_load_failed">Canvas parametrlərini yükləmək mümkün olmadı</string>
     <string name="canvas_settings_update_failed">Canvas parametrlərini yeniləmək mümkün olmadı</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="one">Fasilədə — bərpa edilmiş ehtiyat nüsxədən %d mahnı yüklənməyi gözləyir</item>
+        <item quantity="other">Fasilədə — bərpa edilmiş ehtiyat nüsxədən %d mahnı yüklənməyi gözləyir</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">Bərpa edilmiş ehtiyat nüsxədəki mahnılar yüklənir</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="one">Bərpa edilmiş ehtiyat nüsxədəki mahnılar yüklənir — %d mahnının yüklənməsi uğursuz oldu</item>
+        <item quantity="other">Bərpa edilmiş ehtiyat nüsxədəki mahnılar yüklənir — %d mahnının yüklənməsi uğursuz oldu</item>
+    </plurals>
 </resources>

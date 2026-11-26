@@ -1009,4 +1009,11 @@
     <string name="canvas_cache_desc">Video dimainkan di luar talian. Video terlama dibuang apabila simpanan penuh.</string>
     <string name="canvas_settings_load_failed">Tidak dapat memuatkan tetapan kanvas</string>
     <string name="canvas_settings_update_failed">Tidak dapat mengemas kini tetapan kanvas</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="other">Dijeda — %d lagu daripada sandaran yang dipulihkan menunggu untuk dimuat turun</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">Memuat turun lagu daripada sandaran yang dipulihkan</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="other">Memuat turun lagu daripada sandaran yang dipulihkan — %d lagu gagal dimuat turun</item>
+    </plurals>
 </resources>

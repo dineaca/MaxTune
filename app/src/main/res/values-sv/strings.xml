@@ -1232,4 +1232,5 @@
     <string name="gatekeeper_connection_blocked">Anslutningen blockerades av MaxTune Remote. Den här appen kunde inte verifieras som en officiell MaxTune-version. Installera en officiell version från https://github.com/dineaca/MaxTune eller https://t.me/maxtune.</string>
     <string name="content_language_desc">Språk för innehållet som läses in från YouTube Music, till exempel avsnittsrubriker och namn på spellistor och artister. Appens språk ändras inte.</string>
     <string name="content_country_desc">Land vars rekommendationer, topplistor och nya släpp YouTube Music visar. Låser inte upp låtar som är blockerade där du befinner dig.</string>
+    <string name="login_use_device_account">Använd ett konto på den här enheten</string>
 </resources>

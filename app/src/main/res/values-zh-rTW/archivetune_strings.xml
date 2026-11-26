@@ -1007,4 +1007,11 @@
     <string name="canvas_cache_desc">影片可離線播放。快取已滿時，會移除最舊的影片。</string>
     <string name="canvas_settings_load_failed">無法載入畫布設定</string>
     <string name="canvas_settings_update_failed">無法更新畫布設定</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="other">已暫停 — 已還原備份中的 %d 首歌曲等待下載</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">正在下載已還原備份中的歌曲</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="other">正在下載已還原備份中的歌曲 — %d 首歌曲下載失敗</item>
+    </plurals>
 </resources>

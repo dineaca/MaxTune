@@ -240,6 +240,8 @@ import moe.rukamori.archivetune.db.entities.Song
 import moe.rukamori.archivetune.db.entities.SongEntity
 import moe.rukamori.archivetune.di.DownloadCache
 import moe.rukamori.archivetune.di.PlayerCache
+import moe.rukamori.archivetune.downloads.AutoDownloadTrigger
+import moe.rukamori.archivetune.downloads.AutoDownloadTriggers
 import moe.rukamori.archivetune.downloads.FrequentlyPlayedDownloads
 import moe.rukamori.archivetune.extensions.REPEAT_MODE_SONG_INFINITE
 import moe.rukamori.archivetune.extensions.SilentHandler
@@ -7267,6 +7269,7 @@ class MusicService :
             !alreadyDownloading
         ) {
             // Trigger download for the liked song
+            AutoDownloadTriggers.mark(song.id, AutoDownloadTrigger.ON_LIKE, downloadUtil.downloads.value)
             val downloadRequest =
                 androidx.media3.exoplayer.offline.DownloadRequest
                     .Builder(song.id, song.id.toUri())
@@ -7856,6 +7859,7 @@ class MusicService :
 
             // Recorded so a backup restore downloads it again even when "Auto download on like" skips it.
             FrequentlyPlayedDownloads.mark(this, mediaId)
+            AutoDownloadTriggers.mark(mediaId, AutoDownloadTrigger.FREQUENTLY_PLAYED, downloadUtil.downloads.value)
             val downloadRequest =
                 androidx.media3.exoplayer.offline.DownloadRequest
                     .Builder(mediaId, mediaId.toUri())

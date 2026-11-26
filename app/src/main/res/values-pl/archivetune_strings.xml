@@ -1041,4 +1041,17 @@
     <string name="canvas_cache_desc">Filmy są odtwarzane offline. Gdy pamięć podręczna jest pełna, najstarsze filmy są usuwane.</string>
     <string name="canvas_settings_load_failed">Nie można wczytać ustawień Canvas</string>
     <string name="canvas_settings_update_failed">Nie można zaktualizować ustawień Canvas</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="one">Wstrzymano — %d piosenka z przywróconej kopii zapasowej czeka na pobranie</item>
+        <item quantity="few">Wstrzymano — %d piosenki z przywróconej kopii zapasowej czekają na pobranie</item>
+        <item quantity="many">Wstrzymano — %d piosenek z przywróconej kopii zapasowej czeka na pobranie</item>
+        <item quantity="other">Wstrzymano — %d piosenki z przywróconej kopii zapasowej czeka na pobranie</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">Pobieranie piosenek z przywróconej kopii zapasowej</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="one">Pobieranie piosenek z przywróconej kopii zapasowej — nie udało się pobrać %d piosenki</item>
+        <item quantity="few">Pobieranie piosenek z przywróconej kopii zapasowej — nie udało się pobrać %d piosenek</item>
+        <item quantity="many">Pobieranie piosenek z przywróconej kopii zapasowej — nie udało się pobrać %d piosenek</item>
+        <item quantity="other">Pobieranie piosenek z przywróconej kopii zapasowej — nie udało się pobrać %d piosenki</item>
+    </plurals>
 </resources>

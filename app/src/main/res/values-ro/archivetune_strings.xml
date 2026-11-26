@@ -1030,4 +1030,15 @@
     <string name="auto_download_on_like_mode_liked_description">Fiecare melodie apreciată este descărcată imediat.</string>
     <string name="auto_download_on_like_mode_liked_more_description">Sunt descărcate doar melodiile din „Melodii apreciate mai mult”, ceea ce economisește spațiu de stocare. Necesită activarea „Melodii apreciate mai mult”.</string>
     <string name="auto_loading_folder_songs">Se încarcă toate melodiile din acest dosar…</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="one">În pauză — %d melodie din copia de rezervă restaurată așteaptă descărcarea</item>
+        <item quantity="few">În pauză — %d melodii din copia de rezervă restaurată așteaptă descărcarea</item>
+        <item quantity="other">În pauză — %d de melodii din copia de rezervă restaurată așteaptă descărcarea</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">Se descarcă melodiile din copia de rezervă restaurată</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="one">Se descarcă melodiile din copia de rezervă restaurată — %d melodie a eșuat</item>
+        <item quantity="few">Se descarcă melodiile din copia de rezervă restaurată — %d melodii au eșuat</item>
+        <item quantity="other">Se descarcă melodiile din copia de rezervă restaurată — %d de melodii au eșuat</item>
+    </plurals>
 </resources>

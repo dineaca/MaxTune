@@ -24,6 +24,7 @@ import moe.rukamori.archivetune.innertube.models.PlaylistItem
 import moe.rukamori.archivetune.innertube.models.SongItem
 import moe.rukamori.archivetune.innertube.models.YTItem
 import moe.rukamori.archivetune.innertube.pages.HomePage
+import moe.rukamori.archivetune.library.LibraryTopMix
 
 /**
  * A shelf the Home feed can render, in feed order.
@@ -269,6 +270,48 @@ fun homeContentSnapshot(
             if (items.isEmpty()) null else HomeSnapshotSection(entry.key, entry.remoteTitle, items)
         }
     }
+}
+
+/**
+ * The "Top mixes for you" shelf as Android Auto replays it: one playable entry per mix.
+ *
+ * The mixes come from the AI mix generator, not from the Home feed, so Home adds the shelf itself
+ * whenever mixes exist. Recording them here applies the same rule to the car: no mixes, no shelf,
+ * and a mix plays the songs it holds on the phone. Only what the car needs is kept per song (it
+ * plays a mix as a whole and shows the artwork of its first song), because the snapshot is stored
+ * with the app's preferences.
+ *
+ * @return null when there is no mix with songs, so the shelf is absent from the snapshot.
+ */
+fun topMixesSnapshotSection(mixes: List<LibraryTopMix>): HomeSnapshotSection? {
+    val children =
+        mixes.mapNotNull { mix ->
+            val songs =
+                mix.tracks.distinctBy { it.id }.mapIndexed { index, track ->
+                    HomeSnapshotItem(
+                        type = HomeSnapshotItemType.LOCAL_SONG,
+                        id = track.id,
+                        title = track.title,
+                        thumbnailUrl = track.thumbnailUrl.takeIf { index == 0 },
+                    )
+                }
+            if (songs.isEmpty()) {
+                null
+            } else {
+                HomeSnapshotSection(
+                    key = "${HomeSectionKeys.LIBRARY_TOP_MIXES}/${mix.id}",
+                    title = mix.title,
+                    items = songs,
+                )
+            }
+        }
+    if (children.isEmpty()) return null
+    return HomeSnapshotSection(
+        key = HomeSectionKeys.LIBRARY_TOP_MIXES,
+        title = null,
+        items = emptyList(),
+        children = children,
+    )
 }
 
 private fun HomeUiState.sectionItems(entry: HomeSectionEntry): List<HomeSnapshotItem> =

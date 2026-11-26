@@ -1258,4 +1258,5 @@
     <string name="onboarding_login_skip">تخطى دلوقتي</string>
     <string name="content_language_desc">لغة المحتوى اللي بيتحمّل من YouTube Music، زي عناوين الأقسام وأسماء قوائم التشغيل والفنانين. مش بتغيّر لغة التطبيق.</string>
     <string name="content_country_desc">البلد اللي YouTube Music بيعرض اقتراحاتها وقوائم الأغاني الأكثر رواجًا والإصدارات الجديدة فيها. مش بتفتح الأغاني المحجوبة في مكانك.</string>
+    <string name="login_use_device_account">استخدام حساب على الجهاز ده</string>
 </resources>

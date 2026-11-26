@@ -1062,4 +1062,21 @@
     <string name="canvas_cache_desc">تُشغَّل الفيديوهات دون إنترنت. تُحذف أقدم الفيديوهات عند امتلاء التخزين المؤقت.</string>
     <string name="canvas_settings_load_failed">تعذر تحميل إعدادات الشاشة التفاعلية</string>
     <string name="canvas_settings_update_failed">تعذر تحديث إعدادات الشاشة التفاعلية</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="zero">متوقف مؤقتًا — %d أغنية من النسخة الاحتياطية المستعادة في انتظار التنزيل</item>
+        <item quantity="one">متوقف مؤقتًا — %d أغنية من النسخة الاحتياطية المستعادة في انتظار التنزيل</item>
+        <item quantity="two">متوقف مؤقتًا — أغنيتان (%d) من النسخة الاحتياطية المستعادة في انتظار التنزيل</item>
+        <item quantity="few">متوقف مؤقتًا — %d أغانٍ من النسخة الاحتياطية المستعادة في انتظار التنزيل</item>
+        <item quantity="many">متوقف مؤقتًا — %d أغنية من النسخة الاحتياطية المستعادة في انتظار التنزيل</item>
+        <item quantity="other">متوقف مؤقتًا — %d أغنية من النسخة الاحتياطية المستعادة في انتظار التنزيل</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">جارٍ تنزيل أغانٍ من النسخة الاحتياطية المستعادة</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="zero">جارٍ تنزيل أغانٍ من النسخة الاحتياطية المستعادة — تعذر تنزيل %d أغنية</item>
+        <item quantity="one">جارٍ تنزيل أغانٍ من النسخة الاحتياطية المستعادة — تعذر تنزيل %d أغنية</item>
+        <item quantity="two">جارٍ تنزيل أغانٍ من النسخة الاحتياطية المستعادة — تعذر تنزيل أغنيتين (%d)</item>
+        <item quantity="few">جارٍ تنزيل أغانٍ من النسخة الاحتياطية المستعادة — تعذر تنزيل %d أغانٍ</item>
+        <item quantity="many">جارٍ تنزيل أغانٍ من النسخة الاحتياطية المستعادة — تعذر تنزيل %d أغنية</item>
+        <item quantity="other">جارٍ تنزيل أغانٍ من النسخة الاحتياطية المستعادة — تعذر تنزيل %d أغنية</item>
+    </plurals>
 </resources>

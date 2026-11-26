@@ -1007,4 +1007,11 @@
     <string name="canvas_cache_desc">Video diputer offline. Video paling lawas dibusak nalika cache wis kebak.</string>
     <string name="canvas_settings_load_failed">Ora bisa mbukak setelan kanvas</string>
     <string name="canvas_settings_update_failed">Ora bisa nganyari setelan kanvas</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="other">Dijeda — %d lagu saka cadangan sing dipulihake nunggu diunduh</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">Ngunduh lagu saka cadangan sing dipulihake</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="other">Ngunduh lagu saka cadangan sing dipulihake — %d lagu gagal diunduh</item>
+    </plurals>
 </resources>

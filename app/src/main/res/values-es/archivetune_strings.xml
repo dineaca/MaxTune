@@ -1030,4 +1030,15 @@
     <string name="canvas_cache_desc">Los vídeos se reproducen sin conexión. Los vídeos más antiguos se eliminan cuando la caché está llena.</string>
     <string name="canvas_settings_load_failed">No se pudieron cargar los ajustes del lienzo</string>
     <string name="canvas_settings_update_failed">No se pudieron actualizar los ajustes del lienzo</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="one">En pausa — %d canción de la copia de seguridad restaurada espera para descargarse</item>
+        <item quantity="many">En pausa — %d canciones de la copia de seguridad restaurada esperan para descargarse</item>
+        <item quantity="other">En pausa — %d canciones de la copia de seguridad restaurada esperan para descargarse</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">Descargando canciones de la copia de seguridad restaurada</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="one">Descargando canciones de la copia de seguridad restaurada — %d canción no se pudo descargar</item>
+        <item quantity="many">Descargando canciones de la copia de seguridad restaurada — %d canciones no se pudieron descargar</item>
+        <item quantity="other">Descargando canciones de la copia de seguridad restaurada — %d canciones no se pudieron descargar</item>
+    </plurals>
 </resources>

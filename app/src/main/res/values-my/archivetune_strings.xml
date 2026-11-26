@@ -1008,4 +1008,11 @@
     <string name="canvas_cache_desc">ဗီဒီယိုများကို အော့ဖ်လိုင်းတွင် ဖွင့်နိုင်သည်။ ကက်ရှ်ပြည့်သောအခါ အဟောင်းဆုံး ဗီဒီယိုများကို ဖယ်ရှားသည်။</string>
     <string name="canvas_settings_load_failed">ကင်းဗတ်စ် ဆက်တင်များကို ဖွင့်၍မရပါ</string>
     <string name="canvas_settings_update_failed">ကင်းဗတ်စ် ဆက်တင်များကို အပ်ဒိတ်လုပ်၍မရပါ</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="other">ခေတ္တရပ်ထားသည် — ပြန်လည်ရယူထားသော အရန်ဖိုင်မှ သီချင်း %d ပုဒ် ဒေါင်းလုဒ်လုပ်ရန် စောင့်နေသည်</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">ပြန်လည်ရယူထားသော အရန်ဖိုင်မှ သီချင်းများကို ဒေါင်းလုဒ်လုပ်နေသည်</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="other">ပြန်လည်ရယူထားသော အရန်ဖိုင်မှ သီချင်းများကို ဒေါင်းလုဒ်လုပ်နေသည် — သီချင်း %d ပုဒ် မအောင်မြင်ပါ</item>
+    </plurals>
 </resources>

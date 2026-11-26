@@ -1023,4 +1023,13 @@
     <string name="canvas_cache_desc">I video vengono riprodotti offline. I video più vecchi vengono rimossi quando la cache è piena.</string>
     <string name="canvas_settings_load_failed">Impossibile caricare le impostazioni dei canvas</string>
     <string name="canvas_settings_update_failed">Impossibile aggiornare le impostazioni dei canvas</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="one">In pausa — %d brano del backup ripristinato in attesa di download</item>
+        <item quantity="other">In pausa — %d brani del backup ripristinato in attesa di download</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">Download dei brani del backup ripristinato</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="one">Download dei brani del backup ripristinato — %d brano non scaricato</item>
+        <item quantity="other">Download dei brani del backup ripristinato — %d brani non scaricati</item>
+    </plurals>
 </resources>

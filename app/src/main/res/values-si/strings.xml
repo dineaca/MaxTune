@@ -1232,4 +1232,5 @@
     <string name="gatekeeper_connection_blocked">MaxTune Remote මගින් සම්බන්ධතාවය අවහිර කළා. මේ ඇප් එක නිල MaxTune නිකුතුවක් බව තහවුරු කරන්න බැරි වුණා. https://github.com/dineaca/MaxTune හෝ https://t.me/maxtune වෙතින් නිල නිකුතුවක් ඉන්ස්ටෝල් කරන්න.</string>
     <string name="content_language_desc">YouTube Music වෙතින් පූරණය වන අන්තර්ගතයේ භාෂාව, උදා: කොටස් මාතෘකා, ධාවන ලැයිස්තු සහ කලාකරුවන්ගේ නම්. ඇප් එකේ භාෂාව වෙනස් නොකරයි.</string>
     <string name="content_country_desc">YouTube Music නිර්දේශ, ප්‍රස්ථාර සහ නව නිකුතු පෙන්වන රට. ඔබ සිටින ස්ථානයේ අවහිර කර ඇති ගීත මෙයින් විවෘත නොවේ.</string>
+    <string name="login_use_device_account">මෙම උපාංගයේ ඇති ගිණුමක් භාවිත කරන්න</string>
 </resources>

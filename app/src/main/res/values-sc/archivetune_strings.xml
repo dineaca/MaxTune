@@ -1019,4 +1019,13 @@
     <string name="auto_download_on_like_mode_liked_description">Ogni cantone chi ti praghet benit iscarrigada luego.</string>
     <string name="auto_download_on_like_mode_liked_more_description">Benint iscarrigadas isceti is cantones de \"Prus cantones piachidas\", pro sarvare ispàtziu. Rechedit chi \"Prus cantones piachidas\" siat ativu.</string>
     <string name="auto_loading_folder_songs">Carrighende totu is cantones de custa cartella…</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="one">In pausa — %d cantone de sa copia de seguresa ripristinada in isetu de s\'iscarrigamentu</item>
+        <item quantity="other">In pausa — %d cantones de sa copia de seguresa ripristinada in isetu de s\'iscarrigamentu</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">Iscarrighende cantones de sa copia de seguresa ripristinada</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="one">Iscarrighende cantones de sa copia de seguresa ripristinada — %d cantone faddida</item>
+        <item quantity="other">Iscarrighende cantones de sa copia de seguresa ripristinada — %d cantones faddidas</item>
+    </plurals>
 </resources>

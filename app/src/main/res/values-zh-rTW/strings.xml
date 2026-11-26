@@ -1217,4 +1217,5 @@
     <string name="onboarding_login_skip">暫時略過</string>
     <string name="content_language_desc">從 YouTube Music 載入之內容的語言，例如區塊標題、播放清單名稱和藝人名稱。不會變更應用程式的語言。</string>
     <string name="content_country_desc">YouTube Music 會顯示此地區的推薦內容、排行榜和最新發行。不會解鎖在你所在地區遭封鎖的歌曲。</string>
+    <string name="login_use_device_account">使用此裝置上的帳戶</string>
 </resources>

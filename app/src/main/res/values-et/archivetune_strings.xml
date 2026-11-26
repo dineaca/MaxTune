@@ -1020,4 +1020,13 @@
     <string name="canvas_cache_desc">Videod esitatakse võrguühenduseta. Vahemälu täitumisel eemaldatakse vanimad videod.</string>
     <string name="canvas_settings_load_failed">Lõuendi seadistusi ei õnnestunud laadida</string>
     <string name="canvas_settings_update_failed">Lõuendi seadistusi ei õnnestunud uuendada</string>
+    <plurals name="restored_downloads_notification_paused">
+        <item quantity="one">Peatatud — taastatud varukoopia %d lugu ootab allalaadimist</item>
+        <item quantity="other">Peatatud — taastatud varukoopia %d lugu ootab allalaadimist</item>
+    </plurals>
+    <string name="restored_downloads_notification_downloading">Taastatud varukoopia lood laaditakse alla</string>
+    <plurals name="restored_downloads_notification_downloading_failed">
+        <item quantity="one">Taastatud varukoopia lood laaditakse alla — %d loo allalaadimine ebaõnnestus</item>
+        <item quantity="other">Taastatud varukoopia lood laaditakse alla — %d loo allalaadimine ebaõnnestus</item>
+    </plurals>
 </resources>
