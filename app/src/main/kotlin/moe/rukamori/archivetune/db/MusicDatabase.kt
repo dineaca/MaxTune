@@ -197,6 +197,10 @@ abstract class InternalDatabase : RoomDatabase() {
                     msg.contains("room openhelper verification failed")
             }
 
+            // A restored backup parks its database files instead of replacing the open database.
+            // Move them into place now, before anything opens the database.
+            PendingDatabaseRestore.applyIfReady(context)
+
             // A database with a newer schema version than this build would be wiped by Room's
             // downgrade fallback. That happens after restoring an ArchiveTune backup, whose schema
             // numbers run ahead of MaxTune's (ArchiveTune 15.1.0 uses 37), or after installing an

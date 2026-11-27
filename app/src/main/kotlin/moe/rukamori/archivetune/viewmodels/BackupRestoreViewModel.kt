@@ -60,6 +60,7 @@ import moe.rukamori.archivetune.backup.UpdateScheduledBackupUseCase
 import moe.rukamori.archivetune.downloads.RestoredDownloadsRepository
 import moe.rukamori.archivetune.db.InternalDatabase
 import moe.rukamori.archivetune.db.MusicDatabase
+import moe.rukamori.archivetune.db.PendingDatabaseRestore
 import moe.rukamori.archivetune.db.entities.ArtistEntity
 import moe.rukamori.archivetune.db.entities.Song
 import moe.rukamori.archivetune.db.entities.SongEntity
@@ -712,19 +713,14 @@ class BackupRestoreViewModel
                             if (includeLibrary) {
                                 emit(context.getString(R.string.restore_step_stopping_playback), indeterminate = true)
                                 context.stopService(Intent(context, MusicService::class.java))
-                                database.awaitIdle()
-                                database.checkpoint()
-                                database.close()
-                                listOf("-wal", "-shm", "-journal").forEach { suffix ->
-                                    val sidecar = context.getDatabasePath("${InternalDatabase.DB_NAME}$suffix")
-                                    check(!sidecar.exists() || sidecar.delete()) { "Failed to clear database sidecar" }
-                                }
                                 completedUnits++
                             }
 
                             // A list left by an earlier restore must not stand in for this backup's list.
                             RestoredDownloadsRepository.pendingManifestFile(context).delete()
                             PlaylistBackupRepository.pendingFile(context).delete()
+                            // The same holds for database files an unfinished restore left behind.
+                            PendingDatabaseRestore.discard(context)
 
                             // "Enable scheduled backup" as the settings entry held it; null when the
                             // entry was not restored or does not carry it.
@@ -791,10 +787,10 @@ class BackupRestoreViewModel
                                             "${InternalDatabase.DB_NAME}-journal",
                                             -> {
                                                 emit(context.getString(R.string.restore_step_restoring_file, name), indeterminate = true)
-                                                val dbFile = context.getDatabasePath(name)
-                                                if (dbFile.exists()) {
-                                                    dbFile.delete()
-                                                }
+                                                // The database stays open and in use while the app is on
+                                                // screen, so its files are parked and moved into place on
+                                                // the next start instead of being replaced here.
+                                                val dbFile = PendingDatabaseRestore.stagedFile(context, name)
                                                 FileOutputStream(dbFile).use { out ->
                                                     zip.copyTo(out)
                                                 }
@@ -840,6 +836,8 @@ class BackupRestoreViewModel
                             }
 
                             _backupRestoreProgress.value = null
+                            // Last step, so the parked database is only used by a restore that got this far.
+                            if (includeLibrary) PendingDatabaseRestore.markReady(context)
                             // Relaunch in a fresh process (so the restored database and settings are
                             // loaded) instead of only exiting, which left the app closed.
                             AppRestarter.restart(context)
@@ -847,6 +845,8 @@ class BackupRestoreViewModel
                     } catch (cancellation: CancellationException) {
                         throw cancellation
                     } catch (e: Exception) {
+                        // A restore reported as failed must not replace the library on the next start.
+                        runCatching { PendingDatabaseRestore.discard(context) }
                         reportException(e)
                         withContext(Dispatchers.Main) {
                             AppToast.show(context, e.message ?: context.getString(R.string.restore_failed), Toast.LENGTH_LONG)

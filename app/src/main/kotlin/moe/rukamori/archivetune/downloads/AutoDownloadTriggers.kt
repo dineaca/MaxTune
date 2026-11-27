@@ -60,6 +60,11 @@ object AutoDownloadTriggers {
         }
     }
 
+    /** Called when the download of [songId] is removed: a later download of it is no longer an automatic one. */
+    fun forget(songId: String) {
+        synchronized(lock) { entries.remove(songId) }
+    }
+
     /** The setting that started the download of [songId], or null when it was not started by one. */
     fun triggerOf(songId: String): AutoDownloadTrigger? = synchronized(lock) { entries[songId]?.trigger }
 

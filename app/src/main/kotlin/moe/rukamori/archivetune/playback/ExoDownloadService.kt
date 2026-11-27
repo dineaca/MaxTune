@@ -27,19 +27,16 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.db.MusicDatabase
 import moe.rukamori.archivetune.downloads.AutoDownloadTriggers
 import moe.rukamori.archivetune.downloads.DownloadReportNotifier
 import moe.rukamori.archivetune.downloads.RestoredDownloadsNotifications
 import moe.rukamori.archivetune.downloads.RestoredDownloadsRepository
-import moe.rukamori.archivetune.utils.reportException
+import moe.rukamori.archivetune.downloads.downloadSongLabel
 import timber.log.Timber
 import javax.inject.Inject
-import kotlin.coroutines.cancellation.CancellationException
 
 @AndroidEntryPoint
 class ExoDownloadService :
@@ -216,19 +213,9 @@ class ExoDownloadService :
         val title = Util.fromUtf8Bytes(download.request.data)
         if (loadingSongLabels.add(songId)) {
             labelScope.launch {
-                val song =
-                    try {
-                        withContext(Dispatchers.IO) { database.song(songId).first() }
-                    } catch (e: CancellationException) {
-                        throw e
-                    } catch (e: Exception) {
-                        reportException(e)
-                        null
-                    }
-                val songTitle = title.ifBlank { song?.song?.title.orEmpty() }
-                val artists = song?.artists?.joinToString { it.name }.orEmpty()
+                val label = downloadSongLabel(database, songId, title)
                 if (songLabels.size >= MAX_SONG_LABELS) songLabels.clear()
-                songLabels[songId] = if (artists.isBlank()) songTitle else "$songTitle - $artists"
+                songLabels[songId] = label
                 loadingSongLabels -= songId
             }
         }
