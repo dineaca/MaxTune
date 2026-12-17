@@ -1235,4 +1235,6 @@
     <string name="content_language_desc">YouTube Music سے لوڈ ہونے والے مواد کی زبان، جیسے حصوں کے عنوانات اور پلے لسٹس اور فنکاروں کے نام۔ اس سے ایپ کی زبان نہیں بدلتی۔</string>
     <string name="content_country_desc">وہ ملک جس کی تجاویز، چارٹس اور نئی ریلیزز YouTube Music دکھاتا ہے۔ اس سے آپ کے مقام پر مسدود گانے دستیاب نہیں ہوتے۔</string>
     <string name="login_use_device_account">اس آلے پر موجود اکاؤنٹ استعمال کریں</string>
+    <string name="play_video_as_official_audio">ویڈیوز کو آفیشل آڈیو کے طور پر چلائیں</string>
+    <string name="play_video_as_official_audio_desc">میوزک ویڈیوز کی جگہ گانے کا آفیشل ورژن چلائیں، اور ویڈیو صرف تب چلائیں جب آڈیو ورژن موجود نہ ہو</string>
 </resources>

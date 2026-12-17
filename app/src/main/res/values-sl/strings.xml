@@ -1268,4 +1268,6 @@
     <string name="content_language_desc">Jezik vsebine, naložene iz YouTube Music, na primer naslovov razdelkov ter imen seznamov predvajanja in izvajalcev. Jezika aplikacije ne spremeni.</string>
     <string name="content_country_desc">Država, katere priporočila, lestvice in nove izdaje prikazuje YouTube Music. Ne odklene skladb, ki so blokirane na vaši lokaciji.</string>
     <string name="login_use_device_account">Uporabi račun v tej napravi</string>
+    <string name="play_video_as_official_audio">Predvajaj videe kot uradni zvok</string>
+    <string name="play_video_as_official_audio_desc">Glasbene videe zamenja z uradno različico skladbe, video pa predvaja le, če zvočna različica ne obstaja</string>
 </resources>

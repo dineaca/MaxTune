@@ -222,6 +222,7 @@ val EnablePaxsenixMusixmatchLyricsKey = booleanPreferencesKey("enablePaxsenixMus
 val EnableUnisonLyricsKey = booleanPreferencesKey("enableUnisonLyrics")
 val HideExplicitKey = booleanPreferencesKey("hideExplicit")
 val HideVideoKey = booleanPreferencesKey("hideVideo")
+val PlayVideoAsOfficialAudioKey = booleanPreferencesKey("playVideoAsOfficialAudio")
 val AiContentFilterEnabledKey = booleanPreferencesKey("aiContentFilterEnabled")
 val AiContentFilterIncludeModerateKey = booleanPreferencesKey("aiContentFilterIncludeModerate")
 val AiContentFilterLastUpdatedKey = longPreferencesKey("aiContentFilterLastUpdated")

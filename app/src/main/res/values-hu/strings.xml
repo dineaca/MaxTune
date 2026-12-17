@@ -1233,4 +1233,6 @@
     <string name="content_language_desc">A YouTube Music-ból betöltött tartalom nyelve, például a szakaszcímeké, a lejátszási listák és az előadók nevéé. Az alkalmazás nyelvét nem változtatja meg.</string>
     <string name="content_country_desc">Az az ország, amelynek ajánlásait, slágerlistáit és új megjelenéseit a YouTube Music megjeleníti. Nem oldja fel a tartózkodási helyeden letiltott dalokat.</string>
     <string name="login_use_device_account">Az eszközön lévő fiók használata</string>
+    <string name="play_video_as_official_audio">Videók lejátszása hivatalos hangként</string>
+    <string name="play_video_as_official_audio_desc">A zenei videók helyett a dal hivatalos változatát játssza le, a videót csak akkor, ha nincs hangváltozat</string>
 </resources>

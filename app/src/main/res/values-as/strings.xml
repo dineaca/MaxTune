@@ -1233,4 +1233,6 @@
     <string name="content_language_desc">YouTube Music-ৰ পৰা লোড হোৱা বিষয়বস্তুৰ ভাষা, যেনে শাখাৰ শিৰোনাম, প্লেলিষ্টৰ নাম আৰু শিল্পীৰ নাম। ই এপৰ ভাষা সলনি নকৰে।</string>
     <string name="content_country_desc">যি দেশৰ পৰামৰ্শ, চাৰ্ট আৰু নতুন মুক্তি YouTube Music-এ দেখুৱায়। আপুনি থকা ঠাইত অৱৰুদ্ধ গীতসমূহ ই মুকলি নকৰে।</string>
     <string name="login_use_device_account">এই ডিভাইচত থকা একাউণ্ট ব্যৱহাৰ কৰক</string>
+    <string name="play_video_as_official_audio">ভিডিঅ\'বোৰ অফিচিয়েল অডিঅ\' হিচাপে বজাওক</string>
+    <string name="play_video_as_official_audio_desc">সংগীত ভিডিঅ\'ৰ সলনি গীতটোৰ অফিচিয়েল সংস্কৰণ বজাওক, আৰু অডিঅ\' সংস্কৰণ নাথাকিলেহে ভিডিঅ\'টো বজাওক</string>
 </resources>

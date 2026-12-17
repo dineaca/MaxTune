@@ -1234,4 +1234,6 @@
     <string name="content_language_desc">زبان محتوایی که از YouTube Music بارگیری می‌شود، مانند عنوان بخش‌ها و نام فهرست‌های پخش و هنرمندان. زبان برنامه را تغییر نمی‌دهد.</string>
     <string name="content_country_desc">کشوری که YouTube Music پیشنهادها، جدول‌های برتر و انتشارهای جدید آن را نشان می‌دهد. آهنگ‌هایی را که در محل شما مسدود هستند باز نمی‌کند.</string>
     <string name="login_use_device_account">استفاده از حساب موجود در این دستگاه</string>
+    <string name="play_video_as_official_audio">پخش ویدیوها به‌صورت صدای رسمی</string>
+    <string name="play_video_as_official_audio_desc">ویدیوهای موسیقی را با نسخهٔ رسمی آهنگ جایگزین کن و فقط وقتی نسخهٔ صوتی وجود ندارد ویدیو را پخش کن</string>
 </resources>

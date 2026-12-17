@@ -54,6 +54,7 @@ import moe.rukamori.archivetune.constants.CrossfadeGaplessKey
 import moe.rukamori.archivetune.constants.MAX_SONG_CACHE_SIZE_DEFAULT
 import moe.rukamori.archivetune.constants.MaxSongCacheSizeKey
 import moe.rukamori.archivetune.constants.PermanentShuffleKey
+import moe.rukamori.archivetune.constants.PlayVideoAsOfficialAudioKey
 import moe.rukamori.archivetune.constants.PersistentQueueKey
 import moe.rukamori.archivetune.constants.SkipSilenceKey
 import moe.rukamori.archivetune.constants.SwipeToSongKey
@@ -158,6 +159,11 @@ fun PlayerSettings(navController: NavController) {
         rememberEnumPreference(
             AudioQualityKey,
             defaultValue = AudioQuality.AUTO,
+        )
+    val (playVideoAsOfficialAudio, onPlayVideoAsOfficialAudioChange) =
+        rememberPreference(
+            PlayVideoAsOfficialAudioKey,
+            defaultValue = false,
         )
     val (persistentQueue, onPersistentQueueChange) =
         rememberPreference(
@@ -287,6 +293,16 @@ fun PlayerSettings(navController: NavController) {
                                 AudioQuality.LOW -> stringResource(R.string.audio_quality_data_saver_desc)
                             }
                         },
+                    )
+                }
+
+                item {
+                    SwitchPreference(
+                        title = { Text(stringResource(R.string.play_video_as_official_audio)) },
+                        description = stringResource(R.string.play_video_as_official_audio_desc),
+                        icon = { Icon(painterResource(R.drawable.music_note), null) },
+                        checked = playVideoAsOfficialAudio,
+                        onCheckedChange = onPlayVideoAsOfficialAudioChange,
                     )
                 }
 

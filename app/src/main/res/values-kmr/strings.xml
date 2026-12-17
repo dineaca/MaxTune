@@ -1233,4 +1233,6 @@
     <string name="content_language_desc">Zimanê naveroka ku ji YouTube Music tê barkirin, wek sernavên beşan, navên lîsteyên lêdanê û hunermendan. Zimanê sepanê naguherîne.</string>
     <string name="content_country_desc">Welatê ku YouTube Music pêşniyar, lîsteyên herî baş û weşanên nû yên wî nîşan dide. Stranên ku li cihê te hatine astengkirin venake.</string>
     <string name="login_use_device_account">Hesabeke li ser vê cîhazê bi kar bîne</string>
+    <string name="play_video_as_official_audio">Vîdyoyan wekî dengê fermî lê bide</string>
+    <string name="play_video_as_official_audio_desc">Klîbên muzîkê bi guhertoya fermî ya stranê biguherîne, û vîdyoyê tenê dema guhertoyeke dengî tune be lê bide</string>
 </resources>

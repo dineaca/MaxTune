@@ -1251,4 +1251,6 @@
     <string name="content_language_desc">Limba conținutului încărcat din YouTube Music, cum ar fi titlurile secțiunilor și numele playlisturilor și ale artiștilor. Nu schimbă limba aplicației.</string>
     <string name="content_country_desc">Țara ale cărei recomandări, topuri și lansări noi le afișează YouTube Music. Nu deblochează melodiile blocate în locul în care te afli.</string>
     <string name="login_use_device_account">Folosește un cont de pe acest dispozitiv</string>
+    <string name="play_video_as_official_audio">Redă videoclipurile ca audio oficial</string>
+    <string name="play_video_as_official_audio_desc">Înlocuiește videoclipurile muzicale cu versiunea oficială a melodiei și redă videoclipul doar când nu există o versiune audio</string>
 </resources>

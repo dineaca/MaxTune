@@ -1233,4 +1233,6 @@
     <string name="content_language_desc">YouTube Musicust laaditava sisu keel, näiteks jaotiste pealkirjad ning esitusloendite ja esitajate nimed. Rakenduse keelt see ei muuda.</string>
     <string name="content_country_desc">Riik, mille soovitusi, edetabeleid ja uusi väljaandeid YouTube Music kuvab. See ei ava lugusid, mis on sinu asukohas blokeeritud.</string>
     <string name="login_use_device_account">Kasuta selles seadmes olevat kasutajakontot</string>
+    <string name="play_video_as_official_audio">Esita videod ametliku helina</string>
+    <string name="play_video_as_official_audio_desc">Asenda muusikavideod laulu ametliku versiooniga ja esita video ainult siis, kui heliversiooni pole</string>
 </resources>

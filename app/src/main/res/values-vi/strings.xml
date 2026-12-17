@@ -1224,4 +1224,6 @@
     <string name="content_language_desc">Ngôn ngữ của nội dung tải từ YouTube Music, như tiêu đề mục, tên danh sách phát và tên nghệ sĩ. Không thay đổi ngôn ngữ của ứng dụng.</string>
     <string name="content_country_desc">Quốc gia mà YouTube Music dùng để hiển thị đề xuất, bảng xếp hạng và bản phát hành mới. Không mở khóa các bài hát bị chặn tại nơi bạn ở.</string>
     <string name="login_use_device_account">Dùng tài khoản trên thiết bị này</string>
+    <string name="play_video_as_official_audio">Phát video dưới dạng âm thanh chính thức</string>
+    <string name="play_video_as_official_audio_desc">Thay video âm nhạc bằng phiên bản chính thức của bài hát và chỉ phát video khi không có bản âm thanh</string>
 </resources>

@@ -1217,4 +1217,6 @@
     <string name="content_language_desc">YouTube Music မှ ရယူသော အကြောင်းအရာ၏ ဘာသာစကား၊ ဥပမာ ကဏ္ဍခေါင်းစဉ်များ၊ ပလေးလစ်နှင့် အနုပညာရှင်အမည်များ။ အက်ပ်၏ ဘာသာစကားကို မပြောင်းပါ။</string>
     <string name="content_country_desc">YouTube Music က အကြံပြုချက်များ၊ ချတ်များနှင့် အသစ်ထွက်များကို ပြသပေးမည့် နိုင်ငံ။ သင့်တည်နေရာတွင် ပိတ်ထားသော သီချင်းများကို ဖွင့်မပေးပါ။</string>
     <string name="login_use_device_account">ဤစက်ရှိ အကောင့်ကို အသုံးပြုရန်</string>
+    <string name="play_video_as_official_audio">ဗီဒီယိုများကို တရားဝင်အသံအဖြစ် ဖွင့်ရန်</string>
+    <string name="play_video_as_official_audio_desc">ဂီတဗီဒီယိုများကို သီချင်း၏ တရားဝင်ဗားရှင်းဖြင့် အစားထိုးပြီး အသံဗားရှင်း မရှိမှသာ ဗီဒီယိုကို ဖွင့်ပါ</string>
 </resources>

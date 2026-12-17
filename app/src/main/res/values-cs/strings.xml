@@ -1268,4 +1268,6 @@
     <string name="content_language_desc">Jazyk obsahu načítaného z YouTube Music, například názvů sekcí, playlistů a interpretů. Jazyk aplikace se tím nemění.</string>
     <string name="content_country_desc">Země, jejíž doporučení, žebříčky a novinky YouTube Music zobrazuje. Neodemkne skladby, které jsou ve vaší oblasti blokované.</string>
     <string name="login_use_device_account">Použít účet v tomto zařízení</string>
+    <string name="play_video_as_official_audio">Přehrávat videa jako oficiální zvuk</string>
+    <string name="play_video_as_official_audio_desc">Nahradí hudební videa oficiální verzí skladby a video přehraje, jen když zvuková verze neexistuje</string>
 </resources>

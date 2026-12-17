@@ -1218,4 +1218,6 @@
     <string name="content_language_desc">ภาษาของเนื้อหาที่โหลดจาก YouTube Music เช่น ชื่อหมวด ชื่อเพลย์ลิสต์ และชื่อศิลปิน ไม่เปลี่ยนภาษาของแอป</string>
     <string name="content_country_desc">ประเทศที่ YouTube Music ใช้แสดงคำแนะนำ ชาร์ต และผลงานใหม่ ไม่ได้ปลดล็อกเพลงที่ถูกบล็อกในพื้นที่ของคุณ</string>
     <string name="login_use_device_account">ใช้บัญชีบนอุปกรณ์นี้</string>
+    <string name="play_video_as_official_audio">เล่นวิดีโอเป็นเสียงทางการ</string>
+    <string name="play_video_as_official_audio_desc">แทนที่มิวสิกวิดีโอด้วยเพลงเวอร์ชันทางการ และเล่นวิดีโอเฉพาะเมื่อไม่มีเวอร์ชันเสียง</string>
 </resources>

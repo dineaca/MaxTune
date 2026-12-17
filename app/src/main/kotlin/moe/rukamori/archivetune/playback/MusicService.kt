@@ -218,6 +218,7 @@ import moe.rukamori.archivetune.constants.AudioFocusBehavior
 import moe.rukamori.archivetune.constants.PermanentShuffleKey
 import moe.rukamori.archivetune.constants.PreviousRestartThresholdPercentKey
 import moe.rukamori.archivetune.constants.PersistentQueueKey
+import moe.rukamori.archivetune.constants.PlayVideoAsOfficialAudioKey
 import moe.rukamori.archivetune.constants.PlayerVolumeKey
 import moe.rukamori.archivetune.constants.RepeatModeKey
 import moe.rukamori.archivetune.constants.ScrobbleDelayPercentKey
@@ -294,6 +295,7 @@ import moe.rukamori.archivetune.sponsorblock.SponsorBlockPlaybackController
 import moe.rukamori.archivetune.storage.StorageFolderKind
 import moe.rukamori.archivetune.storage.StorageLocationRepository
 import moe.rukamori.archivetune.together.TogetherPlaybackSync
+import moe.rukamori.archivetune.together.isConnectedToSession
 import moe.rukamori.archivetune.ui.screens.settings.DiscordPresenceManager
 import moe.rukamori.archivetune.ui.screens.settings.ListenBrainzManager
 import moe.rukamori.archivetune.utils.AppToast
@@ -556,6 +558,18 @@ class MusicService :
     var queueTitle: String? = null
     private var blockedArtistIds: Set<String> = emptySet()
     private var hideMusicVideos = false
+
+    @Inject
+    lateinit var officialAudioResolver: OfficialAudioResolver
+
+    private var playVideoAsOfficialAudio = false
+    private var officialAudioSubstitutionJob: Job? = null
+    private var officialAudioSubstitutionPending = false
+    private val officialAudioSources =
+        object : LinkedHashMap<String, MediaItem>() {
+            override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, MediaItem>?): Boolean =
+                size > MAX_OFFICIAL_AUDIO_SOURCES
+        }
     private var infiniteQueueJob: Job? = null
     private var infiniteQueueGeneration = 0L
     private var queueAutoExtendAllowed = true
@@ -1503,6 +1517,13 @@ class MusicService :
                 if (shouldHideMusicVideos) {
                     removeMusicVideoItems()
                 }
+            }
+        dataStore.data
+            .map { preferences -> preferences[PlayVideoAsOfficialAudioKey] ?: false }
+            .distinctUntilChanged()
+            .collect(scope) { enabled ->
+                playVideoAsOfficialAudio = enabled
+                requestOfficialAudioSubstitution()
             }
         widgetUpdater =
             MusicServiceWidgetUpdater(
@@ -2575,6 +2596,82 @@ class MusicService :
 
     private fun removeMusicVideoItems() {
         removeQueueItems { item -> item.metadata?.isMusicVideo == true }
+    }
+
+    private fun canSubstituteOfficialAudio(): Boolean =
+        playVideoAsOfficialAudio && !togetherSessionState.value.isConnectedToSession
+
+    private fun requestOfficialAudioSubstitution() {
+        if (!canSubstituteOfficialAudio()) return
+        officialAudioSubstitutionPending = true
+        if (officialAudioSubstitutionJob?.isActive == true) return
+        officialAudioSubstitutionJob =
+            scope.launch {
+                while (officialAudioSubstitutionPending) {
+                    officialAudioSubstitutionPending = false
+                    try {
+                        substituteUpcomingOfficialAudio()
+                    } catch (cancellation: CancellationException) {
+                        throw cancellation
+                    } catch (failure: Exception) {
+                        Timber.tag("OfficialAudio").w(failure, "Failed to substitute official audio")
+                    }
+                }
+            }
+    }
+
+    private suspend fun substituteUpcomingOfficialAudio() {
+        val indices =
+            listOf(player.currentMediaItemIndex, player.nextMediaItemIndex)
+                .filter { it in 0 until player.mediaItemCount }
+                .distinct()
+        for (hintIndex in indices) {
+            if (!canSubstituteOfficialAudio() || hintIndex !in 0 until player.mediaItemCount) return
+            val video = player.getMediaItemAt(hintIndex)
+            val substitute = officialAudioFor(video) ?: continue
+            val index = findQueueItemIndex(video.mediaId, hintIndex) ?: continue
+            if (index == player.currentMediaItemIndex &&
+                player.currentPosition > OFFICIAL_AUDIO_CURRENT_ITEM_SWAP_WINDOW_MS
+            ) {
+                continue
+            }
+            player.replaceMediaItem(index, substitute)
+        }
+    }
+
+    private suspend fun officialAudioFor(video: MediaItem): MediaItem? {
+        if (!canSubstituteOfficialAudio()) return null
+        val metadata = video.metadata?.takeIf { it.isMusicVideo && !it.isPodcast } ?: return null
+        val uri = video.localConfiguration?.uri
+        if (video.mediaId.isLocalMediaId() || uri == null || uri.shouldBypassYouTubeResolver()) return null
+        if (withContext(Dispatchers.IO) { downloadCache.isFullyCached(video.mediaId) }) return null
+        val song =
+            (officialAudioResolver.resolve(metadata) as? OfficialAudioResolver.Resolution.Available)?.song
+                ?: return null
+        if (!canSubstituteOfficialAudio()) return null
+        officialAudioSources[song.id] = video
+        return song.toMediaItem()
+    }
+
+    private fun findQueueItemIndex(
+        mediaId: String,
+        hintIndex: Int,
+    ): Int? {
+        if (hintIndex in 0 until player.mediaItemCount && player.getMediaItemAt(hintIndex).mediaId == mediaId) {
+            return hintIndex
+        }
+        return (0 until player.mediaItemCount).firstOrNull { player.getMediaItemAt(it).mediaId == mediaId }
+    }
+
+    private fun restoreOfficialAudioSource(): Boolean {
+        val current = player.currentMediaItem ?: return false
+        val video = officialAudioSources.remove(current.mediaId) ?: return false
+        if (video.mediaId == current.mediaId) return false
+        officialAudioResolver.markUnavailable(video.mediaId)
+        Timber.tag("OfficialAudio").i("Falling back to %s after %s failed to play", video.mediaId, current.mediaId)
+        player.replaceMediaItem(player.currentMediaItemIndex, video)
+        player.prepare()
+        return true
     }
 
     private inline fun removeQueueItems(shouldRemove: (MediaItem) -> Boolean) {
@@ -4471,6 +4568,7 @@ class MusicService :
          * they are counted by [consecutiveUnavailableSkips] and stop auto-skip only after every
          * queue item failed in a row, instead of after the third one.
          */
+        if (restoreOfficialAudioSource()) return
         val withinLimit =
             if (contentUnavailable) {
                 consecutiveUnavailableSkips += 1
@@ -4539,6 +4637,7 @@ class MusicService :
     }
 
     private fun stopOnError() {
+        if (restoreOfficialAudioSource()) return
         player.pause()
     }
 
@@ -8419,6 +8518,15 @@ class MusicService :
             reconcileNextTrackCaching()
         }
         if (events.containsAny(
+                Player.EVENT_MEDIA_ITEM_TRANSITION,
+                Player.EVENT_TIMELINE_CHANGED,
+                Player.EVENT_SHUFFLE_MODE_ENABLED_CHANGED,
+                Player.EVENT_REPEAT_MODE_CHANGED,
+            )
+        ) {
+            requestOfficialAudioSubstitution()
+        }
+        if (events.containsAny(
                 Player.EVENT_PLAY_WHEN_READY_CHANGED,
                 Player.EVENT_IS_PLAYING_CHANGED,
             )
@@ -10801,6 +10909,8 @@ class MusicService :
         private const val FULL_RESTORE_MAX_ITEMS = 400
         private const val DISCORD_SYNC_TAG = "DiscordSync"
         private const val DISCORD_HOLD_TIMEOUT_MS = 7_000L
+        private const val MAX_OFFICIAL_AUDIO_SOURCES = 256
+        private const val OFFICIAL_AUDIO_CURRENT_ITEM_SWAP_WINDOW_MS = 5_000L
         const val CHANNEL_ID = "music_channel_01"
         const val ACTION_MEDIA_NOTIFICATION_DISMISSED =
             "moe.rukamori.archivetune.action.MEDIA_NOTIFICATION_DISMISSED"

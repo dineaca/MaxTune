@@ -1218,4 +1218,6 @@
     <string name="content_language_desc">Basa konten sing dimuat saka YouTube Music, kayata judhul bagean, jeneng dhaptar lagu, lan jeneng artis. Ora ngowahi basa aplikasi.</string>
     <string name="content_country_desc">Negara sing rekomendasi, tangga lagu, lan rilis anyare ditampilake YouTube Music. Ora mbukak lagu sing diblokir ing panggonanmu.</string>
     <string name="login_use_device_account">Gunakake akun ing piranti iki</string>
+    <string name="play_video_as_official_audio">Puter video minangka audio resmi</string>
+    <string name="play_video_as_official_audio_desc">Ganti video musik nganggo versi resmi lagune, lan puter video mung yen ora ana versi audio</string>
 </resources>

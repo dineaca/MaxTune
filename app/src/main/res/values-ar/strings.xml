@@ -1303,4 +1303,6 @@
     <string name="content_language_desc">لغة المحتوى الذي يُحمَّل من YouTube Music، مثل عناوين الأقسام وأسماء قوائم التشغيل والفنانين. لا يغيّر لغة التطبيق.</string>
     <string name="content_country_desc">البلد الذي يعرض YouTube Music توصياته وقوائمه الأكثر رواجًا وإصداراته الجديدة. لا يتيح الأغاني المحظورة في مكان وجودك.</string>
     <string name="login_use_device_account">استخدام حساب على هذا الجهاز</string>
+    <string name="play_video_as_official_audio">تشغيل الفيديوهات كصوت رسمي</string>
+    <string name="play_video_as_official_audio_desc">استبدال الفيديوهات الموسيقية بنسخة الأغنية الرسمية، وتشغيل الفيديو فقط عند عدم وجود نسخة صوتية</string>
 </resources>

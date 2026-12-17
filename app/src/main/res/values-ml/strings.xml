@@ -1234,4 +1234,6 @@
     <string name="content_language_desc">YouTube Music-ൽ നിന്ന് ലോഡ് ചെയ്യുന്ന ഉള്ളടക്കത്തിന്റെ ഭാഷ, ഉദാ. വിഭാഗ ശീർഷകങ്ങൾ, പ്ലേലിസ്റ്റുകളുടെയും കലാകാരന്മാരുടെയും പേരുകൾ. ആപ്പിന്റെ ഭാഷ മാറ്റില്ല.</string>
     <string name="content_country_desc">YouTube Music ശുപാർശകളും ചാർട്ടുകളും പുതിയ റിലീസുകളും കാണിക്കുന്ന രാജ്യം. നിങ്ങളുടെ സ്ഥലത്ത് തടഞ്ഞിരിക്കുന്ന ഗാനങ്ങൾ ഇത് ലഭ്യമാക്കില്ല.</string>
     <string name="login_use_device_account">ഈ ഉപകരണത്തിലെ അക്കൗണ്ട് ഉപയോഗിക്കുക</string>
+    <string name="play_video_as_official_audio">വീഡിയോകൾ ഔദ്യോഗിക ഓഡിയോ ആയി പ്ലേ ചെയ്യുക</string>
+    <string name="play_video_as_official_audio_desc">മ്യൂസിക് വീഡിയോകൾക്ക് പകരം പാട്ടിന്റെ ഔദ്യോഗിക പതിപ്പ് പ്ലേ ചെയ്യുക, ഓഡിയോ പതിപ്പ് ഇല്ലെങ്കിൽ മാത്രം വീഡിയോ പ്ലേ ചെയ്യുക</string>
 </resources>

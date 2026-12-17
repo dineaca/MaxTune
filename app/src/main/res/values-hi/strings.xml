@@ -1234,4 +1234,6 @@
     <string name="content_language_desc">YouTube Music से लोड होने वाली सामग्री की भाषा, जैसे अनुभागों के शीर्षक, प्लेलिस्ट और कलाकारों के नाम। इससे ऐप की भाषा नहीं बदलती।</string>
     <string name="content_country_desc">वह देश जिसके सुझाव, चार्ट और नई रिलीज़ YouTube Music दिखाता है। इससे आपके स्थान पर अवरुद्ध गाने उपलब्ध नहीं होते।</string>
     <string name="login_use_device_account">इस डिवाइस पर मौजूद खाते का उपयोग करें</string>
+    <string name="play_video_as_official_audio">वीडियो को आधिकारिक ऑडियो के रूप में चलाएँ</string>
+    <string name="play_video_as_official_audio_desc">म्यूज़िक वीडियो की जगह गाने का आधिकारिक संस्करण चलाएँ, और वीडियो केवल तब चलाएँ जब ऑडियो संस्करण न हो</string>
 </resources>

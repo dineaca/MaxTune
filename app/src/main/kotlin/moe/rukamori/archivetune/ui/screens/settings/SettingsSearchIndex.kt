@@ -962,6 +962,13 @@ val settingsSearchIndex: List<SettingsSearchEntry> =
             route = "settings/auto_pause",
         ),
         SettingsSearchEntry(
+            key = "settings/player/play_video_as_official_audio",
+            titleRes = R.string.play_video_as_official_audio,
+            summaryRes = R.string.play_video_as_official_audio_desc,
+            screenTitleRes = R.string.settings_playback_audio_title,
+            route = "settings/player",
+        ),
+        SettingsSearchEntry(
             key = "settings/player/persistent_queue",
             titleRes = R.string.persistent_queue,
             summaryRes = R.string.persistent_queue_desc,

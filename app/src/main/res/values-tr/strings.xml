@@ -1233,4 +1233,6 @@
     <string name="content_language_desc">YouTube Music\'ten yüklenen içeriğin dili; örneğin bölüm başlıkları, çalma listesi ve sanatçı adları. Uygulamanın dilini değiştirmez.</string>
     <string name="content_country_desc">YouTube Music\'in önerilerini, listelerini ve yeni çıkanlarını gösterdiği ülke. Bulunduğunuz yerde engellenen şarkıların kilidini açmaz.</string>
     <string name="login_use_device_account">Bu cihazdaki bir hesabı kullan</string>
+    <string name="play_video_as_official_audio">Videoları resmi ses olarak çal</string>
+    <string name="play_video_as_official_audio_desc">Müzik videolarını şarkının resmi sürümüyle değiştirir, videoyu yalnızca ses sürümü yoksa çalar</string>
 </resources>

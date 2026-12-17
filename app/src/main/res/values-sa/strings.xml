@@ -1235,4 +1235,6 @@
     <string name="content_language_desc">YouTube Music इत्यतः आनीतायाः सामग्र्याः भाषा, यथा विभागशीर्षकाणि, गीतसूचीनां कलाकाराणां च नामानि। एषा एप् इत्यस्य भाषां न परिवर्तयति।</string>
     <string name="content_country_desc">यस्य देशस्य अनुशंसाः, चार्ट्, नवप्रकाशनानि च YouTube Music दर्शयति। भवतः स्थाने निरुद्धानि गीतानि अनेन न उद्घाट्यन्ते।</string>
     <string name="login_use_device_account">अस्मिन् उपकरणे विद्यमानां खातां प्रयोजयतु</string>
+    <string name="play_video_as_official_audio">चलचित्राणि आधिकारिकध्वनिरूपेण वादय</string>
+    <string name="play_video_as_official_audio_desc">सङ्गीतचलचित्रस्य स्थाने गीतस्य आधिकारिकसंस्करणं वादय, ध्वनिसंस्करणं नास्ति चेत् एव चलचित्रं वादय</string>
 </resources>

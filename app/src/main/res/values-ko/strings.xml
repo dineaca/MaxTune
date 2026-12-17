@@ -1218,4 +1218,6 @@
     <string name="content_language_desc">섹션 제목, 재생목록 이름, 아티스트 이름 등 YouTube Music에서 불러오는 콘텐츠의 언어입니다. 앱의 언어는 바뀌지 않습니다.</string>
     <string name="content_country_desc">YouTube Music이 추천, 차트, 새 음반을 표시할 때 기준으로 삼는 국가입니다. 현재 위치에서 차단된 곡이 풀리지는 않습니다.</string>
     <string name="login_use_device_account">이 기기의 계정 사용</string>
+    <string name="play_video_as_official_audio">동영상을 공식 음원으로 재생</string>
+    <string name="play_video_as_official_audio_desc">뮤직비디오를 곡의 공식 음원으로 바꾸고, 음원이 없을 때만 동영상을 재생합니다</string>
 </resources>

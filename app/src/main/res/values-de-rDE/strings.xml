@@ -1234,4 +1234,6 @@
     <string name="content_language_desc">Sprache der von YouTube Music geladenen Inhalte, etwa Abschnittstitel, Playlist-Namen und Künstlernamen. Die Sprache der App ändert sich dadurch nicht.</string>
     <string name="content_country_desc">Land, dessen Empfehlungen, Charts und Neuerscheinungen YouTube Music anzeigt. Titel, die an deinem Standort gesperrt sind, werden dadurch nicht freigeschaltet.</string>
     <string name="login_use_device_account">Konto auf diesem Gerät verwenden</string>
+    <string name="play_video_as_official_audio">Videos als offizielles Audio abspielen</string>
+    <string name="play_video_as_official_audio_desc">Musikvideos durch die offizielle Songversion ersetzen und das Video nur abspielen, wenn es keine Audioversion gibt</string>
 </resources>

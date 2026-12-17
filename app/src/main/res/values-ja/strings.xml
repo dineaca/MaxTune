@@ -1228,4 +1228,6 @@
     <string name="content_language_desc">セクションのタイトル、プレイリスト名、アーティスト名など、YouTube Music から読み込むコンテンツの言語です。アプリの言語は変わりません。</string>
     <string name="content_country_desc">YouTube Music がおすすめ、チャート、新着リリースを表示する際の基準となる国です。現在地でブロックされている曲は再生できるようになりません。</string>
     <string name="login_use_device_account">このデバイスのアカウントを使用</string>
+    <string name="play_video_as_official_audio">動画を公式音源で再生</string>
+    <string name="play_video_as_official_audio_desc">ミュージックビデオを曲の公式音源に置き換え、音源がない場合のみ動画を再生します</string>
 </resources>

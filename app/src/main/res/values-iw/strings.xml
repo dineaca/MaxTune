@@ -1252,4 +1252,6 @@
     <string name="content_language_desc">שפת התוכן שנטען מ-YouTube Music, כגון כותרות מקטעים ושמות של פלייליסטים ואמנים. אינה משנה את שפת האפליקציה.</string>
     <string name="content_country_desc">המדינה שאת ההמלצות, המצעדים והשחרורים החדשים שלה YouTube Music מציג. אינה פותחת שירים שחסומים במקום שבו אתה נמצא.</string>
     <string name="login_use_device_account">שימוש בחשבון שבמכשיר הזה</string>
+    <string name="play_video_as_official_audio">הפעלת סרטונים כשמע רשמי</string>
+    <string name="play_video_as_official_audio_desc">החלפת קליפים בגרסה הרשמית של השיר, והפעלת הסרטון רק כשאין גרסת שמע</string>
 </resources>

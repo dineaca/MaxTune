@@ -1268,4 +1268,6 @@
     <string name="content_language_desc">Язык контента, загружаемого из YouTube Music: заголовков разделов, названий плейлистов и имён исполнителей. Язык приложения не меняется.</string>
     <string name="content_country_desc">Страна, рекомендации, чарты и новинки которой показывает YouTube Music. Не открывает треки, заблокированные в вашем регионе.</string>
     <string name="login_use_device_account">Использовать аккаунт с этого устройства</string>
+    <string name="play_video_as_official_audio">Воспроизводить клипы как официальное аудио</string>
+    <string name="play_video_as_official_audio_desc">Заменяет музыкальные клипы официальной версией трека, а клип воспроизводит, только если аудиоверсии нет</string>
 </resources>

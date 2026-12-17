@@ -1233,4 +1233,6 @@
     <string name="content_language_desc">Wika ng nilalamang nilo-load mula sa YouTube Music, gaya ng mga pamagat ng seksyon at pangalan ng playlist at artist. Hindi nito binabago ang wika ng app.</string>
     <string name="content_country_desc">Bansang pinagbabatayan ng mga rekomendasyon, chart, at bagong release na ipinapakita ng YouTube Music. Hindi nito binubuksan ang mga kantang naka-block sa kinaroroonan mo.</string>
     <string name="login_use_device_account">Gumamit ng account sa device na ito</string>
+    <string name="play_video_as_official_audio">I-play ang mga video bilang opisyal na audio</string>
+    <string name="play_video_as_official_audio_desc">Palitan ang mga music video ng opisyal na bersyon ng kanta, at i-play lang ang video kapag walang audio na bersyon</string>
 </resources>

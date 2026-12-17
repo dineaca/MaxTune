@@ -1217,4 +1217,6 @@
     <string name="content_language_desc">Bahasa konten yang dimuat dari YouTube Music, seperti judul bagian, nama playlist, dan nama artis. Tidak mengubah bahasa aplikasi.</string>
     <string name="content_country_desc">Negara yang rekomendasi, tangga lagu, dan rilis barunya ditampilkan YouTube Music. Tidak membuka lagu yang diblokir di lokasi Anda.</string>
     <string name="login_use_device_account">Gunakan akun di perangkat ini</string>
+    <string name="play_video_as_official_audio">Putar video sebagai audio resmi</string>
+    <string name="play_video_as_official_audio_desc">Ganti video musik dengan versi resmi lagunya, dan putar video hanya jika tidak ada versi audio</string>
 </resources>

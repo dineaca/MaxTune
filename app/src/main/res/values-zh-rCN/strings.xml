@@ -1218,4 +1218,6 @@
     <string name="content_language_desc">从 YouTube Music 加载的内容所用的语言，例如版块标题、播放列表名称和艺人名称。不会更改应用的语言。</string>
     <string name="content_country_desc">YouTube Music 会显示该国家/地区的推荐、排行榜和新发行内容。不会解锁在你所在地区被屏蔽的歌曲。</string>
     <string name="login_use_device_account">使用此设备上的账号</string>
+    <string name="play_video_as_official_audio">将视频作为官方音频播放</string>
+    <string name="play_video_as_official_audio_desc">用歌曲的官方音频版本替换音乐视频，仅在没有音频版本时播放视频</string>
 </resources>

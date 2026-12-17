@@ -1236,4 +1236,6 @@
     <string name="content_language_desc">Lingua dei contenuti caricati da YouTube Music, come i titoli delle sezioni e i nomi di playlist e artisti. Non cambia la lingua dell\'app.</string>
     <string name="content_country_desc">Paese di cui YouTube Music mostra consigli, classifiche e nuove uscite. Non sblocca i brani bloccati nella tua zona.</string>
     <string name="login_use_device_account">Usa un account su questo dispositivo</string>
+    <string name="play_video_as_official_audio">Riproduci i video come audio ufficiale</string>
+    <string name="play_video_as_official_audio_desc">Sostituisce i videoclip con la versione ufficiale del brano e riproduce il video solo se non esiste una versione audio</string>
 </resources>
