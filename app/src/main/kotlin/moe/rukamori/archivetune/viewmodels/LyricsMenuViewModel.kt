@@ -29,6 +29,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.ai.AiIntegrationSettingsRepository
+import moe.rukamori.archivetune.ai.AiLyricsSongContext
 import moe.rukamori.archivetune.ai.AiLyricsTranslator
 import moe.rukamori.archivetune.ai.AiServiceConfig
 import moe.rukamori.archivetune.ai.AiServiceException
@@ -357,6 +358,11 @@ class LyricsMenuViewModel
                                     config = config,
                                     lyrics = lyrics,
                                     targetLanguage = normalizedTargetLanguage,
+                                    song =
+                                        AiLyricsSongContext(
+                                            title = mediaMetadata.title,
+                                            artist = mediaMetadata.artists.joinToString(", ") { it.name },
+                                        ),
                                     customPrompt = customPrompt,
                                 )
                             }
