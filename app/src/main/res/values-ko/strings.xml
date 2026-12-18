@@ -1261,4 +1261,39 @@
     <string name="eq_no_profiles">저장된 프로필이 없습니다. 나중에 다시 쓰려면 현재 사운드를 저장하세요.</string>
     <string name="eq_turn_on_to_adjust">이 컨트롤을 조정하려면 사운드 조정을 켜세요</string>
     <string name="eq_reset_to_zero">0 dB로 재설정</string>
+    <string name="crash_report_title">충돌 보고서</string>
+    <string name="crash_report_headline">MaxTune이 예기치 않게 중지되었습니다</string>
+    <string name="crash_report_supporting">아래 세부 정보에 무엇이 잘못되었는지 나와 있습니다. 문제 해결에 도움이 되도록 개발자와 공유하거나 앱을 재시작하세요.</string>
+    <string name="crash_report_diagnosis">발생한 문제</string>
+    <string name="crash_report_device">기기</string>
+    <string name="crash_report_stack_trace">스택 트레이스</string>
+    <string name="crash_report_exception">예외</string>
+    <string name="crash_report_message">메시지</string>
+    <string name="crash_report_root_cause">근본 원인</string>
+    <string name="crash_report_origin">발생 위치</string>
+    <string name="crash_report_no_stack_trace">스택 트레이스 없음</string>
+    <string name="crash_report_show_all_device">기기 세부 정보 모두 보기</string>
+    <string name="crash_report_show_less_device">기기 세부 정보 간략히 보기</string>
+    <string name="crash_report_collapse_trace">트레이스 접기</string>
+    <string name="crash_report_wrap_lines">줄 바꿈</string>
+    <string name="crash_report_copy">복사</string>
+    <string name="crash_report_copy_report">충돌 보고서 복사</string>
+    <string name="crash_report_restart">재시작</string>
+    <string name="crash_report_close">닫기</string>
+    <string name="crash_report_restart_failed">MaxTune을 재시작할 수 없습니다</string>
+    <string name="crash_report_device_os">OS 버전</string>
+    <string name="crash_report_device_name">휴대전화 이름</string>
+    <string name="crash_report_device_model">모델</string>
+    <string name="crash_report_device_manufacturer">제조업체</string>
+    <string name="crash_report_device_brand">브랜드</string>
+    <string name="crash_report_device_codename">기기 코드명</string>
+    <string name="crash_report_device_product">제품</string>
+    <string name="crash_report_device_hardware">하드웨어</string>
+    <string name="crash_report_device_fingerprint">빌드 지문</string>
+    <plurals name="crash_report_frame_count">
+        <item quantity="other">프레임 %1$d개</item>
+    </plurals>
+    <plurals name="crash_report_show_full_trace">
+        <item quantity="other">전체 트레이스 보기(%1$d줄)</item>
+    </plurals>
 </resources>

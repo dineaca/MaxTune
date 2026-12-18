@@ -1261,4 +1261,39 @@
     <string name="eq_no_profiles">ยังไม่มีโปรไฟล์ที่บันทึกไว้ บันทึกเสียงปัจจุบันไว้ใช้ภายหลัง</string>
     <string name="eq_turn_on_to_adjust">เปิดการปรับแต่งเสียงเพื่อปรับตัวควบคุมเหล่านี้</string>
     <string name="eq_reset_to_zero">รีเซ็ตเป็น 0 dB</string>
+    <string name="crash_report_title">รายงานข้อขัดข้อง</string>
+    <string name="crash_report_headline">MaxTune หยุดทำงานโดยไม่คาดคิด</string>
+    <string name="crash_report_supporting">รายละเอียดด้านล่างอธิบายสิ่งที่ผิดพลาด แชร์ให้นักพัฒนาเพื่อช่วยแก้ไขปัญหา หรือรีสตาร์ทแอป</string>
+    <string name="crash_report_diagnosis">เกิดอะไรขึ้น</string>
+    <string name="crash_report_device">อุปกรณ์</string>
+    <string name="crash_report_stack_trace">สแต็กเทรซ</string>
+    <string name="crash_report_exception">ข้อยกเว้น</string>
+    <string name="crash_report_message">ข้อความ</string>
+    <string name="crash_report_root_cause">สาเหตุหลัก</string>
+    <string name="crash_report_origin">เกิดขึ้นที่</string>
+    <string name="crash_report_no_stack_trace">ไม่มีสแต็กเทรซ</string>
+    <string name="crash_report_show_all_device">แสดงรายละเอียดอุปกรณ์ทั้งหมด</string>
+    <string name="crash_report_show_less_device">แสดงรายละเอียดอุปกรณ์น้อยลง</string>
+    <string name="crash_report_collapse_trace">ยุบเทรซ</string>
+    <string name="crash_report_wrap_lines">ตัดบรรทัด</string>
+    <string name="crash_report_copy">คัดลอก</string>
+    <string name="crash_report_copy_report">คัดลอกรายงานข้อขัดข้อง</string>
+    <string name="crash_report_restart">รีสตาร์ท</string>
+    <string name="crash_report_close">ปิด</string>
+    <string name="crash_report_restart_failed">ไม่สามารถรีสตาร์ท MaxTune ได้</string>
+    <string name="crash_report_device_os">เวอร์ชันระบบปฏิบัติการ</string>
+    <string name="crash_report_device_name">ชื่อโทรศัพท์</string>
+    <string name="crash_report_device_model">รุ่น</string>
+    <string name="crash_report_device_manufacturer">ผู้ผลิต</string>
+    <string name="crash_report_device_brand">แบรนด์</string>
+    <string name="crash_report_device_codename">ชื่อรหัสอุปกรณ์</string>
+    <string name="crash_report_device_product">ผลิตภัณฑ์</string>
+    <string name="crash_report_device_hardware">ฮาร์ดแวร์</string>
+    <string name="crash_report_device_fingerprint">ลายนิ้วมือบิลด์</string>
+    <plurals name="crash_report_frame_count">
+        <item quantity="other">%1$d เฟรม</item>
+    </plurals>
+    <plurals name="crash_report_show_full_trace">
+        <item quantity="other">แสดงเทรซทั้งหมด (%1$d บรรทัด)</item>
+    </plurals>
 </resources>

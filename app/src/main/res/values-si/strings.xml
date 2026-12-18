@@ -1277,4 +1277,41 @@
     <string name="eq_no_profiles">තවම සුරකින ලද පැතිකඩ නැත. පසුව නැවත භාවිතයට වත්මන් ශබ්දය සුරකින්න.</string>
     <string name="eq_turn_on_to_adjust">මෙම පාලන සීරුමාරු කිරීමට ශබ්ද හැඩගැන්වීම සක්‍රිය කරන්න</string>
     <string name="eq_reset_to_zero">0 dB වෙත යළි සකසන්න</string>
+    <string name="crash_report_title">බිඳ වැටීම් වාර්තාව</string>
+    <string name="crash_report_headline">MaxTune අනපේක්ෂිත ලෙස නතර විය</string>
+    <string name="crash_report_supporting">වැරදුණේ කුමක්දැයි පහත විස්තර පැහැදිලි කරයි. ගැටලුව විසඳීමට උදව් වීමට ඒවා සංවර්ධකයින් සමඟ බෙදාගන්න, නැතහොත් ඇප් එක රීස්ටාර්ට් කරන්න.</string>
+    <string name="crash_report_diagnosis">සිදු වූයේ කුමක්ද</string>
+    <string name="crash_report_device">උපාංගය</string>
+    <string name="crash_report_stack_trace">ස්ටැක් ට්‍රේස්</string>
+    <string name="crash_report_exception">ව්‍යතිරේකය</string>
+    <string name="crash_report_message">පණිවිඩය</string>
+    <string name="crash_report_root_cause">මූල හේතුව</string>
+    <string name="crash_report_origin">සිදු වූ ස්ථානය</string>
+    <string name="crash_report_no_stack_trace">ස්ටැක් ට්‍රේස් නොමැත</string>
+    <string name="crash_report_show_all_device">සියලු උපාංග විස්තර පෙන්වන්න</string>
+    <string name="crash_report_show_less_device">අඩු උපාංග විස්තර පෙන්වන්න</string>
+    <string name="crash_report_collapse_trace">ට්‍රේස් හකුළන්න</string>
+    <string name="crash_report_wrap_lines">පේළි ඔතන්න</string>
+    <string name="crash_report_copy">පිටපත් කරන්න</string>
+    <string name="crash_report_copy_report">බිඳ වැටීම් වාර්තාව පිටපත් කරන්න</string>
+    <string name="crash_report_restart">රීස්ටාර්ට් කරන්න</string>
+    <string name="crash_report_close">වසන්න</string>
+    <string name="crash_report_restart_failed">MaxTune රීස්ටාර්ට් කළ නොහැකි විය</string>
+    <string name="crash_report_device_os">මෙහෙයුම් පද්ධති අනුවාදය</string>
+    <string name="crash_report_device_name">දුරකථනයේ නම</string>
+    <string name="crash_report_device_model">මොඩලය</string>
+    <string name="crash_report_device_manufacturer">නිෂ්පාදකයා</string>
+    <string name="crash_report_device_brand">සන්නාමය</string>
+    <string name="crash_report_device_codename">උපාංග කේත නාමය</string>
+    <string name="crash_report_device_product">නිෂ්පාදනය</string>
+    <string name="crash_report_device_hardware">දෘඩාංග</string>
+    <string name="crash_report_device_fingerprint">බිල්ඩ් ඇඟිලි සලකුණ</string>
+    <plurals name="crash_report_frame_count">
+        <item quantity="one">රාමු %1$d</item>
+        <item quantity="other">රාමු %1$d</item>
+    </plurals>
+    <plurals name="crash_report_show_full_trace">
+        <item quantity="one">සම්පූර්ණ ට්‍රේස් පෙන්වන්න (පේළි %1$d)</item>
+        <item quantity="other">සම්පූර්ණ ට්‍රේස් පෙන්වන්න (පේළි %1$d)</item>
+    </plurals>
 </resources>

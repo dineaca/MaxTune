@@ -1277,4 +1277,41 @@
     <string name="eq_no_profiles">Inga sparade profiler ännu. Spara det aktuella ljudet för att använda det igen senare.</string>
     <string name="eq_turn_on_to_adjust">Slå på ljudformning för att justera de här reglagen</string>
     <string name="eq_reset_to_zero">Återställ till 0 dB</string>
+    <string name="crash_report_title">Kraschrapport</string>
+    <string name="crash_report_headline">MaxTune avslutades oväntat</string>
+    <string name="crash_report_supporting">Informationen nedan beskriver vad som gick fel. Dela den med utvecklarna för att hjälpa till att åtgärda problemet, eller starta om appen.</string>
+    <string name="crash_report_diagnosis">Vad som hände</string>
+    <string name="crash_report_device">Enhet</string>
+    <string name="crash_report_stack_trace">Stackspårning</string>
+    <string name="crash_report_exception">Undantag</string>
+    <string name="crash_report_message">Meddelande</string>
+    <string name="crash_report_root_cause">Grundorsak</string>
+    <string name="crash_report_origin">Kastades vid</string>
+    <string name="crash_report_no_stack_trace">Ingen stackspårning tillgänglig</string>
+    <string name="crash_report_show_all_device">Visa alla enhetsuppgifter</string>
+    <string name="crash_report_show_less_device">Visa färre enhetsuppgifter</string>
+    <string name="crash_report_collapse_trace">Dölj spårning</string>
+    <string name="crash_report_wrap_lines">Radbryt</string>
+    <string name="crash_report_copy">Kopiera</string>
+    <string name="crash_report_copy_report">Kopiera kraschrapport</string>
+    <string name="crash_report_restart">Starta om</string>
+    <string name="crash_report_close">Stäng</string>
+    <string name="crash_report_restart_failed">Det gick inte att starta om MaxTune</string>
+    <string name="crash_report_device_os">OS-version</string>
+    <string name="crash_report_device_name">Telefonnamn</string>
+    <string name="crash_report_device_model">Modell</string>
+    <string name="crash_report_device_manufacturer">Tillverkare</string>
+    <string name="crash_report_device_brand">Märke</string>
+    <string name="crash_report_device_codename">Enhetens kodnamn</string>
+    <string name="crash_report_device_product">Produkt</string>
+    <string name="crash_report_device_hardware">Hårdvara</string>
+    <string name="crash_report_device_fingerprint">Byggfingeravtryck</string>
+    <plurals name="crash_report_frame_count">
+        <item quantity="one">%1$d ram</item>
+        <item quantity="other">%1$d ramar</item>
+    </plurals>
+    <plurals name="crash_report_show_full_trace">
+        <item quantity="one">Visa hela spårningen (%1$d rad)</item>
+        <item quantity="other">Visa hela spårningen (%1$d rader)</item>
+    </plurals>
 </resources>

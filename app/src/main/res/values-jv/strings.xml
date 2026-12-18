@@ -1261,4 +1261,39 @@
     <string name="eq_no_profiles">Durung ana profil sing disimpen. Simpen swara saiki supaya bisa digunakake maneh mengko.</string>
     <string name="eq_turn_on_to_adjust">Uripake pembentukan swara kanggo nyetel kontrol iki</string>
     <string name="eq_reset_to_zero">Reset dadi 0 dB</string>
+    <string name="crash_report_title">Laporan crash</string>
+    <string name="crash_report_headline">MaxTune mandheg kanthi ora dinyana</string>
+    <string name="crash_report_supporting">Rincian ing ngisor iki njlentrehake apa sing salah. Bagekna menyang para pangembang kanggo mbantu ndandani masalahe, utawa wiwiti maneh aplikasine.</string>
+    <string name="crash_report_diagnosis">Apa sing kedadeyan</string>
+    <string name="crash_report_device">Piranti</string>
+    <string name="crash_report_stack_trace">Jejak tumpukan</string>
+    <string name="crash_report_exception">Pengecualian</string>
+    <string name="crash_report_message">Pesen</string>
+    <string name="crash_report_root_cause">Sabab utama</string>
+    <string name="crash_report_origin">Dumadi ing</string>
+    <string name="crash_report_no_stack_trace">Ora ana jejak tumpukan</string>
+    <string name="crash_report_show_all_device">Tampilake kabeh rincian piranti</string>
+    <string name="crash_report_show_less_device">Tampilake luwih sithik rincian piranti</string>
+    <string name="crash_report_collapse_trace">Ciutake jejak</string>
+    <string name="crash_report_wrap_lines">Lempit baris</string>
+    <string name="crash_report_copy">Salin</string>
+    <string name="crash_report_copy_report">Salin laporan crash</string>
+    <string name="crash_report_restart">Wiwiti maneh</string>
+    <string name="crash_report_close">Tutup</string>
+    <string name="crash_report_restart_failed">Ora bisa miwiti maneh MaxTune</string>
+    <string name="crash_report_device_os">Versi sistem operasi</string>
+    <string name="crash_report_device_name">Jeneng telpon</string>
+    <string name="crash_report_device_model">Model</string>
+    <string name="crash_report_device_manufacturer">Pabrikan</string>
+    <string name="crash_report_device_brand">Merek</string>
+    <string name="crash_report_device_codename">Jeneng kode piranti</string>
+    <string name="crash_report_device_product">Produk</string>
+    <string name="crash_report_device_hardware">Piranti keras</string>
+    <string name="crash_report_device_fingerprint">Sidik driji build</string>
+    <plurals name="crash_report_frame_count">
+        <item quantity="other">%1$d bingkai</item>
+    </plurals>
+    <plurals name="crash_report_show_full_trace">
+        <item quantity="other">Tampilake jejak lengkap (%1$d baris)</item>
+    </plurals>
 </resources>

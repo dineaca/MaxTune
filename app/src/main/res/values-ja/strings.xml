@@ -1272,4 +1272,41 @@
     <string name="eq_no_profiles">保存されたプロファイルはまだありません。現在のサウンドを保存して、後で再利用します。</string>
     <string name="eq_turn_on_to_adjust">これらのコントロールを調整するにはサウンドシェイピングをオンにしてください</string>
     <string name="eq_reset_to_zero">0dBにリセット</string>
+    <string name="crash_report_title">クラッシュレポート</string>
+    <string name="crash_report_headline">MaxTune が予期せず停止しました</string>
+    <string name="crash_report_supporting">以下に何が問題だったかを詳しく説明します。問題を解決するために開発者と共有するか、アプリを再起動してください。</string>
+    <string name="crash_report_diagnosis">何が起こったのか</string>
+    <string name="crash_report_device">デバイス</string>
+    <string name="crash_report_stack_trace">スタックトレース</string>
+    <string name="crash_report_exception">例外</string>
+    <string name="crash_report_message">メッセージ</string>
+    <string name="crash_report_root_cause">根本原因</string>
+    <string name="crash_report_origin">投げつけられた</string>
+    <string name="crash_report_no_stack_trace">利用可能なスタック トレースがありません</string>
+    <string name="crash_report_show_all_device">すべてのデバイスの詳細を表示</string>
+    <string name="crash_report_show_less_device">表示するデバイスの詳細を減らします</string>
+    <string name="crash_report_collapse_trace">トレースの崩壊</string>
+    <string name="crash_report_wrap_lines">ラップ</string>
+    <string name="crash_report_copy">コピー</string>
+    <string name="crash_report_copy_report">クラッシュレポートをコピーする</string>
+    <string name="crash_report_restart">再起動</string>
+    <string name="crash_report_close">閉じる</string>
+    <string name="crash_report_restart_failed">MaxTune を再起動できませんでした</string>
+    <string name="crash_report_device_os">OSバージョン</string>
+    <string name="crash_report_device_name">電話名</string>
+    <string name="crash_report_device_model">モデル</string>
+    <string name="crash_report_device_manufacturer">メーカー</string>
+    <string name="crash_report_device_brand">ブランド</string>
+    <string name="crash_report_device_codename">デバイスのコードネーム</string>
+    <string name="crash_report_device_product">製品</string>
+    <string name="crash_report_device_hardware">ハードウェア</string>
+    <string name="crash_report_device_fingerprint">フィンガープリントを構築する</string>
+    <plurals name="crash_report_frame_count">
+        <item quantity="one">%1$d フレーム</item>
+        <item quantity="other">%1$d フレーム</item>
+    </plurals>
+    <plurals name="crash_report_show_full_trace">
+        <item quantity="one">完全なトレースを表示 (%1$d 行)</item>
+        <item quantity="other">完全なトレースを表示 (%1$d 行)</item>
+    </plurals>
 </resources>

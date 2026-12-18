@@ -1277,4 +1277,41 @@
     <string name="eq_no_profiles">এতিয়ালৈকে কোনো প্ৰফাইল সংৰক্ষিত নাই। পিছত ব্যৱহাৰ কৰিবলৈ বৰ্তমানৰ শব্দ সংৰক্ষণ কৰক।</string>
     <string name="eq_turn_on_to_adjust">এই নিয়ন্ত্ৰণসমূহ সালসলনি কৰিবলৈ শব্দ গঠন অন কৰক</string>
     <string name="eq_reset_to_zero">0 dB লৈ ৰিছেট কৰক</string>
+    <string name="crash_report_title">ক্ৰেশ প্ৰতিবেদন</string>
+    <string name="crash_report_headline">MaxTune অপ্ৰত্যাশিতভাৱে বন্ধ হৈ গৈছে</string>
+    <string name="crash_report_supporting">তলৰ বিৱৰণে কি ভুল হৈছিল সেয়া বৰ্ণনা কৰে। সমস্যাটো সমাধান কৰাত সহায় কৰিবলৈ এইবোৰ ডেভেলপাৰসকলৰ সৈতে শ্বেয়াৰ কৰক, অথবা এপ্‌টো পুনৰাৰম্ভ কৰক।</string>
+    <string name="crash_report_diagnosis">কি হৈছিল</string>
+    <string name="crash_report_device">ডিভাইচ</string>
+    <string name="crash_report_stack_trace">ষ্টেক ট্ৰেচ</string>
+    <string name="crash_report_exception">ব্যতিক্ৰম</string>
+    <string name="crash_report_message">বাৰ্তা</string>
+    <string name="crash_report_root_cause">মূল কাৰণ</string>
+    <string name="crash_report_origin">উৎপত্তিস্থল</string>
+    <string name="crash_report_no_stack_trace">কোনো ষ্টেক ট্ৰেচ উপলব্ধ নাই</string>
+    <string name="crash_report_show_all_device">ডিভাইচৰ সকলো বিৱৰণ দেখুৱাওক</string>
+    <string name="crash_report_show_less_device">ডিভাইচৰ কম বিৱৰণ দেখুৱাওক</string>
+    <string name="crash_report_collapse_trace">ট্ৰেচ সংকুচিত কৰক</string>
+    <string name="crash_report_wrap_lines">শাৰী মোৰক</string>
+    <string name="crash_report_copy">প্ৰতিলিপি কৰক</string>
+    <string name="crash_report_copy_report">ক্ৰেশ প্ৰতিবেদন প্ৰতিলিপি কৰক</string>
+    <string name="crash_report_restart">পুনৰাৰম্ভ কৰক</string>
+    <string name="crash_report_close">বন্ধ কৰক</string>
+    <string name="crash_report_restart_failed">MaxTune পুনৰাৰম্ভ কৰাত বিফল হৈছে</string>
+    <string name="crash_report_device_os">OS সংস্কৰণ</string>
+    <string name="crash_report_device_name">ফোনৰ নাম</string>
+    <string name="crash_report_device_model">মডেল</string>
+    <string name="crash_report_device_manufacturer">নিৰ্মাতা</string>
+    <string name="crash_report_device_brand">ব্ৰেণ্ড</string>
+    <string name="crash_report_device_codename">ডিভাইচৰ সংকেত নাম</string>
+    <string name="crash_report_device_product">প্ৰডাক্ট</string>
+    <string name="crash_report_device_hardware">হাৰ্ডৱেৰ</string>
+    <string name="crash_report_device_fingerprint">বিল্ড ফিংগাৰপ্ৰিণ্ট</string>
+    <plurals name="crash_report_frame_count">
+        <item quantity="one">%1$dটা ফ্ৰেম</item>
+        <item quantity="other">%1$dটা ফ্ৰেম</item>
+    </plurals>
+    <plurals name="crash_report_show_full_trace">
+        <item quantity="one">সম্পূৰ্ণ ট্ৰেচ দেখুৱাওক (%1$dটা শাৰী)</item>
+        <item quantity="other">সম্পূৰ্ণ ট্ৰেচ দেখুৱাওক (%1$dটা শাৰী)</item>
+    </plurals>
 </resources>

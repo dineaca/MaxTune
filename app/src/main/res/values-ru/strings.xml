@@ -1314,4 +1314,45 @@
     <string name="eq_no_profiles">Сохранённых профилей пока нет. Сохраните текущий звук, чтобы использовать его позже.</string>
     <string name="eq_turn_on_to_adjust">Включите настройку звука, чтобы изменить эти параметры</string>
     <string name="eq_reset_to_zero">Сбросить до 0 дБ</string>
+    <string name="crash_report_title">Отчёт о сбое</string>
+    <string name="crash_report_headline">Работа MaxTune неожиданно прервана</string>
+    <string name="crash_report_supporting">Ниже описано, что пошло не так. Поделитесь этими сведениями с разработчиками, чтобы помочь исправить проблему, или перезапустите приложение.</string>
+    <string name="crash_report_diagnosis">Что произошло</string>
+    <string name="crash_report_device">Устройство</string>
+    <string name="crash_report_stack_trace">Трассировка стека</string>
+    <string name="crash_report_exception">Исключение</string>
+    <string name="crash_report_message">Сообщение</string>
+    <string name="crash_report_root_cause">Первопричина</string>
+    <string name="crash_report_origin">Место возникновения</string>
+    <string name="crash_report_no_stack_trace">Трассировка стека недоступна</string>
+    <string name="crash_report_show_all_device">Показать все сведения об устройстве</string>
+    <string name="crash_report_show_less_device">Показать меньше сведений об устройстве</string>
+    <string name="crash_report_collapse_trace">Свернуть трассировку</string>
+    <string name="crash_report_wrap_lines">Перенос строк</string>
+    <string name="crash_report_copy">Скопировать</string>
+    <string name="crash_report_copy_report">Скопировать отчёт о сбое</string>
+    <string name="crash_report_restart">Перезапустить</string>
+    <string name="crash_report_close">Закрыть</string>
+    <string name="crash_report_restart_failed">Не удалось перезапустить MaxTune</string>
+    <string name="crash_report_device_os">Версия ОС</string>
+    <string name="crash_report_device_name">Название телефона</string>
+    <string name="crash_report_device_model">Модель</string>
+    <string name="crash_report_device_manufacturer">Производитель</string>
+    <string name="crash_report_device_brand">Бренд</string>
+    <string name="crash_report_device_codename">Кодовое имя устройства</string>
+    <string name="crash_report_device_product">Продукт</string>
+    <string name="crash_report_device_hardware">Оборудование</string>
+    <string name="crash_report_device_fingerprint">Отпечаток сборки</string>
+    <plurals name="crash_report_frame_count">
+        <item quantity="one">%1$d кадр</item>
+        <item quantity="few">%1$d кадра</item>
+        <item quantity="many">%1$d кадров</item>
+        <item quantity="other">%1$d кадра</item>
+    </plurals>
+    <plurals name="crash_report_show_full_trace">
+        <item quantity="one">Показать всю трассировку (%1$d строка)</item>
+        <item quantity="few">Показать всю трассировку (%1$d строки)</item>
+        <item quantity="many">Показать всю трассировку (%1$d строк)</item>
+        <item quantity="other">Показать всю трассировку (%1$d строки)</item>
+    </plurals>
 </resources>

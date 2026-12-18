@@ -1277,4 +1277,41 @@
     <string name="eq_no_profiles">هله ساخلانمیش پروفایل یوخدور. سونرا ایشلتمک اوچون ایندیکی سسی ساخلایین.</string>
     <string name="eq_turn_on_to_adjust">بو ایداره‌لری تنظیملمک اوچون سس بیچیملندیرمه‌نی آچین</string>
     <string name="eq_reset_to_zero">0 dB-ه سیفیرلا</string>
+    <string name="crash_report_title">چؤکمه گوزارشی</string>
+    <string name="crash_report_headline">MaxTune گؤزلنیلمه‌دن دایاندی</string>
+    <string name="crash_report_supporting">آشاغیداکی آیرینتیلار نه‌یین سهو گئتدیگینی آچیقلاییر. پروبلئمین دوزلمه‌سینه کؤمک ائتمک اوچون اونلاری گلیشدیریجی‌لرله پایلاشین، یا دا برنامه‌نی یئنیدن باشلادین.</string>
+    <string name="crash_report_diagnosis">نه اولدو</string>
+    <string name="crash_report_device">جیهاز</string>
+    <string name="crash_report_stack_trace">استک ایزی</string>
+    <string name="crash_report_exception">ایستیثنا</string>
+    <string name="crash_report_message">مئساژ</string>
+    <string name="crash_report_root_cause">اساس سبب</string>
+    <string name="crash_report_origin">یاراندیغی یئر</string>
+    <string name="crash_report_no_stack_trace">استک ایزی یوخدور</string>
+    <string name="crash_report_show_all_device">بوتون جیهاز آیرینتیلارینی گؤستر</string>
+    <string name="crash_report_show_less_device">داها آز جیهاز آیرینتیسی گؤستر</string>
+    <string name="crash_report_collapse_trace">ایزی ییغ</string>
+    <string name="crash_report_wrap_lines">سطیر کئچیدی</string>
+    <string name="crash_report_copy">کوپیالا</string>
+    <string name="crash_report_copy_report">چؤکمه گوزارشینی کوپیالا</string>
+    <string name="crash_report_restart">یئنیدن باشلات</string>
+    <string name="crash_report_close">باغلا</string>
+    <string name="crash_report_restart_failed">MaxTune یئنیدن باشلادیلا بیلمه‌دی</string>
+    <string name="crash_report_device_os">ایشلتیم سیستمی نوسخه‌سی</string>
+    <string name="crash_report_device_name">تلفون آدی</string>
+    <string name="crash_report_device_model">مدل</string>
+    <string name="crash_report_device_manufacturer">ایستحصالچی</string>
+    <string name="crash_report_device_brand">مارکا</string>
+    <string name="crash_report_device_codename">جیهازین کود آدی</string>
+    <string name="crash_report_device_product">محصول</string>
+    <string name="crash_report_device_hardware">سخت‌افزار</string>
+    <string name="crash_report_device_fingerprint">قورولوش بارماق ایزی</string>
+    <plurals name="crash_report_frame_count">
+        <item quantity="one">%1$d فریم</item>
+        <item quantity="other">%1$d فریم</item>
+    </plurals>
+    <plurals name="crash_report_show_full_trace">
+        <item quantity="one">تام ایزی گؤستر (%1$d سطیر)</item>
+        <item quantity="other">تام ایزی گؤستر (%1$d سطیر)</item>
+    </plurals>
 </resources>

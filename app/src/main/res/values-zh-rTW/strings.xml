@@ -1261,4 +1261,39 @@
     <string name="eq_no_profiles">尚無已儲存的設定檔。儲存目前的音效以便日後再次使用。</string>
     <string name="eq_turn_on_to_adjust">開啟音效調整以調節這些控制項</string>
     <string name="eq_reset_to_zero">重設為 0 dB</string>
+    <string name="crash_report_title">當機報告</string>
+    <string name="crash_report_headline">MaxTune 意外停止運作</string>
+    <string name="crash_report_supporting">以下詳細資訊說明了發生的問題。請分享給開發者以協助修正問題，或重啟應用程式。</string>
+    <string name="crash_report_diagnosis">發生了什麼事</string>
+    <string name="crash_report_device">裝置</string>
+    <string name="crash_report_stack_trace">堆疊追蹤</string>
+    <string name="crash_report_exception">例外狀況</string>
+    <string name="crash_report_message">訊息</string>
+    <string name="crash_report_root_cause">根本原因</string>
+    <string name="crash_report_origin">擲出位置</string>
+    <string name="crash_report_no_stack_trace">沒有可用的堆疊追蹤</string>
+    <string name="crash_report_show_all_device">顯示所有裝置詳細資訊</string>
+    <string name="crash_report_show_less_device">顯示較少裝置詳細資訊</string>
+    <string name="crash_report_collapse_trace">收合追蹤</string>
+    <string name="crash_report_wrap_lines">自動換行</string>
+    <string name="crash_report_copy">複製</string>
+    <string name="crash_report_copy_report">複製當機報告</string>
+    <string name="crash_report_restart">重啟</string>
+    <string name="crash_report_close">關閉</string>
+    <string name="crash_report_restart_failed">無法重啟 MaxTune</string>
+    <string name="crash_report_device_os">系統版本</string>
+    <string name="crash_report_device_name">手機名稱</string>
+    <string name="crash_report_device_model">型號</string>
+    <string name="crash_report_device_manufacturer">製造商</string>
+    <string name="crash_report_device_brand">品牌</string>
+    <string name="crash_report_device_codename">裝置代號</string>
+    <string name="crash_report_device_product">產品</string>
+    <string name="crash_report_device_hardware">硬體</string>
+    <string name="crash_report_device_fingerprint">建置指紋</string>
+    <plurals name="crash_report_frame_count">
+        <item quantity="other">%1$d 個框架</item>
+    </plurals>
+    <plurals name="crash_report_show_full_trace">
+        <item quantity="other">顯示完整追蹤（%1$d 行）</item>
+    </plurals>
 </resources>

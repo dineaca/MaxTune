@@ -1279,4 +1279,41 @@
     <string name="eq_no_profiles">ابھی تک کوئی محفوظ پروفائل نہیں۔ بعد میں دوبارہ استعمال کے لیے موجودہ آواز محفوظ کریں۔</string>
     <string name="eq_turn_on_to_adjust">ان کنٹرولز کو بدلنے کے لیے ساؤنڈ شیپنگ آن کریں</string>
     <string name="eq_reset_to_zero">0 dB پر ری سیٹ کریں</string>
+    <string name="crash_report_title">کریش رپورٹ</string>
+    <string name="crash_report_headline">MaxTune غیر متوقع طور پر بند ہو گیا</string>
+    <string name="crash_report_supporting">نیچے دی گئی تفصیلات بتاتی ہیں کہ کیا غلط ہوا۔ مسئلہ حل کرنے میں مدد کے لیے ڈویلپرز کے ساتھ ان کا اشتراک کریں، یا ایپ دوبارہ شروع کریں۔</string>
+    <string name="crash_report_diagnosis">کیا ہوا</string>
+    <string name="crash_report_device">آلہ</string>
+    <string name="crash_report_stack_trace">اسٹیک ٹریس</string>
+    <string name="crash_report_exception">استثنا</string>
+    <string name="crash_report_message">پیغام</string>
+    <string name="crash_report_root_cause">بنیادی وجہ</string>
+    <string name="crash_report_origin">پیش آنے کی جگہ</string>
+    <string name="crash_report_no_stack_trace">کوئی اسٹیک ٹریس دستیاب نہیں</string>
+    <string name="crash_report_show_all_device">آلے کی تمام تفصیلات دکھائیں</string>
+    <string name="crash_report_show_less_device">آلے کی کم تفصیلات دکھائیں</string>
+    <string name="crash_report_collapse_trace">ٹریس سمیٹیں</string>
+    <string name="crash_report_wrap_lines">لائنیں لپیٹیں</string>
+    <string name="crash_report_copy">نقل کریں</string>
+    <string name="crash_report_copy_report">کریش رپورٹ نقل کریں</string>
+    <string name="crash_report_restart">دوبارہ شروع کریں</string>
+    <string name="crash_report_close">بند کریں</string>
+    <string name="crash_report_restart_failed">MaxTune دوبارہ شروع نہیں ہو سکا</string>
+    <string name="crash_report_device_os">آپریٹنگ سسٹم ورژن</string>
+    <string name="crash_report_device_name">فون کا نام</string>
+    <string name="crash_report_device_model">ماڈل</string>
+    <string name="crash_report_device_manufacturer">صانع</string>
+    <string name="crash_report_device_brand">برانڈ</string>
+    <string name="crash_report_device_codename">آلے کا کوڈ نام</string>
+    <string name="crash_report_device_product">پروڈکٹ</string>
+    <string name="crash_report_device_hardware">ہارڈویئر</string>
+    <string name="crash_report_device_fingerprint">بلڈ فنگر پرنٹ</string>
+    <plurals name="crash_report_frame_count">
+        <item quantity="one">%1$d فریم</item>
+        <item quantity="other">%1$d فریمز</item>
+    </plurals>
+    <plurals name="crash_report_show_full_trace">
+        <item quantity="one">مکمل ٹریس دکھائیں (%1$d لائن)</item>
+        <item quantity="other">مکمل ٹریس دکھائیں (%1$d لائنیں)</item>
+    </plurals>
 </resources>

@@ -1277,4 +1277,41 @@
     <string name="eq_no_profiles">Ancora nissunu profilu sarvadu. Sarva su sonu atuale pro lu torrare a impreare a pustis.</string>
     <string name="eq_turn_on_to_adjust">Ativa sa modelladura de su sonu pro regulare custos controllos</string>
     <string name="eq_reset_to_zero">Torra a 0 dB</string>
+    <string name="crash_report_title">Raportu de arrestu</string>
+    <string name="crash_report_headline">MaxTune s\'est firmadu de manera imprevista</string>
+    <string name="crash_report_supporting">Is detàllios inoghe in bàsciu descrient su chi est andadu male. Cumpartzi-los cun is isvilupadores pro agiudare a currègere su problema, o torra a allùghere s\'aplicatzione.</string>
+    <string name="crash_report_diagnosis">Ite est sutzèdidu</string>
+    <string name="crash_report_device">Dispositivu</string>
+    <string name="crash_report_stack_trace">Tratza de sa pila</string>
+    <string name="crash_report_exception">Etzetzione</string>
+    <string name="crash_report_message">Messàgiu</string>
+    <string name="crash_report_root_cause">Càusa printzipale</string>
+    <string name="crash_report_origin">Generada in</string>
+    <string name="crash_report_no_stack_trace">Peruna tratza de sa pila disponìbile</string>
+    <string name="crash_report_show_all_device">Mustra totu is detàllios de su dispositivu</string>
+    <string name="crash_report_show_less_device">Mustra prus pagu detàllios de su dispositivu</string>
+    <string name="crash_report_collapse_trace">Cuntrae sa tratza</string>
+    <string name="crash_report_wrap_lines">A cabu</string>
+    <string name="crash_report_copy">Copia</string>
+    <string name="crash_report_copy_report">Copia su raportu de arrestu</string>
+    <string name="crash_report_restart">Torra a allùghere</string>
+    <string name="crash_report_close">Serra</string>
+    <string name="crash_report_restart_failed">Non at fatu a torrare a allùghere MaxTune</string>
+    <string name="crash_report_device_os">Versione de su SO</string>
+    <string name="crash_report_device_name">Nòmine de su telèfonu</string>
+    <string name="crash_report_device_model">Modellu</string>
+    <string name="crash_report_device_manufacturer">Fabricante</string>
+    <string name="crash_report_device_brand">Marca</string>
+    <string name="crash_report_device_codename">Nòmine in còdighe de su dispositivu</string>
+    <string name="crash_report_device_product">Produtu</string>
+    <string name="crash_report_device_hardware">Hardware</string>
+    <string name="crash_report_device_fingerprint">Imprenta digitale de sa build</string>
+    <plurals name="crash_report_frame_count">
+        <item quantity="one">%1$d cuadru</item>
+        <item quantity="other">%1$d cuadros</item>
+    </plurals>
+    <plurals name="crash_report_show_full_trace">
+        <item quantity="one">Mustra sa tratza intrea (%1$d riga)</item>
+        <item quantity="other">Mustra sa tratza intrea (%1$d rigas)</item>
+    </plurals>
 </resources>

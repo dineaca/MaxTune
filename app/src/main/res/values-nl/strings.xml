@@ -1279,4 +1279,41 @@
     <string name="eq_no_profiles">Nog geen opgeslagen profielen. Sla het huidige geluid op om het later opnieuw te gebruiken.</string>
     <string name="eq_turn_on_to_adjust">Schakel geluidsvorming in om deze bedieningselementen aan te passen</string>
     <string name="eq_reset_to_zero">Terugzetten naar 0 dB</string>
+    <string name="crash_report_title">Crashrapport</string>
+    <string name="crash_report_headline">MaxTune is onverwacht gestopt</string>
+    <string name="crash_report_supporting">De onderstaande gegevens beschrijven wat er misging. Deel ze met de ontwikkelaars om het probleem te helpen oplossen, of start de app opnieuw.</string>
+    <string name="crash_report_diagnosis">Wat er gebeurde</string>
+    <string name="crash_report_device">Apparaat</string>
+    <string name="crash_report_stack_trace">Stacktrace</string>
+    <string name="crash_report_exception">Uitzondering</string>
+    <string name="crash_report_message">Bericht</string>
+    <string name="crash_report_root_cause">Hoofdoorzaak</string>
+    <string name="crash_report_origin">Opgeworpen in</string>
+    <string name="crash_report_no_stack_trace">Geen stacktrace beschikbaar</string>
+    <string name="crash_report_show_all_device">Alle apparaatgegevens tonen</string>
+    <string name="crash_report_show_less_device">Minder apparaatgegevens tonen</string>
+    <string name="crash_report_collapse_trace">Trace inklappen</string>
+    <string name="crash_report_wrap_lines">Terugloop</string>
+    <string name="crash_report_copy">Kopiëren</string>
+    <string name="crash_report_copy_report">Crashrapport kopiëren</string>
+    <string name="crash_report_restart">Opnieuw starten</string>
+    <string name="crash_report_close">Sluiten</string>
+    <string name="crash_report_restart_failed">Kan MaxTune niet opnieuw starten</string>
+    <string name="crash_report_device_os">OS-versie</string>
+    <string name="crash_report_device_name">Telefoonnaam</string>
+    <string name="crash_report_device_model">Model</string>
+    <string name="crash_report_device_manufacturer">Fabrikant</string>
+    <string name="crash_report_device_brand">Merk</string>
+    <string name="crash_report_device_codename">Codenaam apparaat</string>
+    <string name="crash_report_device_product">Product</string>
+    <string name="crash_report_device_hardware">Hardware</string>
+    <string name="crash_report_device_fingerprint">Build-vingerafdruk</string>
+    <plurals name="crash_report_frame_count">
+        <item quantity="one">%1$d stackframe</item>
+        <item quantity="other">%1$d stackframes</item>
+    </plurals>
+    <plurals name="crash_report_show_full_trace">
+        <item quantity="one">Volledige trace tonen (%1$d regel)</item>
+        <item quantity="other">Volledige trace tonen (%1$d regels)</item>
+    </plurals>
 </resources>

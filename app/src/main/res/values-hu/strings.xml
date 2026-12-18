@@ -1277,4 +1277,41 @@
     <string name="eq_no_profiles">Még nincs mentett profil. Mentsd el a jelenlegi hangzást, hogy később újra használhasd.</string>
     <string name="eq_turn_on_to_adjust">Kapcsold be a hangformálást a vezérlők módosításához</string>
     <string name="eq_reset_to_zero">Visszaállítás 0 dB-re</string>
+    <string name="crash_report_title">Összeomlási jelentés</string>
+    <string name="crash_report_headline">A MaxTune váratlanul leállt</string>
+    <string name="crash_report_supporting">Az alábbi részletek leírják, mi romlott el. Oszd meg őket a fejlesztőkkel, hogy segíts a probléma megoldásában, vagy indítsd újra az alkalmazást.</string>
+    <string name="crash_report_diagnosis">Mi történt</string>
+    <string name="crash_report_device">Eszköz</string>
+    <string name="crash_report_stack_trace">Veremkivonat</string>
+    <string name="crash_report_exception">Kivétel</string>
+    <string name="crash_report_message">Üzenet</string>
+    <string name="crash_report_root_cause">Kiváltó ok</string>
+    <string name="crash_report_origin">Kiváltás helye</string>
+    <string name="crash_report_no_stack_trace">Nem érhető el veremkivonat</string>
+    <string name="crash_report_show_all_device">Az összes eszközadat megjelenítése</string>
+    <string name="crash_report_show_less_device">Kevesebb eszközadat megjelenítése</string>
+    <string name="crash_report_collapse_trace">Kivonat összecsukása</string>
+    <string name="crash_report_wrap_lines">Tördelés</string>
+    <string name="crash_report_copy">Másolás</string>
+    <string name="crash_report_copy_report">Összeomlási jelentés másolása</string>
+    <string name="crash_report_restart">Újraindítás</string>
+    <string name="crash_report_close">Bezárás</string>
+    <string name="crash_report_restart_failed">Nem sikerült újraindítani a MaxTune-t</string>
+    <string name="crash_report_device_os">OS-verzió</string>
+    <string name="crash_report_device_name">Telefon neve</string>
+    <string name="crash_report_device_model">Modell</string>
+    <string name="crash_report_device_manufacturer">Gyártó</string>
+    <string name="crash_report_device_brand">Márka</string>
+    <string name="crash_report_device_codename">Eszköz kódneve</string>
+    <string name="crash_report_device_product">Termék</string>
+    <string name="crash_report_device_hardware">Hardver</string>
+    <string name="crash_report_device_fingerprint">Build-ujjlenyomat</string>
+    <plurals name="crash_report_frame_count">
+        <item quantity="one">%1$d keret</item>
+        <item quantity="other">%1$d keret</item>
+    </plurals>
+    <plurals name="crash_report_show_full_trace">
+        <item quantity="one">Teljes kivonat megjelenítése (%1$d sor)</item>
+        <item quantity="other">Teljes kivonat megjelenítése (%1$d sor)</item>
+    </plurals>
 </resources>

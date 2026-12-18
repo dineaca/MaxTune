@@ -1278,4 +1278,41 @@
     <string name="eq_no_profiles">Hali saqlangan profillar yo\'q. Keyinroq qayta ishlatish uchun joriy ovozni saqlang.</string>
     <string name="eq_turn_on_to_adjust">Bu boshqaruvlarni sozlash uchun ovozni shakllantirishni yoqing</string>
     <string name="eq_reset_to_zero">0 dB ga tiklash</string>
+    <string name="crash_report_title">Ishdan chiqish hisoboti</string>
+    <string name="crash_report_headline">MaxTune kutilmaganda to\'xtadi</string>
+    <string name="crash_report_supporting">Quyidagi tafsilotlar nima xato ketganini tushuntiradi. Muammoni tuzatishga yordam berish uchun ularni dasturchilar bilan ulashing yoki ilovani qayta ishga tushiring.</string>
+    <string name="crash_report_diagnosis">Nima yuz berdi</string>
+    <string name="crash_report_device">Qurilma</string>
+    <string name="crash_report_stack_trace">Stek izi</string>
+    <string name="crash_report_exception">Istisno</string>
+    <string name="crash_report_message">Xabar</string>
+    <string name="crash_report_root_cause">Asosiy sabab</string>
+    <string name="crash_report_origin">Yuzaga kelgan joy</string>
+    <string name="crash_report_no_stack_trace">Stek izi mavjud emas</string>
+    <string name="crash_report_show_all_device">Barcha qurilma tafsilotlarini ko\'rsatish</string>
+    <string name="crash_report_show_less_device">Kamroq qurilma tafsilotlarini ko\'rsatish</string>
+    <string name="crash_report_collapse_trace">Izni yig\'ish</string>
+    <string name="crash_report_wrap_lines">Qatorlarni o\'rash</string>
+    <string name="crash_report_copy">Nusxalash</string>
+    <string name="crash_report_copy_report">Ishdan chiqish hisobotini nusxalash</string>
+    <string name="crash_report_restart">Qayta ishga tushirish</string>
+    <string name="crash_report_close">Yopish</string>
+    <string name="crash_report_restart_failed">MaxTune qayta ishga tushirilmadi</string>
+    <string name="crash_report_device_os">OT versiyasi</string>
+    <string name="crash_report_device_name">Telefon nomi</string>
+    <string name="crash_report_device_model">Model</string>
+    <string name="crash_report_device_manufacturer">Ishlab chiqaruvchi</string>
+    <string name="crash_report_device_brand">Brend</string>
+    <string name="crash_report_device_codename">Qurilma kod nomi</string>
+    <string name="crash_report_device_product">Mahsulot</string>
+    <string name="crash_report_device_hardware">Apparat ta\'minoti</string>
+    <string name="crash_report_device_fingerprint">Yig\'ma barmoq izi</string>
+    <plurals name="crash_report_frame_count">
+        <item quantity="one">%1$d ta freym</item>
+        <item quantity="other">%1$d ta freym</item>
+    </plurals>
+    <plurals name="crash_report_show_full_trace">
+        <item quantity="one">To\'liq izni ko\'rsatish (%1$d qator)</item>
+        <item quantity="other">To\'liq izni ko\'rsatish (%1$d qator)</item>
+    </plurals>
 </resources>

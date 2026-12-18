@@ -1261,4 +1261,39 @@
     <string name="eq_no_profiles">还没有保存的配置。保存当前音效以便稍后再次使用。</string>
     <string name="eq_turn_on_to_adjust">开启音效调整以调节这些控件</string>
     <string name="eq_reset_to_zero">重置为 0 dB</string>
+    <string name="crash_report_title">崩溃报告</string>
+    <string name="crash_report_headline">MaxTune 意外停止运行</string>
+    <string name="crash_report_supporting">以下详细信息说明了出错的原因。将其分享给开发者以帮助修复问题，或重启应用。</string>
+    <string name="crash_report_diagnosis">发生了什么</string>
+    <string name="crash_report_device">设备</string>
+    <string name="crash_report_stack_trace">堆栈跟踪</string>
+    <string name="crash_report_exception">异常</string>
+    <string name="crash_report_message">消息</string>
+    <string name="crash_report_root_cause">根本原因</string>
+    <string name="crash_report_origin">抛出位置</string>
+    <string name="crash_report_no_stack_trace">无可用的堆栈跟踪</string>
+    <string name="crash_report_show_all_device">显示全部设备详情</string>
+    <string name="crash_report_show_less_device">显示较少设备详情</string>
+    <string name="crash_report_collapse_trace">收起跟踪</string>
+    <string name="crash_report_wrap_lines">自动换行</string>
+    <string name="crash_report_copy">复制</string>
+    <string name="crash_report_copy_report">复制崩溃报告</string>
+    <string name="crash_report_restart">重启</string>
+    <string name="crash_report_close">关闭</string>
+    <string name="crash_report_restart_failed">无法重启 MaxTune</string>
+    <string name="crash_report_device_os">系统版本</string>
+    <string name="crash_report_device_name">手机名称</string>
+    <string name="crash_report_device_model">型号</string>
+    <string name="crash_report_device_manufacturer">制造商</string>
+    <string name="crash_report_device_brand">品牌</string>
+    <string name="crash_report_device_codename">设备代号</string>
+    <string name="crash_report_device_product">产品</string>
+    <string name="crash_report_device_hardware">硬件</string>
+    <string name="crash_report_device_fingerprint">构建指纹</string>
+    <plurals name="crash_report_frame_count">
+        <item quantity="other">%1$d 帧</item>
+    </plurals>
+    <plurals name="crash_report_show_full_trace">
+        <item quantity="other">显示完整跟踪（%1$d 行）</item>
+    </plurals>
 </resources>

@@ -1295,4 +1295,41 @@
     <string name="eq_no_profiles">Aucun profil enregistré pour l\'instant. Enregistrez le son actuel pour le réutiliser plus tard.</string>
     <string name="eq_turn_on_to_adjust">Activez le réglage du son pour ajuster ces commandes</string>
     <string name="eq_reset_to_zero">Réinitialiser à 0 dB</string>
+    <string name="crash_report_title">Rapport de plantage</string>
+    <string name="crash_report_headline">MaxTune s\'est arrêté de façon inattendue</string>
+    <string name="crash_report_supporting">Les détails ci-dessous décrivent ce qui s\'est mal passé. Partagez-les avec les développeurs pour aider à résoudre le problème, ou redémarrez l\'application.</string>
+    <string name="crash_report_diagnosis">Ce qui s\'est passé</string>
+    <string name="crash_report_device">Appareil</string>
+    <string name="crash_report_stack_trace">Trace de la pile</string>
+    <string name="crash_report_exception">Exception</string>
+    <string name="crash_report_message">Message</string>
+    <string name="crash_report_root_cause">Cause principale</string>
+    <string name="crash_report_origin">Levée dans</string>
+    <string name="crash_report_no_stack_trace">Aucune trace de la pile disponible</string>
+    <string name="crash_report_show_all_device">Afficher tous les détails de l\'appareil</string>
+    <string name="crash_report_show_less_device">Afficher moins de détails de l\'appareil</string>
+    <string name="crash_report_collapse_trace">Réduire la trace</string>
+    <string name="crash_report_wrap_lines">Retour à la ligne</string>
+    <string name="crash_report_copy">Copier</string>
+    <string name="crash_report_copy_report">Copier le rapport de plantage</string>
+    <string name="crash_report_restart">Redémarrer</string>
+    <string name="crash_report_close">Fermer</string>
+    <string name="crash_report_restart_failed">Impossible de redémarrer MaxTune</string>
+    <string name="crash_report_device_os">Version de l\'OS</string>
+    <string name="crash_report_device_name">Nom du téléphone</string>
+    <string name="crash_report_device_model">Modèle</string>
+    <string name="crash_report_device_manufacturer">Fabricant</string>
+    <string name="crash_report_device_brand">Marque</string>
+    <string name="crash_report_device_codename">Nom de code de l\'appareil</string>
+    <string name="crash_report_device_product">Produit</string>
+    <string name="crash_report_device_hardware">Matériel</string>
+    <string name="crash_report_device_fingerprint">Empreinte du build</string>
+    <plurals name="crash_report_frame_count">
+        <item quantity="one">%1$d cadre</item>
+        <item quantity="other">%1$d cadres</item>
+    </plurals>
+    <plurals name="crash_report_show_full_trace">
+        <item quantity="one">Afficher la trace complète (%1$d ligne)</item>
+        <item quantity="other">Afficher la trace complète (%1$d lignes)</item>
+    </plurals>
 </resources>

@@ -1277,4 +1277,41 @@
     <string name="eq_no_profiles">Wala pang naka-save na profile. I-save ang kasalukuyang tunog para magamit muli mamaya.</string>
     <string name="eq_turn_on_to_adjust">I-on ang sound shaping para ma-adjust ang mga kontrol na ito</string>
     <string name="eq_reset_to_zero">I-reset sa 0 dB</string>
+    <string name="crash_report_title">Ulat ng pag-crash</string>
+    <string name="crash_report_headline">Biglang huminto ang MaxTune</string>
+    <string name="crash_report_supporting">Inilalarawan ng mga detalye sa ibaba kung ano ang nagkamali. Ibahagi ang mga ito sa mga developer para makatulong na ayusin ang problema, o i-restart ang app.</string>
+    <string name="crash_report_diagnosis">Ano ang nangyari</string>
+    <string name="crash_report_device">Device</string>
+    <string name="crash_report_stack_trace">Bakas ng stack</string>
+    <string name="crash_report_exception">Eksepsiyon</string>
+    <string name="crash_report_message">Mensahe</string>
+    <string name="crash_report_root_cause">Ugat na sanhi</string>
+    <string name="crash_report_origin">Nangyari sa</string>
+    <string name="crash_report_no_stack_trace">Walang available na bakas ng stack</string>
+    <string name="crash_report_show_all_device">Ipakita ang lahat ng detalye ng device</string>
+    <string name="crash_report_show_less_device">Ipakita ang mas kaunting detalye ng device</string>
+    <string name="crash_report_collapse_trace">Itiklop ang bakas</string>
+    <string name="crash_report_wrap_lines">I-wrap</string>
+    <string name="crash_report_copy">Kopyahin</string>
+    <string name="crash_report_copy_report">Kopyahin ang ulat ng pag-crash</string>
+    <string name="crash_report_restart">I-restart</string>
+    <string name="crash_report_close">Isara</string>
+    <string name="crash_report_restart_failed">Hindi ma-restart ang MaxTune</string>
+    <string name="crash_report_device_os">Bersyon ng OS</string>
+    <string name="crash_report_device_name">Pangalan ng telepono</string>
+    <string name="crash_report_device_model">Modelo</string>
+    <string name="crash_report_device_manufacturer">Gumawa</string>
+    <string name="crash_report_device_brand">Tatak</string>
+    <string name="crash_report_device_codename">Codename ng device</string>
+    <string name="crash_report_device_product">Produkto</string>
+    <string name="crash_report_device_hardware">Hardware</string>
+    <string name="crash_report_device_fingerprint">Fingerprint ng build</string>
+    <plurals name="crash_report_frame_count">
+        <item quantity="one">%1$d frame</item>
+        <item quantity="other">%1$d na frame</item>
+    </plurals>
+    <plurals name="crash_report_show_full_trace">
+        <item quantity="one">Ipakita ang buong bakas (%1$d linya)</item>
+        <item quantity="other">Ipakita ang buong bakas (%1$d na linya)</item>
+    </plurals>
 </resources>

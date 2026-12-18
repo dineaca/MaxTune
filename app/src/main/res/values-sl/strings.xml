@@ -1314,4 +1314,45 @@
     <string name="eq_no_profiles">Shranjenih profilov še ni. Shranite trenutni zvok, da ga boste lahko znova uporabili.</string>
     <string name="eq_turn_on_to_adjust">Vklopite oblikovanje zvoka, da prilagodite te kontrolnike</string>
     <string name="eq_reset_to_zero">Ponastavi na 0 dB</string>
+    <string name="crash_report_title">Poročilo o zrušitvi</string>
+    <string name="crash_report_headline">MaxTune se je nepričakovano ustavil</string>
+    <string name="crash_report_supporting">Spodnje podrobnosti opisujejo, kaj je šlo narobe. Delite jih z razvijalci, da pomagate odpraviti težavo, ali znova zaženite aplikacijo.</string>
+    <string name="crash_report_diagnosis">Kaj se je zgodilo</string>
+    <string name="crash_report_device">Naprava</string>
+    <string name="crash_report_stack_trace">Sled sklada</string>
+    <string name="crash_report_exception">Izjema</string>
+    <string name="crash_report_message">Sporočilo</string>
+    <string name="crash_report_root_cause">Glavni vzrok</string>
+    <string name="crash_report_origin">Sproženo v</string>
+    <string name="crash_report_no_stack_trace">Sled sklada ni na voljo</string>
+    <string name="crash_report_show_all_device">Prikaži vse podrobnosti naprave</string>
+    <string name="crash_report_show_less_device">Prikaži manj podrobnosti naprave</string>
+    <string name="crash_report_collapse_trace">Strni sled</string>
+    <string name="crash_report_wrap_lines">Prelomi</string>
+    <string name="crash_report_copy">Kopiraj</string>
+    <string name="crash_report_copy_report">Kopiraj poročilo o zrušitvi</string>
+    <string name="crash_report_restart">Znova zaženi</string>
+    <string name="crash_report_close">Zapri</string>
+    <string name="crash_report_restart_failed">MaxTune ni bilo mogoče znova zagnati</string>
+    <string name="crash_report_device_os">Različica OS</string>
+    <string name="crash_report_device_name">Ime telefona</string>
+    <string name="crash_report_device_model">Model</string>
+    <string name="crash_report_device_manufacturer">Proizvajalec</string>
+    <string name="crash_report_device_brand">Znamka</string>
+    <string name="crash_report_device_codename">Kodno ime naprave</string>
+    <string name="crash_report_device_product">Izdelek</string>
+    <string name="crash_report_device_hardware">Strojna oprema</string>
+    <string name="crash_report_device_fingerprint">Prstni odtis gradnje</string>
+    <plurals name="crash_report_frame_count">
+        <item quantity="one">%1$d okvir</item>
+        <item quantity="two">%1$d okvirja</item>
+        <item quantity="few">%1$d okvirji</item>
+        <item quantity="other">%1$d okvirjev</item>
+    </plurals>
+    <plurals name="crash_report_show_full_trace">
+        <item quantity="one">Prikaži celotno sled (%1$d vrstica)</item>
+        <item quantity="two">Prikaži celotno sled (%1$d vrstici)</item>
+        <item quantity="few">Prikaži celotno sled (%1$d vrstice)</item>
+        <item quantity="other">Prikaži celotno sled (%1$d vrstic)</item>
+    </plurals>
 </resources>

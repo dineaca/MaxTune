@@ -1314,4 +1314,45 @@
     <string name="eq_no_profiles">Збережених профілів поки немає. Збережіть поточний звук, щоб використати його пізніше.</string>
     <string name="eq_turn_on_to_adjust">Увімкніть налаштування звуку, щоб змінити ці параметри</string>
     <string name="eq_reset_to_zero">Скинути до 0 дБ</string>
+    <string name="crash_report_title">Звіт про збій</string>
+    <string name="crash_report_headline">MaxTune несподівано припинив роботу</string>
+    <string name="crash_report_supporting">Наведені нижче відомості описують, що пішло не так. Поділіться ними з розробниками, щоб допомогти виправити проблему, або перезапустіть застосунок.</string>
+    <string name="crash_report_diagnosis">Що сталося</string>
+    <string name="crash_report_device">Пристрій</string>
+    <string name="crash_report_stack_trace">Трасування стека</string>
+    <string name="crash_report_exception">Виняток</string>
+    <string name="crash_report_message">Повідомлення</string>
+    <string name="crash_report_root_cause">Першопричина</string>
+    <string name="crash_report_origin">Місце виникнення</string>
+    <string name="crash_report_no_stack_trace">Трасування стека недоступне</string>
+    <string name="crash_report_show_all_device">Показати всі відомості про пристрій</string>
+    <string name="crash_report_show_less_device">Показати менше відомостей про пристрій</string>
+    <string name="crash_report_collapse_trace">Згорнути трасування</string>
+    <string name="crash_report_wrap_lines">Перенос</string>
+    <string name="crash_report_copy">Копіювати</string>
+    <string name="crash_report_copy_report">Копіювати звіт про збій</string>
+    <string name="crash_report_restart">Перезапустити</string>
+    <string name="crash_report_close">Закрити</string>
+    <string name="crash_report_restart_failed">Не вдалося перезапустити MaxTune</string>
+    <string name="crash_report_device_os">Версія ОС</string>
+    <string name="crash_report_device_name">Назва телефона</string>
+    <string name="crash_report_device_model">Модель</string>
+    <string name="crash_report_device_manufacturer">Виробник</string>
+    <string name="crash_report_device_brand">Бренд</string>
+    <string name="crash_report_device_codename">Кодова назва пристрою</string>
+    <string name="crash_report_device_product">Продукт</string>
+    <string name="crash_report_device_hardware">Апаратне забезпечення</string>
+    <string name="crash_report_device_fingerprint">Відбиток збірки</string>
+    <plurals name="crash_report_frame_count">
+        <item quantity="one">%1$d кадр</item>
+        <item quantity="few">%1$d кадри</item>
+        <item quantity="many">%1$d кадрів</item>
+        <item quantity="other">%1$d кадру</item>
+    </plurals>
+    <plurals name="crash_report_show_full_trace">
+        <item quantity="one">Показати повне трасування (%1$d рядок)</item>
+        <item quantity="few">Показати повне трасування (%1$d рядки)</item>
+        <item quantity="many">Показати повне трасування (%1$d рядків)</item>
+        <item quantity="other">Показати повне трасування (%1$d рядка)</item>
+    </plurals>
 </resources>

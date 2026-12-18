@@ -1278,4 +1278,41 @@
     <string name="eq_no_profiles">Hələ saxlanmış profil yoxdur. Sonra istifadə etmək üçün cari səsi saxlayın.</string>
     <string name="eq_turn_on_to_adjust">Bu idarəetmələri tənzimləmək üçün səs formalaşdırmanı aktiv edin</string>
     <string name="eq_reset_to_zero">0 dB-ə sıfırla</string>
+    <string name="crash_report_title">Çökmə hesabatı</string>
+    <string name="crash_report_headline">MaxTune gözlənilmədən dayandı</string>
+    <string name="crash_report_supporting">Aşağıdakı təfərrüatlar nəyin səhv getdiyini təsvir edir. Problemin həllinə kömək etmək üçün onları tərtibatçılarla paylaşın və ya tətbiqi yenidən başladın.</string>
+    <string name="crash_report_diagnosis">Nə baş verdi</string>
+    <string name="crash_report_device">Cihaz</string>
+    <string name="crash_report_stack_trace">Stek izi</string>
+    <string name="crash_report_exception">İstisna</string>
+    <string name="crash_report_message">Mesaj</string>
+    <string name="crash_report_root_cause">Əsas səbəb</string>
+    <string name="crash_report_origin">Yarandığı yer</string>
+    <string name="crash_report_no_stack_trace">Stek izi mövcud deyil</string>
+    <string name="crash_report_show_all_device">Bütün cihaz təfərrüatlarını göstər</string>
+    <string name="crash_report_show_less_device">Daha az cihaz təfərrüatı göstər</string>
+    <string name="crash_report_collapse_trace">İzi yığcamlaşdır</string>
+    <string name="crash_report_wrap_lines">Sətir keçidi</string>
+    <string name="crash_report_copy">Kopyala</string>
+    <string name="crash_report_copy_report">Çökmə hesabatını kopyala</string>
+    <string name="crash_report_restart">Yenidən başlat</string>
+    <string name="crash_report_close">Bağla</string>
+    <string name="crash_report_restart_failed">MaxTune yenidən başladıla bilmədi</string>
+    <string name="crash_report_device_os">ƏS versiyası</string>
+    <string name="crash_report_device_name">Telefon adı</string>
+    <string name="crash_report_device_model">Model</string>
+    <string name="crash_report_device_manufacturer">İstehsalçı</string>
+    <string name="crash_report_device_brand">Brend</string>
+    <string name="crash_report_device_codename">Cihazın kod adı</string>
+    <string name="crash_report_device_product">Məhsul</string>
+    <string name="crash_report_device_hardware">Aparat təminatı</string>
+    <string name="crash_report_device_fingerprint">Quruluş barmaq izi</string>
+    <plurals name="crash_report_frame_count">
+        <item quantity="one">%1$d çərçivə</item>
+        <item quantity="other">%1$d çərçivə</item>
+    </plurals>
+    <plurals name="crash_report_show_full_trace">
+        <item quantity="one">Tam izi göstər (%1$d sətir)</item>
+        <item quantity="other">Tam izi göstər (%1$d sətir)</item>
+    </plurals>
 </resources>

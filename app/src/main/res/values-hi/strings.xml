@@ -1278,4 +1278,41 @@
     <string name="eq_no_profiles">अभी तक कोई प्रोफ़ाइल सहेजी नहीं गई है। बाद में दोबारा इस्तेमाल करने के लिए मौजूदा साउंड सहेजें।</string>
     <string name="eq_turn_on_to_adjust">इन नियंत्रणों को बदलने के लिए साउंड शेपिंग चालू करें</string>
     <string name="eq_reset_to_zero">0 dB पर रीसेट करें</string>
+    <string name="crash_report_title">क्रैश रिपोर्ट</string>
+    <string name="crash_report_headline">MaxTune अचानक बंद हो गया</string>
+    <string name="crash_report_supporting">नीचे दिए गए विवरण बताते हैं कि क्या गलत हुआ। समस्या ठीक करने में मदद के लिए इन्हें डेवलपर्स के साथ शेयर करें, या ऐप रीस्टार्ट करें।</string>
+    <string name="crash_report_diagnosis">क्या हुआ</string>
+    <string name="crash_report_device">डिवाइस</string>
+    <string name="crash_report_stack_trace">स्टैक ट्रेस</string>
+    <string name="crash_report_exception">अपवाद</string>
+    <string name="crash_report_message">संदेश</string>
+    <string name="crash_report_root_cause">मूल कारण</string>
+    <string name="crash_report_origin">त्रुटि का स्थान</string>
+    <string name="crash_report_no_stack_trace">कोई स्टैक ट्रेस उपलब्ध नहीं है</string>
+    <string name="crash_report_show_all_device">डिवाइस की सभी जानकारी दिखाएँ</string>
+    <string name="crash_report_show_less_device">डिवाइस की कम जानकारी दिखाएँ</string>
+    <string name="crash_report_collapse_trace">ट्रेस छोटा करें</string>
+    <string name="crash_report_wrap_lines">लाइनें रैप करें</string>
+    <string name="crash_report_copy">कॉपी करें</string>
+    <string name="crash_report_copy_report">क्रैश रिपोर्ट कॉपी करें</string>
+    <string name="crash_report_restart">रीस्टार्ट करें</string>
+    <string name="crash_report_close">बंद करें</string>
+    <string name="crash_report_restart_failed">MaxTune रीस्टार्ट नहीं हो सका</string>
+    <string name="crash_report_device_os">OS वर्ज़न</string>
+    <string name="crash_report_device_name">फ़ोन का नाम</string>
+    <string name="crash_report_device_model">मॉडल</string>
+    <string name="crash_report_device_manufacturer">निर्माता</string>
+    <string name="crash_report_device_brand">ब्रांड</string>
+    <string name="crash_report_device_codename">डिवाइस कोडनेम</string>
+    <string name="crash_report_device_product">प्रोडक्ट</string>
+    <string name="crash_report_device_hardware">हार्डवेयर</string>
+    <string name="crash_report_device_fingerprint">बिल्ड फ़िंगरप्रिंट</string>
+    <plurals name="crash_report_frame_count">
+        <item quantity="one">%1$d फ़्रेम</item>
+        <item quantity="other">%1$d फ़्रेम</item>
+    </plurals>
+    <plurals name="crash_report_show_full_trace">
+        <item quantity="one">पूरा ट्रेस दिखाएँ (%1$d लाइन)</item>
+        <item quantity="other">पूरा ट्रेस दिखाएँ (%1$d लाइनें)</item>
+    </plurals>
 </resources>

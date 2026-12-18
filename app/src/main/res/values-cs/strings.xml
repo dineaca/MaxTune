@@ -1314,4 +1314,45 @@
     <string name="eq_no_profiles">Zatím nejsou uloženy žádné profily. Uložte aktuální zvuk a použijte ho později.</string>
     <string name="eq_turn_on_to_adjust">Zapněte úpravu zvuku, abyste mohli tyto ovládací prvky upravit</string>
     <string name="eq_reset_to_zero">Obnovit na 0 dB</string>
+    <string name="crash_report_title">Hlášení o pádu</string>
+    <string name="crash_report_headline">MaxTune se neočekávaně ukončil</string>
+    <string name="crash_report_supporting">Níže uvedené podrobnosti popisují, co se pokazilo. Sdílejte je s vývojáři, aby mohli problém opravit, nebo aplikaci restartujte.</string>
+    <string name="crash_report_diagnosis">Co se stalo</string>
+    <string name="crash_report_device">Zařízení</string>
+    <string name="crash_report_stack_trace">Výpis zásobníku</string>
+    <string name="crash_report_exception">Výjimka</string>
+    <string name="crash_report_message">Zpráva</string>
+    <string name="crash_report_root_cause">Hlavní příčina</string>
+    <string name="crash_report_origin">Vyvoláno v</string>
+    <string name="crash_report_no_stack_trace">Výpis zásobníku není k dispozici</string>
+    <string name="crash_report_show_all_device">Zobrazit všechny podrobnosti o zařízení</string>
+    <string name="crash_report_show_less_device">Zobrazit méně podrobností o zařízení</string>
+    <string name="crash_report_collapse_trace">Sbalit výpis</string>
+    <string name="crash_report_wrap_lines">Zalamovat</string>
+    <string name="crash_report_copy">Kopírovat</string>
+    <string name="crash_report_copy_report">Kopírovat hlášení o pádu</string>
+    <string name="crash_report_restart">Restartovat</string>
+    <string name="crash_report_close">Zavřít</string>
+    <string name="crash_report_restart_failed">MaxTune se nepodařilo restartovat</string>
+    <string name="crash_report_device_os">Verze OS</string>
+    <string name="crash_report_device_name">Název telefonu</string>
+    <string name="crash_report_device_model">Model</string>
+    <string name="crash_report_device_manufacturer">Výrobce</string>
+    <string name="crash_report_device_brand">Značka</string>
+    <string name="crash_report_device_codename">Kódové označení zařízení</string>
+    <string name="crash_report_device_product">Produkt</string>
+    <string name="crash_report_device_hardware">Hardware</string>
+    <string name="crash_report_device_fingerprint">Otisk sestavení</string>
+    <plurals name="crash_report_frame_count">
+        <item quantity="one">%1$d rámec</item>
+        <item quantity="few">%1$d rámce</item>
+        <item quantity="many">%1$d rámce</item>
+        <item quantity="other">%1$d rámců</item>
+    </plurals>
+    <plurals name="crash_report_show_full_trace">
+        <item quantity="one">Zobrazit celý výpis (%1$d řádek)</item>
+        <item quantity="few">Zobrazit celý výpis (%1$d řádky)</item>
+        <item quantity="many">Zobrazit celý výpis (%1$d řádku)</item>
+        <item quantity="other">Zobrazit celý výpis (%1$d řádků)</item>
+    </plurals>
 </resources>

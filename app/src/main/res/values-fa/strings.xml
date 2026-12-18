@@ -1278,4 +1278,41 @@
     <string name="eq_no_profiles">هنوز نمایه‌ای ذخیره نشده است. صدای فعلی را ذخیره کنید تا بعداً دوباره از آن استفاده کنید.</string>
     <string name="eq_turn_on_to_adjust">برای تنظیم این کنترل‌ها، شکل‌دهی صدا را روشن کنید</string>
     <string name="eq_reset_to_zero">بازنشانی به 0 دسی‌بل</string>
+    <string name="crash_report_title">گزارش خرابی</string>
+    <string name="crash_report_headline">MaxTune به‌طور غیرمنتظره متوقف شد</string>
+    <string name="crash_report_supporting">جزئیات زیر توضیح می‌دهد چه مشکلی پیش آمده است. برای کمک به رفع مشکل، آن‌ها را با توسعه‌دهندگان به اشتراک بگذارید یا برنامه را دوباره راه‌اندازی کنید.</string>
+    <string name="crash_report_diagnosis">چه اتفاقی افتاد</string>
+    <string name="crash_report_device">دستگاه</string>
+    <string name="crash_report_stack_trace">ردگیری پشته</string>
+    <string name="crash_report_exception">استثنا</string>
+    <string name="crash_report_message">پیام</string>
+    <string name="crash_report_root_cause">علت اصلی</string>
+    <string name="crash_report_origin">محل وقوع</string>
+    <string name="crash_report_no_stack_trace">ردگیری پشته در دسترس نیست</string>
+    <string name="crash_report_show_all_device">نمایش همهٔ جزئیات دستگاه</string>
+    <string name="crash_report_show_less_device">نمایش جزئیات کمتر دستگاه</string>
+    <string name="crash_report_collapse_trace">جمع کردن ردگیری</string>
+    <string name="crash_report_wrap_lines">شکستن خطوط</string>
+    <string name="crash_report_copy">کپی</string>
+    <string name="crash_report_copy_report">کپی گزارش خرابی</string>
+    <string name="crash_report_restart">راه‌اندازی مجدد</string>
+    <string name="crash_report_close">بستن</string>
+    <string name="crash_report_restart_failed">راه‌اندازی مجدد MaxTune ممکن نشد</string>
+    <string name="crash_report_device_os">نسخهٔ سیستم‌عامل</string>
+    <string name="crash_report_device_name">نام تلفن</string>
+    <string name="crash_report_device_model">مدل</string>
+    <string name="crash_report_device_manufacturer">سازنده</string>
+    <string name="crash_report_device_brand">برند</string>
+    <string name="crash_report_device_codename">نام رمز دستگاه</string>
+    <string name="crash_report_device_product">محصول</string>
+    <string name="crash_report_device_hardware">سخت‌افزار</string>
+    <string name="crash_report_device_fingerprint">اثر انگشت بیلد</string>
+    <plurals name="crash_report_frame_count">
+        <item quantity="one">%1$d فریم</item>
+        <item quantity="other">%1$d فریم</item>
+    </plurals>
+    <plurals name="crash_report_show_full_trace">
+        <item quantity="one">نمایش ردگیری کامل (%1$d خط)</item>
+        <item quantity="other">نمایش ردگیری کامل (%1$d خط)</item>
+    </plurals>
 </resources>

@@ -1277,4 +1277,41 @@
     <string name="eq_no_profiles">Salvestatud profiile veel pole. Salvesta praegune heli, et seda hiljem uuesti kasutada.</string>
     <string name="eq_turn_on_to_adjust">Nende juhtnuppude muutmiseks lülita heli kujundamine sisse</string>
     <string name="eq_reset_to_zero">Lähtesta 0 dB-le</string>
+    <string name="crash_report_title">Kokkujooksmise aruanne</string>
+    <string name="crash_report_headline">MaxTune peatus ootamatult</string>
+    <string name="crash_report_supporting">Allolevad üksikasjad kirjeldavad, mis valesti läks. Jaga neid arendajatega, et aidata probleemi lahendada, või taaskäivita rakendus.</string>
+    <string name="crash_report_diagnosis">Mis juhtus</string>
+    <string name="crash_report_device">Seade</string>
+    <string name="crash_report_stack_trace">Pinujälg</string>
+    <string name="crash_report_exception">Erand</string>
+    <string name="crash_report_message">Sõnum</string>
+    <string name="crash_report_root_cause">Algpõhjus</string>
+    <string name="crash_report_origin">Visatud kohas</string>
+    <string name="crash_report_no_stack_trace">Pinujälg pole saadaval</string>
+    <string name="crash_report_show_all_device">Näita kõiki seadme üksikasju</string>
+    <string name="crash_report_show_less_device">Näita vähem seadme üksikasju</string>
+    <string name="crash_report_collapse_trace">Ahenda jälg</string>
+    <string name="crash_report_wrap_lines">Murra read</string>
+    <string name="crash_report_copy">Kopeeri</string>
+    <string name="crash_report_copy_report">Kopeeri kokkujooksmise aruanne</string>
+    <string name="crash_report_restart">Taaskäivita</string>
+    <string name="crash_report_close">Sulge</string>
+    <string name="crash_report_restart_failed">MaxTune taaskäivitamine ebaõnnestus</string>
+    <string name="crash_report_device_os">OS-i versioon</string>
+    <string name="crash_report_device_name">Telefoni nimi</string>
+    <string name="crash_report_device_model">Mudel</string>
+    <string name="crash_report_device_manufacturer">Tootja</string>
+    <string name="crash_report_device_brand">Kaubamärk</string>
+    <string name="crash_report_device_codename">Seadme koodnimi</string>
+    <string name="crash_report_device_product">Toode</string>
+    <string name="crash_report_device_hardware">Riistvara</string>
+    <string name="crash_report_device_fingerprint">Järgu sõrmejälg</string>
+    <plurals name="crash_report_frame_count">
+        <item quantity="one">%1$d kaader</item>
+        <item quantity="other">%1$d kaadrit</item>
+    </plurals>
+    <plurals name="crash_report_show_full_trace">
+        <item quantity="one">Näita kogu jälge (%1$d rida)</item>
+        <item quantity="other">Näita kogu jälge (%1$d rida)</item>
+    </plurals>
 </resources>

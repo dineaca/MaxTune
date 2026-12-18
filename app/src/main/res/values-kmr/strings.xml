@@ -1277,4 +1277,41 @@
     <string name="eq_no_profiles">Hêj profîlên tomarkirî tune ne. Dengê niha tomar bike da ku paşê dîsa bi kar bînî.</string>
     <string name="eq_turn_on_to_adjust">Ji bo eyarkirina van kontrolan şêwekirina dengê veke</string>
     <string name="eq_reset_to_zero">Vegerîne 0 dB</string>
+    <string name="crash_report_title">Rapora hilweşînê</string>
+    <string name="crash_report_headline">MaxTune bi awayekî neçaverêkirî rawestiya</string>
+    <string name="crash_report_supporting">Hûrguliyên jêrîn diyar dikin ka çi xelet çû. Wan bi pêşdebiran re parve bike da ku alîkariya çareserkirina pirsgirêkê bikî, an jî sepanê ji nû ve dest pê bike.</string>
+    <string name="crash_report_diagnosis">Çi qewimî</string>
+    <string name="crash_report_device">Cîhaz</string>
+    <string name="crash_report_stack_trace">Şopa stackê</string>
+    <string name="crash_report_exception">Îstîsna</string>
+    <string name="crash_report_message">Peyam</string>
+    <string name="crash_report_root_cause">Sedema bingehîn</string>
+    <string name="crash_report_origin">Cihê avêtinê</string>
+    <string name="crash_report_no_stack_trace">Şopa stackê tune ye</string>
+    <string name="crash_report_show_all_device">Hemû hûrguliyên cîhazê nîşan bide</string>
+    <string name="crash_report_show_less_device">Kêmtir hûrguliyên cîhazê nîşan bide</string>
+    <string name="crash_report_collapse_trace">Şopê bipêçe</string>
+    <string name="crash_report_wrap_lines">Rêzan bişkîne</string>
+    <string name="crash_report_copy">Kopî bike</string>
+    <string name="crash_report_copy_report">Rapora hilweşînê kopî bike</string>
+    <string name="crash_report_restart">Ji nû ve dest pê bike</string>
+    <string name="crash_report_close">Bigire</string>
+    <string name="crash_report_restart_failed">Ji nû ve destpêkirina MaxTune bi ser neket</string>
+    <string name="crash_report_device_os">Guhertoya pergala xebatê</string>
+    <string name="crash_report_device_name">Navê telefonê</string>
+    <string name="crash_report_device_model">Model</string>
+    <string name="crash_report_device_manufacturer">Hilberîner</string>
+    <string name="crash_report_device_brand">Marke</string>
+    <string name="crash_report_device_codename">Navê kodî yê cîhazê</string>
+    <string name="crash_report_device_product">Berhem</string>
+    <string name="crash_report_device_hardware">Reqalav</string>
+    <string name="crash_report_device_fingerprint">Şopa tiliyan a avakirinê</string>
+    <plurals name="crash_report_frame_count">
+        <item quantity="one">%1$d çarçove</item>
+        <item quantity="other">%1$d çarçove</item>
+    </plurals>
+    <plurals name="crash_report_show_full_trace">
+        <item quantity="one">Şopa tevahî nîşan bide (%1$d rêz)</item>
+        <item quantity="other">Şopa tevahî nîşan bide (%1$d rêz)</item>
+    </plurals>
 </resources>
