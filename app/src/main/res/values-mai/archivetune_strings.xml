@@ -1109,4 +1109,5 @@
     <string name="music_recognition_step_state_current">वर्तमान चरण</string>
     <string name="music_recognition_step_state_done">पूरा भेल</string>
     <string name="music_recognition_capture_progress">नमूनाक %1$d%% रिकॉर्ड भेल</string>
+    <string name="create_playlist_confirm">बनाउ</string>
 </resources>

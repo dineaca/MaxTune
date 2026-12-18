@@ -1110,4 +1110,5 @@
     <string name="music_recognition_step_state_current">Geçerli adım</string>
     <string name="music_recognition_step_state_done">Tamamlandı</string>
     <string name="music_recognition_capture_progress">Ses örneğinin %%%1$d kadarı alındı</string>
+    <string name="create_playlist_confirm">Oluştur</string>
 </resources>

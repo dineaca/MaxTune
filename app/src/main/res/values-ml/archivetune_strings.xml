@@ -1109,4 +1109,5 @@
     <string name="music_recognition_step_state_current">നിലവിലെ ഘട്ടം</string>
     <string name="music_recognition_step_state_done">പൂർത്തിയായി</string>
     <string name="music_recognition_capture_progress">സാമ്പിളിന്റെ %1$d%% റെക്കോർഡ് ചെയ്തു</string>
+    <string name="create_playlist_confirm">സൃഷ്ടിക്കുക</string>
 </resources>

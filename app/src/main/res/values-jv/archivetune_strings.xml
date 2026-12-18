@@ -1095,4 +1095,5 @@
     <string name="music_recognition_step_state_current">Langkah saiki</string>
     <string name="music_recognition_step_state_done">Rampung</string>
     <string name="music_recognition_capture_progress">%1$d%% sampel wis direkam</string>
+    <string name="create_playlist_confirm">Gawe</string>
 </resources>

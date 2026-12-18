@@ -1109,4 +1109,5 @@
     <string name="music_recognition_step_state_current">Jelenlegi lépés</string>
     <string name="music_recognition_step_state_done">Kész</string>
     <string name="music_recognition_capture_progress">A minta %1$d%%-a rögzítve</string>
+    <string name="create_playlist_confirm">Létrehozás</string>
 </resources>

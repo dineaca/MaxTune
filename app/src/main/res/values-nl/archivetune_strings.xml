@@ -1108,4 +1108,5 @@
     <string name="music_recognition_step_state_current">Huidige stap</string>
     <string name="music_recognition_step_state_done">Klaar</string>
     <string name="music_recognition_capture_progress">%1$d%% van het fragment opgenomen</string>
+    <string name="create_playlist_confirm">Maken</string>
 </resources>

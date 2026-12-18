@@ -1095,4 +1095,5 @@
     <string name="music_recognition_step_state_current">目前步驟</string>
     <string name="music_recognition_step_state_done">已完成</string>
     <string name="music_recognition_capture_progress">已擷取 %1$d%% 的樣本</string>
+    <string name="create_playlist_confirm">建立</string>
 </resources>

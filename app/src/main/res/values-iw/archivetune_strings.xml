@@ -1121,4 +1121,5 @@
     <string name="music_recognition_step_state_current">השלב הנוכחי</string>
     <string name="music_recognition_step_state_done">הושלם</string>
     <string name="music_recognition_capture_progress">%1$d%% מהדגימה הוקלטו</string>
+    <string name="create_playlist_confirm">יצירה</string>
 </resources>

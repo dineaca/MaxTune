@@ -1135,4 +1135,5 @@
     <string name="music_recognition_step_state_current">Поточний крок</string>
     <string name="music_recognition_step_state_done">Готово</string>
     <string name="music_recognition_capture_progress">Записано %1$d%% зразка</string>
+    <string name="create_playlist_confirm">Створити</string>
 </resources>

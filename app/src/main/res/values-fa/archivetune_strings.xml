@@ -1109,4 +1109,5 @@
     <string name="music_recognition_step_state_current">مرحلهٔ فعلی</string>
     <string name="music_recognition_step_state_done">انجام شد</string>
     <string name="music_recognition_capture_progress">%1$d%% از نمونه ضبط شد</string>
+    <string name="create_playlist_confirm">ایجاد</string>
 </resources>

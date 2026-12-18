@@ -1109,4 +1109,5 @@
     <string name="music_recognition_step_state_current">ایندیکی آددیم</string>
     <string name="music_recognition_step_state_done">بیتدی</string>
     <string name="music_recognition_capture_progress">نمونه‌نین %1$d%%-ی آلیندی</string>
+    <string name="create_playlist_confirm">یارات</string>
 </resources>

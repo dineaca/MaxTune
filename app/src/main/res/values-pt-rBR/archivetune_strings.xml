@@ -1121,4 +1121,5 @@
     <string name="music_recognition_step_state_current">Etapa atual</string>
     <string name="music_recognition_step_state_done">Concluído</string>
     <string name="music_recognition_capture_progress">%1$d%% da amostra capturada</string>
+    <string name="create_playlist_confirm">Criar</string>
 </resources>

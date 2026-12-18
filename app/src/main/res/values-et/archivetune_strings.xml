@@ -1110,4 +1110,5 @@
     <string name="music_recognition_step_state_current">Praegune samm</string>
     <string name="music_recognition_step_state_done">Valmis</string>
     <string name="music_recognition_capture_progress">%1$d%% näidisest salvestatud</string>
+    <string name="create_playlist_confirm">Loo</string>
 </resources>

@@ -1095,4 +1095,5 @@
     <string name="music_recognition_step_state_current">ขั้นตอนปัจจุบัน</string>
     <string name="music_recognition_step_state_done">เสร็จสิ้น</string>
     <string name="music_recognition_capture_progress">บันทึกตัวอย่างเสียงแล้ว %1$d%%</string>
+    <string name="create_playlist_confirm">สร้าง</string>
 </resources>

@@ -1109,4 +1109,5 @@
     <string name="music_recognition_step_state_current">தற்போதைய படி</string>
     <string name="music_recognition_step_state_done">முடிந்தது</string>
     <string name="music_recognition_capture_progress">மாதிரியில் %1$d%% பதிவுசெய்யப்பட்டது</string>
+    <string name="create_playlist_confirm">உருவாக்கு</string>
 </resources>
