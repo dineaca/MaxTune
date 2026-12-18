@@ -1054,4 +1054,11 @@
         <item quantity="many">Pobieranie piosenek z przywróconej kopii zapasowej — nie udało się pobrać %d piosenek</item>
         <item quantity="other">Pobieranie piosenek z przywróconej kopii zapasowej — nie udało się pobrać %d piosenki</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">Tryb przesunięcia synchronizacji</string>
+    <string name="lyrics_sync_offset_mode_global">Globalny</string>
+    <string name="lyrics_sync_offset_mode_per_song">Dla każdego utworu</string>
+    <string name="lyrics_sync_offset_applies_global">Dotyczy wszystkich utworów</string>
+    <string name="lyrics_sync_offset_applies_per_song">Dotyczy tylko tego utworu</string>
+    <string name="lyrics_global_sync_offset">Globalne przesunięcie synchronizacji</string>
+    <string name="lyrics_global_sync_offset_global_only">Dostępne, gdy tryb przesunięcia to Globalny</string>
 </resources>

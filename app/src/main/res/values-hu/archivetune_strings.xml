@@ -1028,4 +1028,11 @@
         <item quantity="one">Visszaállított mentésből származó számok letöltése — %d szám letöltése sikertelen</item>
         <item quantity="other">Visszaállított mentésből származó számok letöltése — %d szám letöltése sikertelen</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">Szinkroneltolás módja</string>
+    <string name="lyrics_sync_offset_mode_global">Globális</string>
+    <string name="lyrics_sync_offset_mode_per_song">Dalonként</string>
+    <string name="lyrics_sync_offset_applies_global">Minden dalra vonatkozik</string>
+    <string name="lyrics_sync_offset_applies_per_song">Csak erre a dalra vonatkozik</string>
+    <string name="lyrics_global_sync_offset">Globális szinkroneltolás</string>
+    <string name="lyrics_global_sync_offset_global_only">Akkor érhető el, ha a szinkroneltolás módja Globális</string>
 </resources>

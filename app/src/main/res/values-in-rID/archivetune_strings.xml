@@ -1015,4 +1015,11 @@
     <plurals name="restored_downloads_notification_downloading_failed">
         <item quantity="other">Mengunduh lagu dari cadangan yang dipulihkan — %d lagu gagal diunduh</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">Mode offset sinkronisasi</string>
+    <string name="lyrics_sync_offset_mode_global">Global</string>
+    <string name="lyrics_sync_offset_mode_per_song">Per lagu</string>
+    <string name="lyrics_sync_offset_applies_global">Berlaku untuk semua lagu</string>
+    <string name="lyrics_sync_offset_applies_per_song">Hanya berlaku untuk lagu ini</string>
+    <string name="lyrics_global_sync_offset">Offset sinkronisasi global</string>
+    <string name="lyrics_global_sync_offset_global_only">Tersedia saat mode offset sinkronisasi adalah Global</string>
 </resources>

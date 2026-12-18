@@ -1054,4 +1054,11 @@
         <item quantity="many">Скачивание песен из восстановленной копии — не удалось скачать %d песен</item>
         <item quantity="other">Скачивание песен из восстановленной копии — не удалось скачать %d песни</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">Режим смещения синхронизации</string>
+    <string name="lyrics_sync_offset_mode_global">Общий</string>
+    <string name="lyrics_sync_offset_mode_per_song">Для каждой песни</string>
+    <string name="lyrics_sync_offset_applies_global">Применяется ко всем песням</string>
+    <string name="lyrics_sync_offset_applies_per_song">Применяется только к этой песне</string>
+    <string name="lyrics_global_sync_offset">Общее смещение синхронизации</string>
+    <string name="lyrics_global_sync_offset_global_only">Доступно, когда режим смещения — «Общий»</string>
 </resources>

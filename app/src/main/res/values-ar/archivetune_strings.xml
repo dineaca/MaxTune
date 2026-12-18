@@ -1079,4 +1079,11 @@
         <item quantity="many">جارٍ تنزيل أغانٍ من النسخة الاحتياطية المستعادة — تعذر تنزيل %d أغنية</item>
         <item quantity="other">جارٍ تنزيل أغانٍ من النسخة الاحتياطية المستعادة — تعذر تنزيل %d أغنية</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">وضع إزاحة المزامنة</string>
+    <string name="lyrics_sync_offset_mode_global">عام</string>
+    <string name="lyrics_sync_offset_mode_per_song">لكل أغنية</string>
+    <string name="lyrics_sync_offset_applies_global">تُطبَّق على جميع الأغاني</string>
+    <string name="lyrics_sync_offset_applies_per_song">تُطبَّق على هذه الأغنية فقط</string>
+    <string name="lyrics_global_sync_offset">إزاحة المزامنة العامة</string>
+    <string name="lyrics_global_sync_offset_global_only">متاحة عندما يكون وضع إزاحة المزامنة «عام»</string>
 </resources>

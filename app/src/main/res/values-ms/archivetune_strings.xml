@@ -1016,4 +1016,11 @@
     <plurals name="restored_downloads_notification_downloading_failed">
         <item quantity="other">Memuat turun lagu daripada sandaran yang dipulihkan — %d lagu gagal dimuat turun</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">Mod ofset penyegerakan</string>
+    <string name="lyrics_sync_offset_mode_global">Global</string>
+    <string name="lyrics_sync_offset_mode_per_song">Setiap lagu</string>
+    <string name="lyrics_sync_offset_applies_global">Digunakan untuk semua lagu</string>
+    <string name="lyrics_sync_offset_applies_per_song">Digunakan untuk lagu ini sahaja</string>
+    <string name="lyrics_global_sync_offset">Ofset penyegerakan global</string>
+    <string name="lyrics_global_sync_offset_global_only">Tersedia apabila mod ofset penyegerakan ialah Global</string>
 </resources>

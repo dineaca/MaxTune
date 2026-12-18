@@ -1028,4 +1028,11 @@
         <item quantity="one">Tiklangan zaxiradagi qo\'shiqlar yuklab olinmoqda — %d ta qo\'shiqni yuklab olib bo\'lmadi</item>
         <item quantity="other">Tiklangan zaxiradagi qo\'shiqlar yuklab olinmoqda — %d ta qo\'shiqni yuklab olib bo\'lmadi</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">Sinxronlash siljishi rejimi</string>
+    <string name="lyrics_sync_offset_mode_global">Umumiy</string>
+    <string name="lyrics_sync_offset_mode_per_song">Har bir qo‘shiq uchun</string>
+    <string name="lyrics_sync_offset_applies_global">Barcha qo‘shiqlarga qo‘llanadi</string>
+    <string name="lyrics_sync_offset_applies_per_song">Faqat shu qo‘shiqqa qo‘llanadi</string>
+    <string name="lyrics_global_sync_offset">Umumiy sinxronlash siljishi</string>
+    <string name="lyrics_global_sync_offset_global_only">Siljish rejimi Umumiy bo‘lganda mavjud</string>
 </resources>

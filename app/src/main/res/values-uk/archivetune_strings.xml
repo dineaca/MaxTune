@@ -1054,4 +1054,11 @@
         <item quantity="many">Завантаження пісень із відновленої резервної копії — не вдалося завантажити %d пісень</item>
         <item quantity="other">Завантаження пісень із відновленої резервної копії — не вдалося завантажити %d пісні</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">Режим зсуву синхронізації</string>
+    <string name="lyrics_sync_offset_mode_global">Загальний</string>
+    <string name="lyrics_sync_offset_mode_per_song">Для кожної пісні</string>
+    <string name="lyrics_sync_offset_applies_global">Застосовується до всіх пісень</string>
+    <string name="lyrics_sync_offset_applies_per_song">Застосовується лише до цієї пісні</string>
+    <string name="lyrics_global_sync_offset">Загальний зсув синхронізації</string>
+    <string name="lyrics_global_sync_offset_global_only">Доступно, коли режим зсуву — «Загальний»</string>
 </resources>

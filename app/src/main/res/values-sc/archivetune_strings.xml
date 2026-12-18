@@ -1028,4 +1028,11 @@
         <item quantity="one">Iscarrighende cantones de sa copia de seguresa ripristinada — %d cantone faddida</item>
         <item quantity="other">Iscarrighende cantones de sa copia de seguresa ripristinada — %d cantones faddidas</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">Modalidade de sfasamentu</string>
+    <string name="lyrics_sync_offset_mode_global">Globale</string>
+    <string name="lyrics_sync_offset_mode_per_song">Pro cada cantzone</string>
+    <string name="lyrics_sync_offset_applies_global">Bàlet pro totu sas cantzones</string>
+    <string name="lyrics_sync_offset_applies_per_song">Bàlet isceti pro custa cantzone</string>
+    <string name="lyrics_global_sync_offset">Sfasamentu de sincronizatzione globale</string>
+    <string name="lyrics_global_sync_offset_global_only">Disponìbile cando sa modalidade de sfasamentu est Globale</string>
 </resources>

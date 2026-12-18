@@ -1014,4 +1014,11 @@
     <plurals name="restored_downloads_notification_downloading_failed">
         <item quantity="other">正在下載已還原備份中的歌曲 — %d 首歌曲下載失敗</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">同步偏移模式</string>
+    <string name="lyrics_sync_offset_mode_global">全域</string>
+    <string name="lyrics_sync_offset_mode_per_song">依歌曲</string>
+    <string name="lyrics_sync_offset_applies_global">套用至所有歌曲</string>
+    <string name="lyrics_sync_offset_applies_per_song">僅套用至這首歌曲</string>
+    <string name="lyrics_global_sync_offset">全域同步偏移量</string>
+    <string name="lyrics_global_sync_offset_global_only">僅在同步偏移模式為「全域」時可用</string>
 </resources>

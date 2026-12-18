@@ -1014,4 +1014,11 @@
     <plurals name="restored_downloads_notification_downloading_failed">
         <item quantity="other">복원된 백업의 곡 다운로드 중 — %d곡 다운로드 실패</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">싱크 오프셋 모드</string>
+    <string name="lyrics_sync_offset_mode_global">전체</string>
+    <string name="lyrics_sync_offset_mode_per_song">곡별</string>
+    <string name="lyrics_sync_offset_applies_global">모든 곡에 적용</string>
+    <string name="lyrics_sync_offset_applies_per_song">이 곡에만 적용</string>
+    <string name="lyrics_global_sync_offset">전체 싱크 오프셋</string>
+    <string name="lyrics_global_sync_offset_global_only">싱크 오프셋 모드가 전체일 때 사용 가능</string>
 </resources>

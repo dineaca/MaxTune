@@ -1028,4 +1028,11 @@
         <item quantity="one">পুনৰুদ্ধাৰ কৰা বেকআপৰ গীত ডাউনল\'ড হৈ আছে — %d টা গীতৰ ডাউনল\'ড ব্যৰ্থ হ\'ল</item>
         <item quantity="other">পুনৰুদ্ধাৰ কৰা বেকআপৰ গীত ডাউনল\'ড হৈ আছে — %d টা গীতৰ ডাউনল\'ড ব্যৰ্থ হ\'ল</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">ছিংক অফছেট ম’ড</string>
+    <string name="lyrics_sync_offset_mode_global">গ্ল’বেল</string>
+    <string name="lyrics_sync_offset_mode_per_song">প্ৰতিটো গীতৰ বাবে</string>
+    <string name="lyrics_sync_offset_applies_global">সকলো গীতত প্ৰযোজ্য</string>
+    <string name="lyrics_sync_offset_applies_per_song">কেৱল এই গীতত প্ৰযোজ্য</string>
+    <string name="lyrics_global_sync_offset">গ্ল’বেল ছিংক অফছেট</string>
+    <string name="lyrics_global_sync_offset_global_only">ছিংক অফছেট ম’ড গ্ল’বেল হ’লেহে উপলব্ধ</string>
 </resources>

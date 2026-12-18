@@ -1028,4 +1028,11 @@
         <item quantity="one">പുനഃസ്ഥാപിച്ച ബാക്കപ്പിലെ പാട്ടുകൾ ഡൗൺലോഡ് ചെയ്യുന്നു — %d പാട്ട് ഡൗൺലോഡ് ചെയ്യാനായില്ല</item>
         <item quantity="other">പുനഃസ്ഥാപിച്ച ബാക്കപ്പിലെ പാട്ടുകൾ ഡൗൺലോഡ് ചെയ്യുന്നു — %d പാട്ടുകൾ ഡൗൺലോഡ് ചെയ്യാനായില്ല</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">സിങ്ക് ഓഫ്സെറ്റ് മോഡ്</string>
+    <string name="lyrics_sync_offset_mode_global">ആഗോളം</string>
+    <string name="lyrics_sync_offset_mode_per_song">ഓരോ പാട്ടിനും</string>
+    <string name="lyrics_sync_offset_applies_global">എല്ലാ പാട്ടുകൾക്കും ബാധകം</string>
+    <string name="lyrics_sync_offset_applies_per_song">ഈ പാട്ടിന് മാത്രം ബാധകം</string>
+    <string name="lyrics_global_sync_offset">ആഗോള സിങ്ക് ഓഫ്സെറ്റ്</string>
+    <string name="lyrics_global_sync_offset_global_only">സിങ്ക് ഓഫ്സെറ്റ് മോഡ് ആഗോളം ആയിരിക്കുമ്പോൾ ലഭ്യം</string>
 </resources>

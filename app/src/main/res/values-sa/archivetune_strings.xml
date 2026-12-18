@@ -1028,4 +1028,11 @@
         <item quantity="one">पुनःस्थापितबैकअपतः गीतानि डाउनलोड्यन्ते — %d गीतं विफलम्</item>
         <item quantity="other">पुनःस्थापितबैकअपतः गीतानि डाउनलोड्यन्ते — %d गीतानि विफलानि</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">समकालीकरण-अन्तर-प्रकारः</string>
+    <string name="lyrics_sync_offset_mode_global">सार्वत्रिकः</string>
+    <string name="lyrics_sync_offset_mode_per_song">प्रतिगीतम्</string>
+    <string name="lyrics_sync_offset_applies_global">सर्वेषु गीतेषु प्रयुज्यते</string>
+    <string name="lyrics_sync_offset_applies_per_song">केवलम् अस्मिन् गीते प्रयुज्यते</string>
+    <string name="lyrics_global_sync_offset">सार्वत्रिकं समकालीकरण-अन्तरम्</string>
+    <string name="lyrics_global_sync_offset_global_only">अन्तर-प्रकारः सार्वत्रिकः यदा तदा उपलभ्यते</string>
 </resources>

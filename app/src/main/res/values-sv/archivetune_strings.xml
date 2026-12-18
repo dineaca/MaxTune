@@ -1028,4 +1028,11 @@
         <item quantity="one">Laddar ned låtar från återställd säkerhetskopia — %d låt misslyckades</item>
         <item quantity="other">Laddar ned låtar från återställd säkerhetskopia — %d låtar misslyckades</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">Läge för synkroniseringsförskjutning</string>
+    <string name="lyrics_sync_offset_mode_global">Globalt</string>
+    <string name="lyrics_sync_offset_mode_per_song">Per låt</string>
+    <string name="lyrics_sync_offset_applies_global">Gäller alla låtar</string>
+    <string name="lyrics_sync_offset_applies_per_song">Gäller bara den här låten</string>
+    <string name="lyrics_global_sync_offset">Global synkroniseringsförskjutning</string>
+    <string name="lyrics_global_sync_offset_global_only">Tillgängligt när förskjutningsläget är Globalt</string>
 </resources>

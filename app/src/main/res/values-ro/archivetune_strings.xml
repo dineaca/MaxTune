@@ -1041,4 +1041,11 @@
         <item quantity="few">Se descarcă melodiile din copia de rezervă restaurată — %d melodii au eșuat</item>
         <item quantity="other">Se descarcă melodiile din copia de rezervă restaurată — %d de melodii au eșuat</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">Modul decalajului de sincronizare</string>
+    <string name="lyrics_sync_offset_mode_global">Global</string>
+    <string name="lyrics_sync_offset_mode_per_song">Pentru fiecare melodie</string>
+    <string name="lyrics_sync_offset_applies_global">Se aplică tuturor melodiilor</string>
+    <string name="lyrics_sync_offset_applies_per_song">Se aplică doar acestei melodii</string>
+    <string name="lyrics_global_sync_offset">Decalaj de sincronizare global</string>
+    <string name="lyrics_global_sync_offset_global_only">Disponibil când modul decalajului este Global</string>
 </resources>

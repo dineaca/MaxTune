@@ -1028,4 +1028,11 @@
         <item quantity="one">Bərpa edilmiş ehtiyat nüsxədəki mahnılar yüklənir — %d mahnının yüklənməsi uğursuz oldu</item>
         <item quantity="other">Bərpa edilmiş ehtiyat nüsxədəki mahnılar yüklənir — %d mahnının yüklənməsi uğursuz oldu</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">Sinxron sürüşmə rejimi</string>
+    <string name="lyrics_sync_offset_mode_global">Ümumi</string>
+    <string name="lyrics_sync_offset_mode_per_song">Hər mahnı üçün</string>
+    <string name="lyrics_sync_offset_applies_global">Bütün mahnılara tətbiq olunur</string>
+    <string name="lyrics_sync_offset_applies_per_song">Yalnız bu mahnıya tətbiq olunur</string>
+    <string name="lyrics_global_sync_offset">Ümumi sinxron sürüşmə</string>
+    <string name="lyrics_global_sync_offset_global_only">Sinxron sürüşmə rejimi Ümumi olduqda əlçatandır</string>
 </resources>

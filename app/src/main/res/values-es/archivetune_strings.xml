@@ -1041,4 +1041,11 @@
         <item quantity="many">Descargando canciones de la copia de seguridad restaurada — %d canciones no se pudieron descargar</item>
         <item quantity="other">Descargando canciones de la copia de seguridad restaurada — %d canciones no se pudieron descargar</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">Modo de desfase de sincronización</string>
+    <string name="lyrics_sync_offset_mode_global">Global</string>
+    <string name="lyrics_sync_offset_mode_per_song">Por canción</string>
+    <string name="lyrics_sync_offset_applies_global">Se aplica a todas las canciones</string>
+    <string name="lyrics_sync_offset_applies_per_song">Se aplica solo a esta canción</string>
+    <string name="lyrics_global_sync_offset">Desfase de sincronización global</string>
+    <string name="lyrics_global_sync_offset_global_only">Disponible cuando el modo de desfase es Global</string>
 </resources>

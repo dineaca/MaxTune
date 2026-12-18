@@ -1028,4 +1028,11 @@
         <item quantity="one">Dina-download ang mga kanta mula sa naibalik na backup — %d kanta ang nabigong ma-download</item>
         <item quantity="other">Dina-download ang mga kanta mula sa naibalik na backup — %d kanta ang nabigong ma-download</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">Mode ng offset ng pag-sync</string>
+    <string name="lyrics_sync_offset_mode_global">Global</string>
+    <string name="lyrics_sync_offset_mode_per_song">Bawat kanta</string>
+    <string name="lyrics_sync_offset_applies_global">Para sa lahat ng kanta</string>
+    <string name="lyrics_sync_offset_applies_per_song">Para lang sa kantang ito</string>
+    <string name="lyrics_global_sync_offset">Global na offset ng pag-sync</string>
+    <string name="lyrics_global_sync_offset_global_only">Available kapag Global ang mode ng offset</string>
 </resources>

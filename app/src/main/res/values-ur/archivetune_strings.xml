@@ -1027,4 +1027,11 @@
         <item quantity="one">بحال شدہ بیک اپ کے گیت ڈاؤنلوڈ ہو رہے ہیں — %d گیت ڈاؤنلوڈ نہیں ہو سکا</item>
         <item quantity="other">بحال شدہ بیک اپ کے گیت ڈاؤنلوڈ ہو رہے ہیں — %d گیت ڈاؤنلوڈ نہیں ہو سکے</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">ہم آہنگی کے فرق کا موڈ</string>
+    <string name="lyrics_sync_offset_mode_global">عمومی</string>
+    <string name="lyrics_sync_offset_mode_per_song">ہر گانے کے لیے</string>
+    <string name="lyrics_sync_offset_applies_global">تمام گانوں پر لاگو ہوتا ہے</string>
+    <string name="lyrics_sync_offset_applies_per_song">صرف اس گانے پر لاگو ہوتا ہے</string>
+    <string name="lyrics_global_sync_offset">عمومی ہم آہنگی کا فرق</string>
+    <string name="lyrics_global_sync_offset_global_only">جب موڈ عمومی ہو تب دستیاب</string>
 </resources>

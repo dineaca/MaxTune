@@ -1037,4 +1037,11 @@
         <item quantity="many">A transferir músicas da cópia de segurança restaurada — %d músicas falharam</item>
         <item quantity="other">A transferir músicas da cópia de segurança restaurada — %d músicas falharam</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">Modo de desfasamento</string>
+    <string name="lyrics_sync_offset_mode_global">Global</string>
+    <string name="lyrics_sync_offset_mode_per_song">Por música</string>
+    <string name="lyrics_sync_offset_applies_global">Aplica-se a todas as músicas</string>
+    <string name="lyrics_sync_offset_applies_per_song">Aplica-se apenas a esta música</string>
+    <string name="lyrics_global_sync_offset">Desfasamento de sincronização global</string>
+    <string name="lyrics_global_sync_offset_global_only">Disponível quando o modo de desfasamento é Global</string>
 </resources>

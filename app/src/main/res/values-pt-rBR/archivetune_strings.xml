@@ -1040,4 +1040,11 @@
         <item quantity="many">Baixando músicas do backup restaurado — %d músicas com falha</item>
         <item quantity="other">Baixando músicas do backup restaurado — %d músicas com falha</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">Modo de deslocamento</string>
+    <string name="lyrics_sync_offset_mode_global">Global</string>
+    <string name="lyrics_sync_offset_mode_per_song">Por música</string>
+    <string name="lyrics_sync_offset_applies_global">Vale para todas as músicas</string>
+    <string name="lyrics_sync_offset_applies_per_song">Vale só para esta música</string>
+    <string name="lyrics_global_sync_offset">Deslocamento de sincronização global</string>
+    <string name="lyrics_global_sync_offset_global_only">Disponível quando o modo de deslocamento é Global</string>
 </resources>

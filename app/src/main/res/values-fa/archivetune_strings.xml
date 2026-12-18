@@ -1028,4 +1028,11 @@
         <item quantity="one">در حال دانلود آهنگ‌های نسخه پشتیبان بازیابی‌شده — دانلود %d آهنگ ناموفق بود</item>
         <item quantity="other">در حال دانلود آهنگ‌های نسخه پشتیبان بازیابی‌شده — دانلود %d آهنگ ناموفق بود</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">حالت جابه‌جایی همگام‌سازی</string>
+    <string name="lyrics_sync_offset_mode_global">سراسری</string>
+    <string name="lyrics_sync_offset_mode_per_song">برای هر آهنگ</string>
+    <string name="lyrics_sync_offset_applies_global">برای همه آهنگ‌ها اعمال می‌شود</string>
+    <string name="lyrics_sync_offset_applies_per_song">فقط برای این آهنگ اعمال می‌شود</string>
+    <string name="lyrics_global_sync_offset">جابه‌جایی همگام‌سازی سراسری</string>
+    <string name="lyrics_global_sync_offset_global_only">وقتی حالت جابه‌جایی همگام‌سازی «سراسری» باشد در دسترس است</string>
 </resources>

@@ -1029,4 +1029,11 @@
         <item quantity="one">Geri yüklenen yedekteki şarkılar indiriliyor — %d şarkı indirilemedi</item>
         <item quantity="other">Geri yüklenen yedekteki şarkılar indiriliyor — %d şarkı indirilemedi</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">Senkronizasyon dengesi modu</string>
+    <string name="lyrics_sync_offset_mode_global">Genel</string>
+    <string name="lyrics_sync_offset_mode_per_song">Şarkı başına</string>
+    <string name="lyrics_sync_offset_applies_global">Tüm şarkılara uygulanır</string>
+    <string name="lyrics_sync_offset_applies_per_song">Yalnızca bu şarkıya uygulanır</string>
+    <string name="lyrics_global_sync_offset">Genel senkronizasyon dengesi</string>
+    <string name="lyrics_global_sync_offset_global_only">Senkronizasyon dengesi modu Genel olduğunda kullanılabilir</string>
 </resources>

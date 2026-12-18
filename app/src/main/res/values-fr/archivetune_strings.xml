@@ -1041,4 +1041,11 @@
         <item quantity="many">Téléchargement des titres de la sauvegarde restaurée — %d titres n\'ont pas pu être téléchargés</item>
         <item quantity="other">Téléchargement des titres de la sauvegarde restaurée — %d titres n\'ont pas pu être téléchargés</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">Mode de décalage</string>
+    <string name="lyrics_sync_offset_mode_global">Global</string>
+    <string name="lyrics_sync_offset_mode_per_song">Par titre</string>
+    <string name="lyrics_sync_offset_applies_global">S\'applique à tous les titres</string>
+    <string name="lyrics_sync_offset_applies_per_song">S\'applique uniquement à ce titre</string>
+    <string name="lyrics_global_sync_offset">Décalage de synchronisation global</string>
+    <string name="lyrics_global_sync_offset_global_only">Disponible lorsque le mode de décalage est Global</string>
 </resources>

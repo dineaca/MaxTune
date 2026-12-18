@@ -1028,4 +1028,11 @@
         <item quantity="one">पुनर्स्थापित बैकअपक गीत डाउनलोड कएल जा रहल अछि — %d गीत डाउनलोड नहि भेल</item>
         <item quantity="other">पुनर्स्थापित बैकअपक गीत डाउनलोड कएल जा रहल अछि — %d गीत डाउनलोड नहि भेल</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">सिंक ऑफसेट मोड</string>
+    <string name="lyrics_sync_offset_mode_global">ग्लोबल</string>
+    <string name="lyrics_sync_offset_mode_per_song">प्रत्येक गीत लेल</string>
+    <string name="lyrics_sync_offset_applies_global">सभ गीत पर लागू</string>
+    <string name="lyrics_sync_offset_applies_per_song">मात्र एहि गीत पर लागू</string>
+    <string name="lyrics_global_sync_offset">ग्लोबल सिंक ऑफसेट</string>
+    <string name="lyrics_global_sync_offset_global_only">सिंक ऑफसेट मोड ग्लोबल रहला पर उपलब्ध</string>
 </resources>

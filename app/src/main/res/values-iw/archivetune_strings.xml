@@ -1040,4 +1040,11 @@
         <item quantity="two">מוריד שירים מגיבוי ששוחזר — הורדת %d שירים נכשלה</item>
         <item quantity="other">מוריד שירים מגיבוי ששוחזר — הורדת %d שירים נכשלה</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">מצב קיזוז סנכרון</string>
+    <string name="lyrics_sync_offset_mode_global">גלובלי</string>
+    <string name="lyrics_sync_offset_mode_per_song">לכל שיר</string>
+    <string name="lyrics_sync_offset_applies_global">חל על כל השירים</string>
+    <string name="lyrics_sync_offset_applies_per_song">חל על השיר הזה בלבד</string>
+    <string name="lyrics_global_sync_offset">קיזוז סנכרון גלובלי</string>
+    <string name="lyrics_global_sync_offset_global_only">זמין כשמצב קיזוז הסנכרון הוא גלובלי</string>
 </resources>

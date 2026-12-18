@@ -1028,4 +1028,11 @@
         <item quantity="one">Songs aus wiederhergestellter Sicherung werden heruntergeladen — %d Song konnte nicht heruntergeladen werden</item>
         <item quantity="other">Songs aus wiederhergestellter Sicherung werden heruntergeladen — %d Songs konnten nicht heruntergeladen werden</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">Versatzmodus</string>
+    <string name="lyrics_sync_offset_mode_global">Global</string>
+    <string name="lyrics_sync_offset_mode_per_song">Pro Song</string>
+    <string name="lyrics_sync_offset_applies_global">Gilt für alle Songs</string>
+    <string name="lyrics_sync_offset_applies_per_song">Gilt nur für diesen Song</string>
+    <string name="lyrics_global_sync_offset">Globaler Synchronisationsversatz</string>
+    <string name="lyrics_global_sync_offset_global_only">Verfügbar, wenn der Versatzmodus auf Global steht</string>
 </resources>

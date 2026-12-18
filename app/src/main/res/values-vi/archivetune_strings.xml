@@ -1009,4 +1009,11 @@
     <plurals name="restored_downloads_notification_downloading_failed">
         <item quantity="other">Đang tải xuống bài hát từ bản sao lưu đã khôi phục — không tải xuống được %d bài hát</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">Chế độ độ trễ đồng bộ</string>
+    <string name="lyrics_sync_offset_mode_global">Toàn cục</string>
+    <string name="lyrics_sync_offset_mode_per_song">Theo từng bài</string>
+    <string name="lyrics_sync_offset_applies_global">Áp dụng cho mọi bài hát</string>
+    <string name="lyrics_sync_offset_applies_per_song">Chỉ áp dụng cho bài hát này</string>
+    <string name="lyrics_global_sync_offset">Độ trễ đồng bộ toàn cục</string>
+    <string name="lyrics_global_sync_offset_global_only">Có sẵn khi chế độ độ trễ là Toàn cục</string>
 </resources>

@@ -1015,4 +1015,11 @@
     <plurals name="restored_downloads_notification_downloading_failed">
         <item quantity="other">ပြန်လည်ရယူထားသော အရန်ဖိုင်မှ သီချင်းများကို ဒေါင်းလုဒ်လုပ်နေသည် — သီချင်း %d ပုဒ် မအောင်မြင်ပါ</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">ထပ်တူကျမှု အချိန်ကွာခြားချက် မုဒ်</string>
+    <string name="lyrics_sync_offset_mode_global">အားလုံး</string>
+    <string name="lyrics_sync_offset_mode_per_song">သီချင်းတစ်ပုဒ်ချင်း</string>
+    <string name="lyrics_sync_offset_applies_global">သီချင်းအားလုံးအတွက် သက်ရောက်သည်</string>
+    <string name="lyrics_sync_offset_applies_per_song">ဤသီချင်းအတွက်သာ သက်ရောက်သည်</string>
+    <string name="lyrics_global_sync_offset">အားလုံးအတွက် အချိန်ကွာခြားချက်</string>
+    <string name="lyrics_global_sync_offset_global_only">မုဒ်ကို အားလုံး ဟု သတ်မှတ်ထားမှသာ ရနိုင်သည်</string>
 </resources>

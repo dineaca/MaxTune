@@ -1028,4 +1028,11 @@
         <item quantity="one">पुनर्स्थापित बैकअप के गाने डाउनलोड हो रहे हैं — %d गाना डाउनलोड नहीं हो सका</item>
         <item quantity="other">पुनर्स्थापित बैकअप के गाने डाउनलोड हो रहे हैं — %d गाने डाउनलोड नहीं हो सके</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">सिंक ऑफ़सेट मोड</string>
+    <string name="lyrics_sync_offset_mode_global">ग्लोबल</string>
+    <string name="lyrics_sync_offset_mode_per_song">हर गाने के लिए</string>
+    <string name="lyrics_sync_offset_applies_global">सभी गानों पर लागू</string>
+    <string name="lyrics_sync_offset_applies_per_song">सिर्फ़ इस गाने पर लागू</string>
+    <string name="lyrics_global_sync_offset">ग्लोबल सिंक ऑफ़सेट</string>
+    <string name="lyrics_global_sync_offset_global_only">सिंक ऑफ़सेट मोड ग्लोबल होने पर उपलब्ध</string>
 </resources>

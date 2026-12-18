@@ -1029,4 +1029,11 @@
         <item quantity="one">Taastatud varukoopia lood laaditakse alla — %d loo allalaadimine ebaõnnestus</item>
         <item quantity="other">Taastatud varukoopia lood laaditakse alla — %d loo allalaadimine ebaõnnestus</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">Sünkroonimise nihke režiim</string>
+    <string name="lyrics_sync_offset_mode_global">Üldine</string>
+    <string name="lyrics_sync_offset_mode_per_song">Iga loo jaoks</string>
+    <string name="lyrics_sync_offset_applies_global">Kehtib kõigile lugudele</string>
+    <string name="lyrics_sync_offset_applies_per_song">Kehtib ainult sellele loole</string>
+    <string name="lyrics_global_sync_offset">Üldine sünkroonimise nihe</string>
+    <string name="lyrics_global_sync_offset_global_only">Saadaval, kui nihke režiim on Üldine</string>
 </resources>

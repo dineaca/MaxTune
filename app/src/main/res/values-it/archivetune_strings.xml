@@ -1032,4 +1032,11 @@
         <item quantity="one">Download dei brani del backup ripristinato — %d brano non scaricato</item>
         <item quantity="other">Download dei brani del backup ripristinato — %d brani non scaricati</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">Modalità offset sincronizzazione</string>
+    <string name="lyrics_sync_offset_mode_global">Globale</string>
+    <string name="lyrics_sync_offset_mode_per_song">Per brano</string>
+    <string name="lyrics_sync_offset_applies_global">Si applica a tutti i brani</string>
+    <string name="lyrics_sync_offset_applies_per_song">Si applica solo a questo brano</string>
+    <string name="lyrics_global_sync_offset">Offset sincronizzazione globale</string>
+    <string name="lyrics_global_sync_offset_global_only">Disponibile quando la modalità offset è Globale</string>
 </resources>

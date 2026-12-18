@@ -1028,4 +1028,11 @@
         <item quantity="one">بربا اولونموش یئدکدن گلن آهنگلار یوکلنیر — %d آهنگین یوکلنمه‌سی اوغورسوز اولدو</item>
         <item quantity="other">بربا اولونموش یئدکدن گلن آهنگلار یوکلنیر — %d آهنگین یوکلنمه‌سی اوغورسوز اولدو</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">سینخرون سورووشمه رئژیمی</string>
+    <string name="lyrics_sync_offset_mode_global">عمومی</string>
+    <string name="lyrics_sync_offset_mode_per_song">هر آهنگ اوچون</string>
+    <string name="lyrics_sync_offset_applies_global">بوتون آهنگلره تطبیق اولونور</string>
+    <string name="lyrics_sync_offset_applies_per_song">یالنیز بو آهنگه تطبیق اولونور</string>
+    <string name="lyrics_global_sync_offset">عمومی سینخرون سورووشمه</string>
+    <string name="lyrics_global_sync_offset_global_only">سینخرون سورووشمه رئژیمی عمومی اولاندا ال‌چاتاندیر</string>
 </resources>

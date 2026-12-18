@@ -1054,4 +1054,11 @@
         <item quantity="few">Prenašanje skladb iz obnovljene varnostne kopije — %d skladbe niso uspele</item>
         <item quantity="other">Prenašanje skladb iz obnovljene varnostne kopije — %d skladb ni uspelo</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">Način zamika sinhronizacije</string>
+    <string name="lyrics_sync_offset_mode_global">Splošno</string>
+    <string name="lyrics_sync_offset_mode_per_song">Za vsako skladbo</string>
+    <string name="lyrics_sync_offset_applies_global">Velja za vse skladbe</string>
+    <string name="lyrics_sync_offset_applies_per_song">Velja samo za to skladbo</string>
+    <string name="lyrics_global_sync_offset">Splošni zamik sinhronizacije</string>
+    <string name="lyrics_global_sync_offset_global_only">Na voljo, ko je način zamika Splošno</string>
 </resources>

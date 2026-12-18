@@ -1019,4 +1019,11 @@
     <plurals name="restored_downloads_notification_downloading_failed">
         <item quantity="other">復元したバックアップの曲をダウンロード中 — %d 曲のダウンロードに失敗しました</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">同期オフセットモード</string>
+    <string name="lyrics_sync_offset_mode_global">グローバル</string>
+    <string name="lyrics_sync_offset_mode_per_song">1曲あたり</string>
+    <string name="lyrics_sync_offset_applies_global">すべての曲に適用されます</string>
+    <string name="lyrics_sync_offset_applies_per_song">この曲にのみ適用されます</string>
+    <string name="lyrics_global_sync_offset">グローバル同期オフセット</string>
+    <string name="lyrics_global_sync_offset_global_only">同期オフセット モードがグローバルの場合に使用可能</string>
 </resources>

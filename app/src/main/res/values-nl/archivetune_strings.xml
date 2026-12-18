@@ -1027,4 +1027,11 @@
         <item quantity="one">Nummers uit herstelde back-up downloaden — %d nummer mislukt</item>
         <item quantity="other">Nummers uit herstelde back-up downloaden — %d nummers mislukt</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">Modus voor synchronisatieverschuiving</string>
+    <string name="lyrics_sync_offset_mode_global">Globaal</string>
+    <string name="lyrics_sync_offset_mode_per_song">Per nummer</string>
+    <string name="lyrics_sync_offset_applies_global">Geldt voor alle nummers</string>
+    <string name="lyrics_sync_offset_applies_per_song">Geldt alleen voor dit nummer</string>
+    <string name="lyrics_global_sync_offset">Globale synchronisatieverschuiving</string>
+    <string name="lyrics_global_sync_offset_global_only">Beschikbaar als de verschuivingsmodus Globaal is</string>
 </resources>

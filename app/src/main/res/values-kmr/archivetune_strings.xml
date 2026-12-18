@@ -1028,4 +1028,11 @@
         <item quantity="one">Stranên ji yedeka vegerandî têne daxistin — %d stran nehat daxistin</item>
         <item quantity="other">Stranên ji yedeka vegerandî têne daxistin — %d stran nehatin daxistin</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">Moda cudahiya senkronîzasyonê</string>
+    <string name="lyrics_sync_offset_mode_global">Giştî</string>
+    <string name="lyrics_sync_offset_mode_per_song">Ji bo her stranê</string>
+    <string name="lyrics_sync_offset_applies_global">Li ser hemû stranan derbas dibe</string>
+    <string name="lyrics_sync_offset_applies_per_song">Tenê li ser vê stranê derbas dibe</string>
+    <string name="lyrics_global_sync_offset">Cudahiya senkronîzasyonê ya giştî</string>
+    <string name="lyrics_global_sync_offset_global_only">Dema ku moda cudahiyê Giştî be berdest e</string>
 </resources>

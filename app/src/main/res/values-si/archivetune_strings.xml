@@ -1028,4 +1028,11 @@
         <item quantity="one">රිස්ටෝර් කළ බැකප් එකේ සින්දු ඩවුන්ලෝඩ් වෙමින් — සින්දු %d ක් අසාර්ථක වුණා</item>
         <item quantity="other">රිස්ටෝර් කළ බැකප් එකේ සින්දු ඩවුන්ලෝඩ් වෙමින් — සින්දු %d ක් අසාර්ථක වුණා</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">සින්ක් ඕෆ්සෙට් ප්‍රකාරය</string>
+    <string name="lyrics_sync_offset_mode_global">ගෝලීය</string>
+    <string name="lyrics_sync_offset_mode_per_song">එක් එක් ගීතයට</string>
+    <string name="lyrics_sync_offset_applies_global">සියලු ගීතවලට අදාළ වේ</string>
+    <string name="lyrics_sync_offset_applies_per_song">මෙම ගීතයට පමණක් අදාළ වේ</string>
+    <string name="lyrics_global_sync_offset">ගෝලීය සින්ක් ඕෆ්සෙට්</string>
+    <string name="lyrics_global_sync_offset_global_only">සින්ක් ඕෆ්සෙට් ප්‍රකාරය ගෝලීය වූ විට ලබා ගත හැක</string>
 </resources>

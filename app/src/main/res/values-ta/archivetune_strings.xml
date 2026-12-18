@@ -1028,4 +1028,11 @@
         <item quantity="one">மீட்டமைத்த காப்புப் பிரதியிலிருந்து பாடல்கள் பதிவிறக்கப்படுகின்றன — %d பாடலைப் பதிவிறக்க முடியவில்லை</item>
         <item quantity="other">மீட்டமைத்த காப்புப் பிரதியிலிருந்து பாடல்கள் பதிவிறக்கப்படுகின்றன — %d பாடல்களைப் பதிவிறக்க முடியவில்லை</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">ஒத்திசைவு நேர மாற்ற முறை</string>
+    <string name="lyrics_sync_offset_mode_global">பொது</string>
+    <string name="lyrics_sync_offset_mode_per_song">ஒவ்வொரு பாடலுக்கும்</string>
+    <string name="lyrics_sync_offset_applies_global">எல்லாப் பாடல்களுக்கும் பொருந்தும்</string>
+    <string name="lyrics_sync_offset_applies_per_song">இந்தப் பாடலுக்கு மட்டும் பொருந்தும்</string>
+    <string name="lyrics_global_sync_offset">பொது ஒத்திசைவு நேர மாற்றம்</string>
+    <string name="lyrics_global_sync_offset_global_only">நேர மாற்ற முறை பொது என இருக்கும்போது கிடைக்கும்</string>
 </resources>

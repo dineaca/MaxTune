@@ -1054,4 +1054,11 @@
         <item quantity="many">Stahují se skladby z obnovené zálohy — %d skladeb se nepodařilo stáhnout</item>
         <item quantity="other">Stahují se skladby z obnovené zálohy — %d skladeb se nepodařilo stáhnout</item>
     </plurals>
+    <string name="lyrics_sync_offset_mode">Režim posunu synchronizace</string>
+    <string name="lyrics_sync_offset_mode_global">Globální</string>
+    <string name="lyrics_sync_offset_mode_per_song">Pro každou skladbu</string>
+    <string name="lyrics_sync_offset_applies_global">Platí pro všechny skladby</string>
+    <string name="lyrics_sync_offset_applies_per_song">Platí jen pro tuto skladbu</string>
+    <string name="lyrics_global_sync_offset">Globální posun synchronizace</string>
+    <string name="lyrics_global_sync_offset_global_only">Dostupné, když je režim posunu synchronizace Globální</string>
 </resources>
