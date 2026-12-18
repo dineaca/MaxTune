@@ -1235,4 +1235,21 @@
     <string name="login_use_device_account">Bu cihazdaki bir hesabı kullan</string>
     <string name="play_video_as_official_audio">Videoları resmi ses olarak çal</string>
     <string name="play_video_as_official_audio_desc">Müzik videolarını şarkının resmi sürümüyle değiştirir, videoyu yalnızca ses sürümü yoksa çalar</string>
+    <string name="usb_bit_perfect">USB DAC bit-perfect çıkışı</string>
+    <string name="usb_bit_perfect_desc">Sesi, her parçanın kendi örnekleme hızı ve bit derinliğiyle, değiştirmeden bir USB DAC\'e gönderir. DAC kullanılırken çapraz geçiş, sessizliği atlama ve ses offload duraklatılır; ekolayzır, normalleştirme ve oynatma hızı uygulanmaz.</string>
+    <string name="usb_bit_perfect_driver">Çıkış sürücüsü</string>
+    <string name="usb_bit_perfect_driver_desc">Android\'in mikseri Android 14 gerektirir ve ses seviyesini DAC\'e bırakır, bu yüzden önce sesi orada ayarlayın. Doğrudan sürücü her Android sürümünde çalışır, DAC\'in kendi ses seviyesini ayarlar ve çalarken diğer uygulamaların DAC\'i kullanmasını engeller.</string>
+    <string name="usb_bit_perfect_driver_android">Android bit-perfect mikseri</string>
+    <string name="usb_bit_perfect_driver_direct">Doğrudan USB sürücüsü</string>
+    <string name="usb_dac_volume">DAC ses seviyesi</string>
+    <string name="usb_bit_perfect_fixed_volume">Ses kontrolü olmayan DAC\'lere izin ver</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">DAC\'te donanımsal ses kontrolü yoksa tam seviyede çalar. Önce DAC\'in veya amfinin sesini kısın.</string>
+    <string name="usb_bit_perfect_status">Çıkış durumu</string>
+    <string name="usb_bit_perfect_status_no_dac">Bağlı USB DAC yok. Oynatma standart çıkışı kullanıyor.</string>
+    <string name="usb_bit_perfect_status_ready">%1$s bağlandı. Bit-perfect çıkış bir sonraki uyumlu parçayla başlar.</string>
+    <string name="usb_bit_perfect_status_active">%1$s cihazına bit-perfect · %2$s kHz / %3$d-bit</string>
+    <string name="usb_bit_perfect_status_inexact">%1$s cihazına doğrudan · %2$s kHz / %3$d-bit. Bu kaynak tam sayı PCM değil, bu yüzden örnekler yuvarlanıyor.</string>
+    <string name="usb_bit_perfect_status_permission">%1$s için USB erişimine izin vermek üzere dokunun.</string>
+    <string name="usb_bit_perfect_status_no_volume">%1$s cihazında donanımsal ses kontrolü yok. Kullanmak için “Ses kontrolü olmayan DAC\'lere izin ver” seçeneğini açın. Oynatma standart çıkışı kullanıyor.</string>
+    <string name="usb_bit_perfect_status_fallback">%1$s bu parçayı bit-perfect çalamıyor. Oynatma standart çıkışı kullanıyor.</string>
 </resources>

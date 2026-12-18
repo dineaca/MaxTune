@@ -1254,4 +1254,21 @@
     <string name="login_use_device_account">שימוש בחשבון שבמכשיר הזה</string>
     <string name="play_video_as_official_audio">הפעלת סרטונים כשמע רשמי</string>
     <string name="play_video_as_official_audio_desc">החלפת קליפים בגרסה הרשמית של השיר, והפעלת הסרטון רק כשאין גרסת שמע</string>
+    <string name="usb_bit_perfect">פלט bit-perfect ל-DAC בחיבור USB</string>
+    <string name="usb_bit_perfect_desc">שליחת השמע ל-DAC בחיבור USB ללא שינוי, בקצב הדגימה ובעומק הסיביות המקוריים של כל רצועה. בזמן שה-DAC בשימוש, מעבר הדרגתי, דילוג על שקט ו-Audio Offload מושהים, ואקולייזר, נרמול ומהירות ההשמעה אינם מוחלים.</string>
+    <string name="usb_bit_perfect_driver">מנהל התקן פלט</string>
+    <string name="usb_bit_perfect_driver_desc">המיקסר של Android דורש Android 14 ומשאיר את עוצמת הקול ל-DAC, לכן יש לכוונן אותה שם תחילה. מנהל ההתקן הישיר פועל בכל גרסת Android, מכוונן את עוצמת הקול של ה-DAC עצמו ושומר את ה-DAC בבלעדיות בזמן ההשמעה, כך שאפליקציות אחרות לא יוכלו להשתמש בו.</string>
+    <string name="usb_bit_perfect_driver_android">מיקסר bit-perfect של Android</string>
+    <string name="usb_bit_perfect_driver_direct">מנהל התקן USB ישיר</string>
+    <string name="usb_dac_volume">עוצמת הקול של ה-DAC</string>
+    <string name="usb_bit_perfect_fixed_volume">אפשר DAC ללא בקרת עוצמת קול</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">השמעה בעוצמה מלאה כאשר ל-DAC אין בקרת עוצמת קול בחומרה. יש להנמיך תחילה את עוצמת הקול ב-DAC או במגבר.</string>
+    <string name="usb_bit_perfect_status">מצב הפלט</string>
+    <string name="usb_bit_perfect_status_no_dac">לא מחובר DAC בחיבור USB. ההשמעה משתמשת בפלט הרגיל.</string>
+    <string name="usb_bit_perfect_status_ready">%1$s מחובר. פלט bit-perfect יתחיל מהרצועה התואמת הבאה.</string>
+    <string name="usb_bit_perfect_status_active">Bit-perfect אל %1$s · %2$s kHz / %3$d ביט</string>
+    <string name="usb_bit_perfect_status_inexact">ישירות אל %1$s · %2$s kHz / %3$d ביט. מקור זה אינו PCM במספרים שלמים, ולכן הדגימות מעוגלות.</string>
+    <string name="usb_bit_perfect_status_permission">יש להקיש כדי לאפשר גישת USB אל %1$s.</string>
+    <string name="usb_bit_perfect_status_no_volume">ל-%1$s אין בקרת עוצמת קול בחומרה. כדי להשתמש בו יש להפעיל את ״אפשר DAC ללא בקרת עוצמת קול״. ההשמעה משתמשת בפלט הרגיל.</string>
+    <string name="usb_bit_perfect_status_fallback">%1$s אינו יכול להשמיע רצועה זו ב-bit-perfect. ההשמעה משתמשת בפלט הרגיל.</string>
 </resources>

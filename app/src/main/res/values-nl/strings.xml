@@ -1237,4 +1237,21 @@
     <string name="login_use_device_account">Account op dit apparaat gebruiken</string>
     <string name="play_video_as_official_audio">Video\'s als officiële audio afspelen</string>
     <string name="play_video_as_official_audio_desc">Vervangt muziekvideo\'s door de officiële versie van het nummer en speelt de video alleen af als er geen audioversie is</string>
+    <string name="usb_bit_perfect">Bit-perfect uitvoer naar USB-DAC</string>
+    <string name="usb_bit_perfect_desc">Stuur audio ongewijzigd naar een USB-DAC, met de eigen samplefrequentie en bitdiepte van elk nummer. Zolang de DAC in gebruik is, worden crossfade, stilte overslaan en audio-offload gepauzeerd, en worden equalizer, normalisatie en afspeelsnelheid niet toegepast.</string>
+    <string name="usb_bit_perfect_driver">Uitvoerdriver</string>
+    <string name="usb_bit_perfect_driver_desc">De mixer van Android vereist Android 14 en laat het volume over aan de DAC, dus stel het daar eerst in. De directe driver werkt op elke Android-versie, regelt het volume van de DAC zelf en reserveert de DAC tijdens het afspelen exclusief, zodat andere apps hem niet kunnen gebruiken.</string>
+    <string name="usb_bit_perfect_driver_android">Bit-perfect mixer van Android</string>
+    <string name="usb_bit_perfect_driver_direct">Directe USB-driver</string>
+    <string name="usb_dac_volume">DAC-volume</string>
+    <string name="usb_bit_perfect_fixed_volume">DAC\'s zonder volumeregeling toestaan</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">Afspelen op vol niveau als de DAC geen hardwarematige volumeregeling heeft. Zet eerst het volume op de DAC of versterker lager.</string>
+    <string name="usb_bit_perfect_status">Uitvoerstatus</string>
+    <string name="usb_bit_perfect_status_no_dac">Geen USB-DAC aangesloten. Er wordt via de standaarduitvoer afgespeeld.</string>
+    <string name="usb_bit_perfect_status_ready">%1$s is aangesloten. Bit-perfect uitvoer begint bij het volgende compatibele nummer.</string>
+    <string name="usb_bit_perfect_status_active">Bit-perfect naar %1$s · %2$s kHz / %3$d-bit</string>
+    <string name="usb_bit_perfect_status_inexact">Direct naar %1$s · %2$s kHz / %3$d-bit. Deze bron is geen integer-PCM, dus samples worden afgerond.</string>
+    <string name="usb_bit_perfect_status_permission">Tik om USB-toegang tot %1$s toe te staan.</string>
+    <string name="usb_bit_perfect_status_no_volume">%1$s heeft geen hardwarematige volumeregeling. Schakel ‘DAC\'s zonder volumeregeling toestaan’ in om deze te gebruiken. Er wordt via de standaarduitvoer afgespeeld.</string>
+    <string name="usb_bit_perfect_status_fallback">%1$s kan dit nummer niet bit-perfect afspelen. Er wordt via de standaarduitvoer afgespeeld.</string>
 </resources>

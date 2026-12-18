@@ -935,6 +935,33 @@ val settingsSearchIndex: List<SettingsSearchEntry> =
             route = "settings/player",
         ),
         SettingsSearchEntry(
+            key = "settings/player/usb_bit_perfect",
+            titleRes = R.string.usb_bit_perfect,
+            summaryRes = R.string.usb_bit_perfect_desc,
+            screenTitleRes = R.string.settings_playback_audio_title,
+            route = "settings/player",
+        ),
+        SettingsSearchEntry(
+            key = "settings/player/usb_bit_perfect_driver",
+            titleRes = R.string.usb_bit_perfect_driver,
+            summaryRes = R.string.usb_bit_perfect_driver_desc,
+            screenTitleRes = R.string.settings_playback_audio_title,
+            route = "settings/player",
+        ),
+        SettingsSearchEntry(
+            key = "settings/player/usb_dac_volume",
+            titleRes = R.string.usb_dac_volume,
+            screenTitleRes = R.string.settings_playback_audio_title,
+            route = "settings/player",
+        ),
+        SettingsSearchEntry(
+            key = "settings/player/usb_bit_perfect_fixed_volume",
+            titleRes = R.string.usb_bit_perfect_fixed_volume,
+            summaryRes = R.string.usb_bit_perfect_fixed_volume_desc,
+            screenTitleRes = R.string.settings_playback_audio_title,
+            route = "settings/player",
+        ),
+        SettingsSearchEntry(
             key = "settings/player/seek_seconds_addup",
             titleRes = R.string.seek_seconds_addup,
             summaryRes = R.string.seek_seconds_addup_description,

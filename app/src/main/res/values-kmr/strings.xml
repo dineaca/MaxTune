@@ -1235,4 +1235,21 @@
     <string name="login_use_device_account">Hesabeke li ser vê cîhazê bi kar bîne</string>
     <string name="play_video_as_official_audio">Vîdyoyan wekî dengê fermî lê bide</string>
     <string name="play_video_as_official_audio_desc">Klîbên muzîkê bi guhertoya fermî ya stranê biguherîne, û vîdyoyê tenê dema guhertoyeke dengî tune be lê bide</string>
+    <string name="usb_bit_perfect">Derketina bit-perfect a DAC ya USB</string>
+    <string name="usb_bit_perfect_desc">Dengê bêyî guhertin bişîne DAC ya USB, bi rêjeya nimûneyê û kûrahiya bitê ya her stranê bi xwe. Dema ku DAC tê bikaranîn, crossfade, derbaskirina bêdengiyê û offload a dengê bi demkî têne rawestandin, û ekolayzer, normalîzekirin û leza lêdanê nayên sepandin.</string>
+    <string name="usb_bit_perfect_driver">Ajokara derketinê</string>
+    <string name="usb_bit_perfect_driver_desc">Mîksera Android Android 14 hewce dike û dengê ji DAC re dihêle, ji ber vê yekê pêşî dengê li wir saz bike. Ajokara rasterast li ser her guhertoya Android dixebite, dengê DAC bi xwe saz dike û dema lêdanê DAC ji sepanên din dûr digire.</string>
+    <string name="usb_bit_perfect_driver_android">Mîksera bit-perfect a Android</string>
+    <string name="usb_bit_perfect_driver_direct">Ajokara USB ya rasterast</string>
+    <string name="usb_dac_volume">Dengê DAC</string>
+    <string name="usb_bit_perfect_fixed_volume">Destûrê bide DAC-ên bê kontrola dengê</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">Dema ku DAC xwedî kontrola dengê ya hardware nebe, bi asta tije lê bide. Pêşî dengê li ser DAC an amplifikatorê kêm bike.</string>
+    <string name="usb_bit_perfect_status">Rewşa derketinê</string>
+    <string name="usb_bit_perfect_status_no_dac">Tu DAC ya USB ne girêdayî ye. Lêdan derketina standard bikar tîne.</string>
+    <string name="usb_bit_perfect_status_ready">%1$s girêdayî ye. Derketina bit-perfect bi strana lihevhatî ya din dest pê dike.</string>
+    <string name="usb_bit_perfect_status_active">Bit-perfect bo %1$s · %2$s kHz / %3$d-bit</string>
+    <string name="usb_bit_perfect_status_inexact">Rasterast bo %1$s · %2$s kHz / %3$d-bit. Ev çavkanî ne PCM ya hejmarên tam e, ji ber vê yekê nimûne têne girover kirin.</string>
+    <string name="usb_bit_perfect_status_permission">Ji bo destûrdana gihîştina USB bo %1$s bitikîne.</string>
+    <string name="usb_bit_perfect_status_no_volume">%1$s ne xwedî kontrola dengê ya hardware ye. Ji bo bikaranîna wê «Destûrê bide DAC-ên bê kontrola dengê» çalak bike. Lêdan derketina standard bikar tîne.</string>
+    <string name="usb_bit_perfect_status_fallback">%1$s nikare vê stranê bi awayê bit-perfect lê bide. Lêdan derketina standard bikar tîne.</string>
 </resources>

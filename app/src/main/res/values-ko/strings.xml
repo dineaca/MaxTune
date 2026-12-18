@@ -1220,4 +1220,21 @@
     <string name="login_use_device_account">이 기기의 계정 사용</string>
     <string name="play_video_as_official_audio">동영상을 공식 음원으로 재생</string>
     <string name="play_video_as_official_audio_desc">뮤직비디오를 곡의 공식 음원으로 바꾸고, 음원이 없을 때만 동영상을 재생합니다</string>
+    <string name="usb_bit_perfect">USB DAC 비트 퍼펙트 출력</string>
+    <string name="usb_bit_perfect_desc">각 트랙 고유의 샘플 레이트와 비트 심도로 오디오를 변경 없이 USB DAC에 전송합니다. DAC를 사용하는 동안에는 크로스페이드, 무음 건너뛰기, 오디오 오프로드가 일시 중지되며, 이퀄라이저, 볼륨 정규화, 재생 속도는 적용되지 않습니다.</string>
+    <string name="usb_bit_perfect_driver">출력 드라이버</string>
+    <string name="usb_bit_perfect_driver_desc">Android 믹서는 Android 14가 필요하며 볼륨 조절을 DAC에 맡기므로 먼저 DAC에서 볼륨을 설정하세요. 직접 드라이버는 모든 Android 버전에서 작동하고, DAC 자체 볼륨을 설정하며, 재생 중에는 다른 앱이 DAC를 사용하지 못하게 합니다.</string>
+    <string name="usb_bit_perfect_driver_android">Android 비트 퍼펙트 믹서</string>
+    <string name="usb_bit_perfect_driver_direct">USB 직접 드라이버</string>
+    <string name="usb_dac_volume">DAC 볼륨</string>
+    <string name="usb_bit_perfect_fixed_volume">볼륨 조절이 없는 DAC 허용</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">DAC에 하드웨어 볼륨 조절이 없으면 최대 레벨로 재생합니다. 먼저 DAC 또는 앰프의 볼륨을 낮추세요.</string>
+    <string name="usb_bit_perfect_status">출력 상태</string>
+    <string name="usb_bit_perfect_status_no_dac">연결된 USB DAC가 없습니다. 표준 출력으로 재생합니다.</string>
+    <string name="usb_bit_perfect_status_ready">%1$s이(가) 연결되었습니다. 다음 호환 트랙부터 비트 퍼펙트 출력이 시작됩니다.</string>
+    <string name="usb_bit_perfect_status_active">%1$s(으)로 비트 퍼펙트 출력 · %2$s kHz / %3$d비트</string>
+    <string name="usb_bit_perfect_status_inexact">%1$s(으)로 직접 출력 · %2$s kHz / %3$d비트. 이 소스는 정수 PCM이 아니므로 샘플이 반올림됩니다.</string>
+    <string name="usb_bit_perfect_status_permission">탭하여 %1$s에 대한 USB 액세스를 허용하세요.</string>
+    <string name="usb_bit_perfect_status_no_volume">%1$s에는 하드웨어 볼륨 조절이 없습니다. 사용하려면 \'볼륨 조절이 없는 DAC 허용\'을 켜세요. 표준 출력으로 재생합니다.</string>
+    <string name="usb_bit_perfect_status_fallback">%1$s에서는 이 트랙을 비트 퍼펙트로 재생할 수 없습니다. 표준 출력으로 재생합니다.</string>
 </resources>

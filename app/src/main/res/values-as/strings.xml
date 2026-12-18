@@ -1235,4 +1235,21 @@
     <string name="login_use_device_account">এই ডিভাইচত থকা একাউণ্ট ব্যৱহাৰ কৰক</string>
     <string name="play_video_as_official_audio">ভিডিঅ\'বোৰ অফিচিয়েল অডিঅ\' হিচাপে বজাওক</string>
     <string name="play_video_as_official_audio_desc">সংগীত ভিডিঅ\'ৰ সলনি গীতটোৰ অফিচিয়েল সংস্কৰণ বজাওক, আৰু অডিঅ\' সংস্কৰণ নাথাকিলেহে ভিডিঅ\'টো বজাওক</string>
+    <string name="usb_bit_perfect">USB DAC বিট-পাৰফেক্ট আউটপুট</string>
+    <string name="usb_bit_perfect_desc">প্ৰতিটো ট্ৰেকৰ নিজা চেম্পল ৰেট আৰু বিট ডেপ্থত অডিও কোনো সলনি নকৰাকৈ USB DACলৈ পঠিয়াওক। DAC ব্যৱহাৰ হৈ থকাৰ সময়ত ক্ৰছফেড, নিস্তব্ধতা এৰি যোৱা আৰু অডিও অফলোড স্থগিত থাকে, আৰু ইকুয়েলাইজাৰ, নৰ্মেলাইজেশ্বন আৰু প্লেবেক স্পীড প্ৰযোজ্য নহয়।</string>
+    <string name="usb_bit_perfect_driver">আউটপুট ড্ৰাইভাৰ</string>
+    <string name="usb_bit_perfect_driver_desc">Androidৰ মিক্সাৰৰ বাবে Android 14 লাগে আৰু ই ভলিউম DACৰ ওপৰত এৰি দিয়ে, গতিকে প্ৰথমে তাতেই ভলিউম ছেট কৰক। ডাইৰেক্ট ড্ৰাইভাৰে যিকোনো Android সংস্কৰণত কাম কৰে, DACৰ নিজা ভলিউম ছেট কৰে আৰু বজাই থকাৰ সময়ত আন এপক DAC ব্যৱহাৰ কৰিবলৈ নিদিয়ে।</string>
+    <string name="usb_bit_perfect_driver_android">Android বিট-পাৰফেক্ট মিক্সাৰ</string>
+    <string name="usb_bit_perfect_driver_direct">ডাইৰেক্ট USB ড্ৰাইভাৰ</string>
+    <string name="usb_dac_volume">DAC ভলিউম</string>
+    <string name="usb_bit_perfect_fixed_volume">ভলিউম নিয়ন্ত্ৰণ নথকা DACৰ অনুমতি দিয়ক</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">DACত হাৰ্ডৱেৰ ভলিউম নাথাকিলে সম্পূৰ্ণ মাত্ৰাত বজাওক। প্ৰথমে DAC বা এম্প্লিফায়াৰত ভলিউম কমাওক।</string>
+    <string name="usb_bit_perfect_status">আউটপুটৰ স্থিতি</string>
+    <string name="usb_bit_perfect_status_no_dac">কোনো USB DAC সংযোগ হোৱা নাই। প্লেবেকে মানক আউটপুট ব্যৱহাৰ কৰে।</string>
+    <string name="usb_bit_perfect_status_ready">%1$s সংযোগ হৈছে। পৰৱৰ্তী সমৰ্থিত ট্ৰেকৰ পৰা বিট-পাৰফেক্ট আউটপুট আৰম্ভ হ’ব।</string>
+    <string name="usb_bit_perfect_status_active">%1$sলৈ বিট-পাৰফেক্ট · %2$s kHz / %3$d-বিট</string>
+    <string name="usb_bit_perfect_status_inexact">পোনপটীয়াকৈ %1$sলৈ · %2$s kHz / %3$d-বিট। এই উৎসটো পূৰ্ণসংখ্যা PCM নহয়, গতিকে চেম্পলবোৰ ৰাউণ্ড কৰা হয়।</string>
+    <string name="usb_bit_perfect_status_permission">%1$sলৈ USB এক্সেছৰ অনুমতি দিবলৈ টেপ কৰক।</string>
+    <string name="usb_bit_perfect_status_no_volume">%1$sত হাৰ্ডৱেৰ ভলিউম নিয়ন্ত্ৰণ নাই। ইয়াক ব্যৱহাৰ কৰিবলৈ “ভলিউম নিয়ন্ত্ৰণ নথকা DACৰ অনুমতি দিয়ক” অন কৰক। প্লেবেকে মানক আউটপুট ব্যৱহাৰ কৰে।</string>
+    <string name="usb_bit_perfect_status_fallback">%1$sএ এই ট্ৰেকটো বিট-পাৰফেক্টকৈ বজাব নোৱাৰে। প্লেবেকে মানক আউটপুট ব্যৱহাৰ কৰে।</string>
 </resources>

@@ -1253,4 +1253,21 @@
     <string name="login_use_device_account">Folosește un cont de pe acest dispozitiv</string>
     <string name="play_video_as_official_audio">Redă videoclipurile ca audio oficial</string>
     <string name="play_video_as_official_audio_desc">Înlocuiește videoclipurile muzicale cu versiunea oficială a melodiei și redă videoclipul doar când nu există o versiune audio</string>
+    <string name="usb_bit_perfect">Ieșire bit-perfect către DAC USB</string>
+    <string name="usb_bit_perfect_desc">Trimite sunetul nemodificat către un DAC USB, la rata de eșantionare și adâncimea de biți proprii fiecărei piese. Cât timp DAC-ul este în uz, crossfade-ul, omiterea liniștii și descărcarea audio (offload) sunt întrerupte, iar egalizatorul, normalizarea și viteza de redare nu se aplică.</string>
+    <string name="usb_bit_perfect_driver">Driver de ieșire</string>
+    <string name="usb_bit_perfect_driver_desc">Mixerul Android necesită Android 14 și lasă volumul în seama DAC-ului, așa că setează-l mai întâi acolo. Driverul direct funcționează pe orice versiune de Android, setează volumul propriu al DAC-ului și rezervă DAC-ul exclusiv în timpul redării, astfel încât alte aplicații să nu-l poată folosi.</string>
+    <string name="usb_bit_perfect_driver_android">Mixer bit-perfect Android</string>
+    <string name="usb_bit_perfect_driver_direct">Driver USB direct</string>
+    <string name="usb_dac_volume">Volum DAC</string>
+    <string name="usb_bit_perfect_fixed_volume">Permite DAC-uri fără control al volumului</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">Redă la nivel maxim când DAC-ul nu are control hardware al volumului. Mai întâi reduce volumul de pe DAC sau de pe amplificator.</string>
+    <string name="usb_bit_perfect_status">Starea ieșirii</string>
+    <string name="usb_bit_perfect_status_no_dac">Niciun DAC USB conectat. Redarea folosește ieșirea standard.</string>
+    <string name="usb_bit_perfect_status_ready">%1$s este conectat. Ieșirea bit-perfect începe cu următoarea piesă compatibilă.</string>
+    <string name="usb_bit_perfect_status_active">Bit-perfect către %1$s · %2$s kHz / %3$d biți</string>
+    <string name="usb_bit_perfect_status_inexact">Direct către %1$s · %2$s kHz / %3$d biți. Această sursă nu este PCM întreg, așa că eșantioanele sunt rotunjite.</string>
+    <string name="usb_bit_perfect_status_permission">Atinge pentru a permite accesul USB la %1$s.</string>
+    <string name="usb_bit_perfect_status_no_volume">%1$s nu are control hardware al volumului. Activează „Permite DAC-uri fără control al volumului” pentru a-l folosi. Redarea folosește ieșirea standard.</string>
+    <string name="usb_bit_perfect_status_fallback">%1$s nu poate reda această piesă bit-perfect. Redarea folosește ieșirea standard.</string>
 </resources>

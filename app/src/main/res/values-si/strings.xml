@@ -1235,4 +1235,21 @@
     <string name="login_use_device_account">මෙම උපාංගයේ ඇති ගිණුමක් භාවිත කරන්න</string>
     <string name="play_video_as_official_audio">වීඩියෝ නිල ශ්‍රව්‍ය ලෙස වාදනය කරන්න</string>
     <string name="play_video_as_official_audio_desc">සංගීත වීඩියෝ වෙනුවට ගීතයේ නිල අනුවාදය වාදනය කර, ශ්‍රව්‍ය අනුවාදයක් නැති විට පමණක් වීඩියෝව වාදනය කරන්න</string>
+    <string name="usb_bit_perfect">USB DAC bit-perfect ප්‍රතිදානය</string>
+    <string name="usb_bit_perfect_desc">එක් එක් ගීතයේම නියැදි අනුපාතය සහ බිට් ගැඹුර සමඟ, ශ්‍රව්‍ය කිසිදු වෙනසක් නොමැතිව USB DAC වෙත යවන්න. DAC භාවිතයේ පවතින අතරතුර crossfade, නිහඬතාව මඟ හැරීම සහ ශ්‍රව්‍ය offload විරාම වන අතර, සමකාරකය, සාමාන්‍යකරණය සහ වාදන වේගය අදාළ නොවේ.</string>
+    <string name="usb_bit_perfect_driver">ප්‍රතිදාන ධාවකය</string>
+    <string name="usb_bit_perfect_driver_desc">Android මික්සරයට Android 14 අවශ්‍ය වන අතර එය හඬ පරිමාව DAC වෙත භාර දෙයි, එබැවින් පළමුව එහි හඬ පරිමාව සකසන්න. සෘජු ධාවකය ඕනෑම Android අනුවාදයක ක්‍රියා කරයි, DAC හි හඬ පරිමාවම සකසයි, සහ වාදනය වන අතරතුර වෙනත් යෙදුම්වලට DAC භාවිත කිරීමට ඉඩ නොදේ.</string>
+    <string name="usb_bit_perfect_driver_android">Android bit-perfect මික්සරය</string>
+    <string name="usb_bit_perfect_driver_direct">සෘජු USB ධාවකය</string>
+    <string name="usb_dac_volume">DAC හඬ පරිමාව</string>
+    <string name="usb_bit_perfect_fixed_volume">හඬ පරිමා පාලනයක් නැති DAC වලට ඉඩ දෙන්න</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">DAC හි දෘඩාංග හඬ පරිමාවක් නොමැති විට සම්පූර්ණ මට්ටමින් වාදනය කරන්න. පළමුව DAC හෝ ඇම්ප්ලිෆයරයේ හඬ පරිමාව අඩු කරන්න.</string>
+    <string name="usb_bit_perfect_status">ප්‍රතිදාන තත්ත්වය</string>
+    <string name="usb_bit_perfect_status_no_dac">USB DAC කිසිවක් සම්බන්ධ කර නැත. වාදනය සම්මත ප්‍රතිදානය භාවිත කරයි.</string>
+    <string name="usb_bit_perfect_status_ready">%1$s සම්බන්ධ කර ඇත. ඊළඟ ගැළපෙන ගීතයෙන් bit-perfect ප්‍රතිදානය ආරම්භ වේ.</string>
+    <string name="usb_bit_perfect_status_active">%1$s වෙත bit-perfect · %2$s kHz / %3$d-bit</string>
+    <string name="usb_bit_perfect_status_inexact">%1$s වෙත සෘජුව · %2$s kHz / %3$d-bit. මෙම මූලාශ්‍රය පූර්ණ සංඛ්‍යා PCM නොවන බැවින් නියැදි වටයනු ලැබේ.</string>
+    <string name="usb_bit_perfect_status_permission">%1$s වෙත USB ප්‍රවේශයට ඉඩ දීමට තට්ටු කරන්න.</string>
+    <string name="usb_bit_perfect_status_no_volume">%1$s හි දෘඩාංග හඬ පරිමා පාලනයක් නැත. එය භාවිත කිරීමට “හඬ පරිමා පාලනයක් නැති DAC වලට ඉඩ දෙන්න” සක්‍රිය කරන්න. වාදනය සම්මත ප්‍රතිදානය භාවිත කරයි.</string>
+    <string name="usb_bit_perfect_status_fallback">%1$s හට මෙම ගීතය bit-perfect ලෙස වාදනය කළ නොහැක. වාදනය සම්මත ප්‍රතිදානය භාවිත කරයි.</string>
 </resources>

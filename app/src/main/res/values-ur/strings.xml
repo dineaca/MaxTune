@@ -1237,4 +1237,21 @@
     <string name="login_use_device_account">اس آلے پر موجود اکاؤنٹ استعمال کریں</string>
     <string name="play_video_as_official_audio">ویڈیوز کو آفیشل آڈیو کے طور پر چلائیں</string>
     <string name="play_video_as_official_audio_desc">میوزک ویڈیوز کی جگہ گانے کا آفیشل ورژن چلائیں، اور ویڈیو صرف تب چلائیں جب آڈیو ورژن موجود نہ ہو</string>
+    <string name="usb_bit_perfect">USB DAC بٹ پرفیکٹ آؤٹ پٹ</string>
+    <string name="usb_bit_perfect_desc">آڈیو کو بغیر کسی تبدیلی کے، ہر ٹریک کے اپنے سیمپل ریٹ اور بٹ ڈیپتھ پر USB DAC کو بھیجیں۔ DAC کے استعمال کے دوران کراس فیڈ، خاموشی چھوڑیں اور آڈیو آف لوڈ موقوف رہتے ہیں، اور ایکولائزر، نارملائزیشن اور پلے بیک کی رفتار لاگو نہیں ہوتیں۔</string>
+    <string name="usb_bit_perfect_driver">آؤٹ پٹ ڈرائیور</string>
+    <string name="usb_bit_perfect_driver_desc">Android کے مکسر کو Android 14 درکار ہے اور یہ والیوم DAC پر چھوڑ دیتا ہے، اس لیے پہلے وہاں والیوم سیٹ کریں۔ ڈائریکٹ ڈرائیور Android کے کسی بھی ورژن پر کام کرتا ہے، DAC کا اپنا والیوم سیٹ کرتا ہے، اور چلانے کے دوران دوسری ایپس کو DAC استعمال نہیں کرنے دیتا۔</string>
+    <string name="usb_bit_perfect_driver_android">Android بٹ پرفیکٹ مکسر</string>
+    <string name="usb_bit_perfect_driver_direct">ڈائریکٹ USB ڈرائیور</string>
+    <string name="usb_dac_volume">DAC والیوم</string>
+    <string name="usb_bit_perfect_fixed_volume">والیوم کنٹرول کے بغیر DACs کی اجازت دیں</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">جب DAC میں ہارڈویئر والیوم نہ ہو تو پوری سطح پر چلائیں۔ پہلے DAC یا ایمپلیفائر پر والیوم کم کریں۔</string>
+    <string name="usb_bit_perfect_status">آؤٹ پٹ کی حالت</string>
+    <string name="usb_bit_perfect_status_no_dac">کوئی USB DAC منسلک نہیں ہے۔ پلے بیک معیاری آؤٹ پٹ استعمال کر رہا ہے۔</string>
+    <string name="usb_bit_perfect_status_ready">%1$s منسلک ہے۔ بٹ پرفیکٹ آؤٹ پٹ اگلے مطابقت پذیر ٹریک سے شروع ہوگا۔</string>
+    <string name="usb_bit_perfect_status_active">%1$s پر بٹ پرفیکٹ · %2$s kHz / %3$d-bit</string>
+    <string name="usb_bit_perfect_status_inexact">براہ راست %1$s پر · %2$s kHz / %3$d-bit۔ یہ سورس انٹیجر PCM نہیں ہے، اس لیے سیمپلز راؤنڈ کیے جاتے ہیں۔</string>
+    <string name="usb_bit_perfect_status_permission">%1$s تک USB رسائی کی اجازت دینے کے لیے تھپتھپائیں۔</string>
+    <string name="usb_bit_perfect_status_no_volume">%1$s میں ہارڈویئر والیوم کنٹرول نہیں ہے۔ اسے استعمال کرنے کے لیے “والیوم کنٹرول کے بغیر DACs کی اجازت دیں” آن کریں۔ پلے بیک معیاری آؤٹ پٹ استعمال کر رہا ہے۔</string>
+    <string name="usb_bit_perfect_status_fallback">%1$s یہ ٹریک بٹ پرفیکٹ نہیں چلا سکتا۔ پلے بیک معیاری آؤٹ پٹ استعمال کر رہا ہے۔</string>
 </resources>

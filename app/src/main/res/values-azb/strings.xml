@@ -1235,4 +1235,21 @@
     <string name="login_use_device_account">بو جیهازداکی حسابدان ایستیفاده ائت</string>
     <string name="play_video_as_official_audio">ویدئولاری رسمی صدا کیمی اوخوت</string>
     <string name="play_video_as_official_audio_desc">موسیقی ویدئولارینی ماهنی‌نین رسمی نسخه‌سی ایله دَییشدیر، ویدئونو یالنیز صدا نسخه‌سی اولمایاندا اوخوت</string>
+    <string name="usb_bit_perfect">USB DAC بیت‌پرفکت چیخیشی</string>
+    <string name="usb_bit_perfect_desc">سسی دَییشدیرمه‌دن، هر ترکین اؤز نمونه‌برداری نرخی و بیت درینلیگی ایله USB DAC-ا گؤندریر. DAC ایشلنرکن کراس‌فید، سکوتو اؤتورمه و سس آفلودو دایاندیریلیر، اکولایزر، نورماللاشدیرما و اوخوتما سرعتی ایسه تطبیق اولونمور.</string>
+    <string name="usb_bit_perfect_driver">چیخیش درایوری</string>
+    <string name="usb_bit_perfect_driver_desc">Android میکسری Android 14 ایسته‌ییر و سس سویه‌سینی DAC-ا بوراخیر، بونا گؤره اوّلجه اونو اوردا تنظیم ائدین. دوغرودان درایور هر Android نسخه‌سینده ایشله‌ییر، DAC-ین اؤز سس سویه‌سینی تنظیم ائدیر و اوخودارکن باشقا برنامه‌لرین DAC-دان ایستیفاده ائتمه‌سینه ایمکان وئرمیر.</string>
+    <string name="usb_bit_perfect_driver_android">Android بیت‌پرفکت میکسری</string>
+    <string name="usb_bit_perfect_driver_direct">دوغرودان USB درایوری</string>
+    <string name="usb_dac_volume">DAC سس سویه‌سی</string>
+    <string name="usb_bit_perfect_fixed_volume">سس تنظیمی اولمایان DAC-لارا ایجازه وئر</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">DAC-دا سخت‌افزار سس تنظیمی اولمایاندا تام سویه‌ده اوخودور. اوّلجه DAC یا گوجلندیریجی‌ده سسی آزالدین.</string>
+    <string name="usb_bit_perfect_status">چیخیش وضعیتی</string>
+    <string name="usb_bit_perfect_status_no_dac">هئچ USB DAC باغلانماییب. اوخوتما استاندارد چیخیشدان ایستیفاده ائدیر.</string>
+    <string name="usb_bit_perfect_status_ready">%1$s باغلانیب. بیت‌پرفکت چیخیش سونراکی اویغون ترکدن باشلاییر.</string>
+    <string name="usb_bit_perfect_status_active">بیت‌پرفکت: %1$s · %2$s kHz / %3$d بیت</string>
+    <string name="usb_bit_perfect_status_inexact">دوغرودان: %1$s · %2$s kHz / %3$d بیت. بو منبع تام عددلی PCM دئییل، بونا گؤره نمونه‌لر یووارلاقلاشدیریلیر.</string>
+    <string name="usb_bit_perfect_status_permission">%1$s اوچون USB ایجازه‌سی وئرمک اوچون توخونون.</string>
+    <string name="usb_bit_perfect_status_no_volume">%1$s-ده سخت‌افزار سس تنظیمی یوخدور. اوندان ایستیفاده ائتمک اوچون «سس تنظیمی اولمایان DAC-لارا ایجازه وئر» سئچیمینی آچین. اوخوتما استاندارد چیخیشدان ایستیفاده ائدیر.</string>
+    <string name="usb_bit_perfect_status_fallback">%1$s بو ترکی بیت‌پرفکت اوخودا بیلمیر. اوخوتما استاندارد چیخیشدان ایستیفاده ائدیر.</string>
 </resources>

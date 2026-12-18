@@ -1219,4 +1219,21 @@
     <string name="login_use_device_account">ဤစက်ရှိ အကောင့်ကို အသုံးပြုရန်</string>
     <string name="play_video_as_official_audio">ဗီဒီယိုများကို တရားဝင်အသံအဖြစ် ဖွင့်ရန်</string>
     <string name="play_video_as_official_audio_desc">ဂီတဗီဒီယိုများကို သီချင်း၏ တရားဝင်ဗားရှင်းဖြင့် အစားထိုးပြီး အသံဗားရှင်း မရှိမှသာ ဗီဒီယိုကို ဖွင့်ပါ</string>
+    <string name="usb_bit_perfect">USB DAC bit-perfect အထွက်</string>
+    <string name="usb_bit_perfect_desc">သီချင်းတစ်ပုဒ်စီ၏ မူရင်း sample rate နှင့် bit depth အတိုင်း အသံကို မပြောင်းလဲဘဲ USB DAC သို့ ပို့ပါ။ DAC ကို အသုံးပြုနေစဉ် crossfade၊ အသံတိတ်ကျော်ခြင်းနှင့် audio offload တို့ကို ခေတ္တရပ်ထားပြီး equalizer၊ normalization နှင့် ဖွင့်နှုန်းတို့ သက်ရောက်မှုမရှိပါ။</string>
+    <string name="usb_bit_perfect_driver">အထွက် driver</string>
+    <string name="usb_bit_perfect_driver_desc">Android mixer သည် Android 14 လိုအပ်ပြီး အသံအတိုးအကျယ်ကို DAC ထံ လွှဲထားသောကြောင့် DAC တွင် အသံကို ဦးစွာ သတ်မှတ်ပါ။ တိုက်ရိုက် driver သည် မည်သည့် Android ဗားရှင်းတွင်မဆို အလုပ်လုပ်ပြီး DAC ၏ ကိုယ်ပိုင်အသံအတိုးအကျယ်ကို သတ်မှတ်ကာ ဖွင့်နေစဉ် အခြားအက်ပ်များ DAC ကို အသုံးမပြုနိုင်အောင် ထိန်းထားသည်။</string>
+    <string name="usb_bit_perfect_driver_android">Android bit-perfect mixer</string>
+    <string name="usb_bit_perfect_driver_direct">တိုက်ရိုက် USB driver</string>
+    <string name="usb_dac_volume">DAC အသံအတိုးအကျယ်</string>
+    <string name="usb_bit_perfect_fixed_volume">အသံထိန်းချုပ်မှုမရှိသော DAC များကို ခွင့်ပြုရန်</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">DAC တွင် hardware အသံထိန်းချုပ်မှု မရှိပါက အမြင့်ဆုံးအဆင့်ဖြင့် ဖွင့်ပါ။ DAC သို့မဟုတ် amplifier တွင် အသံကို ဦးစွာ လျှော့ပါ။</string>
+    <string name="usb_bit_perfect_status">အထွက်အခြေအနေ</string>
+    <string name="usb_bit_perfect_status_no_dac">USB DAC ချိတ်ဆက်ထားခြင်း မရှိပါ။ ပုံမှန်အထွက်ဖြင့် ဖွင့်နေသည်။</string>
+    <string name="usb_bit_perfect_status_ready">%1$s ချိတ်ဆက်ထားသည်။ နောက်ထပ် ကိုက်ညီသော သီချင်းမှစ၍ bit-perfect အထွက် စတင်ပါမည်။</string>
+    <string name="usb_bit_perfect_status_active">%1$s သို့ bit-perfect · %2$s kHz / %3$d-bit</string>
+    <string name="usb_bit_perfect_status_inexact">%1$s သို့ တိုက်ရိုက် · %2$s kHz / %3$d-bit။ ဤရင်းမြစ်သည် integer PCM မဟုတ်သောကြောင့် sample များကို အနီးစပ်ဆုံးတန်ဖိုးသို့ ပြောင်းထားသည်။</string>
+    <string name="usb_bit_perfect_status_permission">%1$s သို့ USB ဝင်ရောက်ခွင့်ပြုရန် တို့ပါ။</string>
+    <string name="usb_bit_perfect_status_no_volume">%1$s တွင် hardware အသံထိန်းချုပ်မှု မရှိပါ။ ၎င်းကို အသုံးပြုရန် “အသံထိန်းချုပ်မှုမရှိသော DAC များကို ခွင့်ပြုရန်” ကို ဖွင့်ပါ။ ပုံမှန်အထွက်ဖြင့် ဖွင့်နေသည်။</string>
+    <string name="usb_bit_perfect_status_fallback">%1$s သည် ဤသီချင်းကို bit-perfect ဖြင့် မဖွင့်နိုင်ပါ။ ပုံမှန်အထွက်ဖြင့် ဖွင့်နေသည်။</string>
 </resources>

@@ -1235,4 +1235,21 @@
     <string name="login_use_device_account">Kasuta selles seadmes olevat kasutajakontot</string>
     <string name="play_video_as_official_audio">Esita videod ametliku helina</string>
     <string name="play_video_as_official_audio_desc">Asenda muusikavideod laulu ametliku versiooniga ja esita video ainult siis, kui heliversiooni pole</string>
+    <string name="usb_bit_perfect">USB DAC-i bit-perfect väljund</string>
+    <string name="usb_bit_perfect_desc">Saadab heli USB DAC-ile muutmata kujul, iga loo enda diskreetimissageduse ja bitisügavusega. Kui DAC on kasutusel, on sujuv üleminek, vaikuse vahelejätmine ja heli riistvaraline töötlus (offload) peatatud ning ekvalaiser, normaliseerimine ja taasesituse kiirus ei rakendu.</string>
+    <string name="usb_bit_perfect_driver">Väljundidraiver</string>
+    <string name="usb_bit_perfect_driver_desc">Androidi mikser nõuab Android 14 ja jätab helitugevuse DAC-i hooleks, seega seadista see kõigepealt seal. Otsedraiver töötab igas Androidi versioonis, määrab DAC-i enda helitugevuse ega lase esitamise ajal teistel rakendustel DAC-i kasutada.</string>
+    <string name="usb_bit_perfect_driver_android">Androidi bit-perfect mikser</string>
+    <string name="usb_bit_perfect_driver_direct">Otsene USB-draiver</string>
+    <string name="usb_dac_volume">DAC-i helitugevus</string>
+    <string name="usb_bit_perfect_fixed_volume">Luba helitugevuse juhtimiseta DAC-id</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">Esita täistasemel, kui DAC-il pole riistvaralist helitugevuse juhtimist. Keera enne helitugevus DAC-il või võimendil madalamaks.</string>
+    <string name="usb_bit_perfect_status">Väljundi olek</string>
+    <string name="usb_bit_perfect_status_no_dac">USB DAC pole ühendatud. Taasesitus kasutab tavalist väljundit.</string>
+    <string name="usb_bit_perfect_status_ready">%1$s on ühendatud. Bit-perfect väljund algab järgmise ühilduva looga.</string>
+    <string name="usb_bit_perfect_status_active">Bit-perfect seadmesse %1$s · %2$s kHz / %3$d bitti</string>
+    <string name="usb_bit_perfect_status_inexact">Otse seadmesse %1$s · %2$s kHz / %3$d bitti. See allikas pole täisarvuline PCM, seega näidisväärtused ümardatakse.</string>
+    <string name="usb_bit_perfect_status_permission">Puuduta, et lubada USB-juurdepääs seadmele %1$s.</string>
+    <string name="usb_bit_perfect_status_no_volume">Seadmel %1$s pole riistvaralist helitugevuse juhtimist. Selle kasutamiseks lülita sisse „Luba helitugevuse juhtimiseta DAC-id“. Taasesitus kasutab tavalist väljundit.</string>
+    <string name="usb_bit_perfect_status_fallback">%1$s ei saa seda lugu bit-perfect kujul esitada. Taasesitus kasutab tavalist väljundit.</string>
 </resources>

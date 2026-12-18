@@ -1220,4 +1220,21 @@
     <string name="login_use_device_account">使用此设备上的账号</string>
     <string name="play_video_as_official_audio">将视频作为官方音频播放</string>
     <string name="play_video_as_official_audio_desc">用歌曲的官方音频版本替换音乐视频，仅在没有音频版本时播放视频</string>
+    <string name="usb_bit_perfect">USB DAC 比特完美输出</string>
+    <string name="usb_bit_perfect_desc">将音频原样发送到 USB DAC，并使用每首曲目自身的采样率和位深。使用 DAC 时，淡入淡出、跳过静音和音频卸载会暂停，均衡器、音量标准化和播放速度不会生效。</string>
+    <string name="usb_bit_perfect_driver">输出驱动</string>
+    <string name="usb_bit_perfect_driver_desc">Android 混音器需要 Android 14，并将音量交由 DAC 控制，因此请先在 DAC 上调好音量。直接驱动适用于任何 Android 版本，可调节 DAC 自身的音量，并在播放时独占 DAC，不让其他应用使用。</string>
+    <string name="usb_bit_perfect_driver_android">Android 比特完美混音器</string>
+    <string name="usb_bit_perfect_driver_direct">USB 直接驱动</string>
+    <string name="usb_dac_volume">DAC 音量</string>
+    <string name="usb_bit_perfect_fixed_volume">允许无音量控制的 DAC</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">当 DAC 没有硬件音量时以满音量播放。请先调低 DAC 或放大器的音量。</string>
+    <string name="usb_bit_perfect_status">输出状态</string>
+    <string name="usb_bit_perfect_status_no_dac">未连接 USB DAC。正在使用标准输出播放。</string>
+    <string name="usb_bit_perfect_status_ready">已连接 %1$s。比特完美输出将从下一首兼容曲目开始。</string>
+    <string name="usb_bit_perfect_status_active">比特完美输出至 %1$s · %2$s kHz / %3$d-bit</string>
+    <string name="usb_bit_perfect_status_inexact">直接输出至 %1$s · %2$s kHz / %3$d-bit。此音源不是整数 PCM，因此采样会被舍入。</string>
+    <string name="usb_bit_perfect_status_permission">点按以允许 USB 访问 %1$s。</string>
+    <string name="usb_bit_perfect_status_no_volume">%1$s 没有硬件音量控制。请开启“允许无音量控制的 DAC”以使用它。正在使用标准输出播放。</string>
+    <string name="usb_bit_perfect_status_fallback">%1$s 无法以比特完美方式播放此曲目。正在使用标准输出播放。</string>
 </resources>

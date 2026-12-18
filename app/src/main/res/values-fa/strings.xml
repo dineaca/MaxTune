@@ -1236,4 +1236,21 @@
     <string name="login_use_device_account">استفاده از حساب موجود در این دستگاه</string>
     <string name="play_video_as_official_audio">پخش ویدیوها به‌صورت صدای رسمی</string>
     <string name="play_video_as_official_audio_desc">ویدیوهای موسیقی را با نسخهٔ رسمی آهنگ جایگزین کن و فقط وقتی نسخهٔ صوتی وجود ندارد ویدیو را پخش کن</string>
+    <string name="usb_bit_perfect">خروجی بیت‌پرفکت USB DAC</string>
+    <string name="usb_bit_perfect_desc">صدا را بدون تغییر و با نرخ نمونه‌برداری و عمق بیت خودِ هر آهنگ به USB DAC می‌فرستد. هنگام استفاده از DAC، کراس‌فید، رد کردن سکوت و آفلود صدا متوقف می‌شوند و اکولایزر، نرمال‌سازی و سرعت پخش اعمال نمی‌شوند.</string>
+    <string name="usb_bit_perfect_driver">درایور خروجی</string>
+    <string name="usb_bit_perfect_driver_desc">میکسر Android به Android 14 نیاز دارد و تنظیم صدا را به DAC می‌سپارد، پس ابتدا صدا را روی خود DAC تنظیم کنید. درایور مستقیم روی هر نسخه‌ای از Android کار می‌کند، صدای خودِ DAC را تنظیم می‌کند و هنگام پخش، اجازه نمی‌دهد برنامه‌های دیگر از DAC استفاده کنند.</string>
+    <string name="usb_bit_perfect_driver_android">میکسر بیت‌پرفکت Android</string>
+    <string name="usb_bit_perfect_driver_direct">درایور مستقیم USB</string>
+    <string name="usb_dac_volume">میزان صدای DAC</string>
+    <string name="usb_bit_perfect_fixed_volume">اجازه به DACهای بدون کنترل صدا</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">وقتی DAC کنترل صدای سخت‌افزاری ندارد، با سطح کامل پخش می‌کند. ابتدا صدا را روی DAC یا آمپلی‌فایر کم کنید.</string>
+    <string name="usb_bit_perfect_status">وضعیت خروجی</string>
+    <string name="usb_bit_perfect_status_no_dac">هیچ USB DAC متصل نیست. پخش از خروجی استاندارد استفاده می‌کند.</string>
+    <string name="usb_bit_perfect_status_ready">%1$s متصل است. خروجی بیت‌پرفکت از آهنگ سازگار بعدی شروع می‌شود.</string>
+    <string name="usb_bit_perfect_status_active">بیت‌پرفکت به %1$s · %2$s kHz / %3$d بیت</string>
+    <string name="usb_bit_perfect_status_inexact">مستقیم به %1$s · %2$s kHz / %3$d بیت. این منبع PCM عدد صحیح نیست، بنابراین نمونه‌ها گرد می‌شوند.</string>
+    <string name="usb_bit_perfect_status_permission">برای اجازهٔ دسترسی USB به %1$s ضربه بزنید.</string>
+    <string name="usb_bit_perfect_status_no_volume">%1$s کنترل صدای سخت‌افزاری ندارد. برای استفاده از آن، «اجازه به DACهای بدون کنترل صدا» را روشن کنید. پخش از خروجی استاندارد استفاده می‌کند.</string>
+    <string name="usb_bit_perfect_status_fallback">%1$s نمی‌تواند این آهنگ را به‌صورت بیت‌پرفکت پخش کند. پخش از خروجی استاندارد استفاده می‌کند.</string>
 </resources>

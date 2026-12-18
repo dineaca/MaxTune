@@ -1235,4 +1235,21 @@
     <string name="login_use_device_account">Använd ett konto på den här enheten</string>
     <string name="play_video_as_official_audio">Spela upp videor som officiellt ljud</string>
     <string name="play_video_as_official_audio_desc">Byter ut musikvideor mot låtens officiella version och spelar bara upp videon när det inte finns någon ljudversion</string>
+    <string name="usb_bit_perfect">Bitperfekt utgång till USB-DAC</string>
+    <string name="usb_bit_perfect_desc">Skicka ljudet oförändrat till en USB-DAC, med varje spårs egen samplingsfrekvens och bitdjup. När DAC:en används pausas övertoning, hoppa över tystnad och ljudavlastning, och equalizer, normalisering och uppspelningshastighet tillämpas inte.</string>
+    <string name="usb_bit_perfect_driver">Utgångsdrivrutin</string>
+    <string name="usb_bit_perfect_driver_desc">Androids mixer kräver Android 14 och överlåter volymen till DAC:en, så ställ in den där först. Den direkta drivrutinen fungerar med alla Android-versioner, styr DAC:ens egen volym och hindrar andra appar från att använda DAC:en medan den spelar.</string>
+    <string name="usb_bit_perfect_driver_android">Androids bitperfekta mixer</string>
+    <string name="usb_bit_perfect_driver_direct">Direkt USB-drivrutin</string>
+    <string name="usb_dac_volume">DAC-volym</string>
+    <string name="usb_bit_perfect_fixed_volume">Tillåt DAC:ar utan volymkontroll</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">Spela på full nivå när DAC:en saknar hårdvaruvolym. Sänk först volymen på DAC:en eller förstärkaren.</string>
+    <string name="usb_bit_perfect_status">Utgångsstatus</string>
+    <string name="usb_bit_perfect_status_no_dac">Ingen USB-DAC ansluten. Uppspelningen använder standardutgången.</string>
+    <string name="usb_bit_perfect_status_ready">%1$s är ansluten. Bitperfekt utgång börjar med nästa kompatibla spår.</string>
+    <string name="usb_bit_perfect_status_active">Bitperfekt till %1$s · %2$s kHz / %3$d bitar</string>
+    <string name="usb_bit_perfect_status_inexact">Direkt till %1$s · %2$s kHz / %3$d bitar. Källan är inte heltals-PCM, så samplen avrundas.</string>
+    <string name="usb_bit_perfect_status_permission">Tryck för att ge USB-åtkomst till %1$s.</string>
+    <string name="usb_bit_perfect_status_no_volume">%1$s saknar volymkontroll i hårdvaran. Aktivera ”Tillåt DAC:ar utan volymkontroll” för att använda den. Uppspelningen använder standardutgången.</string>
+    <string name="usb_bit_perfect_status_fallback">%1$s kan inte spela upp det här spåret bitperfekt. Uppspelningen använder standardutgången.</string>
 </resources>

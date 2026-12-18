@@ -1270,4 +1270,21 @@
     <string name="login_use_device_account">Uporabi račun v tej napravi</string>
     <string name="play_video_as_official_audio">Predvajaj videe kot uradni zvok</string>
     <string name="play_video_as_official_audio_desc">Glasbene videe zamenja z uradno različico skladbe, video pa predvaja le, če zvočna različica ne obstaja</string>
+    <string name="usb_bit_perfect">Izhod bit-perfect za USB DAC</string>
+    <string name="usb_bit_perfect_desc">Pošilja zvok v USB DAC nespremenjen, z lastno frekvenco vzorčenja in bitno globino vsake skladbe. Med uporabo DAC-a so navzkrižno pretapljanje, preskok tišine in razbremenitev zvoka začasno ustavljeni, izenačevalnik, normalizacija in hitrost predvajanja pa se ne uporabljajo.</string>
+    <string name="usb_bit_perfect_driver">Izhodni gonilnik</string>
+    <string name="usb_bit_perfect_driver_desc">Mešalnik sistema Android zahteva Android 14 in glasnost prepusti DAC-u, zato jo najprej nastavite tam. Neposredni gonilnik deluje v vseh različicah Androida, nastavlja lastno glasnost DAC-a in med predvajanjem drugim aplikacijam prepreči uporabo DAC-a.</string>
+    <string name="usb_bit_perfect_driver_android">Mešalnik bit-perfect sistema Android</string>
+    <string name="usb_bit_perfect_driver_direct">Neposredni gonilnik USB</string>
+    <string name="usb_dac_volume">Glasnost DAC-a</string>
+    <string name="usb_bit_perfect_fixed_volume">Dovoli DAC-e brez nadzora glasnosti</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">Predvajaj s polno ravnjo, ko DAC nima strojne glasnosti. Najprej znižajte glasnost na DAC-u ali ojačevalniku.</string>
+    <string name="usb_bit_perfect_status">Stanje izhoda</string>
+    <string name="usb_bit_perfect_status_no_dac">Noben USB DAC ni priključen. Predvajanje uporablja standardni izhod.</string>
+    <string name="usb_bit_perfect_status_ready">%1$s je priključen. Izhod bit-perfect se začne z naslednjo združljivo skladbo.</string>
+    <string name="usb_bit_perfect_status_active">Bit-perfect v %1$s · %2$s kHz / %3$d-bit</string>
+    <string name="usb_bit_perfect_status_inexact">Neposredno v %1$s · %2$s kHz / %3$d-bit. Ta vir ni celoštevilski PCM, zato so vzorci zaokroženi.</string>
+    <string name="usb_bit_perfect_status_permission">Tapnite, da dovolite dostop USB do naprave %1$s.</string>
+    <string name="usb_bit_perfect_status_no_volume">%1$s nima strojnega nadzora glasnosti. Za uporabo vklopite »Dovoli DAC-e brez nadzora glasnosti«. Predvajanje uporablja standardni izhod.</string>
+    <string name="usb_bit_perfect_status_fallback">%1$s ne more predvajati te skladbe v načinu bit-perfect. Predvajanje uporablja standardni izhod.</string>
 </resources>

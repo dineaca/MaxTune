@@ -1236,4 +1236,21 @@
     <string name="login_use_device_account">Konto auf diesem Gerät verwenden</string>
     <string name="play_video_as_official_audio">Videos als offizielles Audio abspielen</string>
     <string name="play_video_as_official_audio_desc">Musikvideos durch die offizielle Songversion ersetzen und das Video nur abspielen, wenn es keine Audioversion gibt</string>
+    <string name="usb_bit_perfect">Bit-perfekte Ausgabe an USB-DAC</string>
+    <string name="usb_bit_perfect_desc">Audio unverändert an einen USB-DAC senden, mit der eigenen Abtastrate und Bittiefe jedes Titels. Solange der DAC verwendet wird, sind Überblenden, Stille überspringen und Audio-Offload pausiert, und Equalizer, Normalisierung und Wiedergabegeschwindigkeit werden nicht angewendet.</string>
+    <string name="usb_bit_perfect_driver">Ausgabetreiber</string>
+    <string name="usb_bit_perfect_driver_desc">Der Android-Mixer erfordert Android 14 und überlässt die Lautstärke dem DAC, daher die Lautstärke zuerst dort einstellen. Der Direkttreiber funktioniert mit jeder Android-Version, steuert die eigene Lautstärke des DAC und sperrt den DAC während der Wiedergabe für andere Apps.</string>
+    <string name="usb_bit_perfect_driver_android">Bit-perfekter Android-Mixer</string>
+    <string name="usb_bit_perfect_driver_direct">Direkter USB-Treiber</string>
+    <string name="usb_dac_volume">DAC-Lautstärke</string>
+    <string name="usb_bit_perfect_fixed_volume">DACs ohne Lautstärkeregelung zulassen</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">Mit vollem Pegel wiedergeben, wenn der DAC keine Hardware-Lautstärkeregelung hat. Vorher die Lautstärke am DAC oder Verstärker herunterregeln.</string>
+    <string name="usb_bit_perfect_status">Ausgabestatus</string>
+    <string name="usb_bit_perfect_status_no_dac">Kein USB-DAC verbunden. Die Wiedergabe nutzt die Standardausgabe.</string>
+    <string name="usb_bit_perfect_status_ready">%1$s ist verbunden. Die bit-perfekte Ausgabe beginnt mit dem nächsten kompatiblen Titel.</string>
+    <string name="usb_bit_perfect_status_active">Bit-perfekt an %1$s · %2$s kHz / %3$d Bit</string>
+    <string name="usb_bit_perfect_status_inexact">Direkt an %1$s · %2$s kHz / %3$d Bit. Diese Quelle ist kein Ganzzahl-PCM, daher werden die Samples gerundet.</string>
+    <string name="usb_bit_perfect_status_permission">Tippen, um USB-Zugriff auf %1$s zu erlauben.</string>
+    <string name="usb_bit_perfect_status_no_volume">%1$s hat keine Hardware-Lautstärkeregelung. „DACs ohne Lautstärkeregelung zulassen“ aktivieren, um ihn zu verwenden. Die Wiedergabe nutzt die Standardausgabe.</string>
+    <string name="usb_bit_perfect_status_fallback">%1$s kann diesen Titel nicht bit-perfekt wiedergeben. Die Wiedergabe nutzt die Standardausgabe.</string>
 </resources>

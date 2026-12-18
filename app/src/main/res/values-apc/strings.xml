@@ -1304,4 +1304,21 @@
     <string name="login_use_device_account">استخدام حساب من هالجهاز</string>
     <string name="play_video_as_official_audio">شغّل الفيديوهات كصوت رسمي</string>
     <string name="play_video_as_official_audio_desc">استبدل فيديوهات الأغاني بنسختها الصوتية الرسمية، وشغّل الفيديو بس إذا ما في نسخة صوتية</string>
+    <string name="usb_bit_perfect">إخراج Bit-perfect على USB DAC</string>
+    <string name="usb_bit_perfect_desc">بيبعت الصوت عالـ USB DAC بلا أي تغيير، بمعدّل العيّنة وعمق البت تبع كل أغنية. وقت يكون الـ DAC مستعمل، الكروس فيد وتخطّي السكوت وتفريغ الصوت (offload) بيوقفوا مؤقتًا، والإكولايزر والتسوية وسرعة التشغيل ما بيتطبّقوا.</string>
+    <string name="usb_bit_perfect_driver">درايفر الإخراج</string>
+    <string name="usb_bit_perfect_driver_desc">ميكسر Android بدّو Android 14 وبيترك التحكّم بالصوت للـ DAC، فظبّط الصوت عليه أوّل شي. الدرايفر المباشر بيشتغل على أي نسخة Android، وبيظبّط صوت الـ DAC نفسه، وما بيخلّي ولا تطبيق تاني يستعمل الـ DAC وهو عم يشغّل.</string>
+    <string name="usb_bit_perfect_driver_android">ميكسر Bit-perfect تبع Android</string>
+    <string name="usb_bit_perfect_driver_direct">درايفر USB مباشر</string>
+    <string name="usb_dac_volume">صوت الـ DAC</string>
+    <string name="usb_bit_perfect_fixed_volume">اسمح بأجهزة DAC بلا تحكّم بالصوت</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">بيشغّل عأعلى مستوى لمّا الـ DAC ما فيه تحكّم هاردوير بالصوت. وطّي الصوت عالـ DAC أو المضخّم أوّل شي.</string>
+    <string name="usb_bit_perfect_status">حالة الإخراج</string>
+    <string name="usb_bit_perfect_status_no_dac">ما في USB DAC موصول. التشغيل عم يستعمل الإخراج العادي.</string>
+    <string name="usb_bit_perfect_status_ready">%1$s موصول. إخراج Bit-perfect رح يبلّش مع الأغنية المتوافقة الجاية.</string>
+    <string name="usb_bit_perfect_status_active">Bit-perfect لـ %1$s · %2$s kHz / %3$d بت</string>
+    <string name="usb_bit_perfect_status_inexact">مباشر لـ %1$s · %2$s kHz / %3$d بت. هالمصدر مش PCM بأرقام صحيحة، فالعيّنات بتتدوّر.</string>
+    <string name="usb_bit_perfect_status_permission">اكبس لتسمح بوصول USB لـ %1$s.</string>
+    <string name="usb_bit_perfect_status_no_volume">%1$s ما فيه تحكّم هاردوير بالصوت. فعّل «اسمح بأجهزة DAC بلا تحكّم بالصوت» لتستعمله. التشغيل عم يستعمل الإخراج العادي.</string>
+    <string name="usb_bit_perfect_status_fallback">%1$s ما بيقدر يشغّل هالأغنية Bit-perfect. التشغيل عم يستعمل الإخراج العادي.</string>
 </resources>

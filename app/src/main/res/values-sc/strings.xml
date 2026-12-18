@@ -1235,4 +1235,21 @@
     <string name="login_use_device_account">Imprea unu contu de custu dispositivu</string>
     <string name="play_video_as_official_audio">Riprodue sos vìdeos comente àudio ufitziale</string>
     <string name="play_video_as_official_audio_desc">Sostituit sos vìdeos musicales cun sa versione ufitziale de sa cantzone e riprodue su vìdeu isceti si non b’at una versione àudio</string>
+    <string name="usb_bit_perfect">Essida bit-perfect a DAC USB</string>
+    <string name="usb_bit_perfect_desc">Imbia s\'àudio a unu DAC USB sena modìficas, cun sa frecuèntzia de campionamentu e sa profundidade de bit de cada tràcia. Cando su DAC est in impreu, sa dissolvèntzia incrotzada, su sartu de sos silèntzios e s\'offload de s\'àudio si pàusant, e s\'equalizadore, sa normalizatzione e sa velotzidade de riprodutzione no si aplicant.</string>
+    <string name="usb_bit_perfect_driver">Driver de essida</string>
+    <string name="usb_bit_perfect_driver_desc">Su mischiadore de Android tenet bisòngiu de Android 14 e lassat su volume a su DAC, duncas in antis regula su volume in su DAC. Su driver diretu funtzionat cun cale si siat versione de Android, regulat su volume de su DAC matessi e no permitit a àteras aplicatziones de impreare su DAC cando est sonende.</string>
+    <string name="usb_bit_perfect_driver_android">Mischiadore bit-perfect de Android</string>
+    <string name="usb_bit_perfect_driver_direct">Driver USB diretu</string>
+    <string name="usb_dac_volume">Volume de su DAC</string>
+    <string name="usb_bit_perfect_fixed_volume">Permite DAC sena controllu de volume</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">Riprodue a livellu màssimu cando su DAC no tenet volume hardware. In antis abassa su volume in su DAC o in s\'amplificadore.</string>
+    <string name="usb_bit_perfect_status">Istadu de s\'essida</string>
+    <string name="usb_bit_perfect_status_no_dac">Perunu DAC USB connètidu. Sa riprodutzione impreat s\'essida istandard.</string>
+    <string name="usb_bit_perfect_status_ready">%1$s est connètidu. S\'essida bit-perfect cumintzat cun sa tràcia cumpatìbile imbeniente.</string>
+    <string name="usb_bit_perfect_status_active">Bit-perfect a %1$s · %2$s kHz / %3$d-bit</string>
+    <string name="usb_bit_perfect_status_inexact">Diretu a %1$s · %2$s kHz / %3$d-bit. Custa fonte no est PCM a nùmeros interos, duncas sos campiones benint arrotundados.</string>
+    <string name="usb_bit_perfect_status_permission">Toca pro permìtere s\'atzessu USB a %1$s.</string>
+    <string name="usb_bit_perfect_status_no_volume">%1$s no tenet controllu de volume hardware. Ativa «Permite DAC sena controllu de volume» pro dd\'impreare. Sa riprodutzione impreat s\'essida istandard.</string>
+    <string name="usb_bit_perfect_status_fallback">%1$s non podet riproduire custa tràcia in modalidade bit-perfect. Sa riprodutzione impreat s\'essida istandard.</string>
 </resources>

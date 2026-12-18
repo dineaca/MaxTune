@@ -1220,4 +1220,21 @@
     <string name="login_use_device_account">Gunakake akun ing piranti iki</string>
     <string name="play_video_as_official_audio">Puter video minangka audio resmi</string>
     <string name="play_video_as_official_audio_desc">Ganti video musik nganggo versi resmi lagune, lan puter video mung yen ora ana versi audio</string>
+    <string name="usb_bit_perfect">Output bit-perfect DAC USB</string>
+    <string name="usb_bit_perfect_desc">Kirim audio menyang DAC USB tanpa diowahi, nganggo sample rate lan bit depth asli saben trek. Sajrone DAC digunakake, crossfade, lompati sepi, lan offload audio dijeda, lan equalizer, normalisasi, lan kacepetan puter ora ditrapake.</string>
+    <string name="usb_bit_perfect_driver">Driver output</string>
+    <string name="usb_bit_perfect_driver_desc">Mixer Android butuh Android 14 lan nyerahake volume marang DAC, mula setel volume ing DAC dhisik. Driver langsung bisa mlaku ing versi Android apa wae, nyetel volume DAC dhewe, lan njaga DAC supaya ora dienggo aplikasi liya sajrone muter.</string>
+    <string name="usb_bit_perfect_driver_android">Mixer bit-perfect Android</string>
+    <string name="usb_bit_perfect_driver_direct">Driver USB langsung</string>
+    <string name="usb_dac_volume">Volume DAC</string>
+    <string name="usb_bit_perfect_fixed_volume">Idini DAC tanpa kontrol volume</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">Puter kanthi level kebak yen DAC ora duwe kontrol volume hardware. Sudo volume ing DAC utawa amplifier dhisik.</string>
+    <string name="usb_bit_perfect_status">Status output</string>
+    <string name="usb_bit_perfect_status_no_dac">Ora ana DAC USB sing kasambung. Puteran nganggo output standar.</string>
+    <string name="usb_bit_perfect_status_ready">%1$s wis kasambung. Output bit-perfect diwiwiti saka trek kompatibel sabanjure.</string>
+    <string name="usb_bit_perfect_status_active">Bit-perfect menyang %1$s · %2$s kHz / %3$d-bit</string>
+    <string name="usb_bit_perfect_status_inexact">Langsung menyang %1$s · %2$s kHz / %3$d-bit. Sumber iki dudu PCM integer, mula sampel dibunderake.</string>
+    <string name="usb_bit_perfect_status_permission">Tutul kanggo ngidini akses USB menyang %1$s.</string>
+    <string name="usb_bit_perfect_status_no_volume">%1$s ora duwe kontrol volume hardware. Aktifake “Idini DAC tanpa kontrol volume” kanggo nggunakake. Puteran nganggo output standar.</string>
+    <string name="usb_bit_perfect_status_fallback">%1$s ora bisa muter trek iki kanthi bit-perfect. Puteran nganggo output standar.</string>
 </resources>

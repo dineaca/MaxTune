@@ -1235,4 +1235,21 @@
     <string name="login_use_device_account">இந்தச் சாதனத்தில் உள்ள கணக்கைப் பயன்படுத்து</string>
     <string name="play_video_as_official_audio">வீடியோக்களை அதிகாரப்பூர்வ ஆடியோவாக இயக்கு</string>
     <string name="play_video_as_official_audio_desc">இசை வீடியோக்களுக்குப் பதிலாக பாடலின் அதிகாரப்பூர்வ பதிப்பை இயக்கும்; ஆடியோ பதிப்பு இல்லாதபோது மட்டும் வீடியோவை இயக்கும்</string>
+    <string name="usb_bit_perfect">USB DAC பிட்-பெர்ஃபெக்ட் வெளியீடு</string>
+    <string name="usb_bit_perfect_desc">ஒவ்வொரு டிராக்கின் சொந்த மாதிரி விகிதம் மற்றும் பிட் ஆழத்தில், ஆடியோவை மாற்றமின்றி USB DAC-க்கு அனுப்பும். DAC பயன்பாட்டில் இருக்கும்போது கிராஸ்ஃபேட், அமைதியைத் தவிர்த்தல், ஆடியோ ஆஃப்லோட் ஆகியவை இடைநிறுத்தப்படும்; ஈக்வலைசர், இயல்பாக்கம், பிளேபேக் வேகம் ஆகியவை பொருந்தாது.</string>
+    <string name="usb_bit_perfect_driver">வெளியீட்டு டிரைவர்</string>
+    <string name="usb_bit_perfect_driver_desc">Android மிக்ஸருக்கு Android 14 தேவை, அது ஒலியளவை DAC-இடம் விட்டுவிடும், எனவே முதலில் அங்கே ஒலியளவை அமைக்கவும். நேரடி டிரைவர் எந்த Android பதிப்பிலும் வேலை செய்யும், DAC-இன் சொந்த ஒலியளவை அமைக்கும், இயக்கும்போது பிற ஆப்ஸ் DAC-ஐப் பயன்படுத்துவதைத் தடுக்கும்.</string>
+    <string name="usb_bit_perfect_driver_android">Android பிட்-பெர்ஃபெக்ட் மிக்ஸர்</string>
+    <string name="usb_bit_perfect_driver_direct">நேரடி USB டிரைவர்</string>
+    <string name="usb_dac_volume">DAC ஒலியளவு</string>
+    <string name="usb_bit_perfect_fixed_volume">ஒலியளவுக் கட்டுப்பாடு இல்லாத DAC-களை அனுமதி</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">DAC-இல் வன்பொருள் ஒலியளவு இல்லாதபோது முழு அளவில் இயக்கும். முதலில் DAC அல்லது ஆம்ப்ளிஃபையரில் ஒலியளவைக் குறைக்கவும்.</string>
+    <string name="usb_bit_perfect_status">வெளியீட்டு நிலை</string>
+    <string name="usb_bit_perfect_status_no_dac">USB DAC இணைக்கப்படவில்லை. பிளேபேக் நிலையான வெளியீட்டைப் பயன்படுத்துகிறது.</string>
+    <string name="usb_bit_perfect_status_ready">%1$s இணைக்கப்பட்டுள்ளது. அடுத்த இணக்கமான டிராக்கிலிருந்து பிட்-பெர்ஃபெக்ட் வெளியீடு தொடங்கும்.</string>
+    <string name="usb_bit_perfect_status_active">%1$s-க்கு பிட்-பெர்ஃபெக்ட் · %2$s kHz / %3$d-bit</string>
+    <string name="usb_bit_perfect_status_inexact">%1$s-க்கு நேரடியாக · %2$s kHz / %3$d-bit. இந்த மூலம் முழு எண் PCM அல்ல, எனவே மாதிரிகள் முழுமையாக்கப்படுகின்றன.</string>
+    <string name="usb_bit_perfect_status_permission">%1$s-க்கு USB அணுகலை அனுமதிக்கத் தட்டவும்.</string>
+    <string name="usb_bit_perfect_status_no_volume">%1$s-இல் வன்பொருள் ஒலியளவுக் கட்டுப்பாடு இல்லை. இதைப் பயன்படுத்த, “ஒலியளவுக் கட்டுப்பாடு இல்லாத DAC-களை அனுமதி” என்பதை இயக்கவும். பிளேபேக் நிலையான வெளியீட்டைப் பயன்படுத்துகிறது.</string>
+    <string name="usb_bit_perfect_status_fallback">%1$s இந்த டிராக்கை பிட்-பெர்ஃபெக்ட் முறையில் இயக்க முடியாது. பிளேபேக் நிலையான வெளியீட்டைப் பயன்படுத்துகிறது.</string>
 </resources>

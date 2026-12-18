@@ -1236,4 +1236,21 @@
     <string name="login_use_device_account">ഈ ഉപകരണത്തിലെ അക്കൗണ്ട് ഉപയോഗിക്കുക</string>
     <string name="play_video_as_official_audio">വീഡിയോകൾ ഔദ്യോഗിക ഓഡിയോ ആയി പ്ലേ ചെയ്യുക</string>
     <string name="play_video_as_official_audio_desc">മ്യൂസിക് വീഡിയോകൾക്ക് പകരം പാട്ടിന്റെ ഔദ്യോഗിക പതിപ്പ് പ്ലേ ചെയ്യുക, ഓഡിയോ പതിപ്പ് ഇല്ലെങ്കിൽ മാത്രം വീഡിയോ പ്ലേ ചെയ്യുക</string>
+    <string name="usb_bit_perfect">USB DAC ബിറ്റ്-പെർഫെക്റ്റ് ഔട്ട്പുട്ട്</string>
+    <string name="usb_bit_perfect_desc">ഓരോ ട്രാക്കിന്റെയും സ്വന്തം സാമ്പിൾ റേറ്റിലും ബിറ്റ് ഡെപ്ത്തിലും, മാറ്റമില്ലാതെ ഓഡിയോ USB DAC-ലേക്ക് അയയ്ക്കുക. DAC ഉപയോഗത്തിലായിരിക്കുമ്പോൾ ക്രോസ്ഫേഡ്, നിശ്ശബ്ദത ഒഴിവാക്കൽ, ഓഡിയോ ഓഫ്‌ലോഡ് എന്നിവ താൽക്കാലികമായി നിർത്തും; ഇക്വലൈസർ, നോർമലൈസേഷൻ, പ്ലേബാക്ക് വേഗത എന്നിവ ബാധകമാകില്ല.</string>
+    <string name="usb_bit_perfect_driver">ഔട്ട്പുട്ട് ഡ്രൈവർ</string>
+    <string name="usb_bit_perfect_driver_desc">Android മിക്സറിന് Android 14 ആവശ്യമാണ്, ഇത് വോളിയം DAC-ന് വിടുന്നു, അതിനാൽ ആദ്യം അവിടെ വോളിയം സജ്ജമാക്കുക. ഡയറക്ട് ഡ്രൈവർ ഏത് Android പതിപ്പിലും പ്രവർത്തിക്കും, DAC-ന്റെ സ്വന്തം വോളിയം സജ്ജമാക്കും, പ്ലേ ചെയ്യുമ്പോൾ മറ്റ് ആപ്പുകൾ DAC ഉപയോഗിക്കുന്നത് തടയും.</string>
+    <string name="usb_bit_perfect_driver_android">Android ബിറ്റ്-പെർഫെക്റ്റ് മിക്സർ</string>
+    <string name="usb_bit_perfect_driver_direct">ഡയറക്ട് USB ഡ്രൈവർ</string>
+    <string name="usb_dac_volume">DAC വോളിയം</string>
+    <string name="usb_bit_perfect_fixed_volume">വോളിയം നിയന്ത്രണമില്ലാത്ത DAC-കൾ അനുവദിക്കുക</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">DAC-ന് ഹാർഡ്‌വെയർ വോളിയം നിയന്ത്രണം ഇല്ലെങ്കിൽ പൂർണ്ണ നിലയിൽ പ്ലേ ചെയ്യുക. ആദ്യം DAC-ലോ ആംപ്ലിഫയറിലോ വോളിയം കുറയ്ക്കുക.</string>
+    <string name="usb_bit_perfect_status">ഔട്ട്പുട്ട് നില</string>
+    <string name="usb_bit_perfect_status_no_dac">USB DAC ഒന്നും കണക്റ്റ് ചെയ്തിട്ടില്ല. പ്ലേബാക്ക് സാധാരണ ഔട്ട്പുട്ട് ഉപയോഗിക്കുന്നു.</string>
+    <string name="usb_bit_perfect_status_ready">%1$s കണക്റ്റ് ചെയ്തു. അടുത്ത അനുയോജ്യമായ ട്രാക്ക് മുതൽ ബിറ്റ്-പെർഫെക്റ്റ് ഔട്ട്പുട്ട് ആരംഭിക്കും.</string>
+    <string name="usb_bit_perfect_status_active">%1$s-ലേക്ക് ബിറ്റ്-പെർഫെക്റ്റ് · %2$s kHz / %3$d-ബിറ്റ്</string>
+    <string name="usb_bit_perfect_status_inexact">%1$s-ലേക്ക് നേരിട്ട് · %2$s kHz / %3$d-ബിറ്റ്. ഈ സോഴ്സ് ഇന്റിജർ PCM അല്ലാത്തതിനാൽ സാമ്പിളുകൾ റൗണ്ട് ചെയ്യുന്നു.</string>
+    <string name="usb_bit_perfect_status_permission">%1$s-ലേക്ക് USB ആക്സസ് അനുവദിക്കാൻ ടാപ്പ് ചെയ്യുക.</string>
+    <string name="usb_bit_perfect_status_no_volume">%1$s-ന് ഹാർഡ്‌വെയർ വോളിയം നിയന്ത്രണമില്ല. ഇത് ഉപയോഗിക്കാൻ ‘വോളിയം നിയന്ത്രണമില്ലാത്ത DAC-കൾ അനുവദിക്കുക’ ഓണാക്കുക. പ്ലേബാക്ക് സാധാരണ ഔട്ട്പുട്ട് ഉപയോഗിക്കുന്നു.</string>
+    <string name="usb_bit_perfect_status_fallback">%1$s-ന് ഈ ട്രാക്ക് ബിറ്റ്-പെർഫെക്റ്റായി പ്ലേ ചെയ്യാനാകില്ല. പ്ലേബാക്ക് സാധാരണ ഔട്ട്പുട്ട് ഉപയോഗിക്കുന്നു.</string>
 </resources>

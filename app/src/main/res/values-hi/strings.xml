@@ -1236,4 +1236,21 @@
     <string name="login_use_device_account">इस डिवाइस पर मौजूद खाते का उपयोग करें</string>
     <string name="play_video_as_official_audio">वीडियो को आधिकारिक ऑडियो के रूप में चलाएँ</string>
     <string name="play_video_as_official_audio_desc">म्यूज़िक वीडियो की जगह गाने का आधिकारिक संस्करण चलाएँ, और वीडियो केवल तब चलाएँ जब ऑडियो संस्करण न हो</string>
+    <string name="usb_bit_perfect">USB DAC बिट-परफ़ेक्ट आउटपुट</string>
+    <string name="usb_bit_perfect_desc">ऑडियो को बिना बदले, हर ट्रैक के अपने सैंपल रेट और बिट डेप्थ पर USB DAC को भेजें। DAC के उपयोग में रहने तक क्रॉसफ़ेड, साइलेंस स्किप करना और ऑडियो ऑफ़लोड रुके रहते हैं, और इक्वलाइज़र, नॉर्मलाइज़ेशन और प्लेबैक स्पीड लागू नहीं होते।</string>
+    <string name="usb_bit_perfect_driver">आउटपुट ड्राइवर</string>
+    <string name="usb_bit_perfect_driver_desc">Android मिक्सर के लिए Android 14 ज़रूरी है और यह वॉल्यूम DAC पर छोड़ता है, इसलिए पहले वहीं वॉल्यूम सेट करें। डायरेक्ट ड्राइवर किसी भी Android वर्ज़न पर काम करता है, DAC का अपना वॉल्यूम सेट करता है और चलाते समय दूसरे ऐप्स को DAC इस्तेमाल नहीं करने देता।</string>
+    <string name="usb_bit_perfect_driver_android">Android बिट-परफ़ेक्ट मिक्सर</string>
+    <string name="usb_bit_perfect_driver_direct">डायरेक्ट USB ड्राइवर</string>
+    <string name="usb_dac_volume">DAC वॉल्यूम</string>
+    <string name="usb_bit_perfect_fixed_volume">बिना वॉल्यूम कंट्रोल वाले DAC की अनुमति दें</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">DAC में हार्डवेयर वॉल्यूम न होने पर पूरे लेवल पर चलाएं। पहले DAC या एम्प्लिफ़ायर पर वॉल्यूम कम करें।</string>
+    <string name="usb_bit_perfect_status">आउटपुट स्थिति</string>
+    <string name="usb_bit_perfect_status_no_dac">कोई USB DAC कनेक्ट नहीं है। प्लेबैक स्टैंडर्ड आउटपुट का उपयोग करता है।</string>
+    <string name="usb_bit_perfect_status_ready">%1$s कनेक्ट है। बिट-परफ़ेक्ट आउटपुट अगले संगत ट्रैक से शुरू होगा।</string>
+    <string name="usb_bit_perfect_status_active">%1$s पर बिट-परफ़ेक्ट · %2$s kHz / %3$d-बिट</string>
+    <string name="usb_bit_perfect_status_inexact">सीधे %1$s पर · %2$s kHz / %3$d-बिट। यह सोर्स इंटीजर PCM नहीं है, इसलिए सैंपल राउंड किए जाते हैं।</string>
+    <string name="usb_bit_perfect_status_permission">%1$s को USB एक्सेस देने के लिए टैप करें।</string>
+    <string name="usb_bit_perfect_status_no_volume">%1$s में हार्डवेयर वॉल्यूम कंट्रोल नहीं है। इसे इस्तेमाल करने के लिए “बिना वॉल्यूम कंट्रोल वाले DAC की अनुमति दें” चालू करें। प्लेबैक स्टैंडर्ड आउटपुट का उपयोग करता है।</string>
+    <string name="usb_bit_perfect_status_fallback">%1$s इस ट्रैक को बिट-परफ़ेक्ट नहीं चला सकता। प्लेबैक स्टैंडर्ड आउटपुट का उपयोग करता है।</string>
 </resources>

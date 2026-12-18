@@ -1235,4 +1235,21 @@
     <string name="login_use_device_account">एहि डिवाइसपर मौजूद खाताक उपयोग करू</string>
     <string name="play_video_as_official_audio">भिडियोकेँ आधिकारिक ऑडियोक रूपमे बजाउ</string>
     <string name="play_video_as_official_audio_desc">म्यूजिक भिडियोक बदला गीतक आधिकारिक संस्करण बजाउ, आ भिडियो तखने बजाउ जखन ऑडियो संस्करण नहि हो</string>
+    <string name="usb_bit_perfect">USB DAC बिट-परफेक्ट आउटपुट</string>
+    <string name="usb_bit_perfect_desc">ऑडियोकेँ बिना कोनो बदलावक USB DAC पर पठाउ, प्रत्येक ट्रैकक अपन सैंपल रेट आ बिट डेप्थ पर। जखन DAC उपयोगमे रहैत अछि, क्रॉसफेड, मौन छोड़ब आ ऑडियो ऑफलोड रुकि जाइत अछि, आ इक्वलाइजर, नॉर्मलाइजेशन आ प्लेबैक गति लागू नहि होइत अछि।</string>
+    <string name="usb_bit_perfect_driver">आउटपुट ड्राइवर</string>
+    <string name="usb_bit_perfect_driver_desc">Android मिक्सरकेँ Android 14 चाही आ ई वॉल्यूम DAC पर छोड़ि दैत अछि, तेँ पहिने ओतहि वॉल्यूम सेट करू। डायरेक्ट ड्राइवर कोनो Android संस्करण पर काज करैत अछि, DAC क अपन वॉल्यूम सेट करैत अछि, आ बजैत काल दोसर ऐपकेँ DAC क उपयोग नहि करय दैत अछि।</string>
+    <string name="usb_bit_perfect_driver_android">Android बिट-परफेक्ट मिक्सर</string>
+    <string name="usb_bit_perfect_driver_direct">डायरेक्ट USB ड्राइवर</string>
+    <string name="usb_dac_volume">DAC वॉल्यूम</string>
+    <string name="usb_bit_perfect_fixed_volume">बिना वॉल्यूम नियंत्रण बला DAC केँ अनुमति दिअ</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">जखन DAC मे हार्डवेयर वॉल्यूम नियंत्रण नहि हो तँ पूर्ण स्तर पर बजाउ। पहिने DAC वा एम्प्लिफायर पर वॉल्यूम कम करू।</string>
+    <string name="usb_bit_perfect_status">आउटपुट स्थिति</string>
+    <string name="usb_bit_perfect_status_no_dac">कोनो USB DAC जुड़ल नहि अछि। प्लेबैक मानक आउटपुटक उपयोग करैत अछि।</string>
+    <string name="usb_bit_perfect_status_ready">%1$s जुड़ल अछि। बिट-परफेक्ट आउटपुट अगिला संगत ट्रैकसँ शुरू होएत।</string>
+    <string name="usb_bit_perfect_status_active">%1$s पर बिट-परफेक्ट · %2$s kHz / %3$d-बिट</string>
+    <string name="usb_bit_perfect_status_inexact">%1$s पर सीधा · %2$s kHz / %3$d-बिट। ई स्रोत इंटीजर PCM नहि अछि, तेँ सैंपल राउंड कएल जाइत अछि।</string>
+    <string name="usb_bit_perfect_status_permission">%1$s केँ USB एक्सेसक अनुमति देबाक लेल टैप करू।</string>
+    <string name="usb_bit_perfect_status_no_volume">%1$s मे हार्डवेयर वॉल्यूम नियंत्रण नहि अछि। एकर उपयोग करबाक लेल ‘बिना वॉल्यूम नियंत्रण बला DAC केँ अनुमति दिअ’ चालू करू। प्लेबैक मानक आउटपुटक उपयोग करैत अछि।</string>
+    <string name="usb_bit_perfect_status_fallback">%1$s ई ट्रैक बिट-परफेक्ट रूपमे नहि बजा सकैत अछि। प्लेबैक मानक आउटपुटक उपयोग करैत अछि।</string>
 </resources>

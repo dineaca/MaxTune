@@ -154,6 +154,21 @@ android {
         buildConfigField("String", "RELEASE_GITHUB_OWNER", releaseGithubOwner.asBuildConfigString())
         buildConfigField("String", "RELEASE_GITHUB_REPO", releaseGithubRepo.asBuildConfigString())
         buildConfigField("String", "APK_BASE_NAME", apkBaseName.asBuildConfigString())
+
+        externalNativeBuild {
+            cmake {
+                cFlags("-ffile-prefix-map=${rootProject.projectDir}=.")
+                cppFlags("-ffile-prefix-map=${rootProject.projectDir}=.")
+                arguments("-DCMAKE_SHARED_LINKER_FLAGS=-Wl,--build-id=none")
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+            version = "3.22.1"
+        }
     }
 
     flavorDimensions += listOf("distribution", "device")

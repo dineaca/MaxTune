@@ -1235,4 +1235,21 @@
     <string name="login_use_device_account">Az eszközön lévő fiók használata</string>
     <string name="play_video_as_official_audio">Videók lejátszása hivatalos hangként</string>
     <string name="play_video_as_official_audio_desc">A zenei videók helyett a dal hivatalos változatát játssza le, a videót csak akkor, ha nincs hangváltozat</string>
+    <string name="usb_bit_perfect">Bit-perfect kimenet USB DAC-ra</string>
+    <string name="usb_bit_perfect_desc">A hangot változatlanul küldi az USB DAC-ra, minden szám saját mintavételi frekvenciáján és bitmélységén. Amíg a DAC használatban van, az áttűnés, a csend kihagyása és az audio offload szünetel, a hangszínszabályzó, a normalizálás és a lejátszási sebesség pedig nem érvényesül.</string>
+    <string name="usb_bit_perfect_driver">Kimeneti illesztőprogram</string>
+    <string name="usb_bit_perfect_driver_desc">Az Android keverője Android 14-et igényel, és a hangerőt a DAC-ra bízza, ezért előbb ott állítsd be. A közvetlen illesztőprogram bármely Android-verzión működik, a DAC saját hangerejét állítja, és lejátszás közben más alkalmazások nem férhetnek hozzá a DAC-hoz.</string>
+    <string name="usb_bit_perfect_driver_android">Android bit-perfect keverő</string>
+    <string name="usb_bit_perfect_driver_direct">Közvetlen USB-illesztőprogram</string>
+    <string name="usb_dac_volume">DAC hangereje</string>
+    <string name="usb_bit_perfect_fixed_volume">Hangerő-szabályzó nélküli DAC-ok engedélyezése</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">Teljes szinten játszik le, ha a DAC-nak nincs hardveres hangerő-szabályzója. Előbb vedd le a hangerőt a DAC-on vagy az erősítőn.</string>
+    <string name="usb_bit_perfect_status">Kimenet állapota</string>
+    <string name="usb_bit_perfect_status_no_dac">Nincs csatlakoztatott USB DAC. A lejátszás a normál kimenetet használja.</string>
+    <string name="usb_bit_perfect_status_ready">A(z) %1$s csatlakoztatva. A bit-perfect kimenet a következő kompatibilis számmal indul.</string>
+    <string name="usb_bit_perfect_status_active">Bit-perfect: %1$s · %2$s kHz / %3$d bit</string>
+    <string name="usb_bit_perfect_status_inexact">Közvetlenül: %1$s · %2$s kHz / %3$d bit. Ez a forrás nem egész számos PCM, ezért a minták kerekítve lesznek.</string>
+    <string name="usb_bit_perfect_status_permission">Koppints az USB-hozzáférés engedélyezéséhez: %1$s.</string>
+    <string name="usb_bit_perfect_status_no_volume">A(z) %1$s eszköznek nincs hardveres hangerő-szabályzója. A használatához kapcsold be a „Hangerő-szabályzó nélküli DAC-ok engedélyezése” beállítást. A lejátszás a normál kimenetet használja.</string>
+    <string name="usb_bit_perfect_status_fallback">A(z) %1$s nem tudja bit-perfect módon lejátszani ezt a számot. A lejátszás a normál kimenetet használja.</string>
 </resources>

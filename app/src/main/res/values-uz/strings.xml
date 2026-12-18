@@ -1236,4 +1236,21 @@
     <string name="login_use_device_account">Bu qurilmadagi hisobdan foydalanish</string>
     <string name="play_video_as_official_audio">Videolarni rasmiy audio sifatida ijro etish</string>
     <string name="play_video_as_official_audio_desc">Musiqa videolarini qoʻshiqning rasmiy versiyasi bilan almashtiradi, videoni faqat audio versiyasi boʻlmasa ijro etadi</string>
+    <string name="usb_bit_perfect">USB DAC bit-perfect chiqishi</string>
+    <string name="usb_bit_perfect_desc">Audioni USB DAC ga oʻzgarishsiz, har bir trekning oʻz diskretlash chastotasi va bit chuqurligida yuborish. DAC ishlatilayotganda silliq oʻtish (crossfade), sukunatni oʻtkazib yuborish va audio offload pauza qilinadi, ekvalayzer, normallashtirish va ijro tezligi qoʻllanilmaydi.</string>
+    <string name="usb_bit_perfect_driver">Chiqish drayveri</string>
+    <string name="usb_bit_perfect_driver_desc">Android mikseri Android 14 ni talab qiladi va ovoz balandligini DAC ga qoldiradi, shuning uchun avval uni oʻsha yerda sozlang. Toʻgʻridan-toʻgʻri drayver Androidning istalgan versiyasida ishlaydi, DAC ning oʻz ovoz balandligini sozlaydi va ijro paytida boshqa ilovalarga DAC dan foydalanishga yoʻl qoʻymaydi.</string>
+    <string name="usb_bit_perfect_driver_android">Android bit-perfect mikseri</string>
+    <string name="usb_bit_perfect_driver_direct">Toʻgʻridan-toʻgʻri USB drayveri</string>
+    <string name="usb_dac_volume">DAC ovoz balandligi</string>
+    <string name="usb_bit_perfect_fixed_volume">Ovoz boshqaruvisiz DAC larga ruxsat berish</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">DAC da apparat ovoz boshqaruvi boʻlmasa, toʻliq darajada ijro etish. Avval DAC yoki kuchaytirgichda ovozni pasaytiring.</string>
+    <string name="usb_bit_perfect_status">Chiqish holati</string>
+    <string name="usb_bit_perfect_status_no_dac">USB DAC ulanmagan. Ijro standart chiqishdan foydalanmoqda.</string>
+    <string name="usb_bit_perfect_status_ready">%1$s ulandi. Bit-perfect chiqish keyingi mos trekdan boshlanadi.</string>
+    <string name="usb_bit_perfect_status_active">%1$s ga bit-perfect · %2$s kHz / %3$d-bit</string>
+    <string name="usb_bit_perfect_status_inexact">%1$s ga toʻgʻridan-toʻgʻri · %2$s kHz / %3$d-bit. Bu manba butun sonli PCM emas, shuning uchun namunalar yaxlitlanadi.</string>
+    <string name="usb_bit_perfect_status_permission">%1$s uchun USB ruxsatini berish uchun bosing.</string>
+    <string name="usb_bit_perfect_status_no_volume">%1$s da apparat ovoz boshqaruvi yoʻq. Undan foydalanish uchun «Ovoz boshqaruvisiz DAC larga ruxsat berish» sozlamasini yoqing. Ijro standart chiqishdan foydalanmoqda.</string>
+    <string name="usb_bit_perfect_status_fallback">%1$s bu trekni bit-perfect ijro eta olmaydi. Ijro standart chiqishdan foydalanmoqda.</string>
 </resources>

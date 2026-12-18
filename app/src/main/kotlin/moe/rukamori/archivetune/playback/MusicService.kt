@@ -88,6 +88,7 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.analytics.AnalyticsListener
 import androidx.media3.exoplayer.analytics.PlaybackStats
 import androidx.media3.exoplayer.analytics.PlaybackStatsListener
+import androidx.media3.exoplayer.audio.AudioSink
 import androidx.media3.exoplayer.audio.DefaultAudioSink
 import androidx.media3.exoplayer.audio.SilenceSkippingAudioProcessor
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
@@ -176,6 +177,7 @@ import moe.rukamori.archivetune.constants.AutoSkipNextOnErrorKey
 import moe.rukamori.archivetune.constants.AutoStartOnBluetoothKey
 import moe.rukamori.archivetune.constants.CrossfadeDurationKey
 import moe.rukamori.archivetune.constants.CrossfadeEnabledKey
+import moe.rukamori.archivetune.constants.DEFAULT_USB_DAC_VOLUME_PERCENT
 import moe.rukamori.archivetune.constants.CrossfadeGaplessKey
 import moe.rukamori.archivetune.constants.DeviceMutePlaybackRecoveryVolumeKey
 import moe.rukamori.archivetune.constants.DiscordShowWhenPausedKey
@@ -230,6 +232,11 @@ import moe.rukamori.archivetune.constants.SmartTrimmerKey
 import moe.rukamori.archivetune.constants.StopMusicOnAndroidAutoDisconnectKey
 import moe.rukamori.archivetune.constants.StopMusicOnTaskClearKey
 import moe.rukamori.archivetune.constants.TogetherClientIdKey
+import moe.rukamori.archivetune.constants.UsbBitPerfectDriver
+import moe.rukamori.archivetune.constants.UsbBitPerfectDriverKey
+import moe.rukamori.archivetune.constants.UsbBitPerfectFixedVolumeKey
+import moe.rukamori.archivetune.constants.UsbBitPerfectKey
+import moe.rukamori.archivetune.constants.UsbDacVolumeKey
 import moe.rukamori.archivetune.constants.WakelockKey
 import moe.rukamori.archivetune.db.MusicDatabase
 import moe.rukamori.archivetune.db.entities.AlbumEntity
@@ -273,6 +280,10 @@ import moe.rukamori.archivetune.models.MediaMetadata
 import moe.rukamori.archivetune.models.PersistPlayerState
 import moe.rukamori.archivetune.models.PersistQueue
 import moe.rukamori.archivetune.models.toMediaMetadata
+import moe.rukamori.archivetune.playback.bitperfect.BitPerfectAudioSink
+import moe.rukamori.archivetune.playback.bitperfect.BitPerfectEvent
+import moe.rukamori.archivetune.playback.bitperfect.BitPerfectOutput
+import moe.rukamori.archivetune.playback.bitperfect.BitPerfectRoutingSink
 import moe.rukamori.archivetune.playback.preload.NextStreamPreloader
 import moe.rukamori.archivetune.playback.preload.ObservePlaybackPreloadConfigurationUseCase
 import moe.rukamori.archivetune.playback.preload.PlaybackPreloadConfiguration
@@ -391,6 +402,9 @@ class MusicService :
     @Inject
     lateinit var playbackErrorStore: PlaybackErrorStore
 
+    @Inject
+    lateinit var bitPerfectOutput: BitPerfectOutput
+
     private var playbackPreloadConfiguration: PlaybackPreloadConfiguration? = null
 
     private lateinit var audioManager: AudioManager
@@ -459,6 +473,10 @@ class MusicService :
     private lateinit var audioOutputResolver: AudioOutputResolver
 
     val activeAudioDevice get() = audioOutputResolver.activeAudioDevice
+
+    val bitPerfectStatus get() = bitPerfectOutput.status
+
+    fun requestBitPerfectUsbPermission() = bitPerfectOutput.requestUsbPermission()
 
     fun refreshActiveDevice() = audioOutputResolver.refresh()
 
@@ -1445,6 +1463,12 @@ class MusicService :
             reportException(e)
         }
 
+        bitPerfectOutput.setDeviceVolume(dataStore.get(UsbDacVolumeKey, DEFAULT_USB_DAC_VOLUME_PERCENT) / 100f)
+        bitPerfectOutput.configure(
+            enabled = dataStore.get(UsbBitPerfectKey, false),
+            driver = dataStore[UsbBitPerfectDriverKey].toEnum(UsbBitPerfectDriver.ANDROID),
+            allowFixedVolume = dataStore.get(UsbBitPerfectFixedVolumeKey, false),
+        )
         localPlayer =
             ExoPlayer
                 .Builder(this)
@@ -1549,6 +1573,8 @@ class MusicService :
         audioDeviceCallbackRegistered = true
         lastAudioOutputDeviceSignature = currentAudioOutputDeviceSignature()
         audioOutputResolver.refresh()
+        bitPerfectOutput.refreshDevice()
+        updateAudioBecomingNoisyHandling()
 
         val screenOffFilter = IntentFilter(Intent.ACTION_SCREEN_OFF)
         val screenReceiver = object : BroadcastReceiver() {
@@ -1655,7 +1681,7 @@ class MusicService :
             withContext(Dispatchers.Main) {
                 player.repeatMode = repeatMode
                 playerVolume.value = volume
-                updateAudioOffload(offload && !crossfadePrefEnabled)
+                updateAudioOffload(offload && !crossfadePrefEnabled && !bitPerfectOutput.dacClaimed.value)
             }
         }
 
@@ -1771,9 +1797,12 @@ class MusicService :
             }
         }
 
-        dataStore.data
-            .map { it[SkipSilenceKey] ?: false }
-            .distinctUntilChanged()
+        combine(
+            dataStore.data.map { it[SkipSilenceKey] ?: false },
+            bitPerfectOutput.dacClaimed,
+        ) { skipSilence, dacClaimed ->
+            skipSilence && !dacClaimed
+        }.distinctUntilChanged()
             .collectLatest(scope) {
                 localPlayer.skipSilenceEnabled = it
                 secondaryCrossfadePlayer?.skipSilenceEnabled = it
@@ -1861,14 +1890,44 @@ class MusicService :
                 updateNotification()
             }
 
+        dataStore.data
+            .map { prefs ->
+                Triple(
+                    prefs[UsbBitPerfectKey] ?: false,
+                    prefs[UsbBitPerfectDriverKey].toEnum(UsbBitPerfectDriver.ANDROID),
+                    prefs[UsbBitPerfectFixedVolumeKey] ?: false,
+                )
+            }.distinctUntilChanged()
+            .collectLatest(scope) { (enabled, driver, allowFixedVolume) ->
+                if (bitPerfectOutput.configure(enabled, driver, allowFixedVolume)) {
+                    updateAudioBecomingNoisyHandling()
+                    reselectAudioSinkOutput()
+                }
+            }
+
+        dataStore.data
+            .map { (it[UsbDacVolumeKey] ?: DEFAULT_USB_DAC_VOLUME_PERCENT).coerceIn(0, 100) }
+            .distinctUntilChanged()
+            .collectLatest(scope) { percent ->
+                bitPerfectOutput.setDeviceVolume(percent / 100f)
+            }
+
+        bitPerfectOutput.events.collect(scope) { event ->
+            updateAudioBecomingNoisyHandling()
+            if (event == BitPerfectEvent.DAC_DETACHED && localPlayer.playWhenReady) {
+                localPlayer.pause()
+            }
+            reselectAudioSinkOutput()
+        }
+
         combine(
             dataStore.data.map { it[AudioOffload] ?: false },
             dataStore.data.map { it[CrossfadeEnabledKey] ?: false },
-        ) { offloadEnabled, crossfadeEnabled ->
-            offloadEnabled to crossfadeEnabled
+            bitPerfectOutput.dacClaimed,
+        ) { offloadEnabled, crossfadeEnabled, dacClaimed ->
+            offloadEnabled && !crossfadeEnabled && !dacClaimed
         }.distinctUntilChanged()
-            .collectLatest(scope) { (offloadEnabled, crossfadeEnabled) ->
-                val effectiveOffload = offloadEnabled && !crossfadeEnabled
+            .collectLatest(scope) { effectiveOffload ->
                 updateAudioOffload(effectiveOffload)
                 if (effectiveOffload) {
                     val skipSilenceEnabled = dataStore.get(SkipSilenceKey, false)
@@ -1905,6 +1964,14 @@ class MusicService :
                     cancelCrossfade(resetVolume = true, resetPauseAtEnd = true)
                 }
             }
+
+        bitPerfectOutput.dacClaimed.collect(scope) { claimed ->
+            if (claimed) {
+                cancelCrossfade(resetVolume = true, resetPauseAtEnd = true)
+            } else if (crossfadeEnabled && crossfadeDurationMs > 0L) {
+                scheduleCrossfade()
+            }
+        }
 
         dataStore.data
             .map { it[WakelockKey] ?: false }
@@ -2922,6 +2989,9 @@ class MusicService :
         if (outputSignature == lastAudioOutputDeviceSignature) return
         lastAudioOutputDeviceSignature = outputSignature
         audioOutputResolver.refresh()
+        bitPerfectOutput.refreshDevice()
+        updateAudioBecomingNoisyHandling()
+        if (bitPerfectOutput.ownsUsbDisconnectHandling) return
         cancelCrossfade(resetVolume = true, resetPauseAtEnd = true)
         player.setAudioAttributes(playbackAudioAttributes(), false)
         refreshAudioFocusForActivePlayback()
@@ -2946,6 +3016,7 @@ class MusicService :
                 wasPlayingBeforeAudioFocusLoss ||
                 audioFocusRequestPending
         if (!shouldRebuildPlaybackForAudioRouteChange()) {
+            if (bitPerfectOutput.enabled) reselectAudioSinkOutput()
             if (shouldResumePlayback) {
                 if (requestAudioFocus()) {
                     player.play()
@@ -3003,6 +3074,18 @@ class MusicService :
         if (!player.playWhenReady) return
         delay(AUDIO_EFFECT_ROUTE_REBIND_DELAY_MS)
         openAudioEffectSession()
+    }
+
+    private fun updateAudioBecomingNoisyHandling() {
+        if (!::localPlayer.isInitialized) return
+        localPlayer.setHandleAudioBecomingNoisy(!bitPerfectOutput.ownsUsbDisconnectHandling)
+    }
+
+    private fun reselectAudioSinkOutput() {
+        if (!::localPlayer.isInitialized || localPlayer.currentMediaItem == null) return
+        val state = localPlayer.playbackState
+        if (state == Player.STATE_IDLE || state == Player.STATE_ENDED) return
+        localPlayer.seekTo(localPlayer.currentPosition.coerceAtLeast(0L))
     }
 
     private fun shouldRebuildPlaybackForAudioRouteChange(): Boolean {
@@ -3296,6 +3379,7 @@ class MusicService :
 
     private fun resolveCrossfadeTarget(): CrossfadeTarget? {
         if (!crossfadeEnabled || crossfadeDurationMs <= 0L) return null
+        if (bitPerfectOutput.dacClaimed.value || bitPerfectOutput.status.value.active) return null
         if (player.mediaItemCount == 0 || player.currentTimeline.isEmpty) return null
         if (player.playbackState == Player.STATE_IDLE || player.playbackState == Player.STATE_ENDED) return null
 
@@ -10167,22 +10251,26 @@ class MusicService :
                 context: Context,
                 enableFloatOutput: Boolean,
                 enableAudioTrackPlaybackParams: Boolean,
-            ) = DefaultAudioSink
-                .Builder(context)
-                .setEnableFloatOutput(false)
-                .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
-                .setAudioProcessorChain(
-                    DefaultAudioSink.DefaultAudioProcessorChain(
-                        SilenceSkippingAudioProcessor(
-                            1_500_000L,
-                            0.35f,
-                            500_000L,
-                            10,
-                            150.toShort(),
-                        ),
-                        SonicAudioProcessor(),
-                    ),
-                ).build()
+            ): AudioSink {
+                val standardSink =
+                    DefaultAudioSink
+                        .Builder(context)
+                        .setEnableFloatOutput(false)
+                        .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
+                        .setAudioProcessorChain(
+                            DefaultAudioSink.DefaultAudioProcessorChain(
+                                SilenceSkippingAudioProcessor(
+                                    1_500_000L,
+                                    0.35f,
+                                    500_000L,
+                                    10,
+                                    150.toShort(),
+                                ),
+                                SonicAudioProcessor(),
+                            ),
+                        ).build()
+                return BitPerfectRoutingSink(standardSink, BitPerfectAudioSink(bitPerfectOutput))
+            }
         }
 
     override fun onPlaybackStatsReady(

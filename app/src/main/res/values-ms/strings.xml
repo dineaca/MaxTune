@@ -1218,4 +1218,21 @@
     <string name="login_use_device_account">Guna akaun pada peranti ini</string>
     <string name="play_video_as_official_audio">Main video sebagai audio rasmi</string>
     <string name="play_video_as_official_audio_desc">Gantikan video muzik dengan versi rasmi lagu, dan main video hanya jika tiada versi audio</string>
+    <string name="usb_bit_perfect">Output bit-perfect DAC USB</string>
+    <string name="usb_bit_perfect_desc">Hantar audio ke DAC USB tanpa diubah, pada kadar sampel dan kedalaman bit asal setiap lagu. Semasa DAC digunakan, resap silang, langkau senyap dan offload audio dijeda, manakala penyama, penormalan dan kelajuan main balik tidak digunakan.</string>
+    <string name="usb_bit_perfect_driver">Pemacu output</string>
+    <string name="usb_bit_perfect_driver_desc">Pengadun Android memerlukan Android 14 dan menyerahkan kawalan kelantangan kepada DAC, jadi tetapkan kelantangan pada DAC dahulu. Pemacu langsung berfungsi pada mana-mana versi Android, menetapkan kelantangan DAC itu sendiri dan menghalang apl lain daripada menggunakan DAC semasa ia dimainkan.</string>
+    <string name="usb_bit_perfect_driver_android">Pengadun bit-perfect Android</string>
+    <string name="usb_bit_perfect_driver_direct">Pemacu USB langsung</string>
+    <string name="usb_dac_volume">Kelantangan DAC</string>
+    <string name="usb_bit_perfect_fixed_volume">Benarkan DAC tanpa kawalan kelantangan</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">Mainkan pada tahap penuh apabila DAC tiada kawalan kelantangan perkakasan. Perlahankan kelantangan pada DAC atau penguat dahulu.</string>
+    <string name="usb_bit_perfect_status">Status output</string>
+    <string name="usb_bit_perfect_status_no_dac">Tiada DAC USB disambungkan. Main balik menggunakan output standard.</string>
+    <string name="usb_bit_perfect_status_ready">%1$s telah disambungkan. Output bit-perfect bermula dengan lagu serasi seterusnya.</string>
+    <string name="usb_bit_perfect_status_active">Bit-perfect ke %1$s · %2$s kHz / %3$d-bit</string>
+    <string name="usb_bit_perfect_status_inexact">Terus ke %1$s · %2$s kHz / %3$d-bit. Sumber ini bukan PCM integer, jadi sampel dibundarkan.</string>
+    <string name="usb_bit_perfect_status_permission">Ketik untuk membenarkan akses USB kepada %1$s.</string>
+    <string name="usb_bit_perfect_status_no_volume">%1$s tiada kawalan kelantangan perkakasan. Hidupkan “Benarkan DAC tanpa kawalan kelantangan” untuk menggunakannya. Main balik menggunakan output standard.</string>
+    <string name="usb_bit_perfect_status_fallback">%1$s tidak dapat memainkan lagu ini secara bit-perfect. Main balik menggunakan output standard.</string>
 </resources>

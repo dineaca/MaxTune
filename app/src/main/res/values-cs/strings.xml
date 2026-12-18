@@ -1270,4 +1270,21 @@
     <string name="login_use_device_account">Použít účet v tomto zařízení</string>
     <string name="play_video_as_official_audio">Přehrávat videa jako oficiální zvuk</string>
     <string name="play_video_as_official_audio_desc">Nahradí hudební videa oficiální verzí skladby a video přehraje, jen když zvuková verze neexistuje</string>
+    <string name="usb_bit_perfect">Bit-perfect výstup do USB DAC</string>
+    <string name="usb_bit_perfect_desc">Odesílá zvuk do USB DAC beze změn, v původní vzorkovací frekvenci a bitové hloubce každé skladby. Během používání DAC se pozastaví prolínání, přeskakování ticha a audio offload a ekvalizér, normalizace ani rychlost přehrávání se neuplatňují.</string>
+    <string name="usb_bit_perfect_driver">Výstupní ovladač</string>
+    <string name="usb_bit_perfect_driver_desc">Mixér systému Android vyžaduje Android 14 a hlasitost ponechává na DAC, proto ji nejprve nastavte na něm. Přímý ovladač funguje v jakékoli verzi Androidu, nastavuje vlastní hlasitost DAC a během přehrávání brání ostatním aplikacím v jeho použití.</string>
+    <string name="usb_bit_perfect_driver_android">Bit-perfect mixér systému Android</string>
+    <string name="usb_bit_perfect_driver_direct">Přímý ovladač USB</string>
+    <string name="usb_dac_volume">Hlasitost DAC</string>
+    <string name="usb_bit_perfect_fixed_volume">Povolit DAC bez ovládání hlasitosti</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">Přehrávat na plnou úroveň, pokud DAC nemá hardwarové ovládání hlasitosti. Nejprve ztlumte hlasitost na DAC nebo zesilovači.</string>
+    <string name="usb_bit_perfect_status">Stav výstupu</string>
+    <string name="usb_bit_perfect_status_no_dac">Není připojen žádný USB DAC. Přehrávání používá standardní výstup.</string>
+    <string name="usb_bit_perfect_status_ready">Zařízení %1$s je připojeno. Bit-perfect výstup začne další kompatibilní skladbou.</string>
+    <string name="usb_bit_perfect_status_active">Bit-perfect do zařízení %1$s · %2$s kHz / %3$d bitů</string>
+    <string name="usb_bit_perfect_status_inexact">Přímo do zařízení %1$s · %2$s kHz / %3$d bitů. Tento zdroj není celočíselné PCM, proto se vzorky zaokrouhlují.</string>
+    <string name="usb_bit_perfect_status_permission">Klepnutím povolíte přístup USB k zařízení %1$s.</string>
+    <string name="usb_bit_perfect_status_no_volume">Zařízení %1$s nemá hardwarové ovládání hlasitosti. Pro jeho použití zapněte „Povolit DAC bez ovládání hlasitosti“. Přehrávání používá standardní výstup.</string>
+    <string name="usb_bit_perfect_status_fallback">Zařízení %1$s nemůže tuto skladbu přehrát bit-perfect. Přehrávání používá standardní výstup.</string>
 </resources>

@@ -1226,4 +1226,21 @@
     <string name="login_use_device_account">Dùng tài khoản trên thiết bị này</string>
     <string name="play_video_as_official_audio">Phát video dưới dạng âm thanh chính thức</string>
     <string name="play_video_as_official_audio_desc">Thay video âm nhạc bằng phiên bản chính thức của bài hát và chỉ phát video khi không có bản âm thanh</string>
+    <string name="usb_bit_perfect">Đầu ra bit-perfect qua USB DAC</string>
+    <string name="usb_bit_perfect_desc">Gửi âm thanh đến USB DAC mà không thay đổi, theo đúng tần số lấy mẫu và độ sâu bit của từng bài. Khi đang dùng DAC, chuyển bài mượt (crossfade), bỏ qua khoảng lặng và giảm tải âm thanh sẽ tạm dừng, còn bộ cân bằng, chuẩn hóa âm lượng và tốc độ phát sẽ không được áp dụng.</string>
+    <string name="usb_bit_perfect_driver">Trình điều khiển đầu ra</string>
+    <string name="usb_bit_perfect_driver_desc">Bộ trộn của Android cần Android 14 và để DAC điều chỉnh âm lượng, vì vậy hãy đặt âm lượng trên DAC trước. Trình điều khiển trực tiếp hoạt động trên mọi phiên bản Android, điều chỉnh âm lượng riêng của DAC và không cho ứng dụng khác dùng DAC trong khi phát.</string>
+    <string name="usb_bit_perfect_driver_android">Bộ trộn bit-perfect của Android</string>
+    <string name="usb_bit_perfect_driver_direct">Trình điều khiển USB trực tiếp</string>
+    <string name="usb_dac_volume">Âm lượng DAC</string>
+    <string name="usb_bit_perfect_fixed_volume">Cho phép DAC không có điều khiển âm lượng</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">Phát ở mức tối đa khi DAC không có âm lượng phần cứng. Hãy giảm âm lượng trên DAC hoặc bộ khuếch đại trước.</string>
+    <string name="usb_bit_perfect_status">Trạng thái đầu ra</string>
+    <string name="usb_bit_perfect_status_no_dac">Chưa kết nối USB DAC. Đang phát qua đầu ra tiêu chuẩn.</string>
+    <string name="usb_bit_perfect_status_ready">Đã kết nối %1$s. Đầu ra bit-perfect sẽ bắt đầu từ bài tương thích tiếp theo.</string>
+    <string name="usb_bit_perfect_status_active">Bit-perfect đến %1$s · %2$s kHz / %3$d-bit</string>
+    <string name="usb_bit_perfect_status_inexact">Trực tiếp đến %1$s · %2$s kHz / %3$d-bit. Nguồn này không phải PCM số nguyên nên các mẫu được làm tròn.</string>
+    <string name="usb_bit_perfect_status_permission">Nhấn để cho phép truy cập USB vào %1$s.</string>
+    <string name="usb_bit_perfect_status_no_volume">%1$s không có điều khiển âm lượng phần cứng. Hãy bật “Cho phép DAC không có điều khiển âm lượng” để sử dụng. Đang phát qua đầu ra tiêu chuẩn.</string>
+    <string name="usb_bit_perfect_status_fallback">%1$s không thể phát bài này ở chế độ bit-perfect. Đang phát qua đầu ra tiêu chuẩn.</string>
 </resources>

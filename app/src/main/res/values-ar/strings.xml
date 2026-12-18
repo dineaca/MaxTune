@@ -1305,4 +1305,21 @@
     <string name="login_use_device_account">استخدام حساب على هذا الجهاز</string>
     <string name="play_video_as_official_audio">تشغيل الفيديوهات كصوت رسمي</string>
     <string name="play_video_as_official_audio_desc">استبدال الفيديوهات الموسيقية بنسخة الأغنية الرسمية، وتشغيل الفيديو فقط عند عدم وجود نسخة صوتية</string>
+    <string name="usb_bit_perfect">إخراج Bit-perfect عبر USB DAC</string>
+    <string name="usb_bit_perfect_desc">إرسال الصوت إلى USB DAC دون تغيير، بمعدل العينة وعمق البت الخاصين بكل مقطع. أثناء استخدام DAC، يتوقف التلاشي المتقاطع وتخطي الصمت وتفريغ معالجة الصوت (offload) مؤقتًا، ولا يُطبَّق المعادل والتسوية وسرعة التشغيل.</string>
+    <string name="usb_bit_perfect_driver">برنامج تشغيل الإخراج</string>
+    <string name="usb_bit_perfect_driver_desc">يتطلب مازج Android الإصدار Android 14 ويترك التحكم في مستوى الصوت لـ DAC، لذا اضبطه هناك أولًا. يعمل برنامج التشغيل المباشر على أي إصدار من Android، ويضبط مستوى صوت DAC نفسه، ويمنع التطبيقات الأخرى من استخدام DAC أثناء التشغيل.</string>
+    <string name="usb_bit_perfect_driver_android">مازج Bit-perfect من Android</string>
+    <string name="usb_bit_perfect_driver_direct">برنامج تشغيل USB مباشر</string>
+    <string name="usb_dac_volume">مستوى صوت DAC</string>
+    <string name="usb_bit_perfect_fixed_volume">السماح بأجهزة DAC بدون تحكم في مستوى الصوت</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">التشغيل بالمستوى الكامل عندما لا يحتوي DAC على تحكم مادي في مستوى الصوت. اخفض مستوى الصوت على DAC أو المضخم أولًا.</string>
+    <string name="usb_bit_perfect_status">حالة الإخراج</string>
+    <string name="usb_bit_perfect_status_no_dac">لا يوجد USB DAC متصل. يستخدم التشغيل الإخراج القياسي.</string>
+    <string name="usb_bit_perfect_status_ready">%1$s متصل. يبدأ إخراج Bit-perfect مع المقطع المتوافق التالي.</string>
+    <string name="usb_bit_perfect_status_active">Bit-perfect إلى %1$s · %2$s kHz / %3$d بت</string>
+    <string name="usb_bit_perfect_status_inexact">مباشر إلى %1$s · %2$s kHz / %3$d بت. هذا المصدر ليس PCM بأعداد صحيحة، لذا تُقرَّب العينات.</string>
+    <string name="usb_bit_perfect_status_permission">انقر للسماح بوصول USB إلى %1$s.</string>
+    <string name="usb_bit_perfect_status_no_volume">لا يحتوي %1$s على تحكم مادي في مستوى الصوت. فعّل «السماح بأجهزة DAC بدون تحكم في مستوى الصوت» لاستخدامه. يستخدم التشغيل الإخراج القياسي.</string>
+    <string name="usb_bit_perfect_status_fallback">لا يستطيع %1$s تشغيل هذا المقطع بنمط Bit-perfect. يستخدم التشغيل الإخراج القياسي.</string>
 </resources>

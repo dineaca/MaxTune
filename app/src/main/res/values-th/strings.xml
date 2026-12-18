@@ -1220,4 +1220,21 @@
     <string name="login_use_device_account">ใช้บัญชีบนอุปกรณ์นี้</string>
     <string name="play_video_as_official_audio">เล่นวิดีโอเป็นเสียงทางการ</string>
     <string name="play_video_as_official_audio_desc">แทนที่มิวสิกวิดีโอด้วยเพลงเวอร์ชันทางการ และเล่นวิดีโอเฉพาะเมื่อไม่มีเวอร์ชันเสียง</string>
+    <string name="usb_bit_perfect">เอาต์พุต bit-perfect ผ่าน USB DAC</string>
+    <string name="usb_bit_perfect_desc">ส่งเสียงไปยัง USB DAC โดยไม่เปลี่ยนแปลง ตามอัตราสุ่มตัวอย่างและความลึกบิตของแต่ละแทร็ก ขณะใช้ DAC การเฟดข้ามเพลง การข้ามช่วงเงียบ และการออฟโหลดเสียงจะหยุดชั่วคราว ส่วนอีควอไลเซอร์ การปรับระดับเสียงให้เท่ากัน และความเร็วในการเล่นจะไม่มีผล</string>
+    <string name="usb_bit_perfect_driver">ไดรเวอร์เอาต์พุต</string>
+    <string name="usb_bit_perfect_driver_desc">มิกเซอร์ของ Android ต้องใช้ Android 14 และปล่อยให้ DAC ควบคุมระดับเสียง จึงควรตั้งระดับเสียงที่ DAC ก่อน ไดรเวอร์โดยตรงใช้ได้กับ Android ทุกเวอร์ชัน ปรับระดับเสียงของ DAC เอง และกันไม่ให้แอปอื่นใช้ DAC ขณะเล่น</string>
+    <string name="usb_bit_perfect_driver_android">มิกเซอร์ bit-perfect ของ Android</string>
+    <string name="usb_bit_perfect_driver_direct">ไดรเวอร์ USB โดยตรง</string>
+    <string name="usb_dac_volume">ระดับเสียง DAC</string>
+    <string name="usb_bit_perfect_fixed_volume">อนุญาต DAC ที่ไม่มีการควบคุมระดับเสียง</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">เล่นที่ระดับเสียงเต็มเมื่อ DAC ไม่มีตัวปรับระดับเสียงฮาร์ดแวร์ ลดระดับเสียงที่ DAC หรือแอมป์ก่อน</string>
+    <string name="usb_bit_perfect_status">สถานะเอาต์พุต</string>
+    <string name="usb_bit_perfect_status_no_dac">ไม่ได้เชื่อมต่อ USB DAC การเล่นใช้เอาต์พุตมาตรฐาน</string>
+    <string name="usb_bit_perfect_status_ready">เชื่อมต่อ %1$s แล้ว เอาต์พุต bit-perfect จะเริ่มในแทร็กถัดไปที่รองรับ</string>
+    <string name="usb_bit_perfect_status_active">Bit-perfect ไปยัง %1$s · %2$s kHz / %3$d-bit</string>
+    <string name="usb_bit_perfect_status_inexact">ส่งตรงไปยัง %1$s · %2$s kHz / %3$d-bit แหล่งเสียงนี้ไม่ใช่ PCM แบบจำนวนเต็ม จึงมีการปัดเศษตัวอย่างเสียง</string>
+    <string name="usb_bit_perfect_status_permission">แตะเพื่ออนุญาตการเข้าถึง USB ของ %1$s</string>
+    <string name="usb_bit_perfect_status_no_volume">%1$s ไม่มีการควบคุมระดับเสียงฮาร์ดแวร์ เปิด “อนุญาต DAC ที่ไม่มีการควบคุมระดับเสียง” เพื่อใช้งาน การเล่นใช้เอาต์พุตมาตรฐาน</string>
+    <string name="usb_bit_perfect_status_fallback">%1$s ไม่สามารถเล่นแทร็กนี้แบบ bit-perfect ได้ การเล่นใช้เอาต์พุตมาตรฐาน</string>
 </resources>

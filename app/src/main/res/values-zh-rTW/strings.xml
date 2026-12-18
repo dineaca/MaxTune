@@ -1220,4 +1220,21 @@
     <string name="login_use_device_account">使用此裝置上的帳戶</string>
     <string name="play_video_as_official_audio">將影片以官方音訊播放</string>
     <string name="play_video_as_official_audio_desc">以歌曲的官方音訊版本取代音樂影片，只有在沒有音訊版本時才播放影片</string>
+    <string name="usb_bit_perfect">USB DAC 位元完美輸出</string>
+    <string name="usb_bit_perfect_desc">將音訊原封不動傳送至 USB DAC，並使用每首曲目本身的取樣率與位元深度。使用 DAC 時，交叉淡化、略過靜音和音訊卸載會暫停，等化器、音量標準化和播放速度則不會套用。</string>
+    <string name="usb_bit_perfect_driver">輸出驅動程式</string>
+    <string name="usb_bit_perfect_driver_desc">Android 混音器需要 Android 14，並將音量交由 DAC 控制，因此請先在 DAC 上設定音量。直接驅動程式適用於任何 Android 版本，可調整 DAC 本身的音量，並在播放時獨占 DAC，不讓其他應用程式使用。</string>
+    <string name="usb_bit_perfect_driver_android">Android 位元完美混音器</string>
+    <string name="usb_bit_perfect_driver_direct">USB 直接驅動程式</string>
+    <string name="usb_dac_volume">DAC 音量</string>
+    <string name="usb_bit_perfect_fixed_volume">允許沒有音量控制的 DAC</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">DAC 沒有硬體音量時，以最大音量播放。請先調低 DAC 或擴大機的音量。</string>
+    <string name="usb_bit_perfect_status">輸出狀態</string>
+    <string name="usb_bit_perfect_status_no_dac">未連接 USB DAC。目前使用標準輸出播放。</string>
+    <string name="usb_bit_perfect_status_ready">已連接 %1$s。位元完美輸出將從下一首相容曲目開始。</string>
+    <string name="usb_bit_perfect_status_active">位元完美輸出至 %1$s · %2$s kHz / %3$d-bit</string>
+    <string name="usb_bit_perfect_status_inexact">直接輸出至 %1$s · %2$s kHz / %3$d-bit。此音源不是整數 PCM，因此取樣會經過捨入。</string>
+    <string name="usb_bit_perfect_status_permission">輕觸以允許 %1$s 的 USB 存取權。</string>
+    <string name="usb_bit_perfect_status_no_volume">%1$s 沒有硬體音量控制。請開啟「允許沒有音量控制的 DAC」以使用此裝置。目前使用標準輸出播放。</string>
+    <string name="usb_bit_perfect_status_fallback">%1$s 無法以位元完美方式播放此曲目。目前使用標準輸出播放。</string>
 </resources>

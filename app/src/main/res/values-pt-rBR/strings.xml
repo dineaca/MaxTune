@@ -1254,4 +1254,21 @@
     <string name="login_use_device_account">Usar uma conta deste dispositivo</string>
     <string name="play_video_as_official_audio">Tocar vídeos como áudio oficial</string>
     <string name="play_video_as_official_audio_desc">Troca os clipes pela versão oficial da música e só toca o vídeo quando não existe versão em áudio</string>
+    <string name="usb_bit_perfect">Saída bit-perfect para DAC USB</string>
+    <string name="usb_bit_perfect_desc">Envia o áudio para um DAC USB sem alterações, na taxa de amostragem e profundidade de bits originais de cada faixa. Enquanto o DAC estiver em uso, o crossfade, o recurso de pular silêncio e o offload de áudio ficam pausados, e o equalizador, a normalização e a velocidade de reprodução não são aplicados.</string>
+    <string name="usb_bit_perfect_driver">Driver de saída</string>
+    <string name="usb_bit_perfect_driver_desc">O mixer do Android requer o Android 14 e deixa o volume por conta do DAC, então ajuste-o lá primeiro. O driver direto funciona em qualquer versão do Android, ajusta o volume do próprio DAC e reserva o DAC com exclusividade durante a reprodução, impedindo o uso por outros apps.</string>
+    <string name="usb_bit_perfect_driver_android">Mixer bit-perfect do Android</string>
+    <string name="usb_bit_perfect_driver_direct">Driver USB direto</string>
+    <string name="usb_dac_volume">Volume do DAC</string>
+    <string name="usb_bit_perfect_fixed_volume">Permitir DACs sem controle de volume</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">Toca no nível máximo quando o DAC não tem controle de volume por hardware. Abaixe primeiro o volume no DAC ou no amplificador.</string>
+    <string name="usb_bit_perfect_status">Status da saída</string>
+    <string name="usb_bit_perfect_status_no_dac">Nenhum DAC USB conectado. A reprodução usa a saída padrão.</string>
+    <string name="usb_bit_perfect_status_ready">%1$s está conectado. A saída bit-perfect começa na próxima faixa compatível.</string>
+    <string name="usb_bit_perfect_status_active">Bit-perfect para %1$s · %2$s kHz / %3$d bits</string>
+    <string name="usb_bit_perfect_status_inexact">Direto para %1$s · %2$s kHz / %3$d bits. Esta fonte não é PCM inteiro, então as amostras são arredondadas.</string>
+    <string name="usb_bit_perfect_status_permission">Toque para permitir o acesso USB a %1$s.</string>
+    <string name="usb_bit_perfect_status_no_volume">%1$s não tem controle de volume por hardware. Ative “Permitir DACs sem controle de volume” para usá-lo. A reprodução usa a saída padrão.</string>
+    <string name="usb_bit_perfect_status_fallback">%1$s não consegue reproduzir esta faixa em bit-perfect. A reprodução usa a saída padrão.</string>
 </resources>

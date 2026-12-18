@@ -1219,4 +1219,21 @@
     <string name="login_use_device_account">Gunakan akun di perangkat ini</string>
     <string name="play_video_as_official_audio">Putar video sebagai audio resmi</string>
     <string name="play_video_as_official_audio_desc">Ganti video musik dengan versi resmi lagunya, dan putar video hanya jika tidak ada versi audio</string>
+    <string name="usb_bit_perfect">Output bit-perfect DAC USB</string>
+    <string name="usb_bit_perfect_desc">Kirim audio ke DAC USB tanpa diubah, pada laju sampel dan kedalaman bit asli setiap lagu. Selama DAC digunakan, crossfade, lewati keheningan, dan audio offload dijeda, serta equalizer, normalisasi, dan kecepatan pemutaran tidak diterapkan.</string>
+    <string name="usb_bit_perfect_driver">Driver output</string>
+    <string name="usb_bit_perfect_driver_desc">Mixer Android memerlukan Android 14 dan menyerahkan volume ke DAC, jadi atur volume di sana terlebih dahulu. Driver langsung berfungsi di versi Android apa pun, mengatur volume DAC itu sendiri, dan mencegah aplikasi lain memakai DAC selama memutar.</string>
+    <string name="usb_bit_perfect_driver_android">Mixer bit-perfect Android</string>
+    <string name="usb_bit_perfect_driver_direct">Driver USB langsung</string>
+    <string name="usb_dac_volume">Volume DAC</string>
+    <string name="usb_bit_perfect_fixed_volume">Izinkan DAC tanpa kontrol volume</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">Putar pada level penuh jika DAC tidak memiliki kontrol volume hardware. Kecilkan dulu volume di DAC atau amplifier.</string>
+    <string name="usb_bit_perfect_status">Status output</string>
+    <string name="usb_bit_perfect_status_no_dac">Tidak ada DAC USB yang terhubung. Pemutaran menggunakan output standar.</string>
+    <string name="usb_bit_perfect_status_ready">%1$s terhubung. Output bit-perfect dimulai dari lagu kompatibel berikutnya.</string>
+    <string name="usb_bit_perfect_status_active">Bit-perfect ke %1$s · %2$s kHz / %3$d-bit</string>
+    <string name="usb_bit_perfect_status_inexact">Langsung ke %1$s · %2$s kHz / %3$d-bit. Sumber ini bukan PCM integer, jadi sampel dibulatkan.</string>
+    <string name="usb_bit_perfect_status_permission">Ketuk untuk mengizinkan akses USB ke %1$s.</string>
+    <string name="usb_bit_perfect_status_no_volume">%1$s tidak memiliki kontrol volume hardware. Aktifkan “Izinkan DAC tanpa kontrol volume” untuk menggunakannya. Pemutaran menggunakan output standar.</string>
+    <string name="usb_bit_perfect_status_fallback">%1$s tidak dapat memutar lagu ini secara bit-perfect. Pemutaran menggunakan output standar.</string>
 </resources>

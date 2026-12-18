@@ -1237,4 +1237,21 @@
     <string name="login_use_device_account">अस्मिन् उपकरणे विद्यमानां खातां प्रयोजयतु</string>
     <string name="play_video_as_official_audio">चलचित्राणि आधिकारिकध्वनिरूपेण वादय</string>
     <string name="play_video_as_official_audio_desc">सङ्गीतचलचित्रस्य स्थाने गीतस्य आधिकारिकसंस्करणं वादय, ध्वनिसंस्करणं नास्ति चेत् एव चलचित्रं वादय</string>
+    <string name="usb_bit_perfect">USB DAC बिट्-परिपूर्ण-निर्गमः</string>
+    <string name="usb_bit_perfect_desc">प्रत्येकस्य गीतस्य स्वकीयेन प्रतिदर्शदरेण बिट्-गभीरतया च ध्वनिम् अपरिवर्तितं USB DAC प्रति प्रेषयतु। DAC-उपयोगकाले क्रॉसफेड्, मौनलङ्घनं, ध्वनि-अफ्लोड् च स्थगितानि भवन्ति, समीकरणयन्त्रं, सामान्यीकरणं, वादनवेगः च न प्रवर्तन्ते।</string>
+    <string name="usb_bit_perfect_driver">निर्गम-चालकः</string>
+    <string name="usb_bit_perfect_driver_desc">Android-मिश्रकाय Android 14 आवश्यकम्, सः ध्वनिमात्रां DAC-उपरि त्यजति, अतः प्रथमं तत्र तां स्थापयतु। प्रत्यक्ष-चालकः Android-इत्यस्य सर्वेषु संस्करणेषु कार्यं करोति, DAC-इत्यस्य स्वकीयां ध्वनिमात्रां स्थापयति, वादनकाले च अन्यान् अनुप्रयोगान् DAC-उपयोगात् निवारयति।</string>
+    <string name="usb_bit_perfect_driver_android">Android बिट्-परिपूर्ण-मिश्रकः</string>
+    <string name="usb_bit_perfect_driver_direct">प्रत्यक्ष-USB-चालकः</string>
+    <string name="usb_dac_volume">DAC ध्वनिमात्रा</string>
+    <string name="usb_bit_perfect_fixed_volume">ध्वनिमात्रा-नियन्त्रणरहितान् DAC अनुमन्यताम्</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">यदा DAC-मध्ये यान्त्रिक-ध्वनिमात्रा नास्ति तदा पूर्णस्तरेण वादयतु। प्रथमं DAC-उपरि प्रवर्धके वा ध्वनिमात्रां न्यूनीकरोतु।</string>
+    <string name="usb_bit_perfect_status">निर्गम-स्थितिः</string>
+    <string name="usb_bit_perfect_status_no_dac">कोऽपि USB DAC न संयोजितः। वादनं मानक-निर्गमम् उपयुङ्क्ते।</string>
+    <string name="usb_bit_perfect_status_ready">%1$s संयोजितम्। बिट्-परिपूर्ण-निर्गमः अग्रिमेण सङ्गतेन गीतेन आरभ्यते।</string>
+    <string name="usb_bit_perfect_status_active">%1$s प्रति बिट्-परिपूर्णम् · %2$s kHz / %3$d-bit</string>
+    <string name="usb_bit_perfect_status_inexact">%1$s प्रति प्रत्यक्षम् · %2$s kHz / %3$d-bit। एषः स्रोतः पूर्णाङ्क-PCM नास्ति, अतः प्रतिदर्शाः सन्निकटीक्रियन्ते।</string>
+    <string name="usb_bit_perfect_status_permission">%1$s प्रति USB-प्रवेशम् अनुमन्तुं स्पृशतु।</string>
+    <string name="usb_bit_perfect_status_no_volume">%1$s-मध्ये यान्त्रिक-ध्वनिमात्रा-नियन्त्रणं नास्ति। तस्य उपयोगाय “ध्वनिमात्रा-नियन्त्रणरहितान् DAC अनुमन्यताम्” सक्रियं करोतु। वादनं मानक-निर्गमम् उपयुङ्क्ते।</string>
+    <string name="usb_bit_perfect_status_fallback">%1$s एतत् गीतं बिट्-परिपूर्णरूपेण वादयितुं न शक्नोति। वादनं मानक-निर्गमम् उपयुङ्क्ते।</string>
 </resources>

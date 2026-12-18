@@ -1270,4 +1270,21 @@
     <string name="login_use_device_account">Використати акаунт із цього пристрою</string>
     <string name="play_video_as_official_audio">Відтворювати кліпи як офіційне аудіо</string>
     <string name="play_video_as_official_audio_desc">Замінює музичні кліпи офіційною версією треку, а кліп відтворює, лише якщо аудіоверсії немає</string>
+    <string name="usb_bit_perfect">Вивід bit-perfect на USB DAC</string>
+    <string name="usb_bit_perfect_desc">Надсилати звук на USB DAC без змін, з власною частотою дискретизації та розрядністю кожного треку. Поки використовується DAC, плавний перехід, пропуск тиші та розвантаження аудіо призупиняються, а еквалайзер, нормалізація і швидкість відтворення не застосовуються.</string>
+    <string name="usb_bit_perfect_driver">Драйвер виводу</string>
+    <string name="usb_bit_perfect_driver_desc">Мікшер Android потребує Android 14 і залишає гучність на DAC, тож спершу налаштуйте її там. Прямий драйвер працює на будь-якій версії Android, керує власною гучністю DAC і не дає іншим застосункам користуватися DAC під час відтворення.</string>
+    <string name="usb_bit_perfect_driver_android">Мікшер bit-perfect Android</string>
+    <string name="usb_bit_perfect_driver_direct">Прямий USB-драйвер</string>
+    <string name="usb_dac_volume">Гучність DAC</string>
+    <string name="usb_bit_perfect_fixed_volume">Дозволити DAC без регулювання гучності</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">Відтворювати на повному рівні, якщо DAC не має апаратної гучності. Спершу зменште гучність на DAC або підсилювачі.</string>
+    <string name="usb_bit_perfect_status">Стан виводу</string>
+    <string name="usb_bit_perfect_status_no_dac">USB DAC не підключено. Відтворення використовує стандартний вивід.</string>
+    <string name="usb_bit_perfect_status_ready">%1$s підключено. Вивід bit-perfect почнеться з наступного сумісного треку.</string>
+    <string name="usb_bit_perfect_status_active">Bit-perfect на %1$s · %2$s kHz / %3$d біт</string>
+    <string name="usb_bit_perfect_status_inexact">Напряму на %1$s · %2$s kHz / %3$d біт. Це джерело не є цілочисельним PCM, тому семпли округлюються.</string>
+    <string name="usb_bit_perfect_status_permission">Торкніться, щоб дозволити USB-доступ до %1$s.</string>
+    <string name="usb_bit_perfect_status_no_volume">%1$s не має апаратного регулювання гучності. Увімкніть «Дозволити DAC без регулювання гучності», щоб використовувати його. Відтворення використовує стандартний вивід.</string>
+    <string name="usb_bit_perfect_status_fallback">%1$s не може відтворити цей трек у режимі bit-perfect. Відтворення використовує стандартний вивід.</string>
 </resources>

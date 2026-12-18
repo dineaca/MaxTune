@@ -1270,4 +1270,21 @@
     <string name="login_use_device_account">Użyj konta z tego urządzenia</string>
     <string name="play_video_as_official_audio">Odtwarzaj teledyski jako oficjalne audio</string>
     <string name="play_video_as_official_audio_desc">Zastępuje teledyski oficjalną wersją utworu, a teledysk odtwarza tylko wtedy, gdy nie ma wersji audio</string>
+    <string name="usb_bit_perfect">Wyjście bit-perfect na USB DAC</string>
+    <string name="usb_bit_perfect_desc">Wysyłaj dźwięk do przetwornika USB DAC bez zmian, z oryginalną częstotliwością próbkowania i głębią bitową każdego utworu. Gdy DAC jest używany, przenikanie, pomijanie ciszy i odciążanie audio (offload) są wstrzymane, a korektor, normalizacja i prędkość odtwarzania nie są stosowane.</string>
+    <string name="usb_bit_perfect_driver">Sterownik wyjścia</string>
+    <string name="usb_bit_perfect_driver_desc">Mikser systemu Android wymaga systemu Android 14 i pozostawia regulację głośności przetwornikowi DAC, więc najpierw ustaw ją na nim. Sterownik bezpośredni działa w każdej wersji systemu Android, ustawia głośność samego DAC i podczas odtwarzania zajmuje DAC na wyłączność, blokując dostęp innym aplikacjom.</string>
+    <string name="usb_bit_perfect_driver_android">Mikser bit-perfect systemu Android</string>
+    <string name="usb_bit_perfect_driver_direct">Bezpośredni sterownik USB</string>
+    <string name="usb_dac_volume">Głośność DAC</string>
+    <string name="usb_bit_perfect_fixed_volume">Zezwalaj na DAC bez regulacji głośności</string>
+    <string name="usb_bit_perfect_fixed_volume_desc">Odtwarzaj z pełnym poziomem, gdy DAC nie ma sprzętowej regulacji głośności. Najpierw ścisz DAC lub wzmacniacz.</string>
+    <string name="usb_bit_perfect_status">Stan wyjścia</string>
+    <string name="usb_bit_perfect_status_no_dac">Nie podłączono przetwornika USB DAC. Odtwarzanie korzysta ze standardowego wyjścia.</string>
+    <string name="usb_bit_perfect_status_ready">Podłączono %1$s. Wyjście bit-perfect zacznie działać od następnego zgodnego utworu.</string>
+    <string name="usb_bit_perfect_status_active">Bit-perfect do %1$s · %2$s kHz / %3$d bit</string>
+    <string name="usb_bit_perfect_status_inexact">Bezpośrednio do %1$s · %2$s kHz / %3$d bit. To źródło nie jest całkowitoliczbowym PCM, więc próbki są zaokrąglane.</string>
+    <string name="usb_bit_perfect_status_permission">Dotknij, aby zezwolić na dostęp USB do %1$s.</string>
+    <string name="usb_bit_perfect_status_no_volume">%1$s nie ma sprzętowej regulacji głośności. Aby go używać, włącz „Zezwalaj na DAC bez regulacji głośności”. Odtwarzanie korzysta ze standardowego wyjścia.</string>
+    <string name="usb_bit_perfect_status_fallback">%1$s nie może odtworzyć tego utworu w trybie bit-perfect. Odtwarzanie korzysta ze standardowego wyjścia.</string>
 </resources>
