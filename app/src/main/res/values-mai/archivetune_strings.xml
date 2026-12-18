@@ -1041,4 +1041,8 @@
     <string name="lyrics_sync_offset_applies_per_song">मात्र एहि गीत पर लागू</string>
     <string name="lyrics_global_sync_offset">ग्लोबल सिंक ऑफसेट</string>
     <string name="lyrics_global_sync_offset_global_only">सिंक ऑफसेट मोड ग्लोबल रहला पर उपलब्ध</string>
+    <string name="lyrics_searching_lyrics_providers">गीतक बोल प्रदातामे खोजल जा रहल अछि…</string>
+    <string name="lyrics_source_label">स्रोत: %1$s</string>
+    <string name="lyrics_source_embedded">फाइलमे समाहित</string>
+    <string name="lyrics_refetch_failed">गीतक बोल रिफ्रेश नहि भ\' सकल। अपन कनेक्शन जाँचू आ फेर प्रयास करू।</string>
 </resources>

@@ -1041,4 +1041,8 @@
     <string name="lyrics_sync_offset_applies_per_song">Csak erre a dalra vonatkozik</string>
     <string name="lyrics_global_sync_offset">Globális szinkroneltolás</string>
     <string name="lyrics_global_sync_offset_global_only">Akkor érhető el, ha a szinkroneltolás módja Globális</string>
+    <string name="lyrics_searching_lyrics_providers">Keresés a dalszövegforrásokban…</string>
+    <string name="lyrics_source_label">Forrás: %1$s</string>
+    <string name="lyrics_source_embedded">A fájlba ágyazva</string>
+    <string name="lyrics_refetch_failed">Nem sikerült frissíteni a dalszöveget. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
 </resources>

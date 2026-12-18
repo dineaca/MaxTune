@@ -614,7 +614,7 @@
     <string name="max_song_cache_size">زیادہ سے زیادہ گیت کے کیش کی مقدار</string>
     <string name="clear_song_cache">گیت کے کیش کو صاف کریں</string>
     <string name="clear_lyrics_cache">بول کے کیش کو صاف کریں</string>
-    <string name="clear_lyrics_cache_confirm">کیا آپ سچ میں سارے بول کے کیش کو صاف کرنا چاہتے ہیں؟</string>
+    <string name="clear_lyrics_cache_confirm">ڈاؤن لوڈ کیے گئے بول ہٹا دیے جائیں گے اور ضرورت پڑنے پر دوبارہ لائے جائیں گے۔ آپ کے ترمیم کردہ، تلاش سے منتخب کردہ یا فائلوں میں شامل بول برقرار رہتے ہیں۔</string>
     <string name="paxsenix_stats">Parsenix API کے اعداد و شمار</string>
     <string name="uptime">جاگتے ہوئے کا وقت</string>
     <string name="total_requests">کل درخواستیں</string>

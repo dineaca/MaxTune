@@ -583,7 +583,7 @@
     <string name="max_song_cache_size">最大歌曲快取大小</string>
     <string name="clear_song_cache">清除歌曲快取</string>
     <string name="clear_lyrics_cache">清除歌詞快取</string>
-    <string name="clear_lyrics_cache_confirm">您確定要清除所有歌詞快取嗎？</string>
+    <string name="clear_lyrics_cache_confirm">已下載的歌詞將被移除，並在需要時重新取得。你編輯過、從搜尋中選取或內嵌於檔案中的歌詞會被保留。</string>
     <string name="paxsenix_stats">Paxsenix API 統計數據</string>
     <string name="uptime">正常運作時間</string>
     <string name="total_requests">請求總數</string>

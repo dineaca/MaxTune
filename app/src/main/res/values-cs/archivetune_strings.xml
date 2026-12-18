@@ -1067,4 +1067,8 @@
     <string name="lyrics_sync_offset_applies_per_song">Platí jen pro tuto skladbu</string>
     <string name="lyrics_global_sync_offset">Globální posun synchronizace</string>
     <string name="lyrics_global_sync_offset_global_only">Dostupné, když je režim posunu synchronizace Globální</string>
+    <string name="lyrics_searching_lyrics_providers">Prohledávání zdrojů textů…</string>
+    <string name="lyrics_source_label">Zdroj: %1$s</string>
+    <string name="lyrics_source_embedded">Vložený v souboru</string>
+    <string name="lyrics_refetch_failed">Text se nepodařilo obnovit. Zkontrolujte připojení a zkuste to znovu.</string>
 </resources>

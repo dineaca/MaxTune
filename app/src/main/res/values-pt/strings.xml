@@ -686,7 +686,7 @@
     <string name="max_song_cache_size">Tamanho máximo da cache de músicas</string>
     <string name="clear_song_cache">Limpar cache de músicas</string>
     <string name="clear_lyrics_cache">Limpar cache de letras</string>
-    <string name="clear_lyrics_cache_confirm">Tens a certeza de que desejas limpar toda a cache de letras?</string>
+    <string name="clear_lyrics_cache_confirm">As letras transferidas serão removidas e obtidas novamente quando necessário. As letras que editou, escolheu na pesquisa ou que estão incorporadas em ficheiros são mantidas.</string>
     <string name="paxsenix_stats">Estatísticas da API Paxsenix</string>
     <string name="uptime">Tempo ativo</string>
     <string name="total_requests">Total de solicitações</string>

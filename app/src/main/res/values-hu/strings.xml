@@ -814,7 +814,7 @@
     <string name="max_song_cache_size">Szám-gyorsítótár maximális mérete</string>
     <string name="clear_song_cache">Szám-gyorsítótár törlése</string>
     <string name="clear_lyrics_cache">Dalszöveg-gyorsítótár törlése</string>
-    <string name="clear_lyrics_cache_confirm">Biztosan törölni szeretnéd a teljes dalszöveg-gyorsítótárat?</string>
+    <string name="clear_lyrics_cache_confirm">A letöltött dalszövegek törlődnek, és szükség esetén újra letöltődnek. A szerkesztett, keresésből kiválasztott vagy fájlokba ágyazott dalszövegek megmaradnak.</string>
     <string name="paxsenix_stats">Paxsenix API statisztika</string>
     <string name="uptime">Üzemidő</string>
     <string name="total_requests">Összes kérés</string>

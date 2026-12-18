@@ -814,7 +814,7 @@
     <string name="max_song_cache_size">Pinakamataas na laki ng song cache</string>
     <string name="clear_song_cache">Burahin ang song cache</string>
     <string name="clear_lyrics_cache">Burahin ang lyrics cache</string>
-    <string name="clear_lyrics_cache_confirm">Sigurado ka bang gusto mong burahin ang lahat ng lyrics cache?</string>
+    <string name="clear_lyrics_cache_confirm">Aalisin ang mga na-download na lyrics at kukunin muli kapag kailangan. Pinapanatili ang mga lyrics na in-edit mo, pinili mula sa paghahanap, o naka-embed sa mga file.</string>
     <string name="paxsenix_stats">Estadistika ng Paxsenix API</string>
     <string name="uptime">Uptime</string>
     <string name="total_requests">Kabuuang Request</string>

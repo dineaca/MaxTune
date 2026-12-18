@@ -1041,4 +1041,8 @@
     <string name="lyrics_sync_offset_applies_per_song">Faqat shu qo‘shiqqa qo‘llanadi</string>
     <string name="lyrics_global_sync_offset">Umumiy sinxronlash siljishi</string>
     <string name="lyrics_global_sync_offset_global_only">Siljish rejimi Umumiy bo‘lganda mavjud</string>
+    <string name="lyrics_searching_lyrics_providers">Qo\'shiq matni manbalarida qidirilmoqda…</string>
+    <string name="lyrics_source_label">Manba: %1$s</string>
+    <string name="lyrics_source_embedded">Faylga joylangan</string>
+    <string name="lyrics_refetch_failed">Qo\'shiq matnini yangilab bo\'lmadi. Ulanishni tekshirib, qayta urinib ko\'ring.</string>
 </resources>

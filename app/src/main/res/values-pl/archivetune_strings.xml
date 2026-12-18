@@ -1067,4 +1067,8 @@
     <string name="lyrics_sync_offset_applies_per_song">Dotyczy tylko tego utworu</string>
     <string name="lyrics_global_sync_offset">Globalne przesunięcie synchronizacji</string>
     <string name="lyrics_global_sync_offset_global_only">Dostępne, gdy tryb przesunięcia to Globalny</string>
+    <string name="lyrics_searching_lyrics_providers">Przeszukiwanie źródeł tekstów…</string>
+    <string name="lyrics_source_label">Źródło: %1$s</string>
+    <string name="lyrics_source_embedded">Osadzony w pliku</string>
+    <string name="lyrics_refetch_failed">Nie udało się odświeżyć tekstu. Sprawdź połączenie i spróbuj ponownie.</string>
 </resources>

@@ -1053,4 +1053,8 @@
     <string name="lyrics_player_controls_hide_desc">Manter os controles de reprodução ocultos ao ver a letra.</string>
     <string name="lyrics_player_controls_auto_desc">Ocultar os controles de reprodução após 5 segundos. Toque na tela para mostrá-los novamente.</string>
     <string name="lyrics_player_controls_show_desc">Manter os controles de reprodução visíveis ao ver a letra.</string>
+    <string name="lyrics_searching_lyrics_providers">Buscando nos provedores de letras…</string>
+    <string name="lyrics_source_label">Fonte: %1$s</string>
+    <string name="lyrics_source_embedded">Incorporada no arquivo</string>
+    <string name="lyrics_refetch_failed">Não foi possível atualizar a letra. Verifique sua conexão e tente novamente.</string>
 </resources>

@@ -816,7 +816,7 @@
     <string name="max_song_cache_size">Maximale grootte van nummercache</string>
     <string name="clear_song_cache">Nummercache wissen</string>
     <string name="clear_lyrics_cache">Songtekstcache wissen</string>
-    <string name="clear_lyrics_cache_confirm">Weet je zeker dat je de volledige songtekstcache wilt wissen?</string>
+    <string name="clear_lyrics_cache_confirm">Gedownloade songteksten worden verwijderd en zo nodig opnieuw opgehaald. Songteksten die je hebt bewerkt, uit de zoekresultaten hebt gekozen of die in bestanden zijn ingesloten, blijven bewaard.</string>
     <string name="paxsenix_stats">Paxsenix API-statistieken</string>
     <string name="uptime">Uptime</string>
     <string name="total_requests">Totaal aantal verzoeken</string>

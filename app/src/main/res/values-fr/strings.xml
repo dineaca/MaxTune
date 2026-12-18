@@ -658,7 +658,7 @@
     <string name="paxsenix_spotify">Paxsenix : Spotify</string>
     <string name="paxsenix_musixmatch">Paxsenix : Musixmatch</string>
     <string name="clear_lyrics_cache">Vider le cache des paroles</string>
-    <string name="clear_lyrics_cache_confirm">Êtes-vous sûr de vouloir vider tout le cache des paroles ?</string>
+    <string name="clear_lyrics_cache_confirm">Les paroles téléchargées seront supprimées et récupérées à nouveau si nécessaire. Les paroles que vous avez modifiées, choisies dans la recherche ou intégrées aux fichiers sont conservées.</string>
     <string name="paxsenix_stats">Statistiques de l\'API Paxsenix</string>
     <string name="uptime">Temps de fonctionnement</string>
     <string name="total_requests">Nombre total de demandes</string>

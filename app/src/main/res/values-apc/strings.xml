@@ -883,7 +883,7 @@
     <string name="max_song_cache_size">الحد الأقصى لذاكرة الأغاني المؤقتة</string>
     <string name="clear_song_cache">مسح ذاكرة الأغاني المؤقتة</string>
     <string name="clear_lyrics_cache">مسح ذاكرة الكلمات المؤقتة</string>
-    <string name="clear_lyrics_cache_confirm">متأكد إنك بدك تمسح كل ذاكرة الكلمات المؤقتة؟</string>
+    <string name="clear_lyrics_cache_confirm">الكلمات يلي تنزّلت رح تنمسح وترجع تنجاب وقت الحاجة. الكلمات يلي عدّلتها أو اخترتها من البحث أو المضمّنة بالملفات بتضل محفوظة.</string>
     <string name="paxsenix_stats">إحصائيات Paxsenix API</string>
     <string name="uptime">مدة التشغيل</string>
     <string name="total_requests">إجمالي الطلبات</string>

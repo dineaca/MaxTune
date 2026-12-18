@@ -602,7 +602,7 @@
     <string name="smart_trimmer">Smart-Trimmer</string>
     <string name="smart_trimmer_description">Der Smart-Trimmer verwaltet den Bild- und Song-Cache dynamisch und löscht alte Einträge, um Speicherplatz zu sparen.</string>
     <string name="clear_lyrics_cache">Songtextcache leeren</string>
-    <string name="clear_lyrics_cache_confirm">Möchtest du wirklich den gesamten Songtext-Cache leeren?</string>
+    <string name="clear_lyrics_cache_confirm">Heruntergeladene Songtexte werden entfernt und bei Bedarf erneut abgerufen. Songtexte, die du bearbeitet, aus der Suche ausgewählt hast oder die in Dateien eingebettet sind, bleiben erhalten.</string>
     <string name="paxsenix_stats">Paxsenix-API-Statistik</string>
     <string name="uptime">Verfügbarkeit</string>
     <string name="total_requests">Gesamte Anfragen</string>

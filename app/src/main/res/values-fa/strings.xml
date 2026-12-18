@@ -815,7 +815,7 @@
     <string name="max_song_cache_size">حداکثر اندازه کش آهنگ</string>
     <string name="clear_song_cache">پاک کردن کش آهنگ</string>
     <string name="clear_lyrics_cache">پاک کردن کش ترانه</string>
-    <string name="clear_lyrics_cache_confirm">آیا مطمئن هستید که می‌خواهید کل کش ترانه را پاک کنید؟</string>
+    <string name="clear_lyrics_cache_confirm">متن‌های ترانهٔ بارگیری‌شده حذف می‌شوند و در صورت نیاز دوباره دریافت می‌شوند. متن‌هایی که ویرایش کرده‌اید، از جستجو انتخاب کرده‌اید یا در فایل‌ها جاسازی شده‌اند حفظ می‌شوند.</string>
     <string name="paxsenix_stats">آمار API سرویس Paxsenix</string>
     <string name="uptime">مدت فعالیت</string>
     <string name="total_requests">کل درخواست‌ها</string>

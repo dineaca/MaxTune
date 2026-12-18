@@ -1041,4 +1041,8 @@
     <string name="lyrics_sync_offset_applies_per_song">Tenê li ser vê stranê derbas dibe</string>
     <string name="lyrics_global_sync_offset">Cudahiya senkronîzasyonê ya giştî</string>
     <string name="lyrics_global_sync_offset_global_only">Dema ku moda cudahiyê Giştî be berdest e</string>
+    <string name="lyrics_searching_lyrics_providers">Di çavkaniyên gotinên stranan de tê gerîn…</string>
+    <string name="lyrics_source_label">Çavkanî: %1$s</string>
+    <string name="lyrics_source_embedded">Di pelê de bicihkirî</string>
+    <string name="lyrics_refetch_failed">Gotinên stranê nehatin nûkirin. Girêdana xwe kontrol bike û dîsa biceribîne.</string>
 </resources>

@@ -799,7 +799,7 @@
     <string name="max_song_cache_size">ขนาดแคชเพลงสูงสุด</string>
     <string name="clear_song_cache">ล้างแคชเพลง</string>
     <string name="clear_lyrics_cache">ล้างแคชเนื้อเพลง</string>
-    <string name="clear_lyrics_cache_confirm">คุณแน่ใจหรือไม่ว่าต้องการล้างแคชเนื้อเพลงทั้งหมด</string>
+    <string name="clear_lyrics_cache_confirm">เนื้อเพลงที่ดาวน์โหลดไว้จะถูกลบและดึงมาใหม่เมื่อจำเป็น เนื้อเพลงที่คุณแก้ไข เลือกจากการค้นหา หรือฝังอยู่ในไฟล์จะยังคงอยู่</string>
     <string name="paxsenix_stats">สถิติ API ของ Paxsenix</string>
     <string name="uptime">เวลาทำงาน</string>
     <string name="total_requests">คำขอทั้งหมด</string>

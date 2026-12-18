@@ -59,6 +59,7 @@ import moe.rukamori.archivetune.lyrics.translation.TranslateLyricsUseCase
 import moe.rukamori.archivetune.models.MediaMetadata
 import moe.rukamori.archivetune.utils.NetworkConnectivityObserver
 import moe.rukamori.archivetune.utils.dataStore
+import moe.rukamori.archivetune.utils.reportException
 import java.util.concurrent.atomic.AtomicLong
 import javax.inject.Inject
 
@@ -83,6 +84,9 @@ sealed interface LyricsSearchScreenState {
 data class LyricsSearchResultUiModel(
     val id: String,
     val providerName: String,
+    val providerUrl: String?,
+    val author: String?,
+    val authorUrl: String?,
     val lyrics: String,
     val preview: String,
     val lineCount: Int,
@@ -113,6 +117,12 @@ sealed interface LyricsTranslationScreenState {
     ) : LyricsTranslationScreenState
 }
 
+enum class LyricsRefetchResult {
+    Updated,
+    NotFound,
+    Unavailable,
+}
+
 @HiltViewModel
 class LyricsMenuViewModel
     @Inject
@@ -132,8 +142,8 @@ class LyricsMenuViewModel
         val lyricsSearchState: StateFlow<LyricsSearchScreenState> = _lyricsSearchState.asStateFlow()
         private val _isRefetching = MutableStateFlow(false)
         val isRefetching: StateFlow<Boolean> = _isRefetching.asStateFlow()
-        private val _refetchCompletionEvents = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
-        val refetchCompletionEvents: SharedFlow<Unit> = _refetchCompletionEvents.asSharedFlow()
+        private val _refetchCompletionEvents = MutableSharedFlow<LyricsRefetchResult>(extraBufferCapacity = 1)
+        val refetchCompletionEvents: SharedFlow<LyricsRefetchResult> = _refetchCompletionEvents.asSharedFlow()
         val isAiTranslating = MutableStateFlow(false)
 
         private val _lyricsTranslationState =
@@ -228,22 +238,52 @@ class LyricsMenuViewModel
             if (!_isRefetching.compareAndSet(expect = false, update = true)) return
 
             viewModelScope.launch(Dispatchers.IO) {
-                try {
-                    val lyrics = lyricsHelper.getLyrics(mediaMetadata, forceRefresh = true)
-                    database.withTransaction {
-                        replaceLyrics(
-                            id = mediaMetadata.id,
-                            lyrics = lyrics,
-                            source = LyricsEntity.Source.REMOTE.value,
-                        )
+                val result =
+                    try {
+                        val fetched = lyricsHelper.getLyrics(mediaMetadata, forceRefresh = true)
+                        when {
+                            fetched.isFound -> {
+                                database.withTransaction {
+                                    replaceLyrics(
+                                        id = mediaMetadata.id,
+                                        lyrics = fetched.lyrics,
+                                        source = LyricsEntity.Source.REMOTE.value,
+                                        provider = fetched.providerName,
+                                        providerUrl = fetched.providerUrl,
+                                        providerAuthor = fetched.author,
+                                        providerAuthorUrl = fetched.authorUrl,
+                                    )
+                                }
+                                LyricsRefetchResult.Updated
+                            }
+
+                            fetched.isConclusive -> {
+                                database.withTransaction {
+                                    saveFetchedLyrics(
+                                        id = mediaMetadata.id,
+                                        lyrics = fetched.lyrics,
+                                        provider = fetched.providerName,
+                                        providerUrl = fetched.providerUrl,
+                                        providerAuthor = fetched.author,
+                                        providerAuthorUrl = fetched.authorUrl,
+                                    )
+                                }
+                                LyricsRefetchResult.NotFound
+                            }
+
+                            else -> {
+                                LyricsRefetchResult.Unavailable
+                            }
+                        }
+                    } catch (e: CancellationException) {
+                        _isRefetching.value = false
+                        throw e
+                    } catch (e: Exception) {
+                        reportException(e)
+                        LyricsRefetchResult.Unavailable
                     }
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (_: Exception) {
-                } finally {
-                    _isRefetching.value = false
-                    _refetchCompletionEvents.tryEmit(Unit)
-                }
+                _isRefetching.value = false
+                _refetchCompletionEvents.tryEmit(result)
             }
         }
 
@@ -251,6 +291,10 @@ class LyricsMenuViewModel
             mediaMetadata: MediaMetadata,
             lyrics: String,
             source: LyricsEntity.Source = LyricsEntity.Source.USER_EDIT,
+            provider: String? = null,
+            providerUrl: String? = null,
+            providerAuthor: String? = null,
+            providerAuthorUrl: String? = null,
         ) {
             viewModelScope.launch(Dispatchers.IO) {
                 val lyricsToSave =
@@ -272,6 +316,10 @@ class LyricsMenuViewModel
                         id = mediaMetadata.id,
                         lyrics = lyricsToSave,
                         source = source.value,
+                        provider = provider,
+                        providerUrl = providerUrl,
+                        providerAuthor = providerAuthor,
+                        providerAuthorUrl = providerAuthorUrl,
                     )
                 }
             }
@@ -378,7 +426,7 @@ class LyricsMenuViewModel
                             return@launch
                         }
                         database.query {
-                            replaceLyrics(
+                            replaceLyricsKeepingProvider(
                                 id = mediaMetadata.id,
                                 lyrics = usableLyrics,
                                 source = LyricsEntity.Source.AI_TRANSLATION.value,
@@ -426,6 +474,9 @@ class LyricsMenuViewModel
             return LyricsSearchResultUiModel(
                 id = "${providerName}_${lyrics.hashCode()}_$index",
                 providerName = providerName,
+                providerUrl = providerUrl,
+                author = author,
+                authorUrl = authorUrl,
                 lyrics = lyrics,
                 preview = preview,
                 lineCount = lineCount,

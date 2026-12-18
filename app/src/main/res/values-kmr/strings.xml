@@ -814,7 +814,7 @@
     <string name="max_song_cache_size">Mezinahiya herî zêde ya pêşbîra stranan</string>
     <string name="clear_song_cache">Pêşbîra stranan paqij bike</string>
     <string name="clear_lyrics_cache">Pêşbîra gotinên stranê paqij bike</string>
-    <string name="clear_lyrics_cache_confirm">Tu bi rastî dixwazî hemû pêşbîra gotinên stranê paqij bikî?</string>
+    <string name="clear_lyrics_cache_confirm">Gotinên stranan ên daxistî dê werin rakirin û dema pêwîst be dîsa werin anîn. Gotinên ku te guhertine, ji lêgerînê hilbijartine an di pelan de bicihkirî ne têne parastin.</string>
     <string name="paxsenix_stats">Statîstîkên API ya Paxsenix</string>
     <string name="uptime">Dema xebatê</string>
     <string name="total_requests">Hemû daxwaz</string>

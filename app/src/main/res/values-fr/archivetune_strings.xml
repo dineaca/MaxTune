@@ -1054,4 +1054,8 @@
     <string name="lyrics_player_controls_hide_desc">Garder les commandes de lecture masquées pendant l\'affichage des paroles.</string>
     <string name="lyrics_player_controls_auto_desc">Masquer les commandes de lecture après 5 secondes. Touchez l\'écran pour les afficher à nouveau.</string>
     <string name="lyrics_player_controls_show_desc">Garder les commandes de lecture visibles pendant l\'affichage des paroles.</string>
+    <string name="lyrics_searching_lyrics_providers">Recherche auprès des sources de paroles…</string>
+    <string name="lyrics_source_label">Source : %1$s</string>
+    <string name="lyrics_source_embedded">Intégrées au fichier</string>
+    <string name="lyrics_refetch_failed">Impossible d\'actualiser les paroles. Vérifiez votre connexion et réessayez.</string>
 </resources>

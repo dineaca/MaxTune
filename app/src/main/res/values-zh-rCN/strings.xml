@@ -857,7 +857,7 @@
     <string name="eq_frequency_hertz">%1$d Hz</string>
     <string name="eq_frequency_kilohertz">%1$.1f kHz</string>
     <string name="clear_lyrics_cache">清除歌词缓存</string>
-    <string name="clear_lyrics_cache_confirm">确定要清除所有歌词缓存吗？</string>
+    <string name="clear_lyrics_cache_confirm">已下载的歌词将被删除，并在需要时重新获取。你编辑过、从搜索中选择或内嵌在文件中的歌词会被保留。</string>
     <string name="paxsenix_stats">Paxsenix API 状态</string>
     <string name="uptime">运行时间</string>
     <string name="total_requests">总请求数</string>

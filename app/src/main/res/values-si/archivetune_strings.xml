@@ -1041,4 +1041,8 @@
     <string name="lyrics_sync_offset_applies_per_song">මෙම ගීතයට පමණක් අදාළ වේ</string>
     <string name="lyrics_global_sync_offset">ගෝලීය සින්ක් ඕෆ්සෙට්</string>
     <string name="lyrics_global_sync_offset_global_only">සින්ක් ඕෆ්සෙට් ප්‍රකාරය ගෝලීය වූ විට ලබා ගත හැක</string>
+    <string name="lyrics_searching_lyrics_providers">පද රචනා සපයන්නන් අතර සොයමින්…</string>
+    <string name="lyrics_source_label">මූලාශ්‍රය: %1$s</string>
+    <string name="lyrics_source_embedded">ගොනුවේ කාවැද්දූ</string>
+    <string name="lyrics_refetch_failed">පද රචනය නැවුම් කළ නොහැකි විය. ඔබේ සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න.</string>
 </resources>

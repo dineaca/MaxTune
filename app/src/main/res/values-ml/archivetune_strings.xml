@@ -1041,4 +1041,8 @@
     <string name="lyrics_sync_offset_applies_per_song">ഈ പാട്ടിന് മാത്രം ബാധകം</string>
     <string name="lyrics_global_sync_offset">ആഗോള സിങ്ക് ഓഫ്സെറ്റ്</string>
     <string name="lyrics_global_sync_offset_global_only">സിങ്ക് ഓഫ്സെറ്റ് മോഡ് ആഗോളം ആയിരിക്കുമ്പോൾ ലഭ്യം</string>
+    <string name="lyrics_searching_lyrics_providers">വരികളുടെ ഉറവിടങ്ങളിൽ തിരയുന്നു…</string>
+    <string name="lyrics_source_label">ഉറവിടം: %1$s</string>
+    <string name="lyrics_source_embedded">ഫയലിൽ ഉൾച്ചേർത്തത്</string>
+    <string name="lyrics_refetch_failed">വരികൾ പുതുക്കാനായില്ല. കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.</string>
 </resources>

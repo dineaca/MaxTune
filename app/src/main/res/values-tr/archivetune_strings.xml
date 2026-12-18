@@ -1042,4 +1042,8 @@
     <string name="lyrics_player_controls_hide_desc">Şarkı sözlerini görüntülerken oynatma kontrollerini gizli tut.</string>
     <string name="lyrics_player_controls_auto_desc">Oynatma kontrollerini 5 saniye sonra gizle. Tekrar göstermek için ekrana dokun.</string>
     <string name="lyrics_player_controls_show_desc">Şarkı sözlerini görüntülerken oynatma kontrollerini görünür tut.</string>
+    <string name="lyrics_searching_lyrics_providers">Şarkı sözü kaynaklarında aranıyor…</string>
+    <string name="lyrics_source_label">Kaynak: %1$s</string>
+    <string name="lyrics_source_embedded">Dosyaya gömülü</string>
+    <string name="lyrics_refetch_failed">Şarkı sözleri yenilenemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
 </resources>

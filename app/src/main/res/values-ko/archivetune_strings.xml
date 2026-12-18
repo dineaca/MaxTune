@@ -1027,4 +1027,8 @@
     <string name="lyrics_sync_offset_applies_per_song">이 곡에만 적용</string>
     <string name="lyrics_global_sync_offset">전체 싱크 오프셋</string>
     <string name="lyrics_global_sync_offset_global_only">싱크 오프셋 모드가 전체일 때 사용 가능</string>
+    <string name="lyrics_searching_lyrics_providers">가사 제공처에서 검색 중…</string>
+    <string name="lyrics_source_label">출처: %1$s</string>
+    <string name="lyrics_source_embedded">파일에 포함됨</string>
+    <string name="lyrics_refetch_failed">가사를 새로고침하지 못했습니다. 연결을 확인하고 다시 시도하세요.</string>
 </resources>

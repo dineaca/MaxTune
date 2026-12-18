@@ -698,7 +698,7 @@
     <string name="max_song_cache_size">Mannària màssima de sa cache de is cantones</string>
     <string name="clear_song_cache">Cantzella sa cache de is cantones</string>
     <string name="clear_lyrics_cache">Cantzella sa cache de is testos</string>
-    <string name="clear_lyrics_cache_confirm">Seguru chi boles cantzellare totu sa cache de is testos?</string>
+    <string name="clear_lyrics_cache_confirm">Is testos iscarrigados ant a èssere cantzellados e torrados a otènnere cando bisòngiat. Is testos chi as modificadu, seberadu dae sa chirca o integrados in is archìvios benint mantesos.</string>
     <string name="paxsenix_stats">Istatìsticas de s\'API Paxsenix</string>
     <string name="uptime">Tempus de atividade</string>
     <string name="total_requests">Rechestas totales</string>

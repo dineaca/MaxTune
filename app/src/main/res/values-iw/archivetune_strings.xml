@@ -1053,4 +1053,8 @@
     <string name="lyrics_sync_offset_applies_per_song">חל על השיר הזה בלבד</string>
     <string name="lyrics_global_sync_offset">קיזוז סנכרון גלובלי</string>
     <string name="lyrics_global_sync_offset_global_only">זמין כשמצב קיזוז הסנכרון הוא גלובלי</string>
+    <string name="lyrics_searching_lyrics_providers">מחפש אצל ספקי מילים…</string>
+    <string name="lyrics_source_label">מקור: %1$s</string>
+    <string name="lyrics_source_embedded">מוטמע בקובץ</string>
+    <string name="lyrics_refetch_failed">לא ניתן היה לרענן את המילים. יש לבדוק את החיבור ולנסות שוב.</string>
 </resources>

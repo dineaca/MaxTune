@@ -1041,4 +1041,8 @@
     <string name="lyrics_sync_offset_applies_per_song">இந்தப் பாடலுக்கு மட்டும் பொருந்தும்</string>
     <string name="lyrics_global_sync_offset">பொது ஒத்திசைவு நேர மாற்றம்</string>
     <string name="lyrics_global_sync_offset_global_only">நேர மாற்ற முறை பொது என இருக்கும்போது கிடைக்கும்</string>
+    <string name="lyrics_searching_lyrics_providers">பாடல் வரி வழங்குநர்களில் தேடுகிறது…</string>
+    <string name="lyrics_source_label">மூலம்: %1$s</string>
+    <string name="lyrics_source_embedded">கோப்பில் உட்பொதிக்கப்பட்டது</string>
+    <string name="lyrics_refetch_failed">பாடல் வரிகளைப் புதுப்பிக்க முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.</string>
 </resources>

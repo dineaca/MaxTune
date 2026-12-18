@@ -569,7 +569,7 @@
     <string name="max_song_cache_size">גודל מטמון מקסימלי של שירים</string>
     <string name="clear_song_cache">נקה את מטמון השירים</string>
     <string name="clear_lyrics_cache">נקה את מטמון המילים</string>
-    <string name="clear_lyrics_cache_confirm">האם אתה בטוח שאתה רוצה לנקות את כל מטמון המילים?</string>
+    <string name="clear_lyrics_cache_confirm">המילים שהורדו יוסרו ויאוחזרו שוב בעת הצורך. מילים שערכת, בחרת מהחיפוש או שמוטמעות בקבצים יישמרו.</string>
     <string name="paxsenix_stats">סטטיסטיקות ה-API של Paxsenix</string>
     <string name="uptime">זמן פעולה</string>
     <string name="total_requests">סך כל הבקשות</string>

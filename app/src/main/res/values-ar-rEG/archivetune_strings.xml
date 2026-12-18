@@ -1076,4 +1076,8 @@
     <string name="lyrics_player_controls_hide_desc">خلّي أزرار التشغيل مستخبية وانت بتشوف الكلمات.</string>
     <string name="lyrics_player_controls_auto_desc">اخفي أزرار التشغيل بعد 5 ثواني. دوس على الشاشة عشان تظهر تاني.</string>
     <string name="lyrics_player_controls_show_desc">خلّي أزرار التشغيل ظاهرة وانت بتشوف الكلمات.</string>
+    <string name="lyrics_searching_lyrics_providers">بندوّر عند مزوّدين الكلمات…</string>
+    <string name="lyrics_source_label">المصدر: %1$s</string>
+    <string name="lyrics_source_embedded">موجودة جوّه الملف</string>
+    <string name="lyrics_refetch_failed">معرفناش نحدّث الكلمات. اتأكد من الاتصال وجرّب تاني.</string>
 </resources>

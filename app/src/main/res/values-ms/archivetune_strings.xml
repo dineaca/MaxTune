@@ -1029,4 +1029,8 @@
     <string name="lyrics_sync_offset_applies_per_song">Digunakan untuk lagu ini sahaja</string>
     <string name="lyrics_global_sync_offset">Ofset penyegerakan global</string>
     <string name="lyrics_global_sync_offset_global_only">Tersedia apabila mod ofset penyegerakan ialah Global</string>
+    <string name="lyrics_searching_lyrics_providers">Mencari dalam penyedia lirik…</string>
+    <string name="lyrics_source_label">Sumber: %1$s</string>
+    <string name="lyrics_source_embedded">Terbenam dalam fail</string>
+    <string name="lyrics_refetch_failed">Tidak dapat menyegarkan lirik. Semak sambungan anda dan cuba lagi.</string>
 </resources>

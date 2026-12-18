@@ -814,7 +814,7 @@
     <string name="max_song_cache_size">Maximal storlek på låtcache</string>
     <string name="clear_song_cache">Rensa låtcache</string>
     <string name="clear_lyrics_cache">Rensa cache för låttexter</string>
-    <string name="clear_lyrics_cache_confirm">Vill du verkligen rensa hela cachen för låttexter?</string>
+    <string name="clear_lyrics_cache_confirm">Nedladdade låttexter tas bort och hämtas igen vid behov. Låttexter som du har redigerat, valt från sökningen eller som är inbäddade i filer behålls.</string>
     <string name="paxsenix_stats">API-statistik för Paxsenix</string>
     <string name="uptime">Drifttid</string>
     <string name="total_requests">Totalt antal förfrågningar</string>

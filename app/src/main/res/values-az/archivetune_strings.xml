@@ -1041,4 +1041,8 @@
     <string name="lyrics_sync_offset_applies_per_song">Yalnız bu mahnıya tətbiq olunur</string>
     <string name="lyrics_global_sync_offset">Ümumi sinxron sürüşmə</string>
     <string name="lyrics_global_sync_offset_global_only">Sinxron sürüşmə rejimi Ümumi olduqda əlçatandır</string>
+    <string name="lyrics_searching_lyrics_providers">Mahnı sözləri mənbələrində axtarılır…</string>
+    <string name="lyrics_source_label">Mənbə: %1$s</string>
+    <string name="lyrics_source_embedded">Fayla daxil edilib</string>
+    <string name="lyrics_refetch_failed">Mahnı sözlərini yeniləmək mümkün olmadı. Bağlantını yoxlayıb yenidən cəhd edin.</string>
 </resources>

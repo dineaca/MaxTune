@@ -752,7 +752,7 @@
     <string name="paxsenix_spotify">Paxsenix: Spotify</string>
     <string name="paxsenix_musixmatch">Paxsenix: Musixmatch</string>
     <string name="clear_lyrics_cache">Очистити кеш текстів пісень</string>
-    <string name="clear_lyrics_cache_confirm">Ви впевнені, що хочете очистити весь кеш текстів пісень?</string>
+    <string name="clear_lyrics_cache_confirm">Завантажені тексти пісень буде видалено й за потреби отримано знову. Тексти, які ви редагували, вибрали з пошуку або які вбудовано у файли, зберігаються.</string>
     <string name="paxsenix_stats">Статистика API Paxsenix</string>
     <string name="uptime">Час безвідмовної роботи</string>
     <string name="total_requests">Загальна кількість запитів</string>

@@ -1045,4 +1045,8 @@
     <string name="lyrics_sync_offset_applies_per_song">Si applica solo a questo brano</string>
     <string name="lyrics_global_sync_offset">Offset sincronizzazione globale</string>
     <string name="lyrics_global_sync_offset_global_only">Disponibile quando la modalità offset è Globale</string>
+    <string name="lyrics_searching_lyrics_providers">Ricerca tra le fonti dei testi…</string>
+    <string name="lyrics_source_label">Fonte: %1$s</string>
+    <string name="lyrics_source_embedded">Incorporato nel file</string>
+    <string name="lyrics_refetch_failed">Impossibile aggiornare il testo. Controlla la connessione e riprova.</string>
 </resources>

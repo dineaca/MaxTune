@@ -1067,4 +1067,8 @@
     <string name="lyrics_sync_offset_applies_per_song">Velja samo za to skladbo</string>
     <string name="lyrics_global_sync_offset">Splošni zamik sinhronizacije</string>
     <string name="lyrics_global_sync_offset_global_only">Na voljo, ko je način zamika Splošno</string>
+    <string name="lyrics_searching_lyrics_providers">Iskanje pri virih besedil…</string>
+    <string name="lyrics_source_label">Vir: %1$s</string>
+    <string name="lyrics_source_embedded">Vdelano v datoteko</string>
+    <string name="lyrics_refetch_failed">Besedila ni bilo mogoče osvežiti. Preverite povezavo in poskusite znova.</string>
 </resources>

@@ -943,7 +943,7 @@
     <string name="eq_frequency_hertz">%1$d Hz</string>
     <string name="eq_frequency_kilohertz">%1$.1f kHz</string>
     <string name="clear_lyrics_cache">Şarkı sözü önbelleğini temizle</string>
-    <string name="clear_lyrics_cache_confirm">Tüm şarkı sözü önbelleğini temizlemek istediğinizden emin misiniz?</string>
+    <string name="clear_lyrics_cache_confirm">İndirilen şarkı sözleri kaldırılır ve gerektiğinde yeniden alınır. Düzenlediğiniz, aramadan seçtiğiniz veya dosyalara gömülü olan sözler korunur.</string>
     <string name="paxsenix_stats">Paxsenix API İstatistikleri</string>
     <string name="uptime">Çalışma süresi</string>
     <string name="total_requests">Toplam İstek</string>

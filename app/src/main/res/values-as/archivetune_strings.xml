@@ -1041,4 +1041,8 @@
     <string name="lyrics_sync_offset_applies_per_song">কেৱল এই গীতত প্ৰযোজ্য</string>
     <string name="lyrics_global_sync_offset">গ্ল’বেল ছিংক অফছেট</string>
     <string name="lyrics_global_sync_offset_global_only">ছিংক অফছেট ম’ড গ্ল’বেল হ’লেহে উপলব্ধ</string>
+    <string name="lyrics_searching_lyrics_providers">গীতৰ কথাৰ উৎসসমূহত বিচৰা হৈছে…</string>
+    <string name="lyrics_source_label">উৎস: %1$s</string>
+    <string name="lyrics_source_embedded">ফাইলত অন্তৰ্ভুক্ত</string>
+    <string name="lyrics_refetch_failed">গীতৰ কথা ৰিফ্ৰেছ কৰিব পৰা নগ\'ল। আপোনাৰ সংযোগ পৰীক্ষা কৰি পুনৰ চেষ্টা কৰক।</string>
 </resources>

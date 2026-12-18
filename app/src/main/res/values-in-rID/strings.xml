@@ -684,7 +684,7 @@
     <string name="max_song_cache_size">Ukuran cache lagu maksimal</string>
     <string name="clear_song_cache">Hapus cache lagu</string>
     <string name="clear_lyrics_cache">Hapus cache lirik</string>
-    <string name="clear_lyrics_cache_confirm">Apakah Anda yakin ingin menghapus semua cache lirik?</string>
+    <string name="clear_lyrics_cache_confirm">Lirik yang diunduh akan dihapus dan diambil lagi saat diperlukan. Lirik yang Anda edit, pilih dari pencarian, atau yang tersemat di file tetap disimpan.</string>
     <string name="paxsenix_stats">Statistik API Paxsenix</string>
     <string name="uptime">Waktu aktif</string>
     <string name="total_requests">Jumlah Permintaan</string>

@@ -1042,4 +1042,8 @@
     <string name="lyrics_sync_offset_applies_per_song">Kehtib ainult sellele loole</string>
     <string name="lyrics_global_sync_offset">Üldine sünkroonimise nihe</string>
     <string name="lyrics_global_sync_offset_global_only">Saadaval, kui nihke režiim on Üldine</string>
+    <string name="lyrics_searching_lyrics_providers">Laulusõnade allikatest otsimine…</string>
+    <string name="lyrics_source_label">Allikas: %1$s</string>
+    <string name="lyrics_source_embedded">Failis manustatud</string>
+    <string name="lyrics_refetch_failed">Laulusõnu ei õnnestunud värskendada. Kontrolli ühendust ja proovi uuesti.</string>
 </resources>

@@ -849,7 +849,7 @@
     <string name="max_song_cache_size">Maximální velikost mezipaměti skladeb</string>
     <string name="clear_song_cache">Vymazat mezipaměť skladeb</string>
     <string name="clear_lyrics_cache">Vymazat mezipaměť textů písní</string>
-    <string name="clear_lyrics_cache_confirm">Opravdu chcete vymazat celou mezipaměť textů písní?</string>
+    <string name="clear_lyrics_cache_confirm">Stažené texty budou odstraněny a v případě potřeby znovu načteny. Texty, které jste upravili, vybrali z vyhledávání nebo jsou vložené v souborech, zůstanou zachovány.</string>
     <string name="paxsenix_stats">Statistiky API Paxsenix</string>
     <string name="uptime">Doba provozu</string>
     <string name="total_requests">Celkem požadavků</string>

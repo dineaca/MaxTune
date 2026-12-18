@@ -1032,4 +1032,8 @@
     <string name="lyrics_sync_offset_applies_per_song">この曲にのみ適用されます</string>
     <string name="lyrics_global_sync_offset">グローバル同期オフセット</string>
     <string name="lyrics_global_sync_offset_global_only">同期オフセット モードがグローバルの場合に使用可能</string>
+    <string name="lyrics_searching_lyrics_providers">歌詞プロバイダーを検索中…</string>
+    <string name="lyrics_source_label">提供元: %1$s</string>
+    <string name="lyrics_source_embedded">ファイルに埋め込まれています</string>
+    <string name="lyrics_refetch_failed">歌詞を更新できませんでした。接続を確認して、もう一度試してください。</string>
 </resources>

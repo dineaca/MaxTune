@@ -62,6 +62,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableLongStateOf
@@ -81,14 +82,20 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
@@ -117,8 +124,6 @@ import moe.rukamori.archivetune.lyrics.LyricsTextDirection
 import moe.rukamori.archivetune.lyrics.LyricsUtils.providedTranslationTextForEntry
 import moe.rukamori.archivetune.lyrics.WordTimestamp
 import moe.rukamori.archivetune.lyrics.toLyricsEntries
-import moe.rukamori.archivetune.ui.component.shimmer.ShimmerHost
-import moe.rukamori.archivetune.ui.component.shimmer.TextPlaceholder
 import moe.rukamori.archivetune.ui.theme.rememberArchiveTuneLyricsFontFamily
 import moe.rukamori.archivetune.utils.rememberEnumPreference
 import moe.rukamori.archivetune.viewmodels.LyricsRenderScreenState
@@ -141,6 +146,8 @@ private const val SMOOTH_PLAYBACK_MAX_BACKWARD_DRIFT_MS = 180L
 private const val SMOOTH_PLAYBACK_DRIFT_CORRECTION = 0.55f
 private const val LYRIC_FOCUS_SCROLL_DURATION_MS = 520
 private const val MIN_KARAOKE_SYLLABLE_DURATION_MS = 1
+private const val LYRICS_SOURCE_LABEL_ALPHA = 0.6f
+private val LyricsSourceLabelGap = 12.dp
 
 @Composable
 fun LyricsEnhanced(
@@ -148,6 +155,7 @@ fun LyricsEnhanced(
     sliderPositionProvider: () -> Long?,
     lyricsSyncOffset: Int,
     modifier: Modifier = Modifier,
+    sourceLabel: AnnotatedString? = null,
     textColorOverride: Color? = null,
     lyricsLineBlurOverride: Boolean? = null,
 ) {
@@ -444,6 +452,11 @@ fun LyricsEnhanced(
             fontSize = (lyricsTextSize * 0.82f).sp,
             fontFamily = lyricsFontFamily ?: MaterialTheme.typography.titleLarge.fontFamily,
         )
+    val searchingTextStyle =
+        normalTextStyle.copy(
+            fontSize = (lyricsTextSize * 0.8f).sp,
+            textAlign = TextAlign.Center,
+        )
     val phoneticTextStyle =
         MaterialTheme.typography.bodyMedium.copy(
             fontSize = (lyricsTextSize * 0.55f).sp,
@@ -543,8 +556,15 @@ fun LyricsEnhanced(
     ) {
         when {
             lyricsState is LyricsRenderScreenState.Loading -> {
-                ShimmerHost {
-                    repeat(6) { TextPlaceholder() }
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    LyricsSearchingIndicator(
+                        textColor = textColor,
+                        textStyle = searchingTextStyle,
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                    )
                 }
             }
 
@@ -586,6 +606,7 @@ fun LyricsEnhanced(
                     lines = plainLyrics,
                     listState = listState,
                     selectedLineKeys = selectedLineKeySet,
+                    sourceLabel = sourceLabel,
                     textColor = textColor,
                     textStyle = normalTextStyle,
                     onLineClicked = { lineKey ->
@@ -649,6 +670,14 @@ fun LyricsEnhanced(
                                 offset = lyricsViewportOffset,
                                 keepAliveZone = 72.dp,
                                 modifier = Modifier.fillMaxSize(),
+                            )
+                        }
+                        if (sourceLabel != null) {
+                            KaraokeLyricsSourceLabel(
+                                text = sourceLabel,
+                                textColor = textColor,
+                                listState = listState,
+                                anchorOffset = lyricsViewportOffset,
                             )
                         }
                     }
@@ -793,6 +822,7 @@ private fun PlainLyricsView(
     lines: PlainLyrics,
     listState: LazyListState,
     selectedLineKeys: Set<String>,
+    sourceLabel: AnnotatedString?,
     textColor: Color,
     textStyle: TextStyle,
     onLineClicked: (String) -> Unit,
@@ -815,6 +845,18 @@ private fun PlainLyricsView(
         contentPadding = contentPadding,
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
+        if (sourceLabel != null) {
+            item(
+                key = "lyrics_source_label",
+                contentType = "lyrics_source_label",
+            ) {
+                LyricsSourceLabelText(
+                    text = sourceLabel,
+                    textColor = textColor,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
+                )
+            }
+        }
         items(
             items = lines.items,
             key = { line -> line.itemId },
@@ -830,6 +872,60 @@ private fun PlainLyricsView(
             )
         }
     }
+}
+
+@Composable
+private fun KaraokeLyricsSourceLabel(
+    text: AnnotatedString,
+    textColor: Color,
+    listState: LazyListState,
+    anchorOffset: Dp,
+    modifier: Modifier = Modifier,
+) {
+    val density = LocalDensity.current
+    val anchorPx = with(density) { anchorOffset.toPx() }
+    val gapPx = with(density) { LyricsSourceLabelGap.toPx() }
+    val isLabelVisible by remember(listState, anchorPx, gapPx) {
+        derivedStateOf {
+            listState.firstVisibleItemIndex == 0 &&
+                anchorPx - listState.firstVisibleItemScrollOffset - gapPx > 0f
+        }
+    }
+    val displayedText = remember(text, isLabelVisible) { if (isLabelVisible) text else text.withoutLinks() }
+
+    LyricsSourceLabelText(
+        text = displayedText,
+        textColor = textColor,
+        modifier =
+            modifier
+                .padding(horizontal = 16.dp)
+                .graphicsLayer {
+                    if (listState.firstVisibleItemIndex != 0) {
+                        alpha = 0f
+                        return@graphicsLayer
+                    }
+                    val firstLineTop = anchorPx - listState.firstVisibleItemScrollOffset
+                    val labelTop = firstLineTop - gapPx - size.height
+                    translationY = labelTop
+                    alpha = ((labelTop + size.height) / size.height).coerceIn(0f, 1f)
+                },
+    )
+}
+
+@Composable
+private fun LyricsSourceLabelText(
+    text: AnnotatedString,
+    textColor: Color,
+    modifier: Modifier = Modifier,
+) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.labelLarge,
+        color = textColor.copy(alpha = LYRICS_SOURCE_LABEL_ALPHA),
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        modifier = modifier.fillMaxWidth(),
+    )
 }
 
 @Composable

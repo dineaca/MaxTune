@@ -814,7 +814,7 @@
     <string name="max_song_cache_size">උපරිම සින්දු කෑෂ් ප්‍රමාණය</string>
     <string name="clear_song_cache">සින්දු කෑෂ් මකන්න</string>
     <string name="clear_lyrics_cache">පද රචනා කෑෂ් මකන්න</string>
-    <string name="clear_lyrics_cache_confirm">පද රචනා කෑෂ් ඔක්කොම මකන්න ඇත්තටම ඕනද?</string>
+    <string name="clear_lyrics_cache_confirm">බාගත කළ පද රචනා ඉවත් කර අවශ්‍ය විට නැවත ලබා ගනී. ඔබ සංස්කරණය කළ, සෙවුමෙන් තෝරාගත් හෝ ගොනුවල කාවැද්දූ පද රචනා තබා ගනී.</string>
     <string name="paxsenix_stats">Paxsenix API සංඛ්‍යාලේඛන</string>
     <string name="uptime">ක්‍රියාත්මක කාලය</string>
     <string name="total_requests">මුළු ඉල්ලීම්</string>

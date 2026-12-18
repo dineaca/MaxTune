@@ -1050,4 +1050,8 @@
     <string name="lyrics_sync_offset_applies_per_song">Aplica-se apenas a esta música</string>
     <string name="lyrics_global_sync_offset">Desfasamento de sincronização global</string>
     <string name="lyrics_global_sync_offset_global_only">Disponível quando o modo de desfasamento é Global</string>
+    <string name="lyrics_searching_lyrics_providers">A pesquisar nos fornecedores de letras…</string>
+    <string name="lyrics_source_label">Fonte: %1$s</string>
+    <string name="lyrics_source_embedded">Incorporada no ficheiro</string>
+    <string name="lyrics_refetch_failed">Não foi possível atualizar a letra. Verifique a ligação e tente novamente.</string>
 </resources>

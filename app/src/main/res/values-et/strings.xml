@@ -848,7 +848,7 @@
     <string name="smart_trimmer">Nutikas puhastaja</string>
     <string name="smart_trimmer_description">Nutikas puhastaja haldab dünaamiliselt piltide ja lugude vahemälu ning eemaldab vanu kirjeid, et säästa kettaruumi.</string>
     <string name="clear_lyrics_cache">Tühjenda laulusõnade vahemälu</string>
-    <string name="clear_lyrics_cache_confirm">Kas oled kindel, et soovid kogu laulusõnade vahemälu tühjendada?</string>
+    <string name="clear_lyrics_cache_confirm">Allalaaditud laulusõnad eemaldatakse ja laaditakse vajadusel uuesti. Sinu muudetud, otsingust valitud või failidesse manustatud laulusõnad jäetakse alles.</string>
     <string name="paxsenix_stats">Paxsenix API statistika</string>
     <string name="uptime">Tööaeg</string>
     <string name="total_requests">Päringuid kokku</string>

@@ -714,7 +714,7 @@
     <string name="max_song_cache_size">Dimensiunea maximă a cache-ului de melodii</string>
     <string name="clear_song_cache">Golește cache-ul de melodii</string>
     <string name="clear_lyrics_cache">Golește cache-ul versurilor</string>
-    <string name="clear_lyrics_cache_confirm">Sigur vrei să golești tot cache-ul versurilor?</string>
+    <string name="clear_lyrics_cache_confirm">Versurile descărcate vor fi șterse și preluate din nou când este nevoie. Versurile pe care le-ai editat, le-ai ales din căutare sau care sunt încorporate în fișiere sunt păstrate.</string>
     <string name="paxsenix_stats">Statistici API Paxsenix</string>
     <string name="uptime">Timp de funcționare</string>
     <string name="total_requests">Total cereri</string>

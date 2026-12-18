@@ -1028,4 +1028,8 @@
     <string name="lyrics_player_controls_hide_desc">Tetap sembunyikan kontrol pemutaran saat melihat lirik.</string>
     <string name="lyrics_player_controls_auto_desc">Sembunyikan kontrol pemutaran setelah 5 detik. Ketuk layar untuk menampilkannya lagi.</string>
     <string name="lyrics_player_controls_show_desc">Tetap tampilkan kontrol pemutaran saat melihat lirik.</string>
+    <string name="lyrics_searching_lyrics_providers">Mencari di penyedia lirik…</string>
+    <string name="lyrics_source_label">Sumber: %1$s</string>
+    <string name="lyrics_source_embedded">Tersemat di file</string>
+    <string name="lyrics_refetch_failed">Tidak dapat memperbarui lirik. Periksa koneksi Anda dan coba lagi.</string>
 </resources>

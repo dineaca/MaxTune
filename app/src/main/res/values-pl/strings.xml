@@ -849,7 +849,7 @@
     <string name="max_song_cache_size">Maksymalny rozmiar pamięci podręcznej piosenek</string>
     <string name="clear_song_cache">Wyczyść pamięć podręczną piosenek</string>
     <string name="clear_lyrics_cache">Wyczyść pamięć podręczną tekstów</string>
-    <string name="clear_lyrics_cache_confirm">Czy na pewno chcesz wyczyścić całą pamięć podręczną tekstów?</string>
+    <string name="clear_lyrics_cache_confirm">Pobrane teksty zostaną usunięte i w razie potrzeby pobrane ponownie. Teksty, które edytowano, wybrano z wyszukiwania lub które są osadzone w plikach, zostaną zachowane.</string>
     <string name="paxsenix_stats">Statystyki API Paxsenix</string>
     <string name="uptime">Czas działania</string>
     <string name="total_requests">Wszystkie żądania</string>

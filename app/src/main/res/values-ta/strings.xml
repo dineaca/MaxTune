@@ -814,7 +814,7 @@
     <string name="max_song_cache_size">அதிகபட்ச பாடல் கேச் அளவு</string>
     <string name="clear_song_cache">பாடல் கேச்சை அழி</string>
     <string name="clear_lyrics_cache">பாடல் வரிகள் கேச்சை அழி</string>
-    <string name="clear_lyrics_cache_confirm">அனைத்துப் பாடல் வரிகள் கேச்சையும் அழிக்க விரும்புகிறீர்களா?</string>
+    <string name="clear_lyrics_cache_confirm">பதிவிறக்கிய பாடல் வரிகள் நீக்கப்பட்டு தேவைப்படும்போது மீண்டும் பெறப்படும். நீங்கள் திருத்திய, தேடலில் தேர்ந்தெடுத்த அல்லது கோப்புகளில் உட்பொதிக்கப்பட்ட வரிகள் வைக்கப்படும்.</string>
     <string name="paxsenix_stats">Paxsenix API புள்ளிவிவரங்கள்</string>
     <string name="uptime">இயங்கு நேரம்</string>
     <string name="total_requests">மொத்தக் கோரிக்கைகள்</string>

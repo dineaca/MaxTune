@@ -798,7 +798,7 @@
     <string name="max_song_cache_size">Saiz simpanan lagu maksimum</string>
     <string name="clear_song_cache">Kosongkan simpanan lagu</string>
     <string name="clear_lyrics_cache">Kosongkan simpanan lirik</string>
-    <string name="clear_lyrics_cache_confirm">Adakah anda pasti mahu mengosongkan semua simpanan lirik?</string>
+    <string name="clear_lyrics_cache_confirm">Lirik yang dimuat turun akan dibuang dan diambil semula apabila diperlukan. Lirik yang anda edit, pilih daripada carian atau yang terbenam dalam fail akan dikekalkan.</string>
     <string name="paxsenix_stats">Statistik API Paxsenix</string>
     <string name="uptime">Masa aktif</string>
     <string name="total_requests">Jumlah Permintaan</string>

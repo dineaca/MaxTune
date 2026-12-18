@@ -1092,4 +1092,8 @@
     <string name="lyrics_player_controls_hide_desc">إبقاء عناصر التحكم في التشغيل مخفية أثناء عرض كلمات الأغاني.</string>
     <string name="lyrics_player_controls_auto_desc">إخفاء عناصر التحكم في التشغيل بعد 5 ثوانٍ. انقر على الشاشة لإظهارها مجددًا.</string>
     <string name="lyrics_player_controls_show_desc">إبقاء عناصر التحكم في التشغيل ظاهرة أثناء عرض كلمات الأغاني.</string>
+    <string name="lyrics_searching_lyrics_providers">جارٍ البحث لدى مزوّدي كلمات الأغاني…</string>
+    <string name="lyrics_source_label">المصدر: %1$s</string>
+    <string name="lyrics_source_embedded">مضمّنة في الملف</string>
+    <string name="lyrics_refetch_failed">تعذّر تحديث كلمات الأغنية. تحقّق من اتصالك وحاول مرة أخرى.</string>
 </resources>

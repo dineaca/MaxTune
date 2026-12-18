@@ -1041,4 +1041,8 @@
     <string name="lyrics_sync_offset_applies_per_song">فقط برای این آهنگ اعمال می‌شود</string>
     <string name="lyrics_global_sync_offset">جابه‌جایی همگام‌سازی سراسری</string>
     <string name="lyrics_global_sync_offset_global_only">وقتی حالت جابه‌جایی همگام‌سازی «سراسری» باشد در دسترس است</string>
+    <string name="lyrics_searching_lyrics_providers">در حال جستجو در منابع متن ترانه…</string>
+    <string name="lyrics_source_label">منبع: %1$s</string>
+    <string name="lyrics_source_embedded">جاسازی‌شده در فایل</string>
+    <string name="lyrics_refetch_failed">به‌روزرسانی متن ترانه ممکن نشد. اتصال خود را بررسی کنید و دوباره تلاش کنید.</string>
 </resources>

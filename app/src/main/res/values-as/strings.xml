@@ -698,7 +698,7 @@
     <string name="max_song_cache_size">সৰ্বাধিক গীতৰ কেচৰ আকাৰ</string>
     <string name="clear_song_cache">গীতৰ কেচ মচক</string>
     <string name="clear_lyrics_cache">গীতৰ কথাৰ কেচ মচক</string>
-    <string name="clear_lyrics_cache_confirm">আপুনি সঁচাকৈয়ে গীতৰ কথাৰ সকলো কেচ মচিব বিচাৰেনে?</string>
+    <string name="clear_lyrics_cache_confirm">ডাউনল\'ড কৰা গীতৰ কথা আঁতৰোৱা হ\'ব আৰু প্ৰয়োজন হ\'লে পুনৰ আনা হ\'ব। আপুনি সম্পাদনা কৰা, সন্ধানৰ পৰা বাছনি কৰা বা ফাইলত অন্তৰ্ভুক্ত গীতৰ কথা ৰখা হ\'ব।</string>
     <string name="paxsenix_stats">Paxsenix API পৰিসংখ্যা</string>
     <string name="uptime">চলাৰ সময়</string>
     <string name="total_requests">মুঠ অনুৰোধ</string>

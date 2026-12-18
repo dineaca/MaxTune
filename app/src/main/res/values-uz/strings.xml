@@ -815,7 +815,7 @@
     <string name="max_song_cache_size">Qo\'shiq keshining maksimal hajmi</string>
     <string name="clear_song_cache">Qo\'shiq keshini tozalash</string>
     <string name="clear_lyrics_cache">Qo\'shiq matni keshini tozalash</string>
-    <string name="clear_lyrics_cache_confirm">Qo\'shiq matnining barcha keshini tozalashni xohlaysizmi?</string>
+    <string name="clear_lyrics_cache_confirm">Yuklab olingan qo\'shiq matnlari o\'chiriladi va kerak bo\'lganda qayta olinadi. Siz tahrirlagan, qidiruvdan tanlagan yoki fayllarga joylangan matnlar saqlanib qoladi.</string>
     <string name="paxsenix_stats">Paxsenix API statistikasi</string>
     <string name="uptime">Ishlash vaqti</string>
     <string name="total_requests">Jami so\'rovlar</string>

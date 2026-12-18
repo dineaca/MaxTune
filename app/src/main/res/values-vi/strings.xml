@@ -436,7 +436,7 @@
     <string name="max_song_cache_size">Kích thước cache bài hát tối đa</string>
     <string name="clear_song_cache">Xóa cache bài hát</string>
     <string name="clear_lyrics_cache">Xóa bộ nhớ đệm lời bài hát</string>
-    <string name="clear_lyrics_cache_confirm">Bạn có chắc chắn muốn xóa tất cả bộ nhớ đệm lời bài hát không?</string>
+    <string name="clear_lyrics_cache_confirm">Lời bài hát đã tải xuống sẽ bị xóa và được tải lại khi cần. Lời bạn đã chỉnh sửa, chọn từ tìm kiếm hoặc được nhúng trong tệp sẽ được giữ lại.</string>
     <string name="paxsenix_stats">Thống kê API Paxsenix</string>
     <string name="uptime">Thời gian hoạt động</string>
     <string name="total_requests">Tổng số yêu cầu</string>

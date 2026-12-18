@@ -832,7 +832,7 @@
     <string name="eq_frequency_hertz">%1$d هرتز</string>
     <string name="eq_frequency_kilohertz">%1$.1f كيلوهرتز</string>
     <string name="clear_lyrics_cache">مسح ذاكرة التخزين المؤقت للكلمات</string>
-    <string name="clear_lyrics_cache_confirm">هل أنت متأكد من رغبتك في مسح كل ذاكرة التخزين المؤقت للكلمات؟</string>
+    <string name="clear_lyrics_cache_confirm">ستُحذف كلمات الأغاني التي تم تنزيلها وتُجلب مرة أخرى عند الحاجة. يتم الاحتفاظ بالكلمات التي عدّلتها أو اخترتها من البحث أو المضمّنة في الملفات.</string>
     <string name="paxsenix_stats">إحصائيات واجهة Paxsenix API</string>
     <string name="uptime">مدة التشغيل</string>
     <string name="total_requests">إجمالي الطلبات</string>

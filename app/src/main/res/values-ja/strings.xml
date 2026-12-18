@@ -670,7 +670,7 @@
     <string name="max_song_cache_size">最大曲キャッシュサイズ</string>
     <string name="clear_song_cache">曲のキャッシュをクリアする</string>
     <string name="clear_lyrics_cache">歌詞キャッシュをクリアする</string>
-    <string name="clear_lyrics_cache_confirm">すべての歌詞キャッシュをクリアしてもよろしいですか?</string>
+    <string name="clear_lyrics_cache_confirm">ダウンロードされた歌詞は削除され、必要に応じて再度取得されます。編集した歌詞、検索から選択した歌詞、またはファイルに埋め込まれた歌詞は保持されます。</string>
     <string name="paxsenix_stats">Paxsenix API 統計</string>
     <string name="uptime">稼働時間</string>
     <string name="total_requests">総リクエスト数</string>

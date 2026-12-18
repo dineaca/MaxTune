@@ -1093,4 +1093,8 @@
     <string name="lyrics_sync_offset_applies_per_song">بتنطبق على هالأغنية بس</string>
     <string name="lyrics_global_sync_offset">إزاحة المزامنة العامة</string>
     <string name="lyrics_global_sync_offset_global_only">متاحة لما يكون وضع إزاحة المزامنة عام</string>
+    <string name="lyrics_searching_lyrics_providers">عم ندوّر عند مزوّدين الكلمات…</string>
+    <string name="lyrics_source_label">المصدر: %1$s</string>
+    <string name="lyrics_source_embedded">مضمّنة بالملف</string>
+    <string name="lyrics_refetch_failed">ما قدرنا نحدّث الكلمات. تأكد من الاتصال وجرّب مرة تانية.</string>
 </resources>

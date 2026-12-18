@@ -659,7 +659,7 @@
     <string name="paxsenix_spotify">Paxsenix: Spotify</string>
     <string name="paxsenix_musixmatch">Paxsenix: Musixmatch</string>
     <string name="clear_lyrics_cache">Borrar la caché de las letras</string>
-    <string name="clear_lyrics_cache_confirm">¿Estás seguro de que quieres borrar la caché de todas las letras de las canciones?</string>
+    <string name="clear_lyrics_cache_confirm">Las letras descargadas se eliminarán y se volverán a obtener cuando sea necesario. Se conservan las letras que editaste, elegiste en la búsqueda o que están incrustadas en archivos.</string>
     <string name="paxsenix_stats">Monitoreo y estadísticas de Paxsenix</string>
     <string name="uptime">Tiempo de actividad</string>
     <string name="total_requests">Solicitudes totales</string>

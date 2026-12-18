@@ -814,7 +814,7 @@
     <string name="max_song_cache_size">ان چوخ آهنگ کئشی اؤلچوسو</string>
     <string name="clear_song_cache">آهنگ کئشینی تمیزله</string>
     <string name="clear_lyrics_cache">آهنگ سؤزلری کئشینی تمیزله</string>
-    <string name="clear_lyrics_cache_confirm">بوتون آهنگ سؤزلری کئشینی تمیزلمک ایستدیگینیزه امینسینیز؟</string>
+    <string name="clear_lyrics_cache_confirm">ائندیریلمیش ماهنی سؤزلری سیلینه‌جک و لازیم اولاندا یئنیدن آلیناجاق. دَییشدیردیگینیز، آختاریشدان سئچدیگینیز یا فایللارین ایچینده اولان سؤزلر ساخلانیر.</string>
     <string name="paxsenix_stats">Paxsenix API آماری</string>
     <string name="uptime">ایش مدتی</string>
     <string name="total_requests">جمی ایستکلر</string>

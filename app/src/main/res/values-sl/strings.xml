@@ -849,7 +849,7 @@
     <string name="max_song_cache_size">Največja velikost predpomnilnika skladb</string>
     <string name="clear_song_cache">Počisti predpomnilnik skladb</string>
     <string name="clear_lyrics_cache">Počisti predpomnilnik besedil</string>
-    <string name="clear_lyrics_cache_confirm">Ali res želite počistiti ves predpomnilnik besedil?</string>
+    <string name="clear_lyrics_cache_confirm">Prenesena besedila bodo odstranjena in po potrebi znova pridobljena. Besedila, ki ste jih uredili, izbrali iz iskanja ali so vdelana v datoteke, se ohranijo.</string>
     <string name="paxsenix_stats">Statistika API-ja Paxsenix</string>
     <string name="uptime">Čas delovanja</string>
     <string name="total_requests">Skupno zahtev</string>

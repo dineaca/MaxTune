@@ -1067,4 +1067,8 @@
     <string name="lyrics_player_controls_hide_desc">Скрывать элементы управления воспроизведением при просмотре текста песни.</string>
     <string name="lyrics_player_controls_auto_desc">Скрывать элементы управления воспроизведением через 5 секунд. Коснитесь экрана, чтобы снова их показать.</string>
     <string name="lyrics_player_controls_show_desc">Всегда показывать элементы управления воспроизведением при просмотре текста песни.</string>
+    <string name="lyrics_searching_lyrics_providers">Поиск у источников текстов…</string>
+    <string name="lyrics_source_label">Источник: %1$s</string>
+    <string name="lyrics_source_embedded">Встроен в файл</string>
+    <string name="lyrics_refetch_failed">Не удалось обновить текст песни. Проверьте подключение и повторите попытку.</string>
 </resources>

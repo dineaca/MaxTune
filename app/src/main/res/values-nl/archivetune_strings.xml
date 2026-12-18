@@ -1040,4 +1040,8 @@
     <string name="lyrics_sync_offset_applies_per_song">Geldt alleen voor dit nummer</string>
     <string name="lyrics_global_sync_offset">Globale synchronisatieverschuiving</string>
     <string name="lyrics_global_sync_offset_global_only">Beschikbaar als de verschuivingsmodus Globaal is</string>
+    <string name="lyrics_searching_lyrics_providers">Songtekstbronnen doorzoeken…</string>
+    <string name="lyrics_source_label">Bron: %1$s</string>
+    <string name="lyrics_source_embedded">Ingesloten in bestand</string>
+    <string name="lyrics_refetch_failed">Kan songtekst niet vernieuwen. Controleer je verbinding en probeer het opnieuw.</string>
 </resources>

@@ -816,7 +816,7 @@
     <string name="max_song_cache_size">अधिकतमः गीतकैश्-आकारः</string>
     <string name="clear_song_cache">गीतकैश् मार्जयतु</string>
     <string name="clear_lyrics_cache">गीतपङ्क्तिकैश् मार्जयतु</string>
-    <string name="clear_lyrics_cache_confirm">किं भवान् सर्वं गीतपङ्क्तिकैश् मार्जयितुम् इच्छति?</string>
+    <string name="clear_lyrics_cache_confirm">अवारोपिताः गीतपाठाः अपनीताः भविष्यन्ति, आवश्यकतायां पुनः आनेष्यन्ते च। भवता सम्पादिताः, अन्वेषणात् चिताः, सञ्चिकासु निहिताः वा गीतपाठाः रक्ष्यन्ते।</string>
     <string name="paxsenix_stats">Paxsenix API सांख्यिकी</string>
     <string name="uptime">सक्रियकालः</string>
     <string name="total_requests">समग्राः अनुरोधाः</string>

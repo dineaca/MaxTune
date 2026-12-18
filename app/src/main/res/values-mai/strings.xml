@@ -814,7 +814,7 @@
     <string name="max_song_cache_size">अधिकतम गीत कैश आकार</string>
     <string name="clear_song_cache">गीत कैश साफ करू</string>
     <string name="clear_lyrics_cache">गीतक बोलक कैश साफ करू</string>
-    <string name="clear_lyrics_cache_confirm">की अहाँ सचमुच गीतक बोलक सभ कैश साफ करऽ चाहैत छी?</string>
+    <string name="clear_lyrics_cache_confirm">डाउनलोड कएल गेल बोल हटाओल जाएत आ आवश्यकता पड़लापर फेर आनल जाएत। अहाँ द्वारा सम्पादित, खोजसँ चुनल गेल वा फाइलमे समाहित बोल राखल जाइत अछि।</string>
     <string name="paxsenix_stats">Paxsenix API आँकड़ा</string>
     <string name="uptime">चालू रहबाक अवधि</string>
     <string name="total_requests">कुल अनुरोध</string>

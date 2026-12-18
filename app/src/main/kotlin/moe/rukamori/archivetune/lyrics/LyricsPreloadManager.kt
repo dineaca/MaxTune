@@ -158,12 +158,16 @@ class LyricsPreloadManager
             }
 
             try {
-                val lyrics = lyricsHelper.getLyrics(song)
-                if (lyrics == LyricsEntity.LYRICS_NOT_FOUND) return
+                val fetched = lyricsHelper.getLyrics(song)
+                if (!fetched.isFound) return
 
-                database.replaceLyricsIfAbsentOrNotFound(
+                database.saveFetchedLyrics(
                     id = song.id,
-                    lyrics = lyrics,
+                    lyrics = fetched.lyrics,
+                    provider = fetched.providerName,
+                    providerUrl = fetched.providerUrl,
+                    providerAuthor = fetched.author,
+                    providerAuthorUrl = fetched.authorUrl,
                 )
                 Log.d(TAG, "Pre-loaded lyrics for: ${song.title}")
             } catch (e: CancellationException) {

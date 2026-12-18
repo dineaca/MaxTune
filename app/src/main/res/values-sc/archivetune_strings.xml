@@ -1041,4 +1041,8 @@
     <string name="lyrics_sync_offset_applies_per_song">Bàlet isceti pro custa cantzone</string>
     <string name="lyrics_global_sync_offset">Sfasamentu de sincronizatzione globale</string>
     <string name="lyrics_global_sync_offset_global_only">Disponìbile cando sa modalidade de sfasamentu est Globale</string>
+    <string name="lyrics_searching_lyrics_providers">Chirchende in is fontes de is testos…</string>
+    <string name="lyrics_source_label">Fonte: %1$s</string>
+    <string name="lyrics_source_embedded">Integradu in s\'archìviu</string>
+    <string name="lyrics_refetch_failed">No est istadu possìbile agiornare su testu. Controlla sa connessione e torra a proare.</string>
 </resources>

@@ -941,7 +941,7 @@
     <string name="eq_frequency_hertz">%1$d Hz</string>
     <string name="eq_frequency_kilohertz">%1$.1f kHz</string>
     <string name="clear_lyrics_cache">Svuota la cache dei testi</string>
-    <string name="clear_lyrics_cache_confirm">Vuoi davvero svuotare tutta la cache dei testi?</string>
+    <string name="clear_lyrics_cache_confirm">I testi scaricati verranno rimossi e recuperati di nuovo quando necessario. I testi che hai modificato, scelto dalla ricerca o incorporati nei file vengono mantenuti.</string>
     <string name="paxsenix_stats">Statistiche dell\'API Paxsenix</string>
     <string name="uptime">Tempo di attività</string>
     <string name="total_requests">Richieste totali</string>

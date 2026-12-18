@@ -815,7 +815,7 @@
     <string name="max_song_cache_size">Maksimum mahnı keşi ölçüsü</string>
     <string name="clear_song_cache">Mahnı keşini təmizlə</string>
     <string name="clear_lyrics_cache">Mahnı sözləri keşini təmizlə</string>
-    <string name="clear_lyrics_cache_confirm">Bütün mahnı sözləri keşini təmizləmək istədiyinizə əminsiniz?</string>
+    <string name="clear_lyrics_cache_confirm">Endirilmiş mahnı sözləri silinəcək və lazım olduqda yenidən alınacaq. Redaktə etdiyiniz, axtarışdan seçdiyiniz və ya fayllara daxil edilmiş sözlər saxlanılır.</string>
     <string name="paxsenix_stats">Paxsenix API statistikası</string>
     <string name="uptime">İşləmə müddəti</string>
     <string name="total_requests">Ümumi sorğular</string>

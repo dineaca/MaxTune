@@ -1027,4 +1027,8 @@
     <string name="lyrics_sync_offset_applies_per_song">Mung ditrapake kanggo lagu iki</string>
     <string name="lyrics_global_sync_offset">Offset sinkronisasi global</string>
     <string name="lyrics_global_sync_offset_global_only">Kasedhiya yen mode offset sinkronisasi Global</string>
+    <string name="lyrics_searching_lyrics_providers">Nggoleki ing panyedhiya lirik…</string>
+    <string name="lyrics_source_label">Sumber: %1$s</string>
+    <string name="lyrics_source_embedded">Ditanem ing file</string>
+    <string name="lyrics_refetch_failed">Ora bisa nganyari lirik. Priksa sambungan sampeyan lan coba maneh.</string>
 </resources>

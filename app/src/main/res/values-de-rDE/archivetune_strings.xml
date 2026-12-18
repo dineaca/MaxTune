@@ -1041,4 +1041,8 @@
     <string name="lyrics_player_controls_hide_desc">Wiedergabesteuerung beim Anzeigen des Songtexts ausgeblendet lassen.</string>
     <string name="lyrics_player_controls_auto_desc">Wiedergabesteuerung nach 5 Sekunden ausblenden. Tippe auf den Bildschirm, um sie wieder anzuzeigen.</string>
     <string name="lyrics_player_controls_show_desc">Wiedergabesteuerung beim Anzeigen des Songtexts sichtbar lassen.</string>
+    <string name="lyrics_searching_lyrics_providers">Songtext-Quellen werden durchsucht…</string>
+    <string name="lyrics_source_label">Quelle: %1$s</string>
+    <string name="lyrics_source_embedded">In der Datei eingebettet</string>
+    <string name="lyrics_refetch_failed">Songtext konnte nicht aktualisiert werden. Prüfe deine Verbindung und versuche es erneut.</string>
 </resources>

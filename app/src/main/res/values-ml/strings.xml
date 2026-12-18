@@ -815,7 +815,7 @@
     <string name="max_song_cache_size">പരമാവധി പാട്ട് കാഷെ വലുപ്പം</string>
     <string name="clear_song_cache">പാട്ട് കാഷെ മായ്‌ക്കുക</string>
     <string name="clear_lyrics_cache">വരികളുടെ കാഷെ മായ്‌ക്കുക</string>
-    <string name="clear_lyrics_cache_confirm">വരികളുടെ കാഷെ മുഴുവൻ മായ്‌ക്കണമെന്ന് ഉറപ്പാണോ?</string>
+    <string name="clear_lyrics_cache_confirm">ഡൗൺലോഡ് ചെയ്ത വരികൾ നീക്കം ചെയ്യുകയും ആവശ്യമുള്ളപ്പോൾ വീണ്ടും ലഭ്യമാക്കുകയും ചെയ്യും. നിങ്ങൾ എഡിറ്റ് ചെയ്തതോ തിരയലിൽ നിന്ന് തിരഞ്ഞെടുത്തതോ ഫയലുകളിൽ ഉൾച്ചേർത്തതോ ആയ വരികൾ നിലനിർത്തും.</string>
     <string name="paxsenix_stats">Paxsenix API സ്ഥിതിവിവരക്കണക്കുകൾ</string>
     <string name="uptime">പ്രവർത്തന സമയം</string>
     <string name="total_requests">ആകെ അഭ്യർത്ഥനകൾ</string>

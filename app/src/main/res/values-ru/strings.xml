@@ -1058,7 +1058,7 @@
     <string name="eq_frequency_hertz">%1$d Hz</string>
     <string name="eq_frequency_kilohertz">%1$.1f kHz</string>
     <string name="clear_lyrics_cache">Очистить кэш текстов песен</string>
-    <string name="clear_lyrics_cache_confirm">Вы уверены, что хотите очистить весь кэш текстов песен?</string>
+    <string name="clear_lyrics_cache_confirm">Загруженные тексты песен будут удалены и снова получены при необходимости. Тексты, которые вы изменили, выбрали в поиске или которые встроены в файлы, сохраняются.</string>
     <string name="paxsenix_stats">Статистика API Paxsenix</string>
     <string name="uptime">Время работы</string>
     <string name="total_requests">Всего запросов</string>

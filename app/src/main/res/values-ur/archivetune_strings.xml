@@ -1040,4 +1040,8 @@
     <string name="lyrics_sync_offset_applies_per_song">صرف اس گانے پر لاگو ہوتا ہے</string>
     <string name="lyrics_global_sync_offset">عمومی ہم آہنگی کا فرق</string>
     <string name="lyrics_global_sync_offset_global_only">جب موڈ عمومی ہو تب دستیاب</string>
+    <string name="lyrics_searching_lyrics_providers">بول فراہم کنندگان میں تلاش کی جا رہی ہے…</string>
+    <string name="lyrics_source_label">ماخذ: %1$s</string>
+    <string name="lyrics_source_embedded">فائل میں شامل</string>
+    <string name="lyrics_refetch_failed">بول ریفریش نہیں ہو سکے۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔</string>
 </resources>

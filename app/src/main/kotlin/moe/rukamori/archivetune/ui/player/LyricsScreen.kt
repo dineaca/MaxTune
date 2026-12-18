@@ -102,7 +102,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -145,13 +147,18 @@ import moe.rukamori.archivetune.constants.PlayerCustomContrastKey
 import moe.rukamori.archivetune.constants.PlayerCustomImageUriKey
 import moe.rukamori.archivetune.constants.ShowLyricsPlayerControlsKey
 import moe.rukamori.archivetune.extensions.togglePlayPause
+import moe.rukamori.archivetune.db.entities.LyricsEntity
+import moe.rukamori.archivetune.db.entities.needsRemoteFetch
 import moe.rukamori.archivetune.models.MediaMetadata
 import moe.rukamori.archivetune.ui.component.LocalMenuState
 import moe.rukamori.archivetune.ui.component.LyricsEnhanced
+import moe.rukamori.archivetune.ui.component.LyricsSearchingIndicator
 import moe.rukamori.archivetune.ui.component.LyricsV2
 import moe.rukamori.archivetune.ui.component.PlayerSliderTrack
+import moe.rukamori.archivetune.ui.component.buildLyricsSourceLabel
 import moe.rukamori.archivetune.ui.menu.LyricsMenu
 import moe.rukamori.archivetune.ui.theme.PlayerColorExtractor
+import moe.rukamori.archivetune.ui.theme.rememberArchiveTuneLyricsFontFamily
 import moe.rukamori.archivetune.utils.makeTimeString
 import moe.rukamori.archivetune.utils.PreferenceStore
 import moe.rukamori.archivetune.utils.dataStore
@@ -219,6 +226,35 @@ fun LyricsScreen(
         }
     val currentLyrics by playerConnection.currentLyrics.collectAsStateWithLifecycle(initialValue = null)
     val lyricsRenderState by lyricsRenderViewModel.state.collectAsStateWithLifecycle()
+    val lyricsSourceLabel =
+        currentLyrics
+            ?.takeIf { entity -> entity.lyrics != LyricsEntity.LYRICS_NOT_FOUND }
+            ?.let { entity ->
+                when {
+                    entity.source == LyricsEntity.Source.EMBEDDED.value -> {
+                        AnnotatedString(
+                            stringResource(R.string.lyrics_source_label, stringResource(R.string.lyrics_source_embedded)),
+                        )
+                    }
+
+                    entity.provider != null -> {
+                        val label = stringResource(R.string.lyrics_source_label, entity.provider)
+                        remember(label, entity.provider, entity.providerUrl, entity.providerAuthor, entity.providerAuthorUrl) {
+                            buildLyricsSourceLabel(
+                                text = label,
+                                providerName = entity.provider,
+                                providerUrl = entity.providerUrl,
+                                author = entity.providerAuthor,
+                                authorUrl = entity.providerAuthorUrl,
+                            )
+                        }
+                    }
+
+                    else -> {
+                        null
+                    }
+                }
+            }
 
     val (enableHapticFeedback) = rememberPreference(EnableHapticFeedbackKey, true)
     val lyricsMode by rememberEnumPreference(LyricsModeKey, LyricsMode.ENHANCED)
@@ -282,23 +318,28 @@ fun LyricsScreen(
 
     LaunchedEffect(mediaMetadata.id, currentLyrics?.lyrics) {
         if (mediaMetadata.isPodcast) return@LaunchedEffect
-        if (currentLyrics != null) return@LaunchedEffect
+        if (!currentLyrics.needsRemoteFetch()) return@LaunchedEffect
         try {
             val existingLyrics =
                 withContext(Dispatchers.IO) {
                     database.lyrics(mediaMetadata.id).first()
                 }
-            if (existingLyrics != null) return@LaunchedEffect
+            if (!existingLyrics.needsRemoteFetch()) return@LaunchedEffect
 
-            val lyrics =
+            val fetched =
                 withContext(Dispatchers.IO) {
                     lyricsHelper.getLyrics(mediaMetadata)
                 }
+            if (!fetched.isConclusive) return@LaunchedEffect
             withContext(Dispatchers.IO) {
                 database.query {
-                    insertLyricsIfAbsent(
+                    saveFetchedLyrics(
                         id = mediaMetadata.id,
-                        lyrics = lyrics,
+                        lyrics = fetched.lyrics,
+                        provider = fetched.providerName,
+                        providerUrl = fetched.providerUrl,
+                        providerAuthor = fetched.author,
+                        providerAuthorUrl = fetched.authorUrl,
                     )
                 }
             }
@@ -499,6 +540,7 @@ fun LyricsScreen(
                         lyricsState = lyricsRenderState,
                         foregroundColor = foregroundColor,
                         sliderPositionProvider = { sliderPosition },
+                        sourceLabel = lyricsSourceLabel,
                         lyricsSyncOffset = lyricsSyncOffset,
                         modifier =
                             Modifier
@@ -580,6 +622,7 @@ fun LyricsScreen(
                     lyricsState = lyricsRenderState,
                     foregroundColor = foregroundColor,
                     sliderPositionProvider = { sliderPosition },
+                    sourceLabel = lyricsSourceLabel,
                     lyricsSyncOffset = lyricsSyncOffset,
                     modifier =
                         Modifier
@@ -960,6 +1003,7 @@ private fun AppleMusicLyricsPane(
     lyricsState: LyricsRenderScreenState,
     foregroundColor: Color,
     sliderPositionProvider: () -> Long?,
+    sourceLabel: AnnotatedString?,
     lyricsSyncOffset: Int,
     modifier: Modifier = Modifier,
 ) {
@@ -967,6 +1011,7 @@ private fun AppleMusicLyricsPane(
         lyricsMode = lyricsMode,
         lyricsState = lyricsState,
         sliderPositionProvider = sliderPositionProvider,
+        sourceLabel = sourceLabel,
         lyricsSyncOffset = lyricsSyncOffset,
         modifier =
             modifier
@@ -1363,19 +1408,41 @@ private fun LyricsContent(
     lyricsMode: LyricsMode,
     lyricsState: LyricsRenderScreenState,
     sliderPositionProvider: () -> Long?,
+    sourceLabel: AnnotatedString?,
     lyricsSyncOffset: Int,
     textColor: Color,
     modifier: Modifier = Modifier,
 ) {
     when (lyricsMode) {
         LyricsMode.V2 -> {
-            LyricsV2(
-                lyricsState = lyricsState,
-                sliderPositionProvider = sliderPositionProvider,
-                lyricsSyncOffset = lyricsSyncOffset,
-                modifier = modifier,
-                textColorOverride = textColor,
-            )
+            if (lyricsState is LyricsRenderScreenState.Loading) {
+                val lyricsFontFamily = rememberArchiveTuneLyricsFontFamily()
+                val searchingBaseStyle = MaterialTheme.typography.headlineSmall
+                Box(
+                    modifier = modifier,
+                    contentAlignment = Alignment.Center,
+                ) {
+                    LyricsSearchingIndicator(
+                        textColor = textColor,
+                        textStyle =
+                            searchingBaseStyle.copy(
+                                fontWeight = FontWeight.Bold,
+                                fontFamily = lyricsFontFamily,
+                                textAlign = TextAlign.Center,
+                            ),
+                        modifier = Modifier.padding(horizontal = 12.dp),
+                    )
+                }
+            } else {
+                LyricsV2(
+                    lyricsState = lyricsState,
+                    sliderPositionProvider = sliderPositionProvider,
+                    lyricsSyncOffset = lyricsSyncOffset,
+                    modifier = modifier,
+                    sourceLabel = sourceLabel,
+                    textColorOverride = textColor,
+                )
+            }
         }
 
         LyricsMode.ENHANCED -> {
@@ -1384,6 +1451,7 @@ private fun LyricsContent(
                 sliderPositionProvider = sliderPositionProvider,
                 lyricsSyncOffset = lyricsSyncOffset,
                 modifier = modifier,
+                sourceLabel = sourceLabel,
                 textColorOverride = textColor,
             )
         }

@@ -1041,4 +1041,8 @@
     <string name="lyrics_sync_offset_applies_per_song">یالنیز بو آهنگه تطبیق اولونور</string>
     <string name="lyrics_global_sync_offset">عمومی سینخرون سورووشمه</string>
     <string name="lyrics_global_sync_offset_global_only">سینخرون سورووشمه رئژیمی عمومی اولاندا ال‌چاتاندیر</string>
+    <string name="lyrics_searching_lyrics_providers">ماهنی سؤزلری قایناقلاریندا آختاریلیر…</string>
+    <string name="lyrics_source_label">قایناق: %1$s</string>
+    <string name="lyrics_source_embedded">فایلین ایچینده</string>
+    <string name="lyrics_refetch_failed">ماهنی سؤزلرینی تزه‌له‌مک اولمادی. باغلانتینی یوخلاییب یئنیدن چالیشین.</string>
 </resources>
