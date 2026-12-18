@@ -1271,4 +1271,11 @@
         <item quantity="one">%1$s, %2$d ഫലം</item>
         <item quantity="other">%1$s, %2$d ഫലങ്ങൾ</item>
     </plurals>
+    <string name="eq_decibels_compact">%1$+.1f</string>
+    <string name="eq_response_curve">ഫ്രീക്വൻസി റെസ്‌പോൺസ് കർവ്</string>
+    <string name="eq_custom_sound">ഇഷ്ടാനുസൃത ശബ്ദം</string>
+    <string name="eq_output_gain_managed">ഓട്ടോമാറ്റിക് ഹെഡ്‌റൂം നിയന്ത്രിക്കുന്നു</string>
+    <string name="eq_no_profiles">ഇതുവരെ പ്രൊഫൈലുകളൊന്നും സംരക്ഷിച്ചിട്ടില്ല. പിന്നീട് വീണ്ടും ഉപയോഗിക്കാൻ നിലവിലെ ശബ്ദം സംരക്ഷിക്കുക.</string>
+    <string name="eq_turn_on_to_adjust">ഈ നിയന്ത്രണങ്ങൾ ക്രമീകരിക്കാൻ ശബ്ദ രൂപീകരണം ഓണാക്കുക</string>
+    <string name="eq_reset_to_zero">0 dB-ലേക്ക് പുനഃസജ്ജമാക്കുക</string>
 </resources>

@@ -1344,4 +1344,11 @@
         <item quantity="many">%1$s، %2$d نتيجة</item>
         <item quantity="other">%1$s، %2$d نتيجة</item>
     </plurals>
+    <string name="eq_decibels_compact">%1$+.1f</string>
+    <string name="eq_response_curve">منحنى الاستجابة الترددية</string>
+    <string name="eq_custom_sound">صوت مخصّص</string>
+    <string name="eq_output_gain_managed">تتم إدارته عبر الهامش التلقائي</string>
+    <string name="eq_no_profiles">لا توجد ملفات تعريف محفوظة بعد. احفظ الصوت الحالي لإعادة استخدامه لاحقًا.</string>
+    <string name="eq_turn_on_to_adjust">شغّل تشكيل الصوت لضبط عناصر التحكم هذه</string>
+    <string name="eq_reset_to_zero">إعادة الضبط إلى 0 ديسيبل</string>
 </resources>

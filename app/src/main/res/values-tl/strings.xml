@@ -1270,4 +1270,11 @@
         <item quantity="one">%1$s, %2$d resulta</item>
         <item quantity="other">%1$s, %2$d na resulta</item>
     </plurals>
+    <string name="eq_decibels_compact">%1$+.1f</string>
+    <string name="eq_response_curve">Curve ng frequency response</string>
+    <string name="eq_custom_sound">Custom na tunog</string>
+    <string name="eq_output_gain_managed">Pinamamahalaan ng awtomatikong headroom</string>
+    <string name="eq_no_profiles">Wala pang naka-save na profile. I-save ang kasalukuyang tunog para magamit muli mamaya.</string>
+    <string name="eq_turn_on_to_adjust">I-on ang sound shaping para ma-adjust ang mga kontrol na ito</string>
+    <string name="eq_reset_to_zero">I-reset sa 0 dB</string>
 </resources>

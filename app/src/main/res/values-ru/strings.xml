@@ -1307,4 +1307,11 @@
         <item quantity="many">%1$s, %2$d результатов</item>
         <item quantity="other">%1$s, %2$d результата</item>
     </plurals>
+    <string name="eq_decibels_compact">%1$+.1f</string>
+    <string name="eq_response_curve">Кривая АЧХ</string>
+    <string name="eq_custom_sound">Свой звук</string>
+    <string name="eq_output_gain_managed">Управляется автоматическим запасом</string>
+    <string name="eq_no_profiles">Сохранённых профилей пока нет. Сохраните текущий звук, чтобы использовать его позже.</string>
+    <string name="eq_turn_on_to_adjust">Включите настройку звука, чтобы изменить эти параметры</string>
+    <string name="eq_reset_to_zero">Сбросить до 0 дБ</string>
 </resources>

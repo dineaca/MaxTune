@@ -1252,4 +1252,11 @@
     <plurals name="lyrics_search_format_filter_description">
         <item quantity="other">%1$s, %2$d hasil</item>
     </plurals>
+    <string name="eq_decibels_compact">%1$+.1f</string>
+    <string name="eq_response_curve">Lengkung respons frekuensi</string>
+    <string name="eq_custom_sound">Bunyi tersuai</string>
+    <string name="eq_output_gain_managed">Diurus oleh ruang kepala automatik</string>
+    <string name="eq_no_profiles">Belum ada profil disimpan. Simpan bunyi semasa untuk digunakan semula kemudian.</string>
+    <string name="eq_turn_on_to_adjust">Hidupkan pembentukan bunyi untuk melaraskan kawalan ini</string>
+    <string name="eq_reset_to_zero">Tetapkan semula ke 0 dB</string>
 </resources>

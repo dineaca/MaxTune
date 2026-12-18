@@ -1253,4 +1253,11 @@
     <plurals name="lyrics_search_format_filter_description">
         <item quantity="other">%1$s၊ ရလဒ် %2$d ခု</item>
     </plurals>
+    <string name="eq_decibels_compact">%1$+.1f</string>
+    <string name="eq_response_curve">ကြိမ်နှုန်း တုံ့ပြန်မှု မျဉ်းကွေး</string>
+    <string name="eq_custom_sound">စိတ်ကြိုက် အသံ</string>
+    <string name="eq_output_gain_managed">အလိုအလျောက် headroom ဖြင့် စီမံသည်</string>
+    <string name="eq_no_profiles">သိမ်းထားသော ပရိုဖိုင် မရှိသေးပါ။ နောက်မှ ပြန်သုံးရန် လက်ရှိအသံကို သိမ်းပါ။</string>
+    <string name="eq_turn_on_to_adjust">ဤထိန်းချုပ်မှုများကို ချိန်ညှိရန် အသံပုံဖော်ခြင်းကို ဖွင့်ပါ</string>
+    <string name="eq_reset_to_zero">0 dB သို့ ပြန်သတ်မှတ်ရန်</string>
 </resources>

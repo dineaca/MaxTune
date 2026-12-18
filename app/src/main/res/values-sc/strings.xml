@@ -1270,4 +1270,11 @@
         <item quantity="one">%1$s, %2$d resurtadu</item>
         <item quantity="other">%1$s, %2$d resurtados</item>
     </plurals>
+    <string name="eq_decibels_compact">%1$+.1f</string>
+    <string name="eq_response_curve">Curva de risposta in frecuèntzia</string>
+    <string name="eq_custom_sound">Sonu personalizadu</string>
+    <string name="eq_output_gain_managed">Gestidu dae su màrgine automàticu</string>
+    <string name="eq_no_profiles">Ancora nissunu profilu sarvadu. Sarva su sonu atuale pro lu torrare a impreare a pustis.</string>
+    <string name="eq_turn_on_to_adjust">Ativa sa modelladura de su sonu pro regulare custos controllos</string>
+    <string name="eq_reset_to_zero">Torra a 0 dB</string>
 </resources>

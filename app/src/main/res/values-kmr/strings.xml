@@ -1270,4 +1270,11 @@
         <item quantity="one">%1$s, %2$d encam</item>
         <item quantity="other">%1$s, %2$d encam</item>
     </plurals>
+    <string name="eq_decibels_compact">%1$+.1f</string>
+    <string name="eq_response_curve">Xêza bersiva frekansê</string>
+    <string name="eq_custom_sound">Dengê taybet</string>
+    <string name="eq_output_gain_managed">Ji hêla valahiya otomatîk ve tê birêvebirin</string>
+    <string name="eq_no_profiles">Hêj profîlên tomarkirî tune ne. Dengê niha tomar bike da ku paşê dîsa bi kar bînî.</string>
+    <string name="eq_turn_on_to_adjust">Ji bo eyarkirina van kontrolan şêwekirina dengê veke</string>
+    <string name="eq_reset_to_zero">Vegerîne 0 dB</string>
 </resources>

@@ -1289,4 +1289,11 @@
         <item quantity="one">%1$s, %2$d resultado</item>
         <item quantity="other">%1$s, %2$d resultados</item>
     </plurals>
+    <string name="eq_decibels_compact">%1$+.1f</string>
+    <string name="eq_response_curve">Curva de resposta de frequência</string>
+    <string name="eq_custom_sound">Som personalizado</string>
+    <string name="eq_output_gain_managed">Gerenciado pela margem automática</string>
+    <string name="eq_no_profiles">Ainda não há perfis salvos. Salve o som atual para reutilizá-lo depois.</string>
+    <string name="eq_turn_on_to_adjust">Ative o ajuste de som para mexer nestes controles</string>
+    <string name="eq_reset_to_zero">Redefinir para 0 dB</string>
 </resources>

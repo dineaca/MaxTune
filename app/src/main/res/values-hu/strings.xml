@@ -1270,4 +1270,11 @@
         <item quantity="one">%1$s, %2$d találat</item>
         <item quantity="other">%1$s, %2$d találat</item>
     </plurals>
+    <string name="eq_decibels_compact">%1$+.1f</string>
+    <string name="eq_response_curve">Frekvenciaválasz-görbe</string>
+    <string name="eq_custom_sound">Egyéni hangzás</string>
+    <string name="eq_output_gain_managed">Az automatikus tartalék kezeli</string>
+    <string name="eq_no_profiles">Még nincs mentett profil. Mentsd el a jelenlegi hangzást, hogy később újra használhasd.</string>
+    <string name="eq_turn_on_to_adjust">Kapcsold be a hangformálást a vezérlők módosításához</string>
+    <string name="eq_reset_to_zero">Visszaállítás 0 dB-re</string>
 </resources>

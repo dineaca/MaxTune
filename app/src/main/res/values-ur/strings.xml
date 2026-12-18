@@ -1272,4 +1272,11 @@
         <item quantity="one">%1$s، %2$d نتیجہ</item>
         <item quantity="other">%1$s، %2$d نتائج</item>
     </plurals>
+    <string name="eq_decibels_compact">%1$+.1f</string>
+    <string name="eq_response_curve">فریکوئنسی رسپانس کرو</string>
+    <string name="eq_custom_sound">حسبِ منشا آواز</string>
+    <string name="eq_output_gain_managed">خودکار ہیڈروم کے ذریعے منظم</string>
+    <string name="eq_no_profiles">ابھی تک کوئی محفوظ پروفائل نہیں۔ بعد میں دوبارہ استعمال کے لیے موجودہ آواز محفوظ کریں۔</string>
+    <string name="eq_turn_on_to_adjust">ان کنٹرولز کو بدلنے کے لیے ساؤنڈ شیپنگ آن کریں</string>
+    <string name="eq_reset_to_zero">0 dB پر ری سیٹ کریں</string>
 </resources>

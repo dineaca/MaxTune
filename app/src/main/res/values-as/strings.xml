@@ -1270,4 +1270,11 @@
         <item quantity="one">%1$s, %2$dটা ফলাফল</item>
         <item quantity="other">%1$s, %2$dটা ফলাফল</item>
     </plurals>
+    <string name="eq_decibels_compact">%1$+.1f</string>
+    <string name="eq_response_curve">কম্পাংক প্ৰতিক্ৰিয়া বক্ৰৰেখা</string>
+    <string name="eq_custom_sound">নিজৰ মতে শব্দ</string>
+    <string name="eq_output_gain_managed">স্বয়ংক্ৰিয় হেডৰুমে পৰিচালনা কৰে</string>
+    <string name="eq_no_profiles">এতিয়ালৈকে কোনো প্ৰফাইল সংৰক্ষিত নাই। পিছত ব্যৱহাৰ কৰিবলৈ বৰ্তমানৰ শব্দ সংৰক্ষণ কৰক।</string>
+    <string name="eq_turn_on_to_adjust">এই নিয়ন্ত্ৰণসমূহ সালসলনি কৰিবলৈ শব্দ গঠন অন কৰক</string>
+    <string name="eq_reset_to_zero">0 dB লৈ ৰিছেট কৰক</string>
 </resources>

@@ -1254,4 +1254,11 @@
     <plurals name="lyrics_search_format_filter_description">
         <item quantity="other">%1$s, 결과 %2$d개</item>
     </plurals>
+    <string name="eq_decibels_compact">%1$+.1f</string>
+    <string name="eq_response_curve">주파수 응답 곡선</string>
+    <string name="eq_custom_sound">사용자 지정 사운드</string>
+    <string name="eq_output_gain_managed">자동 헤드룸으로 관리됨</string>
+    <string name="eq_no_profiles">저장된 프로필이 없습니다. 나중에 다시 쓰려면 현재 사운드를 저장하세요.</string>
+    <string name="eq_turn_on_to_adjust">이 컨트롤을 조정하려면 사운드 조정을 켜세요</string>
+    <string name="eq_reset_to_zero">0 dB로 재설정</string>
 </resources>

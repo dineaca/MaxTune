@@ -1254,4 +1254,11 @@
     <plurals name="lyrics_search_format_filter_description">
         <item quantity="other">%1$s, %2$d ผลลัพธ์</item>
     </plurals>
+    <string name="eq_decibels_compact">%1$+.1f</string>
+    <string name="eq_response_curve">กราฟการตอบสนองความถี่</string>
+    <string name="eq_custom_sound">เสียงแบบกำหนดเอง</string>
+    <string name="eq_output_gain_managed">จัดการโดยเฮดรูมอัตโนมัติ</string>
+    <string name="eq_no_profiles">ยังไม่มีโปรไฟล์ที่บันทึกไว้ บันทึกเสียงปัจจุบันไว้ใช้ภายหลัง</string>
+    <string name="eq_turn_on_to_adjust">เปิดการปรับแต่งเสียงเพื่อปรับตัวควบคุมเหล่านี้</string>
+    <string name="eq_reset_to_zero">รีเซ็ตเป็น 0 dB</string>
 </resources>

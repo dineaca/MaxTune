@@ -1254,4 +1254,11 @@
     <plurals name="lyrics_search_format_filter_description">
         <item quantity="other">%1$s，%2$d 個結果</item>
     </plurals>
+    <string name="eq_decibels_compact">%1$+.1f</string>
+    <string name="eq_response_curve">頻率響應曲線</string>
+    <string name="eq_custom_sound">自訂音效</string>
+    <string name="eq_output_gain_managed">由自動餘裕管理</string>
+    <string name="eq_no_profiles">尚無已儲存的設定檔。儲存目前的音效以便日後再次使用。</string>
+    <string name="eq_turn_on_to_adjust">開啟音效調整以調節這些控制項</string>
+    <string name="eq_reset_to_zero">重設為 0 dB</string>
 </resources>

@@ -1270,4 +1270,11 @@
         <item quantity="one">%1$s، %2$d نتیجه</item>
         <item quantity="other">%1$s، %2$d نتیجه</item>
     </plurals>
+    <string name="eq_decibels_compact">%1$+.1f</string>
+    <string name="eq_response_curve">تئزلیک جاواب اَیریسی</string>
+    <string name="eq_custom_sound">اؤزل سس</string>
+    <string name="eq_output_gain_managed">اوتوماتیک بوشلوقلا ایداره اولونور</string>
+    <string name="eq_no_profiles">هله ساخلانمیش پروفایل یوخدور. سونرا ایشلتمک اوچون ایندیکی سسی ساخلایین.</string>
+    <string name="eq_turn_on_to_adjust">بو ایداره‌لری تنظیملمک اوچون سس بیچیملندیرمه‌نی آچین</string>
+    <string name="eq_reset_to_zero">0 dB-ه سیفیرلا</string>
 </resources>

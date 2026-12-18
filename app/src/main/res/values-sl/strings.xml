@@ -1307,4 +1307,11 @@
         <item quantity="few">%1$s, %2$d rezultati</item>
         <item quantity="other">%1$s, %2$d rezultatov</item>
     </plurals>
+    <string name="eq_decibels_compact">%1$+.1f</string>
+    <string name="eq_response_curve">Krivulja frekvenčnega odziva</string>
+    <string name="eq_custom_sound">Zvok po meri</string>
+    <string name="eq_output_gain_managed">Upravlja ga samodejna rezerva</string>
+    <string name="eq_no_profiles">Shranjenih profilov še ni. Shranite trenutni zvok, da ga boste lahko znova uporabili.</string>
+    <string name="eq_turn_on_to_adjust">Vklopite oblikovanje zvoka, da prilagodite te kontrolnike</string>
+    <string name="eq_reset_to_zero">Ponastavi na 0 dB</string>
 </resources>

@@ -1307,4 +1307,11 @@
         <item quantity="many">%1$s, %2$d výsledku</item>
         <item quantity="other">%1$s, %2$d výsledků</item>
     </plurals>
+    <string name="eq_decibels_compact">%1$+.1f</string>
+    <string name="eq_response_curve">Křivka frekvenční odezvy</string>
+    <string name="eq_custom_sound">Vlastní zvuk</string>
+    <string name="eq_output_gain_managed">Řízeno automatickou rezervou</string>
+    <string name="eq_no_profiles">Zatím nejsou uloženy žádné profily. Uložte aktuální zvuk a použijte ho později.</string>
+    <string name="eq_turn_on_to_adjust">Zapněte úpravu zvuku, abyste mohli tyto ovládací prvky upravit</string>
+    <string name="eq_reset_to_zero">Obnovit na 0 dB</string>
 </resources>

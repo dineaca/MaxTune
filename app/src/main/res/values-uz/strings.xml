@@ -1271,4 +1271,11 @@
         <item quantity="one">%1$s, %2$d ta natija</item>
         <item quantity="other">%1$s, %2$d ta natija</item>
     </plurals>
+    <string name="eq_decibels_compact">%1$+.1f</string>
+    <string name="eq_response_curve">Chastota javobi egri chizig\'i</string>
+    <string name="eq_custom_sound">Maxsus ovoz</string>
+    <string name="eq_output_gain_managed">Avtomatik zaxira tomonidan boshqariladi</string>
+    <string name="eq_no_profiles">Hali saqlangan profillar yo\'q. Keyinroq qayta ishlatish uchun joriy ovozni saqlang.</string>
+    <string name="eq_turn_on_to_adjust">Bu boshqaruvlarni sozlash uchun ovozni shakllantirishni yoqing</string>
+    <string name="eq_reset_to_zero">0 dB ga tiklash</string>
 </resources>

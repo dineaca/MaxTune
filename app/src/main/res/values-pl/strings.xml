@@ -1307,4 +1307,11 @@
         <item quantity="many">%1$s, %2$d wyników</item>
         <item quantity="other">%1$s, %2$d wyniku</item>
     </plurals>
+    <string name="eq_decibels_compact">%1$+.1f</string>
+    <string name="eq_response_curve">Krzywa odpowiedzi częstotliwościowej</string>
+    <string name="eq_custom_sound">Własny dźwięk</string>
+    <string name="eq_output_gain_managed">Zarządzane przez automatyczny zapas</string>
+    <string name="eq_no_profiles">Brak zapisanych profili. Zapisz bieżący dźwięk, aby użyć go później.</string>
+    <string name="eq_turn_on_to_adjust">Włącz kształtowanie dźwięku, aby dostosować te elementy</string>
+    <string name="eq_reset_to_zero">Resetuj do 0 dB</string>
 </resources>

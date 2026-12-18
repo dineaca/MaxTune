@@ -1270,4 +1270,11 @@
         <item quantity="one">%1$s, ප්‍රතිඵල %2$d</item>
         <item quantity="other">%1$s, ප්‍රතිඵල %2$d</item>
     </plurals>
+    <string name="eq_decibels_compact">%1$+.1f</string>
+    <string name="eq_response_curve">සංඛ්‍යාත ප්‍රතිචාර වක්‍රය</string>
+    <string name="eq_custom_sound">අභිරුචි ශබ්දය</string>
+    <string name="eq_output_gain_managed">ස්වයංක්‍රීය හෙඩ්රූම් මගින් කළමනාකරණය කෙරේ</string>
+    <string name="eq_no_profiles">තවම සුරකින ලද පැතිකඩ නැත. පසුව නැවත භාවිතයට වත්මන් ශබ්දය සුරකින්න.</string>
+    <string name="eq_turn_on_to_adjust">මෙම පාලන සීරුමාරු කිරීමට ශබ්ද හැඩගැන්වීම සක්‍රිය කරන්න</string>
+    <string name="eq_reset_to_zero">0 dB වෙත යළි සකසන්න</string>
 </resources>

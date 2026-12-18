@@ -1271,4 +1271,11 @@
         <item quantity="one">%1$s، %2$d نتیجه</item>
         <item quantity="other">%1$s، %2$d نتیجه</item>
     </plurals>
+    <string name="eq_decibels_compact">%1$+.1f</string>
+    <string name="eq_response_curve">منحنی پاسخ فرکانسی</string>
+    <string name="eq_custom_sound">صدای سفارشی</string>
+    <string name="eq_output_gain_managed">توسط فضای آزاد خودکار مدیریت می‌شود</string>
+    <string name="eq_no_profiles">هنوز نمایه‌ای ذخیره نشده است. صدای فعلی را ذخیره کنید تا بعداً دوباره از آن استفاده کنید.</string>
+    <string name="eq_turn_on_to_adjust">برای تنظیم این کنترل‌ها، شکل‌دهی صدا را روشن کنید</string>
+    <string name="eq_reset_to_zero">بازنشانی به 0 دسی‌بل</string>
 </resources>
