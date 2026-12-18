@@ -1093,4 +1093,20 @@
     <string name="search_action_open">Megnyitás</string>
     <string name="search_queued_next">Következő</string>
     <string name="search_explicit">Explicit</string>
+    <string name="music_recognition_whats_playing">Mi szól?</string>
+    <string name="music_recognition_nearby_hint">Tartsd a telefont a zene közelében.</string>
+    <string name="music_recognition_recent">Legutóbbi felismerések</string>
+    <string name="music_recognition_recording_failed">Nem sikerült hozzáférni a mikrofonhoz. Ellenőrizd, hogy nem használja-e egy másik alkalmazás.</string>
+    <string name="music_recognition_permission_settings">Engedélyezd a mikrofonhozzáférést az alkalmazás beállításaiban, majd térj vissza a hallgatáshoz.</string>
+    <string name="music_recognition_setting_save_failed">Nem sikerült menteni ezt a beállítást. Az előző beállításod továbbra is érvényes.</string>
+    <string name="music_recognition_details_unavailable">A dal részletei nem érhetők el. Hallgasd meg újra a dal felismeréséhez.</string>
+    <string name="music_recognition_idle_hint">Koppints a gombra a körülötted szóló dal felismeréséhez.</string>
+    <string name="music_recognition_searching">Egyezés keresése…</string>
+    <string name="music_recognition_match_found">Találat</string>
+    <string name="music_recognition_step_listen">Hallgatás</string>
+    <string name="music_recognition_step_process">Feldolgozás</string>
+    <string name="music_recognition_step_result">Eredmény</string>
+    <string name="music_recognition_step_state_current">Jelenlegi lépés</string>
+    <string name="music_recognition_step_state_done">Kész</string>
+    <string name="music_recognition_capture_progress">A minta %1$d%%-a rögzítve</string>
 </resources>

@@ -1079,4 +1079,20 @@
     <string name="search_action_open">เปิด</string>
     <string name="search_queued_next">รายการถัดไป</string>
     <string name="search_explicit">เนื้อหาโจ่งแจ้ง</string>
+    <string name="music_recognition_whats_playing">เพลงอะไรกำลังเล่นอยู่?</string>
+    <string name="music_recognition_nearby_hint">ถือโทรศัพท์ไว้ใกล้กับเสียงเพลง</string>
+    <string name="music_recognition_recent">เพลงที่ค้นหาได้ล่าสุด</string>
+    <string name="music_recognition_recording_failed">ไม่สามารถเข้าถึงไมโครโฟนได้ ตรวจสอบว่าไม่มีแอปอื่นกำลังใช้ไมโครโฟนอยู่</string>
+    <string name="music_recognition_permission_settings">เปิดสิทธิ์เข้าถึงไมโครโฟนในการตั้งค่าแอป แล้วกลับมาเพื่อฟัง</string>
+    <string name="music_recognition_setting_save_failed">ไม่สามารถบันทึกการตั้งค่านี้ได้ การตั้งค่าก่อนหน้ายังคงมีผลอยู่</string>
+    <string name="music_recognition_details_unavailable">ไม่มีรายละเอียดของเพลงนี้ ฟังอีกครั้งเพื่อค้นหาเพลง</string>
+    <string name="music_recognition_idle_hint">แตะปุ่มเพื่อค้นหาเพลงที่กำลังเล่นอยู่รอบตัวคุณ</string>
+    <string name="music_recognition_searching">กำลังค้นหาเพลงที่ตรงกัน…</string>
+    <string name="music_recognition_match_found">พบเพลงที่ตรงกัน</string>
+    <string name="music_recognition_step_listen">ฟัง</string>
+    <string name="music_recognition_step_process">ประมวลผล</string>
+    <string name="music_recognition_step_result">ผลลัพธ์</string>
+    <string name="music_recognition_step_state_current">ขั้นตอนปัจจุบัน</string>
+    <string name="music_recognition_step_state_done">เสร็จสิ้น</string>
+    <string name="music_recognition_capture_progress">บันทึกตัวอย่างเสียงแล้ว %1$d%%</string>
 </resources>

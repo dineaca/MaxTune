@@ -1093,4 +1093,20 @@
     <string name="search_action_open">Aberi</string>
     <string name="search_queued_next">A pustis</string>
     <string name="search_explicit">Explicit</string>
+    <string name="music_recognition_whats_playing">Ite est sonende?</string>
+    <string name="music_recognition_nearby_hint">Mantene su telèfonu a curtzu de sa mùsica.</string>
+    <string name="music_recognition_recent">Reconnoschimentos reghentes</string>
+    <string name="music_recognition_recording_failed">Impossìbile atzèdere a su microfonu. Controlla chi no siat impreadu dae un\'àtera aplicatzione.</string>
+    <string name="music_recognition_permission_settings">Ativa s\'atzessu a su microfonu in is impostatziones de s\'aplicatzione, e torra pro ascurtare.</string>
+    <string name="music_recognition_setting_save_failed">Impossìbile sarvare custa impostatzione. S\'impostatzione pretzedente est ancora ativa.</string>
+    <string name="music_recognition_details_unavailable">Is detàllios de custa cantzone non sunt disponìbiles. Ascurta de nou pro reconnòschere sa cantzone.</string>
+    <string name="music_recognition_idle_hint">Toca su butone pro identificare una cantzone chi est sonende a inghìriu tuo.</string>
+    <string name="music_recognition_searching">Chirchende una currispondèntzia…</string>
+    <string name="music_recognition_match_found">Currispondèntzia agatada</string>
+    <string name="music_recognition_step_listen">Ascurta</string>
+    <string name="music_recognition_step_process">Elabora</string>
+    <string name="music_recognition_step_result">Resultadu</string>
+    <string name="music_recognition_step_state_current">Passu atuale</string>
+    <string name="music_recognition_step_state_done">Fatu</string>
+    <string name="music_recognition_capture_progress">%1$d%% de su campione catturadu</string>
 </resources>

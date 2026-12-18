@@ -1093,4 +1093,20 @@
     <string name="search_action_open">Veke</string>
     <string name="search_queued_next">Paşê tê lêdan</string>
     <string name="search_explicit">Eşkere</string>
+    <string name="music_recognition_whats_playing">Çi tê lêdan?</string>
+    <string name="music_recognition_nearby_hint">Telefona xwe nêzî muzîkê bigire.</string>
+    <string name="music_recognition_recent">Naskirinên dawî</string>
+    <string name="music_recognition_recording_failed">Gihîştina mîkrofonê pêk nehat. Kontrol bike ku sepaneke din wê bi kar nayîne.</string>
+    <string name="music_recognition_permission_settings">Di mîhengên sepanê de gihîştina mîkrofonê çalak bike, paşê vegere da ku guhdarî bikî.</string>
+    <string name="music_recognition_setting_save_failed">Ev mîheng nehat tomarkirin. Mîhenga te ya berê hîn çalak e.</string>
+    <string name="music_recognition_details_unavailable">Hûrguliyên vê stranê ne berdest in. Ji bo naskirina stranê dîsa guhdarî bike.</string>
+    <string name="music_recognition_idle_hint">Ji bo naskirina straneke ku li dora te tê lêdan, bişkojê bitikîne.</string>
+    <string name="music_recognition_searching">Li hevgirtinê tê gerîn…</string>
+    <string name="music_recognition_match_found">Hevgirtin hat dîtin</string>
+    <string name="music_recognition_step_listen">Guhdarî</string>
+    <string name="music_recognition_step_process">Pêvajo</string>
+    <string name="music_recognition_step_result">Encam</string>
+    <string name="music_recognition_step_state_current">Gava niha</string>
+    <string name="music_recognition_step_state_done">Qediya</string>
+    <string name="music_recognition_capture_progress">%1$d%% ya nimûneyê hat tomarkirin</string>
 </resources>

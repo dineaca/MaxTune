@@ -1093,4 +1093,20 @@
     <string name="search_action_open">باز کردن</string>
     <string name="search_queued_next">بعدی</string>
     <string name="search_explicit">صریح</string>
+    <string name="music_recognition_whats_playing">چه آهنگی پخش می‌شود؟</string>
+    <string name="music_recognition_nearby_hint">گوشی خود را نزدیک موسیقی نگه دارید.</string>
+    <string name="music_recognition_recent">شناسایی‌های اخیر</string>
+    <string name="music_recognition_recording_failed">دسترسی به میکروفون ممکن نشد. بررسی کنید برنامهٔ دیگری از آن استفاده نکند.</string>
+    <string name="music_recognition_permission_settings">دسترسی به میکروفون را در تنظیمات برنامه فعال کنید، سپس برای گوش دادن برگردید.</string>
+    <string name="music_recognition_setting_save_failed">ذخیرهٔ این تنظیم ممکن نشد. تنظیم قبلی شما همچنان فعال است.</string>
+    <string name="music_recognition_details_unavailable">جزئیات این آهنگ در دسترس نیست. برای شناسایی آهنگ دوباره گوش دهید.</string>
+    <string name="music_recognition_idle_hint">برای شناسایی آهنگی که اطرافتان پخش می‌شود، روی دکمه ضربه بزنید.</string>
+    <string name="music_recognition_searching">در حال جستجوی مورد مطابق…</string>
+    <string name="music_recognition_match_found">مورد مطابق پیدا شد</string>
+    <string name="music_recognition_step_listen">گوش دادن</string>
+    <string name="music_recognition_step_process">پردازش</string>
+    <string name="music_recognition_step_result">نتیجه</string>
+    <string name="music_recognition_step_state_current">مرحلهٔ فعلی</string>
+    <string name="music_recognition_step_state_done">انجام شد</string>
+    <string name="music_recognition_capture_progress">%1$d%% از نمونه ضبط شد</string>
 </resources>

@@ -1093,4 +1093,20 @@
     <string name="search_action_open">Öppna</string>
     <string name="search_queued_next">Spelas härnäst</string>
     <string name="search_explicit">Explicit</string>
+    <string name="music_recognition_whats_playing">Vad spelas?</string>
+    <string name="music_recognition_nearby_hint">Håll telefonen nära musiken.</string>
+    <string name="music_recognition_recent">Senaste igenkänningar</string>
+    <string name="music_recognition_recording_failed">Det gick inte att komma åt mikrofonen. Kontrollera att den inte används av en annan app.</string>
+    <string name="music_recognition_permission_settings">Aktivera mikrofonåtkomst i appinställningarna och gå sedan tillbaka för att lyssna.</string>
+    <string name="music_recognition_setting_save_failed">Det gick inte att spara inställningen. Din tidigare inställning gäller fortfarande.</string>
+    <string name="music_recognition_details_unavailable">Informationen om låten är inte tillgänglig. Lyssna igen för att känna igen låten.</string>
+    <string name="music_recognition_idle_hint">Tryck på knappen för att identifiera en låt som spelas omkring dig.</string>
+    <string name="music_recognition_searching">Söker efter en träff…</string>
+    <string name="music_recognition_match_found">Träff hittad</string>
+    <string name="music_recognition_step_listen">Lyssna</string>
+    <string name="music_recognition_step_process">Bearbeta</string>
+    <string name="music_recognition_step_result">Resultat</string>
+    <string name="music_recognition_step_state_current">Aktuellt steg</string>
+    <string name="music_recognition_step_state_done">Klart</string>
+    <string name="music_recognition_capture_progress">%1$d%% av provet inspelat</string>
 </resources>

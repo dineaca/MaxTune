@@ -1093,4 +1093,20 @@
     <string name="search_action_open">खोलें</string>
     <string name="search_queued_next">अगला</string>
     <string name="search_explicit">स्पष्ट</string>
+    <string name="music_recognition_whats_playing">क्या चल रहा है?</string>
+    <string name="music_recognition_nearby_hint">अपना फ़ोन संगीत के पास रखें।</string>
+    <string name="music_recognition_recent">हाल की पहचानें</string>
+    <string name="music_recognition_recording_failed">माइक्रोफ़ोन तक पहुँच नहीं हो सकी। जाँचें कि कोई दूसरा ऐप इसका इस्तेमाल तो नहीं कर रहा।</string>
+    <string name="music_recognition_permission_settings">ऐप सेटिंग में माइक्रोफ़ोन की अनुमति चालू करें, फिर सुनने के लिए वापस आएँ।</string>
+    <string name="music_recognition_setting_save_failed">यह सेटिंग सेव नहीं हो सकी। आपकी पिछली सेटिंग अब भी लागू है।</string>
+    <string name="music_recognition_details_unavailable">इस गाने का विवरण उपलब्ध नहीं है। गाना पहचानने के लिए फिर से सुनें।</string>
+    <string name="music_recognition_idle_hint">अपने आसपास चल रहा गाना पहचानने के लिए बटन दबाएँ।</string>
+    <string name="music_recognition_searching">मेल खोजा जा रहा है…</string>
+    <string name="music_recognition_match_found">मेल मिल गया</string>
+    <string name="music_recognition_step_listen">सुनें</string>
+    <string name="music_recognition_step_process">प्रोसेस</string>
+    <string name="music_recognition_step_result">परिणाम</string>
+    <string name="music_recognition_step_state_current">मौजूदा चरण</string>
+    <string name="music_recognition_step_state_done">पूरा हुआ</string>
+    <string name="music_recognition_capture_progress">नमूने का %1$d%% रिकॉर्ड हुआ</string>
 </resources>

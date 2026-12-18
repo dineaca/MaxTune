@@ -1094,4 +1094,20 @@
     <string name="search_action_open">Aç</string>
     <string name="search_queued_next">Sıradaki</string>
     <string name="search_explicit">Müstehcen</string>
+    <string name="music_recognition_whats_playing">Ne çalıyor?</string>
+    <string name="music_recognition_nearby_hint">Telefonunuzu müziğe yakın tutun.</string>
+    <string name="music_recognition_recent">Son tanımalar</string>
+    <string name="music_recognition_recording_failed">Mikrofona erişilemedi. Başka bir uygulama tarafından kullanılmadığından emin olun.</string>
+    <string name="music_recognition_permission_settings">Uygulama ayarlarından mikrofon erişimini etkinleştirin, ardından dinlemek için geri dönün.</string>
+    <string name="music_recognition_setting_save_failed">Bu ayar kaydedilemedi. Önceki ayarınız hâlâ geçerli.</string>
+    <string name="music_recognition_details_unavailable">Bu şarkının ayrıntıları kullanılamıyor. Şarkıyı tanımak için tekrar dinleyin.</string>
+    <string name="music_recognition_idle_hint">Çevrenizde çalan bir şarkıyı tanımak için düğmeye dokunun.</string>
+    <string name="music_recognition_searching">Eşleşme aranıyor…</string>
+    <string name="music_recognition_match_found">Eşleşme bulundu</string>
+    <string name="music_recognition_step_listen">Dinle</string>
+    <string name="music_recognition_step_process">İşle</string>
+    <string name="music_recognition_step_result">Sonuç</string>
+    <string name="music_recognition_step_state_current">Geçerli adım</string>
+    <string name="music_recognition_step_state_done">Tamamlandı</string>
+    <string name="music_recognition_capture_progress">Ses örneğinin %%%1$d kadarı alındı</string>
 </resources>

@@ -1119,4 +1119,20 @@
     <string name="search_action_open">Відкрити</string>
     <string name="search_queued_next">Далі в черзі</string>
     <string name="search_explicit">Відвертий вміст</string>
+    <string name="music_recognition_whats_playing">Що грає?</string>
+    <string name="music_recognition_nearby_hint">Тримайте телефон ближче до музики.</string>
+    <string name="music_recognition_recent">Нещодавні розпізнавання</string>
+    <string name="music_recognition_recording_failed">Не вдалося отримати доступ до мікрофона. Переконайтеся, що його не використовує інший застосунок.</string>
+    <string name="music_recognition_permission_settings">Увімкніть доступ до мікрофона в налаштуваннях застосунку, а потім поверніться, щоб слухати.</string>
+    <string name="music_recognition_setting_save_failed">Не вдалося зберегти це налаштування. Попереднє налаштування досі діє.</string>
+    <string name="music_recognition_details_unavailable">Відомості про цю пісню недоступні. Послухайте ще раз, щоб розпізнати пісню.</string>
+    <string name="music_recognition_idle_hint">Торкніться кнопки, щоб розпізнати пісню, яка грає поруч із вами.</string>
+    <string name="music_recognition_searching">Пошук збігу…</string>
+    <string name="music_recognition_match_found">Збіг знайдено</string>
+    <string name="music_recognition_step_listen">Слухання</string>
+    <string name="music_recognition_step_process">Обробка</string>
+    <string name="music_recognition_step_result">Результат</string>
+    <string name="music_recognition_step_state_current">Поточний крок</string>
+    <string name="music_recognition_step_state_done">Готово</string>
+    <string name="music_recognition_capture_progress">Записано %1$d%% зразка</string>
 </resources>

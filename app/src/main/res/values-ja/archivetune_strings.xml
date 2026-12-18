@@ -1084,4 +1084,20 @@
     <string name="search_action_open">開く</string>
     <string name="search_queued_next">次へ</string>
     <string name="search_explicit">明示的な</string>
+    <string name="music_recognition_whats_playing">何が遊んでるの？</string>
+    <string name="music_recognition_nearby_hint">携帯電話を音楽の近くに置いてください。</string>
+    <string name="music_recognition_recent">最近の認識</string>
+    <string name="music_recognition_recording_failed">マイクにアクセスできませんでした。他のアプリで使用されていないことを確認してください。</string>
+    <string name="music_recognition_permission_settings">アプリの設定でマイクへのアクセスを有効にしてから、戻って聞いてください。</string>
+    <string name="music_recognition_setting_save_failed">この設定を保存できませんでした。以前の設定はまだ有効です。</string>
+    <string name="music_recognition_details_unavailable">これらの曲の詳細は利用できません。もう一度聞いて曲を認識します。</string>
+    <string name="music_recognition_idle_hint">ボタンをタップして、周囲で流れている曲を特定します。</string>
+    <string name="music_recognition_searching">一致する相手を探しています…</string>
+    <string name="music_recognition_match_found">一致が見つかりました</string>
+    <string name="music_recognition_step_listen">聞いてください</string>
+    <string name="music_recognition_step_process">プロセス</string>
+    <string name="music_recognition_step_result">結果</string>
+    <string name="music_recognition_step_state_current">現在のステップ</string>
+    <string name="music_recognition_step_state_done">完了</string>
+    <string name="music_recognition_capture_progress">%1$d%% of the sample captured</string>
 </resources>

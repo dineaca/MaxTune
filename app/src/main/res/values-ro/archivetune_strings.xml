@@ -1106,4 +1106,20 @@
     <string name="search_action_open">Deschide</string>
     <string name="search_queued_next">Urmează</string>
     <string name="search_explicit">Explicit</string>
+    <string name="music_recognition_whats_playing">Ce se aude?</string>
+    <string name="music_recognition_nearby_hint">Ține telefonul aproape de muzică.</string>
+    <string name="music_recognition_recent">Recunoașteri recente</string>
+    <string name="music_recognition_recording_failed">Nu s-a putut accesa microfonul. Verifică dacă nu este folosit de altă aplicație.</string>
+    <string name="music_recognition_permission_settings">Activează accesul la microfon din setările aplicației, apoi revino pentru a asculta.</string>
+    <string name="music_recognition_setting_save_failed">Setarea nu a putut fi salvată. Setarea anterioară este încă activă.</string>
+    <string name="music_recognition_details_unavailable">Detaliile acestei melodii nu sunt disponibile. Ascultă din nou pentru a recunoaște melodia.</string>
+    <string name="music_recognition_idle_hint">Atinge butonul pentru a identifica o melodie care se aude în jurul tău.</string>
+    <string name="music_recognition_searching">Se caută o potrivire…</string>
+    <string name="music_recognition_match_found">Potrivire găsită</string>
+    <string name="music_recognition_step_listen">Ascultare</string>
+    <string name="music_recognition_step_process">Procesare</string>
+    <string name="music_recognition_step_result">Rezultat</string>
+    <string name="music_recognition_step_state_current">Pasul curent</string>
+    <string name="music_recognition_step_state_done">Gata</string>
+    <string name="music_recognition_capture_progress">%1$d%% din eșantion înregistrat</string>
 </resources>

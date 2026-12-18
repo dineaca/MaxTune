@@ -1093,4 +1093,20 @@
     <string name="search_action_open">Aç</string>
     <string name="search_queued_next">Növbəti</string>
     <string name="search_explicit">Açıq məzmun</string>
+    <string name="music_recognition_whats_playing">Nə səslənir?</string>
+    <string name="music_recognition_nearby_hint">Telefonu musiqiyə yaxın saxlayın.</string>
+    <string name="music_recognition_recent">Son tanınmalar</string>
+    <string name="music_recognition_recording_failed">Mikrofona daxil olmaq mümkün olmadı. Başqa tətbiqin ondan istifadə etmədiyini yoxlayın.</string>
+    <string name="music_recognition_permission_settings">Tətbiq ayarlarında mikrofona girişi aktiv edin, sonra dinləmək üçün geri qayıdın.</string>
+    <string name="music_recognition_setting_save_failed">Bu ayarı saxlamaq mümkün olmadı. Əvvəlki ayarınız hələ də aktivdir.</string>
+    <string name="music_recognition_details_unavailable">Bu mahnının təfərrüatları əlçatan deyil. Mahnını tanımaq üçün yenidən dinləyin.</string>
+    <string name="music_recognition_idle_hint">Ətrafınızda səslənən mahnını tanımaq üçün düyməyə toxunun.</string>
+    <string name="music_recognition_searching">Uyğunluq axtarılır…</string>
+    <string name="music_recognition_match_found">Uyğunluq tapıldı</string>
+    <string name="music_recognition_step_listen">Dinləmə</string>
+    <string name="music_recognition_step_process">Emal</string>
+    <string name="music_recognition_step_result">Nəticə</string>
+    <string name="music_recognition_step_state_current">Cari addım</string>
+    <string name="music_recognition_step_state_done">Hazırdır</string>
+    <string name="music_recognition_capture_progress">Nümunənin %1$d%%-i yazıldı</string>
 </resources>

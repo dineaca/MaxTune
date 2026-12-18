@@ -1106,4 +1106,20 @@
     <string name="search_action_open">Ouvrir</string>
     <string name="search_queued_next">À suivre</string>
     <string name="search_explicit">Explicite</string>
+    <string name="music_recognition_whats_playing">Qu\'est-ce qui passe ?</string>
+    <string name="music_recognition_nearby_hint">Gardez votre téléphone près de la musique.</string>
+    <string name="music_recognition_recent">Reconnaissances récentes</string>
+    <string name="music_recognition_recording_failed">Impossible d\'accéder au micro. Vérifiez qu\'il n\'est pas utilisé par une autre application.</string>
+    <string name="music_recognition_permission_settings">Activez l\'accès au micro dans les paramètres de l\'application, puis revenez pour écouter.</string>
+    <string name="music_recognition_setting_save_failed">Impossible d\'enregistrer ce paramètre. Votre paramètre précédent reste actif.</string>
+    <string name="music_recognition_details_unavailable">Les détails de ce titre ne sont pas disponibles. Réécoutez pour reconnaître le titre.</string>
+    <string name="music_recognition_idle_hint">Appuyez sur le bouton pour identifier un titre qui passe autour de vous.</string>
+    <string name="music_recognition_searching">Recherche d\'une correspondance…</string>
+    <string name="music_recognition_match_found">Correspondance trouvée</string>
+    <string name="music_recognition_step_listen">Écoute</string>
+    <string name="music_recognition_step_process">Analyse</string>
+    <string name="music_recognition_step_result">Résultat</string>
+    <string name="music_recognition_step_state_current">Étape actuelle</string>
+    <string name="music_recognition_step_state_done">Terminé</string>
+    <string name="music_recognition_capture_progress">%1$d %% de l\'échantillon capturé</string>
 </resources>

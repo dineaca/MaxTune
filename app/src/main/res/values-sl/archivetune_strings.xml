@@ -1119,4 +1119,20 @@
     <string name="search_action_open">Odpri</string>
     <string name="search_queued_next">Naslednje na vrsti</string>
     <string name="search_explicit">Eksplicitno</string>
+    <string name="music_recognition_whats_playing">Kaj se predvaja?</string>
+    <string name="music_recognition_nearby_hint">Telefon držite blizu glasbe.</string>
+    <string name="music_recognition_recent">Nedavna prepoznavanja</string>
+    <string name="music_recognition_recording_failed">Dostop do mikrofona ni uspel. Preverite, ali ga ne uporablja druga aplikacija.</string>
+    <string name="music_recognition_permission_settings">V nastavitvah aplikacije omogočite dostop do mikrofona, nato se vrnite in poslušajte.</string>
+    <string name="music_recognition_setting_save_failed">Te nastavitve ni bilo mogoče shraniti. Prejšnja nastavitev še vedno velja.</string>
+    <string name="music_recognition_details_unavailable">Podrobnosti o tej skladbi niso na voljo. Ponovno poslušajte, da prepoznate skladbo.</string>
+    <string name="music_recognition_idle_hint">Dotaknite se gumba, da prepoznate skladbo, ki se predvaja v vaši bližini.</string>
+    <string name="music_recognition_searching">Iskanje ujemanja…</string>
+    <string name="music_recognition_match_found">Ujemanje najdeno</string>
+    <string name="music_recognition_step_listen">Poslušanje</string>
+    <string name="music_recognition_step_process">Obdelava</string>
+    <string name="music_recognition_step_result">Rezultat</string>
+    <string name="music_recognition_step_state_current">Trenutni korak</string>
+    <string name="music_recognition_step_state_done">Končano</string>
+    <string name="music_recognition_capture_progress">Zajeto %1$d%% vzorca</string>
 </resources>

@@ -1093,4 +1093,20 @@
     <string name="search_action_open">खोलू</string>
     <string name="search_queued_next">अगिला</string>
     <string name="search_explicit">स्पष्ट</string>
+    <string name="music_recognition_whats_playing">की बजि रहल अछि?</string>
+    <string name="music_recognition_nearby_hint">अपन फोन संगीतक लग राखू।</string>
+    <string name="music_recognition_recent">हालक पहिचान</string>
+    <string name="music_recognition_recording_failed">माइक्रोफोन धरि पहुँच नहि भेल। जाँचू जे एकरा कोनो आन ऐप तँ नहि उपयोग कऽ रहल अछि।</string>
+    <string name="music_recognition_permission_settings">ऐप सेटिंगमे माइक्रोफोन पहुँच सक्षम करू, फेर सुनबाक लेल घुरि आउ।</string>
+    <string name="music_recognition_setting_save_failed">ई सेटिंग सहेजल नहि जा सकल। अहाँक पछिला सेटिंग एखनो सक्रिय अछि।</string>
+    <string name="music_recognition_details_unavailable">एहि गीतक विवरण उपलब्ध नहि अछि। गीत पहिचानबाक लेल फेरसँ सुनू।</string>
+    <string name="music_recognition_idle_hint">अहाँक आसपास बजि रहल गीत पहिचानबाक लेल बटन टैप करू।</string>
+    <string name="music_recognition_searching">मेल खोजल जा रहल अछि…</string>
+    <string name="music_recognition_match_found">मेल भेटल</string>
+    <string name="music_recognition_step_listen">सुनू</string>
+    <string name="music_recognition_step_process">प्रक्रिया</string>
+    <string name="music_recognition_step_result">परिणाम</string>
+    <string name="music_recognition_step_state_current">वर्तमान चरण</string>
+    <string name="music_recognition_step_state_done">पूरा भेल</string>
+    <string name="music_recognition_capture_progress">नमूनाक %1$d%% रिकॉर्ड भेल</string>
 </resources>

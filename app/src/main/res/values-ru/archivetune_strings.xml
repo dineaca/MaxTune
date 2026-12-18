@@ -1119,4 +1119,20 @@
     <string name="search_action_open">Открыть</string>
     <string name="search_queued_next">Далее в очереди</string>
     <string name="search_explicit">Ненормативный контент</string>
+    <string name="music_recognition_whats_playing">Что сейчас играет?</string>
+    <string name="music_recognition_nearby_hint">Держите телефон ближе к источнику музыки.</string>
+    <string name="music_recognition_recent">Недавние распознавания</string>
+    <string name="music_recognition_recording_failed">Не удалось получить доступ к микрофону. Убедитесь, что он не используется другим приложением.</string>
+    <string name="music_recognition_permission_settings">Разрешите доступ к микрофону в настройках приложения, затем вернитесь, чтобы начать прослушивание.</string>
+    <string name="music_recognition_setting_save_failed">Не удалось сохранить настройку. Предыдущая настройка по-прежнему действует.</string>
+    <string name="music_recognition_details_unavailable">Сведения об этой песне недоступны. Послушайте ещё раз, чтобы распознать песню.</string>
+    <string name="music_recognition_idle_hint">Нажмите кнопку, чтобы распознать песню, которая играет рядом.</string>
+    <string name="music_recognition_searching">Поиск совпадений…</string>
+    <string name="music_recognition_match_found">Совпадение найдено</string>
+    <string name="music_recognition_step_listen">Прослушивание</string>
+    <string name="music_recognition_step_process">Обработка</string>
+    <string name="music_recognition_step_result">Результат</string>
+    <string name="music_recognition_step_state_current">Текущий шаг</string>
+    <string name="music_recognition_step_state_done">Готово</string>
+    <string name="music_recognition_capture_progress">Записано %1$d%% фрагмента</string>
 </resources>

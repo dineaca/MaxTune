@@ -1092,4 +1092,20 @@
     <string name="search_action_open">کھولیں</string>
     <string name="search_queued_next">اگلا</string>
     <string name="search_explicit">واضح مواد</string>
+    <string name="music_recognition_whats_playing">کیا چل رہا ہے؟</string>
+    <string name="music_recognition_nearby_hint">اپنا فون موسیقی کے قریب رکھیں۔</string>
+    <string name="music_recognition_recent">حالیہ شناختیں</string>
+    <string name="music_recognition_recording_failed">مائیکروفون تک رسائی نہیں ہو سکی۔ یقینی بنائیں کہ کوئی دوسری ایپ اسے استعمال نہیں کر رہی۔</string>
+    <string name="music_recognition_permission_settings">ایپ کی ترتیبات میں مائیکروفون تک رسائی فعال کریں، پھر سننے کے لیے واپس آئیں۔</string>
+    <string name="music_recognition_setting_save_failed">یہ ترتیب محفوظ نہیں ہو سکی۔ آپ کی پچھلی ترتیب اب بھی فعال ہے۔</string>
+    <string name="music_recognition_details_unavailable">اس گانے کی تفصیلات دستیاب نہیں ہیں۔ گانا پہچاننے کے لیے دوبارہ سنیں۔</string>
+    <string name="music_recognition_idle_hint">اپنے آس پاس چلنے والا گانا پہچاننے کے لیے بٹن پر ٹیپ کریں۔</string>
+    <string name="music_recognition_searching">مماثلت تلاش کی جا رہی ہے…</string>
+    <string name="music_recognition_match_found">مماثلت مل گئی</string>
+    <string name="music_recognition_step_listen">سنیں</string>
+    <string name="music_recognition_step_process">پروسیس</string>
+    <string name="music_recognition_step_result">نتیجہ</string>
+    <string name="music_recognition_step_state_current">موجودہ مرحلہ</string>
+    <string name="music_recognition_step_state_done">مکمل</string>
+    <string name="music_recognition_capture_progress">نمونے کا %1$d%% ریکارڈ ہو گیا</string>
 </resources>

@@ -1093,4 +1093,20 @@
     <string name="search_action_open">විවෘත කරන්න</string>
     <string name="search_queued_next">ඊළඟට</string>
     <string name="search_explicit">ප්‍රකට අන්තර්ගතය</string>
+    <string name="music_recognition_whats_playing">මොකක්ද ප්ලේ වෙන්නේ?</string>
+    <string name="music_recognition_nearby_hint">ඔබේ දුරකථනය සංගීතයට ළඟින් තබාගන්න.</string>
+    <string name="music_recognition_recent">මෑත හඳුනාගැනීම්</string>
+    <string name="music_recognition_recording_failed">මයික්‍රෆෝනයට ප්‍රවේශ වෙන්න බැරි වුණා. වෙනත් ඇප් එකක් එය භාවිත කරනවාදැයි පරීක්ෂා කරන්න.</string>
+    <string name="music_recognition_permission_settings">ඇප් සැකසීම්වල මයික්‍රෆෝන් ප්‍රවේශය සක්‍රිය කර, සවන් දීමට ආපසු එන්න.</string>
+    <string name="music_recognition_setting_save_failed">මෙම සැකසීම සුරකින්න බැරි වුණා. ඔබේ පෙර සැකසීම තවමත් ක්‍රියාත්මකයි.</string>
+    <string name="music_recognition_details_unavailable">මෙම ගීතයේ විස්තර ලබාගත නොහැක. ගීතය හඳුනාගන්න නැවත සවන් දෙන්න.</string>
+    <string name="music_recognition_idle_hint">ඔබ අවට වාදනය වන ගීතයක් හඳුනාගන්න බොත්තම තට්ටු කරන්න.</string>
+    <string name="music_recognition_searching">ගැළපීමක් සොයමින්…</string>
+    <string name="music_recognition_match_found">ගැළපීමක් හමු විය</string>
+    <string name="music_recognition_step_listen">සවන් දීම</string>
+    <string name="music_recognition_step_process">සැකසීම</string>
+    <string name="music_recognition_step_result">ප්‍රතිඵලය</string>
+    <string name="music_recognition_step_state_current">වත්මන් පියවර</string>
+    <string name="music_recognition_step_state_done">නිමයි</string>
+    <string name="music_recognition_capture_progress">නියැදියෙන් %1$d%% ග්‍රහණය කළා</string>
 </resources>

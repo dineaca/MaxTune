@@ -1093,4 +1093,20 @@
     <string name="search_action_open">Öffnen</string>
     <string name="search_queued_next">Als Nächstes</string>
     <string name="search_explicit">Explizit</string>
+    <string name="music_recognition_whats_playing">Was läuft gerade?</string>
+    <string name="music_recognition_nearby_hint">Halte dein Handy in die Nähe der Musik.</string>
+    <string name="music_recognition_recent">Zuletzt erkannt</string>
+    <string name="music_recognition_recording_failed">Kein Zugriff auf das Mikrofon. Prüfe, ob es von einer anderen App verwendet wird.</string>
+    <string name="music_recognition_permission_settings">Aktiviere den Mikrofonzugriff in den App-Einstellungen und kehre dann zum Zuhören zurück.</string>
+    <string name="music_recognition_setting_save_failed">Diese Einstellung konnte nicht gespeichert werden. Deine vorherige Einstellung ist weiterhin aktiv.</string>
+    <string name="music_recognition_details_unavailable">Die Details zu diesem Song sind nicht verfügbar. Höre erneut zu, um den Song zu erkennen.</string>
+    <string name="music_recognition_idle_hint">Tippe auf die Schaltfläche, um einen Song in deiner Nähe zu erkennen.</string>
+    <string name="music_recognition_searching">Suche nach einem Treffer…</string>
+    <string name="music_recognition_match_found">Treffer gefunden</string>
+    <string name="music_recognition_step_listen">Zuhören</string>
+    <string name="music_recognition_step_process">Verarbeiten</string>
+    <string name="music_recognition_step_result">Ergebnis</string>
+    <string name="music_recognition_step_state_current">Aktueller Schritt</string>
+    <string name="music_recognition_step_state_done">Fertig</string>
+    <string name="music_recognition_capture_progress">%1$d %% der Hörprobe aufgenommen</string>
 </resources>

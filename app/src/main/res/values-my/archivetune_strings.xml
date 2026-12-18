@@ -1080,4 +1080,20 @@
     <string name="search_action_open">ဖွင့်ရန်</string>
     <string name="search_queued_next">နောက်တစ်ပုဒ်</string>
     <string name="search_explicit">ရိုင်းစိုင်းသော အကြောင်းအရာ</string>
+    <string name="music_recognition_whats_playing">ဘာသီချင်း ဖွင့်နေလဲ။</string>
+    <string name="music_recognition_nearby_hint">ဖုန်းကို သီချင်းသံအနီးတွင် ထားပါ။</string>
+    <string name="music_recognition_recent">မကြာသေးမီက ရှာဖွေမှုများ</string>
+    <string name="music_recognition_recording_failed">မိုက်ခရိုဖုန်းကို အသုံးပြု၍မရပါ။ အခြားအက်ပ်က အသုံးပြုနေခြင်း ရှိမရှိ စစ်ဆေးပါ။</string>
+    <string name="music_recognition_permission_settings">အက်ပ်ဆက်တင်များတွင် မိုက်ခရိုဖုန်း အသုံးပြုခွင့်ကို ဖွင့်ပြီး နားထောင်ရန် ပြန်လာပါ။</string>
+    <string name="music_recognition_setting_save_failed">ဤဆက်တင်ကို သိမ်း၍မရပါ။ ယခင်ဆက်တင်သည် ဆက်လက် အသက်ဝင်နေဆဲ ဖြစ်သည်။</string>
+    <string name="music_recognition_details_unavailable">ဤသီချင်း၏ အသေးစိတ်များ မရရှိနိုင်ပါ။ သီချင်းကို ရှာဖွေရန် ထပ်နားထောင်ပါ။</string>
+    <string name="music_recognition_idle_hint">သင့်အနီးတွင် ဖွင့်နေသော သီချင်းကို ရှာဖွေရန် ခလုတ်ကို နှိပ်ပါ။</string>
+    <string name="music_recognition_searching">ကိုက်ညီမှုကို ရှာဖွေနေသည်…</string>
+    <string name="music_recognition_match_found">ကိုက်ညီမှု တွေ့ရှိသည်</string>
+    <string name="music_recognition_step_listen">နားထောင်</string>
+    <string name="music_recognition_step_process">လုပ်ဆောင်</string>
+    <string name="music_recognition_step_result">ရလဒ်</string>
+    <string name="music_recognition_step_state_current">လက်ရှိအဆင့်</string>
+    <string name="music_recognition_step_state_done">ပြီးပါပြီ</string>
+    <string name="music_recognition_capture_progress">နမူနာ %1$d%% ဖမ်းယူပြီး</string>
 </resources>

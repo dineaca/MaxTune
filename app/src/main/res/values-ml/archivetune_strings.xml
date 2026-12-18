@@ -1093,4 +1093,20 @@
     <string name="search_action_open">തുറക്കുക</string>
     <string name="search_queued_next">അടുത്തതായി</string>
     <string name="search_explicit">എക്സ്പ്ലിസിറ്റ്</string>
+    <string name="music_recognition_whats_playing">എന്താണ് പ്ലേ ചെയ്യുന്നത്?</string>
+    <string name="music_recognition_nearby_hint">ഫോൺ സംഗീതത്തിന് അടുത്ത് പിടിക്കുക.</string>
+    <string name="music_recognition_recent">സമീപകാല തിരിച്ചറിയലുകൾ</string>
+    <string name="music_recognition_recording_failed">മൈക്രോഫോൺ ആക്സസ് ചെയ്യാനായില്ല. മറ്റൊരു ആപ്പ് അത് ഉപയോഗിക്കുന്നില്ലെന്ന് ഉറപ്പാക്കുക.</string>
+    <string name="music_recognition_permission_settings">ആപ്പ് ക്രമീകരണങ്ങളിൽ മൈക്രോഫോൺ ആക്സസ് പ്രവർത്തനക്ഷമമാക്കിയ ശേഷം കേൾക്കാൻ തിരികെ വരിക.</string>
+    <string name="music_recognition_setting_save_failed">ഈ ക്രമീകരണം സംരക്ഷിക്കാനായില്ല. നിങ്ങളുടെ മുൻ ക്രമീകരണം ഇപ്പോഴും സജീവമാണ്.</string>
+    <string name="music_recognition_details_unavailable">ഈ പാട്ടിന്റെ വിശദാംശങ്ങൾ ലഭ്യമല്ല. പാട്ട് തിരിച്ചറിയാൻ വീണ്ടും കേൾക്കുക.</string>
+    <string name="music_recognition_idle_hint">നിങ്ങൾക്ക് ചുറ്റും പ്ലേ ചെയ്യുന്ന പാട്ട് തിരിച്ചറിയാൻ ബട്ടൺ ടാപ്പ് ചെയ്യുക.</string>
+    <string name="music_recognition_searching">പൊരുത്തം തിരയുന്നു…</string>
+    <string name="music_recognition_match_found">പൊരുത്തം കണ്ടെത്തി</string>
+    <string name="music_recognition_step_listen">കേൾക്കുക</string>
+    <string name="music_recognition_step_process">പ്രോസസ്സ്</string>
+    <string name="music_recognition_step_result">ഫലം</string>
+    <string name="music_recognition_step_state_current">നിലവിലെ ഘട്ടം</string>
+    <string name="music_recognition_step_state_done">പൂർത്തിയായി</string>
+    <string name="music_recognition_capture_progress">സാമ്പിളിന്റെ %1$d%% റെക്കോർഡ് ചെയ്തു</string>
 </resources>

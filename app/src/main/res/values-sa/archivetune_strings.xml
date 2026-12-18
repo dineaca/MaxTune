@@ -1093,4 +1093,20 @@
     <string name="search_action_open">उद्घाटयतु</string>
     <string name="search_queued_next">अग्रे</string>
     <string name="search_explicit">स्पष्टम्</string>
+    <string name="music_recognition_whats_playing">किं वाद्यते?</string>
+    <string name="music_recognition_nearby_hint">दूरभाषं सङ्गीतस्य समीपे धारयतु।</string>
+    <string name="music_recognition_recent">नूतनपरिचयाः</string>
+    <string name="music_recognition_recording_failed">माइक्रोफोन्-प्रवेशः न सिद्धः। अन्यः अनुप्रयोगः तम् उपयुङ्क्ते वा इति परीक्षताम्।</string>
+    <string name="music_recognition_permission_settings">अनुप्रयोगविन्यासेषु माइक्रोफोन्-प्रवेशं सक्रियं कृत्वा श्रोतुं प्रत्यागच्छतु।</string>
+    <string name="music_recognition_setting_save_failed">अयं विन्यासः रक्षितुं न शक्यते। भवतः पूर्वविन्यासः अद्यापि सक्रियः अस्ति।</string>
+    <string name="music_recognition_details_unavailable">अस्य गीतस्य विवरणानि अनुपलब्धानि। गीतं परिचेतुं पुनः शृणोतु।</string>
+    <string name="music_recognition_idle_hint">भवतः परितः वाद्यमानं गीतं परिचेतुं बटनं स्पृशतु।</string>
+    <string name="music_recognition_searching">सादृश्यम् अन्विष्यते…</string>
+    <string name="music_recognition_match_found">सादृश्यं प्राप्तम्</string>
+    <string name="music_recognition_step_listen">श्रवणम्</string>
+    <string name="music_recognition_step_process">संसाधनम्</string>
+    <string name="music_recognition_step_result">परिणामः</string>
+    <string name="music_recognition_step_state_current">वर्तमानं सोपानम्</string>
+    <string name="music_recognition_step_state_done">सम्पन्नम्</string>
+    <string name="music_recognition_capture_progress">नमूनायाः %1$d%% गृहीतम्</string>
 </resources>

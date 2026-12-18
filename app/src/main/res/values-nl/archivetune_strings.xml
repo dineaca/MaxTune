@@ -1092,4 +1092,20 @@
     <string name="search_action_open">Openen</string>
     <string name="search_queued_next">Hierna</string>
     <string name="search_explicit">Expliciet</string>
+    <string name="music_recognition_whats_playing">Wat speelt er?</string>
+    <string name="music_recognition_nearby_hint">Houd je telefoon dicht bij de muziek.</string>
+    <string name="music_recognition_recent">Recente herkenningen</string>
+    <string name="music_recognition_recording_failed">Geen toegang tot de microfoon. Controleer of deze niet door een andere app wordt gebruikt.</string>
+    <string name="music_recognition_permission_settings">Geef toegang tot de microfoon in de app-instellingen en kom dan terug om te luisteren.</string>
+    <string name="music_recognition_setting_save_failed">Kan deze instelling niet opslaan. Je vorige instelling is nog actief.</string>
+    <string name="music_recognition_details_unavailable">De details van dit nummer zijn niet beschikbaar. Luister opnieuw om het nummer te herkennen.</string>
+    <string name="music_recognition_idle_hint">Tik op de knop om een nummer te herkennen dat in de buurt speelt.</string>
+    <string name="music_recognition_searching">Zoeken naar een overeenkomst…</string>
+    <string name="music_recognition_match_found">Overeenkomst gevonden</string>
+    <string name="music_recognition_step_listen">Luisteren</string>
+    <string name="music_recognition_step_process">Verwerken</string>
+    <string name="music_recognition_step_result">Resultaat</string>
+    <string name="music_recognition_step_state_current">Huidige stap</string>
+    <string name="music_recognition_step_state_done">Klaar</string>
+    <string name="music_recognition_capture_progress">%1$d%% van het fragment opgenomen</string>
 </resources>

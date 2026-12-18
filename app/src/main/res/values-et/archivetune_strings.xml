@@ -1094,4 +1094,20 @@
     <string name="search_action_open">Ava</string>
     <string name="search_queued_next">Järgmisena</string>
     <string name="search_explicit">Ebasobilik</string>
+    <string name="music_recognition_whats_playing">Mis mängib?</string>
+    <string name="music_recognition_nearby_hint">Hoia telefoni muusika lähedal.</string>
+    <string name="music_recognition_recent">Hiljutised tuvastused</string>
+    <string name="music_recognition_recording_failed">Mikrofonile ei pääsenud ligi. Kontrolli, et seda ei kasutaks mõni teine rakendus.</string>
+    <string name="music_recognition_permission_settings">Luba rakenduse seadetes juurdepääs mikrofonile ja tule siis kuulama tagasi.</string>
+    <string name="music_recognition_setting_save_failed">Seda seadet ei õnnestunud salvestada. Sinu eelmine seade on endiselt kasutusel.</string>
+    <string name="music_recognition_details_unavailable">Selle loo üksikasjad pole saadaval. Loo tuvastamiseks kuula uuesti.</string>
+    <string name="music_recognition_idle_hint">Ümberringi mängiva loo tuvastamiseks puuduta nuppu.</string>
+    <string name="music_recognition_searching">Otsin vastet…</string>
+    <string name="music_recognition_match_found">Vaste leitud</string>
+    <string name="music_recognition_step_listen">Kuula</string>
+    <string name="music_recognition_step_process">Töötle</string>
+    <string name="music_recognition_step_result">Tulemus</string>
+    <string name="music_recognition_step_state_current">Praegune samm</string>
+    <string name="music_recognition_step_state_done">Valmis</string>
+    <string name="music_recognition_capture_progress">%1$d%% näidisest salvestatud</string>
 </resources>

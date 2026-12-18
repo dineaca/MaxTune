@@ -1079,4 +1079,20 @@
     <string name="search_action_open">Bukak</string>
     <string name="search_queued_next">Sabanjure</string>
     <string name="search_explicit">Eksplisit</string>
+    <string name="music_recognition_whats_playing">Lagu apa sing lagi muni?</string>
+    <string name="music_recognition_nearby_hint">Cedhakna HP-mu karo musike.</string>
+    <string name="music_recognition_recent">Pangenalan anyar</string>
+    <string name="music_recognition_recording_failed">Ora bisa ngakses mikrofon. Priksa manawa mikrofon ora lagi dienggo aplikasi liya.</string>
+    <string name="music_recognition_permission_settings">Aktifake akses mikrofon ing setelan aplikasi, banjur bali kanggo ngrungokake.</string>
+    <string name="music_recognition_setting_save_failed">Setelan iki ora bisa disimpen. Setelan sadurunge isih aktif.</string>
+    <string name="music_recognition_details_unavailable">Rincian lagu iki ora kasedhiya. Rungokake maneh kanggo ngenali lagune.</string>
+    <string name="music_recognition_idle_hint">Tutul tombol kanggo ngenali lagu sing lagi muni ing sakubengmu.</string>
+    <string name="music_recognition_searching">Nggoleki sing cocog…</string>
+    <string name="music_recognition_match_found">Ketemu sing cocog</string>
+    <string name="music_recognition_step_listen">Ngrungokake</string>
+    <string name="music_recognition_step_process">Proses</string>
+    <string name="music_recognition_step_result">Asil</string>
+    <string name="music_recognition_step_state_current">Langkah saiki</string>
+    <string name="music_recognition_step_state_done">Rampung</string>
+    <string name="music_recognition_capture_progress">%1$d%% sampel wis direkam</string>
 </resources>

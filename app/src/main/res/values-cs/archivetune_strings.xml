@@ -1119,4 +1119,20 @@
     <string name="search_action_open">Otevřít</string>
     <string name="search_queued_next">Další v pořadí</string>
     <string name="search_explicit">Explicitní</string>
+    <string name="music_recognition_whats_playing">Co to hraje?</string>
+    <string name="music_recognition_nearby_hint">Držte telefon blízko hudby.</string>
+    <string name="music_recognition_recent">Nedávná rozpoznání</string>
+    <string name="music_recognition_recording_failed">Nelze získat přístup k mikrofonu. Zkontrolujte, zda ho nepoužívá jiná aplikace.</string>
+    <string name="music_recognition_permission_settings">Povolte přístup k mikrofonu v nastavení aplikace a pak se vraťte k poslechu.</string>
+    <string name="music_recognition_setting_save_failed">Toto nastavení se nepodařilo uložit. Vaše předchozí nastavení zůstává aktivní.</string>
+    <string name="music_recognition_details_unavailable">Podrobnosti o této skladbě nejsou k dispozici. Pro rozpoznání skladby spusťte poslech znovu.</string>
+    <string name="music_recognition_idle_hint">Klepnutím na tlačítko rozpoznáte skladbu, která hraje kolem vás.</string>
+    <string name="music_recognition_searching">Hledání shody…</string>
+    <string name="music_recognition_match_found">Shoda nalezena</string>
+    <string name="music_recognition_step_listen">Poslech</string>
+    <string name="music_recognition_step_process">Zpracování</string>
+    <string name="music_recognition_step_result">Výsledek</string>
+    <string name="music_recognition_step_state_current">Aktuální krok</string>
+    <string name="music_recognition_step_state_done">Hotovo</string>
+    <string name="music_recognition_capture_progress">Zachyceno %1$d %% vzorku</string>
 </resources>

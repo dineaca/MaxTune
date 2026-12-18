@@ -1093,4 +1093,20 @@
     <string name="search_action_open">Ochish</string>
     <string name="search_queued_next">Navbatdagi</string>
     <string name="search_explicit">Ochiq kontent</string>
+    <string name="music_recognition_whats_playing">Nima ijro etilmoqda?</string>
+    <string name="music_recognition_nearby_hint">Telefoningizni musiqaga yaqin tuting.</string>
+    <string name="music_recognition_recent">Soʻnggi aniqlashlar</string>
+    <string name="music_recognition_recording_failed">Mikrofonga kirib boʻlmadi. Uni boshqa ilova ishlatmayotganini tekshiring.</string>
+    <string name="music_recognition_permission_settings">Ilova sozlamalarida mikrofonga ruxsat bering, soʻng tinglash uchun qayting.</string>
+    <string name="music_recognition_setting_save_failed">Bu sozlamani saqlab boʻlmadi. Oldingi sozlamangiz hamon amalda.</string>
+    <string name="music_recognition_details_unavailable">Bu qoʻshiq tafsilotlari mavjud emas. Qoʻshiqni aniqlash uchun yana tinglang.</string>
+    <string name="music_recognition_idle_hint">Atrofingizda ijro etilayotgan qoʻshiqni aniqlash uchun tugmani bosing.</string>
+    <string name="music_recognition_searching">Moslik qidirilmoqda…</string>
+    <string name="music_recognition_match_found">Moslik topildi</string>
+    <string name="music_recognition_step_listen">Tinglash</string>
+    <string name="music_recognition_step_process">Qayta ishlash</string>
+    <string name="music_recognition_step_result">Natija</string>
+    <string name="music_recognition_step_state_current">Joriy qadam</string>
+    <string name="music_recognition_step_state_done">Tayyor</string>
+    <string name="music_recognition_capture_progress">Namunaning %1$d%% qismi yozib olindi</string>
 </resources>

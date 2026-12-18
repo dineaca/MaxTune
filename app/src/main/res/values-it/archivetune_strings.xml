@@ -1097,4 +1097,20 @@
     <string name="search_action_open">Apri</string>
     <string name="search_queued_next">A seguire</string>
     <string name="search_explicit">Esplicito</string>
+    <string name="music_recognition_whats_playing">Cosa sta suonando?</string>
+    <string name="music_recognition_nearby_hint">Tieni il telefono vicino alla musica.</string>
+    <string name="music_recognition_recent">Riconoscimenti recenti</string>
+    <string name="music_recognition_recording_failed">Impossibile accedere al microfono. Verifica che non sia in uso da parte di un\'altra app.</string>
+    <string name="music_recognition_permission_settings">Attiva l\'accesso al microfono nelle impostazioni dell\'app, poi torna qui per ascoltare.</string>
+    <string name="music_recognition_setting_save_failed">Impossibile salvare questa impostazione. L\'impostazione precedente è ancora attiva.</string>
+    <string name="music_recognition_details_unavailable">I dettagli di questo brano non sono disponibili. Ascolta di nuovo per riconoscere il brano.</string>
+    <string name="music_recognition_idle_hint">Tocca il pulsante per identificare un brano in riproduzione intorno a te.</string>
+    <string name="music_recognition_searching">Ricerca di una corrispondenza…</string>
+    <string name="music_recognition_match_found">Corrispondenza trovata</string>
+    <string name="music_recognition_step_listen">Ascolto</string>
+    <string name="music_recognition_step_process">Analisi</string>
+    <string name="music_recognition_step_result">Risultato</string>
+    <string name="music_recognition_step_state_current">Passaggio attuale</string>
+    <string name="music_recognition_step_state_done">Completato</string>
+    <string name="music_recognition_capture_progress">%1$d%% del campione acquisito</string>
 </resources>

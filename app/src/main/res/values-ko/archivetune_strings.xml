@@ -1079,4 +1079,20 @@
     <string name="search_action_open">열기</string>
     <string name="search_queued_next">다음에 재생</string>
     <string name="search_explicit">청소년 유해</string>
+    <string name="music_recognition_whats_playing">지금 나오는 노래는?</string>
+    <string name="music_recognition_nearby_hint">휴대전화를 음악 가까이에 두세요.</string>
+    <string name="music_recognition_recent">최근 인식한 노래</string>
+    <string name="music_recognition_recording_failed">마이크에 액세스할 수 없습니다. 다른 앱에서 마이크를 사용 중인지 확인하세요.</string>
+    <string name="music_recognition_permission_settings">앱 설정에서 마이크 권한을 허용한 후 돌아와서 들어보세요.</string>
+    <string name="music_recognition_setting_save_failed">이 설정을 저장할 수 없습니다. 이전 설정이 계속 적용됩니다.</string>
+    <string name="music_recognition_details_unavailable">이 노래의 세부정보를 사용할 수 없습니다. 다시 들어서 노래를 인식하세요.</string>
+    <string name="music_recognition_idle_hint">버튼을 탭하여 주변에서 재생 중인 노래를 찾아보세요.</string>
+    <string name="music_recognition_searching">일치하는 노래 검색 중…</string>
+    <string name="music_recognition_match_found">일치하는 노래를 찾았습니다</string>
+    <string name="music_recognition_step_listen">듣기</string>
+    <string name="music_recognition_step_process">분석</string>
+    <string name="music_recognition_step_result">결과</string>
+    <string name="music_recognition_step_state_current">현재 단계</string>
+    <string name="music_recognition_step_state_done">완료</string>
+    <string name="music_recognition_capture_progress">샘플 %1$d%% 녹음됨</string>
 </resources>

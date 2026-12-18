@@ -1079,4 +1079,20 @@
     <string name="search_action_open">打开</string>
     <string name="search_queued_next">接下来播放</string>
     <string name="search_explicit">露骨内容</string>
+    <string name="music_recognition_whats_playing">正在播放什么？</string>
+    <string name="music_recognition_nearby_hint">请将手机靠近音乐。</string>
+    <string name="music_recognition_recent">最近识别</string>
+    <string name="music_recognition_recording_failed">无法访问麦克风。请检查麦克风是否正被其他应用使用。</string>
+    <string name="music_recognition_permission_settings">请在应用设置中开启麦克风权限，然后返回继续聆听。</string>
+    <string name="music_recognition_setting_save_failed">无法保存此设置。之前的设置仍然有效。</string>
+    <string name="music_recognition_details_unavailable">此歌曲的详情不可用。请再听一次以识别歌曲。</string>
+    <string name="music_recognition_idle_hint">点击按钮，识别你周围正在播放的歌曲。</string>
+    <string name="music_recognition_searching">正在查找匹配…</string>
+    <string name="music_recognition_match_found">已找到匹配</string>
+    <string name="music_recognition_step_listen">聆听</string>
+    <string name="music_recognition_step_process">处理</string>
+    <string name="music_recognition_step_result">结果</string>
+    <string name="music_recognition_step_state_current">当前步骤</string>
+    <string name="music_recognition_step_state_done">已完成</string>
+    <string name="music_recognition_capture_progress">已采集 %1$d%% 的样本</string>
 </resources>

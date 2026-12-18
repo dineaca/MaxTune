@@ -1080,4 +1080,20 @@
     <string name="search_action_open">Buka</string>
     <string name="search_queued_next">Berikutnya</string>
     <string name="search_explicit">Eksplisit</string>
+    <string name="music_recognition_whats_playing">Lagu apa ini?</string>
+    <string name="music_recognition_nearby_hint">Dekatkan ponsel Anda ke sumber musik.</string>
+    <string name="music_recognition_recent">Pengenalan terbaru</string>
+    <string name="music_recognition_recording_failed">Tidak dapat mengakses mikrofon. Pastikan mikrofon tidak sedang digunakan oleh aplikasi lain.</string>
+    <string name="music_recognition_permission_settings">Aktifkan akses mikrofon di setelan aplikasi, lalu kembali untuk mendengarkan.</string>
+    <string name="music_recognition_setting_save_failed">Tidak dapat menyimpan setelan ini. Setelan sebelumnya masih aktif.</string>
+    <string name="music_recognition_details_unavailable">Detail lagu ini tidak tersedia. Dengarkan lagi untuk mengenali lagu.</string>
+    <string name="music_recognition_idle_hint">Ketuk tombol untuk mengenali lagu yang diputar di sekitar Anda.</string>
+    <string name="music_recognition_searching">Mencari kecocokan…</string>
+    <string name="music_recognition_match_found">Kecocokan ditemukan</string>
+    <string name="music_recognition_step_listen">Dengarkan</string>
+    <string name="music_recognition_step_process">Proses</string>
+    <string name="music_recognition_step_result">Hasil</string>
+    <string name="music_recognition_step_state_current">Langkah saat ini</string>
+    <string name="music_recognition_step_state_done">Selesai</string>
+    <string name="music_recognition_capture_progress">%1$d%% sampel terekam</string>
 </resources>

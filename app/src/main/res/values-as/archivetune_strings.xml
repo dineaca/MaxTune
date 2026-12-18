@@ -1093,4 +1093,20 @@
     <string name="search_action_open">খোলক</string>
     <string name="search_queued_next">পৰৱৰ্তী</string>
     <string name="search_explicit">স্পষ্ট</string>
+    <string name="music_recognition_whats_playing">কি বাজি আছে?</string>
+    <string name="music_recognition_nearby_hint">আপোনাৰ ফোনটো সংগীতৰ ওচৰত ৰাখক।</string>
+    <string name="music_recognition_recent">শেহতীয়া চিনাক্তকৰণ</string>
+    <string name="music_recognition_recording_failed">মাইক্ৰোফোন এক্সেছ কৰিব পৰা নগ\'ল। আন কোনো এপে ইয়াক ব্যৱহাৰ কৰি থকা নাই বুলি নিশ্চিত কৰক।</string>
+    <string name="music_recognition_permission_settings">এপৰ ছেটিংছত মাইক্ৰোফোন এক্সেছ সক্ষম কৰক, তাৰ পিছত শুনিবলৈ উভতি আহক।</string>
+    <string name="music_recognition_setting_save_failed">এই ছেটিংটো ছেভ কৰিব পৰা নগ\'ল। আপোনাৰ আগৰ ছেটিংটো এতিয়াও সক্ৰিয় হৈ আছে।</string>
+    <string name="music_recognition_details_unavailable">এই গীতটোৰ বিৱৰণ উপলব্ধ নহয়। গীতটো চিনাক্ত কৰিবলৈ পুনৰ শুনক।</string>
+    <string name="music_recognition_idle_hint">আপোনাৰ চাৰিওফালে বাজি থকা গীত চিনাক্ত কৰিবলৈ বুটামটো টেপ কৰক।</string>
+    <string name="music_recognition_searching">মিল বিচাৰি আছে…</string>
+    <string name="music_recognition_match_found">মিল পোৱা গ\'ল</string>
+    <string name="music_recognition_step_listen">শুনক</string>
+    <string name="music_recognition_step_process">প্ৰক্ৰিয়া</string>
+    <string name="music_recognition_step_result">ফলাফল</string>
+    <string name="music_recognition_step_state_current">বৰ্তমানৰ পদক্ষেপ</string>
+    <string name="music_recognition_step_state_done">সম্পন্ন</string>
+    <string name="music_recognition_capture_progress">নমুনাৰ %1$d%% সংগ্ৰহ কৰা হ\'ল</string>
 </resources>

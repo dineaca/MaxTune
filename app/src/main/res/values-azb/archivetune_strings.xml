@@ -1093,4 +1093,20 @@
     <string name="search_action_open">آچ</string>
     <string name="search_queued_next">سونراکی</string>
     <string name="search_explicit">اکسپلیسیت</string>
+    <string name="music_recognition_whats_playing">نه چالینیر؟</string>
+    <string name="music_recognition_nearby_hint">تلفونونوزو موسیقی‌یه یاخین ساخلایین.</string>
+    <string name="music_recognition_recent">سون تانیمالار</string>
+    <string name="music_recognition_recording_failed">میکروفونا یئتیشمک اولمادی. باشقا بیر اپین اوندان ایستیفاده ائتمه‌دیگینی یوخلایین.</string>
+    <string name="music_recognition_permission_settings">اپ تنظیملرینده میکروفون ایجازه‌سینی آچین، سونرا دینله‌مک اۆچون قاییدین.</string>
+    <string name="music_recognition_setting_save_failed">بو تنظیمی ساخلاماق اولمادی. اؤنجه‌کی تنظیمینیز هله ده فعالدیر.</string>
+    <string name="music_recognition_details_unavailable">بو آهنگین تفصیلاتی موجود دئییل. آهنگی تانیماق اۆچون یئنه دینله‌یین.</string>
+    <string name="music_recognition_idle_hint">چئوره‌نیزده چالینان آهنگی تانیماق اۆچون دوگمه‌یه توخونون.</string>
+    <string name="music_recognition_searching">اویغونلوق آختاریلیر…</string>
+    <string name="music_recognition_match_found">اویغونلوق تاپیلدی</string>
+    <string name="music_recognition_step_listen">دینله‌مه</string>
+    <string name="music_recognition_step_process">ایشله‌مه</string>
+    <string name="music_recognition_step_result">نتیجه</string>
+    <string name="music_recognition_step_state_current">ایندیکی آددیم</string>
+    <string name="music_recognition_step_state_done">بیتدی</string>
+    <string name="music_recognition_capture_progress">نمونه‌نین %1$d%%-ی آلیندی</string>
 </resources>

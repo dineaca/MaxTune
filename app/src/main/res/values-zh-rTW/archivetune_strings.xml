@@ -1079,4 +1079,20 @@
     <string name="search_action_open">開啟</string>
     <string name="search_queued_next">即將播放</string>
     <string name="search_explicit">露骨內容</string>
+    <string name="music_recognition_whats_playing">正在播放什麼？</string>
+    <string name="music_recognition_nearby_hint">請將手機靠近音樂。</string>
+    <string name="music_recognition_recent">最近的辨識</string>
+    <string name="music_recognition_recording_failed">無法存取麥克風。請檢查麥克風是否正被其他應用程式使用。</string>
+    <string name="music_recognition_permission_settings">請在應用程式設定中開啟麥克風存取權，然後返回繼續聆聽。</string>
+    <string name="music_recognition_setting_save_failed">無法儲存此設定。先前的設定仍然有效。</string>
+    <string name="music_recognition_details_unavailable">無法取得這首歌曲的詳細資訊。請再聽一遍以辨識歌曲。</string>
+    <string name="music_recognition_idle_hint">點擊按鈕，辨識你周圍正在播放的歌曲。</string>
+    <string name="music_recognition_searching">正在尋找相符項目…</string>
+    <string name="music_recognition_match_found">已找到相符項目</string>
+    <string name="music_recognition_step_listen">聆聽</string>
+    <string name="music_recognition_step_process">處理</string>
+    <string name="music_recognition_step_result">結果</string>
+    <string name="music_recognition_step_state_current">目前步驟</string>
+    <string name="music_recognition_step_state_done">已完成</string>
+    <string name="music_recognition_capture_progress">已擷取 %1$d%% 的樣本</string>
 </resources>

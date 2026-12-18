@@ -1145,4 +1145,20 @@
     <string name="search_action_open">فتح</string>
     <string name="search_queued_next">التالي</string>
     <string name="search_explicit">صريح</string>
+    <string name="music_recognition_whats_playing">شو عم يشتغل؟</string>
+    <string name="music_recognition_nearby_hint">خلّي تلفونك قريب من الموسيقى.</string>
+    <string name="music_recognition_recent">آخر عمليات التعرّف</string>
+    <string name="music_recognition_recording_failed">ما قدرنا نوصل للمايكروفون. تأكد إنو ما في تطبيق تاني عم يستخدمه.</string>
+    <string name="music_recognition_permission_settings">فعّل الوصول للمايكروفون من إعدادات التطبيق، وبعدين ارجع لتسمع.</string>
+    <string name="music_recognition_setting_save_failed">ما قدرنا نحفظ هالإعداد. إعدادك القديم بعده شغّال.</string>
+    <string name="music_recognition_details_unavailable">تفاصيل هالأغنية مش متوفرة. اسمع من جديد لنتعرّف على الأغنية.</string>
+    <string name="music_recognition_idle_hint">اضغط على الزر لتتعرّف على أغنية عم تشتغل حواليك.</string>
+    <string name="music_recognition_searching">عم ندوّر على تطابق…</string>
+    <string name="music_recognition_match_found">لقينا تطابق</string>
+    <string name="music_recognition_step_listen">استماع</string>
+    <string name="music_recognition_step_process">معالجة</string>
+    <string name="music_recognition_step_result">النتيجة</string>
+    <string name="music_recognition_step_state_current">الخطوة الحالية</string>
+    <string name="music_recognition_step_state_done">تمّ</string>
+    <string name="music_recognition_capture_progress">انسجّل %1$d%% من العيّنة</string>
 </resources>

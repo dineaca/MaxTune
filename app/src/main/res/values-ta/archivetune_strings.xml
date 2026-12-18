@@ -1093,4 +1093,20 @@
     <string name="search_action_open">திற</string>
     <string name="search_queued_next">அடுத்து வருவது</string>
     <string name="search_explicit">வெளிப்படையானது</string>
+    <string name="music_recognition_whats_playing">என்ன பாடல் இசைக்கிறது?</string>
+    <string name="music_recognition_nearby_hint">உங்கள் மொபைலை இசைக்கு அருகில் வைத்திருங்கள்.</string>
+    <string name="music_recognition_recent">சமீபத்தில் கண்டறிந்தவை</string>
+    <string name="music_recognition_recording_failed">மைக்ரோஃபோனை அணுக முடியவில்லை. வேறு ஆப்ஸ் அதைப் பயன்படுத்தவில்லை என்பதைச் சரிபார்க்கவும்.</string>
+    <string name="music_recognition_permission_settings">ஆப்ஸ் அமைப்புகளில் மைக்ரோஃபோன் அணுகலை இயக்கிவிட்டு, கேட்பதற்குத் திரும்பி வாருங்கள்.</string>
+    <string name="music_recognition_setting_save_failed">இந்த அமைப்பைச் சேமிக்க முடியவில்லை. உங்கள் முந்தைய அமைப்பு இன்னும் செயலில் உள்ளது.</string>
+    <string name="music_recognition_details_unavailable">இந்தப் பாடலின் விவரங்கள் கிடைக்கவில்லை. பாடலைக் கண்டறிய மீண்டும் கேட்கவும்.</string>
+    <string name="music_recognition_idle_hint">உங்களைச் சுற்றி இசைக்கும் பாடலைக் கண்டறிய பொத்தானைத் தட்டவும்.</string>
+    <string name="music_recognition_searching">பொருத்தத்தைத் தேடுகிறது…</string>
+    <string name="music_recognition_match_found">பொருத்தம் கண்டறியப்பட்டது</string>
+    <string name="music_recognition_step_listen">கேள்</string>
+    <string name="music_recognition_step_process">செயலாக்கம்</string>
+    <string name="music_recognition_step_result">முடிவு</string>
+    <string name="music_recognition_step_state_current">தற்போதைய படி</string>
+    <string name="music_recognition_step_state_done">முடிந்தது</string>
+    <string name="music_recognition_capture_progress">மாதிரியில் %1$d%% பதிவுசெய்யப்பட்டது</string>
 </resources>

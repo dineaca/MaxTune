@@ -1105,4 +1105,20 @@
     <string name="search_action_open">פתח</string>
     <string name="search_queued_next">הבא בתור</string>
     <string name="search_explicit">תוכן בוטה</string>
+    <string name="music_recognition_whats_playing">מה מתנגן?</string>
+    <string name="music_recognition_nearby_hint">יש להחזיק את הטלפון קרוב למוזיקה.</string>
+    <string name="music_recognition_recent">זיהויים אחרונים</string>
+    <string name="music_recognition_recording_failed">לא ניתן לגשת למיקרופון. יש לוודא שאפליקציה אחרת לא משתמשת בו.</string>
+    <string name="music_recognition_permission_settings">יש להפעיל גישה למיקרופון בהגדרות האפליקציה ואז לחזור כדי להאזין.</string>
+    <string name="music_recognition_setting_save_failed">לא ניתן לשמור את ההגדרה. ההגדרה הקודמת עדיין פעילה.</string>
+    <string name="music_recognition_details_unavailable">פרטי השיר אינם זמינים. יש להאזין שוב כדי לזהות את השיר.</string>
+    <string name="music_recognition_idle_hint">יש להקיש על הכפתור כדי לזהות שיר שמתנגן בסביבה.</string>
+    <string name="music_recognition_searching">מחפש התאמה…</string>
+    <string name="music_recognition_match_found">נמצאה התאמה</string>
+    <string name="music_recognition_step_listen">האזנה</string>
+    <string name="music_recognition_step_process">עיבוד</string>
+    <string name="music_recognition_step_result">תוצאה</string>
+    <string name="music_recognition_step_state_current">השלב הנוכחי</string>
+    <string name="music_recognition_step_state_done">הושלם</string>
+    <string name="music_recognition_capture_progress">%1$d%% מהדגימה הוקלטו</string>
 </resources>

@@ -1074,4 +1074,20 @@
     <string name="search_action_open">Mở</string>
     <string name="search_queued_next">Tiếp theo</string>
     <string name="search_explicit">Nội dung nhạy cảm</string>
+    <string name="music_recognition_whats_playing">Bài gì đang phát?</string>
+    <string name="music_recognition_nearby_hint">Hãy đưa điện thoại lại gần nguồn nhạc.</string>
+    <string name="music_recognition_recent">Nhận diện gần đây</string>
+    <string name="music_recognition_recording_failed">Không thể truy cập micrô. Hãy kiểm tra xem micrô có đang được ứng dụng khác sử dụng không.</string>
+    <string name="music_recognition_permission_settings">Bật quyền truy cập micrô trong cài đặt ứng dụng, rồi quay lại để nghe.</string>
+    <string name="music_recognition_setting_save_failed">Không thể lưu cài đặt này. Cài đặt trước đó của bạn vẫn đang có hiệu lực.</string>
+    <string name="music_recognition_details_unavailable">Không có thông tin cho bài hát này. Hãy nghe lại để nhận diện bài hát.</string>
+    <string name="music_recognition_idle_hint">Nhấn nút để nhận diện bài hát đang phát xung quanh bạn.</string>
+    <string name="music_recognition_searching">Đang tìm kết quả khớp…</string>
+    <string name="music_recognition_match_found">Đã tìm thấy kết quả khớp</string>
+    <string name="music_recognition_step_listen">Nghe</string>
+    <string name="music_recognition_step_process">Xử lý</string>
+    <string name="music_recognition_step_result">Kết quả</string>
+    <string name="music_recognition_step_state_current">Bước hiện tại</string>
+    <string name="music_recognition_step_state_done">Xong</string>
+    <string name="music_recognition_capture_progress">Đã thu %1$d%% mẫu âm thanh</string>
 </resources>

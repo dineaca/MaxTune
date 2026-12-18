@@ -1119,4 +1119,20 @@
     <string name="search_action_open">Otwórz</string>
     <string name="search_queued_next">Następne w kolejce</string>
     <string name="search_explicit">Treści dla dorosłych</string>
+    <string name="music_recognition_whats_playing">Co teraz gra?</string>
+    <string name="music_recognition_nearby_hint">Trzymaj telefon blisko źródła muzyki.</string>
+    <string name="music_recognition_recent">Ostatnie rozpoznania</string>
+    <string name="music_recognition_recording_failed">Brak dostępu do mikrofonu. Sprawdź, czy nie używa go inna aplikacja.</string>
+    <string name="music_recognition_permission_settings">Włącz dostęp do mikrofonu w ustawieniach aplikacji, a następnie wróć, aby słuchać.</string>
+    <string name="music_recognition_setting_save_failed">Nie udało się zapisać tego ustawienia. Poprzednie ustawienie jest nadal aktywne.</string>
+    <string name="music_recognition_details_unavailable">Szczegóły tego utworu są niedostępne. Posłuchaj ponownie, aby rozpoznać utwór.</string>
+    <string name="music_recognition_idle_hint">Dotknij przycisku, aby rozpoznać utwór odtwarzany w pobliżu.</string>
+    <string name="music_recognition_searching">Szukanie dopasowania…</string>
+    <string name="music_recognition_match_found">Znaleziono dopasowanie</string>
+    <string name="music_recognition_step_listen">Słuchanie</string>
+    <string name="music_recognition_step_process">Przetwarzanie</string>
+    <string name="music_recognition_step_result">Wynik</string>
+    <string name="music_recognition_step_state_current">Bieżący krok</string>
+    <string name="music_recognition_step_state_done">Gotowe</string>
+    <string name="music_recognition_capture_progress">Nagrano %1$d%% próbki</string>
 </resources>

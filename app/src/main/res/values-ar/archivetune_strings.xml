@@ -1144,4 +1144,20 @@
     <string name="search_action_open">فتح</string>
     <string name="search_queued_next">التالي</string>
     <string name="search_explicit">حساس</string>
+    <string name="music_recognition_whats_playing">ماذا يُشغَّل الآن؟</string>
+    <string name="music_recognition_nearby_hint">أبقِ هاتفك قريبًا من الموسيقى.</string>
+    <string name="music_recognition_recent">عمليات التعرف الأخيرة</string>
+    <string name="music_recognition_recording_failed">تعذّر الوصول إلى الميكروفون. تأكد من أنه غير مستخدم من قِبل تطبيق آخر.</string>
+    <string name="music_recognition_permission_settings">فعّل الوصول إلى الميكروفون من إعدادات التطبيق، ثم عُد للاستماع.</string>
+    <string name="music_recognition_setting_save_failed">تعذّر حفظ هذا الإعداد. لا يزال إعدادك السابق مفعّلًا.</string>
+    <string name="music_recognition_details_unavailable">تفاصيل هذه الأغنية غير متوفرة. استمع مجددًا للتعرف على الأغنية.</string>
+    <string name="music_recognition_idle_hint">اضغط على الزر للتعرف على أغنية تُشغَّل من حولك.</string>
+    <string name="music_recognition_searching">جارٍ البحث عن تطابق…</string>
+    <string name="music_recognition_match_found">تم العثور على تطابق</string>
+    <string name="music_recognition_step_listen">استماع</string>
+    <string name="music_recognition_step_process">تحليل</string>
+    <string name="music_recognition_step_result">النتيجة</string>
+    <string name="music_recognition_step_state_current">الخطوة الحالية</string>
+    <string name="music_recognition_step_state_done">تمّ</string>
+    <string name="music_recognition_capture_progress">تم التقاط %1$d%% من العيّنة</string>
 </resources>

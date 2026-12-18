@@ -1102,4 +1102,20 @@
     <string name="search_action_open">Abrir</string>
     <string name="search_queued_next">A seguir</string>
     <string name="search_explicit">Explícito</string>
+    <string name="music_recognition_whats_playing">O que está a tocar?</string>
+    <string name="music_recognition_nearby_hint">Mantém o telemóvel perto da música.</string>
+    <string name="music_recognition_recent">Reconhecimentos recentes</string>
+    <string name="music_recognition_recording_failed">Não foi possível aceder ao microfone. Verifica se não está a ser usado por outra app.</string>
+    <string name="music_recognition_permission_settings">Ativa o acesso ao microfone nas definições da app e volta para ouvir.</string>
+    <string name="music_recognition_setting_save_failed">Não foi possível guardar esta definição. A definição anterior continua ativa.</string>
+    <string name="music_recognition_details_unavailable">Os detalhes desta música não estão disponíveis. Ouve novamente para reconhecer a música.</string>
+    <string name="music_recognition_idle_hint">Toca no botão para identificar uma música que esteja a tocar à tua volta.</string>
+    <string name="music_recognition_searching">A procurar correspondência…</string>
+    <string name="music_recognition_match_found">Correspondência encontrada</string>
+    <string name="music_recognition_step_listen">Ouvir</string>
+    <string name="music_recognition_step_process">Processar</string>
+    <string name="music_recognition_step_result">Resultado</string>
+    <string name="music_recognition_step_state_current">Passo atual</string>
+    <string name="music_recognition_step_state_done">Concluído</string>
+    <string name="music_recognition_capture_progress">%1$d%% da amostra captada</string>
 </resources>
