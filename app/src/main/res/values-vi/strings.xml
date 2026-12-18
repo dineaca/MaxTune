@@ -1309,4 +1309,11 @@
     <string name="widget_last_30_days">30 ngày qua</string>
     <string name="widget_listening_time_label">Thời gian nghe</string>
     <string name="widget_plays_label">Lượt phát</string>
+    <string name="sleep_timer_start">Bắt đầu</string>
+    <string name="sleep_timer_ends_at">Dừng lúc %1$s</string>
+    <string name="sleep_timer_duration">Thời lượng hẹn giờ</string>
+    <string name="sleep_timer_minutes_short">phút</string>
+    <string name="sleep_timer_minutes_compact">%d phút</string>
+    <string name="sleep_timer_hours_compact">%d giờ</string>
+    <string name="library_duration_hours_minutes">%1$d giờ %2$d phút</string>
 </resources>

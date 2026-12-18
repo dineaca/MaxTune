@@ -1301,4 +1301,11 @@
     <string name="widget_last_30_days">30 hari lepas</string>
     <string name="widget_listening_time_label">Masa mendengar</string>
     <string name="widget_plays_label">Dimainkan</string>
+    <string name="sleep_timer_start">Mula</string>
+    <string name="sleep_timer_ends_at">Berhenti pada %1$s</string>
+    <string name="sleep_timer_duration">Tempoh pemasa</string>
+    <string name="sleep_timer_minutes_short">min</string>
+    <string name="sleep_timer_minutes_compact">%d min</string>
+    <string name="sleep_timer_hours_compact">%d j</string>
+    <string name="library_duration_hours_minutes">%1$d j %2$d min</string>
 </resources>

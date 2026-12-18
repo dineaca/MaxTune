@@ -1316,4 +1316,11 @@
     <string name="widget_last_30_days">過去 30 日間</string>
     <string name="widget_listening_time_label">リスニング時間</string>
     <string name="widget_plays_label">遊んだ</string>
+    <string name="sleep_timer_start">スタート</string>
+    <string name="sleep_timer_ends_at">%1$sに停車します</string>
+    <string name="sleep_timer_duration">タイマーの持続時間</string>
+    <string name="sleep_timer_minutes_short">分</string>
+    <string name="sleep_timer_minutes_compact">%dm</string>
+    <string name="sleep_timer_hours_compact">%dh</string>
+    <string name="library_duration_hours_minutes">%1$dh %2$dm</string>
 </resources>

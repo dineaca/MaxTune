@@ -1323,4 +1323,11 @@
     <string name="widget_last_30_days">गतानि 30 दिनानि</string>
     <string name="widget_listening_time_label">श्रवणकालः</string>
     <string name="widget_plays_label">वादनानि</string>
+    <string name="sleep_timer_start">आरभताम्</string>
+    <string name="sleep_timer_ends_at">%1$s वादने स्थगयिष्यति</string>
+    <string name="sleep_timer_duration">समयमापकस्य अवधिः</string>
+    <string name="sleep_timer_minutes_short">निमि.</string>
+    <string name="sleep_timer_minutes_compact">%d निमि.</string>
+    <string name="sleep_timer_hours_compact">%d घ.</string>
+    <string name="library_duration_hours_minutes">%1$d घ. %2$d निमि.</string>
 </resources>

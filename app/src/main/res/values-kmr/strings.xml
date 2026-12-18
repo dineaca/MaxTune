@@ -1321,4 +1321,11 @@
     <string name="widget_last_30_days">30 rojên dawî</string>
     <string name="widget_listening_time_label">Dema guhdariyê</string>
     <string name="widget_plays_label">Lêdan</string>
+    <string name="sleep_timer_start">Destpê bike</string>
+    <string name="sleep_timer_ends_at">Di %1$s de radiweste</string>
+    <string name="sleep_timer_duration">Dirêjahiya demjimêrê</string>
+    <string name="sleep_timer_minutes_short">xul</string>
+    <string name="sleep_timer_minutes_compact">%d xul</string>
+    <string name="sleep_timer_hours_compact">%d st</string>
+    <string name="library_duration_hours_minutes">%1$d st %2$d xul</string>
 </resources>

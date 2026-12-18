@@ -1322,4 +1322,11 @@
     <string name="widget_last_30_days">കഴിഞ്ഞ 30 ദിവസം</string>
     <string name="widget_listening_time_label">ശ്രവണ സമയം</string>
     <string name="widget_plays_label">പ്ലേകൾ</string>
+    <string name="sleep_timer_start">ആരംഭിക്കുക</string>
+    <string name="sleep_timer_ends_at">%1$s-ന് നിർത്തും</string>
+    <string name="sleep_timer_duration">ടൈമർ ദൈർഘ്യം</string>
+    <string name="sleep_timer_minutes_short">മിനിറ്റ്</string>
+    <string name="sleep_timer_minutes_compact">%d മി.</string>
+    <string name="sleep_timer_hours_compact">%d മ.</string>
+    <string name="library_duration_hours_minutes">%1$d മ. %2$d മി.</string>
 </resources>

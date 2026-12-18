@@ -1303,4 +1303,11 @@
     <string name="widget_last_30_days">最近 30 天</string>
     <string name="widget_listening_time_label">收听时长</string>
     <string name="widget_plays_label">播放次数</string>
+    <string name="sleep_timer_start">开始</string>
+    <string name="sleep_timer_ends_at">将于 %1$s 停止</string>
+    <string name="sleep_timer_duration">定时时长</string>
+    <string name="sleep_timer_minutes_short">分钟</string>
+    <string name="sleep_timer_minutes_compact">%d 分钟</string>
+    <string name="sleep_timer_hours_compact">%d 小时</string>
+    <string name="library_duration_hours_minutes">%1$d 小时 %2$d 分钟</string>
 </resources>

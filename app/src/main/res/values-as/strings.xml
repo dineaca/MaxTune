@@ -1321,4 +1321,11 @@
     <string name="widget_last_30_days">যোৱা 30 দিন</string>
     <string name="widget_listening_time_label">শুনাৰ সময়</string>
     <string name="widget_plays_label">বজোৱাৰ সংখ্যা</string>
+    <string name="sleep_timer_start">আৰম্ভ কৰক</string>
+    <string name="sleep_timer_ends_at">%1$s ত বন্ধ হ\'ব</string>
+    <string name="sleep_timer_duration">টাইমাৰৰ সময়সীমা</string>
+    <string name="sleep_timer_minutes_short">মিনিট</string>
+    <string name="sleep_timer_minutes_compact">%d মি</string>
+    <string name="sleep_timer_hours_compact">%d ঘ</string>
+    <string name="library_duration_hours_minutes">%1$d ঘ %2$d মি</string>
 </resources>

@@ -1322,4 +1322,11 @@
     <string name="widget_last_30_days">Soʻnggi 30 kun</string>
     <string name="widget_listening_time_label">Tinglash vaqti</string>
     <string name="widget_plays_label">Ijrolar</string>
+    <string name="sleep_timer_start">Boshlash</string>
+    <string name="sleep_timer_ends_at">Toʻxtash vaqti: %1$s</string>
+    <string name="sleep_timer_duration">Taymer davomiyligi</string>
+    <string name="sleep_timer_minutes_short">daq</string>
+    <string name="sleep_timer_minutes_compact">%d daq</string>
+    <string name="sleep_timer_hours_compact">%d soat</string>
+    <string name="library_duration_hours_minutes">%1$d soat %2$d daq</string>
 </resources>

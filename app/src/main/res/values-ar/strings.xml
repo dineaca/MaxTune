@@ -1403,4 +1403,11 @@
     <string name="widget_last_30_days">آخر 30 يومًا</string>
     <string name="widget_listening_time_label">وقت الاستماع</string>
     <string name="widget_plays_label">مرات التشغيل</string>
+    <string name="sleep_timer_start">بدء</string>
+    <string name="sleep_timer_ends_at">يتوقف عند %1$s</string>
+    <string name="sleep_timer_duration">مدة المؤقت</string>
+    <string name="sleep_timer_minutes_short">دقيقة</string>
+    <string name="sleep_timer_minutes_compact">%d د</string>
+    <string name="sleep_timer_hours_compact">%d س</string>
+    <string name="library_duration_hours_minutes">%1$d س %2$d د</string>
 </resources>

@@ -1303,4 +1303,11 @@
     <string name="widget_last_30_days">30 วันที่ผ่านมา</string>
     <string name="widget_listening_time_label">เวลาที่ฟัง</string>
     <string name="widget_plays_label">จำนวนครั้งที่เล่น</string>
+    <string name="sleep_timer_start">เริ่ม</string>
+    <string name="sleep_timer_ends_at">หยุดเวลา %1$s</string>
+    <string name="sleep_timer_duration">ระยะเวลาตั้งเวลา</string>
+    <string name="sleep_timer_minutes_short">นาที</string>
+    <string name="sleep_timer_minutes_compact">%d นาที</string>
+    <string name="sleep_timer_hours_compact">%d ชม.</string>
+    <string name="library_duration_hours_minutes">%1$d ชม. %2$d นาที</string>
 </resources>

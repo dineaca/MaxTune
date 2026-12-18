@@ -1362,4 +1362,11 @@
     <string name="widget_last_30_days">Останні 30 днів</string>
     <string name="widget_listening_time_label">Час прослуховування</string>
     <string name="widget_plays_label">Відтворено</string>
+    <string name="sleep_timer_start">Запустити</string>
+    <string name="sleep_timer_ends_at">Зупиниться о %1$s</string>
+    <string name="sleep_timer_duration">Тривалість таймера</string>
+    <string name="sleep_timer_minutes_short">хв</string>
+    <string name="sleep_timer_minutes_compact">%d хв</string>
+    <string name="sleep_timer_hours_compact">%d год</string>
+    <string name="library_duration_hours_minutes">%1$d год %2$d хв</string>
 </resources>

@@ -1321,4 +1321,11 @@
     <string name="widget_last_30_days">Senaste 30 dagarna</string>
     <string name="widget_listening_time_label">Lyssningstid</string>
     <string name="widget_plays_label">Uppspelningar</string>
+    <string name="sleep_timer_start">Starta</string>
+    <string name="sleep_timer_ends_at">Stoppar kl. %1$s</string>
+    <string name="sleep_timer_duration">Timerns längd</string>
+    <string name="sleep_timer_minutes_short">min</string>
+    <string name="sleep_timer_minutes_compact">%d min</string>
+    <string name="sleep_timer_hours_compact">%d h</string>
+    <string name="library_duration_hours_minutes">%1$d h %2$d min</string>
 </resources>

@@ -1324,4 +1324,11 @@
     <string name="widget_last_30_days">Ultimi 30 giorni</string>
     <string name="widget_listening_time_label">Tempo di ascolto</string>
     <string name="widget_plays_label">Riproduzioni</string>
+    <string name="sleep_timer_start">Avvia</string>
+    <string name="sleep_timer_ends_at">Si ferma alle %1$s</string>
+    <string name="sleep_timer_duration">Durata del timer</string>
+    <string name="sleep_timer_minutes_short">min</string>
+    <string name="sleep_timer_minutes_compact">%d min</string>
+    <string name="sleep_timer_hours_compact">%d h</string>
+    <string name="library_duration_hours_minutes">%1$d h %2$d min</string>
 </resources>

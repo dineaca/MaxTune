@@ -1303,4 +1303,11 @@
     <string name="widget_last_30_days">최근 30일</string>
     <string name="widget_listening_time_label">감상 시간</string>
     <string name="widget_plays_label">재생 횟수</string>
+    <string name="sleep_timer_start">시작</string>
+    <string name="sleep_timer_ends_at">%1$s에 중지</string>
+    <string name="sleep_timer_duration">타이머 시간</string>
+    <string name="sleep_timer_minutes_short">분</string>
+    <string name="sleep_timer_minutes_compact">%d분</string>
+    <string name="sleep_timer_hours_compact">%d시간</string>
+    <string name="library_duration_hours_minutes">%1$d시간 %2$d분</string>
 </resources>

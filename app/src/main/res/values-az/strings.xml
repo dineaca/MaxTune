@@ -1322,4 +1322,11 @@
     <string name="widget_last_30_days">Son 30 gün</string>
     <string name="widget_listening_time_label">Dinləmə vaxtı</string>
     <string name="widget_plays_label">Dinləmə sayı</string>
+    <string name="sleep_timer_start">Başlat</string>
+    <string name="sleep_timer_ends_at">Dayanma vaxtı: %1$s</string>
+    <string name="sleep_timer_duration">Taymer müddəti</string>
+    <string name="sleep_timer_minutes_short">dəq</string>
+    <string name="sleep_timer_minutes_compact">%d dəq</string>
+    <string name="sleep_timer_hours_compact">%d saat</string>
+    <string name="library_duration_hours_minutes">%1$d saat %2$d dəq</string>
 </resources>

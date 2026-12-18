@@ -1321,4 +1321,11 @@
     <string name="widget_last_30_days">سون 30 گون</string>
     <string name="widget_listening_time_label">دینله‌مه زامانی</string>
     <string name="widget_plays_label">چالینما سایی</string>
+    <string name="sleep_timer_start">باشلا</string>
+    <string name="sleep_timer_ends_at">دایانما: %1$s</string>
+    <string name="sleep_timer_duration">زامانلاییجی مدتی</string>
+    <string name="sleep_timer_minutes_short">دقیقه</string>
+    <string name="sleep_timer_minutes_compact">%d دق</string>
+    <string name="sleep_timer_hours_compact">%d ساعت</string>
+    <string name="library_duration_hours_minutes">%1$d ساعت %2$d دق</string>
 </resources>

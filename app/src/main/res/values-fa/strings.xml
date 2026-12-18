@@ -1322,4 +1322,11 @@
     <string name="widget_last_30_days">۳۰ روز گذشته</string>
     <string name="widget_listening_time_label">زمان شنیدن</string>
     <string name="widget_plays_label">دفعات پخش</string>
+    <string name="sleep_timer_start">شروع</string>
+    <string name="sleep_timer_ends_at">توقف در %1$s</string>
+    <string name="sleep_timer_duration">مدت تایمر</string>
+    <string name="sleep_timer_minutes_short">دقیقه</string>
+    <string name="sleep_timer_minutes_compact">%d د</string>
+    <string name="sleep_timer_hours_compact">%d س</string>
+    <string name="library_duration_hours_minutes">%1$d س %2$d د</string>
 </resources>

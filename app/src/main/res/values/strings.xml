@@ -1338,4 +1338,11 @@
         <item quantity="one">Show full trace (%1$d line)</item>
         <item quantity="other">Show full trace (%1$d lines)</item>
     </plurals>
+    <string name="sleep_timer_start">Start</string>
+    <string name="sleep_timer_ends_at">Stops at %1$s</string>
+    <string name="sleep_timer_duration">Timer duration</string>
+    <string name="sleep_timer_minutes_short">min</string>
+    <string name="sleep_timer_minutes_compact">%dm</string>
+    <string name="sleep_timer_hours_compact">%dh</string>
+    <string name="library_duration_hours_minutes">%1$dh %2$dm</string>
 </resources>

@@ -1321,4 +1321,11 @@
     <string name="widget_last_30_days">Elmúlt 30 nap</string>
     <string name="widget_listening_time_label">Hallgatási idő</string>
     <string name="widget_plays_label">Lejátszva</string>
+    <string name="sleep_timer_start">Indítás</string>
+    <string name="sleep_timer_ends_at">Leáll: %1$s</string>
+    <string name="sleep_timer_duration">Időzítő időtartama</string>
+    <string name="sleep_timer_minutes_short">perc</string>
+    <string name="sleep_timer_minutes_compact">%d p</string>
+    <string name="sleep_timer_hours_compact">%d ó</string>
+    <string name="library_duration_hours_minutes">%1$d ó %2$d p</string>
 </resources>

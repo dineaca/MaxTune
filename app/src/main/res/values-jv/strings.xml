@@ -1303,4 +1303,11 @@
     <string name="widget_last_30_days">30 dina pungkasan</string>
     <string name="widget_listening_time_label">Wektu pamirengan</string>
     <string name="widget_plays_label">Diputer</string>
+    <string name="sleep_timer_start">Wiwiti</string>
+    <string name="sleep_timer_ends_at">Mandheg jam %1$s</string>
+    <string name="sleep_timer_duration">Durasi timer</string>
+    <string name="sleep_timer_minutes_short">min</string>
+    <string name="sleep_timer_minutes_compact">%d min</string>
+    <string name="sleep_timer_hours_compact">%d j</string>
+    <string name="library_duration_hours_minutes">%1$d j %2$d min</string>
 </resources>

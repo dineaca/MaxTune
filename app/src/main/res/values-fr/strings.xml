@@ -1339,4 +1339,11 @@
     <string name="widget_last_30_days">30 derniers jours</string>
     <string name="widget_listening_time_label">Temps d\'écoute</string>
     <string name="widget_plays_label">Lectures</string>
+    <string name="sleep_timer_start">Démarrer</string>
+    <string name="sleep_timer_ends_at">S\'arrête à %1$s</string>
+    <string name="sleep_timer_duration">Durée de la minuterie</string>
+    <string name="sleep_timer_minutes_short">min</string>
+    <string name="sleep_timer_minutes_compact">%d min</string>
+    <string name="sleep_timer_hours_compact">%d h</string>
+    <string name="library_duration_hours_minutes">%1$d h %2$d min</string>
 </resources>

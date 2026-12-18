@@ -822,18 +822,16 @@ fun BottomSheetPlayer(
         mutableFloatStateOf(30f)
     }
     if (showSleepTimerDialog) {
-        SleepTimerDialog(
+        SleepTimerBottomSheet(
+            value = sleepTimerValue,
+            onValueChange = { sleepTimerValue = it },
             onDismiss = { showSleepTimerDialog = false },
-            onConfirm = { mins, finishCurrentSong, fadeOut ->
-                showSleepTimerDialog = false
-                sleepTimerValue = mins.toFloat()
+            onStart = { mins, finishCurrentSong, fadeOut ->
                 playerConnection.service.sleepTimer.start(mins, finishCurrentSong, fadeOut)
             },
             onEndOfSong = { fadeOut ->
-                showSleepTimerDialog = false
                 playerConnection.service.sleepTimer.start(-1, fadeOut = fadeOut)
             },
-            initialValue = sleepTimerValue
         )
     }
 

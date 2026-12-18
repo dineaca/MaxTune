@@ -1321,4 +1321,11 @@
     <string name="widget_last_30_days">கடந்த 30 நாட்கள்</string>
     <string name="widget_listening_time_label">கேட்ட நேரம்</string>
     <string name="widget_plays_label">இசைத்தவை</string>
+    <string name="sleep_timer_start">தொடங்கு</string>
+    <string name="sleep_timer_ends_at">%1$s-க்கு நிற்கும்</string>
+    <string name="sleep_timer_duration">டைமர் கால அளவு</string>
+    <string name="sleep_timer_minutes_short">நிமி</string>
+    <string name="sleep_timer_minutes_compact">%d நிமி</string>
+    <string name="sleep_timer_hours_compact">%d மணி</string>
+    <string name="library_duration_hours_minutes">%1$d மணி %2$d நிமி</string>
 </resources>

@@ -1302,4 +1302,11 @@
     <string name="widget_last_30_days">ပြီးခဲ့သော ရက် 30</string>
     <string name="widget_listening_time_label">နားထောင်ချိန်</string>
     <string name="widget_plays_label">ဖွင့်ခဲ့သည့်အကြိမ်</string>
+    <string name="sleep_timer_start">စတင်ရန်</string>
+    <string name="sleep_timer_ends_at">%1$s တွင် ရပ်မည်</string>
+    <string name="sleep_timer_duration">အချိန်မှတ် ကြာချိန်</string>
+    <string name="sleep_timer_minutes_short">မိနစ်</string>
+    <string name="sleep_timer_minutes_compact">%d မိနစ်</string>
+    <string name="sleep_timer_hours_compact">%d နာရီ</string>
+    <string name="library_duration_hours_minutes">%1$d နာရီ %2$d မိနစ်</string>
 </resources>

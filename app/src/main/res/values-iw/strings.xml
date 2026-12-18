@@ -1343,4 +1343,11 @@
     <string name="widget_last_30_days">30 הימים האחרונים</string>
     <string name="widget_listening_time_label">זמן האזנה</string>
     <string name="widget_plays_label">השמעות</string>
+    <string name="sleep_timer_start">התחל</string>
+    <string name="sleep_timer_ends_at">ייעצר ב־%1$s</string>
+    <string name="sleep_timer_duration">משך הטיימר</string>
+    <string name="sleep_timer_minutes_short">דק׳</string>
+    <string name="sleep_timer_minutes_compact">%d דק׳</string>
+    <string name="sleep_timer_hours_compact">%d שע׳</string>
+    <string name="library_duration_hours_minutes">%1$d שע׳ %2$d דק׳</string>
 </resources>

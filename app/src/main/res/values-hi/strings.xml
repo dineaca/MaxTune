@@ -1322,4 +1322,11 @@
     <string name="widget_last_30_days">पिछले 30 दिन</string>
     <string name="widget_listening_time_label">सुनने का समय</string>
     <string name="widget_plays_label">प्ले</string>
+    <string name="sleep_timer_start">शुरू करें</string>
+    <string name="sleep_timer_ends_at">%1$s पर रुकेगा</string>
+    <string name="sleep_timer_duration">टाइमर की अवधि</string>
+    <string name="sleep_timer_minutes_short">मिनट</string>
+    <string name="sleep_timer_minutes_compact">%d मि</string>
+    <string name="sleep_timer_hours_compact">%d घं</string>
+    <string name="library_duration_hours_minutes">%1$d घं %2$d मि</string>
 </resources>

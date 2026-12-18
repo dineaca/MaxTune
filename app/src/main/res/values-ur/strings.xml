@@ -1323,4 +1323,11 @@
     <string name="widget_last_30_days">پچھلے 30 دن</string>
     <string name="widget_listening_time_label">سننے کا وقت</string>
     <string name="widget_plays_label">چلائے گئے</string>
+    <string name="sleep_timer_start">شروع کریں</string>
+    <string name="sleep_timer_ends_at">‏%1$s پر رک جائے گا</string>
+    <string name="sleep_timer_duration">ٹائمر کا دورانیہ</string>
+    <string name="sleep_timer_minutes_short">منٹ</string>
+    <string name="sleep_timer_minutes_compact">%d منٹ</string>
+    <string name="sleep_timer_hours_compact">%d گھنٹے</string>
+    <string name="library_duration_hours_minutes">%1$d گھنٹے %2$d منٹ</string>
 </resources>
