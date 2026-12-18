@@ -1045,4 +1045,5 @@
     <string name="lyrics_source_label">Källa: %1$s</string>
     <string name="lyrics_source_embedded">Inbäddad i filen</string>
     <string name="lyrics_refetch_failed">Det gick inte att uppdatera låttexten. Kontrollera anslutningen och försök igen.</string>
+    <string name="apply">Tillämpa</string>
 </resources>

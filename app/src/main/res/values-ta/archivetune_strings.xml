@@ -1045,4 +1045,5 @@
     <string name="lyrics_source_label">மூலம்: %1$s</string>
     <string name="lyrics_source_embedded">கோப்பில் உட்பொதிக்கப்பட்டது</string>
     <string name="lyrics_refetch_failed">பாடல் வரிகளைப் புதுப்பிக்க முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.</string>
+    <string name="apply">பயன்படுத்து</string>
 </resources>

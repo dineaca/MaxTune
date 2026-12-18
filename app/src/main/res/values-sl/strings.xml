@@ -1297,4 +1297,14 @@
     <string name="sleep_timer_finish_song_description">Ne prekini sredi skladbe</string>
     <string name="sleep_timer_fade_out">Postopno utišanje</string>
     <string name="sleep_timer_fade_out_description">Zadnjih %d s</string>
+    <string name="lyrics_search_filter_empty">V tej obliki ni besedil</string>
+    <string name="lyrics_search_show_all_formats">Prikaži vse oblike</string>
+    <string name="lyrics_search_title_required">Za iskanje vnesite naslov skladbe</string>
+    <string name="lyrics_search_online_failed">Aplikacije za spletno iskanje ni bilo mogoče odpreti.</string>
+    <plurals name="lyrics_search_format_filter_description">
+        <item quantity="one">%1$s, %2$d rezultat</item>
+        <item quantity="two">%1$s, %2$d rezultata</item>
+        <item quantity="few">%1$s, %2$d rezultati</item>
+        <item quantity="other">%1$s, %2$d rezultatov</item>
+    </plurals>
 </resources>

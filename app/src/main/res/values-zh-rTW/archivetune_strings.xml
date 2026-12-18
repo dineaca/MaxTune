@@ -1031,4 +1031,5 @@
     <string name="lyrics_source_label">來源：%1$s</string>
     <string name="lyrics_source_embedded">內嵌於檔案</string>
     <string name="lyrics_refetch_failed">無法重新整理歌詞。請檢查網路連線後再試一次。</string>
+    <string name="apply">套用</string>
 </resources>

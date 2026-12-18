@@ -1045,4 +1045,5 @@
     <string name="lyrics_source_label">स्रोत: %1$s</string>
     <string name="lyrics_source_embedded">फ़ाइल में एम्बेड किए गए</string>
     <string name="lyrics_refetch_failed">बोल रीफ़्रेश नहीं किए जा सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।</string>
+    <string name="apply">लागू करें</string>
 </resources>

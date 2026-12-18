@@ -1247,4 +1247,11 @@
     <string name="sleep_timer_finish_song_description">ไม่ตัดกลางเพลง</string>
     <string name="sleep_timer_fade_out">ค่อยๆ ลดเสียง</string>
     <string name="sleep_timer_fade_out_description">%d วินาทีสุดท้าย</string>
+    <string name="lyrics_search_filter_empty">ไม่มีเนื้อเพลงในรูปแบบนี้</string>
+    <string name="lyrics_search_show_all_formats">แสดงทุกรูปแบบ</string>
+    <string name="lyrics_search_title_required">ป้อนชื่อเพลงเพื่อค้นหา</string>
+    <string name="lyrics_search_online_failed">เปิดแอปค้นหาเว็บไม่ได้</string>
+    <plurals name="lyrics_search_format_filter_description">
+        <item quantity="other">%1$s, %2$d ผลลัพธ์</item>
+    </plurals>
 </resources>

@@ -1245,4 +1245,11 @@
     <string name="sleep_timer_finish_song_description">Jangan potong di tengah lagu</string>
     <string name="sleep_timer_fade_out">Pudar keluar</string>
     <string name="sleep_timer_fade_out_description">%d saat terakhir</string>
+    <string name="lyrics_search_filter_empty">Tiada lirik dalam format ini</string>
+    <string name="lyrics_search_show_all_formats">Tunjuk semua format</string>
+    <string name="lyrics_search_title_required">Masukkan tajuk lagu untuk mencari</string>
+    <string name="lyrics_search_online_failed">Tidak dapat membuka apl carian web.</string>
+    <plurals name="lyrics_search_format_filter_description">
+        <item quantity="other">%1$s, %2$d hasil</item>
+    </plurals>
 </resources>

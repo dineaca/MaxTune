@@ -1031,4 +1031,5 @@
     <string name="lyrics_source_label">출처: %1$s</string>
     <string name="lyrics_source_embedded">파일에 포함됨</string>
     <string name="lyrics_refetch_failed">가사를 새로고침하지 못했습니다. 연결을 확인하고 다시 시도하세요.</string>
+    <string name="apply">적용</string>
 </resources>

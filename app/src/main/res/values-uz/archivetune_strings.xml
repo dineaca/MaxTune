@@ -1045,4 +1045,5 @@
     <string name="lyrics_source_label">Manba: %1$s</string>
     <string name="lyrics_source_embedded">Faylga joylangan</string>
     <string name="lyrics_refetch_failed">Qo\'shiq matnini yangilab bo\'lmadi. Ulanishni tekshirib, qayta urinib ko\'ring.</string>
+    <string name="apply">Qo\'llash</string>
 </resources>

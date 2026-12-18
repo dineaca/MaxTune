@@ -1263,4 +1263,12 @@
     <string name="sleep_timer_finish_song_description">آهنگ وسط پخش قطع نشود</string>
     <string name="sleep_timer_fade_out">کاهش تدریجی صدا</string>
     <string name="sleep_timer_fade_out_description">%d ثانیه آخر</string>
+    <string name="lyrics_search_filter_empty">متن ترانه‌ای در این قالب نیست</string>
+    <string name="lyrics_search_show_all_formats">نمایش همهٔ قالب‌ها</string>
+    <string name="lyrics_search_title_required">برای جستجو عنوان آهنگ را وارد کنید</string>
+    <string name="lyrics_search_online_failed">باز کردن برنامهٔ جستجوی وب ممکن نشد.</string>
+    <plurals name="lyrics_search_format_filter_description">
+        <item quantity="one">%1$s، %2$d نتیجه</item>
+        <item quantity="other">%1$s، %2$d نتیجه</item>
+    </plurals>
 </resources>

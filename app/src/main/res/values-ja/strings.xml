@@ -1257,4 +1257,12 @@
     <string name="sleep_timer_finish_song_description">途中で中断しないでください</string>
     <string name="sleep_timer_fade_out">フェードアウト</string>
     <string name="sleep_timer_fade_out_description">最後の %d 秒</string>
+    <string name="lyrics_search_filter_empty">この形式の歌詞はありません</string>
+    <string name="lyrics_search_show_all_formats">すべての形式を表示</string>
+    <string name="lyrics_search_title_required">曲名を入力して検索します</string>
+    <string name="lyrics_search_online_failed">ウェブ検索アプリを開けませんでした。</string>
+    <plurals name="lyrics_search_format_filter_description">
+        <item quantity="one">%1$s、%2$d 件の結果</item>
+        <item quantity="other">%1$s、%2$d 件の結果</item>
+    </plurals>
 </resources>

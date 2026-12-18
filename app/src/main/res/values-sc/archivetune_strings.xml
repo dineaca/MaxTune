@@ -1045,4 +1045,5 @@
     <string name="lyrics_source_label">Fonte: %1$s</string>
     <string name="lyrics_source_embedded">Integradu in s\'archìviu</string>
     <string name="lyrics_refetch_failed">No est istadu possìbile agiornare su testu. Controlla sa connessione e torra a proare.</string>
+    <string name="apply">Àplica</string>
 </resources>

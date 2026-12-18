@@ -1281,4 +1281,13 @@
     <string name="sleep_timer_finish_song_description">בלי לקטוע באמצע שיר</string>
     <string name="sleep_timer_fade_out">דעיכה הדרגתית</string>
     <string name="sleep_timer_fade_out_description">%d השניות האחרונות</string>
+    <string name="lyrics_search_filter_empty">אין מילים בפורמט הזה</string>
+    <string name="lyrics_search_show_all_formats">הצגת כל הפורמטים</string>
+    <string name="lyrics_search_title_required">יש להזין שם שיר כדי לחפש</string>
+    <string name="lyrics_search_online_failed">לא ניתן היה לפתוח אפליקציה לחיפוש באינטרנט.</string>
+    <plurals name="lyrics_search_format_filter_description">
+        <item quantity="one">%1$s, %2$d תוצאה</item>
+        <item quantity="two">%1$s, %2$d תוצאות</item>
+        <item quantity="other">%1$s, %2$d תוצאות</item>
+    </plurals>
 </resources>

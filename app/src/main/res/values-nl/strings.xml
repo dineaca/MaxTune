@@ -1264,4 +1264,12 @@
     <string name="sleep_timer_finish_song_description">Niet midden in een nummer stoppen</string>
     <string name="sleep_timer_fade_out">Uitfaden</string>
     <string name="sleep_timer_fade_out_description">Laatste %d sec</string>
+    <string name="lyrics_search_filter_empty">Geen songteksten in dit formaat</string>
+    <string name="lyrics_search_show_all_formats">Alle formaten tonen</string>
+    <string name="lyrics_search_title_required">Voer een songtitel in om te zoeken</string>
+    <string name="lyrics_search_online_failed">Kan geen app voor zoeken op het web openen.</string>
+    <plurals name="lyrics_search_format_filter_description">
+        <item quantity="one">%1$s, %2$d resultaat</item>
+        <item quantity="other">%1$s, %2$d resultaten</item>
+    </plurals>
 </resources>

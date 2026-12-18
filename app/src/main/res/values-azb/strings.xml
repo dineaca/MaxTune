@@ -1262,4 +1262,12 @@
     <string name="sleep_timer_finish_song_description">آهنگی یاریدا کسمه</string>
     <string name="sleep_timer_fade_out">سسی یاواش-یاواش آزالت</string>
     <string name="sleep_timer_fade_out_description">سون %d ثانیه</string>
+    <string name="lyrics_search_filter_empty">بو فورماتدا ماهنی سؤزو یوخدور</string>
+    <string name="lyrics_search_show_all_formats">بوتون فورماتلاری گؤستر</string>
+    <string name="lyrics_search_title_required">آختارماق اوچون ماهنی آدینی یازین</string>
+    <string name="lyrics_search_online_failed">وب آختاریش برنامه‌سینی آچماق اولمادی.</string>
+    <plurals name="lyrics_search_format_filter_description">
+        <item quantity="one">%1$s، %2$d نتیجه</item>
+        <item quantity="other">%1$s، %2$d نتیجه</item>
+    </plurals>
 </resources>

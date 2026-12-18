@@ -1046,4 +1046,5 @@
     <string name="lyrics_source_label">Kaynak: %1$s</string>
     <string name="lyrics_source_embedded">Dosyaya gömülü</string>
     <string name="lyrics_refetch_failed">Şarkı sözleri yenilenemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="apply">Uygula</string>
 </resources>

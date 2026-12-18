@@ -1297,4 +1297,14 @@
     <string name="sleep_timer_finish_song_description">Nepřerušovat uprostřed skladby</string>
     <string name="sleep_timer_fade_out">Postupné ztlumení</string>
     <string name="sleep_timer_fade_out_description">Posledních %d s</string>
+    <string name="lyrics_search_filter_empty">V tomto formátu nejsou žádné texty</string>
+    <string name="lyrics_search_show_all_formats">Zobrazit všechny formáty</string>
+    <string name="lyrics_search_title_required">Zadejte název skladby pro vyhledání</string>
+    <string name="lyrics_search_online_failed">Nepodařilo se otevřít aplikaci pro vyhledávání na webu.</string>
+    <plurals name="lyrics_search_format_filter_description">
+        <item quantity="one">%1$s, %2$d výsledek</item>
+        <item quantity="few">%1$s, %2$d výsledky</item>
+        <item quantity="many">%1$s, %2$d výsledku</item>
+        <item quantity="other">%1$s, %2$d výsledků</item>
+    </plurals>
 </resources>

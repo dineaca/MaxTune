@@ -1049,4 +1049,5 @@
     <string name="lyrics_source_label">Fonte: %1$s</string>
     <string name="lyrics_source_embedded">Incorporato nel file</string>
     <string name="lyrics_refetch_failed">Impossibile aggiornare il testo. Controlla la connessione e riprova.</string>
+    <string name="apply">Applica</string>
 </resources>

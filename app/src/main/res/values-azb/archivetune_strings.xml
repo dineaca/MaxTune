@@ -1045,4 +1045,5 @@
     <string name="lyrics_source_label">قایناق: %1$s</string>
     <string name="lyrics_source_embedded">فایلین ایچینده</string>
     <string name="lyrics_refetch_failed">ماهنی سؤزلرینی تزه‌له‌مک اولمادی. باغلانتینی یوخلاییب یئنیدن چالیشین.</string>
+    <string name="apply">اوغرات</string>
 </resources>

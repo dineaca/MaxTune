@@ -1262,4 +1262,12 @@
     <string name="sleep_timer_finish_song_description">Non la truncare a mesu</string>
     <string name="sleep_timer_fade_out">Isbanessimentu</string>
     <string name="sleep_timer_fade_out_description">Ùrtimos %d s</string>
+    <string name="lyrics_search_filter_empty">Nissunu testu in custu formadu</string>
+    <string name="lyrics_search_show_all_formats">Ammustra totu is formados</string>
+    <string name="lyrics_search_title_required">Inserta su tìtulu de una cantzone pro chircare</string>
+    <string name="lyrics_search_online_failed">No est istadu possìbile abèrrere un\'aplicatzione de chirca web.</string>
+    <plurals name="lyrics_search_format_filter_description">
+        <item quantity="one">%1$s, %2$d resurtadu</item>
+        <item quantity="other">%1$s, %2$d resurtados</item>
+    </plurals>
 </resources>

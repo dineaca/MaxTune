@@ -1262,4 +1262,12 @@
     <string name="sleep_timer_finish_song_description">गीत बीचमे नहि काटू</string>
     <string name="sleep_timer_fade_out">धीरे-धीरे आवाज कम करू</string>
     <string name="sleep_timer_fade_out_description">अंतिम %d सेकेंड</string>
+    <string name="lyrics_search_filter_empty">एहि फॉर्मेटमे कोनो बोल नहि</string>
+    <string name="lyrics_search_show_all_formats">सभ फॉर्मेट देखाउ</string>
+    <string name="lyrics_search_title_required">खोजबाक लेल गीतक शीर्षक लिखू</string>
+    <string name="lyrics_search_online_failed">वेब खोज ऐप नहि खुजि सकल।</string>
+    <plurals name="lyrics_search_format_filter_description">
+        <item quantity="one">%1$s, %2$d परिणाम</item>
+        <item quantity="other">%1$s, %2$d परिणाम</item>
+    </plurals>
 </resources>

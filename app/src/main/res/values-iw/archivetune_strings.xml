@@ -1057,4 +1057,5 @@
     <string name="lyrics_source_label">מקור: %1$s</string>
     <string name="lyrics_source_embedded">מוטמע בקובץ</string>
     <string name="lyrics_refetch_failed">לא ניתן היה לרענן את המילים. יש לבדוק את החיבור ולנסות שוב.</string>
+    <string name="apply">החלה</string>
 </resources>

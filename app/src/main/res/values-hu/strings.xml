@@ -1262,4 +1262,12 @@
     <string name="sleep_timer_finish_song_description">Ne szakítsa meg a dalt</string>
     <string name="sleep_timer_fade_out">Halkítás</string>
     <string name="sleep_timer_fade_out_description">Utolsó %d mp</string>
+    <string name="lyrics_search_filter_empty">Nincs dalszöveg ebben a formátumban</string>
+    <string name="lyrics_search_show_all_formats">Összes formátum megjelenítése</string>
+    <string name="lyrics_search_title_required">A kereséshez add meg a dal címét</string>
+    <string name="lyrics_search_online_failed">Nem sikerült megnyitni webes keresőalkalmazást.</string>
+    <plurals name="lyrics_search_format_filter_description">
+        <item quantity="one">%1$s, %2$d találat</item>
+        <item quantity="other">%1$s, %2$d találat</item>
+    </plurals>
 </resources>

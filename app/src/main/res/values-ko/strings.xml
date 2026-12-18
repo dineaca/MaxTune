@@ -1247,4 +1247,11 @@
     <string name="sleep_timer_finish_song_description">곡 중간에 끊지 않음</string>
     <string name="sleep_timer_fade_out">페이드 아웃</string>
     <string name="sleep_timer_fade_out_description">마지막 %d초</string>
+    <string name="lyrics_search_filter_empty">이 형식의 가사가 없습니다</string>
+    <string name="lyrics_search_show_all_formats">모든 형식 표시</string>
+    <string name="lyrics_search_title_required">검색하려면 노래 제목을 입력하세요</string>
+    <string name="lyrics_search_online_failed">웹 검색 앱을 열 수 없습니다.</string>
+    <plurals name="lyrics_search_format_filter_description">
+        <item quantity="other">%1$s, 결과 %2$d개</item>
+    </plurals>
 </resources>

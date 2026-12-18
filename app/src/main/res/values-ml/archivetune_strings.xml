@@ -1045,4 +1045,5 @@
     <string name="lyrics_source_label">ഉറവിടം: %1$s</string>
     <string name="lyrics_source_embedded">ഫയലിൽ ഉൾച്ചേർത്തത്</string>
     <string name="lyrics_refetch_failed">വരികൾ പുതുക്കാനായില്ല. കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="apply">പ്രയോഗിക്കുക</string>
 </resources>

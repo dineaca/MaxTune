@@ -1262,4 +1262,12 @@
     <string name="sleep_timer_finish_song_description">ගීතය මැදදී නතර නොකරන්න</string>
     <string name="sleep_timer_fade_out">ක්‍රමයෙන් හඬ අඩු කරන්න</string>
     <string name="sleep_timer_fade_out_description">අවසාන තත්පර %d</string>
+    <string name="lyrics_search_filter_empty">මෙම ආකෘතියේ පද රචනා නැත</string>
+    <string name="lyrics_search_show_all_formats">සියලු ආකෘති පෙන්වන්න</string>
+    <string name="lyrics_search_title_required">සෙවීමට ගීතයේ මාතෘකාව ඇතුළත් කරන්න</string>
+    <string name="lyrics_search_online_failed">වෙබ් සෙවුම් යෙදුමක් විවෘත කළ නොහැකි විය.</string>
+    <plurals name="lyrics_search_format_filter_description">
+        <item quantity="one">%1$s, ප්‍රතිඵල %2$d</item>
+        <item quantity="other">%1$s, ප්‍රතිඵල %2$d</item>
+    </plurals>
 </resources>

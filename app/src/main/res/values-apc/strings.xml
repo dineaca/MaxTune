@@ -1331,4 +1331,16 @@
     <string name="sleep_timer_finish_song_description">بدون ما تنقطع بنص الأغنية</string>
     <string name="sleep_timer_fade_out">تلاشي الصوت</string>
     <string name="sleep_timer_fade_out_description">آخر %d ثانية</string>
+    <string name="lyrics_search_filter_empty">ما في كلمات بهالتنسيق</string>
+    <string name="lyrics_search_show_all_formats">اعرض كل التنسيقات</string>
+    <string name="lyrics_search_title_required">اكتب اسم الأغنية لتدوّر</string>
+    <string name="lyrics_search_online_failed">ما قدرنا نفتح تطبيق بحث عالويب.</string>
+    <plurals name="lyrics_search_format_filter_description">
+        <item quantity="zero">%1$s، %2$d نتيجة</item>
+        <item quantity="one">%1$s، %2$d نتيجة</item>
+        <item quantity="two">%1$s، %2$d نتيجة</item>
+        <item quantity="few">%1$s، %2$d نتايج</item>
+        <item quantity="many">%1$s، %2$d نتيجة</item>
+        <item quantity="other">%1$s، %2$d نتيجة</item>
+    </plurals>
 </resources>

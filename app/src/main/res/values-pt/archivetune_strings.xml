@@ -1054,4 +1054,5 @@
     <string name="lyrics_source_label">Fonte: %1$s</string>
     <string name="lyrics_source_embedded">Incorporada no ficheiro</string>
     <string name="lyrics_refetch_failed">Não foi possível atualizar a letra. Verifique a ligação e tente novamente.</string>
+    <string name="apply">Aplicar</string>
 </resources>

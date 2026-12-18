@@ -1031,4 +1031,5 @@
     <string name="lyrics_source_label">来源：%1$s</string>
     <string name="lyrics_source_embedded">内嵌于文件</string>
     <string name="lyrics_refetch_failed">无法刷新歌词。请检查网络连接后重试。</string>
+    <string name="apply">应用</string>
 </resources>

@@ -1280,4 +1280,13 @@
     <string name="sleep_timer_finish_song_description">Nu o întrerupe la jumătate</string>
     <string name="sleep_timer_fade_out">Estompare</string>
     <string name="sleep_timer_fade_out_description">Ultimele %d s</string>
+    <string name="lyrics_search_filter_empty">Nu există versuri în acest format</string>
+    <string name="lyrics_search_show_all_formats">Afișează toate formatele</string>
+    <string name="lyrics_search_title_required">Introdu titlul unei melodii pentru a căuta</string>
+    <string name="lyrics_search_online_failed">Nu s-a putut deschide o aplicație de căutare pe web.</string>
+    <plurals name="lyrics_search_format_filter_description">
+        <item quantity="one">%1$s, %2$d rezultat</item>
+        <item quantity="few">%1$s, %2$d rezultate</item>
+        <item quantity="other">%1$s, %2$d de rezultate</item>
+    </plurals>
 </resources>

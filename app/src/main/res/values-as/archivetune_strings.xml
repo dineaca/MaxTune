@@ -1045,4 +1045,5 @@
     <string name="lyrics_source_label">উৎস: %1$s</string>
     <string name="lyrics_source_embedded">ফাইলত অন্তৰ্ভুক্ত</string>
     <string name="lyrics_refetch_failed">গীতৰ কথা ৰিফ্ৰেছ কৰিব পৰা নগ\'ল। আপোনাৰ সংযোগ পৰীক্ষা কৰি পুনৰ চেষ্টা কৰক।</string>
+    <string name="apply">প্ৰয়োগ কৰক</string>
 </resources>

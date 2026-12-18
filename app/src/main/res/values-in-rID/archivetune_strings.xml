@@ -1032,4 +1032,5 @@
     <string name="lyrics_source_label">Sumber: %1$s</string>
     <string name="lyrics_source_embedded">Tersemat di file</string>
     <string name="lyrics_refetch_failed">Tidak dapat memperbarui lirik. Periksa koneksi Anda dan coba lagi.</string>
+    <string name="apply">Terapkan</string>
 </resources>

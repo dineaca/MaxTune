@@ -1046,4 +1046,5 @@
     <string name="lyrics_source_label">Allikas: %1$s</string>
     <string name="lyrics_source_embedded">Failis manustatud</string>
     <string name="lyrics_refetch_failed">Laulusõnu ei õnnestunud värskendada. Kontrolli ühendust ja proovi uuesti.</string>
+    <string name="apply">Rakenda</string>
 </resources>

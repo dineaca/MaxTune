@@ -1280,4 +1280,12 @@
     <string name="sleep_timer_finish_song_description">No cortar a mitad de canción</string>
     <string name="sleep_timer_fade_out">Desvanecer</string>
     <string name="sleep_timer_fade_out_description">Últimos %d s</string>
+    <string name="lyrics_search_filter_empty">No hay letras en este formato</string>
+    <string name="lyrics_search_show_all_formats">Mostrar todos los formatos</string>
+    <string name="lyrics_search_title_required">Introduce el título de una canción para buscar</string>
+    <string name="lyrics_search_online_failed">No se pudo abrir una aplicación de búsqueda web.</string>
+    <plurals name="lyrics_search_format_filter_description">
+        <item quantity="one">%1$s, %2$d resultado</item>
+        <item quantity="other">%1$s, %2$d resultados</item>
+    </plurals>
 </resources>

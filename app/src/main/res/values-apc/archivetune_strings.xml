@@ -1097,4 +1097,5 @@
     <string name="lyrics_source_label">المصدر: %1$s</string>
     <string name="lyrics_source_embedded">مضمّنة بالملف</string>
     <string name="lyrics_refetch_failed">ما قدرنا نحدّث الكلمات. تأكد من الاتصال وجرّب مرة تانية.</string>
+    <string name="apply">تطبيق</string>
 </resources>

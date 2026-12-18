@@ -1026,4 +1026,5 @@
     <string name="lyrics_source_label">Nguồn: %1$s</string>
     <string name="lyrics_source_embedded">Nhúng trong tệp</string>
     <string name="lyrics_refetch_failed">Không thể làm mới lời bài hát. Hãy kiểm tra kết nối và thử lại.</string>
+    <string name="apply">Áp dụng</string>
 </resources>

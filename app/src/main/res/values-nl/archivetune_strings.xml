@@ -1044,4 +1044,5 @@
     <string name="lyrics_source_label">Bron: %1$s</string>
     <string name="lyrics_source_embedded">Ingesloten in bestand</string>
     <string name="lyrics_refetch_failed">Kan songtekst niet vernieuwen. Controleer je verbinding en probeer het opnieuw.</string>
+    <string name="apply">Toepassen</string>
 </resources>

@@ -1247,4 +1247,11 @@
     <string name="sleep_timer_finish_song_description">不在歌曲中途停止</string>
     <string name="sleep_timer_fade_out">淡出</string>
     <string name="sleep_timer_fade_out_description">最后 %d 秒</string>
+    <string name="lyrics_search_filter_empty">没有此格式的歌词</string>
+    <string name="lyrics_search_show_all_formats">显示所有格式</string>
+    <string name="lyrics_search_title_required">请输入歌曲名称以搜索</string>
+    <string name="lyrics_search_online_failed">无法打开网页搜索应用。</string>
+    <plurals name="lyrics_search_format_filter_description">
+        <item quantity="other">%1$s，%2$d 个结果</item>
+    </plurals>
 </resources>

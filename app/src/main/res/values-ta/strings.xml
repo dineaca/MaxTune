@@ -1262,4 +1262,12 @@
     <string name="sleep_timer_finish_song_description">பாடலை நடுவில் நிறுத்தாது</string>
     <string name="sleep_timer_fade_out">படிப்படியாக ஒலி குறைப்பு</string>
     <string name="sleep_timer_fade_out_description">கடைசி %d வினாடிகள்</string>
+    <string name="lyrics_search_filter_empty">இந்த வடிவத்தில் பாடல் வரிகள் இல்லை</string>
+    <string name="lyrics_search_show_all_formats">எல்லா வடிவங்களையும் காட்டு</string>
+    <string name="lyrics_search_title_required">தேட பாடலின் தலைப்பை உள்ளிடவும்</string>
+    <string name="lyrics_search_online_failed">இணையத் தேடல் ஆப்ஸைத் திறக்க முடியவில்லை.</string>
+    <plurals name="lyrics_search_format_filter_description">
+        <item quantity="one">%1$s, %2$d முடிவு</item>
+        <item quantity="other">%1$s, %2$d முடிவுகள்</item>
+    </plurals>
 </resources>

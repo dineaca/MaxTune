@@ -1262,4 +1262,12 @@
     <string name="sleep_timer_finish_song_description">Ära katkesta lugu poole pealt</string>
     <string name="sleep_timer_fade_out">Hääbumine</string>
     <string name="sleep_timer_fade_out_description">Viimased %d s</string>
+    <string name="lyrics_search_filter_empty">Selles vormingus laulusõnu pole</string>
+    <string name="lyrics_search_show_all_formats">Näita kõiki vorminguid</string>
+    <string name="lyrics_search_title_required">Otsimiseks sisesta loo pealkiri</string>
+    <string name="lyrics_search_online_failed">Veebiotsingu rakendust ei õnnestunud avada.</string>
+    <plurals name="lyrics_search_format_filter_description">
+        <item quantity="one">%1$s, %2$d tulemus</item>
+        <item quantity="other">%1$s, %2$d tulemust</item>
+    </plurals>
 </resources>

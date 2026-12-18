@@ -1080,4 +1080,5 @@
     <string name="lyrics_source_label">المصدر: %1$s</string>
     <string name="lyrics_source_embedded">موجودة جوّه الملف</string>
     <string name="lyrics_refetch_failed">معرفناش نحدّث الكلمات. اتأكد من الاتصال وجرّب تاني.</string>
+    <string name="apply">تطبيق</string>
 </resources>

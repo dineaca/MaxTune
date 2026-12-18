@@ -1263,4 +1263,12 @@
     <string name="sleep_timer_finish_song_description">Nicht mitten im Song abbrechen</string>
     <string name="sleep_timer_fade_out">Ausblenden</string>
     <string name="sleep_timer_fade_out_description">Letzte %d Sek.</string>
+    <string name="lyrics_search_filter_empty">Keine Songtexte in diesem Format</string>
+    <string name="lyrics_search_show_all_formats">Alle Formate anzeigen</string>
+    <string name="lyrics_search_title_required">Gib einen Songtitel ein, um zu suchen</string>
+    <string name="lyrics_search_online_failed">Es konnte keine Websuche-App geöffnet werden.</string>
+    <plurals name="lyrics_search_format_filter_description">
+        <item quantity="one">%1$s, %2$d Ergebnis</item>
+        <item quantity="other">%1$s, %2$d Ergebnisse</item>
+    </plurals>
 </resources>

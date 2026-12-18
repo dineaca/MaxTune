@@ -1264,4 +1264,12 @@
     <string name="sleep_timer_finish_song_description">گانا درمیان میں نہ کاٹیں</string>
     <string name="sleep_timer_fade_out">آواز آہستہ آہستہ کم کریں</string>
     <string name="sleep_timer_fade_out_description">آخری %d سیکنڈ</string>
+    <string name="lyrics_search_filter_empty">اس فارمیٹ میں کوئی بول نہیں</string>
+    <string name="lyrics_search_show_all_formats">تمام فارمیٹس دکھائیں</string>
+    <string name="lyrics_search_title_required">تلاش کے لیے گانے کا عنوان درج کریں</string>
+    <string name="lyrics_search_online_failed">ویب تلاش ایپ نہیں کھل سکی۔</string>
+    <plurals name="lyrics_search_format_filter_description">
+        <item quantity="one">%1$s، %2$d نتیجہ</item>
+        <item quantity="other">%1$s، %2$d نتائج</item>
+    </plurals>
 </resources>

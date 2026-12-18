@@ -1045,4 +1045,5 @@
     <string name="lyrics_source_label">स्रोत: %1$s</string>
     <string name="lyrics_source_embedded">फाइलमे समाहित</string>
     <string name="lyrics_refetch_failed">गीतक बोल रिफ्रेश नहि भ\' सकल। अपन कनेक्शन जाँचू आ फेर प्रयास करू।</string>
+    <string name="apply">लागू करू</string>
 </resources>

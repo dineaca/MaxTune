@@ -1058,4 +1058,5 @@
     <string name="lyrics_source_label">Fuente: %1$s</string>
     <string name="lyrics_source_embedded">Incrustada en el archivo</string>
     <string name="lyrics_refetch_failed">No se pudo actualizar la letra. Comprueba tu conexión e inténtalo de nuevo.</string>
+    <string name="apply">Aplicar</string>
 </resources>

@@ -1263,4 +1263,12 @@
     <string name="sleep_timer_finish_song_description">गाने को बीच में न काटें</string>
     <string name="sleep_timer_fade_out">धीरे-धीरे आवाज़ कम करें</string>
     <string name="sleep_timer_fade_out_description">आख़िरी %d सेकंड</string>
+    <string name="lyrics_search_filter_empty">इस फ़ॉर्मैट में कोई बोल नहीं</string>
+    <string name="lyrics_search_show_all_formats">सभी फ़ॉर्मैट दिखाएँ</string>
+    <string name="lyrics_search_title_required">खोजने के लिए गाने का शीर्षक डालें</string>
+    <string name="lyrics_search_online_failed">वेब खोज ऐप नहीं खोला जा सका।</string>
+    <plurals name="lyrics_search_format_filter_description">
+        <item quantity="one">%1$s, %2$d परिणाम</item>
+        <item quantity="other">%1$s, %2$d परिणाम</item>
+    </plurals>
 </resources>

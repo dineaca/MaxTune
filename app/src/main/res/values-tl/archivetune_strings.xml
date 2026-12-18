@@ -1045,4 +1045,5 @@
     <string name="lyrics_source_label">Pinagmulan: %1$s</string>
     <string name="lyrics_source_embedded">Naka-embed sa file</string>
     <string name="lyrics_refetch_failed">Hindi ma-refresh ang lyrics. Suriin ang iyong koneksyon at subukang muli.</string>
+    <string name="apply">Ilapat</string>
 </resources>

@@ -1263,4 +1263,12 @@
     <string name="sleep_timer_finish_song_description">Qo‘shiqni o‘rtasida uzmaslik</string>
     <string name="sleep_timer_fade_out">Asta-sekin pasaytirish</string>
     <string name="sleep_timer_fade_out_description">Oxirgi %d soniya</string>
+    <string name="lyrics_search_filter_empty">Bu formatda qo\'shiq matni yo\'q</string>
+    <string name="lyrics_search_show_all_formats">Barcha formatlarni ko\'rsatish</string>
+    <string name="lyrics_search_title_required">Qidirish uchun qo\'shiq nomini kiriting</string>
+    <string name="lyrics_search_online_failed">Veb-qidiruv ilovasini ochib bo\'lmadi.</string>
+    <plurals name="lyrics_search_format_filter_description">
+        <item quantity="one">%1$s, %2$d ta natija</item>
+        <item quantity="other">%1$s, %2$d ta natija</item>
+    </plurals>
 </resources>

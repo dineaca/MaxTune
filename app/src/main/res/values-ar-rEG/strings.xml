@@ -1288,4 +1288,16 @@
     <string name="sleep_timer_finish_song_description">من غير ما تتقطع في النص</string>
     <string name="sleep_timer_fade_out">خفوت تدريجي</string>
     <string name="sleep_timer_fade_out_description">آخر %d ثانية</string>
+    <string name="lyrics_search_filter_empty">مفيش كلمات بالتنسيق ده</string>
+    <string name="lyrics_search_show_all_formats">اعرض كل التنسيقات</string>
+    <string name="lyrics_search_title_required">اكتب اسم الأغنية عشان تدوّر</string>
+    <string name="lyrics_search_online_failed">معرفناش نفتح تطبيق بحث على النت.</string>
+    <plurals name="lyrics_search_format_filter_description">
+        <item quantity="zero">%1$s، %2$d نتيجة</item>
+        <item quantity="one">%1$s، %2$d نتيجة</item>
+        <item quantity="two">%1$s، %2$d نتيجة</item>
+        <item quantity="few">%1$s، %2$d نتايج</item>
+        <item quantity="many">%1$s، %2$d نتيجة</item>
+        <item quantity="other">%1$s، %2$d نتيجة</item>
+    </plurals>
 </resources>

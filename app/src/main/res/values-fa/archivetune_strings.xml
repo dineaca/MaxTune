@@ -1045,4 +1045,5 @@
     <string name="lyrics_source_label">منبع: %1$s</string>
     <string name="lyrics_source_embedded">جاسازی‌شده در فایل</string>
     <string name="lyrics_refetch_failed">به‌روزرسانی متن ترانه ممکن نشد. اتصال خود را بررسی کنید و دوباره تلاش کنید.</string>
+    <string name="apply">اعمال</string>
 </resources>

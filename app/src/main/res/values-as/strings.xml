@@ -1262,4 +1262,12 @@
     <string name="sleep_timer_finish_song_description">গীতৰ মাজতে বন্ধ নকৰিব</string>
     <string name="sleep_timer_fade_out">লাহে লাহে মাত কমাওক</string>
     <string name="sleep_timer_fade_out_description">শেষৰ %d ছেকেণ্ড</string>
+    <string name="lyrics_search_filter_empty">এই ফৰ্মেটত কোনো গীতৰ কথা নাই</string>
+    <string name="lyrics_search_show_all_formats">সকলো ফৰ্মেট দেখুৱাওক</string>
+    <string name="lyrics_search_title_required">সন্ধান কৰিবলৈ গীতৰ শিৰোনাম দিয়ক</string>
+    <string name="lyrics_search_online_failed">ৱেব সন্ধান এপ খুলিব পৰা নগ\'ল।</string>
+    <plurals name="lyrics_search_format_filter_description">
+        <item quantity="one">%1$s, %2$dটা ফলাফল</item>
+        <item quantity="other">%1$s, %2$dটা ফলাফল</item>
+    </plurals>
 </resources>

@@ -1045,4 +1045,5 @@
     <string name="lyrics_source_label">Çavkanî: %1$s</string>
     <string name="lyrics_source_embedded">Di pelê de bicihkirî</string>
     <string name="lyrics_refetch_failed">Gotinên stranê nehatin nûkirin. Girêdana xwe kontrol bike û dîsa biceribîne.</string>
+    <string name="apply">Bisepîne</string>
 </resources>

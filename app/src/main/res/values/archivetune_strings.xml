@@ -1055,4 +1055,5 @@
         <item quantity="one">Downloading restored songs from backup — %d song failed</item>
         <item quantity="other">Downloading restored songs from backup — %d songs failed</item>
     </plurals>
+    <string name="apply">Apply</string>
 </resources>

@@ -1071,4 +1071,5 @@
     <string name="lyrics_source_label">Джерело: %1$s</string>
     <string name="lyrics_source_embedded">Вбудований у файл</string>
     <string name="lyrics_refetch_failed">Не вдалося оновити текст пісні. Перевірте з\'єднання та спробуйте ще раз.</string>
+    <string name="apply">Застосувати</string>
 </resources>

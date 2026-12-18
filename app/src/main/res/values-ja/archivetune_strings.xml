@@ -1036,4 +1036,5 @@
     <string name="lyrics_source_label">提供元: %1$s</string>
     <string name="lyrics_source_embedded">ファイルに埋め込まれています</string>
     <string name="lyrics_refetch_failed">歌詞を更新できませんでした。接続を確認して、もう一度試してください。</string>
+    <string name="apply">適用</string>
 </resources>

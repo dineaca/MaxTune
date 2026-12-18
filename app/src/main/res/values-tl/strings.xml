@@ -1262,4 +1262,12 @@
     <string name="sleep_timer_finish_song_description">Huwag putulin sa gitna ng kanta</string>
     <string name="sleep_timer_fade_out">Unti-unting hinaan</string>
     <string name="sleep_timer_fade_out_description">Huling %d seg</string>
+    <string name="lyrics_search_filter_empty">Walang lyrics sa format na ito</string>
+    <string name="lyrics_search_show_all_formats">Ipakita ang lahat ng format</string>
+    <string name="lyrics_search_title_required">Maglagay ng pamagat ng kanta para maghanap</string>
+    <string name="lyrics_search_online_failed">Hindi mabuksan ang isang app para sa paghahanap sa web.</string>
+    <plurals name="lyrics_search_format_filter_description">
+        <item quantity="one">%1$s, %2$d resulta</item>
+        <item quantity="other">%1$s, %2$d na resulta</item>
+    </plurals>
 </resources>

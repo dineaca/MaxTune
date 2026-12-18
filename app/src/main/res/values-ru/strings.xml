@@ -1297,4 +1297,14 @@
     <string name="sleep_timer_finish_song_description">Не обрывать на середине</string>
     <string name="sleep_timer_fade_out">Плавное затухание</string>
     <string name="sleep_timer_fade_out_description">Последние %d с</string>
+    <string name="lyrics_search_filter_empty">Нет текстов в этом формате</string>
+    <string name="lyrics_search_show_all_formats">Показать все форматы</string>
+    <string name="lyrics_search_title_required">Введите название песни для поиска</string>
+    <string name="lyrics_search_online_failed">Не удалось открыть приложение для веб-поиска.</string>
+    <plurals name="lyrics_search_format_filter_description">
+        <item quantity="one">%1$s, %2$d результат</item>
+        <item quantity="few">%1$s, %2$d результата</item>
+        <item quantity="many">%1$s, %2$d результатов</item>
+        <item quantity="other">%1$s, %2$d результата</item>
+    </plurals>
 </resources>

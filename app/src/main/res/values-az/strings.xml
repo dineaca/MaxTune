@@ -1263,4 +1263,12 @@
     <string name="sleep_timer_finish_song_description">Mahnını yarıda kəsmə</string>
     <string name="sleep_timer_fade_out">Səsi tədricən azalt</string>
     <string name="sleep_timer_fade_out_description">Son %d san</string>
+    <string name="lyrics_search_filter_empty">Bu formatda mahnı sözü yoxdur</string>
+    <string name="lyrics_search_show_all_formats">Bütün formatları göstər</string>
+    <string name="lyrics_search_title_required">Axtarmaq üçün mahnı adını daxil edin</string>
+    <string name="lyrics_search_online_failed">Veb axtarış tətbiqini açmaq mümkün olmadı.</string>
+    <plurals name="lyrics_search_format_filter_description">
+        <item quantity="one">%1$s, %2$d nəticə</item>
+        <item quantity="other">%1$s, %2$d nəticə</item>
+    </plurals>
 </resources>
