@@ -1296,4 +1296,11 @@
     <plurals name="crash_report_show_full_trace">
         <item quantity="other">전체 트레이스 보기(%1$d줄)</item>
     </plurals>
+    <string name="widget_now_playing">재생 중</string>
+    <string name="widget_up_next">다음에 재생</string>
+    <string name="widget_queue_empty">이 노래 다음에 대기 중인 곡이 없습니다</string>
+    <string name="widget_open">열기</string>
+    <string name="widget_last_30_days">최근 30일</string>
+    <string name="widget_listening_time_label">감상 시간</string>
+    <string name="widget_plays_label">재생 횟수</string>
 </resources>

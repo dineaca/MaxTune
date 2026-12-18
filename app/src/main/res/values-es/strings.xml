@@ -1332,4 +1332,11 @@
         <item quantity="one">Mostrar seguimiento completo (%1$d línea)</item>
         <item quantity="other">Mostrar seguimiento completo (%1$d líneas)</item>
     </plurals>
+    <string name="widget_now_playing">Reproduciendo</string>
+    <string name="widget_up_next">A continuación</string>
+    <string name="widget_queue_empty">No hay nada en cola después de esta canción</string>
+    <string name="widget_open">Abrir</string>
+    <string name="widget_last_30_days">Últimos 30 días</string>
+    <string name="widget_listening_time_label">Tiempo de escucha</string>
+    <string name="widget_plays_label">Reproducciones</string>
 </resources>

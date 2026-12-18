@@ -1315,4 +1315,11 @@
         <item quantity="one">पूरा ट्रेस दिखाएँ (%1$d लाइन)</item>
         <item quantity="other">पूरा ट्रेस दिखाएँ (%1$d लाइनें)</item>
     </plurals>
+    <string name="widget_now_playing">अभी चल रहा है</string>
+    <string name="widget_up_next">अगला</string>
+    <string name="widget_queue_empty">इस गाने के बाद कतार में कुछ नहीं है</string>
+    <string name="widget_open">खोलें</string>
+    <string name="widget_last_30_days">पिछले 30 दिन</string>
+    <string name="widget_listening_time_label">सुनने का समय</string>
+    <string name="widget_plays_label">प्ले</string>
 </resources>

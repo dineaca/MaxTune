@@ -1314,4 +1314,11 @@
         <item quantity="one">Visa hela spårningen (%1$d rad)</item>
         <item quantity="other">Visa hela spårningen (%1$d rader)</item>
     </plurals>
+    <string name="widget_now_playing">Spelas nu</string>
+    <string name="widget_up_next">Spelas härnäst</string>
+    <string name="widget_queue_empty">Inget i kön efter den här låten</string>
+    <string name="widget_open">Öppna</string>
+    <string name="widget_last_30_days">Senaste 30 dagarna</string>
+    <string name="widget_listening_time_label">Lyssningstid</string>
+    <string name="widget_plays_label">Uppspelningar</string>
 </resources>

@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_description">แสดงแทร็กที่กำลังเล่นพร้อมปุ่มควบคุมการเล่น</string>
-    <string name="widget_album_art_description">วิดเจ็ตภาพปกอัลบั้มพร้อมปุ่มควบคุมการเล่นแบบลอย</string>
-    <string name="widget_now_playing_card_description">การ์ดกำลังเล่นพร้อมภาพปก ความคืบหน้า และปุ่มควบคุมการเล่น</string>
-    <string name="widget_playback_deck_description">เด็คกำลังเล่นขนาดใหญ่พร้อมภาพปก ความคืบหน้า และปุ่มควบคุมการเล่น</string>
-    <string name="widget_playback_capsule_description">แคปซูลการเล่นแบบแสดงอารมณ์พร้อมภาพปก ความคืบหน้า และปุ่มเล่น</string>
-    <string name="widget_playback_spotlight_description">วิดเจ็ตสปอตไลต์ภาพปกพร้อมปุ่มควบคุมการเล่นแบบแสดงอารมณ์</string>
-    <string name="widget_playback_command_description">วิดเจ็ตการเล่นที่เน้นปุ่มควบคุมพร้อมภาพปก ความคืบหน้า และปุ่มข้าม</string>
-    <string name="widget_listening_insights_description">วิดเจ็ตข้อมูลเชิงลึกการฟังพร้อมเพลงล่าสุด แนวเพลง และข้อแนะนำ</string>
+    <string name="widget_description">เพลเยอร์แบบบางพร้อมภาพปกทรงพิเศษ ขยายเป็นปุ่มควบคุมการเล่นแบบเต็มได้</string>
+    <string name="widget_album_art_description">ปกอัลบั้มในกรอบบนพื้นหลังภาพปกแบบเบลอ พร้อมปุ่มเล่น</string>
+    <string name="widget_now_playing_card_description">การ์ดโทนสีตามภาพปก พร้อมรายละเอียดแทร็ก ความคืบหน้า และปุ่มควบคุมการเล่น</string>
+    <string name="widget_playback_deck_description">ภาพปกแบบแผ่นเสียงที่หมุนได้ พร้อมรายละเอียดแทร็กและปุ่มควบคุมการเล่น</string>
+    <string name="widget_playback_capsule_description">เพลเยอร์ทรงแคปซูลพร้อมภาพปกทรงกลมและปุ่มเล่น</string>
+    <string name="widget_playback_spotlight_description">ภาพปกเต็มขอบ พร้อมรายละเอียดแทร็กและปุ่มควบคุมเมื่อขยาย</string>
+    <string name="widget_playback_command_description">ปุ่มควบคุมการเล่นขนาดใหญ่พร้อมรายละเอียดแทร็ก</string>
+    <string name="widget_listening_insights_description">เวลาที่ฟัง จำนวนครั้งที่เล่น เพลงล่าสุด แนวเพลง และคำแนะนำ</string>
+    <string name="widget_artwork_now_playing_description">ภาพปก รายละเอียดแทร็ก และปุ่มเล่น พร้อมเพลงที่เพิ่งเล่นเมื่อขยายขนาด</string>
+    <string name="widget_mini_player_description">เพลเยอร์ขนาดเล็กพร้อมภาพปกและปุ่มเล่น</string>
+    <string name="widget_up_next_description">เพลงปัจจุบันและเพลงที่อยู่ในคิวถัดไป</string>
+    <string name="widget_recently_played_description">ตารางเพลงล่าสุดของคุณ แตะเพลงเพื่อเล่น</string>
+    <string name="widget_artwork_now_playing_name">กำลังเล่น</string>
+    <string name="widget_mini_player_name">มินิเพลเยอร์</string>
+    <string name="widget_up_next_name">รายการถัดไป</string>
+    <string name="widget_recently_played_name">เพิ่งเล่นล่าสุด</string>
+    <string name="widget_player_name">เครื่องเล่นเพลง</string>
+    <string name="widget_album_art_name">กรอบอัลบั้ม</string>
+    <string name="widget_now_playing_card_name">การ์ดกำลังเล่น</string>
+    <string name="widget_playback_deck_name">เครื่องเล่นแผ่นเสียง</string>
+    <string name="widget_playback_capsule_name">แคปซูลเพลเยอร์</string>
+    <string name="widget_playback_spotlight_name">ภาพปกเด่น</string>
+    <string name="widget_playback_command_name">รีโมตควบคุมการเล่น</string>
+    <string name="widget_listening_insights_name">บันทึกการฟัง</string>
 </resources>

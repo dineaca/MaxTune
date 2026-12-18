@@ -1315,4 +1315,11 @@
         <item quantity="one">Vollständigen Trace anzeigen (%1$d Zeile)</item>
         <item quantity="other">Vollständigen Trace anzeigen (%1$d Zeilen)</item>
     </plurals>
+    <string name="widget_now_playing">Läuft gerade</string>
+    <string name="widget_up_next">Als Nächstes</string>
+    <string name="widget_queue_empty">Nach diesem Song ist nichts in der Warteschlange</string>
+    <string name="widget_open">Öffnen</string>
+    <string name="widget_last_30_days">Letzte 30 Tage</string>
+    <string name="widget_listening_time_label">Hörzeit</string>
+    <string name="widget_plays_label">Gespielt</string>
 </resources>

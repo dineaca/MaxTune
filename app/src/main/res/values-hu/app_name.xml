@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_description">A most szóló számot mutatja lejátszásvezérlőkkel</string>
-    <string name="widget_album_art_description">Albumborítós widget lebegő lejátszásvezérlőkkel</string>
-    <string name="widget_now_playing_card_description">Most szól kártya borítóval, előrehaladással és lejátszásvezérlőkkel</string>
-    <string name="widget_playback_deck_description">Nagy most szól panel borítóval, előrehaladással és lejátszásvezérlőkkel</string>
-    <string name="widget_playback_capsule_description">Kifejező lejátszókapszula borítóval, előrehaladással és lejátszásvezérlőkkel</string>
-    <string name="widget_playback_spotlight_description">Borítókiemelő widget kifejező lejátszásvezérlőkkel</string>
-    <string name="widget_playback_command_description">Vezérlőközpontú lejátszási widget borítóval, előrehaladással és léptetőgombokkal</string>
-    <string name="widget_listening_insights_description">Hallgatási összefoglaló widget legutóbbi számokkal, műfajokkal és ajánlásokkal</string>
+    <string name="widget_description">Keskeny lejátszó formázott borítóval, amely teljes lejátszásvezérlőkre bővül</string>
+    <string name="widget_album_art_description">Albumborító keretben, elmosott borítóháttéren, lejátszás gombbal</string>
+    <string name="widget_now_playing_card_description">Borító színeire hangolt kártya számadatokkal, előrehaladással és lejátszásvezérlőkkel</string>
+    <string name="widget_playback_deck_description">Forgó hanglemez számadatokkal és lejátszásvezérlőkkel</string>
+    <string name="widget_playback_capsule_description">Kapszula alakú lejátszó kerek borítóval és lejátszás gombbal</string>
+    <string name="widget_playback_spotlight_description">Széltől szélig érő borító, kibontva számadatokkal és vezérlőkkel</string>
+    <string name="widget_playback_command_description">Nagy lejátszásgombok számadatokkal</string>
+    <string name="widget_listening_insights_description">Hallgatási idő, lejátszások, legutóbbi dalok, műfajok és ajánlások</string>
+    <string name="widget_artwork_now_playing_description">Borító, számadatok és lejátszás gomb, nagyobb méretben a legutóbb lejátszott dalokkal</string>
+    <string name="widget_mini_player_description">Kis borítós lejátszó lejátszás gombbal</string>
+    <string name="widget_up_next_description">Az aktuális dal és az utána sorban álló dalok</string>
+    <string name="widget_recently_played_description">A legutóbbi dalaid rácsban; koppints egyre a lejátszáshoz</string>
+    <string name="widget_artwork_now_playing_name">Most szól</string>
+    <string name="widget_mini_player_name">Minilejátszó</string>
+    <string name="widget_up_next_name">Következő</string>
+    <string name="widget_recently_played_name">Mostanában lejátszva</string>
+    <string name="widget_player_name">Zenelejátszó</string>
+    <string name="widget_album_art_name">Albumkeret</string>
+    <string name="widget_now_playing_card_name">Most szól kártya</string>
+    <string name="widget_playback_deck_name">Lemezjátszó</string>
+    <string name="widget_playback_capsule_name">Lejátszókapszula</string>
+    <string name="widget_playback_spotlight_name">Borító reflektorfényben</string>
+    <string name="widget_playback_command_name">Távirányító</string>
+    <string name="widget_listening_insights_name">Hallgatási napló</string>
 </resources>

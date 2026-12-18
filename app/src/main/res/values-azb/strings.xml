@@ -1314,4 +1314,11 @@
         <item quantity="one">تام ایزی گؤستر (%1$d سطیر)</item>
         <item quantity="other">تام ایزی گؤستر (%1$d سطیر)</item>
     </plurals>
+    <string name="widget_now_playing">ایندی چالینیر</string>
+    <string name="widget_up_next">سونراکی</string>
+    <string name="widget_queue_empty">بو آهنگدن سونرا سیرادا هئچ نه یوخدور</string>
+    <string name="widget_open">آچ</string>
+    <string name="widget_last_30_days">سون 30 گون</string>
+    <string name="widget_listening_time_label">دینله‌مه زامانی</string>
+    <string name="widget_plays_label">چالینما سایی</string>
 </resources>

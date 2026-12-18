@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_description">Mostra il brano in riproduzione con i controlli di riproduzione</string>
-    <string name="widget_album_art_description">Widget con copertina dell\'album e controlli di riproduzione flottanti</string>
-    <string name="widget_now_playing_card_description">Scheda In riproduzione con copertina, avanzamento e controlli di riproduzione</string>
-    <string name="widget_playback_deck_description">Ampio pannello In riproduzione con copertina, avanzamento e controlli di riproduzione</string>
-    <string name="widget_playback_capsule_description">Capsula di riproduzione espressiva con copertina, avanzamento e controlli di riproduzione</string>
-    <string name="widget_playback_spotlight_description">Widget con copertina in evidenza e controlli di riproduzione espressivi</string>
-    <string name="widget_playback_command_description">Widget di riproduzione incentrato sui controlli, con copertina, avanzamento e controlli per saltare</string>
-    <string name="widget_listening_insights_description">Widget con approfondimenti di ascolto, canzoni recenti, generi e consigli</string>
+    <string name="widget_description">Lettore compatto con copertina sagomata che si espande nei controlli di riproduzione completi</string>
+    <string name="widget_album_art_description">Copertina dell\'album incorniciata su uno sfondo sfocato, con pulsante di riproduzione</string>
+    <string name="widget_now_playing_card_description">Scheda nei colori della copertina con dettagli del brano, avanzamento e controlli di riproduzione</string>
+    <string name="widget_playback_deck_description">Disco rotante con dettagli del brano e controlli di riproduzione</string>
+    <string name="widget_playback_capsule_description">Lettore a forma di pillola con copertina circolare e pulsante di riproduzione</string>
+    <string name="widget_playback_spotlight_description">Copertina a tutta larghezza con dettagli del brano e controlli quando espanso</string>
+    <string name="widget_playback_command_description">Grandi pulsanti di riproduzione con dettagli del brano</string>
+    <string name="widget_listening_insights_description">Tempo di ascolto, riproduzioni, brani recenti, generi e consigli</string>
+    <string name="widget_artwork_now_playing_description">Copertina, dettagli del brano e pulsante di riproduzione, con i brani ascoltati di recente nei formati più grandi</string>
+    <string name="widget_mini_player_description">Piccolo lettore con copertina e pulsante di riproduzione</string>
+    <string name="widget_up_next_description">Il brano attuale e quelli in coda dopo di esso</string>
+    <string name="widget_recently_played_description">Una griglia dei tuoi brani recenti; toccane uno per riprodurlo</string>
+    <string name="widget_artwork_now_playing_name">Ora in riproduzione</string>
+    <string name="widget_mini_player_name">Mini lettore</string>
+    <string name="widget_up_next_name">A seguire</string>
+    <string name="widget_recently_played_name">Riprodotti di recente</string>
+    <string name="widget_player_name">Lettore musicale</string>
+    <string name="widget_album_art_name">Cornice album</string>
+    <string name="widget_now_playing_card_name">Scheda In riproduzione</string>
+    <string name="widget_playback_deck_name">Giradischi</string>
+    <string name="widget_playback_capsule_name">Capsula di riproduzione</string>
+    <string name="widget_playback_spotlight_name">Copertina in primo piano</string>
+    <string name="widget_playback_command_name">Telecomando</string>
+    <string name="widget_listening_insights_name">Diario di ascolto</string>
 </resources>

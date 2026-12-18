@@ -1316,4 +1316,11 @@
         <item quantity="one">مکمل ٹریس دکھائیں (%1$d لائن)</item>
         <item quantity="other">مکمل ٹریس دکھائیں (%1$d لائنیں)</item>
     </plurals>
+    <string name="widget_now_playing">اب سنا جا رہا ہے</string>
+    <string name="widget_up_next">اگلا</string>
+    <string name="widget_queue_empty">اس گانے کے بعد قطار میں کچھ نہیں</string>
+    <string name="widget_open">کھولیں</string>
+    <string name="widget_last_30_days">پچھلے 30 دن</string>
+    <string name="widget_listening_time_label">سننے کا وقت</string>
+    <string name="widget_plays_label">چلائے گئے</string>
 </resources>

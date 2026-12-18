@@ -1355,4 +1355,11 @@
         <item quantity="many">Показать всю трассировку (%1$d строк)</item>
         <item quantity="other">Показать всю трассировку (%1$d строки)</item>
     </plurals>
+    <string name="widget_now_playing">Сейчас играет</string>
+    <string name="widget_up_next">Далее в очереди</string>
+    <string name="widget_queue_empty">После этой песни в очереди ничего нет</string>
+    <string name="widget_open">Открыть</string>
+    <string name="widget_last_30_days">Последние 30 дней</string>
+    <string name="widget_listening_time_label">Время прослушивания</string>
+    <string name="widget_plays_label">Прослушиваний</string>
 </resources>

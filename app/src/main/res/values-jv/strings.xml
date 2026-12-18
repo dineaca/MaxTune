@@ -1296,4 +1296,11 @@
     <plurals name="crash_report_show_full_trace">
         <item quantity="other">Tampilake jejak lengkap (%1$d baris)</item>
     </plurals>
+    <string name="widget_now_playing">Lagi Dimainkan</string>
+    <string name="widget_up_next">Sabanjure</string>
+    <string name="widget_queue_empty">Ora ana lagu ing antrean sawise lagu iki</string>
+    <string name="widget_open">Bukak</string>
+    <string name="widget_last_30_days">30 dina pungkasan</string>
+    <string name="widget_listening_time_label">Wektu pamirengan</string>
+    <string name="widget_plays_label">Diputer</string>
 </resources>

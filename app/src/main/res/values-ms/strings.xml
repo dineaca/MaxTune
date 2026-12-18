@@ -1294,4 +1294,11 @@
     <plurals name="crash_report_show_full_trace">
         <item quantity="other">Tunjukkan surih penuh (%1$d baris)</item>
     </plurals>
+    <string name="widget_now_playing">Kini memainkan</string>
+    <string name="widget_up_next">Seterusnya</string>
+    <string name="widget_queue_empty">Tiada lagu dalam baris gilir selepas lagu ini</string>
+    <string name="widget_open">Buka</string>
+    <string name="widget_last_30_days">30 hari lepas</string>
+    <string name="widget_listening_time_label">Masa mendengar</string>
+    <string name="widget_plays_label">Dimainkan</string>
 </resources>

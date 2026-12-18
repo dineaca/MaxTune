@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_description">Pokazuje aktualnie odtwarzany utwór z przyciskami sterowania odtwarzaniem</string>
-    <string name="widget_album_art_description">Widżet okładki albumu z pływającymi przyciskami sterowania odtwarzaniem</string>
-    <string name="widget_now_playing_card_description">Karta aktualnie odtwarzanego utworu z okładką, postępem i przyciskami sterowania odtwarzaniem</string>
-    <string name="widget_playback_deck_description">Duży panel aktualnie odtwarzanego utworu z okładką, postępem i przyciskami sterowania odtwarzaniem</string>
-    <string name="widget_playback_capsule_description">Wyrazista kapsuła odtwarzania z okładką, postępem i przyciskami odtwarzania</string>
-    <string name="widget_playback_spotlight_description">Widżet z wyeksponowaną okładką i wyrazistymi przyciskami sterowania odtwarzaniem</string>
-    <string name="widget_playback_command_description">Widżet odtwarzania z naciskiem na sterowanie, okładką, postępem i przyciskami pomijania</string>
-    <string name="widget_listening_insights_description">Widżet statystyk słuchania z ostatnimi piosenkami, gatunkami i rekomendacjami</string>
+    <string name="widget_description">Smukły odtwarzacz z wyprofilowaną okładką, który rozwija się do pełnego sterowania odtwarzaniem</string>
+    <string name="widget_album_art_description">Okładka albumu w ramce na rozmytym tle z przyciskiem odtwarzania</string>
+    <string name="widget_now_playing_card_description">Karta w kolorach okładki ze szczegółami utworu, postępem i sterowaniem odtwarzaniem</string>
+    <string name="widget_playback_deck_description">Obracająca się płyta ze szczegółami utworu i sterowaniem odtwarzaniem</string>
+    <string name="widget_playback_capsule_description">Odtwarzacz w kształcie pigułki z okrągłą okładką i przyciskiem odtwarzania</string>
+    <string name="widget_playback_spotlight_description">Okładka od krawędzi do krawędzi ze szczegółami utworu i sterowaniem po rozwinięciu</string>
+    <string name="widget_playback_command_description">Duże przyciski odtwarzania ze szczegółami utworu</string>
+    <string name="widget_listening_insights_description">Czas słuchania, odtworzenia, ostatnie utwory, gatunki i rekomendacje</string>
+    <string name="widget_artwork_now_playing_description">Okładka, szczegóły utworu i przycisk odtwarzania, a w większym rozmiarze także ostatnio odtwarzane utwory</string>
+    <string name="widget_mini_player_description">Mały odtwarzacz z okładką i przyciskiem odtwarzania</string>
+    <string name="widget_up_next_description">Bieżący utwór i utwory w kolejce po nim</string>
+    <string name="widget_recently_played_description">Siatka ostatnich utworów; dotknij jednego, aby go odtworzyć</string>
+    <string name="widget_artwork_now_playing_name">Teraz odtwarzane</string>
+    <string name="widget_mini_player_name">Miniodtwarzacz</string>
+    <string name="widget_up_next_name">Następne w kolejce</string>
+    <string name="widget_recently_played_name">Ostatnio grane</string>
+    <string name="widget_player_name">Odtwarzacz muzyki</string>
+    <string name="widget_album_art_name">Ramka albumu</string>
+    <string name="widget_now_playing_card_name">Karta „Teraz odtwarzane”</string>
+    <string name="widget_playback_deck_name">Gramofon</string>
+    <string name="widget_playback_capsule_name">Kapsuła odtwarzania</string>
+    <string name="widget_playback_spotlight_name">Okładka w centrum uwagi</string>
+    <string name="widget_playback_command_name">Pilot</string>
+    <string name="widget_listening_insights_name">Dziennik słuchania</string>
 </resources>

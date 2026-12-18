@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_description">Ipinapakita ang kasalukuyang pinapatugtog na kanta kasama ang mga kontrol sa pagpapatugtog</string>
-    <string name="widget_album_art_description">Widget ng album art na may lumulutang na mga kontrol sa pagpapatugtog</string>
-    <string name="widget_now_playing_card_description">Card ng kasalukuyang pinapatugtog na may artwork, pag-usad, at mga kontrol sa pagpapatugtog</string>
-    <string name="widget_playback_deck_description">Malaking deck ng kasalukuyang pinapatugtog na may artwork, pag-usad, at mga kontrol sa pagpapatugtog</string>
-    <string name="widget_playback_capsule_description">Ekspresibong capsule ng pagpapatugtog na may artwork, pag-usad, at mga kontrol sa play</string>
-    <string name="widget_playback_spotlight_description">Widget na spotlight ng artwork na may ekspresibong mga kontrol sa pagpapatugtog</string>
-    <string name="widget_playback_command_description">Widget ng pagpapatugtog na nakatuon sa kontrol na may artwork, pag-usad, at mga kontrol sa paglaktaw</string>
-    <string name="widget_listening_insights_description">Widget ng insight sa pakikinig na may mga kamakailang kanta, genre, at rekomendasyon</string>
+    <string name="widget_description">Manipis na player na may hugis na artwork na lumalawak tungo sa buong kontrol sa pagpapatugtog</string>
+    <string name="widget_album_art_description">Album cover na naka-frame sa malabong backdrop ng artwork, may play button</string>
+    <string name="widget_now_playing_card_description">Card na kulay-artwork na may detalye ng track, pag-usad, at mga kontrol sa pagpapatugtog</string>
+    <string name="widget_playback_deck_description">Umiikot na record artwork na may detalye ng track at mga kontrol sa pagpapatugtog</string>
+    <string name="widget_playback_capsule_description">Hugis-pill na player na may bilog na artwork at play button</string>
+    <string name="widget_playback_spotlight_description">Artwork na sakop ang buong widget, may detalye ng track at mga kontrol kapag pinalaki</string>
+    <string name="widget_playback_command_description">Malalaking button sa pagpapatugtog na may detalye ng track</string>
+    <string name="widget_listening_insights_description">Oras ng pakikinig, pagpapatugtog, mga kamakailang kanta, genre, at rekomendasyon</string>
+    <string name="widget_artwork_now_playing_description">Artwork, detalye ng track, at play button, kasama ang mga kamakailang pinatugtog na kanta kapag mas malaki</string>
+    <string name="widget_mini_player_description">Maliit na player na may artwork at play button</string>
+    <string name="widget_up_next_description">Ang kasalukuyang kanta at ang mga kantang nakapila pagkatapos nito</string>
+    <string name="widget_recently_played_description">Grid ng iyong mga kamakailang kanta; pindutin ang isa para patugtugin ito</string>
+    <string name="widget_artwork_now_playing_name">Kasalukuyang pinapatugtog</string>
+    <string name="widget_mini_player_name">Mini player</string>
+    <string name="widget_up_next_name">Susunod</string>
+    <string name="widget_recently_played_name">Kamakailang pinatugtog</string>
+    <string name="widget_player_name">Music player</string>
+    <string name="widget_album_art_name">Album frame</string>
+    <string name="widget_now_playing_card_name">Card ng pinapatugtog</string>
+    <string name="widget_playback_deck_name">Plakahan</string>
+    <string name="widget_playback_capsule_name">Playback capsule</string>
+    <string name="widget_playback_spotlight_name">Tampok na artwork</string>
+    <string name="widget_playback_command_name">Playback remote</string>
+    <string name="widget_listening_insights_name">Talaan ng pakikinig</string>
 </resources>

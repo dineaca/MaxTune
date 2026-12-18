@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_description">Strana ku niha tê lêdan bi kontrolên lêdanê nîşan dide</string>
-    <string name="widget_album_art_description">Widgeta bergê albûmê bi kontrolên lêdanê yên gerok</string>
-    <string name="widget_now_playing_card_description">Karta lêdana niha bi berg, pêşveçûn û kontrolên lêdanê</string>
-    <string name="widget_playback_deck_description">Dek a mezin a lêdana niha bi berg, pêşveçûn û kontrolên lêdanê</string>
-    <string name="widget_playback_capsule_description">Kapsula lêdanê ya vegotî bi berg, pêşveçûn û kontrolên lêdanê</string>
-    <string name="widget_playback_spotlight_description">Widgeta ronîkirina bergê bi kontrolên lêdanê yên vegotî</string>
-    <string name="widget_playback_command_description">Widgeta lêdanê ya li ser kontrolê bi berg, pêşveçûn û kontrolên derbaskirinê</string>
-    <string name="widget_listening_insights_description">Widgeta têgihîştinên guhdariyê bi stranên dawî, cure û pêşniyaran</string>
+    <string name="widget_description">Lêdereke zirav bi bergeke şeklkirî ku vedibe û dibe kontrolên lêdanê yên tam</string>
+    <string name="widget_album_art_description">Berga albûmê di çarçoveyê de li ser paşxaneyeke şêlû, bi bişkoja lêdanê</string>
+    <string name="widget_now_playing_card_description">Karta bi rengê bergê, bi hûrguliyên stranê, pêşveçûn û kontrolên lêdanê</string>
+    <string name="widget_playback_deck_description">Plakeke ku dizivire bi hûrguliyên stranê û kontrolên lêdanê</string>
+    <string name="widget_playback_capsule_description">Lêdera bi şiklê kapsulê bi bergeke girover û bişkoja lêdanê</string>
+    <string name="widget_playback_spotlight_description">Berg ji kêlekê heta kêlekê bi hûrguliyên stranê û kontrolan dema ku vedibe</string>
+    <string name="widget_playback_command_description">Bişkojên lêdanê yên mezin bi hûrguliyên stranê</string>
+    <string name="widget_listening_insights_description">Dema guhdariyê, lêdan, stranên dawî, celeb û pêşniyar</string>
+    <string name="widget_artwork_now_playing_description">Berg, hûrguliyên stranê û bişkoja lêdanê, û dema mezintir be stranên nû hatine lêdan</string>
+    <string name="widget_mini_player_description">Lêdereke biçûk bi berg û bişkoja lêdanê</string>
+    <string name="widget_up_next_description">Strana niha û stranên ku piştî wê di rêzê de ne</string>
+    <string name="widget_recently_played_description">Tora stranên te yên dawî; li yekê bitikîne da ku lê bide</string>
+    <string name="widget_artwork_now_playing_name">Niha tê lêdan</string>
+    <string name="widget_mini_player_name">Lêdera biçûk</string>
+    <string name="widget_up_next_name">Paşê tê lêdan</string>
+    <string name="widget_recently_played_name">Nû hatine lêdan</string>
+    <string name="widget_player_name">Lêdera muzîkê</string>
+    <string name="widget_album_art_name">Çarçoveya albûmê</string>
+    <string name="widget_now_playing_card_name">Karta niha tê lêdan</string>
+    <string name="widget_playback_deck_name">Pîkap</string>
+    <string name="widget_playback_capsule_name">Kapsula lêdanê</string>
+    <string name="widget_playback_spotlight_name">Berg di ronahiyê de</string>
+    <string name="widget_playback_command_name">Kontrola dûr</string>
+    <string name="widget_listening_insights_name">Rojnivîska guhdariyê</string>
 </resources>

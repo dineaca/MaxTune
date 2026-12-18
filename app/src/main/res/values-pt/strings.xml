@@ -1331,4 +1331,11 @@
         <item quantity="one">Mostrar rastreio completo (%1$d linha)</item>
         <item quantity="other">Mostrar rastreio completo (%1$d linhas)</item>
     </plurals>
+    <string name="widget_now_playing">A tocar agora</string>
+    <string name="widget_up_next">A seguir</string>
+    <string name="widget_queue_empty">Nada na fila depois desta música</string>
+    <string name="widget_open">Abrir</string>
+    <string name="widget_last_30_days">Últimos 30 dias</string>
+    <string name="widget_listening_time_label">Tempo de audição</string>
+    <string name="widget_plays_label">Reproduções</string>
 </resources>

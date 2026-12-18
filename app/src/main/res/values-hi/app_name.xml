@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_description">प्लेबैक नियंत्रणों के साथ अभी चल रहा ट्रैक दिखाता है</string>
-    <string name="widget_album_art_description">फ़्लोटिंग प्लेबैक नियंत्रणों वाला एल्बम आर्ट विजेट</string>
-    <string name="widget_now_playing_card_description">कलाकृति, प्रगति और प्लेबैक नियंत्रणों वाला अभी चल रहा कार्ड</string>
-    <string name="widget_playback_deck_description">कलाकृति, प्रगति और प्लेबैक नियंत्रणों वाला बड़ा अभी चल रहा डेक</string>
-    <string name="widget_playback_capsule_description">कलाकृति, प्रगति और प्ले नियंत्रणों वाला अभिव्यंजक प्लेबैक कैप्सूल</string>
-    <string name="widget_playback_spotlight_description">अभिव्यंजक प्लेबैक नियंत्रणों वाला कलाकृति स्पॉटलाइट विजेट</string>
-    <string name="widget_playback_command_description">कलाकृति, प्रगति और स्किप नियंत्रणों वाला नियंत्रण-प्रधान प्लेबैक विजेट</string>
-    <string name="widget_listening_insights_description">हाल के गानों, शैलियों और सुझावों वाला सुनने की जानकारी का विजेट</string>
+    <string name="widget_description">आकार वाली कलाकृति के साथ पतला प्लेयर, जो बड़ा होकर पूरे प्लेबैक नियंत्रण दिखाता है</string>
+    <string name="widget_album_art_description">धुंधली कलाकृति की पृष्ठभूमि पर फ़्रेम किया एल्बम कवर और प्ले बटन</string>
+    <string name="widget_now_playing_card_description">कलाकृति के रंगों वाला कार्ड, जिसमें ट्रैक विवरण, प्रगति और प्लेबैक नियंत्रण हैं</string>
+    <string name="widget_playback_deck_description">घूमते रिकॉर्ड वाली कलाकृति, ट्रैक विवरण और प्लेबैक नियंत्रण</string>
+    <string name="widget_playback_capsule_description">गोल कलाकृति और प्ले बटन वाला कैप्सूल आकार का प्लेयर</string>
+    <string name="widget_playback_spotlight_description">किनारे से किनारे तक कलाकृति, बड़ा करने पर ट्रैक विवरण और नियंत्रण के साथ</string>
+    <string name="widget_playback_command_description">ट्रैक विवरण के साथ बड़े प्लेबैक बटन</string>
+    <string name="widget_listening_insights_description">सुनने का समय, प्ले, हाल के गाने, शैलियाँ और सुझाव</string>
+    <string name="widget_artwork_now_playing_description">कलाकृति, ट्रैक विवरण और प्ले बटन, बड़े आकार में हाल ही में चलाए गए गानों के साथ</string>
+    <string name="widget_mini_player_description">प्ले बटन वाला छोटा कलाकृति प्लेयर</string>
+    <string name="widget_up_next_description">मौजूदा गाना और उसके बाद कतार में लगे गाने</string>
+    <string name="widget_recently_played_description">आपके हाल के गानों का ग्रिड; चलाने के लिए किसी एक पर टैप करें</string>
+    <string name="widget_artwork_now_playing_name">अभी चल रहा है</string>
+    <string name="widget_mini_player_name">मिनी प्लेयर</string>
+    <string name="widget_up_next_name">अगला</string>
+    <string name="widget_recently_played_name">हाल ही में चलाए गए</string>
+    <string name="widget_player_name">म्यूज़िक प्लेयर</string>
+    <string name="widget_album_art_name">एल्बम फ़्रेम</string>
+    <string name="widget_now_playing_card_name">अभी चल रहा कार्ड</string>
+    <string name="widget_playback_deck_name">रिकॉर्ड डेक</string>
+    <string name="widget_playback_capsule_name">प्लेबैक कैप्सूल</string>
+    <string name="widget_playback_spotlight_name">आर्टवर्क स्पॉटलाइट</string>
+    <string name="widget_playback_command_name">प्लेबैक रिमोट</string>
+    <string name="widget_listening_insights_name">सुनने की डायरी</string>
 </resources>

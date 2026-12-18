@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_description">Visar låten som spelas just nu med uppspelningskontroller</string>
-    <string name="widget_album_art_description">Widget med albumomslag och flytande uppspelningskontroller</string>
-    <string name="widget_now_playing_card_description">Kort för pågående uppspelning med omslagsbild, förlopp och uppspelningskontroller</string>
-    <string name="widget_playback_deck_description">Stor widget för pågående uppspelning med omslagsbild, förlopp och uppspelningskontroller</string>
-    <string name="widget_playback_capsule_description">Uttrycksfull uppspelningskapsel med omslagsbild, förlopp och spelkontroller</string>
-    <string name="widget_playback_spotlight_description">Widget med omslagsbild i fokus och uttrycksfulla uppspelningskontroller</string>
-    <string name="widget_playback_command_description">Kontrollfokuserad uppspelningswidget med omslagsbild, förlopp och hoppkontroller</string>
-    <string name="widget_listening_insights_description">Widget med lyssningsinsikter, med senaste låtar, genrer och rekommendationer</string>
+    <string name="widget_description">Smal spelare med formad omslagsbild som expanderar till fullständiga uppspelningskontroller</string>
+    <string name="widget_album_art_description">Albumomslag inramat mot en suddig bakgrund av omslagsbilden, med en uppspelningsknapp</string>
+    <string name="widget_now_playing_card_description">Kort tonat efter omslagsbilden med låtinformation, förlopp och uppspelningskontroller</string>
+    <string name="widget_playback_deck_description">Snurrande skivomslag med låtinformation och uppspelningskontroller</string>
+    <string name="widget_playback_capsule_description">Kapselformad spelare med rund omslagsbild och en uppspelningsknapp</string>
+    <string name="widget_playback_spotlight_description">Omslagsbild från kant till kant med låtinformation och kontroller i expanderat läge</string>
+    <string name="widget_playback_command_description">Stora uppspelningsknappar med låtinformation</string>
+    <string name="widget_listening_insights_description">Lyssningstid, uppspelningar, senaste låtar, genrer och rekommendationer</string>
+    <string name="widget_artwork_now_playing_description">Omslagsbild, låtinformation och en uppspelningsknapp, med nyligen spelade låtar i större storlek</string>
+    <string name="widget_mini_player_description">Liten spelare med omslagsbild och en uppspelningsknapp</string>
+    <string name="widget_up_next_description">Den aktuella låten och låtarna som står på tur efter den</string>
+    <string name="widget_recently_played_description">Ett rutnät med dina senaste låtar – tryck på en för att spela den</string>
+    <string name="widget_artwork_now_playing_name">Spelas nu</string>
+    <string name="widget_mini_player_name">Minispelare</string>
+    <string name="widget_up_next_name">Spelas härnäst</string>
+    <string name="widget_recently_played_name">Nyligen spelade</string>
+    <string name="widget_player_name">Musikspelare</string>
+    <string name="widget_album_art_name">Albumram</string>
+    <string name="widget_now_playing_card_name">Spelas nu-kort</string>
+    <string name="widget_playback_deck_name">Skivspelare</string>
+    <string name="widget_playback_capsule_name">Uppspelningskapsel</string>
+    <string name="widget_playback_spotlight_name">Omslag i fokus</string>
+    <string name="widget_playback_command_name">Fjärrkontroll</string>
+    <string name="widget_listening_insights_name">Lyssningsdagbok</string>
 </resources>

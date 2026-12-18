@@ -1336,4 +1336,11 @@
         <item quantity="two">הצגת המעקב המלא (%1$d שורות)</item>
         <item quantity="other">הצגת המעקב המלא (%1$d שורות)</item>
     </plurals>
+    <string name="widget_now_playing">מתנגן עכשיו</string>
+    <string name="widget_up_next">הבא בתור</string>
+    <string name="widget_queue_empty">אין שירים בתור אחרי השיר הזה</string>
+    <string name="widget_open">פתח</string>
+    <string name="widget_last_30_days">30 הימים האחרונים</string>
+    <string name="widget_listening_time_label">זמן האזנה</string>
+    <string name="widget_plays_label">השמעות</string>
 </resources>

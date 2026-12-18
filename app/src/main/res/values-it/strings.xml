@@ -1317,4 +1317,11 @@
         <item quantity="one">Mostra traccia completa (%1$d riga)</item>
         <item quantity="other">Mostra traccia completa (%1$d righe)</item>
     </plurals>
+    <string name="widget_now_playing">Ora in riproduzione</string>
+    <string name="widget_up_next">A seguire</string>
+    <string name="widget_queue_empty">Nessun brano in coda dopo questo</string>
+    <string name="widget_open">Apri</string>
+    <string name="widget_last_30_days">Ultimi 30 giorni</string>
+    <string name="widget_listening_time_label">Tempo di ascolto</string>
+    <string name="widget_plays_label">Riproduzioni</string>
 </resources>

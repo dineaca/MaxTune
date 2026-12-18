@@ -1395,4 +1395,11 @@
         <item quantity="many">اعرض التتبّع كامل (%1$d سطر)</item>
         <item quantity="other">اعرض التتبّع كامل (%1$d سطر)</item>
     </plurals>
+    <string name="widget_now_playing">عم يشتغل هلق</string>
+    <string name="widget_up_next">التالي</string>
+    <string name="widget_queue_empty">ما في شي بالقائمة بعد هالأغنية</string>
+    <string name="widget_open">فتح</string>
+    <string name="widget_last_30_days">آخر 30 يوم</string>
+    <string name="widget_listening_time_label">وقت الاستماع</string>
+    <string name="widget_plays_label">مرات التشغيل</string>
 </resources>

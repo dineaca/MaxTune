@@ -1315,4 +1315,11 @@
         <item quantity="one">نمایش ردگیری کامل (%1$d خط)</item>
         <item quantity="other">نمایش ردگیری کامل (%1$d خط)</item>
     </plurals>
+    <string name="widget_now_playing">در حال پخش</string>
+    <string name="widget_up_next">بعدی</string>
+    <string name="widget_queue_empty">پس از این آهنگ چیزی در صف نیست</string>
+    <string name="widget_open">باز کردن</string>
+    <string name="widget_last_30_days">۳۰ روز گذشته</string>
+    <string name="widget_listening_time_label">زمان شنیدن</string>
+    <string name="widget_plays_label">دفعات پخش</string>
 </resources>

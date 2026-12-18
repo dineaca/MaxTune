@@ -1295,4 +1295,11 @@
     <plurals name="crash_report_show_full_trace">
         <item quantity="other">Tampilkan trace lengkap (%1$d baris)</item>
     </plurals>
+    <string name="widget_now_playing">Sedang diputar</string>
+    <string name="widget_up_next">Berikutnya</string>
+    <string name="widget_queue_empty">Tidak ada antrean setelah lagu ini</string>
+    <string name="widget_open">Buka</string>
+    <string name="widget_last_30_days">30 hari terakhir</string>
+    <string name="widget_listening_time_label">Waktu mendengarkan</string>
+    <string name="widget_plays_label">Diputar</string>
 </resources>

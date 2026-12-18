@@ -1316,4 +1316,11 @@
         <item quantity="one">सम्पूर्णं ट्रेस् दर्शयतु (%1$d पङ्क्तिः)</item>
         <item quantity="other">सम्पूर्णं ट्रेस् दर्शयतु (%1$d पङ्क्तयः)</item>
     </plurals>
+    <string name="widget_now_playing">सम्प्रति वाद्यते</string>
+    <string name="widget_up_next">अग्रे</string>
+    <string name="widget_queue_empty">अस्य गीतस्य अनन्तरं पङ्क्तौ किमपि नास्ति</string>
+    <string name="widget_open">उद्घाटयतु</string>
+    <string name="widget_last_30_days">गतानि 30 दिनानि</string>
+    <string name="widget_listening_time_label">श्रवणकालः</string>
+    <string name="widget_plays_label">वादनानि</string>
 </resources>

@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_description">Mostra a faixa em reprodução com controles de reprodução</string>
-    <string name="widget_album_art_description">Widget de capa do álbum com controles de reprodução flutuantes</string>
-    <string name="widget_now_playing_card_description">Cartão de reprodução atual com capa, progresso e controles de reprodução</string>
-    <string name="widget_playback_deck_description">Painel grande de reprodução atual com capa, progresso e controles de reprodução</string>
-    <string name="widget_playback_capsule_description">Cápsula de reprodução expressiva com capa, progresso e controles de reprodução</string>
-    <string name="widget_playback_spotlight_description">Widget de destaque da capa com controles de reprodução expressivos</string>
-    <string name="widget_playback_command_description">Widget de reprodução focado em controles, com capa, progresso e controles de pular</string>
-    <string name="widget_listening_insights_description">Widget de insights de escuta com músicas recentes, gêneros e recomendações</string>
+    <string name="widget_description">Player compacto com capa recortada que se expande para os controles de reprodução completos</string>
+    <string name="widget_album_art_description">Capa do álbum emoldurada sobre um fundo desfocado, com um botão de reprodução</string>
+    <string name="widget_now_playing_card_description">Cartão nas cores da capa com detalhes da faixa, progresso e controles de reprodução</string>
+    <string name="widget_playback_deck_description">Disco girando com detalhes da faixa e controles de reprodução</string>
+    <string name="widget_playback_capsule_description">Player em formato de cápsula com capa circular e um botão de reprodução</string>
+    <string name="widget_playback_spotlight_description">Capa de ponta a ponta com detalhes da faixa e controles quando expandido</string>
+    <string name="widget_playback_command_description">Botões de reprodução grandes com detalhes da faixa</string>
+    <string name="widget_listening_insights_description">Tempo de escuta, reproduções, músicas recentes, gêneros e recomendações</string>
+    <string name="widget_artwork_now_playing_description">Capa, detalhes da faixa e um botão de reprodução, com músicas tocadas recentemente nos tamanhos maiores</string>
+    <string name="widget_mini_player_description">Player pequeno com capa e um botão de reprodução</string>
+    <string name="widget_up_next_description">A música atual e as músicas na fila depois dela</string>
+    <string name="widget_recently_played_description">Uma grade com suas músicas recentes; toque em uma para reproduzi-la</string>
+    <string name="widget_artwork_now_playing_name">Tocando agora</string>
+    <string name="widget_mini_player_name">Miniplayer</string>
+    <string name="widget_up_next_name">A seguir</string>
+    <string name="widget_recently_played_name">Tocadas recentemente</string>
+    <string name="widget_player_name">Player de música</string>
+    <string name="widget_album_art_name">Moldura do álbum</string>
+    <string name="widget_now_playing_card_name">Cartão Tocando agora</string>
+    <string name="widget_playback_deck_name">Toca-discos</string>
+    <string name="widget_playback_capsule_name">Cápsula de reprodução</string>
+    <string name="widget_playback_spotlight_name">Capa em destaque</string>
+    <string name="widget_playback_command_name">Controle remoto</string>
+    <string name="widget_listening_insights_name">Diário de escuta</string>
 </resources>

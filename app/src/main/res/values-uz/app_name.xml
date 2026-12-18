@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_description">Hozir ijro etilayotgan trekni ijro boshqaruvi bilan ko\'rsatadi</string>
-    <string name="widget_album_art_description">Suzuvchi ijro boshqaruvi bilan albom muqovasi vidjeti</string>
-    <string name="widget_now_playing_card_description">Muqova, jarayon va ijro boshqaruvi bilan hozir ijro etilayotgan kartochka</string>
-    <string name="widget_playback_deck_description">Muqova, jarayon va ijro boshqaruvi bilan katta hozir ijro etilayotgan panel</string>
-    <string name="widget_playback_capsule_description">Muqova, jarayon va ijro tugmalari bilan ifodali ijro kapsulasi</string>
-    <string name="widget_playback_spotlight_description">Ifodali ijro boshqaruvi bilan muqova diqqat markazidagi vidjet</string>
-    <string name="widget_playback_command_description">Muqova, jarayon va o\'tkazish tugmalari bilan boshqaruvga yo\'naltirilgan ijro vidjeti</string>
-    <string name="widget_listening_insights_description">So\'nggi qo\'shiqlar, janrlar va tavsiyalar bilan tinglash tahlili vidjeti</string>
+    <string name="widget_description">Shaklli muqovali ixcham pleyer, toʻliq ijro boshqaruviga kengayadi</string>
+    <string name="widget_album_art_description">Xiralashtirilgan muqova fonida ramkaga olingan albom muqovasi va ijro tugmasi</string>
+    <string name="widget_now_playing_card_description">Muqova rangiga boʻyalgan, trek tafsilotlari, jarayon va ijro boshqaruvi bor karta</string>
+    <string name="widget_playback_deck_description">Aylanayotgan plastinka koʻrinishidagi muqova, trek tafsilotlari va ijro boshqaruvi</string>
+    <string name="widget_playback_capsule_description">Dumaloq muqova va ijro tugmasi bor kapsula shaklidagi pleyer</string>
+    <string name="widget_playback_spotlight_description">Chetdan chetgacha muqova, kengaytirilganda trek tafsilotlari va boshqaruv bilan</string>
+    <string name="widget_playback_command_description">Trek tafsilotlari bilan katta ijro tugmalari</string>
+    <string name="widget_listening_insights_description">Tinglash vaqti, ijrolar, soʻnggi qoʻshiqlar, janrlar va tavsiyalar</string>
+    <string name="widget_artwork_now_playing_description">Muqova, trek tafsilotlari va ijro tugmasi, kattaroq oʻlchamda yaqinda tinglangan qoʻshiqlar ham</string>
+    <string name="widget_mini_player_description">Muqova va ijro tugmasi bor kichik pleyer</string>
+    <string name="widget_up_next_description">Joriy qoʻshiq va undan keyin navbatdagi qoʻshiqlar</string>
+    <string name="widget_recently_played_description">Soʻnggi qoʻshiqlaringiz jadvali; ijro etish uchun birini bosing</string>
+    <string name="widget_artwork_now_playing_name">Hozir ijro etilmoqda</string>
+    <string name="widget_mini_player_name">Mini pleyer</string>
+    <string name="widget_up_next_name">Navbatdagi</string>
+    <string name="widget_recently_played_name">Yaqinda tinglangan</string>
+    <string name="widget_player_name">Musiqa pleyeri</string>
+    <string name="widget_album_art_name">Albom ramkasi</string>
+    <string name="widget_now_playing_card_name">Hozir ijroda kartasi</string>
+    <string name="widget_playback_deck_name">Plastinka pleyeri</string>
+    <string name="widget_playback_capsule_name">Ijro kapsulasi</string>
+    <string name="widget_playback_spotlight_name">Muqova diqqat markazida</string>
+    <string name="widget_playback_command_name">Ijro pulti</string>
+    <string name="widget_listening_insights_name">Tinglash kundaligi</string>
 </resources>

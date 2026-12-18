@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_description">显示当前播放的曲目及播放控制</string>
-    <string name="widget_album_art_description">带悬浮播放控制的专辑封面小组件</string>
-    <string name="widget_now_playing_card_description">带封面、进度和播放控制的正在播放卡片</string>
-    <string name="widget_playback_deck_description">带封面、进度和播放控制的大型正在播放面板</string>
-    <string name="widget_playback_capsule_description">带封面、进度和播放控制的富有表现力的播放胶囊</string>
-    <string name="widget_playback_spotlight_description">带富有表现力播放控制的封面聚焦小组件</string>
-    <string name="widget_playback_command_description">以控制为先、带封面、进度和切歌控制的播放小组件</string>
-    <string name="widget_listening_insights_description">包含最近歌曲、曲风和推荐的听歌偏好小组件</string>
+    <string name="widget_description">带异形封面的精简播放器，可展开为完整的播放控制</string>
+    <string name="widget_album_art_description">以模糊封面为背景的相框式专辑封面，附播放按钮</string>
+    <string name="widget_now_playing_card_description">随封面着色的卡片，显示曲目信息、进度和播放控制</string>
+    <string name="widget_playback_deck_description">旋转的唱片式封面，附曲目信息和播放控制</string>
+    <string name="widget_playback_capsule_description">胶囊形播放器，带圆形封面和播放按钮</string>
+    <string name="widget_playback_spotlight_description">全幅封面，展开后显示曲目信息和控制按钮</string>
+    <string name="widget_playback_command_description">大号播放按钮及曲目信息</string>
+    <string name="widget_listening_insights_description">收听时长、播放次数、最近歌曲、流派和推荐</string>
+    <string name="widget_artwork_now_playing_description">封面、曲目信息和播放按钮，尺寸较大时还显示最近播放的歌曲</string>
+    <string name="widget_mini_player_description">带封面和播放按钮的小型播放器</string>
+    <string name="widget_up_next_description">当前歌曲及其后排队的歌曲</string>
+    <string name="widget_recently_played_description">最近歌曲网格，点击即可播放</string>
+    <string name="widget_artwork_now_playing_name">正在播放</string>
+    <string name="widget_mini_player_name">迷你播放器</string>
+    <string name="widget_up_next_name">接下来播放</string>
+    <string name="widget_recently_played_name">最近播放</string>
+    <string name="widget_player_name">音乐播放器</string>
+    <string name="widget_album_art_name">专辑相框</string>
+    <string name="widget_now_playing_card_name">正在播放卡片</string>
+    <string name="widget_playback_deck_name">唱片机</string>
+    <string name="widget_playback_capsule_name">播放胶囊</string>
+    <string name="widget_playback_spotlight_name">封面聚光</string>
+    <string name="widget_playback_command_name">播放遥控器</string>
+    <string name="widget_listening_insights_name">收听日志</string>
 </resources>

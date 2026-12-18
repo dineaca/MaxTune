@@ -1302,4 +1302,11 @@
     <plurals name="crash_report_show_full_trace">
         <item quantity="other">Hiện toàn bộ dấu vết (%1$d dòng)</item>
     </plurals>
+    <string name="widget_now_playing">Đang phát</string>
+    <string name="widget_up_next">Tiếp theo</string>
+    <string name="widget_queue_empty">Không còn bài nào trong hàng đợi sau bài này</string>
+    <string name="widget_open">Mở</string>
+    <string name="widget_last_30_days">30 ngày qua</string>
+    <string name="widget_listening_time_label">Thời gian nghe</string>
+    <string name="widget_plays_label">Lượt phát</string>
 </resources>

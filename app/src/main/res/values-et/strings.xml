@@ -1314,4 +1314,11 @@
         <item quantity="one">Näita kogu jälge (%1$d rida)</item>
         <item quantity="other">Näita kogu jälge (%1$d rida)</item>
     </plurals>
+    <string name="widget_now_playing">Hetkel esitamisel</string>
+    <string name="widget_up_next">Järgmisena</string>
+    <string name="widget_queue_empty">Pärast seda lugu pole järjekorras midagi</string>
+    <string name="widget_open">Ava</string>
+    <string name="widget_last_30_days">Viimased 30 päeva</string>
+    <string name="widget_listening_time_label">Kuulamisaeg</string>
+    <string name="widget_plays_label">Esitatud</string>
 </resources>

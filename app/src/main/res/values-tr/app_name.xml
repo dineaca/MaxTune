@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_description">Şu anda çalan parçayı oynatma denetimleriyle gösterir</string>
-    <string name="widget_album_art_description">Yüzen oynatma denetimleri olan albüm kapağı widget\'ı</string>
-    <string name="widget_now_playing_card_description">Kapak görseli, ilerleme ve oynatma denetimleri olan şimdi çalıyor kartı</string>
-    <string name="widget_playback_deck_description">Kapak görseli, ilerleme ve oynatma denetimleri olan büyük şimdi çalıyor paneli</string>
-    <string name="widget_playback_capsule_description">Kapak görseli, ilerleme ve oynatma düğmeleri olan etkileyici oynatma kapsülü</string>
-    <string name="widget_playback_spotlight_description">Etkileyici oynatma denetimleri olan öne çıkan kapak görseli widget\'ı</string>
-    <string name="widget_playback_command_description">Kapak görseli, ilerleme ve atlama denetimleri olan denetim odaklı oynatma widget\'ı</string>
-    <string name="widget_listening_insights_description">Son şarkıları, türleri ve önerileri içeren dinleme içgörüleri widget\'ı</string>
+    <string name="widget_description">Şekilli kapak görseliyle, tam oynatma denetimlerine genişleyen ince oynatıcı</string>
+    <string name="widget_album_art_description">Bulanık kapak arka planı üzerinde çerçevelenmiş albüm kapağı ve oynat düğmesi</string>
+    <string name="widget_now_playing_card_description">Kapak rengini alan; parça ayrıntıları, ilerleme ve oynatma denetimleri içeren kart</string>
+    <string name="widget_playback_deck_description">Parça ayrıntıları ve oynatma denetimleriyle dönen plak görünümlü kapak</string>
+    <string name="widget_playback_capsule_description">Yuvarlak kapak görseli ve oynat düğmesi olan kapsül biçimli oynatıcı</string>
+    <string name="widget_playback_spotlight_description">Genişletildiğinde parça ayrıntıları ve denetimleri gösteren kenardan kenara kapak görseli</string>
+    <string name="widget_playback_command_description">Parça ayrıntılarıyla birlikte büyük oynatma düğmeleri</string>
+    <string name="widget_listening_insights_description">Dinleme zamanı, oynatımlar, son şarkılar, türler ve öneriler</string>
+    <string name="widget_artwork_now_playing_description">Kapak görseli, parça ayrıntıları ve oynat düğmesi; daha büyük boyutta son çalınan şarkılar da gösterilir</string>
+    <string name="widget_mini_player_description">Kapak görseli ve oynat düğmesi olan küçük oynatıcı</string>
+    <string name="widget_up_next_description">Geçerli şarkı ve ondan sonra sırada bekleyen şarkılar</string>
+    <string name="widget_recently_played_description">Son şarkılarınızdan oluşan bir ızgara; çalmak için birine dokunun</string>
+    <string name="widget_artwork_now_playing_name">Şimdi oynatılıyor</string>
+    <string name="widget_mini_player_name">Mini oynatıcı</string>
+    <string name="widget_up_next_name">Sıradaki</string>
+    <string name="widget_recently_played_name">Son oynatılanlar</string>
+    <string name="widget_player_name">Müzik oynatıcı</string>
+    <string name="widget_album_art_name">Albüm çerçevesi</string>
+    <string name="widget_now_playing_card_name">Şimdi oynatılıyor kartı</string>
+    <string name="widget_playback_deck_name">Pikap</string>
+    <string name="widget_playback_capsule_name">Oynatma kapsülü</string>
+    <string name="widget_playback_spotlight_name">Kapak vitrini</string>
+    <string name="widget_playback_command_name">Oynatma kumandası</string>
+    <string name="widget_listening_insights_name">Dinleme günlüğü</string>
 </resources>

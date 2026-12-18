@@ -1296,4 +1296,11 @@
     <plurals name="crash_report_show_full_trace">
         <item quantity="other">แสดงเทรซทั้งหมด (%1$d บรรทัด)</item>
     </plurals>
+    <string name="widget_now_playing">กำลังเล่น</string>
+    <string name="widget_up_next">รายการถัดไป</string>
+    <string name="widget_queue_empty">ไม่มีเพลงในคิวหลังจากเพลงนี้</string>
+    <string name="widget_open">เปิด</string>
+    <string name="widget_last_30_days">30 วันที่ผ่านมา</string>
+    <string name="widget_listening_time_label">เวลาที่ฟัง</string>
+    <string name="widget_plays_label">จำนวนครั้งที่เล่น</string>
 </resources>

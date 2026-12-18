@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_description">প্লেবেক নিয়ন্ত্ৰণৰ সৈতে বৰ্তমান বজোৱা ট্ৰেক দেখুৱায়</string>
-    <string name="widget_album_art_description">ভাঁহি থকা প্লেবেক নিয়ন্ত্ৰণৰ সৈতে এলবাম আৰ্ট ৱিজেট</string>
-    <string name="widget_now_playing_card_description">আৰ্টৱৰ্ক, অগ্ৰগতি আৰু প্লেবেক নিয়ন্ত্ৰণৰ সৈতে এতিয়া বাজি থকা কাৰ্ড</string>
-    <string name="widget_playback_deck_description">আৰ্টৱৰ্ক, অগ্ৰগতি আৰু প্লেবেক নিয়ন্ত্ৰণৰ সৈতে ডাঙৰ এতিয়া বাজি থকা ডেক</string>
-    <string name="widget_playback_capsule_description">আৰ্টৱৰ্ক, অগ্ৰগতি আৰু বজোৱাৰ নিয়ন্ত্ৰণৰ সৈতে অভিব্যক্তিপূৰ্ণ প্লেবেক কেপচুল</string>
-    <string name="widget_playback_spotlight_description">অভিব্যক্তিপূৰ্ণ প্লেবেক নিয়ন্ত্ৰণৰ সৈতে আৰ্টৱৰ্ক স্পটলাইট ৱিজেট</string>
-    <string name="widget_playback_command_description">আৰ্টৱৰ্ক, অগ্ৰগতি আৰু এৰি যোৱাৰ নিয়ন্ত্ৰণৰ সৈতে নিয়ন্ত্ৰণ-কেন্দ্ৰিক প্লেবেক ৱিজেট</string>
-    <string name="widget_listening_insights_description">শেহতীয়া গীত, ধৰণ আৰু পৰামৰ্শৰ সৈতে শুনাৰ অন্তৰ্দৃষ্টি ৱিজেট</string>
+    <string name="widget_description">আকৃতিযুক্ত আৰ্টৱৰ্কৰ সৈতে পাতল প্লেয়াৰ, যিটো সম্পূৰ্ণ প্লেবেক নিয়ন্ত্ৰণলৈ বিস্তাৰিত হয়</string>
+    <string name="widget_album_art_description">ধূসৰিত আৰ্টৱৰ্কৰ পটভূমিত ফ্ৰেম কৰা এলবাম কভাৰ আৰু এটা প্লে বুটাম</string>
+    <string name="widget_now_playing_card_description">আৰ্টৱৰ্কৰ ৰঙেৰে ৰঞ্জিত কাৰ্ড, ট্ৰেকৰ বিৱৰণ, অগ্ৰগতি আৰু প্লেবেক নিয়ন্ত্ৰণৰ সৈতে</string>
+    <string name="widget_playback_deck_description">ঘূৰি থকা ৰেকৰ্ড আৰ্টৱৰ্ক, ট্ৰেকৰ বিৱৰণ আৰু প্লেবেক নিয়ন্ত্ৰণৰ সৈতে</string>
+    <string name="widget_playback_capsule_description">বৃত্তাকাৰ আৰ্টৱৰ্ক আৰু প্লে বুটামৰ সৈতে কেপচুল আকৃতিৰ প্লেয়াৰ</string>
+    <string name="widget_playback_spotlight_description">এমূৰৰ পৰা সিমূৰলৈ আৰ্টৱৰ্ক, বিস্তাৰিত কৰিলে ট্ৰেকৰ বিৱৰণ আৰু নিয়ন্ত্ৰণসহ</string>
+    <string name="widget_playback_command_description">ট্ৰেকৰ বিৱৰণৰ সৈতে ডাঙৰ প্লেবেক বুটাম</string>
+    <string name="widget_listening_insights_description">শুনাৰ সময়, বজোৱাৰ সংখ্যা, শেহতীয়া গীত, ধৰণ আৰু পৰামৰ্শ</string>
+    <string name="widget_artwork_now_playing_description">আৰ্টৱৰ্ক, ট্ৰেকৰ বিৱৰণ আৰু প্লে বুটাম, ডাঙৰ আকাৰত শেহতীয়াকৈ বজোৱা গীতসহ</string>
+    <string name="widget_mini_player_description">প্লে বুটামৰ সৈতে সৰু আৰ্টৱৰ্ক প্লেয়াৰ</string>
+    <string name="widget_up_next_description">বৰ্তমানৰ গীত আৰু ইয়াৰ পিছত শাৰীত থকা গীতসমূহ</string>
+    <string name="widget_recently_played_description">আপোনাৰ শেহতীয়া গীতৰ গ্ৰিড; বজাবলৈ এটাত টেপ কৰক</string>
+    <string name="widget_artwork_now_playing_name">এতিয়া বাজি আছে</string>
+    <string name="widget_mini_player_name">মিনি প্লেয়াৰ</string>
+    <string name="widget_up_next_name">পৰৱৰ্তী</string>
+    <string name="widget_recently_played_name">শেহতীয়াকৈ বজোৱা</string>
+    <string name="widget_player_name">মিউজিক প্লেয়াৰ</string>
+    <string name="widget_album_art_name">এলবাম ফ্ৰেম</string>
+    <string name="widget_now_playing_card_name">এতিয়া বাজি থকা কাৰ্ড</string>
+    <string name="widget_playback_deck_name">ৰেকৰ্ড ডেক</string>
+    <string name="widget_playback_capsule_name">প্লেবেক কেপচুল</string>
+    <string name="widget_playback_spotlight_name">আৰ্টৱৰ্ক স্পটলাইট</string>
+    <string name="widget_playback_command_name">প্লেবেক ৰিমোট</string>
+    <string name="widget_listening_insights_name">শুনাৰ দিনলিপি</string>
 </resources>

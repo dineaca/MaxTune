@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_description">Prikazuje trenutno predvajano skladbo s kontrolniki predvajanja</string>
-    <string name="widget_album_art_description">Pripomoček z naslovnico albuma in lebdečimi kontrolniki predvajanja</string>
-    <string name="widget_now_playing_card_description">Kartica trenutnega predvajanja z naslovnico, napredkom in kontrolniki predvajanja</string>
-    <string name="widget_playback_deck_description">Velik pult trenutnega predvajanja z naslovnico, napredkom in kontrolniki predvajanja</string>
-    <string name="widget_playback_capsule_description">Izrazna kapsula predvajanja z naslovnico, napredkom in kontrolniki predvajanja</string>
-    <string name="widget_playback_spotlight_description">Pripomoček z žarometom na naslovnici in izraznimi kontrolniki predvajanja</string>
-    <string name="widget_playback_command_description">Pripomoček predvajanja s poudarkom na upravljanju z naslovnico, napredkom in kontrolniki preskoka</string>
-    <string name="widget_listening_insights_description">Pripomoček s vpogledom v poslušanje z nedavnimi skladbami, zvrstmi in priporočili</string>
+    <string name="widget_description">Ozek predvajalnik z oblikovano naslovnico, ki se razširi v polne kontrolnike predvajanja</string>
+    <string name="widget_album_art_description">Naslovnica albuma v okvirju na zamegljenem ozadju iz naslovnice, z gumbom za predvajanje</string>
+    <string name="widget_now_playing_card_description">Kartica v barvah naslovnice s podrobnostmi skladbe, napredkom in kontrolniki predvajanja</string>
+    <string name="widget_playback_deck_description">Vrteča se plošča z naslovnico, podrobnostmi skladbe in kontrolniki predvajanja</string>
+    <string name="widget_playback_capsule_description">Predvajalnik v obliki kapsule z okroglo naslovnico in gumbom za predvajanje</string>
+    <string name="widget_playback_spotlight_description">Naslovnica od roba do roba s podrobnostmi skladbe in kontrolniki v razširjenem pogledu</string>
+    <string name="widget_playback_command_description">Veliki gumbi za predvajanje s podrobnostmi skladbe</string>
+    <string name="widget_listening_insights_description">Čas poslušanja, predvajanja, nedavne skladbe, žanri in priporočila</string>
+    <string name="widget_artwork_now_playing_description">Naslovnica, podrobnosti skladbe in gumb za predvajanje, v večji velikosti tudi nedavno predvajane skladbe</string>
+    <string name="widget_mini_player_description">Majhen predvajalnik z naslovnico in gumbom za predvajanje</string>
+    <string name="widget_up_next_description">Trenutna skladba in skladbe, ki so za njo v čakalni vrsti</string>
+    <string name="widget_recently_played_description">Mreža vaših nedavnih skladb; dotaknite se ene, da jo predvajate</string>
+    <string name="widget_artwork_now_playing_name">Zdaj se predvaja</string>
+    <string name="widget_mini_player_name">Mini predvajalnik</string>
+    <string name="widget_up_next_name">Naslednje na vrsti</string>
+    <string name="widget_recently_played_name">Nedavno predvajano</string>
+    <string name="widget_player_name">Glasbeni predvajalnik</string>
+    <string name="widget_album_art_name">Okvir albuma</string>
+    <string name="widget_now_playing_card_name">Kartica predvajanja</string>
+    <string name="widget_playback_deck_name">Gramofon</string>
+    <string name="widget_playback_capsule_name">Kapsula predvajanja</string>
+    <string name="widget_playback_spotlight_name">Naslovnica v ospredju</string>
+    <string name="widget_playback_command_name">Daljinec predvajanja</string>
+    <string name="widget_listening_insights_name">Dnevnik poslušanja</string>
 </resources>

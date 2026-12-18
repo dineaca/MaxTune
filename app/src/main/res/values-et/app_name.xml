@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_description">Kuvab praegu esitatavat lugu koos esitusjuhtnuppudega</string>
-    <string name="widget_album_art_description">Albumi kaanepildi vidin ujuvate esitusjuhtnuppudega</string>
-    <string name="widget_now_playing_card_description">Praegu esitatava loo kaart kaanepildi, edenemise ja esitusjuhtnuppudega</string>
-    <string name="widget_playback_deck_description">Suur praegu esitatava loo paneel kaanepildi, edenemise ja esitusjuhtnuppudega</string>
-    <string name="widget_playback_capsule_description">Ilmekas esituskapsel kaanepildi, edenemise ja esitusjuhtnuppudega</string>
-    <string name="widget_playback_spotlight_description">Kaanepildi esiletõstmise vidin ilmekate esitusjuhtnuppudega</string>
-    <string name="widget_playback_command_description">Juhtnuppudele keskenduv esitusvidin kaanepildi, edenemise ja vahelejätmisnuppudega</string>
-    <string name="widget_listening_insights_description">Kuulamisülevaate vidin hiljutiste lugude, žanrite ja soovitustega</string>
+    <string name="widget_description">Kitsas esitaja kujundatud kaanepildiga, mis laieneb täielikeks esitusjuhtnuppudeks</string>
+    <string name="widget_album_art_description">Albumi kaanepilt hägustatud kaanepildi taustal koos esitusnupuga</string>
+    <string name="widget_now_playing_card_description">Kaanepildi toonides kaart loo andmete, edenemise ja esitusjuhtnuppudega</string>
+    <string name="widget_playback_deck_description">Pöörlev vinüülplaat loo andmete ja esitusjuhtnuppudega</string>
+    <string name="widget_playback_capsule_description">Kapslikujuline esitaja ümara kaanepildi ja esitusnupuga</string>
+    <string name="widget_playback_spotlight_description">Servast servani kaanepilt, laiendatuna loo andmete ja juhtnuppudega</string>
+    <string name="widget_playback_command_description">Suured esitusnupud koos loo andmetega</string>
+    <string name="widget_listening_insights_description">Kuulamisaeg, esitused, hiljutised lood, žanrid ja soovitused</string>
+    <string name="widget_artwork_now_playing_description">Kaanepilt, loo andmed ja esitusnupp, suuremana ka hiljuti esitatud lood</string>
+    <string name="widget_mini_player_description">Väike kaanepildiga esitaja esitusnupuga</string>
+    <string name="widget_up_next_description">Praegune lugu ja järjekorras sellele järgnevad lood</string>
+    <string name="widget_recently_played_description">Ruudustik sinu hiljutistest lugudest; puuduta lugu, et seda esitada</string>
+    <string name="widget_artwork_now_playing_name">Hetkel esitamisel</string>
+    <string name="widget_mini_player_name">Miniesitaja</string>
+    <string name="widget_up_next_name">Järgmisena</string>
+    <string name="widget_recently_played_name">Hiljuti esitatud</string>
+    <string name="widget_player_name">Muusikaesitaja</string>
+    <string name="widget_album_art_name">Albumi raam</string>
+    <string name="widget_now_playing_card_name">Esitamise kaart</string>
+    <string name="widget_playback_deck_name">Plaadimängija</string>
+    <string name="widget_playback_capsule_name">Esituskapsel</string>
+    <string name="widget_playback_spotlight_name">Kaanepilt fookuses</string>
+    <string name="widget_playback_command_name">Esituspult</string>
+    <string name="widget_listening_insights_name">Kuulamispäevik</string>
 </resources>

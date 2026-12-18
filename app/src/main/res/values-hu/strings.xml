@@ -1314,4 +1314,11 @@
         <item quantity="one">Teljes kivonat megjelenítése (%1$d sor)</item>
         <item quantity="other">Teljes kivonat megjelenítése (%1$d sor)</item>
     </plurals>
+    <string name="widget_now_playing">Most szól</string>
+    <string name="widget_up_next">Következő</string>
+    <string name="widget_queue_empty">Ez után a dal után nincs semmi a sorban</string>
+    <string name="widget_open">Megnyitás</string>
+    <string name="widget_last_30_days">Elmúlt 30 nap</string>
+    <string name="widget_listening_time_label">Hallgatási idő</string>
+    <string name="widget_plays_label">Lejátszva</string>
 </resources>

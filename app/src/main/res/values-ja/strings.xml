@@ -1309,4 +1309,11 @@
         <item quantity="one">完全なトレースを表示 (%1$d 行)</item>
         <item quantity="other">完全なトレースを表示 (%1$d 行)</item>
     </plurals>
+    <string name="widget_now_playing">プレイ中</string>
+    <string name="widget_up_next">次へ</string>
+    <string name="widget_queue_empty">この曲の後には何も待ちませんでした</string>
+    <string name="widget_open">開く</string>
+    <string name="widget_last_30_days">過去 30 日間</string>
+    <string name="widget_listening_time_label">リスニング時間</string>
+    <string name="widget_plays_label">遊んだ</string>
 </resources>

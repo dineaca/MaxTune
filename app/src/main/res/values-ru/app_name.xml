@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_description">Показывает текущий трек с элементами управления воспроизведением</string>
-    <string name="widget_album_art_description">Виджет с обложкой альбома и плавающими элементами управления воспроизведением</string>
-    <string name="widget_now_playing_card_description">Карточка «Сейчас играет» с обложкой, прогрессом и элементами управления воспроизведением</string>
-    <string name="widget_playback_deck_description">Большая панель «Сейчас играет» с обложкой, прогрессом и элементами управления воспроизведением</string>
-    <string name="widget_playback_capsule_description">Выразительная капсула воспроизведения с обложкой, прогрессом и кнопками управления</string>
-    <string name="widget_playback_spotlight_description">Виджет с акцентом на обложку и выразительными элементами управления воспроизведением</string>
-    <string name="widget_playback_command_description">Виджет воспроизведения с упором на управление: обложка, прогресс и кнопки перемотки</string>
-    <string name="widget_listening_insights_description">Виджет статистики прослушивания с недавними песнями, жанрами и рекомендациями</string>
+    <string name="widget_description">Компактный плеер с фигурной обложкой, раскрывающийся в полную панель управления</string>
+    <string name="widget_album_art_description">Обложка альбома в рамке на размытом фоне с кнопкой воспроизведения</string>
+    <string name="widget_now_playing_card_description">Карточка в цветах обложки с информацией о треке, прогрессом и кнопками управления</string>
+    <string name="widget_playback_deck_description">Вращающаяся пластинка с информацией о треке и кнопками управления</string>
+    <string name="widget_playback_capsule_description">Плеер в форме капсулы с круглой обложкой и кнопкой воспроизведения</string>
+    <string name="widget_playback_spotlight_description">Обложка во всю ширину с информацией о треке и кнопками управления в развёрнутом виде</string>
+    <string name="widget_playback_command_description">Крупные кнопки управления с информацией о треке</string>
+    <string name="widget_listening_insights_description">Время прослушивания, количество прослушиваний, недавние песни, жанры и рекомендации</string>
+    <string name="widget_artwork_now_playing_description">Обложка, информация о треке и кнопка воспроизведения, а в большем размере — недавно прослушанные песни</string>
+    <string name="widget_mini_player_description">Небольшой плеер с обложкой и кнопкой воспроизведения</string>
+    <string name="widget_up_next_description">Текущая песня и песни, стоящие после неё в очереди</string>
+    <string name="widget_recently_played_description">Сетка недавних песен; нажмите на песню, чтобы включить её</string>
+    <string name="widget_artwork_now_playing_name">Сейчас играет</string>
+    <string name="widget_mini_player_name">Мини-плеер</string>
+    <string name="widget_up_next_name">Далее в очереди</string>
+    <string name="widget_recently_played_name">Недавние</string>
+    <string name="widget_player_name">Музыкальный плеер</string>
+    <string name="widget_album_art_name">Обложка в рамке</string>
+    <string name="widget_now_playing_card_name">Карточка «Сейчас играет»</string>
+    <string name="widget_playback_deck_name">Проигрыватель</string>
+    <string name="widget_playback_capsule_name">Капсула</string>
+    <string name="widget_playback_spotlight_name">Обложка крупным планом</string>
+    <string name="widget_playback_command_name">Пульт</string>
+    <string name="widget_listening_insights_name">Дневник прослушиваний</string>
 </resources>

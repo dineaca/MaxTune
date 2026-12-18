@@ -1314,4 +1314,11 @@
         <item quantity="one">Mustra sa tratza intrea (%1$d riga)</item>
         <item quantity="other">Mustra sa tratza intrea (%1$d rigas)</item>
     </plurals>
+    <string name="widget_now_playing">In riprodutzione</string>
+    <string name="widget_up_next">A pustis</string>
+    <string name="widget_queue_empty">Nudda in coa a pustis de custa cantzone</string>
+    <string name="widget_open">Aberi</string>
+    <string name="widget_last_30_days">Ùrtimas 30 dies</string>
+    <string name="widget_listening_time_label">Tempus de ascurtu</string>
+    <string name="widget_plays_label">Riproduidu</string>
 </resources>

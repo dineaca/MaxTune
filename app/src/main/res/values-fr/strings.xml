@@ -1332,4 +1332,11 @@
         <item quantity="one">Afficher la trace complète (%1$d ligne)</item>
         <item quantity="other">Afficher la trace complète (%1$d lignes)</item>
     </plurals>
+    <string name="widget_now_playing">En cours de lecture</string>
+    <string name="widget_up_next">À suivre</string>
+    <string name="widget_queue_empty">Rien en file d\'attente après ce titre</string>
+    <string name="widget_open">Ouvrir</string>
+    <string name="widget_last_30_days">30 derniers jours</string>
+    <string name="widget_listening_time_label">Temps d\'écoute</string>
+    <string name="widget_plays_label">Lectures</string>
 </resources>

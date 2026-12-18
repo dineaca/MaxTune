@@ -1315,4 +1315,11 @@
         <item quantity="one">പൂർണ്ണ ട്രേസ് കാണിക്കുക (%1$d വരി)</item>
         <item quantity="other">പൂർണ്ണ ട്രേസ് കാണിക്കുക (%1$d വരികൾ)</item>
     </plurals>
+    <string name="widget_now_playing">ഇപ്പോൾ പ്ലേ ചെയ്യുന്നത്</string>
+    <string name="widget_up_next">അടുത്തതായി</string>
+    <string name="widget_queue_empty">ഈ പാട്ടിന് ശേഷം ക്യൂവിൽ ഒന്നുമില്ല</string>
+    <string name="widget_open">തുറക്കുക</string>
+    <string name="widget_last_30_days">കഴിഞ്ഞ 30 ദിവസം</string>
+    <string name="widget_listening_time_label">ശ്രവണ സമയം</string>
+    <string name="widget_plays_label">പ്ലേകൾ</string>
 </resources>

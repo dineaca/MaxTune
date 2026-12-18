@@ -1355,4 +1355,11 @@
         <item quantity="few">Prikaži celotno sled (%1$d vrstice)</item>
         <item quantity="other">Prikaži celotno sled (%1$d vrstic)</item>
     </plurals>
+    <string name="widget_now_playing">Zdaj se predvaja</string>
+    <string name="widget_up_next">Naslednje na vrsti</string>
+    <string name="widget_queue_empty">Za to skladbo ni ničesar v čakalni vrsti</string>
+    <string name="widget_open">Odpri</string>
+    <string name="widget_last_30_days">Zadnjih 30 dni</string>
+    <string name="widget_listening_time_label">Čas poslušanja</string>
+    <string name="widget_plays_label">Predvajano</string>
 </resources>

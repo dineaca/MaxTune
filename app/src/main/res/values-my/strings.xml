@@ -1295,4 +1295,11 @@
     <plurals name="crash_report_show_full_trace">
         <item quantity="other">ထရေ့စ် အပြည့်အစုံ ပြရန် (%1$d ကြောင်း)</item>
     </plurals>
+    <string name="widget_now_playing">ယခု ဖွင့်နေသည်</string>
+    <string name="widget_up_next">နောက်တစ်ပုဒ်</string>
+    <string name="widget_queue_empty">ဤသီချင်းနောက်တွင် တန်းစီထားသည် မရှိပါ</string>
+    <string name="widget_open">ဖွင့်ရန်</string>
+    <string name="widget_last_30_days">ပြီးခဲ့သော ရက် 30</string>
+    <string name="widget_listening_time_label">နားထောင်ချိန်</string>
+    <string name="widget_plays_label">ဖွင့်ခဲ့သည့်အကြိမ်</string>
 </resources>

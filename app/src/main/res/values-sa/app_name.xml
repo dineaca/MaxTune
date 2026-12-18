@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_description">सम्प्रति वाद्यमानं गीतं वादन-नियन्त्रणैः सह दर्शयति</string>
-    <string name="widget_album_art_description">प्लवमान-वादन-नियन्त्रणैः सह एल्बम्-कलाकृति-विजेट्</string>
-    <string name="widget_now_playing_card_description">कलाकृत्या, प्रगत्या, वादन-नियन्त्रणैः च सह सम्प्रति-वादन-कार्ड्</string>
-    <string name="widget_playback_deck_description">कलाकृत्या, प्रगत्या, वादन-नियन्त्रणैः च सह विशालं सम्प्रति-वादन-डेक्</string>
-    <string name="widget_playback_capsule_description">कलाकृत्या, प्रगत्या, वादन-नियन्त्रणैः च सह अभिव्यञ्जकं वादन-कैप्सूल्</string>
-    <string name="widget_playback_spotlight_description">अभिव्यञ्जक-वादन-नियन्त्रणैः सह कलाकृति-स्पॉटलाइट्-विजेट्</string>
-    <string name="widget_playback_command_description">कलाकृत्या, प्रगत्या, त्याग-नियन्त्रणैः च सह नियन्त्रण-प्रथमं वादन-विजेट्</string>
-    <string name="widget_listening_insights_description">नूतनगीतैः, प्रकारैः, अनुशंसाभिः च सह श्रवण-अन्तर्दृष्टि-विजेट्</string>
+    <string name="widget_description">आकृतियुक्तचित्रेण सह कृशं वादकं, यत् पूर्णवादन-नियन्त्रणेषु विस्तीर्यते</string>
+    <string name="widget_album_art_description">अस्पष्टचित्र-पृष्ठभूमौ परिवेष्टितम् एल्बम्-आवरणं, वादन-बटनेन सह</string>
+    <string name="widget_now_playing_card_description">चित्रवर्णरञ्जितं पत्रकं, गीतविवरणैः प्रगत्या वादन-नियन्त्रणैः च सह</string>
+    <string name="widget_playback_deck_description">गीतविवरणैः वादन-नियन्त्रणैः च सह भ्रमत् ध्वनिमुद्रिका-चित्रम्</string>
+    <string name="widget_playback_capsule_description">वर्तुलचित्रेण वादन-बटनेन च सह गुटिकाकारं वादकम्</string>
+    <string name="widget_playback_spotlight_description">प्रान्तपर्यन्तं चित्रं, विस्तारिते सति गीतविवरणैः नियन्त्रणैः च सह</string>
+    <string name="widget_playback_command_description">गीतविवरणैः सह बृहन्ति वादन-बटनानि</string>
+    <string name="widget_listening_insights_description">श्रवणकालः, वादनानि, नूतनगीतानि, विधाः, अनुशंसाः च</string>
+    <string name="widget_artwork_now_playing_description">चित्रं, गीतविवरणानि, वादन-बटनं च; बृहत्तरे आकारे नूतनं वादितानि गीतानि अपि</string>
+    <string name="widget_mini_player_description">चित्रेण वादन-बटनेन च सह लघुवादकम्</string>
+    <string name="widget_up_next_description">वर्तमानगीतं तदनन्तरं पङ्क्तौ स्थितानि गीतानि च</string>
+    <string name="widget_recently_played_description">भवतः नूतनगीतानां जालम्; वादयितुम् एकं स्पृशतु</string>
+    <string name="widget_artwork_now_playing_name">सम्प्रति वाद्यते</string>
+    <string name="widget_mini_player_name">लघुवादकम्</string>
+    <string name="widget_up_next_name">अग्रे</string>
+    <string name="widget_recently_played_name">नूतनं वादितम्</string>
+    <string name="widget_player_name">सङ्गीतवादकम्</string>
+    <string name="widget_album_art_name">एल्बम्-चित्रफलकम्</string>
+    <string name="widget_now_playing_card_name">सम्प्रति-वादन-पत्रकम्</string>
+    <string name="widget_playback_deck_name">ध्वनिमुद्रिका-यन्त्रम्</string>
+    <string name="widget_playback_capsule_name">वादन-गुटिका</string>
+    <string name="widget_playback_spotlight_name">चित्र-प्रकाशः</string>
+    <string name="widget_playback_command_name">वादन-दूरनियन्त्रकम्</string>
+    <string name="widget_listening_insights_name">श्रवण-दैनन्दिनी</string>
 </resources>

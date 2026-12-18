@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_description">දැන් වදින ට්‍රැක් එක ප්ලේබැක් පාලන සමඟ පෙන්වයි</string>
-    <string name="widget_album_art_description">පාවෙන ප්ලේබැක් පාලන සහිත ඇල්බම් කලා රූප විජට් එක</string>
-    <string name="widget_now_playing_card_description">කලා රූපය, ප්‍රගතිය සහ ප්ලේබැක් පාලන සහිත දැන් වදින කාඩ්පත</string>
-    <string name="widget_playback_deck_description">කලා රූපය, ප්‍රගතිය සහ ප්ලේබැක් පාලන සහිත විශාල දැන් වදින ඩෙක් එක</string>
-    <string name="widget_playback_capsule_description">කලා රූපය, ප්‍රගතිය සහ ප්ලේ පාලන සහිත ප්‍රකාශනශීලී ප්ලේබැක් කැප්සියුලය</string>
-    <string name="widget_playback_spotlight_description">ප්‍රකාශනශීලී ප්ලේබැක් පාලන සහිත කලා රූප ස්පොට්ලයිට් විජට් එක</string>
-    <string name="widget_playback_command_description">කලා රූපය, ප්‍රගතිය සහ මඟ හැරීමේ පාලන සහිත පාලනය-මුල් ප්ලේබැක් විජට් එක</string>
-    <string name="widget_listening_insights_description">මෑත සින්දු, ප්‍රභේද සහ නිර්දේශ සහිත සවන් දීමේ අවබෝධ විජට් එක</string>
+    <string name="widget_description">හැඩගැසූ කලා රූපයක් සහිත සිහින් ප්ලේයරය, පූර්ණ ප්ලේබැක් පාලන දක්වා විහිදේ</string>
+    <string name="widget_album_art_description">බොඳ කළ කලා රූප පසුබිමක රාමු කළ ඇල්බම කවරය, ප්ලේ බොත්තමක් සමඟ</string>
+    <string name="widget_now_playing_card_description">කලා රූපයේ පැහැයෙන් යුත් කාඩ්පත, ට්‍රැක් විස්තර, ප්‍රගතිය සහ ප්ලේබැක් පාලන සමඟ</string>
+    <string name="widget_playback_deck_description">ට්‍රැක් විස්තර සහ ප්ලේබැක් පාලන සහිත කැරකෙන තැටි කලා රූපය</string>
+    <string name="widget_playback_capsule_description">රවුම් කලා රූපය සහ ප්ලේ බොත්තම සහිත කැප්සියුල හැඩැති ප්ලේයරය</string>
+    <string name="widget_playback_spotlight_description">විහිදූ විට ට්‍රැක් විස්තර සහ පාලන සහිත, දාරයේ සිට දාරයට කලා රූපය</string>
+    <string name="widget_playback_command_description">ට්‍රැක් විස්තර සහිත විශාල ප්ලේබැක් බොත්තම්</string>
+    <string name="widget_listening_insights_description">සවන් දුන් කාලය, ප්ලේ ගණන, මෑත ගීත, ප්‍රභේද සහ නිර්දේශ</string>
+    <string name="widget_artwork_now_playing_description">කලා රූපය, ට්‍රැක් විස්තර සහ ප්ලේ බොත්තම, විශාල විට මෑතකදී ප්ලේ කළ ගීත සමඟ</string>
+    <string name="widget_mini_player_description">කලා රූපය සහ ප්ලේ බොත්තම සහිත කුඩා ප්ලේයරය</string>
+    <string name="widget_up_next_description">වත්මන් ගීතය සහ ඉන් පසු පෝලිමේ ඇති ගීත</string>
+    <string name="widget_recently_played_description">ඔබේ මෑත ගීතවල ජාලකයක්; ප්ලේ කිරීමට එකක් තට්ටු කරන්න</string>
+    <string name="widget_artwork_now_playing_name">දැන් ප්ලේ වෙන්නේ</string>
+    <string name="widget_mini_player_name">මිනි ප්ලේයර්</string>
+    <string name="widget_up_next_name">ඊළඟට</string>
+    <string name="widget_recently_played_name">කලින් අහපුවා</string>
+    <string name="widget_player_name">සංගීත ප්ලේයර්</string>
+    <string name="widget_album_art_name">ඇල්බම රාමුව</string>
+    <string name="widget_now_playing_card_name">දැන් ප්ලේ වෙන කාඩ්පත</string>
+    <string name="widget_playback_deck_name">තැටි ඩෙක්</string>
+    <string name="widget_playback_capsule_name">ප්ලේබැක් කැප්සියුලය</string>
+    <string name="widget_playback_spotlight_name">කලා රූප ස්පොට්ලයිට්</string>
+    <string name="widget_playback_command_name">ප්ලේබැක් රිමෝට්</string>
+    <string name="widget_listening_insights_name">සවන් දීමේ දිනපොත</string>
 </resources>

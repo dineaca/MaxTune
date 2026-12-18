@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_description">بيعرض المقطع يلي عم يشتغل مع أزرار التحكم بالتشغيل</string>
-    <string name="widget_album_art_description">ويدجت غلاف الألبوم مع أزرار تحكم عائمة بالتشغيل</string>
-    <string name="widget_now_playing_card_description">بطاقة التشغيل الحالي مع الصورة والتقدّم وأزرار التحكم بالتشغيل</string>
-    <string name="widget_playback_deck_description">لوحة تشغيل حالي كبيرة مع الصورة والتقدّم وأزرار التحكم بالتشغيل</string>
-    <string name="widget_playback_capsule_description">كبسولة تشغيل تعبيرية مع الصورة والتقدّم وأزرار التشغيل</string>
-    <string name="widget_playback_spotlight_description">ويدجت تسليط الضوء على الصورة مع أزرار تحكم تعبيرية بالتشغيل</string>
-    <string name="widget_playback_command_description">ويدجت تشغيل يركّز على أزرار التحكم مع الصورة والتقدّم وأزرار التخطّي</string>
-    <string name="widget_listening_insights_description">ويدجت رؤى الاستماع مع الأغاني الأخيرة والأنواع والتوصيات</string>
+    <string name="widget_description">مشغّل رفيع بصورة مشكّلة بيتوسّع لأزرار تحكم كاملة بالتشغيل</string>
+    <string name="widget_album_art_description">غلاف الألبوم بإطار على خلفية مغبّشة من الصورة مع زر تشغيل</string>
+    <string name="widget_now_playing_card_description">بطاقة بألوان الصورة فيها تفاصيل المقطع والتقدّم وأزرار التحكم بالتشغيل</string>
+    <string name="widget_playback_deck_description">صورة أسطوانة عم تلفّ مع تفاصيل المقطع وأزرار التحكم بالتشغيل</string>
+    <string name="widget_playback_capsule_description">مشغّل بشكل كبسولة مع صورة دائرية وزر تشغيل</string>
+    <string name="widget_playback_spotlight_description">صورة مالية الويدجت من طرف لطرف مع تفاصيل المقطع والأزرار لما تتوسّع</string>
+    <string name="widget_playback_command_description">أزرار تشغيل كبيرة مع تفاصيل المقطع</string>
+    <string name="widget_listening_insights_description">وقت الاستماع ومرات التشغيل والأغاني الأخيرة والأنواع والتوصيات</string>
+    <string name="widget_artwork_now_playing_description">الصورة وتفاصيل المقطع وزر تشغيل، مع الأغاني يلي اشتغلت مؤخراً بالأحجام الأكبر</string>
+    <string name="widget_mini_player_description">مشغّل صغير بالصورة مع زر تشغيل</string>
+    <string name="widget_up_next_description">الأغنية الحالية والأغاني يلي بعدها بالقائمة</string>
+    <string name="widget_recently_played_description">شبكة فيها أغانيك الأخيرة؛ اضغط على وحدة لتشغّلها</string>
+    <string name="widget_artwork_now_playing_name">عم يشتغل هلق</string>
+    <string name="widget_mini_player_name">المشغّل المصغّر</string>
+    <string name="widget_up_next_name">التالي</string>
+    <string name="widget_recently_played_name">تم تشغيلها مؤخراً</string>
+    <string name="widget_player_name">مشغّل الموسيقى</string>
+    <string name="widget_album_art_name">إطار الألبوم</string>
+    <string name="widget_now_playing_card_name">بطاقة التشغيل الحالي</string>
+    <string name="widget_playback_deck_name">أسطوانة دوّارة</string>
+    <string name="widget_playback_capsule_name">كبسولة التشغيل</string>
+    <string name="widget_playback_spotlight_name">الصورة بالواجهة</string>
+    <string name="widget_playback_command_name">ريموت التشغيل</string>
+    <string name="widget_listening_insights_name">يوميات الاستماع</string>
 </resources>

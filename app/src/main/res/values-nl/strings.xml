@@ -1316,4 +1316,11 @@
         <item quantity="one">Volledige trace tonen (%1$d regel)</item>
         <item quantity="other">Volledige trace tonen (%1$d regels)</item>
     </plurals>
+    <string name="widget_now_playing">Nu aan het afspelen</string>
+    <string name="widget_up_next">Hierna</string>
+    <string name="widget_queue_empty">Niets in de wachtrij na dit nummer</string>
+    <string name="widget_open">Openen</string>
+    <string name="widget_last_30_days">Afgelopen 30 dagen</string>
+    <string name="widget_listening_time_label">Luistertijd</string>
+    <string name="widget_plays_label">Afgespeeld</string>
 </resources>

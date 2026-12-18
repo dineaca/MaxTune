@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_description">ഇപ്പോൾ പ്ലേ ചെയ്യുന്ന ട്രാക്ക് പ്ലേബാക്ക് നിയന്ത്രണങ്ങളോടെ കാണിക്കുന്നു</string>
-    <string name="widget_album_art_description">ഫ്ലോട്ടിംഗ് പ്ലേബാക്ക് നിയന്ത്രണങ്ങളുള്ള ആൽബം ആർട്ട് വിജറ്റ്</string>
-    <string name="widget_now_playing_card_description">ആർട്ട്വർക്ക്, പുരോഗതി, പ്ലേബാക്ക് നിയന്ത്രണങ്ങൾ എന്നിവയുള്ള ഇപ്പോൾ പ്ലേ ചെയ്യുന്ന കാർഡ്</string>
-    <string name="widget_playback_deck_description">ആർട്ട്വർക്ക്, പുരോഗതി, പ്ലേബാക്ക് നിയന്ത്രണങ്ങൾ എന്നിവയുള്ള വലിയ ഇപ്പോൾ പ്ലേ ചെയ്യുന്ന ഡെക്ക്</string>
-    <string name="widget_playback_capsule_description">ആർട്ട്വർക്ക്, പുരോഗതി, പ്ലേ നിയന്ത്രണങ്ങൾ എന്നിവയുള്ള എക്സ്പ്രസീവ് പ്ലേബാക്ക് ക്യാപ്സ്യൂൾ</string>
-    <string name="widget_playback_spotlight_description">എക്സ്പ്രസീവ് പ്ലേബാക്ക് നിയന്ത്രണങ്ങളുള്ള ആർട്ട്വർക്ക് സ്പോട്ട്ലൈറ്റ് വിജറ്റ്</string>
-    <string name="widget_playback_command_description">ആർട്ട്വർക്ക്, പുരോഗതി, ഒഴിവാക്കൽ നിയന്ത്രണങ്ങൾ എന്നിവയുള്ള നിയന്ത്രണ-കേന്ദ്രീകൃത പ്ലേബാക്ക് വിജറ്റ്</string>
-    <string name="widget_listening_insights_description">സമീപകാല പാട്ടുകൾ, വിഭാഗങ്ങൾ, ശുപാർശകൾ എന്നിവയുള്ള കേൾവി ഇൻസൈറ്റ്സ് വിജറ്റ്</string>
+    <string name="widget_description">ആകൃതിയുള്ള ആർട്ട്‌വർക്കോടുകൂടിയ സ്ലിം പ്ലെയർ, പൂർണ്ണ പ്ലേബാക്ക് നിയന്ത്രണങ്ങളിലേക്ക് വികസിക്കുന്നു</string>
+    <string name="widget_album_art_description">മങ്ങിയ ആർട്ട്‌വർക്ക് പശ്ചാത്തലത്തിൽ ഫ്രെയിം ചെയ്ത ആൽബം കവറും പ്ലേ ബട്ടണും</string>
+    <string name="widget_now_playing_card_description">ട്രാക്ക് വിശദാംശങ്ങൾ, പുരോഗതി, പ്ലേബാക്ക് നിയന്ത്രണങ്ങൾ എന്നിവയുള്ള ആർട്ട്‌വർക്ക് നിറമുള്ള കാർഡ്</string>
+    <string name="widget_playback_deck_description">ട്രാക്ക് വിശദാംശങ്ങളും പ്ലേബാക്ക് നിയന്ത്രണങ്ങളുമുള്ള കറങ്ങുന്ന റെക്കോർഡ് ആർട്ട്‌വർക്ക്</string>
+    <string name="widget_playback_capsule_description">വൃത്താകൃതിയിലുള്ള ആർട്ട്‌വർക്കും പ്ലേ ബട്ടണുമുള്ള ഗുളികയുടെ ആകൃതിയിലുള്ള പ്ലെയർ</string>
+    <string name="widget_playback_spotlight_description">വികസിപ്പിക്കുമ്പോൾ ട്രാക്ക് വിശദാംശങ്ങളും നിയന്ത്രണങ്ങളും കാണിക്കുന്ന, അരികോളം നിറയുന്ന ആർട്ട്‌വർക്ക്</string>
+    <string name="widget_playback_command_description">ട്രാക്ക് വിശദാംശങ്ങളുള്ള വലിയ പ്ലേബാക്ക് ബട്ടണുകൾ</string>
+    <string name="widget_listening_insights_description">ശ്രവണ സമയം, പ്ലേകൾ, സമീപകാല പാട്ടുകൾ, വിഭാഗങ്ങൾ, ശുപാർശകൾ</string>
+    <string name="widget_artwork_now_playing_description">ആർട്ട്‌വർക്ക്, ട്രാക്ക് വിശദാംശങ്ങൾ, പ്ലേ ബട്ടൺ എന്നിവയും വലുതാക്കുമ്പോൾ അടുത്തിടെ പ്ലേ ചെയ്ത പാട്ടുകളും</string>
+    <string name="widget_mini_player_description">ആർട്ട്‌വർക്കും പ്ലേ ബട്ടണുമുള്ള ചെറിയ പ്ലെയർ</string>
+    <string name="widget_up_next_description">നിലവിലെ പാട്ടും അതിനുശേഷം ക്യൂവിലുള്ള പാട്ടുകളും</string>
+    <string name="widget_recently_played_description">നിങ്ങളുടെ സമീപകാല പാട്ടുകളുടെ ഗ്രിഡ്; പ്ലേ ചെയ്യാൻ ഒന്നിൽ ടാപ്പ് ചെയ്യുക</string>
+    <string name="widget_artwork_now_playing_name">ഇപ്പോൾ പ്ലേ ചെയ്യുന്നത്</string>
+    <string name="widget_mini_player_name">മിനി പ്ലെയർ</string>
+    <string name="widget_up_next_name">അടുത്തതായി</string>
+    <string name="widget_recently_played_name">അടുത്തിടെ പ്ലേ ചെയ്തത്</string>
+    <string name="widget_player_name">മ്യൂസിക് പ്ലെയർ</string>
+    <string name="widget_album_art_name">ആൽബം ഫ്രെയിം</string>
+    <string name="widget_now_playing_card_name">ഇപ്പോൾ പ്ലേ ചെയ്യുന്ന കാർഡ്</string>
+    <string name="widget_playback_deck_name">റെക്കോർഡ് ഡെക്ക്</string>
+    <string name="widget_playback_capsule_name">പ്ലേബാക്ക് ക്യാപ്സ്യൂൾ</string>
+    <string name="widget_playback_spotlight_name">ആർട്ട്‌വർക്ക് സ്പോട്ട്‌ലൈറ്റ്</string>
+    <string name="widget_playback_command_name">പ്ലേബാക്ക് റിമോട്ട്</string>
+    <string name="widget_listening_insights_name">ശ്രവണ ഡയറി</string>
 </resources>

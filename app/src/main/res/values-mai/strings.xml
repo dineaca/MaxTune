@@ -1314,4 +1314,11 @@
         <item quantity="one">पूरा ट्रेस देखाउ (%1$d पाँती)</item>
         <item quantity="other">पूरा ट्रेस देखाउ (%1$d पाँती)</item>
     </plurals>
+    <string name="widget_now_playing">एखन बजि रहल अछि</string>
+    <string name="widget_up_next">अगिला</string>
+    <string name="widget_queue_empty">एहि गीतक बाद क्यूमे किछु नहि</string>
+    <string name="widget_open">खोलू</string>
+    <string name="widget_last_30_days">पछिला 30 दिन</string>
+    <string name="widget_listening_time_label">सुनबाक समय</string>
+    <string name="widget_plays_label">बजाओल गेल</string>
 </resources>

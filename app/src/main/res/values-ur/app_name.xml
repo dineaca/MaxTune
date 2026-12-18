@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_description">پلے بیک کنٹرولز کے ساتھ فی الحال چلتا ہوا گانا دکھاتا ہے</string>
-    <string name="widget_album_art_description">تیرتے پلے بیک کنٹرولز کے ساتھ البم آرٹ ویجیٹ</string>
-    <string name="widget_now_playing_card_description">آرٹ ورک، پیش رفت اور پلے بیک کنٹرولز کے ساتھ اب چلنے والے کا کارڈ</string>
-    <string name="widget_playback_deck_description">آرٹ ورک، پیش رفت اور پلے بیک کنٹرولز کے ساتھ بڑا اب چلنے والا ڈیک</string>
-    <string name="widget_playback_capsule_description">آرٹ ورک، پیش رفت اور پلے کنٹرولز کے ساتھ اظہاری پلے بیک کیپسول</string>
-    <string name="widget_playback_spotlight_description">اظہاری پلے بیک کنٹرولز کے ساتھ آرٹ ورک اسپاٹ لائٹ ویجیٹ</string>
-    <string name="widget_playback_command_description">آرٹ ورک، پیش رفت اور اسکپ کنٹرولز کے ساتھ کنٹرول پر مرکوز پلے بیک ویجیٹ</string>
-    <string name="widget_listening_insights_description">حالیہ گیت، انداز اور شفاعات کے ساتھ سننے کی بصیرت کا ویجیٹ</string>
+    <string name="widget_description">شکل دار آرٹ ورک والا پتلا پلیئر جو مکمل پلے بیک کنٹرولز میں پھیل جاتا ہے</string>
+    <string name="widget_album_art_description">دھندلے آرٹ ورک کے پس منظر پر فریم شدہ البم کور، پلے بٹن کے ساتھ</string>
+    <string name="widget_now_playing_card_description">آرٹ ورک کے رنگ میں رنگا کارڈ، ٹریک کی تفصیلات، پیش رفت اور پلے بیک کنٹرولز کے ساتھ</string>
+    <string name="widget_playback_deck_description">گھومتے ریکارڈ والا آرٹ ورک، ٹریک کی تفصیلات اور پلے بیک کنٹرولز کے ساتھ</string>
+    <string name="widget_playback_capsule_description">گول آرٹ ورک اور پلے بٹن والا کیپسول نما پلیئر</string>
+    <string name="widget_playback_spotlight_description">کنارے سے کنارے تک آرٹ ورک، پھیلانے پر ٹریک کی تفصیلات اور کنٹرولز کے ساتھ</string>
+    <string name="widget_playback_command_description">ٹریک کی تفصیلات کے ساتھ بڑے پلے بیک بٹن</string>
+    <string name="widget_listening_insights_description">سننے کا وقت، چلانے کی تعداد، حالیہ گانے، اصناف اور تجاویز</string>
+    <string name="widget_artwork_now_playing_description">آرٹ ورک، ٹریک کی تفصیلات اور پلے بٹن، بڑے سائز میں حال ہی میں چلائے گئے گانوں کے ساتھ</string>
+    <string name="widget_mini_player_description">آرٹ ورک اور پلے بٹن والا چھوٹا پلیئر</string>
+    <string name="widget_up_next_description">موجودہ گانا اور اس کے بعد قطار میں موجود گانے</string>
+    <string name="widget_recently_played_description">آپ کے حالیہ گانوں کا گرڈ؛ چلانے کے لیے کسی ایک پر ٹیپ کریں</string>
+    <string name="widget_artwork_now_playing_name">اب سنا جا رہا ہے</string>
+    <string name="widget_mini_player_name">منی پلیئر</string>
+    <string name="widget_up_next_name">اگلا</string>
+    <string name="widget_recently_played_name">حالیہ سنا گیا</string>
+    <string name="widget_player_name">میوزک پلیئر</string>
+    <string name="widget_album_art_name">البم فریم</string>
+    <string name="widget_now_playing_card_name">اب سنا جا رہا ہے کارڈ</string>
+    <string name="widget_playback_deck_name">ریکارڈ ڈیک</string>
+    <string name="widget_playback_capsule_name">پلے بیک کیپسول</string>
+    <string name="widget_playback_spotlight_name">آرٹ ورک اسپاٹ لائٹ</string>
+    <string name="widget_playback_command_name">پلے بیک ریموٹ</string>
+    <string name="widget_listening_insights_name">سننے کی ڈائری</string>
 </resources>

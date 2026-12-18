@@ -1314,4 +1314,11 @@
         <item quantity="one">সম্পূৰ্ণ ট্ৰেচ দেখুৱাওক (%1$dটা শাৰী)</item>
         <item quantity="other">সম্পূৰ্ণ ট্ৰেচ দেখুৱাওক (%1$dটা শাৰী)</item>
     </plurals>
+    <string name="widget_now_playing">এতিয়া বাজি আছে</string>
+    <string name="widget_up_next">পৰৱৰ্তী</string>
+    <string name="widget_queue_empty">এই গীতৰ পিছত শাৰীত একো নাই</string>
+    <string name="widget_open">খোলক</string>
+    <string name="widget_last_30_days">যোৱা 30 দিন</string>
+    <string name="widget_listening_time_label">শুনাৰ সময়</string>
+    <string name="widget_plays_label">বজোৱাৰ সংখ্যা</string>
 </resources>

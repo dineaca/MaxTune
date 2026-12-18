@@ -1314,4 +1314,11 @@
         <item quantity="one">முழு ட்ரேஸைக் காட்டு (%1$d வரி)</item>
         <item quantity="other">முழு ட்ரேஸைக் காட்டு (%1$d வரிகள்)</item>
     </plurals>
+    <string name="widget_now_playing">இப்போது இசைக்கிறது</string>
+    <string name="widget_up_next">அடுத்து வருவது</string>
+    <string name="widget_queue_empty">இந்தப் பாடலுக்குப் பிறகு வரிசையில் எதுவும் இல்லை</string>
+    <string name="widget_open">திற</string>
+    <string name="widget_last_30_days">கடந்த 30 நாட்கள்</string>
+    <string name="widget_listening_time_label">கேட்ட நேரம்</string>
+    <string name="widget_plays_label">இசைத்தவை</string>
 </resources>

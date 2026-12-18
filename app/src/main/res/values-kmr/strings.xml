@@ -1314,4 +1314,11 @@
         <item quantity="one">Şopa tevahî nîşan bide (%1$d rêz)</item>
         <item quantity="other">Şopa tevahî nîşan bide (%1$d rêz)</item>
     </plurals>
+    <string name="widget_now_playing">Niha tê lêdan</string>
+    <string name="widget_up_next">Paşê tê lêdan</string>
+    <string name="widget_queue_empty">Piştî vê stranê tiştek di rêzê de nîne</string>
+    <string name="widget_open">Veke</string>
+    <string name="widget_last_30_days">30 rojên dawî</string>
+    <string name="widget_listening_time_label">Dema guhdariyê</string>
+    <string name="widget_plays_label">Lêdan</string>
 </resources>

@@ -1315,4 +1315,11 @@
         <item quantity="one">To\'liq izni ko\'rsatish (%1$d qator)</item>
         <item quantity="other">To\'liq izni ko\'rsatish (%1$d qator)</item>
     </plurals>
+    <string name="widget_now_playing">Hozir ijro etilmoqda</string>
+    <string name="widget_up_next">Navbatdagi</string>
+    <string name="widget_queue_empty">Bu qoʻshiqdan keyin navbatda hech narsa yoʻq</string>
+    <string name="widget_open">Ochish</string>
+    <string name="widget_last_30_days">Soʻnggi 30 kun</string>
+    <string name="widget_listening_time_label">Tinglash vaqti</string>
+    <string name="widget_plays_label">Ijrolar</string>
 </resources>

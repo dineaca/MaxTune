@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_description">حاضیردا چالینان آهنگی پخش ایداره دوگمه‌لری ایله گؤستریر</string>
-    <string name="widget_album_art_description">اوزان پخش ایداره دوگمه‌لری ایله آلبوم اۆز قاپاغی ویجئتی</string>
-    <string name="widget_now_playing_card_description">اۆز قاپاغی، ایرلیله‌ییش و پخش ایداره دوگمه‌لری ایله ایندی چالینان کارتی</string>
-    <string name="widget_playback_deck_description">اۆز قاپاغی، ایرلیله‌ییش و پخش ایداره دوگمه‌لری ایله بؤیوک ایندی چالینان پانئل</string>
-    <string name="widget_playback_capsule_description">اۆز قاپاغی، ایرلیله‌ییش و چالما دوگمه‌لری ایله ایفاده‌لی پخش کاپسولو</string>
-    <string name="widget_playback_spotlight_description">ایفاده‌لی پخش ایداره دوگمه‌لری ایله اۆز قاپاغی پروژکتور ویجئتی</string>
-    <string name="widget_playback_command_description">اۆز قاپاغی، ایرلیله‌ییش و آتلا دوگمه‌لری ایله ایداره‌یه اؤنجولوک وئرن پخش ویجئتی</string>
-    <string name="widget_listening_insights_description">سون آهنگلار، ژانرلار و تؤوصیه‌لرله دینله‌مه تحلیلی ویجئتی</string>
+    <string name="widget_description">شکیللی اۆز قاپاغی ایله اینجه پلیئر، تام پخش ایداره‌لرینه آچیلیر</string>
+    <string name="widget_album_art_description">بولانیق اۆز قاپاغی فونوندا چرچیوه‌لی آلبوم قاپاغی و چالما دوگمه‌سی</string>
+    <string name="widget_now_playing_card_description">اۆز قاپاغی رنگلرینده کارت؛ ترک بیلگیلری، ایرلیله‌ییش و پخش ایداره دوگمه‌لری ایله</string>
+    <string name="widget_playback_deck_description">فیرلانان پلاک شکلی، ترک بیلگیلری و پخش ایداره دوگمه‌لری</string>
+    <string name="widget_playback_capsule_description">دایره‌وی اۆز قاپاغی و چالما دوگمه‌سی ایله کاپسول شکیللی پلیئر</string>
+    <string name="widget_playback_spotlight_description">کناردان کنارا اۆز قاپاغی، آچیلاندا ترک بیلگیلری و ایداره دوگمه‌لری ایله</string>
+    <string name="widget_playback_command_description">ترک بیلگیلری ایله بؤیوک پخش دوگمه‌لری</string>
+    <string name="widget_listening_insights_description">دینله‌مه زامانی، چالینما سایی، سون آهنگلر، ژانرلار و تؤوصیه‌لر</string>
+    <string name="widget_artwork_now_playing_description">اۆز قاپاغی، ترک بیلگیلری و چالما دوگمه‌سی؛ بؤیوک اؤلچوده سون چالینانلار دا</string>
+    <string name="widget_mini_player_description">چالما دوگمه‌سی ایله کیچیک اۆز قاپاغی پلیئری</string>
+    <string name="widget_up_next_description">ایندیکی آهنگ و اوندان سونرا سیرادا اولان آهنگلر</string>
+    <string name="widget_recently_played_description">سون آهنگلرینیزین تورو؛ چالماق اۆچون بیرینه توخونون</string>
+    <string name="widget_artwork_now_playing_name">ایندی چالینیر</string>
+    <string name="widget_mini_player_name">مینی پلیئر</string>
+    <string name="widget_up_next_name">سونراکی</string>
+    <string name="widget_recently_played_name">سون چالینانلار</string>
+    <string name="widget_player_name">موسیقی پلیئری</string>
+    <string name="widget_album_art_name">آلبوم چرچیوه‌سی</string>
+    <string name="widget_now_playing_card_name">ایندی چالینان کارتی</string>
+    <string name="widget_playback_deck_name">پلاک پلیئری</string>
+    <string name="widget_playback_capsule_name">پخش کاپسولو</string>
+    <string name="widget_playback_spotlight_name">اۆز قاپاغی ویترینی</string>
+    <string name="widget_playback_command_name">پخش پولتو</string>
+    <string name="widget_listening_insights_name">دینله‌مه گونده‌لیگی</string>
 </resources>

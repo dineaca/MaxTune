@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_description">재생 컨트롤과 함께 현재 재생 중인 곡을 표시합니다</string>
-    <string name="widget_album_art_description">플로팅 재생 컨트롤이 있는 앨범 아트 위젯</string>
-    <string name="widget_now_playing_card_description">아트워크, 진행률, 재생 컨트롤이 있는 현재 재생 중 카드</string>
-    <string name="widget_playback_deck_description">아트워크, 진행률, 재생 컨트롤이 있는 대형 현재 재생 중 덱</string>
-    <string name="widget_playback_capsule_description">아트워크, 진행률, 재생 컨트롤이 있는 표현력 있는 재생 캡슐</string>
-    <string name="widget_playback_spotlight_description">표현력 있는 재생 컨트롤이 있는 아트워크 스포트라이트 위젯</string>
-    <string name="widget_playback_command_description">아트워크, 진행률, 건너뛰기 컨트롤이 있는 컨트롤 중심 재생 위젯</string>
-    <string name="widget_listening_insights_description">최근 노래, 장르, 추천 음악이 표시되는 감상 통계 위젯</string>
+    <string name="widget_description">모양이 적용된 앨범 아트가 있는 슬림 플레이어로, 전체 재생 컨트롤로 펼쳐집니다</string>
+    <string name="widget_album_art_description">흐린 배경 위에 액자처럼 놓인 앨범 커버와 재생 버튼</string>
+    <string name="widget_now_playing_card_description">앨범 아트 색상의 카드에 곡 정보, 진행률, 재생 컨트롤 표시</string>
+    <string name="widget_playback_deck_description">회전하는 레코드 아트와 곡 정보, 재생 컨트롤</string>
+    <string name="widget_playback_capsule_description">원형 앨범 아트와 재생 버튼이 있는 알약 모양 플레이어</string>
+    <string name="widget_playback_spotlight_description">화면을 가득 채운 앨범 아트와 곡 정보, 펼치면 재생 컨트롤 표시</string>
+    <string name="widget_playback_command_description">곡 정보와 큼직한 재생 버튼</string>
+    <string name="widget_listening_insights_description">감상 시간, 재생 횟수, 최근 노래, 장르, 추천</string>
+    <string name="widget_artwork_now_playing_description">앨범 아트, 곡 정보, 재생 버튼과 함께 크게 배치하면 최근 재생한 노래도 표시</string>
+    <string name="widget_mini_player_description">앨범 아트와 재생 버튼이 있는 작은 플레이어</string>
+    <string name="widget_up_next_description">현재 노래와 그 뒤에 대기 중인 노래</string>
+    <string name="widget_recently_played_description">최근 노래 그리드, 탭하여 재생</string>
+    <string name="widget_artwork_now_playing_name">재생 중</string>
+    <string name="widget_mini_player_name">미니 플레이어</string>
+    <string name="widget_up_next_name">다음에 재생</string>
+    <string name="widget_recently_played_name">최근 재생한 음악</string>
+    <string name="widget_player_name">음악 플레이어</string>
+    <string name="widget_album_art_name">앨범 액자</string>
+    <string name="widget_now_playing_card_name">재생 중 카드</string>
+    <string name="widget_playback_deck_name">레코드 플레이어</string>
+    <string name="widget_playback_capsule_name">재생 캡슐</string>
+    <string name="widget_playback_spotlight_name">앨범 아트 스포트라이트</string>
+    <string name="widget_playback_command_name">재생 리모컨</string>
+    <string name="widget_listening_insights_name">감상 일지</string>
 </resources>

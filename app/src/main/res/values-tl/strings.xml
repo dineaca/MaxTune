@@ -1314,4 +1314,11 @@
         <item quantity="one">Ipakita ang buong bakas (%1$d linya)</item>
         <item quantity="other">Ipakita ang buong bakas (%1$d na linya)</item>
     </plurals>
+    <string name="widget_now_playing">Kasalukuyang pinapatugtog</string>
+    <string name="widget_up_next">Susunod</string>
+    <string name="widget_queue_empty">Wala nang nakapila pagkatapos ng kantang ito</string>
+    <string name="widget_open">Buksan</string>
+    <string name="widget_last_30_days">Huling 30 araw</string>
+    <string name="widget_listening_time_label">Oras ng pakikinig</string>
+    <string name="widget_plays_label">Pinatugtog</string>
 </resources>

@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_description">Nampilake lagu sing lagi muter karo kontrol pemutaran</string>
-    <string name="widget_album_art_description">Widget sampul album karo kontrol pemutaran ngambang</string>
-    <string name="widget_now_playing_card_description">Kartu lagi muter karo sampul, kemajuan, lan kontrol pemutaran</string>
-    <string name="widget_playback_deck_description">Dek lagi muter gedhe karo sampul, kemajuan, lan kontrol pemutaran</string>
-    <string name="widget_playback_capsule_description">Kapsul pemutaran ekspresif karo sampul, kemajuan, lan kontrol puter</string>
-    <string name="widget_playback_spotlight_description">Widget sorotan sampul karo kontrol pemutaran ekspresif</string>
-    <string name="widget_playback_command_description">Widget pemutaran sing ngutamakake kontrol karo sampul, kemajuan, lan kontrol lewati</string>
-    <string name="widget_listening_insights_description">Widget wawasan pamirengan karo lagu anyar, genre, lan rekomendasi</string>
+    <string name="widget_description">Pamuter ramping kanthi sampul mawa wangun sing mekar dadi kontrol puter lengkap</string>
+    <string name="widget_album_art_description">Sampul album mawa pigura ing latar sampul sing burem, kanthi tombol puter</string>
+    <string name="widget_now_playing_card_description">Kertu kanthi warna sampul, rincian lagu, kemajuan, lan kontrol puter</string>
+    <string name="widget_playback_deck_description">Piringan ireng sing muter kanthi rincian lagu lan kontrol puter</string>
+    <string name="widget_playback_capsule_description">Pamuter wangun kapsul kanthi sampul bunder lan tombol puter</string>
+    <string name="widget_playback_spotlight_description">Sampul saka pinggir menyang pinggir kanthi rincian lagu lan kontrol nalika dijembarake</string>
+    <string name="widget_playback_command_description">Tombol puter gedhe kanthi rincian lagu</string>
+    <string name="widget_listening_insights_description">Wektu pamirengan, jumlah puteran, lagu anyar, genre, lan rekomendasi</string>
+    <string name="widget_artwork_now_playing_description">Sampul, rincian lagu, lan tombol puter, kanthi lagu sing lagi wae diputer nalika ukurane luwih gedhe</string>
+    <string name="widget_mini_player_description">Pamuter cilik kanthi sampul lan tombol puter</string>
+    <string name="widget_up_next_description">Lagu saiki lan lagu-lagu ing antrean sawise iku</string>
+    <string name="widget_recently_played_description">Kothak lagu-lagu anyarmu; tutul siji kanggo muter</string>
+    <string name="widget_artwork_now_playing_name">Lagi Dimainkan</string>
+    <string name="widget_mini_player_name">Pamuter mini</string>
+    <string name="widget_up_next_name">Sabanjure</string>
+    <string name="widget_recently_played_name">Lagi wae diputer</string>
+    <string name="widget_player_name">Pamuter musik</string>
+    <string name="widget_album_art_name">Pigura album</string>
+    <string name="widget_now_playing_card_name">Kertu lagi dimainkan</string>
+    <string name="widget_playback_deck_name">Piringan ireng</string>
+    <string name="widget_playback_capsule_name">Kapsul puter</string>
+    <string name="widget_playback_spotlight_name">Sorotan sampul</string>
+    <string name="widget_playback_command_name">Remot puter</string>
+    <string name="widget_listening_insights_name">Jurnal pamirengan</string>
 </resources>

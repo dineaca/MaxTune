@@ -1315,4 +1315,11 @@
         <item quantity="one">Tam izi göstər (%1$d sətir)</item>
         <item quantity="other">Tam izi göstər (%1$d sətir)</item>
     </plurals>
+    <string name="widget_now_playing">İndi səslənir</string>
+    <string name="widget_up_next">Növbəti</string>
+    <string name="widget_queue_empty">Bu mahnıdan sonra növbədə heç nə yoxdur</string>
+    <string name="widget_open">Aç</string>
+    <string name="widget_last_30_days">Son 30 gün</string>
+    <string name="widget_listening_time_label">Dinləmə vaxtı</string>
+    <string name="widget_plays_label">Dinləmə sayı</string>
 </resources>

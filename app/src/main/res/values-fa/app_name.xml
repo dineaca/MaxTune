@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_description">آهنگ در حال پخش را همراه با کنترل‌های پخش نمایش می‌دهد</string>
-    <string name="widget_album_art_description">ویجت تصویر آلبوم با کنترل‌های شناور پخش</string>
-    <string name="widget_now_playing_card_description">کارت در حال پخش با تصویر، پیشرفت و کنترل‌های پخش</string>
-    <string name="widget_playback_deck_description">دک بزرگ در حال پخش با تصویر، پیشرفت و کنترل‌های پخش</string>
-    <string name="widget_playback_capsule_description">کپسول گویای پخش با تصویر، پیشرفت و کنترل‌های پخش</string>
-    <string name="widget_playback_spotlight_description">ویجت کانونی تصویر با کنترل‌های گویای پخش</string>
-    <string name="widget_playback_command_description">ویجت پخش کنترل‌محور با تصویر، پیشرفت و کنترل‌های رد کردن</string>
-    <string name="widget_listening_insights_description">ویجت بینش شنیداری با آهنگ‌های اخیر، ژانرها و پیشنهادها</string>
+    <string name="widget_description">پخش‌کنندهٔ باریک با تصویر شکل‌دار که به کنترل‌های کامل پخش باز می‌شود</string>
+    <string name="widget_album_art_description">جلد آلبوم در قاب روی پس‌زمینهٔ تار از تصویر، همراه با دکمهٔ پخش</string>
+    <string name="widget_now_playing_card_description">کارت هم‌رنگ با تصویر، با جزئیات آهنگ، پیشرفت و کنترل‌های پخش</string>
+    <string name="widget_playback_deck_description">صفحهٔ گرامافون چرخان با جزئیات آهنگ و کنترل‌های پخش</string>
+    <string name="widget_playback_capsule_description">پخش‌کنندهٔ کپسولی با تصویر دایره‌ای و دکمهٔ پخش</string>
+    <string name="widget_playback_spotlight_description">تصویر لبه‌به‌لبه، با جزئیات آهنگ و کنترل‌ها هنگام باز شدن</string>
+    <string name="widget_playback_command_description">دکمه‌های بزرگ پخش همراه با جزئیات آهنگ</string>
+    <string name="widget_listening_insights_description">زمان شنیدن، دفعات پخش، آهنگ‌های اخیر، ژانرها و پیشنهادها</string>
+    <string name="widget_artwork_now_playing_description">تصویر، جزئیات آهنگ و دکمهٔ پخش، همراه با آهنگ‌های اخیراً پخش‌شده در اندازه‌های بزرگ‌تر</string>
+    <string name="widget_mini_player_description">پخش‌کنندهٔ کوچک با تصویر و دکمهٔ پخش</string>
+    <string name="widget_up_next_description">آهنگ فعلی و آهنگ‌هایی که پس از آن در صف هستند</string>
+    <string name="widget_recently_played_description">شبکه‌ای از آهنگ‌های اخیر شما؛ برای پخش، روی یکی ضربه بزنید</string>
+    <string name="widget_artwork_now_playing_name">در حال پخش</string>
+    <string name="widget_mini_player_name">مینی‌پلیر</string>
+    <string name="widget_up_next_name">بعدی</string>
+    <string name="widget_recently_played_name">اخیراً پخش شده</string>
+    <string name="widget_player_name">پخش‌کنندهٔ موسیقی</string>
+    <string name="widget_album_art_name">قاب آلبوم</string>
+    <string name="widget_now_playing_card_name">کارت در حال پخش</string>
+    <string name="widget_playback_deck_name">صفحهٔ گرامافون</string>
+    <string name="widget_playback_capsule_name">کپسول پخش</string>
+    <string name="widget_playback_spotlight_name">تصویر در کانون</string>
+    <string name="widget_playback_command_name">ریموت پخش</string>
+    <string name="widget_listening_insights_name">دفترچهٔ شنیدن</string>
 </resources>

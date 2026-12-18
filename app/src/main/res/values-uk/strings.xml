@@ -1355,4 +1355,11 @@
         <item quantity="many">Показати повне трасування (%1$d рядків)</item>
         <item quantity="other">Показати повне трасування (%1$d рядка)</item>
     </plurals>
+    <string name="widget_now_playing">Зараз грає</string>
+    <string name="widget_up_next">Далі в черзі</string>
+    <string name="widget_queue_empty">Після цієї пісні в черзі нічого немає</string>
+    <string name="widget_open">Відкрити</string>
+    <string name="widget_last_30_days">Останні 30 днів</string>
+    <string name="widget_listening_time_label">Час прослуховування</string>
+    <string name="widget_plays_label">Відтворено</string>
 </resources>

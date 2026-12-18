@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_description">Zeigt den aktuell laufenden Titel mit Wiedergabesteuerung</string>
-    <string name="widget_album_art_description">Albumcover-Widget mit schwebender Wiedergabesteuerung</string>
-    <string name="widget_now_playing_card_description">Karte „Aktuelle Wiedergabe“ mit Cover, Fortschritt und Wiedergabesteuerung</string>
-    <string name="widget_playback_deck_description">Großes Wiedergabe-Deck mit Cover, Fortschritt und Wiedergabesteuerung</string>
-    <string name="widget_playback_capsule_description">Ausdrucksstarke Wiedergabekapsel mit Cover, Fortschritt und Wiedergabesteuerung</string>
-    <string name="widget_playback_spotlight_description">Cover-Spotlight-Widget mit ausdrucksstarker Wiedergabesteuerung</string>
-    <string name="widget_playback_command_description">Steuerungsorientiertes Wiedergabe-Widget mit Cover, Fortschritt und Überspringen-Tasten</string>
-    <string name="widget_listening_insights_description">Höreinblicke-Widget mit zuletzt gehörten Songs, Genres und Empfehlungen</string>
+    <string name="widget_description">Schmaler Player mit geformtem Cover, der sich zur vollständigen Wiedergabesteuerung erweitert</string>
+    <string name="widget_album_art_description">Albumcover vor unscharfem Cover-Hintergrund mit Wiedergabetaste</string>
+    <string name="widget_now_playing_card_description">Karte in Cover-Farben mit Titeldetails, Fortschritt und Wiedergabesteuerung</string>
+    <string name="widget_playback_deck_description">Drehende Schallplatte mit Titeldetails und Wiedergabesteuerung</string>
+    <string name="widget_playback_capsule_description">Pillenförmiger Player mit rundem Cover und Wiedergabetaste</string>
+    <string name="widget_playback_spotlight_description">Randloses Cover mit Titeldetails und Steuerung im erweiterten Zustand</string>
+    <string name="widget_playback_command_description">Große Wiedergabetasten mit Titeldetails</string>
+    <string name="widget_listening_insights_description">Hörzeit, Wiedergaben, zuletzt gehörte Songs, Genres und Empfehlungen</string>
+    <string name="widget_artwork_now_playing_description">Cover, Titeldetails und Wiedergabetaste, in größeren Formaten mit zuletzt gespielten Songs</string>
+    <string name="widget_mini_player_description">Kleiner Cover-Player mit Wiedergabetaste</string>
+    <string name="widget_up_next_description">Der aktuelle Song und die danach eingereihten Songs</string>
+    <string name="widget_recently_played_description">Raster deiner letzten Songs; tippe auf einen, um ihn abzuspielen</string>
+    <string name="widget_artwork_now_playing_name">Läuft gerade</string>
+    <string name="widget_mini_player_name">Mini-Player</string>
+    <string name="widget_up_next_name">Als Nächstes</string>
+    <string name="widget_recently_played_name">Kürzlich gespielt</string>
+    <string name="widget_player_name">Musikplayer</string>
+    <string name="widget_album_art_name">Albumrahmen</string>
+    <string name="widget_now_playing_card_name">Karte „Läuft gerade“</string>
+    <string name="widget_playback_deck_name">Plattenspieler</string>
+    <string name="widget_playback_capsule_name">Wiedergabekapsel</string>
+    <string name="widget_playback_spotlight_name">Cover-Spotlight</string>
+    <string name="widget_playback_command_name">Fernbedienung</string>
+    <string name="widget_listening_insights_name">Hörtagebuch</string>
 </resources>

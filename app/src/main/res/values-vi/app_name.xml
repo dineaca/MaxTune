@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_description">Hiển thị bài hát đang phát với các điều khiển phát lại</string>
-    <string name="widget_album_art_description">Widget ảnh bìa album với điều khiển phát lại nổi</string>
-    <string name="widget_now_playing_card_description">Thẻ đang phát với ảnh bìa, tiến trình và điều khiển phát lại</string>
-    <string name="widget_playback_deck_description">Màn hình đang phát lớn với ảnh bìa, tiến trình và điều khiển phát lại</string>
-    <string name="widget_playback_capsule_description">Viên nang phát lại biểu cảm với ảnh bìa, tiến trình và điều khiển phát</string>
-    <string name="widget_playback_spotlight_description">Widget spotlight ảnh bìa với điều khiển phát lại biểu cảm</string>
-    <string name="widget_playback_command_description">Widget phát lại ưu tiên điều khiển với ảnh bìa, tiến trình và nút bỏ qua</string>
-    <string name="widget_listening_insights_description">Widget thông tin chi tiết nghe nhạc với các bài hát gần đây, thể loại và đề xuất</string>
+    <string name="widget_description">Trình phát gọn với ảnh bìa tạo hình, mở rộng thành bộ điều khiển phát đầy đủ</string>
+    <string name="widget_album_art_description">Ảnh bìa album đặt trong khung trên nền ảnh bìa làm mờ, kèm nút phát</string>
+    <string name="widget_now_playing_card_description">Thẻ nhuộm màu theo ảnh bìa với thông tin bài hát, tiến trình và điều khiển phát</string>
+    <string name="widget_playback_deck_description">Ảnh bìa dạng đĩa than xoay tròn với thông tin bài hát và điều khiển phát</string>
+    <string name="widget_playback_capsule_description">Trình phát hình viên nang với ảnh bìa tròn và nút phát</string>
+    <string name="widget_playback_spotlight_description">Ảnh bìa tràn viền với thông tin bài hát và điều khiển khi mở rộng</string>
+    <string name="widget_playback_command_description">Nút phát cỡ lớn kèm thông tin bài hát</string>
+    <string name="widget_listening_insights_description">Thời gian nghe, lượt phát, bài hát gần đây, thể loại và đề xuất</string>
+    <string name="widget_artwork_now_playing_description">Ảnh bìa, thông tin bài hát và nút phát, kèm các bài đã phát gần đây khi ở kích thước lớn hơn</string>
+    <string name="widget_mini_player_description">Trình phát nhỏ với ảnh bìa và nút phát</string>
+    <string name="widget_up_next_description">Bài hát hiện tại và các bài trong hàng đợi sau đó</string>
+    <string name="widget_recently_played_description">Lưới các bài hát gần đây của bạn; nhấn vào một bài để phát</string>
+    <string name="widget_artwork_now_playing_name">Đang phát</string>
+    <string name="widget_mini_player_name">Trình phát mini</string>
+    <string name="widget_up_next_name">Tiếp theo</string>
+    <string name="widget_recently_played_name">Đã phát gần đây</string>
+    <string name="widget_player_name">Trình phát nhạc</string>
+    <string name="widget_album_art_name">Khung album</string>
+    <string name="widget_now_playing_card_name">Thẻ đang phát</string>
+    <string name="widget_playback_deck_name">Đầu đĩa than</string>
+    <string name="widget_playback_capsule_name">Viên nang phát nhạc</string>
+    <string name="widget_playback_spotlight_name">Ảnh bìa nổi bật</string>
+    <string name="widget_playback_command_name">Điều khiển phát</string>
+    <string name="widget_listening_insights_name">Nhật ký nghe nhạc</string>
 </resources>

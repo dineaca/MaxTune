@@ -1314,4 +1314,11 @@
         <item quantity="one">සම්පූර්ණ ට්‍රේස් පෙන්වන්න (පේළි %1$d)</item>
         <item quantity="other">සම්පූර්ණ ට්‍රේස් පෙන්වන්න (පේළි %1$d)</item>
     </plurals>
+    <string name="widget_now_playing">දැන් ප්ලේ වෙන්නේ</string>
+    <string name="widget_up_next">ඊළඟට</string>
+    <string name="widget_queue_empty">මෙම ගීතයෙන් පසු පෝලිමේ කිසිවක් නැත</string>
+    <string name="widget_open">විවෘත කරන්න</string>
+    <string name="widget_last_30_days">පසුගිය දින 30</string>
+    <string name="widget_listening_time_label">සවන් දුන් කාලය</string>
+    <string name="widget_plays_label">ප්ලේ කළ වාර</string>
 </resources>

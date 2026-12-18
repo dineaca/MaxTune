@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_description">தற்போது இசைக்கும் பாடலை இசைத்தல் கட்டுப்பாடுகளுடன் காட்டும்</string>
-    <string name="widget_album_art_description">மிதக்கும் இசைத்தல் கட்டுப்பாடுகளுடன் இசைத் தொகுப்பு ஆர்ட் விட்ஜெட்</string>
-    <string name="widget_now_playing_card_description">ஆர்ட்வொர்க், முன்னேற்றம் மற்றும் இசைத்தல் கட்டுப்பாடுகளுடன் இப்போது இசைக்கும் அட்டை</string>
-    <string name="widget_playback_deck_description">ஆர்ட்வொர்க், முன்னேற்றம் மற்றும் இசைத்தல் கட்டுப்பாடுகளுடன் பெரிய இப்போது இசைக்கும் டெக்</string>
-    <string name="widget_playback_capsule_description">ஆர்ட்வொர்க், முன்னேற்றம் மற்றும் இசைக்கும் கட்டுப்பாடுகளுடன் வெளிப்பாட்டு இசைத்தல் கேப்சூல்</string>
-    <string name="widget_playback_spotlight_description">வெளிப்பாட்டு இசைத்தல் கட்டுப்பாடுகளுடன் ஆர்ட்வொர்க் ஸ்பாட்லைட் விட்ஜெட்</string>
-    <string name="widget_playback_command_description">ஆர்ட்வொர்க், முன்னேற்றம் மற்றும் தவிர்க்கும் கட்டுப்பாடுகளுடன் கட்டுப்பாடு-முதன்மை இசைத்தல் விட்ஜெட்</string>
-    <string name="widget_listening_insights_description">சமீபத்திய பாடல்கள், வகைகள் மற்றும் பரிந்துரைகளுடன் கேட்கும் நுண்ணறிவு விட்ஜெட்</string>
+    <string name="widget_description">வடிவமைக்கப்பட்ட ஆர்ட்வொர்க்குடன் கூடிய மெலிதான பிளேயர், முழு இசைத்தல் கட்டுப்பாடுகளாக விரிவடையும்</string>
+    <string name="widget_album_art_description">மங்கலான ஆர்ட்வொர்க் பின்னணியில் சட்டமிட்ட ஆல்பம் அட்டை, இசை பொத்தானுடன்</string>
+    <string name="widget_now_playing_card_description">ஆர்ட்வொர்க் நிறச்சாயலில் டிராக் விவரங்கள், முன்னேற்றம், இசைத்தல் கட்டுப்பாடுகள் கொண்ட அட்டை</string>
+    <string name="widget_playback_deck_description">டிராக் விவரங்கள் மற்றும் இசைத்தல் கட்டுப்பாடுகளுடன் சுழலும் இசைத்தட்டு ஆர்ட்வொர்க்</string>
+    <string name="widget_playback_capsule_description">வட்ட ஆர்ட்வொர்க் மற்றும் இசை பொத்தானுடன் மாத்திரை வடிவ பிளேயர்</string>
+    <string name="widget_playback_spotlight_description">விரிவாக்கும்போது டிராக் விவரங்களும் கட்டுப்பாடுகளும் கொண்ட, விளிம்பு முதல் விளிம்பு வரையிலான ஆர்ட்வொர்க்</string>
+    <string name="widget_playback_command_description">டிராக் விவரங்களுடன் பெரிய இசைத்தல் பொத்தான்கள்</string>
+    <string name="widget_listening_insights_description">கேட்ட நேரம், இசைத்தல்கள், சமீபத்திய பாடல்கள், வகைகள் மற்றும் பரிந்துரைகள்</string>
+    <string name="widget_artwork_now_playing_description">ஆர்ட்வொர்க், டிராக் விவரங்கள், இசை பொத்தான்; பெரிய அளவில் சமீபத்தில் இசைத்த பாடல்களும்</string>
+    <string name="widget_mini_player_description">ஆர்ட்வொர்க் மற்றும் இசை பொத்தானுடன் சிறிய பிளேயர்</string>
+    <string name="widget_up_next_description">தற்போதைய பாடலும் அதன் பிறகு வரிசையில் உள்ள பாடல்களும்</string>
+    <string name="widget_recently_played_description">உங்கள் சமீபத்திய பாடல்களின் கட்டம்; இசைக்க ஒன்றைத் தட்டவும்</string>
+    <string name="widget_artwork_now_playing_name">இப்போது இசைக்கிறது</string>
+    <string name="widget_mini_player_name">மினி பிளேயர்</string>
+    <string name="widget_up_next_name">அடுத்து வருவது</string>
+    <string name="widget_recently_played_name">சமீபத்தில் இசைத்தவை</string>
+    <string name="widget_player_name">இசை பிளேயர்</string>
+    <string name="widget_album_art_name">ஆல்பம் சட்டம்</string>
+    <string name="widget_now_playing_card_name">இப்போது இசைக்கிறது அட்டை</string>
+    <string name="widget_playback_deck_name">இசைத்தட்டு டெக்</string>
+    <string name="widget_playback_capsule_name">இசைத்தல் கேப்சூல்</string>
+    <string name="widget_playback_spotlight_name">ஆர்ட்வொர்க் ஸ்பாட்லைட்</string>
+    <string name="widget_playback_command_name">இசைத்தல் ரிமோட்</string>
+    <string name="widget_listening_insights_name">கேட்டல் நாட்குறிப்பு</string>
 </resources>

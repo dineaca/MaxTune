@@ -1335,4 +1335,11 @@
         <item quantity="few">Afișează urmărirea completă (%1$d rânduri)</item>
         <item quantity="other">Afișează urmărirea completă (%1$d de rânduri)</item>
     </plurals>
+    <string name="widget_now_playing">În redare acum</string>
+    <string name="widget_up_next">Urmează</string>
+    <string name="widget_queue_empty">Nimic în coadă după această melodie</string>
+    <string name="widget_open">Deschide</string>
+    <string name="widget_last_30_days">Ultimele 30 de zile</string>
+    <string name="widget_listening_time_label">Timp de ascultare</string>
+    <string name="widget_plays_label">Redări</string>
 </resources>

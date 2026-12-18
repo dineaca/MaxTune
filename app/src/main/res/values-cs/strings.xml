@@ -1355,4 +1355,11 @@
         <item quantity="many">Zobrazit celý výpis (%1$d řádku)</item>
         <item quantity="other">Zobrazit celý výpis (%1$d řádků)</item>
     </plurals>
+    <string name="widget_now_playing">Právě hraje</string>
+    <string name="widget_up_next">Další v pořadí</string>
+    <string name="widget_queue_empty">Po této skladbě není ve frontě nic</string>
+    <string name="widget_open">Otevřít</string>
+    <string name="widget_last_30_days">Posledních 30 dní</string>
+    <string name="widget_listening_time_label">Doba poslechu</string>
+    <string name="widget_plays_label">Přehráno</string>
 </resources>

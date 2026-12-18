@@ -1396,4 +1396,11 @@
         <item quantity="many">عرض التتبع الكامل (%1$d سطرًا)</item>
         <item quantity="other">عرض التتبع الكامل (%1$d سطر)</item>
     </plurals>
+    <string name="widget_now_playing">يتم التشغيل الآن</string>
+    <string name="widget_up_next">التالي</string>
+    <string name="widget_queue_empty">لا شيء في قائمة الانتظار بعد هذه الأغنية</string>
+    <string name="widget_open">فتح</string>
+    <string name="widget_last_30_days">آخر 30 يومًا</string>
+    <string name="widget_listening_time_label">وقت الاستماع</string>
+    <string name="widget_plays_label">مرات التشغيل</string>
 </resources>

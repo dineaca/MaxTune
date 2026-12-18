@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_description">Zobrazuje aktuálně přehrávanou skladbu s ovládáním přehrávání</string>
-    <string name="widget_album_art_description">Widget s obalem alba a plovoucím ovládáním přehrávání</string>
-    <string name="widget_now_playing_card_description">Karta aktuálně přehrávané skladby s obrázkem, průběhem a ovládáním přehrávání</string>
-    <string name="widget_playback_deck_description">Velký panel aktuálně přehrávané skladby s obrázkem, průběhem a ovládáním přehrávání</string>
-    <string name="widget_playback_capsule_description">Výrazná kapsle přehrávání s obrázkem, průběhem a ovládáním přehrávání</string>
-    <string name="widget_playback_spotlight_description">Widget s výrazným obrázkem a expresivním ovládáním přehrávání</string>
-    <string name="widget_playback_command_description">Widget přehrávání zaměřený na ovládání s obrázkem, průběhem a ovládáním přeskočení</string>
-    <string name="widget_listening_insights_description">Widget s přehledem poslechu, nedávnými skladbami, žánry a doporučeními</string>
+    <string name="widget_description">Úzký přehrávač s tvarovaným obrázkem, který se rozbalí do úplného ovládání přehrávání</string>
+    <string name="widget_album_art_description">Obal alba zarámovaný na rozmazaném pozadí z obrázku, s tlačítkem přehrávání</string>
+    <string name="widget_now_playing_card_description">Karta v barvách obrázku s údaji o skladbě, průběhem a ovládáním přehrávání</string>
+    <string name="widget_playback_deck_description">Otáčející se gramofonová deska s údaji o skladbě a ovládáním přehrávání</string>
+    <string name="widget_playback_capsule_description">Přehrávač ve tvaru kapsle s kulatým obrázkem a tlačítkem přehrávání</string>
+    <string name="widget_playback_spotlight_description">Obrázek přes celou plochu, po rozbalení s údaji o skladbě a ovládáním</string>
+    <string name="widget_playback_command_description">Velká tlačítka přehrávání s údaji o skladbě</string>
+    <string name="widget_listening_insights_description">Doba poslechu, přehrání, nedávné skladby, žánry a doporučení</string>
+    <string name="widget_artwork_now_playing_description">Obrázek, údaje o skladbě a tlačítko přehrávání, ve větší velikosti i naposledy přehrané skladby</string>
+    <string name="widget_mini_player_description">Malý přehrávač s obrázkem a tlačítkem přehrávání</string>
+    <string name="widget_up_next_description">Aktuální skladba a skladby zařazené ve frontě po ní</string>
+    <string name="widget_recently_played_description">Mřížka nedávných skladeb; klepnutím skladbu přehrajete</string>
+    <string name="widget_artwork_now_playing_name">Právě hraje</string>
+    <string name="widget_mini_player_name">Minipřehrávač</string>
+    <string name="widget_up_next_name">Další v pořadí</string>
+    <string name="widget_recently_played_name">Naposledy přehráno</string>
+    <string name="widget_player_name">Hudební přehrávač</string>
+    <string name="widget_album_art_name">Rámeček alba</string>
+    <string name="widget_now_playing_card_name">Karta Právě hraje</string>
+    <string name="widget_playback_deck_name">Gramofon</string>
+    <string name="widget_playback_capsule_name">Kapsle přehrávání</string>
+    <string name="widget_playback_spotlight_name">Obrázek v popředí</string>
+    <string name="widget_playback_command_name">Dálkové ovládání</string>
+    <string name="widget_listening_insights_name">Deník poslechu</string>
 </resources>

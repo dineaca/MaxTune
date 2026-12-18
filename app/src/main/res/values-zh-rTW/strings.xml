@@ -1296,4 +1296,11 @@
     <plurals name="crash_report_show_full_trace">
         <item quantity="other">顯示完整追蹤（%1$d 行）</item>
     </plurals>
+    <string name="widget_now_playing">正在播放</string>
+    <string name="widget_up_next">即將播放</string>
+    <string name="widget_queue_empty">這首歌曲之後的佇列是空的</string>
+    <string name="widget_open">開啟</string>
+    <string name="widget_last_30_days">過去 30 天</string>
+    <string name="widget_listening_time_label">聆聽時間</string>
+    <string name="widget_plays_label">播放次數</string>
 </resources>
