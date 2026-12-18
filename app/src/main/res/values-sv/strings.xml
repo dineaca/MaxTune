@@ -1255,4 +1255,6 @@
     <string name="modules_session_verify">Verifiera anslutning</string>
     <string name="modules_session_connected">Modulanslutningen är verifierad</string>
     <string name="modules_session_failed">Modulverifieringen misslyckades eller har gått ut. Öppna modulinställningarna för att försöka igen.</string>
+    <string name="enable_binimum_lyrics">Aktivera låttexter från Binimum</string>
+    <string name="enable_lrcred_lyrics">Aktivera låttexter från lrc.red</string>
 </resources>

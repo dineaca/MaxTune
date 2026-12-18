@@ -1257,4 +1257,6 @@
     <string name="modules_session_verify">सम्पर्कं सत्यापयतु</string>
     <string name="modules_session_connected">मॉड्यूल्-सम्पर्कः सत्यापितः</string>
     <string name="modules_session_failed">मॉड्यूल्-सत्यापनं विफलम् अथवा समाप्तम्। पुनः प्रयत्नाय मॉड्यूल्-विन्यासान् उद्घाटयतु।</string>
+    <string name="enable_binimum_lyrics">Binimum गीतपङ्क्तीः सक्रियाः करोतु</string>
+    <string name="enable_lrcred_lyrics">lrc.red गीतपङ्क्तीः सक्रियाः करोतु</string>
 </resources>

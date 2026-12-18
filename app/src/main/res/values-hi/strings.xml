@@ -1256,4 +1256,6 @@
     <string name="modules_session_verify">कनेक्शन सत्यापित करें</string>
     <string name="modules_session_connected">मॉड्यूल कनेक्शन सत्यापित हुआ</string>
     <string name="modules_session_failed">मॉड्यूल सत्यापन विफल हुआ या समाप्त हो गया। फिर से कोशिश करने के लिए मॉड्यूल सेटिंग्स खोलें।</string>
+    <string name="enable_binimum_lyrics">Binimum गीत के बोल चालू करें</string>
+    <string name="enable_lrcred_lyrics">lrc.red गीत के बोल चालू करें</string>
 </resources>

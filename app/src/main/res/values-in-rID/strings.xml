@@ -1239,4 +1239,6 @@
     <string name="modules_session_verify">Verifikasi koneksi</string>
     <string name="modules_session_connected">Koneksi modul terverifikasi</string>
     <string name="modules_session_failed">Verifikasi modul gagal atau kedaluwarsa. Buka pengaturan modul untuk mencoba lagi.</string>
+    <string name="enable_binimum_lyrics">Aktifkan lirik Binimum</string>
+    <string name="enable_lrcred_lyrics">Aktifkan lirik lrc.red</string>
 </resources>

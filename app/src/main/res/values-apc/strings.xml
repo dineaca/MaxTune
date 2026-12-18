@@ -1324,4 +1324,6 @@
     <string name="modules_session_verify">تحقّق من الاتصال</string>
     <string name="modules_session_connected">تم التحقق من اتصال الوحدة</string>
     <string name="modules_session_failed">فشل التحقق من الوحدة أو انتهت صلاحيته. افتح إعدادات الوحدة وجرّب مرة تانية.</string>
+    <string name="enable_binimum_lyrics">تفعيل كلمات Binimum</string>
+    <string name="enable_lrcred_lyrics">تفعيل كلمات lrc.red</string>
 </resources>

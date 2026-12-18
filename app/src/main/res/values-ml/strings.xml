@@ -1256,4 +1256,6 @@
     <string name="modules_session_verify">കണക്ഷൻ പരിശോധിക്കുക</string>
     <string name="modules_session_connected">മൊഡ്യൂൾ കണക്ഷൻ സ്ഥിരീകരിച്ചു</string>
     <string name="modules_session_failed">മൊഡ്യൂൾ സ്ഥിരീകരണം പരാജയപ്പെട്ടു അല്ലെങ്കിൽ കാലഹരണപ്പെട്ടു. വീണ്ടും ശ്രമിക്കാൻ മൊഡ്യൂൾ ക്രമീകരണങ്ങൾ തുറക്കുക.</string>
+    <string name="enable_binimum_lyrics">Binimum വരികൾ പ്രവർത്തനക്ഷമമാക്കുക</string>
+    <string name="enable_lrcred_lyrics">lrc.red വരികൾ പ്രവർത്തനക്ഷമമാക്കുക</string>
 </resources>

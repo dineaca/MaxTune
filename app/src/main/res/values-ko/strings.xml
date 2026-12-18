@@ -1240,4 +1240,6 @@
     <string name="modules_session_verify">연결 확인</string>
     <string name="modules_session_connected">모듈 연결이 확인됨</string>
     <string name="modules_session_failed">모듈 확인에 실패했거나 만료되었습니다. 모듈 설정을 열어 다시 시도하세요.</string>
+    <string name="enable_binimum_lyrics">Binimum 가사 사용</string>
+    <string name="enable_lrcred_lyrics">lrc.red 가사 사용</string>
 </resources>

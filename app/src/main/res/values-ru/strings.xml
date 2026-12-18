@@ -1290,4 +1290,6 @@
     <string name="modules_session_verify">Проверить подключение</string>
     <string name="modules_session_connected">Подключение модуля подтверждено</string>
     <string name="modules_session_failed">Не удалось проверить модуль, или срок проверки истёк. Откройте настройки модуля и повторите попытку.</string>
+    <string name="enable_binimum_lyrics">Включить тексты Binimum</string>
+    <string name="enable_lrcred_lyrics">Включить тексты lrc.red</string>
 </resources>

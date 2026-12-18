@@ -1273,4 +1273,6 @@
     <string name="modules_session_verify">Vérifier la connexion</string>
     <string name="modules_session_connected">Connexion du module vérifiée</string>
     <string name="modules_session_failed">La vérification du module a échoué ou a expiré. Ouvrez les paramètres du module pour réessayer.</string>
+    <string name="enable_binimum_lyrics">Activer les paroles de Binimum</string>
+    <string name="enable_lrcred_lyrics">Activer les paroles de lrc.red</string>
 </resources>

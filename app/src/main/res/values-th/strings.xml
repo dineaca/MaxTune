@@ -1240,4 +1240,6 @@
     <string name="modules_session_verify">ยืนยันการเชื่อมต่อ</string>
     <string name="modules_session_connected">ยืนยันการเชื่อมต่อโมดูลแล้ว</string>
     <string name="modules_session_failed">การยืนยันโมดูลล้มเหลวหรือหมดอายุ เปิดการตั้งค่าโมดูลเพื่อลองอีกครั้ง</string>
+    <string name="enable_binimum_lyrics">เปิดใช้งานเนื้อเพลง Binimum</string>
+    <string name="enable_lrcred_lyrics">เปิดใช้งานเนื้อเพลง lrc.red</string>
 </resources>

@@ -1255,4 +1255,6 @@
     <string name="modules_session_verify">باغلانتینی یوخلا</string>
     <string name="modules_session_connected">ماژول باغلانتیسی تأیید اولدو</string>
     <string name="modules_session_failed">ماژولون تأییدی آلینمادی یا مدتی بیتدی. یئنیدن چالیشماق اوچون ماژول تنظیملرینی آچین.</string>
+    <string name="enable_binimum_lyrics">Binimum آهنگ سؤزلرینی فعال ائت</string>
+    <string name="enable_lrcred_lyrics">lrc.red آهنگ سؤزلرینی فعال ائت</string>
 </resources>

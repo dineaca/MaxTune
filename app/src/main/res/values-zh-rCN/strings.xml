@@ -1240,4 +1240,6 @@
     <string name="modules_session_verify">验证连接</string>
     <string name="modules_session_connected">模块连接已验证</string>
     <string name="modules_session_failed">模块验证失败或已过期。请打开模块设置后重试。</string>
+    <string name="enable_binimum_lyrics">启用 Binimum 歌词</string>
+    <string name="enable_lrcred_lyrics">启用 lrc.red 歌词</string>
 </resources>

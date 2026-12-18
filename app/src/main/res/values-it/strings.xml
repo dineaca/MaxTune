@@ -1258,4 +1258,6 @@
     <string name="modules_session_verify">Verifica connessione</string>
     <string name="modules_session_connected">Connessione del modulo verificata</string>
     <string name="modules_session_failed">Verifica del modulo non riuscita o scaduta. Apri le impostazioni del modulo per riprovare.</string>
+    <string name="enable_binimum_lyrics">Abilita i testi Binimum</string>
+    <string name="enable_lrcred_lyrics">Abilita i testi lrc.red</string>
 </resources>

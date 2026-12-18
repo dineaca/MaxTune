@@ -1250,4 +1250,6 @@
     <string name="modules_session_verify">接続を確認</string>
     <string name="modules_session_connected">モジュールの接続を確認しました</string>
     <string name="modules_session_failed">モジュールの確認に失敗したか、期限切れです。モジュール設定を開いてもう一度お試しください。</string>
+    <string name="enable_binimum_lyrics">ビニマムの歌詞を有効にする</string>
+    <string name="enable_lrcred_lyrics">lrc.red の歌詞を有効にする</string>
 </resources>

@@ -1290,4 +1290,6 @@
     <string name="modules_session_verify">Zweryfikuj połączenie</string>
     <string name="modules_session_connected">Połączenie modułu zweryfikowane</string>
     <string name="modules_session_failed">Weryfikacja modułu nie powiodła się lub wygasła. Otwórz ustawienia modułu i spróbuj ponownie.</string>
+    <string name="enable_binimum_lyrics">Włącz teksty Binimum</string>
+    <string name="enable_lrcred_lyrics">Włącz teksty lrc.red</string>
 </resources>

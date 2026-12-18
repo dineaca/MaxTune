@@ -1255,4 +1255,6 @@
     <string name="modules_session_verify">Verìfica sa connessione</string>
     <string name="modules_session_connected">Connessione de su mòdulu verificada</string>
     <string name="modules_session_failed">Sa verìfica de su mòdulu est faddida o iscadida. Aberi is impostatziones de is mòdulos pro torrare a proare.</string>
+    <string name="enable_binimum_lyrics">Ativa is testos de Binimum</string>
+    <string name="enable_lrcred_lyrics">Ativa is testos de lrc.red</string>
 </resources>

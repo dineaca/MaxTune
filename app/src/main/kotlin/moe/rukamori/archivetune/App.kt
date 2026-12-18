@@ -46,6 +46,7 @@ import moe.rukamori.archivetune.extensions.*
 import moe.rukamori.archivetune.gatekeeper.GatekeeperResult
 import moe.rukamori.archivetune.gatekeeper.RunGatekeeperCheckUseCase
 import moe.rukamori.archivetune.innertube.YouTube
+import moe.rukamori.archivetune.lrcred.LrcRed
 import moe.rukamori.archivetune.innertube.models.YouTubeLocale
 import moe.rukamori.archivetune.kugou.KuGou
 import moe.rukamori.archivetune.lastfm.LastFM
@@ -268,6 +269,7 @@ class App :
     private fun initializeCriticalSync() {
         startCanvasPolicy.start(applicationScope)
         PaxsenixLyrics.setUserAgent("MaxTune", BuildConfig.VERSION_NAME)
+        LrcRed.setUserAgent("MaxTune", BuildConfig.VERSION_NAME)
 
         val locale = Locale.getDefault()
         val languageTag = locale.toLanguageTag().replace("-Hant", "")

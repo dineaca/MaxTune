@@ -1256,4 +1256,6 @@
     <string name="modules_session_verify">Bağlantını yoxla</string>
     <string name="modules_session_connected">Modul bağlantısı təsdiqləndi</string>
     <string name="modules_session_failed">Modulun təsdiqi alınmadı və ya müddəti bitdi. Yenidən cəhd etmək üçün modul ayarlarını açın.</string>
+    <string name="enable_binimum_lyrics">Binimum mahnı sözlərini aktiv et</string>
+    <string name="enable_lrcred_lyrics">lrc.red mahnı sözlərini aktiv et</string>
 </resources>

@@ -1240,4 +1240,6 @@
     <string name="modules_session_verify">驗證連線</string>
     <string name="modules_session_connected">模組連線已驗證</string>
     <string name="modules_session_failed">模組驗證失敗或已過期。請開啟模組設定後再試一次。</string>
+    <string name="enable_binimum_lyrics">啟用 Binimum 歌詞</string>
+    <string name="enable_lrcred_lyrics">啟用 lrc.red 歌詞</string>
 </resources>

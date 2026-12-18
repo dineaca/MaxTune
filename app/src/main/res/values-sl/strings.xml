@@ -1290,4 +1290,6 @@
     <string name="modules_session_verify">Preveri povezavo</string>
     <string name="modules_session_connected">Povezava modula preverjena</string>
     <string name="modules_session_failed">Preverjanje modula ni uspelo ali je poteklo. Odprite nastavitve modula in poskusite znova.</string>
+    <string name="enable_binimum_lyrics">Omogoči besedila Binimum</string>
+    <string name="enable_lrcred_lyrics">Omogoči besedila lrc.red</string>
 </resources>

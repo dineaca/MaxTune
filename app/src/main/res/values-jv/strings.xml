@@ -1240,4 +1240,6 @@
     <string name="modules_session_verify">Verifikasi sambungan</string>
     <string name="modules_session_connected">Sambungan modul wis diverifikasi</string>
     <string name="modules_session_failed">Verifikasi modul gagal utawa kadaluwarsa. Bukak setelan modul kanggo njajal maneh.</string>
+    <string name="enable_binimum_lyrics">Aktifake lirik Binimum</string>
+    <string name="enable_lrcred_lyrics">Aktifake lirik lrc.red</string>
 </resources>

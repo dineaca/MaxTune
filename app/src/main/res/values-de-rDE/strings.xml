@@ -1256,4 +1256,6 @@
     <string name="modules_session_verify">Verbindung prüfen</string>
     <string name="modules_session_connected">Modulverbindung bestätigt</string>
     <string name="modules_session_failed">Die Modulprüfung ist fehlgeschlagen oder abgelaufen. Öffne die Moduleinstellungen, um es erneut zu versuchen.</string>
+    <string name="enable_binimum_lyrics">Binimum-Songtexte aktivieren</string>
+    <string name="enable_lrcred_lyrics">lrc.red-Songtexte aktivieren</string>
 </resources>

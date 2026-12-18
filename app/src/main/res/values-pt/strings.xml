@@ -1272,4 +1272,6 @@
     <string name="modules_session_verify">Verificar ligação</string>
     <string name="modules_session_connected">Ligação do módulo verificada</string>
     <string name="modules_session_failed">A verificação do módulo falhou ou expirou. Abra as definições do módulo para tentar novamente.</string>
+    <string name="enable_binimum_lyrics">Ativar letras do Binimum</string>
+    <string name="enable_lrcred_lyrics">Ativar letras do lrc.red</string>
 </resources>
