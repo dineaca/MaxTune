@@ -1258,4 +1258,5 @@
     <string name="modules_session_failed">Modulni tasdiqlash amalga oshmadi yoki muddati tugadi. Qayta urinish uchun modul sozlamalarini oching.</string>
     <string name="enable_binimum_lyrics">Binimum qo\'shiq matnini yoqish</string>
     <string name="enable_lrcred_lyrics">lrc.red qo\'shiq matnini yoqish</string>
+    <string name="show_lyrics_translation">Tarjimani ko‘rsatish</string>
 </resources>

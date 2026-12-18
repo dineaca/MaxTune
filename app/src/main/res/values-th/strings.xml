@@ -1242,4 +1242,5 @@
     <string name="modules_session_failed">การยืนยันโมดูลล้มเหลวหรือหมดอายุ เปิดการตั้งค่าโมดูลเพื่อลองอีกครั้ง</string>
     <string name="enable_binimum_lyrics">เปิดใช้งานเนื้อเพลง Binimum</string>
     <string name="enable_lrcred_lyrics">เปิดใช้งานเนื้อเพลง lrc.red</string>
+    <string name="show_lyrics_translation">แสดงคำแปล</string>
 </resources>

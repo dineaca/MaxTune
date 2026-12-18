@@ -1241,4 +1241,5 @@
     <string name="modules_session_failed">Verifikasi modul gagal atau kedaluwarsa. Buka pengaturan modul untuk mencoba lagi.</string>
     <string name="enable_binimum_lyrics">Aktifkan lirik Binimum</string>
     <string name="enable_lrcred_lyrics">Aktifkan lirik lrc.red</string>
+    <string name="show_lyrics_translation">Tampilkan terjemahan</string>
 </resources>

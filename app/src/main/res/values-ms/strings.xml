@@ -1240,4 +1240,5 @@
     <string name="modules_session_failed">Pengesahan modul gagal atau telah tamat tempoh. Buka tetapan modul untuk mencuba lagi.</string>
     <string name="enable_binimum_lyrics">Dayakan lirik Binimum</string>
     <string name="enable_lrcred_lyrics">Dayakan lirik lrc.red</string>
+    <string name="show_lyrics_translation">Tunjukkan terjemahan</string>
 </resources>

@@ -1257,4 +1257,5 @@
     <string name="modules_session_failed">A modul ellenőrzése sikertelen volt vagy lejárt. Nyisd meg a modul beállításait, és próbáld újra.</string>
     <string name="enable_binimum_lyrics">Binimum dalszöveg engedélyezése</string>
     <string name="enable_lrcred_lyrics">lrc.red dalszöveg engedélyezése</string>
+    <string name="show_lyrics_translation">Fordítás megjelenítése</string>
 </resources>

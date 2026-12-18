@@ -1241,4 +1241,5 @@
     <string name="modules_session_failed">မော်ဂျူး အတည်ပြုခြင်း မအောင်မြင်ပါ သို့မဟုတ် သက်တမ်းကုန်သွားပါပြီ။ ထပ်စမ်းရန် မော်ဂျူး ဆက်တင်များကို ဖွင့်ပါ။</string>
     <string name="enable_binimum_lyrics">Binimum သီချင်းစာသား ဖွင့်ရန်</string>
     <string name="enable_lrcred_lyrics">lrc.red သီချင်းစာသား ဖွင့်ရန်</string>
+    <string name="show_lyrics_translation">ဘာသာပြန်ချက်ကို ပြရန်</string>
 </resources>

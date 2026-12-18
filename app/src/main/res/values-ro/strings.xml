@@ -1275,4 +1275,5 @@
     <string name="modules_session_failed">Verificarea modulului a eșuat sau a expirat. Deschide setările modulului pentru a încerca din nou.</string>
     <string name="enable_binimum_lyrics">Activează versurile Binimum</string>
     <string name="enable_lrcred_lyrics">Activează versurile lrc.red</string>
+    <string name="show_lyrics_translation">Afișează traducerea</string>
 </resources>

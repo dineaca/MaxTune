@@ -1259,4 +1259,5 @@
     <string name="modules_session_failed">ماڈیول کی تصدیق ناکام ہو گئی یا میعاد ختم ہو گئی۔ دوبارہ کوشش کرنے کے لیے ماڈیول کی ترتیبات کھولیں۔</string>
     <string name="enable_binimum_lyrics">‫Binimum کے کلمات کو فعل کریں</string>
     <string name="enable_lrcred_lyrics">‫lrc.red کے کلمات کو فعل کریں</string>
+    <string name="show_lyrics_translation">ترجمہ دکھائیں</string>
 </resources>

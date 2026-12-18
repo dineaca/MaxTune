@@ -1257,4 +1257,5 @@
     <string name="modules_session_failed">मॉड्यूल सत्यापन विफल भेल वा समाप्त भ\' गेल। फेर प्रयास करबाक लेल मॉड्यूल सेटिंग खोलू।</string>
     <string name="enable_binimum_lyrics">Binimum गीतक बोल सक्षम करू</string>
     <string name="enable_lrcred_lyrics">lrc.red गीतक बोल सक्षम करू</string>
+    <string name="show_lyrics_translation">अनुवाद देखाउ</string>
 </resources>

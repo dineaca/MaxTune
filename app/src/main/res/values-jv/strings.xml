@@ -1242,4 +1242,5 @@
     <string name="modules_session_failed">Verifikasi modul gagal utawa kadaluwarsa. Bukak setelan modul kanggo njajal maneh.</string>
     <string name="enable_binimum_lyrics">Aktifake lirik Binimum</string>
     <string name="enable_lrcred_lyrics">Aktifake lirik lrc.red</string>
+    <string name="show_lyrics_translation">Tampilake terjemahan</string>
 </resources>

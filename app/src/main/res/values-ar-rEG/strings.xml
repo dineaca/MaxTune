@@ -1283,4 +1283,5 @@
     <string name="modules_session_failed">التحقق من الموديول فشل أو انتهى. افتح إعدادات الموديول وحاول تاني.</string>
     <string name="enable_binimum_lyrics">تفعيل كلمات Binimum</string>
     <string name="enable_lrcred_lyrics">تفعيل كلمات lrc.red</string>
+    <string name="show_lyrics_translation">إظهار الترجمة</string>
 </resources>

@@ -1248,4 +1248,5 @@
     <string name="modules_session_failed">Xác minh mô-đun không thành công hoặc đã hết hạn. Mở cài đặt mô-đun để thử lại.</string>
     <string name="enable_binimum_lyrics">Bật lời nhạc từ Binimum</string>
     <string name="enable_lrcred_lyrics">Bật lời nhạc từ lrc.red</string>
+    <string name="show_lyrics_translation">Hiện bản dịch</string>
 </resources>

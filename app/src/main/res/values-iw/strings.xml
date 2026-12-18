@@ -1276,4 +1276,5 @@
     <string name="modules_session_failed">אימות המודול נכשל או שפג תוקפו. יש לפתוח את הגדרות המודול ולנסות שוב.</string>
     <string name="enable_binimum_lyrics">הפעלת מילים מ-Binimum</string>
     <string name="enable_lrcred_lyrics">הפעלת מילים מ-lrc.red</string>
+    <string name="show_lyrics_translation">הצגת תרגום</string>
 </resources>

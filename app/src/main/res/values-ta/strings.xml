@@ -1257,4 +1257,5 @@
     <string name="modules_session_failed">தொகுதி சரிபார்ப்பு தோல்வியடைந்தது அல்லது காலாவதியானது. மீண்டும் முயல தொகுதி அமைப்புகளைத் திறக்கவும்.</string>
     <string name="enable_binimum_lyrics">Binimum பாடல் வரிகளை இயக்கு</string>
     <string name="enable_lrcred_lyrics">lrc.red பாடல் வரிகளை இயக்கு</string>
+    <string name="show_lyrics_translation">மொழிபெயர்ப்பைக் காட்டு</string>
 </resources>

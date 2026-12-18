@@ -1275,4 +1275,5 @@
     <string name="modules_session_failed">La verificación del módulo ha fallado o ha caducado. Abre los ajustes del módulo para volver a intentarlo.</string>
     <string name="enable_binimum_lyrics">Activar las letras de Binimum</string>
     <string name="enable_lrcred_lyrics">Activar las letras de lrc.red</string>
+    <string name="show_lyrics_translation">Mostrar traducción</string>
 </resources>
