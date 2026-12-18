@@ -1259,4 +1259,8 @@
     <string name="enable_binimum_lyrics">فعال‌سازی ترانه Binimum</string>
     <string name="enable_lrcred_lyrics">فعال‌سازی ترانه lrc.red</string>
     <string name="show_lyrics_translation">نمایش ترجمه</string>
+    <string name="sleep_timer_finish_song">پایان آهنگ فعلی</string>
+    <string name="sleep_timer_finish_song_description">آهنگ وسط پخش قطع نشود</string>
+    <string name="sleep_timer_fade_out">کاهش تدریجی صدا</string>
+    <string name="sleep_timer_fade_out_description">%d ثانیه آخر</string>
 </resources>

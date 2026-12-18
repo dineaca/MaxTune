@@ -1258,4 +1258,8 @@
     <string name="enable_binimum_lyrics">Aktivera låttexter från Binimum</string>
     <string name="enable_lrcred_lyrics">Aktivera låttexter från lrc.red</string>
     <string name="show_lyrics_translation">Visa översättning</string>
+    <string name="sleep_timer_finish_song">Spela klart aktuell låt</string>
+    <string name="sleep_timer_finish_song_description">Avbryt inte mitt i en låt</string>
+    <string name="sleep_timer_fade_out">Tona ut</string>
+    <string name="sleep_timer_fade_out_description">Sista %d sek</string>
 </resources>

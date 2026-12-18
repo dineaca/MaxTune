@@ -1276,4 +1276,8 @@
     <string name="enable_binimum_lyrics">Activează versurile Binimum</string>
     <string name="enable_lrcred_lyrics">Activează versurile lrc.red</string>
     <string name="show_lyrics_translation">Afișează traducerea</string>
+    <string name="sleep_timer_finish_song">Termină melodia curentă</string>
+    <string name="sleep_timer_finish_song_description">Nu o întrerupe la jumătate</string>
+    <string name="sleep_timer_fade_out">Estompare</string>
+    <string name="sleep_timer_fade_out_description">Ultimele %d s</string>
 </resources>

@@ -1243,4 +1243,8 @@
     <string name="enable_binimum_lyrics">เปิดใช้งานเนื้อเพลง Binimum</string>
     <string name="enable_lrcred_lyrics">เปิดใช้งานเนื้อเพลง lrc.red</string>
     <string name="show_lyrics_translation">แสดงคำแปล</string>
+    <string name="sleep_timer_finish_song">เล่นเพลงปัจจุบันให้จบ</string>
+    <string name="sleep_timer_finish_song_description">ไม่ตัดกลางเพลง</string>
+    <string name="sleep_timer_fade_out">ค่อยๆ ลดเสียง</string>
+    <string name="sleep_timer_fade_out_description">%d วินาทีสุดท้าย</string>
 </resources>

@@ -1259,4 +1259,8 @@
     <string name="enable_binimum_lyrics">Binimum गीत के बोल चालू करें</string>
     <string name="enable_lrcred_lyrics">lrc.red गीत के बोल चालू करें</string>
     <string name="show_lyrics_translation">अनुवाद दिखाएँ</string>
+    <string name="sleep_timer_finish_song">मौजूदा गाना पूरा करें</string>
+    <string name="sleep_timer_finish_song_description">गाने को बीच में न काटें</string>
+    <string name="sleep_timer_fade_out">धीरे-धीरे आवाज़ कम करें</string>
+    <string name="sleep_timer_fade_out_description">आख़िरी %d सेकंड</string>
 </resources>

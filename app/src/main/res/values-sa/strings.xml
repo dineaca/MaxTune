@@ -1260,4 +1260,8 @@
     <string name="enable_binimum_lyrics">Binimum गीतपङ्क्तीः सक्रियाः करोतु</string>
     <string name="enable_lrcred_lyrics">lrc.red गीतपङ्क्तीः सक्रियाः करोतु</string>
     <string name="show_lyrics_translation">अनुवादं दर्शयतु</string>
+    <string name="sleep_timer_finish_song">वर्तमानगीतं समापयतु</string>
+    <string name="sleep_timer_finish_song_description">गीतं मध्ये मा छिनत्तु</string>
+    <string name="sleep_timer_fade_out">शनैः स्वरक्षयः</string>
+    <string name="sleep_timer_fade_out_description">अन्तिमाः %d क्षणाः</string>
 </resources>

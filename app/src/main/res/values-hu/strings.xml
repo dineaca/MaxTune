@@ -1258,4 +1258,8 @@
     <string name="enable_binimum_lyrics">Binimum dalszöveg engedélyezése</string>
     <string name="enable_lrcred_lyrics">lrc.red dalszöveg engedélyezése</string>
     <string name="show_lyrics_translation">Fordítás megjelenítése</string>
+    <string name="sleep_timer_finish_song">Jelenlegi dal befejezése</string>
+    <string name="sleep_timer_finish_song_description">Ne szakítsa meg a dalt</string>
+    <string name="sleep_timer_fade_out">Halkítás</string>
+    <string name="sleep_timer_fade_out_description">Utolsó %d mp</string>
 </resources>

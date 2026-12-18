@@ -1258,4 +1258,8 @@
     <string name="enable_binimum_lyrics">Binimum şarkı sözlerini etkinleştir</string>
     <string name="enable_lrcred_lyrics">lrc.red şarkı sözlerini etkinleştir</string>
     <string name="show_lyrics_translation">Çeviriyi göster</string>
+    <string name="sleep_timer_finish_song">Geçerli şarkıyı bitir</string>
+    <string name="sleep_timer_finish_song_description">Şarkıyı yarıda kesme</string>
+    <string name="sleep_timer_fade_out">Sesi azaltarak bitir</string>
+    <string name="sleep_timer_fade_out_description">Son %d sn</string>
 </resources>

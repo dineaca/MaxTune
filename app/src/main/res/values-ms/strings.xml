@@ -1241,4 +1241,8 @@
     <string name="enable_binimum_lyrics">Dayakan lirik Binimum</string>
     <string name="enable_lrcred_lyrics">Dayakan lirik lrc.red</string>
     <string name="show_lyrics_translation">Tunjukkan terjemahan</string>
+    <string name="sleep_timer_finish_song">Habiskan lagu semasa</string>
+    <string name="sleep_timer_finish_song_description">Jangan potong di tengah lagu</string>
+    <string name="sleep_timer_fade_out">Pudar keluar</string>
+    <string name="sleep_timer_fade_out_description">%d saat terakhir</string>
 </resources>

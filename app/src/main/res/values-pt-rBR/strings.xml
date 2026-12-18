@@ -1277,4 +1277,8 @@
     <string name="enable_binimum_lyrics">Ativar letras do Binimum</string>
     <string name="enable_lrcred_lyrics">Ativar letras do lrc.red</string>
     <string name="show_lyrics_translation">Mostrar tradução</string>
+    <string name="sleep_timer_finish_song">Terminar a música atual</string>
+    <string name="sleep_timer_finish_song_description">Não cortar no meio da música</string>
+    <string name="sleep_timer_fade_out">Diminuir aos poucos</string>
+    <string name="sleep_timer_fade_out_description">Últimos %d s</string>
 </resources>

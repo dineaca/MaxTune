@@ -1258,4 +1258,8 @@
     <string name="enable_binimum_lyrics">Binimum පද රචනා සක්‍රිය කරන්න</string>
     <string name="enable_lrcred_lyrics">lrc.red පද රචනා සක්‍රිය කරන්න</string>
     <string name="show_lyrics_translation">පරිවර්තනය පෙන්වන්න</string>
+    <string name="sleep_timer_finish_song">වත්මන් ගීතය අවසන් කරන්න</string>
+    <string name="sleep_timer_finish_song_description">ගීතය මැදදී නතර නොකරන්න</string>
+    <string name="sleep_timer_fade_out">ක්‍රමයෙන් හඬ අඩු කරන්න</string>
+    <string name="sleep_timer_fade_out_description">අවසාන තත්පර %d</string>
 </resources>

@@ -1258,4 +1258,8 @@
     <string name="enable_binimum_lyrics">Luba Binimum laulusõnad</string>
     <string name="enable_lrcred_lyrics">Luba lrc.red laulusõnad</string>
     <string name="show_lyrics_translation">Näita tõlget</string>
+    <string name="sleep_timer_finish_song">Lõpeta praegune lugu</string>
+    <string name="sleep_timer_finish_song_description">Ära katkesta lugu poole pealt</string>
+    <string name="sleep_timer_fade_out">Hääbumine</string>
+    <string name="sleep_timer_fade_out_description">Viimased %d s</string>
 </resources>

@@ -1260,4 +1260,8 @@
     <string name="enable_binimum_lyrics">‫Binimum کے کلمات کو فعل کریں</string>
     <string name="enable_lrcred_lyrics">‫lrc.red کے کلمات کو فعل کریں</string>
     <string name="show_lyrics_translation">ترجمہ دکھائیں</string>
+    <string name="sleep_timer_finish_song">موجودہ گانا مکمل کریں</string>
+    <string name="sleep_timer_finish_song_description">گانا درمیان میں نہ کاٹیں</string>
+    <string name="sleep_timer_fade_out">آواز آہستہ آہستہ کم کریں</string>
+    <string name="sleep_timer_fade_out_description">آخری %d سیکنڈ</string>
 </resources>

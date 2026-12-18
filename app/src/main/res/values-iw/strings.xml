@@ -1277,4 +1277,8 @@
     <string name="enable_binimum_lyrics">הפעלת מילים מ-Binimum</string>
     <string name="enable_lrcred_lyrics">הפעלת מילים מ-lrc.red</string>
     <string name="show_lyrics_translation">הצגת תרגום</string>
+    <string name="sleep_timer_finish_song">סיום השיר הנוכחי</string>
+    <string name="sleep_timer_finish_song_description">בלי לקטוע באמצע שיר</string>
+    <string name="sleep_timer_fade_out">דעיכה הדרגתית</string>
+    <string name="sleep_timer_fade_out_description">%d השניות האחרונות</string>
 </resources>

@@ -1243,4 +1243,8 @@
     <string name="enable_binimum_lyrics">启用 Binimum 歌词</string>
     <string name="enable_lrcred_lyrics">启用 lrc.red 歌词</string>
     <string name="show_lyrics_translation">显示翻译</string>
+    <string name="sleep_timer_finish_song">播完当前歌曲</string>
+    <string name="sleep_timer_finish_song_description">不在歌曲中途停止</string>
+    <string name="sleep_timer_fade_out">淡出</string>
+    <string name="sleep_timer_fade_out_description">最后 %d 秒</string>
 </resources>

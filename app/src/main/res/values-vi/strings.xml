@@ -1249,4 +1249,8 @@
     <string name="enable_binimum_lyrics">Bật lời nhạc từ Binimum</string>
     <string name="enable_lrcred_lyrics">Bật lời nhạc từ lrc.red</string>
     <string name="show_lyrics_translation">Hiện bản dịch</string>
+    <string name="sleep_timer_finish_song">Phát hết bài hiện tại</string>
+    <string name="sleep_timer_finish_song_description">Không cắt ngang giữa bài</string>
+    <string name="sleep_timer_fade_out">Giảm dần âm lượng</string>
+    <string name="sleep_timer_fade_out_description">%d giây cuối</string>
 </resources>

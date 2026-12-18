@@ -1293,4 +1293,8 @@
     <string name="enable_binimum_lyrics">Включить тексты Binimum</string>
     <string name="enable_lrcred_lyrics">Включить тексты lrc.red</string>
     <string name="show_lyrics_translation">Показывать перевод</string>
+    <string name="sleep_timer_finish_song">Дослушать текущую песню</string>
+    <string name="sleep_timer_finish_song_description">Не обрывать на середине</string>
+    <string name="sleep_timer_fade_out">Плавное затухание</string>
+    <string name="sleep_timer_fade_out_description">Последние %d с</string>
 </resources>

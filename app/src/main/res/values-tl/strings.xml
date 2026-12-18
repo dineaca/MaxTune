@@ -1258,4 +1258,8 @@
     <string name="enable_binimum_lyrics">I-enable ang lyrics ng Binimum</string>
     <string name="enable_lrcred_lyrics">I-enable ang lyrics ng lrc.red</string>
     <string name="show_lyrics_translation">Ipakita ang salin</string>
+    <string name="sleep_timer_finish_song">Tapusin ang kasalukuyang kanta</string>
+    <string name="sleep_timer_finish_song_description">Huwag putulin sa gitna ng kanta</string>
+    <string name="sleep_timer_fade_out">Unti-unting hinaan</string>
+    <string name="sleep_timer_fade_out_description">Huling %d seg</string>
 </resources>

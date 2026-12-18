@@ -1242,4 +1242,8 @@
     <string name="enable_binimum_lyrics">Binimum သီချင်းစာသား ဖွင့်ရန်</string>
     <string name="enable_lrcred_lyrics">lrc.red သီချင်းစာသား ဖွင့်ရန်</string>
     <string name="show_lyrics_translation">ဘာသာပြန်ချက်ကို ပြရန်</string>
+    <string name="sleep_timer_finish_song">လက်ရှိသီချင်းကို အဆုံးထိဖွင့်ရန်</string>
+    <string name="sleep_timer_finish_song_description">သီချင်းအလယ်တွင် မဖြတ်ပါ</string>
+    <string name="sleep_timer_fade_out">အသံတဖြည်းဖြည်း လျှော့ရန်</string>
+    <string name="sleep_timer_fade_out_description">နောက်ဆုံး %d စက္ကန့်</string>
 </resources>

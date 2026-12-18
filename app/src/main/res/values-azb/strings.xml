@@ -1258,4 +1258,8 @@
     <string name="enable_binimum_lyrics">Binimum آهنگ سؤزلرینی فعال ائت</string>
     <string name="enable_lrcred_lyrics">lrc.red آهنگ سؤزلرینی فعال ائت</string>
     <string name="show_lyrics_translation">ترجومه‌نی گؤستر</string>
+    <string name="sleep_timer_finish_song">ایندیکی آهنگی بیتیر</string>
+    <string name="sleep_timer_finish_song_description">آهنگی یاریدا کسمه</string>
+    <string name="sleep_timer_fade_out">سسی یاواش-یاواش آزالت</string>
+    <string name="sleep_timer_fade_out_description">سون %d ثانیه</string>
 </resources>

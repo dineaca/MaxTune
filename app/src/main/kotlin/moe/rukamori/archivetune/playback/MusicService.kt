@@ -711,6 +711,7 @@ class MusicService :
     private var audioNormalizationEnabled = true
     var playerVolume = MutableStateFlow(1f)
     private val audioFocusVolumeFactor = MutableStateFlow(1f)
+    private val sleepTimerVolumeFactor = MutableStateFlow(1f)
     private var effectiveVolumeRampJob: Job? = null
     private var crossfadeEnabled = false
     private var crossfadeDurationMs = 0L
@@ -1731,7 +1732,7 @@ class MusicService :
             }
         }
 
-        combine(playerVolume, normalizeFactor, audioFocusVolumeFactor) { playerVolume, normalizeFactor, audioFocusVolumeFactor ->
+        combine(playerVolume, normalizeFactor, audioFocusVolumeFactor, sleepTimerVolumeFactor) { playerVolume, normalizeFactor, audioFocusVolumeFactor, _ ->
             calculateEffectivePlayerVolume(playerVolume, normalizeFactor, audioFocusVolumeFactor)
         }.collectLatest(scope) { finalVolume ->
             updateEffectiveVolume(finalVolume)
@@ -3150,7 +3151,16 @@ class MusicService :
             normalizeFactor.takeIf { it.isFinite() }?.coerceIn(MIN_AUDIO_NORMALIZATION_FACTOR, MAX_AUDIO_NORMALIZATION_FACTOR) ?: 1f
         val safeAudioFocusVolumeFactor =
             audioFocusVolumeFactor.takeIf { it.isFinite() }?.coerceIn(MIN_AUDIO_FOCUS_VOLUME_FACTOR, 1f) ?: 1f
-        return (safePlayerVolume * safeNormalizeFactor * safeAudioFocusVolumeFactor).coerceIn(0f, maxSafeGainFactor)
+        val safeSleepTimerVolumeFactor = sleepTimerVolumeFactor.value.takeIf { it.isFinite() }?.coerceIn(0f, 1f) ?: 1f
+        return (safePlayerVolume * safeNormalizeFactor * safeAudioFocusVolumeFactor * safeSleepTimerVolumeFactor)
+            .coerceIn(0f, maxSafeGainFactor)
+    }
+
+    fun setSleepTimerVolumeFactor(factor: Float) {
+        val safeFactor = factor.takeIf { it.isFinite() }?.coerceIn(0f, 1f) ?: 1f
+        if (sleepTimerVolumeFactor.value == safeFactor) return
+        sleepTimerVolumeFactor.value = safeFactor
+        if (::player.isInitialized) applyEffectiveVolumeImmediately()
     }
 
     private fun currentEffectivePlayerVolume(): Float =
@@ -3298,6 +3308,8 @@ class MusicService :
     }
 
     fun pauseFromSleepTimer() {
+        player.pause()
+        localPlayer.pause()
         sleepTimer.clear()
         crossfadeTriggerJob?.cancel()
         crossfadeTriggerJob = null

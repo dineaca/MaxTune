@@ -91,6 +91,12 @@ import moe.rukamori.archivetune.ui.component.bottomSheetDraggable
 import moe.rukamori.archivetune.utils.makeTimeString
 import moe.rukamori.archivetune.utils.rememberPreference
 import kotlin.math.roundToInt
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.semantics.Role
+import androidx.compose.material3.Switch
+import moe.rukamori.archivetune.constants.SleepTimerFadeOutKey
+import moe.rukamori.archivetune.constants.SleepTimerFinishSongKey
+import moe.rukamori.archivetune.playback.SleepTimer
 
 /**
  * Current Song Header shown at the top of the queue
@@ -419,11 +425,13 @@ fun CurrentSongHeader(
 @Composable
 fun SleepTimerDialog(
     onDismiss: () -> Unit,
-    onConfirm: (Int) -> Unit,
-    onEndOfSong: () -> Unit,
+    onConfirm: (minutes: Int, finishCurrentSong: Boolean, fadeOut: Boolean) -> Unit,
+    onEndOfSong: (fadeOut: Boolean) -> Unit,
     initialValue: Float = 30f,
 ) {
     var sleepTimerValue by remember { mutableFloatStateOf(initialValue) }
+    val (finishCurrentSong, onFinishCurrentSongChange) = rememberPreference(SleepTimerFinishSongKey, false)
+    val (fadeOut, onFadeOutChange) = rememberPreference(SleepTimerFadeOutKey, false)
 
     ActionPromptDialog(
         titleBar = {
@@ -441,7 +449,7 @@ fun SleepTimerDialog(
         },
         onDismiss = onDismiss,
         onConfirm = {
-            onConfirm(sleepTimerValue.roundToInt())
+            onConfirm(sleepTimerValue.roundToInt(), finishCurrentSong, fadeOut)
         },
         onCancel = onDismiss,
         onReset = {
@@ -471,12 +479,60 @@ fun SleepTimerDialog(
 
                 Spacer(Modifier.height(8.dp))
 
-                OutlinedButton(onClick = onEndOfSong, shapes = ButtonDefaults.shapes()) {
+                SleepTimerOptionRow(
+                    title = stringResource(R.string.sleep_timer_finish_song),
+                    description = stringResource(R.string.sleep_timer_finish_song_description),
+                    checked = finishCurrentSong,
+                    onCheckedChange = onFinishCurrentSongChange,
+                )
+
+                SleepTimerOptionRow(
+                    title = stringResource(R.string.sleep_timer_fade_out),
+                    description =
+                        stringResource(
+                            R.string.sleep_timer_fade_out_description,
+                            (SleepTimer.FadeOutDurationMs / 1000L).toInt(),
+                        ),
+                    checked = fadeOut,
+                    onCheckedChange = onFadeOutChange,
+                )
+
+                Spacer(Modifier.height(8.dp))
+
+                OutlinedButton(onClick = { onEndOfSong(fadeOut) }, shapes = ButtonDefaults.shapes()) {
                     Text(stringResource(R.string.end_of_song))
                 }
             }
         },
     )
+}
+
+@Composable
+private fun SleepTimerOptionRow(
+    title: String,
+    description: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange)
+                .padding(vertical = 6.dp),
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(text = title, style = MaterialTheme.typography.bodyLarge)
+            Text(
+                text = description,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Spacer(Modifier.width(12.dp))
+        Switch(checked = checked, onCheckedChange = null)
+    }
 }
 
 /**

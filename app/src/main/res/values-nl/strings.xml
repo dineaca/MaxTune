@@ -1260,4 +1260,8 @@
     <string name="enable_binimum_lyrics">Binimum-songteksten inschakelen</string>
     <string name="enable_lrcred_lyrics">lrc.red-songteksten inschakelen</string>
     <string name="show_lyrics_translation">Vertaling tonen</string>
+    <string name="sleep_timer_finish_song">Huidig nummer afmaken</string>
+    <string name="sleep_timer_finish_song_description">Niet midden in een nummer stoppen</string>
+    <string name="sleep_timer_fade_out">Uitfaden</string>
+    <string name="sleep_timer_fade_out_description">Laatste %d sec</string>
 </resources>

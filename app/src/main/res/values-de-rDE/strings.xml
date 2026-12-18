@@ -1259,4 +1259,8 @@
     <string name="enable_binimum_lyrics">Binimum-Songtexte aktivieren</string>
     <string name="enable_lrcred_lyrics">lrc.red-Songtexte aktivieren</string>
     <string name="show_lyrics_translation">Übersetzung anzeigen</string>
+    <string name="sleep_timer_finish_song">Aktuellen Song beenden</string>
+    <string name="sleep_timer_finish_song_description">Nicht mitten im Song abbrechen</string>
+    <string name="sleep_timer_fade_out">Ausblenden</string>
+    <string name="sleep_timer_fade_out_description">Letzte %d Sek.</string>
 </resources>

@@ -1258,4 +1258,8 @@
     <string name="enable_binimum_lyrics">Binimum গীতৰ কথা সক্ষম কৰক</string>
     <string name="enable_lrcred_lyrics">lrc.red গীতৰ কথা সক্ষম কৰক</string>
     <string name="show_lyrics_translation">অনুবাদ দেখুৱাওক</string>
+    <string name="sleep_timer_finish_song">বৰ্তমানৰ গীতটো শেষ কৰক</string>
+    <string name="sleep_timer_finish_song_description">গীতৰ মাজতে বন্ধ নকৰিব</string>
+    <string name="sleep_timer_fade_out">লাহে লাহে মাত কমাওক</string>
+    <string name="sleep_timer_fade_out_description">শেষৰ %d ছেকেণ্ড</string>
 </resources>

@@ -673,13 +673,13 @@ fun Queue(
             if (showSleepTimerDialog) {
                 SleepTimerDialog(
                     onDismiss = { showSleepTimerDialog = false },
-                    onConfirm = { minutes ->
+                    onConfirm = { minutes, finishCurrentSong, fadeOut ->
                         showSleepTimerDialog = false
-                        playerConnection.service.sleepTimer.start(minutes)
+                        playerConnection.service.sleepTimer.start(minutes, finishCurrentSong, fadeOut)
                     },
-                    onEndOfSong = {
+                    onEndOfSong = { fadeOut ->
                         showSleepTimerDialog = false
-                        playerConnection.service.sleepTimer.start(-1)
+                        playerConnection.service.sleepTimer.start(-1, fadeOut = fadeOut)
                     },
                     initialValue = sleepTimerValue,
                 )

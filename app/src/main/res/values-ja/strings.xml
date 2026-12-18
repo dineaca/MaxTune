@@ -1253,4 +1253,8 @@
     <string name="enable_binimum_lyrics">ビニマムの歌詞を有効にする</string>
     <string name="enable_lrcred_lyrics">lrc.red の歌詞を有効にする</string>
     <string name="show_lyrics_translation">翻訳を表示</string>
+    <string name="sleep_timer_finish_song">現在の曲を終了する</string>
+    <string name="sleep_timer_finish_song_description">途中で中断しないでください</string>
+    <string name="sleep_timer_fade_out">フェードアウト</string>
+    <string name="sleep_timer_fade_out_description">最後の %d 秒</string>
 </resources>

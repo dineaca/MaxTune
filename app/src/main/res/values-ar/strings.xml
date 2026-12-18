@@ -1328,4 +1328,8 @@
     <string name="enable_binimum_lyrics">تفعيل كلمات Binimum</string>
     <string name="enable_lrcred_lyrics">تفعيل كلمات lrc.red</string>
     <string name="show_lyrics_translation">إظهار الترجمة</string>
+    <string name="sleep_timer_finish_song">إنهاء الأغنية الحالية</string>
+    <string name="sleep_timer_finish_song_description">دون قطع الأغنية في منتصفها</string>
+    <string name="sleep_timer_fade_out">خفوت تدريجي</string>
+    <string name="sleep_timer_fade_out_description">آخر %d ثانية</string>
 </resources>

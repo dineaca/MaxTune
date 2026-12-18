@@ -1259,4 +1259,8 @@
     <string name="enable_binimum_lyrics">Binimum വരികൾ പ്രവർത്തനക്ഷമമാക്കുക</string>
     <string name="enable_lrcred_lyrics">lrc.red വരികൾ പ്രവർത്തനക്ഷമമാക്കുക</string>
     <string name="show_lyrics_translation">വിവർത്തനം കാണിക്കുക</string>
+    <string name="sleep_timer_finish_song">നിലവിലെ പാട്ട് പൂർത്തിയാക്കുക</string>
+    <string name="sleep_timer_finish_song_description">പാട്ട് പകുതിയിൽ നിർത്തരുത്</string>
+    <string name="sleep_timer_fade_out">ഫേഡ് ഔട്ട്</string>
+    <string name="sleep_timer_fade_out_description">അവസാന %d സെക്കൻഡ്</string>
 </resources>

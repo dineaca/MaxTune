@@ -824,14 +824,14 @@ fun BottomSheetPlayer(
     if (showSleepTimerDialog) {
         SleepTimerDialog(
             onDismiss = { showSleepTimerDialog = false },
-            onConfirm = { mins ->
+            onConfirm = { mins, finishCurrentSong, fadeOut ->
                 showSleepTimerDialog = false
                 sleepTimerValue = mins.toFloat()
-                playerConnection.service.sleepTimer.start(mins)
+                playerConnection.service.sleepTimer.start(mins, finishCurrentSong, fadeOut)
             },
-            onEndOfSong = {
+            onEndOfSong = { fadeOut ->
                 showSleepTimerDialog = false
-                playerConnection.service.sleepTimer.start(-1)
+                playerConnection.service.sleepTimer.start(-1, fadeOut = fadeOut)
             },
             initialValue = sleepTimerValue
         )
