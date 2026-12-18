@@ -731,7 +731,13 @@
     <string name="playlist_sync_progress_step">%1$d/%2$d canzoni</string>
     <string name="playlist_sync_failed">Sincronizzazione della playlist non riuscita: %1$s</string>
     <string name="lyrics_share_resolution_value">%1$d x %2$d</string>
-    <string name="show_lyrics_player_controls">Mostra controlli del lettore</string>
+    <string name="lyrics_player_controls">Controlli del lettore</string>
+    <string name="lyrics_player_controls_hide">Nascondi</string>
+    <string name="lyrics_player_controls_auto">Auto</string>
+    <string name="lyrics_player_controls_show">Mostra</string>
+    <string name="lyrics_player_controls_hide_desc">Mantieni nascosti i controlli di riproduzione durante la visualizzazione dei testi.</string>
+    <string name="lyrics_player_controls_auto_desc">Nascondi i controlli di riproduzione dopo 5 secondi. Tocca lo schermo per mostrarli di nuovo.</string>
+    <string name="lyrics_player_controls_show_desc">Mantieni visibili i controlli di riproduzione durante la visualizzazione dei testi.</string>
     <string name="lyrics_share_style_album_tint">Tinta dell\'album</string>
     <string name="lyrics_share_style_frosted_dark">Sfumato scuro</string>
     <string name="lyrics_share_style_frosted_light">Sfumato chiaro</string>

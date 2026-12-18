@@ -217,7 +217,6 @@
     <string name="lyrics_share_background_blur">背景模糊</string>
     <string name="lyrics_share_background_blur_value">%1$d px</string>
     <string name="lyrics_line_blur">模糊歌詞</string>
-    <string name="show_lyrics_player_controls">顯示播放器控件</string>
     <string name="lyrics_share_background_dim">變暗背景</string>
     <string name="lyrics_share_background_dim_value">%1$d%%</string>
     <string name="lyrics_share_show_cover">顯示專輯封面</string>
@@ -1021,4 +1020,11 @@
     <string name="lyrics_sync_offset_applies_per_song">僅套用至這首歌曲</string>
     <string name="lyrics_global_sync_offset">全域同步偏移量</string>
     <string name="lyrics_global_sync_offset_global_only">僅在同步偏移模式為「全域」時可用</string>
+    <string name="lyrics_player_controls">播放器控制項</string>
+    <string name="lyrics_player_controls_hide">隱藏</string>
+    <string name="lyrics_player_controls_auto">自動</string>
+    <string name="lyrics_player_controls_show">顯示</string>
+    <string name="lyrics_player_controls_hide_desc">檢視歌詞時一律隱藏播放控制項。</string>
+    <string name="lyrics_player_controls_auto_desc">5 秒後隱藏播放控制項。輕觸螢幕即可再次顯示。</string>
+    <string name="lyrics_player_controls_show_desc">檢視歌詞時一律顯示播放控制項。</string>
 </resources>

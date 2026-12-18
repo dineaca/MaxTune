@@ -443,7 +443,6 @@
     <string name="lyrics_share_background_blur">Arka plan bulanıklığı</string>
     <string name="lyrics_share_background_blur_value">%1$d piksel</string>
     <string name="lyrics_line_blur">Şarkı sözü satırlarını bulanıklaştır</string>
-    <string name="show_lyrics_player_controls">Oynatıcı kontrollerini göster</string>
     <string name="lyrics_share_background_dim">Arka plan karartması</string>
     <string name="lyrics_share_background_dim_value">%1$d%%</string>
     <string name="lyrics_share_show_cover">Albüm kapağını göster</string>
@@ -1036,4 +1035,11 @@
     <string name="lyrics_sync_offset_applies_per_song">Yalnızca bu şarkıya uygulanır</string>
     <string name="lyrics_global_sync_offset">Genel senkronizasyon dengesi</string>
     <string name="lyrics_global_sync_offset_global_only">Senkronizasyon dengesi modu Genel olduğunda kullanılabilir</string>
+    <string name="lyrics_player_controls">Oynatıcı kontrolleri</string>
+    <string name="lyrics_player_controls_hide">Gizle</string>
+    <string name="lyrics_player_controls_auto">Otomatik</string>
+    <string name="lyrics_player_controls_show">Göster</string>
+    <string name="lyrics_player_controls_hide_desc">Şarkı sözlerini görüntülerken oynatma kontrollerini gizli tut.</string>
+    <string name="lyrics_player_controls_auto_desc">Oynatma kontrollerini 5 saniye sonra gizle. Tekrar göstermek için ekrana dokun.</string>
+    <string name="lyrics_player_controls_show_desc">Şarkı sözlerini görüntülerken oynatma kontrollerini görünür tut.</string>
 </resources>

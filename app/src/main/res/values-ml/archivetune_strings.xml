@@ -537,7 +537,13 @@
     <string name="lyrics_share_background_blur">പശ്ചാത്തല മങ്ങൽ</string>
     <string name="lyrics_share_background_blur_value">%1$d px</string>
     <string name="lyrics_line_blur">വരിയിലെ വരികൾ മങ്ങിക്കുക</string>
-    <string name="show_lyrics_player_controls">പ്ലെയർ നിയന്ത്രണങ്ങൾ കാണിക്കുക</string>
+    <string name="lyrics_player_controls">പ്ലെയർ നിയന്ത്രണങ്ങൾ</string>
+    <string name="lyrics_player_controls_hide">മറയ്ക്കുക</string>
+    <string name="lyrics_player_controls_auto">ഓട്ടോ</string>
+    <string name="lyrics_player_controls_show">കാണിക്കുക</string>
+    <string name="lyrics_player_controls_hide_desc">വരികൾ കാണുമ്പോൾ പ്ലേബാക്ക് നിയന്ത്രണങ്ങൾ മറച്ചുവെക്കുക.</string>
+    <string name="lyrics_player_controls_auto_desc">5 സെക്കൻഡിന് ശേഷം പ്ലേബാക്ക് നിയന്ത്രണങ്ങൾ മറയ്ക്കുക. വീണ്ടും കാണിക്കാൻ സ്ക്രീനിൽ ടാപ്പ് ചെയ്യുക.</string>
+    <string name="lyrics_player_controls_show_desc">വരികൾ കാണുമ്പോൾ പ്ലേബാക്ക് നിയന്ത്രണങ്ങൾ ദൃശ്യമാക്കി നിലനിർത്തുക.</string>
     <string name="lyrics_share_background_dim">പശ്ചാത്തലം ഇരുണ്ടതാക്കൽ</string>
     <string name="lyrics_share_background_dim_value">%1$d%%</string>
     <string name="lyrics_share_show_cover">ആൽബം കവർ കാണിക്കുക</string>

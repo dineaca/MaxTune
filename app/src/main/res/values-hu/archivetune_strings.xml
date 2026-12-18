@@ -537,7 +537,13 @@
     <string name="lyrics_share_background_blur">Háttér elmosása</string>
     <string name="lyrics_share_background_blur_value">%1$d px</string>
     <string name="lyrics_line_blur">Dalszövegsorok elmosása</string>
-    <string name="show_lyrics_player_controls">Lejátszóvezérlők megjelenítése</string>
+    <string name="lyrics_player_controls">Lejátszóvezérlők</string>
+    <string name="lyrics_player_controls_hide">Elrejtés</string>
+    <string name="lyrics_player_controls_auto">Automatikus</string>
+    <string name="lyrics_player_controls_show">Megjelenítés</string>
+    <string name="lyrics_player_controls_hide_desc">A lejátszásvezérlők rejtve maradnak a dalszöveg megtekintése közben.</string>
+    <string name="lyrics_player_controls_auto_desc">A lejátszásvezérlők elrejtése 5 másodperc után. Koppints a képernyőre az újbóli megjelenítésükhöz.</string>
+    <string name="lyrics_player_controls_show_desc">A lejátszásvezérlők láthatók maradnak a dalszöveg megtekintése közben.</string>
     <string name="lyrics_share_background_dim">Háttér elsötétítése</string>
     <string name="lyrics_share_background_dim_value">%1$d%%</string>
     <string name="lyrics_share_show_cover">Albumborító megjelenítése</string>

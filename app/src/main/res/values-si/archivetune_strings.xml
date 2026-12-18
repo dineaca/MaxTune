@@ -537,7 +537,13 @@
     <string name="lyrics_share_background_blur">පසුබිම බොඳ කිරීම</string>
     <string name="lyrics_share_background_blur_value">%1$d px</string>
     <string name="lyrics_line_blur">පද රචනා පේළි බොඳ කරන්න</string>
-    <string name="show_lyrics_player_controls">ප්ලේයර් පාලන පෙන්වන්න</string>
+    <string name="lyrics_player_controls">ප්ලේයර් පාලන</string>
+    <string name="lyrics_player_controls_hide">සඟවන්න</string>
+    <string name="lyrics_player_controls_auto">ස්වයංක්‍රීය</string>
+    <string name="lyrics_player_controls_show">පෙන්වන්න</string>
+    <string name="lyrics_player_controls_hide_desc">පද රචනය බලන අතරතුර ධාවන පාලන සඟවා තබන්න.</string>
+    <string name="lyrics_player_controls_auto_desc">තත්පර 5කට පසු ධාවන පාලන සඟවන්න. ඒවා නැවත පෙන්වීමට තිරය තට්ටු කරන්න.</string>
+    <string name="lyrics_player_controls_show_desc">පද රචනය බලන අතරතුර ධාවන පාලන දිස්වන ලෙස තබන්න.</string>
     <string name="lyrics_share_background_dim">පසුබිම අඳුරු කිරීම</string>
     <string name="lyrics_share_background_dim_value">%1$d%%</string>
     <string name="lyrics_share_show_cover">ඇල්බම් කවරය පෙන්වන්න</string>

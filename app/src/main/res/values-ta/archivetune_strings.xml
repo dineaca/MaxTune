@@ -537,7 +537,13 @@
     <string name="lyrics_share_background_blur">பின்னணி மங்கல்</string>
     <string name="lyrics_share_background_blur_value">%1$d px</string>
     <string name="lyrics_line_blur">பாடல் வரிகளை மங்கலாக்கு</string>
-    <string name="show_lyrics_player_controls">பிளேயர் கட்டுப்பாடுகளைக் காட்டு</string>
+    <string name="lyrics_player_controls">பிளேயர் கட்டுப்பாடுகள்</string>
+    <string name="lyrics_player_controls_hide">மறை</string>
+    <string name="lyrics_player_controls_auto">தானியங்கு</string>
+    <string name="lyrics_player_controls_show">காட்டு</string>
+    <string name="lyrics_player_controls_hide_desc">வரிகளைப் பார்க்கும்போது இயக்கக் கட்டுப்பாடுகளை மறைத்து வைக்கும்.</string>
+    <string name="lyrics_player_controls_auto_desc">5 வினாடிகளுக்குப் பிறகு இயக்கக் கட்டுப்பாடுகளை மறைக்கும். மீண்டும் காட்ட திரையைத் தட்டவும்.</string>
+    <string name="lyrics_player_controls_show_desc">வரிகளைப் பார்க்கும்போது இயக்கக் கட்டுப்பாடுகளைத் தெரியும்படி வைக்கும்.</string>
     <string name="lyrics_share_background_dim">பின்னணி மங்கலாக்கம்</string>
     <string name="lyrics_share_background_dim_value">%1$d%%</string>
     <string name="lyrics_share_show_cover">இசைத் தொகுப்பு அட்டையைக் காட்டு</string>

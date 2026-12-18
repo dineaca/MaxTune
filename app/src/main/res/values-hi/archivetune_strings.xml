@@ -537,7 +537,13 @@
     <string name="lyrics_share_background_blur">पृष्ठभूमि धुंधलापन</string>
     <string name="lyrics_share_background_blur_value">%1$d px</string>
     <string name="lyrics_line_blur">गीत की पंक्तियाँ धुंधली करें</string>
-    <string name="show_lyrics_player_controls">प्लेयर नियंत्रण दिखाएँ</string>
+    <string name="lyrics_player_controls">प्लेयर नियंत्रण</string>
+    <string name="lyrics_player_controls_hide">छिपाएँ</string>
+    <string name="lyrics_player_controls_auto">ऑटो</string>
+    <string name="lyrics_player_controls_show">दिखाएँ</string>
+    <string name="lyrics_player_controls_hide_desc">बोल देखते समय प्लेबैक नियंत्रण छिपे रखें।</string>
+    <string name="lyrics_player_controls_auto_desc">5 सेकंड बाद प्लेबैक नियंत्रण छिपाएँ। उन्हें फिर से दिखाने के लिए स्क्रीन पर टैप करें।</string>
+    <string name="lyrics_player_controls_show_desc">बोल देखते समय प्लेबैक नियंत्रण दिखते रखें।</string>
     <string name="lyrics_share_background_dim">पृष्ठभूमि मंद करें</string>
     <string name="lyrics_share_background_dim_value">%1$d%%</string>
     <string name="lyrics_share_show_cover">एल्बम कवर दिखाएँ</string>

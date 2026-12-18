@@ -264,7 +264,13 @@
     <string name="lyrics_share_background_blur">Background blur</string>
     <string name="lyrics_share_background_blur_value">%1$d px</string>
     <string name="lyrics_line_blur">Blur lyrics lines</string>
-    <string name="show_lyrics_player_controls">Show player controls</string>
+    <string name="lyrics_player_controls">Player controls</string>
+    <string name="lyrics_player_controls_hide">Hide</string>
+    <string name="lyrics_player_controls_auto">Auto</string>
+    <string name="lyrics_player_controls_show">Show</string>
+    <string name="lyrics_player_controls_hide_desc">Keep playback controls hidden while viewing lyrics.</string>
+    <string name="lyrics_player_controls_auto_desc">Hide playback controls after 5 seconds. Tap the screen to show them again.</string>
+    <string name="lyrics_player_controls_show_desc">Keep playback controls visible while viewing lyrics.</string>
     <string name="lyrics_share_background_dim">Background dim</string>
     <string name="lyrics_share_background_dim_value">%1$d%%</string>
     <string name="lyrics_share_show_cover">Show album cover</string>

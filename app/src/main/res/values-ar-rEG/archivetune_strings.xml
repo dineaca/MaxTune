@@ -855,7 +855,6 @@
     <string name="music_recognition_notification_recording_failed_title">معرفناش نسجل صوت الجهاز</string>
     <string name="music_recognition_notification_signature_failed_text">الصوت المتسجل مفيش فيه مزيكا كافية عشان نعرفها.</string>
     <string name="music_recognition_notification_recognition_failed_text">خدمة التعرف معرفتش توصل للصوت ده. جرب تاني كمان شوية.</string>
-    <string name="show_lyrics_player_controls">إظهار أزرار تحكم المشغل</string>
     <string name="lyrics_background_style">شكل خلفية الكلمات</string>
     <string name="lyrics_background_default">الافتراضي</string>
     <string name="latest_release">أحدث إصدار</string>
@@ -1070,4 +1069,11 @@
     <string name="lyrics_sync_offset_applies_per_song">بتتطبق على الأغنية دي بس</string>
     <string name="lyrics_global_sync_offset">إزاحة المزامنة العامة</string>
     <string name="lyrics_global_sync_offset_global_only">متاحة لما وضع إزاحة المزامنة يكون «عام»</string>
+    <string name="lyrics_player_controls">أزرار التحكم في المشغّل</string>
+    <string name="lyrics_player_controls_hide">إخفاء</string>
+    <string name="lyrics_player_controls_auto">تلقائي</string>
+    <string name="lyrics_player_controls_show">إظهار</string>
+    <string name="lyrics_player_controls_hide_desc">خلّي أزرار التشغيل مستخبية وانت بتشوف الكلمات.</string>
+    <string name="lyrics_player_controls_auto_desc">اخفي أزرار التشغيل بعد 5 ثواني. دوس على الشاشة عشان تظهر تاني.</string>
+    <string name="lyrics_player_controls_show_desc">خلّي أزرار التشغيل ظاهرة وانت بتشوف الكلمات.</string>
 </resources>

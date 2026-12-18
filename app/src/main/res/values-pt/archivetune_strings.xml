@@ -544,7 +544,13 @@
     <string name="lyrics_share_background_blur">Desfoque do fundo</string>
     <string name="lyrics_share_background_blur_value">%1$d px</string>
     <string name="lyrics_line_blur">Desfocar linhas da letra</string>
-    <string name="show_lyrics_player_controls">Mostrar controlos do leitor</string>
+    <string name="lyrics_player_controls">Controlos do leitor</string>
+    <string name="lyrics_player_controls_hide">Ocultar</string>
+    <string name="lyrics_player_controls_auto">Auto</string>
+    <string name="lyrics_player_controls_show">Mostrar</string>
+    <string name="lyrics_player_controls_hide_desc">Manter os controlos de reprodução ocultos ao ver a letra.</string>
+    <string name="lyrics_player_controls_auto_desc">Ocultar os controlos de reprodução após 5 segundos. Toque no ecrã para os mostrar novamente.</string>
+    <string name="lyrics_player_controls_show_desc">Manter os controlos de reprodução visíveis ao ver a letra.</string>
     <string name="lyrics_share_background_dim">Escurecimento do fundo</string>
     <string name="lyrics_share_background_dim_value">%1$d%%</string>
     <string name="lyrics_share_show_cover">Mostrar capa do álbum</string>

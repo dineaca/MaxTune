@@ -624,7 +624,6 @@
     <string name="lyrics_share_layout_story">动态比例</string>
     <string name="lyrics_share_background_blur">背景模糊</string>
     <string name="lyrics_share_background_blur_value">%1$d px</string>
-    <string name="show_lyrics_player_controls">显示播放控制按钮</string>
     <string name="lyrics_share_background_dim">背景暗化</string>
     <string name="lyrics_share_show_cover">显示专辑封面</string>
     <string name="lyrics_share_show_cover_desc">在导出的图片顶部包含专辑封面</string>
@@ -1021,4 +1020,11 @@
     <string name="lyrics_sync_offset_applies_per_song">仅适用于这首歌曲</string>
     <string name="lyrics_global_sync_offset">全局同步偏移</string>
     <string name="lyrics_global_sync_offset_global_only">仅在同步偏移模式为“全局”时可用</string>
+    <string name="lyrics_player_controls">播放器控件</string>
+    <string name="lyrics_player_controls_hide">隐藏</string>
+    <string name="lyrics_player_controls_auto">自动</string>
+    <string name="lyrics_player_controls_show">显示</string>
+    <string name="lyrics_player_controls_hide_desc">查看歌词时始终隐藏播放控件。</string>
+    <string name="lyrics_player_controls_auto_desc">5 秒后隐藏播放控件。点按屏幕可再次显示。</string>
+    <string name="lyrics_player_controls_show_desc">查看歌词时始终显示播放控件。</string>
 </resources>

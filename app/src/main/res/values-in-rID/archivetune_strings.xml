@@ -263,7 +263,6 @@
     <string name="lyrics_share_background_blur">Latar belakang blur</string>
     <string name="lyrics_share_background_blur_value">%1$d piksel</string>
     <string name="lyrics_line_blur">Blur baris lirik</string>
-    <string name="show_lyrics_player_controls">Tampilkan kontrol pemutar</string>
     <string name="lyrics_share_background_dim">Latar belakang redup</string>
     <string name="lyrics_share_background_dim_value">%1$d%%</string>
     <string name="lyrics_share_show_cover">Tampilkan sampul album</string>
@@ -1022,4 +1021,11 @@
     <string name="lyrics_sync_offset_applies_per_song">Hanya berlaku untuk lagu ini</string>
     <string name="lyrics_global_sync_offset">Offset sinkronisasi global</string>
     <string name="lyrics_global_sync_offset_global_only">Tersedia saat mode offset sinkronisasi adalah Global</string>
+    <string name="lyrics_player_controls">Kontrol pemutar</string>
+    <string name="lyrics_player_controls_hide">Sembunyikan</string>
+    <string name="lyrics_player_controls_auto">Otomatis</string>
+    <string name="lyrics_player_controls_show">Tampilkan</string>
+    <string name="lyrics_player_controls_hide_desc">Tetap sembunyikan kontrol pemutaran saat melihat lirik.</string>
+    <string name="lyrics_player_controls_auto_desc">Sembunyikan kontrol pemutaran setelah 5 detik. Ketuk layar untuk menampilkannya lagi.</string>
+    <string name="lyrics_player_controls_show_desc">Tetap tampilkan kontrol pemutaran saat melihat lirik.</string>
 </resources>

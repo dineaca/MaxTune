@@ -553,7 +553,13 @@
     <string name="lyrics_share_background_blur">Rozostření pozadí</string>
     <string name="lyrics_share_background_blur_value">%1$d px</string>
     <string name="lyrics_line_blur">Rozostřit řádky textu</string>
-    <string name="show_lyrics_player_controls">Zobrazit ovládání přehrávače</string>
+    <string name="lyrics_player_controls">Ovládání přehrávače</string>
+    <string name="lyrics_player_controls_hide">Skrýt</string>
+    <string name="lyrics_player_controls_auto">Automaticky</string>
+    <string name="lyrics_player_controls_show">Zobrazit</string>
+    <string name="lyrics_player_controls_hide_desc">Při zobrazení textu ponechat ovládání přehrávání skryté.</string>
+    <string name="lyrics_player_controls_auto_desc">Skrýt ovládání přehrávání po 5 sekundách. Klepnutím na obrazovku jej znovu zobrazíte.</string>
+    <string name="lyrics_player_controls_show_desc">Při zobrazení textu ponechat ovládání přehrávání viditelné.</string>
     <string name="lyrics_share_background_dim">Ztmavení pozadí</string>
     <string name="lyrics_share_background_dim_value">%1$d%%</string>
     <string name="lyrics_share_show_cover">Zobrazit obal alba</string>

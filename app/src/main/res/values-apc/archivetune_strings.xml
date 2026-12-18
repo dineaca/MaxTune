@@ -569,7 +569,13 @@
     <string name="lyrics_share_background_blur">ضبابية الخلفية</string>
     <string name="lyrics_share_background_blur_value">%1$d px</string>
     <string name="lyrics_line_blur">تغبيش أسطر الكلمات</string>
-    <string name="show_lyrics_player_controls">إظهار أزرار تحكم المشغّل</string>
+    <string name="lyrics_player_controls">أزرار تحكم المشغّل</string>
+    <string name="lyrics_player_controls_hide">إخفاء</string>
+    <string name="lyrics_player_controls_auto">تلقائي</string>
+    <string name="lyrics_player_controls_show">إظهار</string>
+    <string name="lyrics_player_controls_hide_desc">خلّي أزرار التشغيل مخفية وقت عرض الكلمات.</string>
+    <string name="lyrics_player_controls_auto_desc">خبّي أزرار التشغيل بعد 5 ثواني. اكبس على الشاشة لترجع تبين.</string>
+    <string name="lyrics_player_controls_show_desc">خلّي أزرار التشغيل ظاهرة وقت عرض الكلمات.</string>
     <string name="lyrics_share_background_dim">تعتيم الخلفية</string>
     <string name="lyrics_share_background_dim_value">%1$d%%</string>
     <string name="lyrics_share_show_cover">إظهار غلاف الألبوم</string>

@@ -670,8 +670,7 @@
     <string name="aod_customize_auto_start_screen_off">Hiển thị AOD khi màn hình tắt</string>
     <string name="aod_customize_auto_start_screen_off_desc">Tự động hiển thị màn hình môi trường AOD khi màn hình tắt trong khi phát nhạc</string>
     <string name="aod_customize_screensaver_info_title">Trình bảo vệ màn hình hệ thống (AOD khi sạc)</string>
-    <string name="aod_customize_screensaver_info_desc">Để kích hoạt AOD tự động khi sạc hoặc đặt trên đế, hãy vào Cài đặt Android &gt; Màn hình &gt; Trình bảo vệ màn hình và chọn MaxTune.</string>
-    <string name="show_lyrics_player_controls">Hiển thị điều khiển trình phát</string>
+    <string name="aod_customize_screensaver_info_desc">Để kích hoạt AOD tự động khi sạc hoặc đặt trên đế, hãy vào Cài đặt Android &gt; Màn hình &gt; Trình bảo vệ màn hình và chọn ArchiveTune.</string>
     <string name="arrange_playlist_tags">Sắp xếp thẻ danh sách phát</string>
     <string name="arrange_playlist_tags_desc">Chọn thứ tự hiển thị bộ lọc thẻ trong thư viện của bạn</string>
     <string name="block_artist">Chặn nghệ sĩ</string>
@@ -1016,4 +1015,11 @@
     <string name="lyrics_sync_offset_applies_per_song">Chỉ áp dụng cho bài hát này</string>
     <string name="lyrics_global_sync_offset">Độ trễ đồng bộ toàn cục</string>
     <string name="lyrics_global_sync_offset_global_only">Có sẵn khi chế độ độ trễ là Toàn cục</string>
+    <string name="lyrics_player_controls">Điều khiển trình phát</string>
+    <string name="lyrics_player_controls_hide">Ẩn</string>
+    <string name="lyrics_player_controls_auto">Tự động</string>
+    <string name="lyrics_player_controls_show">Hiện</string>
+    <string name="lyrics_player_controls_hide_desc">Luôn ẩn các nút điều khiển phát khi xem lời bài hát.</string>
+    <string name="lyrics_player_controls_auto_desc">Ẩn các nút điều khiển phát sau 5 giây. Chạm vào màn hình để hiện lại.</string>
+    <string name="lyrics_player_controls_show_desc">Luôn hiện các nút điều khiển phát khi xem lời bài hát.</string>
 </resources>

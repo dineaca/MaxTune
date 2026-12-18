@@ -504,7 +504,6 @@
     <string name="playlist_sync_failed">Синхронизация плейлиста не удалась: %1$s</string>
     <string name="lyrics_share_resolution_value">%1$d x %2$d</string>
     <string name="lyrics_line_blur">Размыть строки текста</string>
-    <string name="show_lyrics_player_controls">Показывать элементы управления плеером</string>
     <string name="lyrics_share_style_album_tint">Оттенок альбома</string>
     <string name="lyrics_share_style_frosted_dark">Темный матовый</string>
     <string name="lyrics_share_style_frosted_light">Светлый матовый</string>
@@ -1061,4 +1060,11 @@
     <string name="lyrics_sync_offset_applies_per_song">Применяется только к этой песне</string>
     <string name="lyrics_global_sync_offset">Общее смещение синхронизации</string>
     <string name="lyrics_global_sync_offset_global_only">Доступно, когда режим смещения — «Общий»</string>
+    <string name="lyrics_player_controls">Управление плеером</string>
+    <string name="lyrics_player_controls_hide">Скрыть</string>
+    <string name="lyrics_player_controls_auto">Авто</string>
+    <string name="lyrics_player_controls_show">Показать</string>
+    <string name="lyrics_player_controls_hide_desc">Скрывать элементы управления воспроизведением при просмотре текста песни.</string>
+    <string name="lyrics_player_controls_auto_desc">Скрывать элементы управления воспроизведением через 5 секунд. Коснитесь экрана, чтобы снова их показать.</string>
+    <string name="lyrics_player_controls_show_desc">Всегда показывать элементы управления воспроизведением при просмотре текста песни.</string>
 </resources>

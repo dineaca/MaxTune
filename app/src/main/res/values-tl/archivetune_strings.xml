@@ -537,7 +537,13 @@
     <string name="lyrics_share_background_blur">Blur ng background</string>
     <string name="lyrics_share_background_blur_value">%1$d px</string>
     <string name="lyrics_line_blur">I-blur ang mga linya ng lyrics</string>
-    <string name="show_lyrics_player_controls">Ipakita ang mga kontrol ng player</string>
+    <string name="lyrics_player_controls">Mga kontrol ng player</string>
+    <string name="lyrics_player_controls_hide">Itago</string>
+    <string name="lyrics_player_controls_auto">Auto</string>
+    <string name="lyrics_player_controls_show">Ipakita</string>
+    <string name="lyrics_player_controls_hide_desc">Panatilihing nakatago ang mga kontrol ng playback habang tumitingin ng lyrics.</string>
+    <string name="lyrics_player_controls_auto_desc">Itago ang mga kontrol ng playback pagkalipas ng 5 segundo. I-tap ang screen para ipakita muli.</string>
+    <string name="lyrics_player_controls_show_desc">Panatilihing nakikita ang mga kontrol ng playback habang tumitingin ng lyrics.</string>
     <string name="lyrics_share_background_dim">Dilim ng background</string>
     <string name="lyrics_share_background_dim_value">%1$d%%</string>
     <string name="lyrics_share_show_cover">Ipakita ang cover ng album</string>

@@ -537,7 +537,13 @@
     <string name="lyrics_share_background_blur">Fonun bulanıqlığı</string>
     <string name="lyrics_share_background_blur_value">%1$d px</string>
     <string name="lyrics_line_blur">Mahnı sözü sətirlərini bulanıq et</string>
-    <string name="show_lyrics_player_controls">Pleyer idarəetmələrini göstər</string>
+    <string name="lyrics_player_controls">Pleyer idarəetmələri</string>
+    <string name="lyrics_player_controls_hide">Gizlət</string>
+    <string name="lyrics_player_controls_auto">Avto</string>
+    <string name="lyrics_player_controls_show">Göstər</string>
+    <string name="lyrics_player_controls_hide_desc">Mahnı sözlərinə baxarkən oynatma idarəetmələrini gizli saxla.</string>
+    <string name="lyrics_player_controls_auto_desc">Oynatma idarəetmələrini 5 saniyədən sonra gizlət. Yenidən göstərmək üçün ekrana toxun.</string>
+    <string name="lyrics_player_controls_show_desc">Mahnı sözlərinə baxarkən oynatma idarəetmələrini görünən saxla.</string>
     <string name="lyrics_share_background_dim">Fonun qaralması</string>
     <string name="lyrics_share_background_dim_value">%1$d%%</string>
     <string name="lyrics_share_show_cover">Albom üz qabığını göstər</string>

@@ -529,7 +529,13 @@
     <string name="lyrics_share_background_blur">နောက်ခံ အဝါး</string>
     <string name="lyrics_share_background_blur_value">%1$d px</string>
     <string name="lyrics_line_blur">သီချင်းစာသား စာကြောင်းများ အဝါးရိုက်ရန်</string>
-    <string name="show_lyrics_player_controls">ပလေယာ ထိန်းချုပ်ခလုတ်များ ပြရန်</string>
+    <string name="lyrics_player_controls">ပလေယာ ထိန်းချုပ်ခလုတ်များ</string>
+    <string name="lyrics_player_controls_hide">ဖျောက်ရန်</string>
+    <string name="lyrics_player_controls_auto">အလိုအလျောက်</string>
+    <string name="lyrics_player_controls_show">ပြရန်</string>
+    <string name="lyrics_player_controls_hide_desc">သီချင်းစာသား ကြည့်နေစဉ် ဖွင့်ခြင်း ထိန်းချုပ်ခလုတ်များကို ဖျောက်ထားပါ။</string>
+    <string name="lyrics_player_controls_auto_desc">5 စက္ကန့်အကြာတွင် ဖွင့်ခြင်း ထိန်းချုပ်ခလုတ်များကို ဖျောက်ပါ။ ပြန်ပြရန် မျက်နှာပြင်ကို တို့ပါ။</string>
+    <string name="lyrics_player_controls_show_desc">သီချင်းစာသား ကြည့်နေစဉ် ဖွင့်ခြင်း ထိန်းချုပ်ခလုတ်များကို ပြထားပါ။</string>
     <string name="lyrics_share_background_dim">နောက်ခံ မှိန်ခြင်း</string>
     <string name="lyrics_share_background_dim_value">%1$d%%</string>
     <string name="lyrics_share_show_cover">အယ်လ်ဘမ် ကာဗာ ပြရန်</string>

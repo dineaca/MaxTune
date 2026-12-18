@@ -537,7 +537,13 @@
     <string name="lyrics_share_background_blur">Şêlbûna paşxanê</string>
     <string name="lyrics_share_background_blur_value">%1$d px</string>
     <string name="lyrics_line_blur">Rêzên gotinên stranê şêl bike</string>
-    <string name="show_lyrics_player_controls">Kontrolên lêdkarê nîşan bide</string>
+    <string name="lyrics_player_controls">Kontrolên lêdkarê</string>
+    <string name="lyrics_player_controls_hide">Veşêre</string>
+    <string name="lyrics_player_controls_auto">Xweber</string>
+    <string name="lyrics_player_controls_show">Nîşan bide</string>
+    <string name="lyrics_player_controls_hide_desc">Dema gotinên stranê tên dîtin kontrolên lêdanê veşartî bihêle.</string>
+    <string name="lyrics_player_controls_auto_desc">Piştî 5 çirkeyan kontrolên lêdanê veşêre. Ji bo ku dîsa nîşan bidî, li ekranê bitikîne.</string>
+    <string name="lyrics_player_controls_show_desc">Dema gotinên stranê tên dîtin kontrolên lêdanê xuya bihêle.</string>
     <string name="lyrics_share_background_dim">Tarîbûna paşxanê</string>
     <string name="lyrics_share_background_dim_value">%1$d%%</string>
     <string name="lyrics_share_show_cover">Berga albûmê nîşan bide</string>

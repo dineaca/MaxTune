@@ -716,7 +716,13 @@
     <string name="lyrics_share_background_blur">Tausta hägusus</string>
     <string name="lyrics_share_background_blur_value">%1$d px</string>
     <string name="lyrics_line_blur">Hägusta laulusõnade read</string>
-    <string name="show_lyrics_player_controls">Näita meediaesitaja juhtnuppe</string>
+    <string name="lyrics_player_controls">Meediaesitaja juhtnupud</string>
+    <string name="lyrics_player_controls_hide">Peida</string>
+    <string name="lyrics_player_controls_auto">Automaatne</string>
+    <string name="lyrics_player_controls_show">Näita</string>
+    <string name="lyrics_player_controls_hide_desc">Hoia taasesituse juhtnupud laulusõnade vaatamise ajal peidus.</string>
+    <string name="lyrics_player_controls_auto_desc">Peida taasesituse juhtnupud 5 sekundi pärast. Nende uuesti kuvamiseks puuduta ekraani.</string>
+    <string name="lyrics_player_controls_show_desc">Hoia taasesituse juhtnupud laulusõnade vaatamise ajal nähtaval.</string>
     <string name="lyrics_share_background_dim">Tausta tumendamine</string>
     <string name="lyrics_share_background_dim_value">%1$d%%</string>
     <string name="lyrics_share_show_cover">Näita albumi kaanepilti</string>

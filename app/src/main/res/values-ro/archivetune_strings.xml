@@ -265,7 +265,13 @@
     <string name="lyrics_share_background_blur">Estomparea fundalului</string>
     <string name="lyrics_share_background_blur_value">%1$d px</string>
     <string name="lyrics_line_blur">Estompează rândurile versurilor</string>
-    <string name="show_lyrics_player_controls">Afișează comenzile playerului</string>
+    <string name="lyrics_player_controls">Comenzile playerului</string>
+    <string name="lyrics_player_controls_hide">Ascunde</string>
+    <string name="lyrics_player_controls_auto">Automat</string>
+    <string name="lyrics_player_controls_show">Afișează</string>
+    <string name="lyrics_player_controls_hide_desc">Păstrează comenzile de redare ascunse în timp ce vezi versurile.</string>
+    <string name="lyrics_player_controls_auto_desc">Ascunde comenzile de redare după 5 secunde. Atinge ecranul pentru a le afișa din nou.</string>
+    <string name="lyrics_player_controls_show_desc">Păstrează comenzile de redare vizibile în timp ce vezi versurile.</string>
     <string name="lyrics_share_background_dim">Întunecarea fundalului</string>
     <string name="lyrics_share_background_dim_value">%1$d%%</string>
     <string name="lyrics_share_show_cover">Afișează coperta albumului</string>

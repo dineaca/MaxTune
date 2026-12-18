@@ -529,7 +529,13 @@
     <string name="lyrics_share_background_blur">ความเบลอพื้นหลัง</string>
     <string name="lyrics_share_background_blur_value">%1$d px</string>
     <string name="lyrics_line_blur">เบลอบรรทัดเนื้อเพลง</string>
-    <string name="show_lyrics_player_controls">แสดงปุ่มควบคุมเครื่องเล่น</string>
+    <string name="lyrics_player_controls">ปุ่มควบคุมเครื่องเล่น</string>
+    <string name="lyrics_player_controls_hide">ซ่อน</string>
+    <string name="lyrics_player_controls_auto">อัตโนมัติ</string>
+    <string name="lyrics_player_controls_show">แสดง</string>
+    <string name="lyrics_player_controls_hide_desc">ซ่อนปุ่มควบคุมการเล่นไว้ขณะดูเนื้อเพลง</string>
+    <string name="lyrics_player_controls_auto_desc">ซ่อนปุ่มควบคุมการเล่นหลังจาก 5 วินาที แตะหน้าจอเพื่อแสดงอีกครั้ง</string>
+    <string name="lyrics_player_controls_show_desc">แสดงปุ่มควบคุมการเล่นไว้ขณะดูเนื้อเพลง</string>
     <string name="lyrics_share_background_dim">ความมืดพื้นหลัง</string>
     <string name="lyrics_share_background_dim_value">%1$d%%</string>
     <string name="lyrics_share_show_cover">แสดงปกอัลบั้ม</string>

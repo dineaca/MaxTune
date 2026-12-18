@@ -537,7 +537,13 @@
     <string name="lyrics_share_background_blur">Achtergrondvervaging</string>
     <string name="lyrics_share_background_blur_value">%1$d px</string>
     <string name="lyrics_line_blur">Songtekstregels vervagen</string>
-    <string name="show_lyrics_player_controls">Spelerbediening tonen</string>
+    <string name="lyrics_player_controls">Spelerbediening</string>
+    <string name="lyrics_player_controls_hide">Verbergen</string>
+    <string name="lyrics_player_controls_auto">Auto</string>
+    <string name="lyrics_player_controls_show">Tonen</string>
+    <string name="lyrics_player_controls_hide_desc">Houd de afspeelbediening verborgen tijdens het bekijken van songteksten.</string>
+    <string name="lyrics_player_controls_auto_desc">Verberg de afspeelbediening na 5 seconden. Tik op het scherm om deze weer te tonen.</string>
+    <string name="lyrics_player_controls_show_desc">Houd de afspeelbediening zichtbaar tijdens het bekijken van songteksten.</string>
     <string name="lyrics_share_background_dim">Achtergrond dimmen</string>
     <string name="lyrics_share_background_dim_value">%1$d%%</string>
     <string name="lyrics_share_show_cover">Albumhoes tonen</string>

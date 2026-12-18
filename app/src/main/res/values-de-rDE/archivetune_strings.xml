@@ -615,7 +615,6 @@
     <string name="stats_time_range">Zeitspanne</string>
     <string name="storage_cache_clear_failed">Cache konnte nicht geleert werden. Überprüfe den SD-Kartenzugriff.</string>
     <string name="aod_customize_show_time_labels">Zeitbeschriftungen anzeigen</string>
-    <string name="show_lyrics_player_controls">Wiedergabesteuerung anzeigen</string>
     <string name="spotify_no_tracks">Keine Spotify-Titel gefunden.</string>
     <string name="spotify_sync_on_start">Playlists beim App-Start synchronisieren</string>
     <string name="spotify_sync_on_start_desc">Spotify-Playlists beim Öffnen der App automatisch aktualisieren.</string>
@@ -1035,4 +1034,11 @@
     <string name="lyrics_sync_offset_applies_per_song">Gilt nur für diesen Song</string>
     <string name="lyrics_global_sync_offset">Globaler Synchronisationsversatz</string>
     <string name="lyrics_global_sync_offset_global_only">Verfügbar, wenn der Versatzmodus auf Global steht</string>
+    <string name="lyrics_player_controls">Player-Steuerung</string>
+    <string name="lyrics_player_controls_hide">Ausblenden</string>
+    <string name="lyrics_player_controls_auto">Auto</string>
+    <string name="lyrics_player_controls_show">Anzeigen</string>
+    <string name="lyrics_player_controls_hide_desc">Wiedergabesteuerung beim Anzeigen des Songtexts ausgeblendet lassen.</string>
+    <string name="lyrics_player_controls_auto_desc">Wiedergabesteuerung nach 5 Sekunden ausblenden. Tippe auf den Bildschirm, um sie wieder anzuzeigen.</string>
+    <string name="lyrics_player_controls_show_desc">Wiedergabesteuerung beim Anzeigen des Songtexts sichtbar lassen.</string>
 </resources>

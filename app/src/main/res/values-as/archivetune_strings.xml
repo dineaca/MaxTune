@@ -264,7 +264,13 @@
     <string name="lyrics_share_background_blur">নেপথ্যৰ ঝাপুসা</string>
     <string name="lyrics_share_background_blur_value">%1$d px</string>
     <string name="lyrics_line_blur">লিৰিক্সৰ শাৰী ঝাপুসা কৰক</string>
-    <string name="show_lyrics_player_controls">প্লেয়াৰ নিয়ন্ত্ৰণ দেখুৱাওক</string>
+    <string name="lyrics_player_controls">প্লেয়াৰ নিয়ন্ত্ৰণ</string>
+    <string name="lyrics_player_controls_hide">লুকুৱাওক</string>
+    <string name="lyrics_player_controls_auto">স্বয়ংক্ৰিয়</string>
+    <string name="lyrics_player_controls_show">দেখুৱাওক</string>
+    <string name="lyrics_player_controls_hide_desc">গীতৰ কথা চোৱাৰ সময়ত প্লেবেক নিয়ন্ত্ৰণ লুকুৱাই ৰাখক।</string>
+    <string name="lyrics_player_controls_auto_desc">5 ছেকেণ্ডৰ পিছত প্লেবেক নিয়ন্ত্ৰণ লুকুৱাওক। পুনৰ দেখুৱাবলৈ স্ক্ৰীণত টিপক।</string>
+    <string name="lyrics_player_controls_show_desc">গীতৰ কথা চোৱাৰ সময়ত প্লেবেক নিয়ন্ত্ৰণ দেখুৱাই ৰাখক।</string>
     <string name="lyrics_share_background_dim">নেপথ্য ম্লান</string>
     <string name="lyrics_share_background_dim_value">%1$d%%</string>
     <string name="lyrics_share_show_cover">এলবামৰ কভাৰ দেখুৱাওক</string>

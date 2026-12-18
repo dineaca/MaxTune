@@ -736,7 +736,13 @@
     <string name="aod_customize_auto_start_screen_off_desc">הצגה אוטומטית של מסך AOD סביבתי כשהמסך כבה במהלך ההשמעה</string>
     <string name="aod_customize_screensaver_info_title">שומר מסך של המערכת (AOD בטעינה)</string>
     <string name="aod_customize_screensaver_info_desc">כדי להפעיל את AOD אוטומטית בזמן טעינה או עגינה, עבור אל הגדרות Android &gt; תצוגה &gt; שומר מסך ובחר ב-MaxTune.</string>
-    <string name="show_lyrics_player_controls">הצגת פקדי נגן</string>
+    <string name="lyrics_player_controls">פקדי נגן</string>
+    <string name="lyrics_player_controls_hide">הסתרה</string>
+    <string name="lyrics_player_controls_auto">אוטומטי</string>
+    <string name="lyrics_player_controls_show">הצגה</string>
+    <string name="lyrics_player_controls_hide_desc">פקדי ההפעלה יישארו מוסתרים בזמן צפייה במילים.</string>
+    <string name="lyrics_player_controls_auto_desc">הסתרת פקדי ההפעלה אחרי 5 שניות. יש להקיש על המסך כדי להציג אותם שוב.</string>
+    <string name="lyrics_player_controls_show_desc">פקדי ההפעלה יישארו גלויים בזמן צפייה במילים.</string>
     <string name="arrange_playlist_tags">סידור תגיות פלייליסט</string>
     <string name="arrange_playlist_tags_desc">בחר את סדר מסנני התגיות המוצגים בספרייה שלך</string>
     <string name="block_artist">חסימת אמן</string>

@@ -537,7 +537,13 @@
     <string name="lyrics_share_background_blur">पृष्ठभूमि ब्लर</string>
     <string name="lyrics_share_background_blur_value">%1$d px</string>
     <string name="lyrics_line_blur">गीतक बोलक पंक्ति ब्लर करू</string>
-    <string name="show_lyrics_player_controls">प्लेयर नियंत्रण देखाउ</string>
+    <string name="lyrics_player_controls">प्लेयर नियंत्रण</string>
+    <string name="lyrics_player_controls_hide">नुकाउ</string>
+    <string name="lyrics_player_controls_auto">स्वतः</string>
+    <string name="lyrics_player_controls_show">देखाउ</string>
+    <string name="lyrics_player_controls_hide_desc">गीतक बोल देखैत काल प्लेबैक नियंत्रण नुकायल राखू।</string>
+    <string name="lyrics_player_controls_auto_desc">5 सेकेंडक बाद प्लेबैक नियंत्रण नुकाउ। फेर देखाबय लेल स्क्रीन पर टैप करू।</string>
+    <string name="lyrics_player_controls_show_desc">गीतक बोल देखैत काल प्लेबैक नियंत्रण देखाइत राखू।</string>
     <string name="lyrics_share_background_dim">पृष्ठभूमि मंद</string>
     <string name="lyrics_share_background_dim_value">%1$d%%</string>
     <string name="lyrics_share_show_cover">एल्बम कवर देखाउ</string>

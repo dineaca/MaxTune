@@ -537,7 +537,13 @@
     <string name="lyrics_share_background_blur">पृष्ठभूमिधुंधलापनम्</string>
     <string name="lyrics_share_background_blur_value">%1$d px</string>
     <string name="lyrics_line_blur">गीतपङ्क्तीः धुन्धलीकरोतु</string>
-    <string name="show_lyrics_player_controls">प्लेयर्-नियन्त्रणानि दर्शयतु</string>
+    <string name="lyrics_player_controls">प्लेयर्-नियन्त्रणानि</string>
+    <string name="lyrics_player_controls_hide">गोपय</string>
+    <string name="lyrics_player_controls_auto">स्वचालितम्</string>
+    <string name="lyrics_player_controls_show">दर्शय</string>
+    <string name="lyrics_player_controls_hide_desc">गीतपाठं पश्यन् वादन-नियन्त्रणानि गुप्तानि रक्षतु।</string>
+    <string name="lyrics_player_controls_auto_desc">5 क्षणानन्तरं वादन-नियन्त्रणानि गोपयतु। पुनः दर्शयितुं पटलं स्पृशतु।</string>
+    <string name="lyrics_player_controls_show_desc">गीतपाठं पश्यन् वादन-नियन्त्रणानि दृश्यानि रक्षतु।</string>
     <string name="lyrics_share_background_dim">पृष्ठभूमिमन्दता</string>
     <string name="lyrics_share_background_dim_value">%1$d%%</string>
     <string name="lyrics_share_show_cover">एल्बम्-आवरणं दर्शयतु</string>

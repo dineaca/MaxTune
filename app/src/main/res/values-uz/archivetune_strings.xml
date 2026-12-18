@@ -537,7 +537,13 @@
     <string name="lyrics_share_background_blur">Fonni xiralashtirish</string>
     <string name="lyrics_share_background_blur_value">%1$d px</string>
     <string name="lyrics_line_blur">Qo\'shiq matni qatorlarini xiralashtirish</string>
-    <string name="show_lyrics_player_controls">Pleyer boshqaruvini ko\'rsatish</string>
+    <string name="lyrics_player_controls">Pleyer boshqaruvi</string>
+    <string name="lyrics_player_controls_hide">Yashirish</string>
+    <string name="lyrics_player_controls_auto">Avto</string>
+    <string name="lyrics_player_controls_show">Ko\'rsatish</string>
+    <string name="lyrics_player_controls_hide_desc">Qo\'shiq matnini ko\'rayotganda ijro boshqaruvi yashirin turadi.</string>
+    <string name="lyrics_player_controls_auto_desc">Ijro boshqaruvini 5 soniyadan keyin yashirish. Qayta ko\'rsatish uchun ekranga teging.</string>
+    <string name="lyrics_player_controls_show_desc">Qo\'shiq matnini ko\'rayotganda ijro boshqaruvi ko\'rinib turadi.</string>
     <string name="lyrics_share_background_dim">Fonni qorong\'ilashtirish</string>
     <string name="lyrics_share_background_dim_value">%1$d%%</string>
     <string name="lyrics_share_show_cover">Albom muqovasini ko\'rsatish</string>

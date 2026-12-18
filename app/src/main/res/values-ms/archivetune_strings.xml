@@ -556,7 +556,13 @@
     <string name="lyrics_share_background_blur">Kabus latar belakang</string>
     <string name="lyrics_share_background_blur_value">%1$d px</string>
     <string name="lyrics_line_blur">Kaburkan baris lirik</string>
-    <string name="show_lyrics_player_controls">Tunjuk kawalan pemain</string>
+    <string name="lyrics_player_controls">Kawalan pemain</string>
+    <string name="lyrics_player_controls_hide">Sembunyi</string>
+    <string name="lyrics_player_controls_auto">Auto</string>
+    <string name="lyrics_player_controls_show">Tunjuk</string>
+    <string name="lyrics_player_controls_hide_desc">Kekalkan kawalan main balik tersembunyi semasa melihat lirik.</string>
+    <string name="lyrics_player_controls_auto_desc">Sembunyikan kawalan main balik selepas 5 saat. Ketik skrin untuk menunjukkannya semula.</string>
+    <string name="lyrics_player_controls_show_desc">Kekalkan kawalan main balik kelihatan semasa melihat lirik.</string>
     <string name="lyrics_share_background_dim">Malap latar belakang</string>
     <string name="lyrics_share_background_dim_value">%1$d%%</string>
     <string name="lyrics_share_show_cover">Tunjuk muka album</string>

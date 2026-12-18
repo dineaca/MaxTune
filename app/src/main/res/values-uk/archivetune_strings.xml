@@ -746,7 +746,13 @@
     <string name="playlist_sync_progress_step">%1$d/%2$d пісень</string>
     <string name="playlist_sync_failed">Не вдалося синхронізувати плейліст: %1$s</string>
     <string name="lyrics_share_resolution_value">%1$d x %2$d</string>
-    <string name="show_lyrics_player_controls">Показувати елементи керування плеєром</string>
+    <string name="lyrics_player_controls">Керування плеєром</string>
+    <string name="lyrics_player_controls_hide">Приховати</string>
+    <string name="lyrics_player_controls_auto">Авто</string>
+    <string name="lyrics_player_controls_show">Показати</string>
+    <string name="lyrics_player_controls_hide_desc">Приховувати елементи керування відтворенням під час перегляду тексту пісні.</string>
+    <string name="lyrics_player_controls_auto_desc">Приховувати елементи керування відтворенням через 5 секунд. Торкніться екрана, щоб показати їх знову.</string>
+    <string name="lyrics_player_controls_show_desc">Завжди показувати елементи керування відтворенням під час перегляду тексту пісні.</string>
     <string name="lyrics_share_style_album_tint">Відтінок альбому</string>
     <string name="lyrics_share_style_frosted_dark">Матовий темний</string>
     <string name="lyrics_share_style_frosted_light">Матовий світлий</string>

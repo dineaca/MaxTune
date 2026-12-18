@@ -833,7 +833,13 @@
     <string name="playlist_sync_progress_step">%1$d/%2$d Lagu</string>
     <string name="playlist_sync_failed">Sinkronisasi playlist gagal: %1$s</string>
     <string name="lyrics_share_resolution_value">%1$d x %2$d</string>
-    <string name="show_lyrics_player_controls">Tampilake kontrol pemutar</string>
+    <string name="lyrics_player_controls">Kontrol pemutar</string>
+    <string name="lyrics_player_controls_hide">Delikake</string>
+    <string name="lyrics_player_controls_auto">Otomatis</string>
+    <string name="lyrics_player_controls_show">Tampilake</string>
+    <string name="lyrics_player_controls_hide_desc">Kontrol pamutaran tetep didelikake nalika ndeleng lirik.</string>
+    <string name="lyrics_player_controls_auto_desc">Delikake kontrol pamutaran sawise 5 detik. Tutul layar kanggo nampilake maneh.</string>
+    <string name="lyrics_player_controls_show_desc">Kontrol pamutaran tetep katon nalika ndeleng lirik.</string>
     <string name="lyrics_share_style_album_tint">Warna album</string>
     <string name="lyrics_share_style_frosted_dark">Buram peteng</string>
     <string name="lyrics_share_style_frosted_light">Buram padhang</string>

@@ -537,7 +537,13 @@
     <string name="lyrics_share_background_blur">Bakgrundsoskärpa</string>
     <string name="lyrics_share_background_blur_value">%1$d px</string>
     <string name="lyrics_line_blur">Sudda ut textrader</string>
-    <string name="show_lyrics_player_controls">Visa spelarkontroller</string>
+    <string name="lyrics_player_controls">Spelarkontroller</string>
+    <string name="lyrics_player_controls_hide">Dölj</string>
+    <string name="lyrics_player_controls_auto">Auto</string>
+    <string name="lyrics_player_controls_show">Visa</string>
+    <string name="lyrics_player_controls_hide_desc">Håll uppspelningskontrollerna dolda när du visar låttexter.</string>
+    <string name="lyrics_player_controls_auto_desc">Dölj uppspelningskontrollerna efter 5 sekunder. Tryck på skärmen för att visa dem igen.</string>
+    <string name="lyrics_player_controls_show_desc">Håll uppspelningskontrollerna synliga när du visar låttexter.</string>
     <string name="lyrics_share_background_dim">Bakgrundsdimning</string>
     <string name="lyrics_share_background_dim_value">%1$d%%</string>
     <string name="lyrics_share_show_cover">Visa albumomslag</string>

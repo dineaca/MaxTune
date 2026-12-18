@@ -432,7 +432,6 @@
     <string name="lyrics_share_background_blur">ضبابية الخلفية</string>
     <string name="lyrics_share_background_blur_value">%1$d px</string>
     <string name="lyrics_line_blur">تغبيش أسطر الكلمات</string>
-    <string name="show_lyrics_player_controls">إظهار عناصر تحكم المشغل</string>
     <string name="lyrics_share_background_dim">تعتيم الخلفية</string>
     <string name="lyrics_share_background_dim_value">%1$d%%</string>
     <string name="lyrics_share_show_cover">إظهار غلاف الألبوم</string>
@@ -1086,4 +1085,11 @@
     <string name="lyrics_sync_offset_applies_per_song">تُطبَّق على هذه الأغنية فقط</string>
     <string name="lyrics_global_sync_offset">إزاحة المزامنة العامة</string>
     <string name="lyrics_global_sync_offset_global_only">متاحة عندما يكون وضع إزاحة المزامنة «عام»</string>
+    <string name="lyrics_player_controls">عناصر التحكم في المشغّل</string>
+    <string name="lyrics_player_controls_hide">إخفاء</string>
+    <string name="lyrics_player_controls_auto">تلقائي</string>
+    <string name="lyrics_player_controls_show">إظهار</string>
+    <string name="lyrics_player_controls_hide_desc">إبقاء عناصر التحكم في التشغيل مخفية أثناء عرض كلمات الأغاني.</string>
+    <string name="lyrics_player_controls_auto_desc">إخفاء عناصر التحكم في التشغيل بعد 5 ثوانٍ. انقر على الشاشة لإظهارها مجددًا.</string>
+    <string name="lyrics_player_controls_show_desc">إبقاء عناصر التحكم في التشغيل ظاهرة أثناء عرض كلمات الأغاني.</string>
 </resources>

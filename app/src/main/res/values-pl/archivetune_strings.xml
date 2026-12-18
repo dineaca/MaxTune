@@ -553,7 +553,13 @@
     <string name="lyrics_share_background_blur">Rozmycie tła</string>
     <string name="lyrics_share_background_blur_value">%1$d px</string>
     <string name="lyrics_line_blur">Rozmywaj wiersze tekstu</string>
-    <string name="show_lyrics_player_controls">Pokaż sterowanie odtwarzaczem</string>
+    <string name="lyrics_player_controls">Sterowanie odtwarzaczem</string>
+    <string name="lyrics_player_controls_hide">Ukryj</string>
+    <string name="lyrics_player_controls_auto">Auto</string>
+    <string name="lyrics_player_controls_show">Pokaż</string>
+    <string name="lyrics_player_controls_hide_desc">Ukrywaj sterowanie odtwarzaniem podczas wyświetlania tekstu.</string>
+    <string name="lyrics_player_controls_auto_desc">Ukryj sterowanie odtwarzaniem po 5 sekundach. Dotknij ekranu, aby pokazać je ponownie.</string>
+    <string name="lyrics_player_controls_show_desc">Pokazuj sterowanie odtwarzaniem podczas wyświetlania tekstu.</string>
     <string name="lyrics_share_background_dim">Przyciemnienie tła</string>
     <string name="lyrics_share_background_dim_value">%1$d%%</string>
     <string name="lyrics_share_show_cover">Pokaż okładkę albumu</string>

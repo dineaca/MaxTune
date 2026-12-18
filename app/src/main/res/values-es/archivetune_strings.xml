@@ -619,7 +619,6 @@
     <string name="music_recognition_notification_recording_failed_text">Es posible que la aplicación que se está reproduciendo esté bloqueando la captura de audio, o que la reproducción se haya detenido.</string>
     <string name="music_recognition_notification_signature_failed_text">La grabación de audio no contenía suficiente música como para permitir la identificación.</string>
     <string name="music_recognition_notification_recognition_failed_text">El servicio de reconocimiento no pudo identificar este audio. Inténtelo de nuevo en breve.</string>
-    <string name="show_lyrics_player_controls">Mostrar controles del reproductor</string>
     <string name="storage_clear_song_cache_progress">Borrando la caché de canciones... %1$d %%</string>
     <string name="storage_clear_downloads_progress">Borrando descargas... %1$d%%</string>
     <string name="storage_clear_image_cache_progress">Borrando la caché de imágenes... %1$d%%</string>
@@ -1048,4 +1047,11 @@
     <string name="lyrics_sync_offset_applies_per_song">Se aplica solo a esta canción</string>
     <string name="lyrics_global_sync_offset">Desfase de sincronización global</string>
     <string name="lyrics_global_sync_offset_global_only">Disponible cuando el modo de desfase es Global</string>
+    <string name="lyrics_player_controls">Controles del reproductor</string>
+    <string name="lyrics_player_controls_hide">Ocultar</string>
+    <string name="lyrics_player_controls_auto">Auto</string>
+    <string name="lyrics_player_controls_show">Mostrar</string>
+    <string name="lyrics_player_controls_hide_desc">Mantener ocultos los controles de reproducción al ver la letra.</string>
+    <string name="lyrics_player_controls_auto_desc">Ocultar los controles de reproducción tras 5 segundos. Toca la pantalla para volver a mostrarlos.</string>
+    <string name="lyrics_player_controls_show_desc">Mantener visibles los controles de reproducción al ver la letra.</string>
 </resources>

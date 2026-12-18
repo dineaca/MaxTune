@@ -640,7 +640,6 @@
     <string name="music_recognition_notification_recording_failed_text">O aplicativo em execução pode estar bloqueando a captura de áudio, ou a reprodução pode ter sido interrompida.</string>
     <string name="music_recognition_notification_signature_failed_text">O áudio capturado não continha música suficiente para ser identificado.</string>
     <string name="music_recognition_notification_recognition_failed_text">O serviço de reconhecimento não conseguiu identificar este áudio. Tente novamente daqui a pouco.</string>
-    <string name="show_lyrics_player_controls">Mostrar controles do player</string>
     <string name="block_artist">Bloquear artista</string>
     <string name="unblock_artist">Desbloquear artista</string>
     <string name="stats_top_songs">Top músicas</string>
@@ -1047,4 +1046,11 @@
     <string name="lyrics_sync_offset_applies_per_song">Vale só para esta música</string>
     <string name="lyrics_global_sync_offset">Deslocamento de sincronização global</string>
     <string name="lyrics_global_sync_offset_global_only">Disponível quando o modo de deslocamento é Global</string>
+    <string name="lyrics_player_controls">Controles do player</string>
+    <string name="lyrics_player_controls_hide">Ocultar</string>
+    <string name="lyrics_player_controls_auto">Auto</string>
+    <string name="lyrics_player_controls_show">Mostrar</string>
+    <string name="lyrics_player_controls_hide_desc">Manter os controles de reprodução ocultos ao ver a letra.</string>
+    <string name="lyrics_player_controls_auto_desc">Ocultar os controles de reprodução após 5 segundos. Toque na tela para mostrá-los novamente.</string>
+    <string name="lyrics_player_controls_show_desc">Manter os controles de reprodução visíveis ao ver a letra.</string>
 </resources>

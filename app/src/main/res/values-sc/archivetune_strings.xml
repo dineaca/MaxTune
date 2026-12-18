@@ -264,7 +264,13 @@
     <string name="lyrics_share_background_blur">Isfocadura de su sfundu</string>
     <string name="lyrics_share_background_blur_value">%1$d px</string>
     <string name="lyrics_line_blur">Isfoca is lìnias de su testu</string>
-    <string name="show_lyrics_player_controls">Ammustra is controllos de su riproduidore</string>
+    <string name="lyrics_player_controls">Controllos de su riproduidore</string>
+    <string name="lyrics_player_controls_hide">Cua</string>
+    <string name="lyrics_player_controls_auto">Automàticu</string>
+    <string name="lyrics_player_controls_show">Ammustra</string>
+    <string name="lyrics_player_controls_hide_desc">Mantene cuados is controllos de riprodutzione cando ses bidende is testos.</string>
+    <string name="lyrics_player_controls_auto_desc">Cua is controllos de riprodutzione a pustis de 5 segundos. Toca s\'ischermu pro los ammustrare torra.</string>
+    <string name="lyrics_player_controls_show_desc">Mantene bisibiles is controllos de riprodutzione cando ses bidende is testos.</string>
     <string name="lyrics_share_background_dim">Iscurigada de su sfundu</string>
     <string name="lyrics_share_background_dim_value">%1$d%%</string>
     <string name="lyrics_share_show_cover">Ammustra sa copertina de s\'album</string>

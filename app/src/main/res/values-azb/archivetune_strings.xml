@@ -537,7 +537,13 @@
     <string name="lyrics_share_background_blur">آرخا پلان بولانیقلیغی</string>
     <string name="lyrics_share_background_blur_value">%1$d px</string>
     <string name="lyrics_line_blur">آهنگ سؤزو سطیرلرینی بولانیقلاشدیر</string>
-    <string name="show_lyrics_player_controls">پلیئر ایداره دوگمه‌لرینی گؤستر</string>
+    <string name="lyrics_player_controls">پلیئر ایداره دوگمه‌لری</string>
+    <string name="lyrics_player_controls_hide">گیزلت</string>
+    <string name="lyrics_player_controls_auto">اوتوماتیک</string>
+    <string name="lyrics_player_controls_show">گؤستر</string>
+    <string name="lyrics_player_controls_hide_desc">ماهنی سؤزلرینه باخاندا پلیئر دوگمه‌لرینی گیزلی ساخلا.</string>
+    <string name="lyrics_player_controls_auto_desc">پلیئر دوگمه‌لرینی 5 ثانیه‌دن سونرا گیزلت. یئنیدن گؤسترمک اوچون ائکرانا توخون.</string>
+    <string name="lyrics_player_controls_show_desc">ماهنی سؤزلرینه باخاندا پلیئر دوگمه‌لرینی گؤرونن ساخلا.</string>
     <string name="lyrics_share_background_dim">آرخا پلانی سؤنوکلشدیر</string>
     <string name="lyrics_share_background_dim_value">%1$d%%</string>
     <string name="lyrics_share_show_cover">آلبوم اۆز قاپاغینی گؤستر</string>

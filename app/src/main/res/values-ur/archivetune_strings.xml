@@ -537,7 +537,13 @@
     <string name="lyrics_share_background_blur">پس منظر کا دھندلاپن</string>
     <string name="lyrics_share_background_blur_value">%1$d px</string>
     <string name="lyrics_line_blur">بول کی سطریں دھندلی کریں</string>
-    <string name="show_lyrics_player_controls">پلیئر کنٹرولز دکھائیں</string>
+    <string name="lyrics_player_controls">پلیئر کنٹرولز</string>
+    <string name="lyrics_player_controls_hide">چھپائیں</string>
+    <string name="lyrics_player_controls_auto">خودکار</string>
+    <string name="lyrics_player_controls_show">دکھائیں</string>
+    <string name="lyrics_player_controls_hide_desc">بول دیکھتے وقت پلے بیک کنٹرولز چھپے رہیں۔</string>
+    <string name="lyrics_player_controls_auto_desc">5 سیکنڈ بعد پلے بیک کنٹرولز چھپائیں۔ دوبارہ دکھانے کے لیے اسکرین پر ٹیپ کریں۔</string>
+    <string name="lyrics_player_controls_show_desc">بول دیکھتے وقت پلے بیک کنٹرولز نظر آتے رہیں۔</string>
     <string name="lyrics_share_background_dim">پس منظر کی مدھم روشنی</string>
     <string name="lyrics_share_background_dim_value">%1$d%%</string>
     <string name="lyrics_share_show_cover">البم کی تصویر دکھائیں</string>
