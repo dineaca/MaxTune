@@ -1278,4 +1278,7 @@
     <string name="usb_bit_perfect_status_permission">دوس عشان تسمح بوصول USB لـ %1$s.</string>
     <string name="usb_bit_perfect_status_no_volume">%1$s مفيهوش تحكم هاردوير في الصوت. فعّل «اسمح بأجهزة DAC من غير تحكم في الصوت» عشان تستخدمه. التشغيل بيستخدم الإخراج العادي.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s مش قادر يشغّل التراك ده Bit-perfect. التشغيل بيستخدم الإخراج العادي.</string>
+    <string name="modules_session_verify">اتأكد من الاتصال</string>
+    <string name="modules_session_connected">تم التأكد من اتصال الموديول</string>
+    <string name="modules_session_failed">التحقق من الموديول فشل أو انتهى. افتح إعدادات الموديول وحاول تاني.</string>
 </resources>

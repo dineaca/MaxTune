@@ -389,6 +389,7 @@ dependencies {
 
     implementation(libs.media3)
     implementation(libs.media3.exoplayer.hls)
+    implementation(libs.media3.exoplayer.dash)
     implementation(libs.media3.session)
     implementation(libs.media3.okhttp)
     implementation(libs.media3.ui)
@@ -425,6 +426,7 @@ dependencies {
     implementation(project(":shazamkit"))
     implementation(project(":spotifycore"))
     implementation(project(":morideobfuscator"))
+    implementation(project(":modules"))
     implementation(libs.material.kolor)
 
     implementation(libs.webkit)

@@ -333,6 +333,25 @@ private fun MediaInfoContent(
                                 )
                                 else -> MediaInfoStatusCard(title = detailsLabel, state = details)
                             }
+                            when (val module = model.moduleDetails) {
+                                is MediaInfoState.Success -> {
+                                    Text(
+                                        text = stringResource(R.string.modules_metadata_section, module.data.moduleName),
+                                        style = MaterialTheme.typography.titleSmall,
+                                        color = MaterialTheme.colorScheme.primary,
+                                    )
+                                    MediaInfoDetailCard(
+                                        items = module.data.items,
+                                        copyContentDescription = copyText,
+                                        onCopy = onCopy,
+                                    )
+                                }
+                                MediaInfoState.Loading, is MediaInfoState.Error -> MediaInfoStatusCard(
+                                    title = stringResource(R.string.modules_metadata_title),
+                                    state = module,
+                                )
+                                MediaInfoState.Empty -> Unit
+                            }
                         }
 
                         MediaInfoTab.Numbers -> {
@@ -484,7 +503,7 @@ private fun MediaInfoDetailCard(
                     },
                     headlineContent = {
                         Text(
-                            text = item.value ?: stringResource(R.string.unknown),
+                            text = item.value ?: item.valueRes?.let { stringResource(it) } ?: stringResource(R.string.unknown),
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                         )

@@ -1252,4 +1252,7 @@
     <string name="usb_bit_perfect_status_permission">Tryck för att ge USB-åtkomst till %1$s.</string>
     <string name="usb_bit_perfect_status_no_volume">%1$s saknar volymkontroll i hårdvaran. Aktivera ”Tillåt DAC:ar utan volymkontroll” för att använda den. Uppspelningen använder standardutgången.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s kan inte spela upp det här spåret bitperfekt. Uppspelningen använder standardutgången.</string>
+    <string name="modules_session_verify">Verifiera anslutning</string>
+    <string name="modules_session_connected">Modulanslutningen är verifierad</string>
+    <string name="modules_session_failed">Modulverifieringen misslyckades eller har gått ut. Öppna modulinställningarna för att försöka igen.</string>
 </resources>

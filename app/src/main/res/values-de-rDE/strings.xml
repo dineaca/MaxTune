@@ -1253,4 +1253,7 @@
     <string name="usb_bit_perfect_status_permission">Tippen, um USB-Zugriff auf %1$s zu erlauben.</string>
     <string name="usb_bit_perfect_status_no_volume">%1$s hat keine Hardware-Lautstärkeregelung. „DACs ohne Lautstärkeregelung zulassen“ aktivieren, um ihn zu verwenden. Die Wiedergabe nutzt die Standardausgabe.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s kann diesen Titel nicht bit-perfekt wiedergeben. Die Wiedergabe nutzt die Standardausgabe.</string>
+    <string name="modules_session_verify">Verbindung prüfen</string>
+    <string name="modules_session_connected">Modulverbindung bestätigt</string>
+    <string name="modules_session_failed">Die Modulprüfung ist fehlgeschlagen oder abgelaufen. Öffne die Moduleinstellungen, um es erneut zu versuchen.</string>
 </resources>

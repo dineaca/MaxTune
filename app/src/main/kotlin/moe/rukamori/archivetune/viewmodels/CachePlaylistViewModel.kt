@@ -116,7 +116,7 @@ class CachePlaylistViewModel
 
                     val completeSongs =
                         songs.filter {
-                            val contentLength = it.format?.contentLength
+                            val contentLength = it.format?.takeIf { format -> format.sourceId == null }?.contentLength
                             contentLength != null && playerCache.isCached(it.song.id, 0, contentLength)
                         }
 

@@ -1252,4 +1252,7 @@
     <string name="usb_bit_perfect_status_permission">I-tap para payagan ang USB access sa %1$s.</string>
     <string name="usb_bit_perfect_status_no_volume">Walang hardware volume control ang %1$s. I-on ang “Payagan ang mga DAC na walang volume control” para magamit ito. Gumagamit ang playback ng karaniwang output.</string>
     <string name="usb_bit_perfect_status_fallback">Hindi ma-play ng %1$s ang track na ito nang bit-perfect. Gumagamit ang playback ng karaniwang output.</string>
+    <string name="modules_session_verify">I-verify ang koneksyon</string>
+    <string name="modules_session_connected">Na-verify ang koneksyon ng module</string>
+    <string name="modules_session_failed">Nabigo o nag-expire ang pag-verify ng module. Buksan ang mga setting ng module para subukang muli.</string>
 </resources>

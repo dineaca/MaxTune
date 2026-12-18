@@ -1247,4 +1247,7 @@
     <string name="usb_bit_perfect_status_permission">Tap to allow USB access to %1$s.</string>
     <string name="usb_bit_perfect_status_no_volume">%1$s にはハードウェアのボリューム コントロールがありません。ボリュームコントロールのないDACでも使用できるようにします。再生には標準出力が使用されます。</string>
     <string name="usb_bit_perfect_status_fallback">%1$s はこのトラックをビットパーフェクトで再生できません。再生には標準出力が使用されます。</string>
+    <string name="modules_session_verify">接続を確認</string>
+    <string name="modules_session_connected">モジュールの接続を確認しました</string>
+    <string name="modules_session_failed">モジュールの確認に失敗したか、期限切れです。モジュール設定を開いてもう一度お試しください。</string>
 </resources>

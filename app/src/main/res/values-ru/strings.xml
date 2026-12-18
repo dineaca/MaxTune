@@ -1287,4 +1287,7 @@
     <string name="usb_bit_perfect_status_permission">Нажмите, чтобы разрешить доступ по USB к %1$s.</string>
     <string name="usb_bit_perfect_status_no_volume">У %1$s нет аппаратной регулировки громкости. Чтобы использовать его, включите «Разрешить DAC без регулировки громкости». Воспроизведение идёт через стандартный вывод.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s не может воспроизвести этот трек в режиме bit-perfect. Воспроизведение идёт через стандартный вывод.</string>
+    <string name="modules_session_verify">Проверить подключение</string>
+    <string name="modules_session_connected">Подключение модуля подтверждено</string>
+    <string name="modules_session_failed">Не удалось проверить модуль, или срок проверки истёк. Откройте настройки модуля и повторите попытку.</string>
 </resources>

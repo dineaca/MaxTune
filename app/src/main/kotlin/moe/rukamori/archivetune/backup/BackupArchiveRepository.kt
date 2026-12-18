@@ -27,6 +27,7 @@ import moe.rukamori.archivetune.downloads.RestoredDownloadDates
 import moe.rukamori.archivetune.downloads.RestoredDownloadsRepository
 import moe.rukamori.archivetune.errorlog.ErrorLogArchiveRepository
 import moe.rukamori.archivetune.extensions.zipOutputStream
+import moe.rukamori.archivetune.modules.ModuleRepository
 import moe.rukamori.archivetune.utils.dataStore
 import moe.rukamori.archivetune.utils.reportException
 import java.io.FileInputStream
@@ -59,6 +60,7 @@ class BackupArchiveRepository
         private val operationCoordinator: BackupOperationCoordinator,
         private val downloadDatabaseProvider: DatabaseProvider,
         private val playlistBackupRepository: PlaylistBackupRepository,
+        private val modules: ModuleRepository,
     ) {
         suspend fun createBackup(
             uri: Uri,
@@ -137,6 +139,9 @@ class BackupArchiveRepository
                                         ScheduledBackupRepository.BACKUP_ENABLED_ENTRY_NAME,
                                 ),
                         ) { name -> name !in settingsExcludedKeys }
+                        zipStream.closeEntry()
+                        zipStream.putNextEntry(ZipEntry(ModuleRepository.BACKUP_ENTRY))
+                        zipStream.write(modules.exportPortable())
                         zipStream.closeEntry()
                         completedUnits++
                     }

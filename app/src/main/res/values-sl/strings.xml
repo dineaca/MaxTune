@@ -1287,4 +1287,7 @@
     <string name="usb_bit_perfect_status_permission">Tapnite, da dovolite dostop USB do naprave %1$s.</string>
     <string name="usb_bit_perfect_status_no_volume">%1$s nima strojnega nadzora glasnosti. Za uporabo vklopite »Dovoli DAC-e brez nadzora glasnosti«. Predvajanje uporablja standardni izhod.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s ne more predvajati te skladbe v načinu bit-perfect. Predvajanje uporablja standardni izhod.</string>
+    <string name="modules_session_verify">Preveri povezavo</string>
+    <string name="modules_session_connected">Povezava modula preverjena</string>
+    <string name="modules_session_failed">Preverjanje modula ni uspelo ali je poteklo. Odprite nastavitve modula in poskusite znova.</string>
 </resources>

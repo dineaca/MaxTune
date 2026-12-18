@@ -1243,4 +1243,7 @@
     <string name="usb_bit_perfect_status_permission">Nhấn để cho phép truy cập USB vào %1$s.</string>
     <string name="usb_bit_perfect_status_no_volume">%1$s không có điều khiển âm lượng phần cứng. Hãy bật “Cho phép DAC không có điều khiển âm lượng” để sử dụng. Đang phát qua đầu ra tiêu chuẩn.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s không thể phát bài này ở chế độ bit-perfect. Đang phát qua đầu ra tiêu chuẩn.</string>
+    <string name="modules_session_verify">Xác minh kết nối</string>
+    <string name="modules_session_connected">Đã xác minh kết nối mô-đun</string>
+    <string name="modules_session_failed">Xác minh mô-đun không thành công hoặc đã hết hạn. Mở cài đặt mô-đun để thử lại.</string>
 </resources>

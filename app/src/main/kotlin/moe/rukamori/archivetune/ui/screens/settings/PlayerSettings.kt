@@ -309,7 +309,7 @@ fun PlayerSettings(navController: NavController) {
                     // the app can fetch for it: YouTube caps accounts without Premium at 160 kbps
                     // server side, whatever is selected here.
                     ListPreference(
-                        title = { Text(stringResource(R.string.audio_quality)) },
+                        title = { Text(stringResource(R.string.modules_youtube_quality)) },
                         icon = { Icon(painterResource(R.drawable.graphic_eq), null) },
                         selectedValue = audioQuality,
                         values = listOf(AudioQuality.AUTO, AudioQuality.LOW, AudioQuality.HIGH, AudioQuality.HIGHEST),

@@ -1287,4 +1287,7 @@
     <string name="usb_bit_perfect_status_permission">Торкніться, щоб дозволити USB-доступ до %1$s.</string>
     <string name="usb_bit_perfect_status_no_volume">%1$s не має апаратного регулювання гучності. Увімкніть «Дозволити DAC без регулювання гучності», щоб використовувати його. Відтворення використовує стандартний вивід.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s не може відтворити цей трек у режимі bit-perfect. Відтворення використовує стандартний вивід.</string>
+    <string name="modules_session_verify">Перевірити підключення</string>
+    <string name="modules_session_connected">Підключення модуля підтверджено</string>
+    <string name="modules_session_failed">Не вдалося перевірити модуль, або термін перевірки минув. Відкрийте налаштування модуля та спробуйте ще раз.</string>
 </resources>

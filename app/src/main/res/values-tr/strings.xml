@@ -1252,4 +1252,7 @@
     <string name="usb_bit_perfect_status_permission">%1$s için USB erişimine izin vermek üzere dokunun.</string>
     <string name="usb_bit_perfect_status_no_volume">%1$s cihazında donanımsal ses kontrolü yok. Kullanmak için “Ses kontrolü olmayan DAC\'lere izin ver” seçeneğini açın. Oynatma standart çıkışı kullanıyor.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s bu parçayı bit-perfect çalamıyor. Oynatma standart çıkışı kullanıyor.</string>
+    <string name="modules_session_verify">Bağlantıyı doğrula</string>
+    <string name="modules_session_connected">Modül bağlantısı doğrulandı</string>
+    <string name="modules_session_failed">Modül doğrulaması başarısız oldu veya süresi doldu. Yeniden denemek için modül ayarlarını açın.</string>
 </resources>

@@ -1236,4 +1236,7 @@
     <string name="usb_bit_perfect_status_permission">Ketuk untuk mengizinkan akses USB ke %1$s.</string>
     <string name="usb_bit_perfect_status_no_volume">%1$s tidak memiliki kontrol volume hardware. Aktifkan “Izinkan DAC tanpa kontrol volume” untuk menggunakannya. Pemutaran menggunakan output standar.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s tidak dapat memutar lagu ini secara bit-perfect. Pemutaran menggunakan output standar.</string>
+    <string name="modules_session_verify">Verifikasi koneksi</string>
+    <string name="modules_session_connected">Koneksi modul terverifikasi</string>
+    <string name="modules_session_failed">Verifikasi modul gagal atau kedaluwarsa. Buka pengaturan modul untuk mencoba lagi.</string>
 </resources>

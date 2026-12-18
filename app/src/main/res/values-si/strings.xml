@@ -1252,4 +1252,7 @@
     <string name="usb_bit_perfect_status_permission">%1$s වෙත USB ප්‍රවේශයට ඉඩ දීමට තට්ටු කරන්න.</string>
     <string name="usb_bit_perfect_status_no_volume">%1$s හි දෘඩාංග හඬ පරිමා පාලනයක් නැත. එය භාවිත කිරීමට “හඬ පරිමා පාලනයක් නැති DAC වලට ඉඩ දෙන්න” සක්‍රිය කරන්න. වාදනය සම්මත ප්‍රතිදානය භාවිත කරයි.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s හට මෙම ගීතය bit-perfect ලෙස වාදනය කළ නොහැක. වාදනය සම්මත ප්‍රතිදානය භාවිත කරයි.</string>
+    <string name="modules_session_verify">සම්බන්ධතාව තහවුරු කරන්න</string>
+    <string name="modules_session_connected">මොඩියුල සම්බන්ධතාව තහවුරු විය</string>
+    <string name="modules_session_failed">මොඩියුල තහවුරු කිරීම අසාර්ථක විය හෝ කල් ඉකුත් විය. නැවත උත්සාහ කිරීමට මොඩියුල සැකසීම් විවෘත කරන්න.</string>
 </resources>

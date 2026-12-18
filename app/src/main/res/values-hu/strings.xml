@@ -1252,4 +1252,7 @@
     <string name="usb_bit_perfect_status_permission">Koppints az USB-hozzáférés engedélyezéséhez: %1$s.</string>
     <string name="usb_bit_perfect_status_no_volume">A(z) %1$s eszköznek nincs hardveres hangerő-szabályzója. A használatához kapcsold be a „Hangerő-szabályzó nélküli DAC-ok engedélyezése” beállítást. A lejátszás a normál kimenetet használja.</string>
     <string name="usb_bit_perfect_status_fallback">A(z) %1$s nem tudja bit-perfect módon lejátszani ezt a számot. A lejátszás a normál kimenetet használja.</string>
+    <string name="modules_session_verify">Kapcsolat ellenőrzése</string>
+    <string name="modules_session_connected">Modulkapcsolat ellenőrizve</string>
+    <string name="modules_session_failed">A modul ellenőrzése sikertelen volt vagy lejárt. Nyisd meg a modul beállításait, és próbáld újra.</string>
 </resources>

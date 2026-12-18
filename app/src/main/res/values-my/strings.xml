@@ -1236,4 +1236,7 @@
     <string name="usb_bit_perfect_status_permission">%1$s သို့ USB ဝင်ရောက်ခွင့်ပြုရန် တို့ပါ။</string>
     <string name="usb_bit_perfect_status_no_volume">%1$s တွင် hardware အသံထိန်းချုပ်မှု မရှိပါ။ ၎င်းကို အသုံးပြုရန် “အသံထိန်းချုပ်မှုမရှိသော DAC များကို ခွင့်ပြုရန်” ကို ဖွင့်ပါ။ ပုံမှန်အထွက်ဖြင့် ဖွင့်နေသည်။</string>
     <string name="usb_bit_perfect_status_fallback">%1$s သည် ဤသီချင်းကို bit-perfect ဖြင့် မဖွင့်နိုင်ပါ။ ပုံမှန်အထွက်ဖြင့် ဖွင့်နေသည်။</string>
+    <string name="modules_session_verify">ချိတ်ဆက်မှုကို အတည်ပြုရန်</string>
+    <string name="modules_session_connected">မော်ဂျူး ချိတ်ဆက်မှု အတည်ပြုပြီး</string>
+    <string name="modules_session_failed">မော်ဂျူး အတည်ပြုခြင်း မအောင်မြင်ပါ သို့မဟုတ် သက်တမ်းကုန်သွားပါပြီ။ ထပ်စမ်းရန် မော်ဂျူး ဆက်တင်များကို ဖွင့်ပါ။</string>
 </resources>

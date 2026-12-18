@@ -1237,4 +1237,7 @@
     <string name="usb_bit_perfect_status_permission">탭하여 %1$s에 대한 USB 액세스를 허용하세요.</string>
     <string name="usb_bit_perfect_status_no_volume">%1$s에는 하드웨어 볼륨 조절이 없습니다. 사용하려면 \'볼륨 조절이 없는 DAC 허용\'을 켜세요. 표준 출력으로 재생합니다.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s에서는 이 트랙을 비트 퍼펙트로 재생할 수 없습니다. 표준 출력으로 재생합니다.</string>
+    <string name="modules_session_verify">연결 확인</string>
+    <string name="modules_session_connected">모듈 연결이 확인됨</string>
+    <string name="modules_session_failed">모듈 확인에 실패했거나 만료되었습니다. 모듈 설정을 열어 다시 시도하세요.</string>
 </resources>

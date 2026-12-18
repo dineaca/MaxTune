@@ -1270,4 +1270,7 @@
     <string name="usb_bit_perfect_status_permission">Atinge pentru a permite accesul USB la %1$s.</string>
     <string name="usb_bit_perfect_status_no_volume">%1$s nu are control hardware al volumului. Activează „Permite DAC-uri fără control al volumului” pentru a-l folosi. Redarea folosește ieșirea standard.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s nu poate reda această piesă bit-perfect. Redarea folosește ieșirea standard.</string>
+    <string name="modules_session_verify">Verifică conexiunea</string>
+    <string name="modules_session_connected">Conexiunea modulului a fost verificată</string>
+    <string name="modules_session_failed">Verificarea modulului a eșuat sau a expirat. Deschide setările modulului pentru a încerca din nou.</string>
 </resources>

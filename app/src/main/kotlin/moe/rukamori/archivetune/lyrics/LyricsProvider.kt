@@ -12,6 +12,9 @@ import android.content.Context
 interface LyricsProvider {
     val name: String
 
+    val identity: String
+        get() = name
+
     fun isEnabled(context: Context): Boolean
 
     suspend fun getLyrics(

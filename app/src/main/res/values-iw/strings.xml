@@ -1271,4 +1271,7 @@
     <string name="usb_bit_perfect_status_permission">יש להקיש כדי לאפשר גישת USB אל %1$s.</string>
     <string name="usb_bit_perfect_status_no_volume">ל-%1$s אין בקרת עוצמת קול בחומרה. כדי להשתמש בו יש להפעיל את ״אפשר DAC ללא בקרת עוצמת קול״. ההשמעה משתמשת בפלט הרגיל.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s אינו יכול להשמיע רצועה זו ב-bit-perfect. ההשמעה משתמשת בפלט הרגיל.</string>
+    <string name="modules_session_verify">אימות חיבור</string>
+    <string name="modules_session_connected">חיבור המודול אומת</string>
+    <string name="modules_session_failed">אימות המודול נכשל או שפג תוקפו. יש לפתוח את הגדרות המודול ולנסות שוב.</string>
 </resources>

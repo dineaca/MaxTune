@@ -1253,4 +1253,7 @@
     <string name="usb_bit_perfect_status_permission">%1$s uchun USB ruxsatini berish uchun bosing.</string>
     <string name="usb_bit_perfect_status_no_volume">%1$s da apparat ovoz boshqaruvi yoʻq. Undan foydalanish uchun «Ovoz boshqaruvisiz DAC larga ruxsat berish» sozlamasini yoqing. Ijro standart chiqishdan foydalanmoqda.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s bu trekni bit-perfect ijro eta olmaydi. Ijro standart chiqishdan foydalanmoqda.</string>
+    <string name="modules_session_verify">Ulanishni tekshirish</string>
+    <string name="modules_session_connected">Modul ulanishi tasdiqlandi</string>
+    <string name="modules_session_failed">Modulni tasdiqlash amalga oshmadi yoki muddati tugadi. Qayta urinish uchun modul sozlamalarini oching.</string>
 </resources>

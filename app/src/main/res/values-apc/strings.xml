@@ -1321,4 +1321,7 @@
     <string name="usb_bit_perfect_status_permission">اكبس لتسمح بوصول USB لـ %1$s.</string>
     <string name="usb_bit_perfect_status_no_volume">%1$s ما فيه تحكّم هاردوير بالصوت. فعّل «اسمح بأجهزة DAC بلا تحكّم بالصوت» لتستعمله. التشغيل عم يستعمل الإخراج العادي.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s ما بيقدر يشغّل هالأغنية Bit-perfect. التشغيل عم يستعمل الإخراج العادي.</string>
+    <string name="modules_session_verify">تحقّق من الاتصال</string>
+    <string name="modules_session_connected">تم التحقق من اتصال الوحدة</string>
+    <string name="modules_session_failed">فشل التحقق من الوحدة أو انتهت صلاحيته. افتح إعدادات الوحدة وجرّب مرة تانية.</string>
 </resources>

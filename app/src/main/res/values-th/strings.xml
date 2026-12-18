@@ -1237,4 +1237,7 @@
     <string name="usb_bit_perfect_status_permission">แตะเพื่ออนุญาตการเข้าถึง USB ของ %1$s</string>
     <string name="usb_bit_perfect_status_no_volume">%1$s ไม่มีการควบคุมระดับเสียงฮาร์ดแวร์ เปิด “อนุญาต DAC ที่ไม่มีการควบคุมระดับเสียง” เพื่อใช้งาน การเล่นใช้เอาต์พุตมาตรฐาน</string>
     <string name="usb_bit_perfect_status_fallback">%1$s ไม่สามารถเล่นแทร็กนี้แบบ bit-perfect ได้ การเล่นใช้เอาต์พุตมาตรฐาน</string>
+    <string name="modules_session_verify">ยืนยันการเชื่อมต่อ</string>
+    <string name="modules_session_connected">ยืนยันการเชื่อมต่อโมดูลแล้ว</string>
+    <string name="modules_session_failed">การยืนยันโมดูลล้มเหลวหรือหมดอายุ เปิดการตั้งค่าโมดูลเพื่อลองอีกครั้ง</string>
 </resources>

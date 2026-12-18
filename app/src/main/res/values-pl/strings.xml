@@ -1287,4 +1287,7 @@
     <string name="usb_bit_perfect_status_permission">Dotknij, aby zezwolić na dostęp USB do %1$s.</string>
     <string name="usb_bit_perfect_status_no_volume">%1$s nie ma sprzętowej regulacji głośności. Aby go używać, włącz „Zezwalaj na DAC bez regulacji głośności”. Odtwarzanie korzysta ze standardowego wyjścia.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s nie może odtworzyć tego utworu w trybie bit-perfect. Odtwarzanie korzysta ze standardowego wyjścia.</string>
+    <string name="modules_session_verify">Zweryfikuj połączenie</string>
+    <string name="modules_session_connected">Połączenie modułu zweryfikowane</string>
+    <string name="modules_session_failed">Weryfikacja modułu nie powiodła się lub wygasła. Otwórz ustawienia modułu i spróbuj ponownie.</string>
 </resources>

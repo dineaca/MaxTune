@@ -1287,4 +1287,7 @@
     <string name="usb_bit_perfect_status_permission">Klepnutím povolíte přístup USB k zařízení %1$s.</string>
     <string name="usb_bit_perfect_status_no_volume">Zařízení %1$s nemá hardwarové ovládání hlasitosti. Pro jeho použití zapněte „Povolit DAC bez ovládání hlasitosti“. Přehrávání používá standardní výstup.</string>
     <string name="usb_bit_perfect_status_fallback">Zařízení %1$s nemůže tuto skladbu přehrát bit-perfect. Přehrávání používá standardní výstup.</string>
+    <string name="modules_session_verify">Ověřit připojení</string>
+    <string name="modules_session_connected">Připojení modulu ověřeno</string>
+    <string name="modules_session_failed">Ověření modulu selhalo nebo vypršelo. Otevřete nastavení modulu a zkuste to znovu.</string>
 </resources>

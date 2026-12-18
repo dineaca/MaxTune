@@ -1253,4 +1253,7 @@
     <string name="usb_bit_perfect_status_permission">%1$s cihazına USB girişinə icazə vermək üçün toxunun.</string>
     <string name="usb_bit_perfect_status_no_volume">%1$s cihazında aparat səs tənzimləməsi yoxdur. Onu istifadə etmək üçün “Səs tənzimləməsi olmayan DAC-lara icazə ver” seçimini aktivləşdirin. Oxutma standart çıxışdan istifadə edir.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s bu treki bit-perfect oxuda bilmir. Oxutma standart çıxışdan istifadə edir.</string>
+    <string name="modules_session_verify">Bağlantını yoxla</string>
+    <string name="modules_session_connected">Modul bağlantısı təsdiqləndi</string>
+    <string name="modules_session_failed">Modulun təsdiqi alınmadı və ya müddəti bitdi. Yenidən cəhd etmək üçün modul ayarlarını açın.</string>
 </resources>

@@ -884,7 +884,7 @@ val settingsSearchIndex: List<SettingsSearchEntry> =
         // PlayerSettings.kt
         SettingsSearchEntry(
             key = "settings/player/audio_quality",
-            titleRes = R.string.audio_quality,
+            titleRes = R.string.modules_youtube_quality,
             screenTitleRes = R.string.settings_playback_audio_title,
             route = "settings/player",
         ),
@@ -1534,6 +1534,27 @@ val settingsSearchIndex: List<SettingsSearchEntry> =
             summaryRes = R.string.ai_provider_desc,
             screenTitleRes = R.string.settings_ai_features_title,
             route = "settings/ai_integration",
+        ),
+        SettingsSearchEntry(
+            key = "settings/modules",
+            titleRes = R.string.modules_title,
+            summaryRes = R.string.modules_subtitle,
+            screenTitleRes = R.string.modules_title,
+            route = "settings/modules",
+        ),
+        SettingsSearchEntry(
+            key = "settings/modules/modules_enabled",
+            titleRes = R.string.modules_enabled,
+            summaryRes = R.string.modules_enabled_description,
+            screenTitleRes = R.string.modules_title,
+            route = "settings/modules",
+        ),
+        SettingsSearchEntry(
+            key = "settings/modules/modules_catalogs",
+            titleRes = R.string.modules_catalogs,
+            summaryRes = R.string.modules_catalogs_empty_description,
+            screenTitleRes = R.string.modules_title,
+            route = "settings/modules",
         ),
         SettingsSearchEntry(
             key = "settings/ai_integration/ai_custom_endpoint",

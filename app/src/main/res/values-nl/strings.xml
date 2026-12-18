@@ -1254,4 +1254,7 @@
     <string name="usb_bit_perfect_status_permission">Tik om USB-toegang tot %1$s toe te staan.</string>
     <string name="usb_bit_perfect_status_no_volume">%1$s heeft geen hardwarematige volumeregeling. Schakel ‘DAC\'s zonder volumeregeling toestaan’ in om deze te gebruiken. Er wordt via de standaarduitvoer afgespeeld.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s kan dit nummer niet bit-perfect afspelen. Er wordt via de standaarduitvoer afgespeeld.</string>
+    <string name="modules_session_verify">Verbinding verifiëren</string>
+    <string name="modules_session_connected">Moduleverbinding geverifieerd</string>
+    <string name="modules_session_failed">Moduleverificatie mislukt of verlopen. Open de module-instellingen om het opnieuw te proberen.</string>
 </resources>

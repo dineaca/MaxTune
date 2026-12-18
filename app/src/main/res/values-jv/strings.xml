@@ -1237,4 +1237,7 @@
     <string name="usb_bit_perfect_status_permission">Tutul kanggo ngidini akses USB menyang %1$s.</string>
     <string name="usb_bit_perfect_status_no_volume">%1$s ora duwe kontrol volume hardware. Aktifake “Idini DAC tanpa kontrol volume” kanggo nggunakake. Puteran nganggo output standar.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s ora bisa muter trek iki kanthi bit-perfect. Puteran nganggo output standar.</string>
+    <string name="modules_session_verify">Verifikasi sambungan</string>
+    <string name="modules_session_connected">Sambungan modul wis diverifikasi</string>
+    <string name="modules_session_failed">Verifikasi modul gagal utawa kadaluwarsa. Bukak setelan modul kanggo njajal maneh.</string>
 </resources>

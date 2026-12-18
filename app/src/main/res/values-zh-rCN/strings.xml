@@ -1237,4 +1237,7 @@
     <string name="usb_bit_perfect_status_permission">点按以允许 USB 访问 %1$s。</string>
     <string name="usb_bit_perfect_status_no_volume">%1$s 没有硬件音量控制。请开启“允许无音量控制的 DAC”以使用它。正在使用标准输出播放。</string>
     <string name="usb_bit_perfect_status_fallback">%1$s 无法以比特完美方式播放此曲目。正在使用标准输出播放。</string>
+    <string name="modules_session_verify">验证连接</string>
+    <string name="modules_session_connected">模块连接已验证</string>
+    <string name="modules_session_failed">模块验证失败或已过期。请打开模块设置后重试。</string>
 </resources>

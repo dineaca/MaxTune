@@ -67,6 +67,7 @@ import androidx.media3.common.Player.REPEAT_MODE_OFF
 import androidx.media3.common.Player.REPEAT_MODE_ONE
 import androidx.media3.common.Player.STATE_IDLE
 import androidx.media3.common.Timeline
+import androidx.media3.common.Tracks
 import androidx.media3.common.audio.SonicAudioProcessor
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DataSource
@@ -277,6 +278,12 @@ import moe.rukamori.archivetune.innertube.models.response.PlayerResponse
 import moe.rukamori.archivetune.lastfm.LastFM
 import moe.rukamori.archivetune.lyrics.LyricsHelper
 import moe.rukamori.archivetune.models.MediaMetadata
+import moe.rukamori.archivetune.modules.ModuleAudioSelection
+import moe.rukamori.archivetune.modules.ModuleDownloadRepository
+import moe.rukamori.archivetune.modules.ModuleMediaStorage
+import moe.rukamori.archivetune.modules.ModulePlaybackFailure
+import moe.rukamori.archivetune.modules.ResolveModuleAudioUseCase
+import moe.rukamori.archivetune.modules.moduleMatchMetadata
 import moe.rukamori.archivetune.models.PersistPlayerState
 import moe.rukamori.archivetune.models.PersistQueue
 import moe.rukamori.archivetune.models.toMediaMetadata
@@ -386,6 +393,20 @@ class MusicService :
 
     @Inject
     lateinit var resolveAudioStream: ResolveAudioStreamUseCase
+
+    @Inject
+    lateinit var moduleAudio: ResolveModuleAudioUseCase
+
+    @Inject
+    lateinit var moduleBindings: ModuleDownloadRepository
+
+    @Inject
+    lateinit var moduleStorage: ModuleMediaStorage
+
+    /** Module audio chosen for each media item; such items skip YouTube-only recovery and history. */
+    private val activeModuleAudio = ConcurrentHashMap<String, ModuleAudioSelection>()
+    private val moduleSourceOutcomes = ConcurrentHashMap<String, ModuleSourceOutcome>()
+    private val modulePlaybackRecoveryPolicy = ModulePlaybackRecoveryPolicy()
 
     @Inject
     lateinit var observePlaybackPreloadConfiguration: ObservePlaybackPreloadConfigurationUseCase
@@ -8156,6 +8177,7 @@ class MusicService :
         }
 
     private suspend fun registerRemotePlaybackHistory(mediaId: String): Boolean {
+        if (activeModuleAudio.containsKey(mediaId)) return false
         if (database
                 .song(mediaId)
                 .first()
@@ -8413,6 +8435,41 @@ class MusicService :
                 ?.uri
                 ?.shouldBypassPlayerCache() == true
 
+    override fun onTracksChanged(tracks: Tracks) {
+        val mediaId = player.currentMediaItem?.mediaId ?: return
+        val selection = activeModuleAudio[mediaId] ?: return
+        val sampleRate =
+            tracks.groups
+                .firstOrNull { it.type == C.TRACK_TYPE_AUDIO && it.isSelected }
+                ?.takeIf { it.length > 0 }
+                ?.getTrackFormat(0)
+                ?.sampleRate
+                ?.takeIf { it > 0 }
+        ioScope.launch {
+            val stored = database.getFormatByIdBlocking(mediaId) ?: return@launch
+            if (sampleRate != null && stored.sampleRate == null) {
+                database.updateLocalAudioMetadata(mediaId, stored.bitrate, sampleRate)
+            }
+            if (stored.contentLength <= 0) {
+                val size = moduleStreamSize(selection)
+                if (size > 0) database.updateFormatContentLength(mediaId, size)
+            }
+        }
+    }
+
+    private fun moduleStreamSize(selection: ModuleAudioSelection): Long {
+        ContentMetadata
+            .getContentLength(playerCache.getContentMetadata(selection.cacheKey))
+            .takeIf { it > 0 }
+            ?.let { return it }
+        val completed =
+            downloadUtil.downloadManager.downloadIndex
+                .getDownload(selection.originalId)
+                ?.state == androidx.media3.exoplayer.offline.Download.STATE_COMPLETED
+        if (!completed) return 0
+        return downloadCache.getCachedSpans(selection.cacheKey).sumOf { span -> span.length.coerceAtLeast(0L) }
+    }
+
     override fun onPlaybackStateChanged(
         @Player.State playbackState: Int,
     ) {
@@ -8582,6 +8639,7 @@ class MusicService :
                     purpose = StreamPurpose.PLAYBACK,
                     authState = configuration.authState,
                     pinnedFormatId = null,
+                    moduleMetadata = nextMediaItem.metadata?.moduleMatchMetadata(),
                 ),
         )
     }
@@ -8631,6 +8689,7 @@ class MusicService :
         }
         if (events.contains(Player.EVENT_MEDIA_ITEM_TRANSITION)) {
             playbackStreamRecoveryTracker.onMediaItemChanged(currentMediaId)
+            modulePlaybackRecoveryPolicy.onMediaItemChanged(currentMediaId)
         }
         if (
             (events.contains(Player.EVENT_PLAYBACK_STATE_CHANGED) && player.playbackState == Player.STATE_READY) ||
@@ -8638,6 +8697,7 @@ class MusicService :
         ) {
             if (player.isPlaying || (player.playbackState == Player.STATE_READY && !player.playWhenReady)) {
                 playbackStreamRecoveryTracker.onPlaybackRecovered(currentMediaId)
+                modulePlaybackRecoveryPolicy.onPlaybackRecovered(currentMediaId)
             }
             ensureAudiblePlaybackVolume("player_event")
         }
@@ -9189,11 +9249,93 @@ class MusicService :
         return builder.build().toString()
     }
 
+    /**
+     * Lets the module that supplied [selection] decide how its own stream failure is handled: retry
+     * with a fresh stream, fall back to the next module or YouTube Music, or fail. Returns true when
+     * playback was restarted or the error no longer applies, and false when the usual skip/stop
+     * handling should run.
+     */
+    private suspend fun recoverModulePlaybackError(
+        error: PlaybackException,
+        recoverySnapshot: PlaybackRecoverySnapshot,
+        selection: ModuleAudioSelection,
+    ): Boolean {
+        val mediaId = recoverySnapshot.mediaId
+        val outcome = moduleSourceOutcomes[mediaId]
+        if (outcome is ModuleSourceOutcome.Selected && outcome.offline) return false
+        val httpStatus = findStreamHttpFailure(error)?.responseCode
+        val category = ModulePlaybackRecoveryPolicy.category(error.errorCode, httpStatus)
+        val duration = player.duration.takeIf { it > 0L && it != C.TIME_UNSET }
+        val failure =
+            ModulePlaybackFailure(
+                category = category.id,
+                errorCode = error.errorCode,
+                errorCodeName = error.errorCodeName,
+                httpStatus = httpStatus,
+                positionMs = recoverySnapshot.positionMs,
+                durationMs = duration,
+                attempt = modulePlaybackRecoveryPolicy.retriesUsed(mediaId, selection.module.id) + 1,
+                variant = selection.stream.variant,
+                mimeType = selection.stream.mimeType,
+            )
+        val decision = withContext(Dispatchers.IO) { moduleAudio.handlePlaybackError(selection, failure) }
+        if (player.currentMediaItem?.mediaId != mediaId || player.playerError !== error) return true
+        return when (val step = modulePlaybackRecoveryPolicy.step(mediaId, selection.module.id, decision)) {
+            is ModulePlaybackRecoveryStep.Retry -> {
+                val refreshed =
+                    withContext(Dispatchers.IO) {
+                        if (category == ModulePlaybackErrorCategory.PARSING || category == ModulePlaybackErrorCategory.DECODING) {
+                            try {
+                                playerCache.removeResource(selection.cacheKey)
+                            } catch (failure: IOException) {
+                                Timber.tag("MusicService").w(failure, "Failed to remove module stream cache for %s", mediaId)
+                            }
+                        }
+                        moduleAudio.retry(selection, failure.copy(attempt = step.attempt))
+                    } ?: return false
+                if (player.currentMediaItem?.mediaId != mediaId || player.playerError !== error) return true
+                Timber.tag("MusicService").i(
+                    "Retrying module playback for %s (attempt %d, variant %s)",
+                    mediaId,
+                    step.attempt,
+                    refreshed.stream.variant,
+                )
+                preparePlaybackFromSnapshot(recoverySnapshot)
+            }
+
+            ModulePlaybackRecoveryStep.Fallback -> {
+                moduleAudio.exclude(mediaId, selection.module.id)
+                Timber.tag("MusicService").i("Module requested fallback for %s", mediaId)
+                preparePlaybackFromSnapshot(recoverySnapshot)
+            }
+
+            is ModulePlaybackRecoveryStep.Fail -> {
+                Timber.tag("MusicService").w(
+                    "Module %s stopped playback of %s: %s",
+                    selection.module.id,
+                    mediaId,
+                    step.message ?: "no reason given",
+                )
+                false
+            }
+
+            ModulePlaybackRecoveryStep.Default -> false
+        }
+    }
+
     private suspend fun handlePlaybackError(
         error: PlaybackException,
         recoverySnapshot: PlaybackRecoverySnapshot,
     ) {
         val currentMediaId = recoverySnapshot.mediaId
+        // Module streams are not YouTube streams: the YouTube-specific recovery below cannot help
+        // them, so the module that supplied the stream decides first, then the usual skip/stop runs.
+        activeModuleAudio[currentMediaId]?.let { selection ->
+            if (!recoverModulePlaybackError(error, recoverySnapshot, selection)) {
+                if (dataStore.get(AutoSkipNextOnErrorKey, true)) skipOnError() else stopOnError()
+            }
+            return
+        }
         val isLocalMedia = currentMediaId.isLocalMediaId() ||
             player.currentMediaItem?.localConfiguration?.uri?.shouldBypassPlayerCache() == true
         val (isFullyDownloadedMedia, hasAnyCachedData) = withContext(Dispatchers.IO) {
@@ -9503,7 +9645,7 @@ class MusicService :
         val knownContentLength =
             downloadCache.cachedContentLengthOrNull(mediaId)
                 ?: playerCache.cachedContentLengthOrNull(mediaId)
-                ?: database.getFormatByIdBlocking(mediaId)?.contentLength?.takeIf { it > 0L }
+                ?: database.getFormatByIdBlocking(mediaId)?.takeIf { it.sourceId == null }?.contentLength?.takeIf { it > 0L }
 
         val requiredLength =
             when {
@@ -9573,6 +9715,7 @@ class MusicService :
                         purpose = StreamPurpose.PLAYBACK,
                         authState = authState,
                         pinnedFormatId = null,
+                        allowModules = false,
                     ),
                 )
             }.getOrElse { failure ->
@@ -9828,6 +9971,7 @@ class MusicService :
                 networkMetered = lowDataModeActive,
                 purpose = StreamPurpose.PLAYBACK,
                 authState = YouTube.currentPlaybackAuthState(),
+                allowModules = false,
             )
         val resolved =
             if (blocking) {
@@ -9926,6 +10070,7 @@ class MusicService :
                             purpose = StreamPurpose.PLAYBACK,
                             authState = YouTube.currentPlaybackAuthState(),
                             pinnedFormatId = pinnedFormatId,
+                            allowModules = false,
                         ),
                         consumer = consumer,
                     ).also { resolved ->
@@ -10135,11 +10280,50 @@ class MusicService :
             }
         }.getOrDefault(false)
 
-    private fun createMediaSourceFactory() =
-        DefaultMediaSourceFactory(
-            createCacheShortCircuitDataSourceFactory(createDataSourceFactory()),
-            DefaultExtractorsFactory(),
+    private fun createMediaSourceFactory(): androidx.media3.exoplayer.source.MediaSource.Factory =
+        ModuleMediaSourceFactory(
+            delegate =
+                DefaultMediaSourceFactory(
+                    createCacheShortCircuitDataSourceFactory(createDataSourceFactory()),
+                    DefaultExtractorsFactory(),
+                ),
+            resolver = moduleAudio,
+            bindings = moduleBindings,
+            storage = moduleStorage,
+            completedDownload = { id ->
+                downloadUtil.downloadManager.downloadIndex.getDownload(id)?.state == androidx.media3.exoplayer.offline.Download.STATE_COMPLETED
+            },
+            selected = ::onModuleSourceOutcome,
         )
+
+    private fun onModuleSourceOutcome(mediaId: String, outcome: ModuleSourceOutcome) {
+        moduleSourceOutcomes[mediaId] = outcome
+        if (moduleSourceOutcomes.size > 256) {
+            moduleSourceOutcomes.keys.filter { it != mediaId }.take(moduleSourceOutcomes.size - 256).forEach(moduleSourceOutcomes::remove)
+        }
+        when (outcome) {
+            is ModuleSourceOutcome.Selected -> onModuleAudioSelected(mediaId, outcome.selection)
+            is ModuleSourceOutcome.Fallback, ModuleSourceOutcome.Bypassed -> onModuleAudioSelected(mediaId, null)
+            is ModuleSourceOutcome.Failed -> Unit
+        }
+    }
+
+    private fun onModuleAudioSelected(mediaId: String, selection: ModuleAudioSelection?) {
+        if (selection == null) {
+            activeModuleAudio.remove(mediaId)
+        } else {
+            activeModuleAudio[mediaId] = selection
+            if (activeModuleAudio.size > 256) {
+                activeModuleAudio.keys.filter { it != mediaId }.take(activeModuleAudio.size - 256).forEach(activeModuleAudio::remove)
+            }
+            remotePlaybackTrackingUrlCache.remove(mediaId)
+            audioNormalizationFactorCache[mediaId] = 1f
+            selection.stream.mimeType.toCastMimeType()?.let { castMimeTypeCache.put(mediaId, it) }
+            scope.launch {
+                if (currentMediaMetadata.value?.id == mediaId) normalizeFactor.value = 1f
+            }
+        }
+    }
 
     /**
      * Wraps the playback data-source chain so a fully cached track is served from disk without a

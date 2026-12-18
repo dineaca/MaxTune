@@ -68,6 +68,9 @@ import moe.rukamori.archivetune.extensions.div
 import moe.rukamori.archivetune.extensions.zipInputStream
 import moe.rukamori.archivetune.playback.MusicService
 import moe.rukamori.archivetune.playback.MusicService.Companion.PERSISTENT_QUEUE_FILE
+import moe.rukamori.archivetune.modules.ModuleRepository
+import moe.rukamori.archivetune.modules.RestoreModuleBackupUseCase
+import moe.rukamori.archivetune.modules.readModuleBytes
 import moe.rukamori.archivetune.playlistexport.ExportPlaylistAsCsvUseCase
 import moe.rukamori.archivetune.playlistexport.ExportablePlaylist
 import moe.rukamori.archivetune.playlistexport.ObserveExportablePlaylistsUseCase
@@ -276,6 +279,7 @@ class BackupRestoreViewModel
         private val updateScheduledBackup: UpdateScheduledBackupUseCase,
         private val observeExportablePlaylists: ObserveExportablePlaylistsUseCase,
         private val exportPlaylistAsCsv: ExportPlaylistAsCsvUseCase,
+        private val restoreModuleBackup: RestoreModuleBackupUseCase,
     ) : ViewModel() {
         private val _backupRestoreProgress = MutableStateFlow<BackupRestoreProgressUi?>(null)
         val backupRestoreProgress: StateFlow<BackupRestoreProgressUi?> = _backupRestoreProgress.asStateFlow()
@@ -681,7 +685,7 @@ class BackupRestoreViewModel
 
                         val restoreEntries =
                             entryNames.filter { name ->
-                                (includeSettings && (name == SETTINGS_XML_FILENAME || name == SETTINGS_FILENAME)) ||
+                                (includeSettings && (name == SETTINGS_XML_FILENAME || name == SETTINGS_FILENAME || name == ModuleRepository.BACKUP_ENTRY)) ||
                                     (includeHome && name == HOME_XML_FILENAME) ||
                                     (includeDownloads && name == RestoredDownloadsRepository.DOWNLOADED_SONGS_BACKUP_ENTRY) ||
                                     (
@@ -765,6 +769,11 @@ class BackupRestoreViewModel
                                                 (settingsDir / SETTINGS_FILENAME).outputStream().use { out ->
                                                     zip.copyTo(out)
                                                 }
+                                            }
+
+                                            ModuleRepository.BACKUP_ENTRY -> {
+                                                emit(context.getString(R.string.restore_step_restoring_settings), indeterminate = true)
+                                                restoreModuleBackup(zip.readModuleBytes(ModuleRepository.MAX_REGISTRY_BYTES))
                                             }
 
                                             RestoredDownloadsRepository.DOWNLOADED_SONGS_BACKUP_ENTRY -> {

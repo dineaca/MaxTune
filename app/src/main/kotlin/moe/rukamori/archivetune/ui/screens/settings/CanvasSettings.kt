@@ -296,6 +296,11 @@ private fun CanvasHealthPreferences(
             health = model.health.spotify,
             iconRes = R.drawable.spotify_icon,
         )
+        canvasHealthPreference(
+            titleRes = R.string.modules_title,
+            health = model.health.modules,
+            iconRes = R.drawable.extension,
+        )
     }
 }
 
@@ -407,6 +412,7 @@ private fun CanvasSource.labelResource(): Int = when (this) {
     CanvasSource.APPLE_MUSIC -> R.string.canvas_apple_music
     CanvasSource.TIDAL -> R.string.canvas_tidal
     CanvasSource.SPOTIFY -> R.string.canvas_spotify
+    CanvasSource.MODULES -> R.string.modules_title
     CanvasSource.ALL -> R.string.canvas_source_all
 }
 

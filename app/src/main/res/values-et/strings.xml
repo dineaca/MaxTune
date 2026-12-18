@@ -1252,4 +1252,7 @@
     <string name="usb_bit_perfect_status_permission">Puuduta, et lubada USB-juurdepääs seadmele %1$s.</string>
     <string name="usb_bit_perfect_status_no_volume">Seadmel %1$s pole riistvaralist helitugevuse juhtimist. Selle kasutamiseks lülita sisse „Luba helitugevuse juhtimiseta DAC-id“. Taasesitus kasutab tavalist väljundit.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s ei saa seda lugu bit-perfect kujul esitada. Taasesitus kasutab tavalist väljundit.</string>
+    <string name="modules_session_verify">Kinnita ühendus</string>
+    <string name="modules_session_connected">Mooduli ühendus kinnitatud</string>
+    <string name="modules_session_failed">Mooduli kinnitamine nurjus või aegus. Ava mooduli seaded ja proovi uuesti.</string>
 </resources>

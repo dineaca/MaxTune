@@ -1252,4 +1252,7 @@
     <string name="usb_bit_perfect_status_permission">%1$s-க்கு USB அணுகலை அனுமதிக்கத் தட்டவும்.</string>
     <string name="usb_bit_perfect_status_no_volume">%1$s-இல் வன்பொருள் ஒலியளவுக் கட்டுப்பாடு இல்லை. இதைப் பயன்படுத்த, “ஒலியளவுக் கட்டுப்பாடு இல்லாத DAC-களை அனுமதி” என்பதை இயக்கவும். பிளேபேக் நிலையான வெளியீட்டைப் பயன்படுத்துகிறது.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s இந்த டிராக்கை பிட்-பெர்ஃபெக்ட் முறையில் இயக்க முடியாது. பிளேபேக் நிலையான வெளியீட்டைப் பயன்படுத்துகிறது.</string>
+    <string name="modules_session_verify">இணைப்பைச் சரிபார்</string>
+    <string name="modules_session_connected">தொகுதி இணைப்பு சரிபார்க்கப்பட்டது</string>
+    <string name="modules_session_failed">தொகுதி சரிபார்ப்பு தோல்வியடைந்தது அல்லது காலாவதியானது. மீண்டும் முயல தொகுதி அமைப்புகளைத் திறக்கவும்.</string>
 </resources>

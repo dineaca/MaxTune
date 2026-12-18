@@ -1270,4 +1270,7 @@
     <string name="usb_bit_perfect_status_permission">Appuyez pour autoriser l\'accès USB à %1$s.</string>
     <string name="usb_bit_perfect_status_no_volume">%1$s n\'a pas de contrôle de volume matériel. Activez « Autoriser les DAC sans contrôle du volume » pour l\'utiliser. La lecture utilise la sortie standard.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s ne peut pas lire ce titre en bit-perfect. La lecture utilise la sortie standard.</string>
+    <string name="modules_session_verify">Vérifier la connexion</string>
+    <string name="modules_session_connected">Connexion du module vérifiée</string>
+    <string name="modules_session_failed">La vérification du module a échoué ou a expiré. Ouvrez les paramètres du module pour réessayer.</string>
 </resources>

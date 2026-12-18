@@ -1270,4 +1270,7 @@
     <string name="usb_bit_perfect_status_permission">Toca para permitir el acceso USB a %1$s.</string>
     <string name="usb_bit_perfect_status_no_volume">%1$s no tiene control de volumen por hardware. Activa «Permitir DAC sin control de volumen» para usarlo. La reproducción usa la salida estándar.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s no puede reproducir esta pista en bit-perfect. La reproducción usa la salida estándar.</string>
+    <string name="modules_session_verify">Verificar conexión</string>
+    <string name="modules_session_connected">Conexión del módulo verificada</string>
+    <string name="modules_session_failed">La verificación del módulo ha fallado o ha caducado. Abre los ajustes del módulo para volver a intentarlo.</string>
 </resources>

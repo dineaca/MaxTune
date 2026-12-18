@@ -45,6 +45,7 @@ class ResolveAudioStreamUseCase
     constructor(
         @ApplicationContext private val context: Context,
         private val youtubeiRepository: YoutubeiStreamRepository,
+        private val moduleAudio: moe.rukamori.archivetune.modules.ResolveModuleAudioUseCase,
     ) {
         private data class CacheKey(
             val mediaId: String,
@@ -92,6 +93,9 @@ class ResolveAudioStreamUseCase
             request: AudioStreamRequest,
             consumer: StreamResolutionConsumer,
         ): ResolvedAudioStream {
+            if (request.allowModules && request.pinnedFormatId == null) {
+                moduleAudio.resolve(request.mediaId, request.moduleMetadata)?.let { return it.toResolvedAudioStream() }
+            }
             val key = request.cacheKey()
             val priority = request.resolutionPriority(consumer)
             val lease = acquireResolution(key, request, consumer, priority)
@@ -336,6 +340,9 @@ class ResolveAudioStreamUseCase
         }
 
         fun peek(request: AudioStreamRequest): ResolvedAudioStream? {
+            if (request.allowModules && request.pinnedFormatId == null && moduleAudio.enabled()) {
+                return moduleAudio.peek(request.mediaId, request.moduleMetadata)?.toResolvedAudioStream()
+            }
             val key = request.cacheKey()
             val resolved = cache[key] ?: return null
             if (isFresh(resolved)) return resolved

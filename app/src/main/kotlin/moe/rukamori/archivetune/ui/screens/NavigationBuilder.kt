@@ -586,6 +586,9 @@ fun NavGraphBuilder.navigationBuilder(
     composable("settings/ai_integration") {
         AiIntegrationSettings(navController)
     }
+    composable("settings/modules") {
+        moe.rukamori.archivetune.ui.screens.settings.ModulesSettings(navController)
+    }
     composable("settings/music_together") {
         MusicTogetherScreen(navController)
     }

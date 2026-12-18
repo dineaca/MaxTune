@@ -1253,4 +1253,7 @@
     <string name="usb_bit_perfect_status_permission">برای اجازهٔ دسترسی USB به %1$s ضربه بزنید.</string>
     <string name="usb_bit_perfect_status_no_volume">%1$s کنترل صدای سخت‌افزاری ندارد. برای استفاده از آن، «اجازه به DACهای بدون کنترل صدا» را روشن کنید. پخش از خروجی استاندارد استفاده می‌کند.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s نمی‌تواند این آهنگ را به‌صورت بیت‌پرفکت پخش کند. پخش از خروجی استاندارد استفاده می‌کند.</string>
+    <string name="modules_session_verify">تأیید اتصال</string>
+    <string name="modules_session_connected">اتصال ماژول تأیید شد</string>
+    <string name="modules_session_failed">تأیید ماژول ناموفق بود یا منقضی شد. برای تلاش دوباره، تنظیمات ماژول را باز کنید.</string>
 </resources>

@@ -1269,4 +1269,7 @@
     <string name="usb_bit_perfect_status_permission">Tap to allow USB access to %1$s.</string>
     <string name="usb_bit_perfect_status_no_volume">%1$s has no hardware volume control. Allow DACs without volume control to use it. Playback uses standard output.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s can\'t play this track bit-perfect. Playback uses standard output.</string>
+    <string name="modules_session_verify">Verify connection</string>
+    <string name="modules_session_connected">Module connection verified</string>
+    <string name="modules_session_failed">Module verification failed or expired. Open module settings to try again.</string>
 </resources>

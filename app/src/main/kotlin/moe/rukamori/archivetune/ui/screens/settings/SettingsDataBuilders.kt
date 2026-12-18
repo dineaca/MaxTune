@@ -161,6 +161,16 @@ fun buildSettingsGroups(
             route = "settings/ai_integration",
             onClick = { navController.navigate("settings/ai_integration") },
         )
+    val modules =
+        SettingsItem(
+            key = "modules",
+            icon = painterResource(R.drawable.extension),
+            title = stringResource(R.string.modules_title),
+            subtitle = stringResource(R.string.modules_subtitle),
+            accentColor = MaterialTheme.colorScheme.secondary,
+            route = "settings/modules",
+            onClick = { navController.navigate("settings/modules") },
+        )
     val privacy =
         SettingsItem(
             key = "behavior",
@@ -310,7 +320,7 @@ fun buildSettingsGroups(
         ),
         SettingsGroup(
             title = stringResource(R.string.settings_section_content_services),
-            items = listOf(content, integration, aiIntegration),
+            items = listOf(content, integration, aiIntegration, modules),
         ),
         SettingsGroup(
             title = stringResource(R.string.settings_section_data_privacy),

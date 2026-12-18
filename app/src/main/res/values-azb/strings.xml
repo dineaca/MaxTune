@@ -1252,4 +1252,7 @@
     <string name="usb_bit_perfect_status_permission">%1$s اوچون USB ایجازه‌سی وئرمک اوچون توخونون.</string>
     <string name="usb_bit_perfect_status_no_volume">%1$s-ده سخت‌افزار سس تنظیمی یوخدور. اوندان ایستیفاده ائتمک اوچون «سس تنظیمی اولمایان DAC-لارا ایجازه وئر» سئچیمینی آچین. اوخوتما استاندارد چیخیشدان ایستیفاده ائدیر.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s بو ترکی بیت‌پرفکت اوخودا بیلمیر. اوخوتما استاندارد چیخیشدان ایستیفاده ائدیر.</string>
+    <string name="modules_session_verify">باغلانتینی یوخلا</string>
+    <string name="modules_session_connected">ماژول باغلانتیسی تأیید اولدو</string>
+    <string name="modules_session_failed">ماژولون تأییدی آلینمادی یا مدتی بیتدی. یئنیدن چالیشماق اوچون ماژول تنظیملرینی آچین.</string>
 </resources>
