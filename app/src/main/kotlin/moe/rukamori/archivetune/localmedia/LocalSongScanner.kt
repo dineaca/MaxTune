@@ -88,9 +88,11 @@ class LocalSongScanner
     constructor(
         @ApplicationContext private val context: Context,
         private val database: MusicDatabase,
+        private val mediaIndexer: LocalMediaIndexer,
     ) {
         suspend fun scanDevice(scanConfig: LocalSongScanConfig = LocalSongScanConfig()): LocalSongScanSummary =
             withContext(Dispatchers.IO) {
+                mediaIndexer.indexMissingAudio()
                 val snapshot = queryTracks(scanConfig)
                 database.withTransaction {
                     val existingLocalIds = localSongIds()

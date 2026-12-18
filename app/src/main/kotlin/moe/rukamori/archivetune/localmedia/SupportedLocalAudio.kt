@@ -46,6 +46,20 @@ object SupportedLocalAudio {
             "wvc",
         )
 
+    private val blockedMimeTypes =
+        setOf(
+            "audio/x-ape",
+            "audio/x-dsd",
+            "audio/x-dsf",
+            "audio/x-ms-wma",
+            "audio/x-tta",
+            "audio/x-wavpack",
+            "audio/x-mpegurl",
+            "audio/mpegurl",
+            "audio/x-scpls",
+            "audio/x-flac+cue",
+        )
+
     private val supportedMimeTypes =
         setOf(
             "audio/aac",
@@ -93,7 +107,8 @@ object SupportedLocalAudio {
                 ?.lowercase(Locale.ROOT)
                 .orEmpty()
 
-        return normalizedMime in supportedMimeTypes
+        if (normalizedMime in blockedMimeTypes) return false
+        return normalizedMime in supportedMimeTypes || normalizedMime.startsWith("audio/")
     }
 
     fun isSupportedMimeType(mimeType: String?): Boolean {
@@ -104,6 +119,7 @@ object SupportedLocalAudio {
                 ?.lowercase(Locale.ROOT)
                 .orEmpty()
 
-        return normalizedMime in supportedMimeTypes || normalizedMime == "audio/*"
+        if (normalizedMime in blockedMimeTypes) return false
+        return normalizedMime in supportedMimeTypes || normalizedMime.startsWith("audio/")
     }
 }
