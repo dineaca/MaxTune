@@ -555,7 +555,6 @@
     <string name="lyrics_share_style_deep_blur">ഡീപ് ബ്ലർ</string>
     <string name="lyrics_share_style_vivid_glow">തിളക്കമുള്ള ഗ്ലോ</string>
     <string name="lyrics_share_export_failed">ചിത്രം സൃഷ്ടിക്കാൻ കഴിഞ്ഞില്ല: %1$s</string>
-    <string name="lyrics_share_export_not_supported">ചിത്രം പങ്കിടാൻ Android 6.0 അല്ലെങ്കിൽ പുതിയ പതിപ്പ് ആവശ്യമാണ്</string>
     <string name="more_options">കൂടുതൽ ഓപ്ഷനുകൾ</string>
     <string name="remove_from_cache">കാഷെയിൽ നിന്ന് നീക്കം ചെയ്യുക</string>
     <string name="select">എല്ലാം തിരഞ്ഞെടുക്കുക</string>
@@ -1158,4 +1157,6 @@
     <string name="theme_harmony_complementary">കോംപ്ലിമെന്ററി</string>
     <string name="theme_presets_desc">ഈ റോളിനായി ഒരു പാലറ്റ് നിറം ഉപയോഗിക്കുക</string>
     <string name="theme_name_counter">%1$d/%2$d</string>
+    <string name="lyrics_share_style">സ്റ്റൈൽ</string>
+    <string name="lyrics_share_adjust">ക്രമീകരിക്കുക</string>
 </resources>

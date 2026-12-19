@@ -337,7 +337,6 @@
     <string name="lyrics_share_background_dim_value">%1$d%%</string>
     <string name="lyrics_share_show_cover">Album-Cover anzeigen</string>
     <string name="lyrics_share_export_failed">Fehler bei Bildgenerierung: %1$s</string>
-    <string name="lyrics_share_export_not_supported">Für die Bildfreigabe ist Android 6.0 oder höher erforderlich</string>
     <string name="show_home_category_chips">Kategorie-Chips auf der Startseite anzeigen</string>
     <string name="show_home_category_chips_desc">Kategorie-Filter-Chips auf der Startseite anzeigen</string>
     <string name="player_design_v6">Ausdrucksvoll</string>
@@ -1158,4 +1157,6 @@
     <string name="theme_harmony_complementary">Komplementär</string>
     <string name="theme_presets_desc">Eine Palettenfarbe für diese Rolle verwenden</string>
     <string name="theme_name_counter">%1$d/%2$d</string>
+    <string name="lyrics_share_style">Stil</string>
+    <string name="lyrics_share_adjust">Anpassen</string>
 </resources>

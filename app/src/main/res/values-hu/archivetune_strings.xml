@@ -555,7 +555,6 @@
     <string name="lyrics_share_style_deep_blur">Erős elmosás</string>
     <string name="lyrics_share_style_vivid_glow">Élénk ragyogás</string>
     <string name="lyrics_share_export_failed">Nem sikerült létrehozni a képet: %1$s</string>
-    <string name="lyrics_share_export_not_supported">A képmegosztáshoz Android 6.0 vagy újabb szükséges</string>
     <string name="more_options">További lehetőségek</string>
     <string name="remove_from_cache">Eltávolítás a gyorsítótárból</string>
     <string name="select">Összes kijelölése</string>
@@ -1158,4 +1157,6 @@
     <string name="theme_harmony_complementary">Komplementer</string>
     <string name="theme_presets_desc">Palettaszín használata ehhez a szerephez</string>
     <string name="theme_name_counter">%1$d/%2$d</string>
+    <string name="lyrics_share_style">Stílus</string>
+    <string name="lyrics_share_adjust">Beállítás</string>
 </resources>

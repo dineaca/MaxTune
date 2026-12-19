@@ -574,7 +574,6 @@
     <string name="lyrics_share_style_deep_blur">Kabus pekat</string>
     <string name="lyrics_share_style_vivid_glow">Pendar terang</string>
     <string name="lyrics_share_export_failed">Gagal mencipta gambar: %1$s</string>
-    <string name="lyrics_share_export_not_supported">Perkongsian gambar memerlukan Android 6.0 atau lebih baharu</string>
     <string name="arrange_playlist_tags">Susun tanda senarai main</string>
     <string name="arrange_playlist_tags_desc">Pilih susunan penapis tanda yang ditunjukkan dalam pustaka anda</string>
     <string name="block_artist">Sekat artis</string>
@@ -1145,4 +1144,6 @@
     <string name="theme_harmony_complementary">Pelengkap</string>
     <string name="theme_presets_desc">Gunakan warna palet untuk peranan ini</string>
     <string name="theme_name_counter">%1$d/%2$d</string>
+    <string name="lyrics_share_style">Gaya</string>
+    <string name="lyrics_share_adjust">Laraskan</string>
 </resources>

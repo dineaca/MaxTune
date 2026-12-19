@@ -555,7 +555,6 @@
     <string name="lyrics_share_style_deep_blur">ஆழ்ந்த மங்கல்</string>
     <string name="lyrics_share_style_vivid_glow">துடிப்பான ஒளிர்வு</string>
     <string name="lyrics_share_export_failed">படத்தை உருவாக்க முடியவில்லை: %1$s</string>
-    <string name="lyrics_share_export_not_supported">படப் பகிர்வுக்கு Android 6.0 அல்லது புதிய பதிப்பு தேவை</string>
     <string name="more_options">மேலும் விருப்பங்கள்</string>
     <string name="remove_from_cache">கேச்சிலிருந்து அகற்று</string>
     <string name="select">அனைத்தையும் தேர்ந்தெடு</string>
@@ -1158,4 +1157,6 @@
     <string name="theme_harmony_complementary">நிரப்பு நிறம்</string>
     <string name="theme_presets_desc">இந்தப் பங்கிற்கு வண்ணத்தட்டிலிருந்து ஒரு நிறத்தைப் பயன்படுத்தவும்</string>
     <string name="theme_name_counter">%1$d/%2$d</string>
+    <string name="lyrics_share_style">பாணி</string>
+    <string name="lyrics_share_adjust">சரிசெய்</string>
 </resources>

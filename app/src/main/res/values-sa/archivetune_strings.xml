@@ -555,7 +555,6 @@
     <string name="lyrics_share_style_deep_blur">गाढं धुन्धलापनम्</string>
     <string name="lyrics_share_style_vivid_glow">उज्ज्वला दीप्तिः</string>
     <string name="lyrics_share_export_failed">चित्रं रचयितुं न शक्तम्: %1$s</string>
-    <string name="lyrics_share_export_not_supported">चित्रसाझीकरणाय Android 6.0 अथवा नूतनतरं संस्करणम् अपेक्ष्यते</string>
     <string name="more_options">अधिकविकल्पाः</string>
     <string name="remove_from_cache">कैश्तः निष्कासयतु</string>
     <string name="select">सर्वं चिनोतु</string>
@@ -1158,4 +1157,6 @@
     <string name="theme_harmony_complementary">पूरकाः</string>
     <string name="theme_presets_desc">अस्याः भूमिकायाः कृते वर्णपट्टिकायाः वर्णम् उपयुङ्क्ताम्</string>
     <string name="theme_name_counter">%1$d/%2$d</string>
+    <string name="lyrics_share_style">शैली</string>
+    <string name="lyrics_share_adjust">समायोजनम्</string>
 </resources>

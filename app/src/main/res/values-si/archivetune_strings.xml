@@ -555,7 +555,6 @@
     <string name="lyrics_share_style_deep_blur">ගැඹුරු බොඳවීම</string>
     <string name="lyrics_share_style_vivid_glow">තීව්‍ර දීප්තිය</string>
     <string name="lyrics_share_export_failed">රූපය හදන්න බැරි වුණා: %1$s</string>
-    <string name="lyrics_share_export_not_supported">රූප බෙදාගැනීමට Android 6.0 හෝ ඊට අලුත් අනුවාදයක් ඕනේ</string>
     <string name="more_options">තව විකල්ප</string>
     <string name="remove_from_cache">කෑෂ් එකෙන් ඉවත් කරන්න</string>
     <string name="select">ඔක්කොම තෝරන්න</string>
@@ -1158,4 +1157,6 @@
     <string name="theme_harmony_complementary">අනුපූරක</string>
     <string name="theme_presets_desc">මෙම භූමිකාවට වර්ණ පුවරුවක වර්ණයක් භාවිත කරන්න</string>
     <string name="theme_name_counter">%1$d/%2$d</string>
+    <string name="lyrics_share_style">ශෛලිය</string>
+    <string name="lyrics_share_adjust">සකසන්න</string>
 </resources>

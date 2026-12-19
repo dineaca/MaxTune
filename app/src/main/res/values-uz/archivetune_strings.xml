@@ -555,7 +555,6 @@
     <string name="lyrics_share_style_deep_blur">Kuchli xiralik</string>
     <string name="lyrics_share_style_vivid_glow">Yorqin yog\'du</string>
     <string name="lyrics_share_export_failed">Rasm yaratib bo\'lmadi: %1$s</string>
-    <string name="lyrics_share_export_not_supported">Rasm ulashish uchun Android 6.0 yoki undan yangi versiya kerak</string>
     <string name="more_options">Qo\'shimcha parametrlar</string>
     <string name="remove_from_cache">Keshdan olib tashlash</string>
     <string name="select">Hammasini tanlash</string>
@@ -1158,4 +1157,6 @@
     <string name="theme_harmony_complementary">Komplementar</string>
     <string name="theme_presets_desc">Bu rol uchun palitra rangidan foydalaning</string>
     <string name="theme_name_counter">%1$d/%2$d</string>
+    <string name="lyrics_share_style">Uslub</string>
+    <string name="lyrics_share_adjust">Sozlash</string>
 </resources>

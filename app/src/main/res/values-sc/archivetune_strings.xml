@@ -282,7 +282,6 @@
     <string name="lyrics_share_style_deep_blur">Isfocadura profunda</string>
     <string name="lyrics_share_style_vivid_glow">Lugore vivu</string>
     <string name="lyrics_share_export_failed">Creatzione de s\'immàgine faddida: %1$s</string>
-    <string name="lyrics_share_export_not_supported">Sa cumpartzidura de immàgines rechedet Android 6.0 o prus reghente</string>
     <string name="more_options">Àteras optziones</string>
     <string name="remove_from_cache">Boga dae sa cache</string>
     <string name="select">Sèbera totu</string>
@@ -1158,4 +1157,6 @@
     <string name="theme_harmony_complementary">Cumplementares</string>
     <string name="theme_presets_desc">Imprea unu colore de sa paleta pro custu rolu</string>
     <string name="theme_name_counter">%1$d/%2$d</string>
+    <string name="lyrics_share_style">Istile</string>
+    <string name="lyrics_share_adjust">Acontza</string>
 </resources>

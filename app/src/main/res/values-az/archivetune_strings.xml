@@ -555,7 +555,6 @@
     <string name="lyrics_share_style_deep_blur">Dərin bulanıqlıq</string>
     <string name="lyrics_share_style_vivid_glow">Parlaq işıltı</string>
     <string name="lyrics_share_export_failed">Təsvir yaradıla bilmədi: %1$s</string>
-    <string name="lyrics_share_export_not_supported">Təsvir paylaşımı Android 6.0 və ya daha yeni versiya tələb edir</string>
     <string name="more_options">Daha çox seçim</string>
     <string name="remove_from_cache">Keşdən sil</string>
     <string name="select">Hamısını seç</string>
@@ -1158,4 +1157,6 @@
     <string name="theme_harmony_complementary">Tamamlayıcı</string>
     <string name="theme_presets_desc">Bu rol üçün palitra rəngindən istifadə edin</string>
     <string name="theme_name_counter">%1$d/%2$d</string>
+    <string name="lyrics_share_style">Üslub</string>
+    <string name="lyrics_share_adjust">Tənzimləmə</string>
 </resources>

@@ -555,7 +555,6 @@
     <string name="lyrics_share_style_deep_blur">Şêlbûna kûr</string>
     <string name="lyrics_share_style_vivid_glow">Brûskiya zindî</string>
     <string name="lyrics_share_export_failed">Çêkirina wêneyê têk çû: %1$s</string>
-    <string name="lyrics_share_export_not_supported">Parvekirina wêneyê Android 6.0 an nûtir hewce dike</string>
     <string name="more_options">Vebijarkên bêtir</string>
     <string name="remove_from_cache">Ji pêşbîrê rake</string>
     <string name="select">Hemûyan hilbijêre</string>
@@ -1158,4 +1157,6 @@
     <string name="theme_harmony_complementary">Temamker</string>
     <string name="theme_presets_desc">Ji bo vê rolê rengekî paletê bi kar bîne</string>
     <string name="theme_name_counter">%1$d/%2$d</string>
+    <string name="lyrics_share_style">Şêwaz</string>
+    <string name="lyrics_share_adjust">Eyarkirin</string>
 </resources>

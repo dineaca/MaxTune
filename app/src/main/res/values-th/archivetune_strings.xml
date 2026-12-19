@@ -547,7 +547,6 @@
     <string name="lyrics_share_style_deep_blur">เบลอลึก</string>
     <string name="lyrics_share_style_vivid_glow">เรืองแสงสดใส</string>
     <string name="lyrics_share_export_failed">สร้างรูปภาพไม่สำเร็จ: %1$s</string>
-    <string name="lyrics_share_export_not_supported">การแชร์รูปภาพต้องใช้ Android 6.0 ขึ้นไป</string>
     <string name="more_options">ตัวเลือกเพิ่มเติม</string>
     <string name="remove_from_cache">ลบออกจากแคช</string>
     <string name="select">เลือกทั้งหมด</string>
@@ -1143,4 +1142,6 @@
     <string name="theme_harmony_complementary">สีตรงข้าม</string>
     <string name="theme_presets_desc">ใช้สีจากชุดสีสำหรับบทบาทนี้</string>
     <string name="theme_name_counter">%1$d/%2$d</string>
+    <string name="lyrics_share_style">สไตล์</string>
+    <string name="lyrics_share_adjust">ปรับแต่ง</string>
 </resources>

@@ -182,7 +182,6 @@
     <string name="lyrics_share_show_cover">Tampilake sampul album</string>
     <string name="lyrics_share_show_cover_desc">Sertakan sampul di header gambar yang diekspor.</string>
     <string name="lyrics_share_export_failed">Gagal membuat gambar: %1$s</string>
-    <string name="lyrics_share_export_not_supported">Berbagi gambar memerlukan Android 6.0 atau lebih baru</string>
     <string name="more_options">Opsi lainnya</string>
     <string name="remove_from_cache">Busak dari cache</string>
     <string name="select">Pilih semua</string>
@@ -1143,4 +1142,6 @@
     <string name="theme_harmony_complementary">Komplementer</string>
     <string name="theme_presets_desc">Gunakna warna palet kanggo peran iki</string>
     <string name="theme_name_counter">%1$d/%2$d</string>
+    <string name="lyrics_share_style">Gaya</string>
+    <string name="lyrics_share_adjust">Atur</string>
 </resources>

@@ -571,7 +571,6 @@
     <string name="lyrics_share_style_deep_blur">Močna zameglitev</string>
     <string name="lyrics_share_style_vivid_glow">Živ sijaj</string>
     <string name="lyrics_share_export_failed">Ustvarjanje slike ni uspelo: %1$s</string>
-    <string name="lyrics_share_export_not_supported">Deljenje slik zahteva Android 6.0 ali novejši</string>
     <string name="more_options">Več možnosti</string>
     <string name="remove_from_cache">Odstrani iz predpomnilnika</string>
     <string name="select">Izberi vse</string>
@@ -1186,4 +1185,6 @@
     <string name="theme_harmony_complementary">Komplementarne</string>
     <string name="theme_presets_desc">Za to vlogo uporabite barvo iz palete</string>
     <string name="theme_name_counter">%1$d/%2$d</string>
+    <string name="lyrics_share_style">Slog</string>
+    <string name="lyrics_share_adjust">Prilagodi</string>
 </resources>

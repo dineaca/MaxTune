@@ -282,7 +282,6 @@
     <string name="lyrics_share_style_deep_blur">গভীৰ ঝাপুসা</string>
     <string name="lyrics_share_style_vivid_glow">উজ্জ্বল দীপ্তি</string>
     <string name="lyrics_share_export_failed">ছবি বনাব পৰা নগ\'ল: %1$s</string>
-    <string name="lyrics_share_export_not_supported">ছবি শ্বেয়াৰ কৰিবলৈ Android 6.0 বা তাতকৈ নতুন সংস্কৰণ প্ৰয়োজন</string>
     <string name="more_options">অধিক বিকল্প</string>
     <string name="remove_from_cache">কেচৰ পৰা আঁতৰাওক</string>
     <string name="select">সকলো বাছনি কৰক</string>
@@ -1158,4 +1157,6 @@
     <string name="theme_harmony_complementary">পৰিপূৰক</string>
     <string name="theme_presets_desc">এই ভূমিকাৰ বাবে এটা পেলেট ৰং ব্যৱহাৰ কৰক</string>
     <string name="theme_name_counter">%1$d/%2$d</string>
+    <string name="lyrics_share_style">শৈলী</string>
+    <string name="lyrics_share_adjust">সামঞ্জস্য</string>
 </resources>

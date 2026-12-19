@@ -555,7 +555,6 @@
     <string name="lyrics_share_style_deep_blur">गहींर ब्लर</string>
     <string name="lyrics_share_style_vivid_glow">चटकीला चमक</string>
     <string name="lyrics_share_export_failed">इमेज बनाबऽमे विफल: %1$s</string>
-    <string name="lyrics_share_export_not_supported">इमेज साझा करबाक लेल Android 6.0 वा नव संस्करण आवश्यक अछि</string>
     <string name="more_options">आरो विकल्प</string>
     <string name="remove_from_cache">कैशसँ हटाउ</string>
     <string name="select">सभ चुनू</string>
@@ -1158,4 +1157,6 @@
     <string name="theme_harmony_complementary">पूरक</string>
     <string name="theme_presets_desc">एहि भूमिकाक लेल पैलेटक रंग उपयोग करू</string>
     <string name="theme_name_counter">%1$d/%2$d</string>
+    <string name="lyrics_share_style">शैली</string>
+    <string name="lyrics_share_adjust">समायोजन</string>
 </resources>

@@ -571,7 +571,6 @@
     <string name="lyrics_share_style_deep_blur">Silné rozostření</string>
     <string name="lyrics_share_style_vivid_glow">Zářivý lesk</string>
     <string name="lyrics_share_export_failed">Vytvoření obrázku se nezdařilo: %1$s</string>
-    <string name="lyrics_share_export_not_supported">Sdílení obrázků vyžaduje Android 6.0 nebo novější</string>
     <string name="more_options">Další možnosti</string>
     <string name="remove_from_cache">Odebrat z mezipaměti</string>
     <string name="select">Vybrat vše</string>
@@ -1186,4 +1185,6 @@
     <string name="theme_harmony_complementary">Komplementární</string>
     <string name="theme_presets_desc">Použít pro tuto roli barvu z palety</string>
     <string name="theme_name_counter">%1$d/%2$d</string>
+    <string name="lyrics_share_style">Styl</string>
+    <string name="lyrics_share_adjust">Úpravy</string>
 </resources>

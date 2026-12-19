@@ -555,7 +555,6 @@
     <string name="lyrics_share_style_deep_blur">Sterke vervaging</string>
     <string name="lyrics_share_style_vivid_glow">Levendige gloed</string>
     <string name="lyrics_share_export_failed">Afbeelding maken mislukt: %1$s</string>
-    <string name="lyrics_share_export_not_supported">Afbeeldingen delen vereist Android 6.0 of nieuwer</string>
     <string name="more_options">Meer opties</string>
     <string name="remove_from_cache">Verwijderen uit cache</string>
     <string name="select">Alles selecteren</string>
@@ -1157,4 +1156,6 @@
     <string name="theme_harmony_complementary">Complementair</string>
     <string name="theme_presets_desc">Gebruik een paletkleur voor deze rol</string>
     <string name="theme_name_counter">%1$d/%2$d</string>
+    <string name="lyrics_share_style">Stijl</string>
+    <string name="lyrics_share_adjust">Aanpassen</string>
 </resources>

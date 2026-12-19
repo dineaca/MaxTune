@@ -555,7 +555,6 @@
     <string name="lyrics_share_style_deep_blur">گہرا دھندلاپن</string>
     <string name="lyrics_share_style_vivid_glow">تیز چمک</string>
     <string name="lyrics_share_export_failed">تصویر بنانے میں ناکامی: %1$s</string>
-    <string name="lyrics_share_export_not_supported">تصویر شیئر کرنے کے لیے Android 6.0 یا اس سے نیا ورژن درکار ہے</string>
     <string name="more_options">مزید اختیارات</string>
     <string name="remove_from_cache">کیش سے ہٹائیں</string>
     <string name="select">سب منتخب کریں</string>
@@ -1157,4 +1156,6 @@
     <string name="theme_harmony_complementary">تکمیلی</string>
     <string name="theme_presets_desc">اس کردار کے لیے پیلیٹ کا رنگ استعمال کریں</string>
     <string name="theme_name_counter">%1$d/%2$d</string>
+    <string name="lyrics_share_style">انداز</string>
+    <string name="lyrics_share_adjust">ایڈجسٹ</string>
 </resources>

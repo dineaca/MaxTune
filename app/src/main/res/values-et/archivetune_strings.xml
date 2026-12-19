@@ -734,7 +734,6 @@
     <string name="lyrics_share_style_deep_blur">Tugev hägusus</string>
     <string name="lyrics_share_style_vivid_glow">Erk hõõgus</string>
     <string name="lyrics_share_export_failed">Pildi loomine ei õnnestunud: %1$s</string>
-    <string name="lyrics_share_export_not_supported">Piltide jagamine nõuab Android 6.0 või uuemat versiooni</string>
     <string name="arrange_playlist_tags">Korralda esitusloendite sildid</string>
     <string name="arrange_playlist_tags_desc">Vali, mis järjekorras sinu muusikakogus siltide filtreid kuvatakse</string>
     <string name="block_artist">Blokeeri esitaja</string>
@@ -1159,4 +1158,6 @@
     <string name="theme_harmony_complementary">Vastandvärvid</string>
     <string name="theme_presets_desc">Kasuta selle rolli jaoks paleti värvi</string>
     <string name="theme_name_counter">%1$d/%2$d</string>
+    <string name="lyrics_share_style">Stiil</string>
+    <string name="lyrics_share_adjust">Kohanda</string>
 </resources>

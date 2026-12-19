@@ -555,7 +555,6 @@
     <string name="lyrics_share_style_deep_blur">محوشدگی عمیق</string>
     <string name="lyrics_share_style_vivid_glow">درخشش زنده</string>
     <string name="lyrics_share_export_failed">ساخت تصویر ناموفق بود: %1$s</string>
-    <string name="lyrics_share_export_not_supported">اشتراک‌گذاری تصویر به Android 6.0 یا جدیدتر نیاز دارد</string>
     <string name="more_options">گزینه‌های بیشتر</string>
     <string name="remove_from_cache">حذف از کش</string>
     <string name="select">انتخاب همه</string>
@@ -1158,4 +1157,6 @@
     <string name="theme_harmony_complementary">مکمل</string>
     <string name="theme_presets_desc">برای این نقش از رنگ پالت استفاده کنید</string>
     <string name="theme_name_counter">%1$d/%2$d</string>
+    <string name="lyrics_share_style">سبک</string>
+    <string name="lyrics_share_adjust">تنظیم</string>
 </resources>

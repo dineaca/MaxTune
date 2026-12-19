@@ -562,7 +562,6 @@
     <string name="lyrics_share_style_deep_blur">Desfoque profundo</string>
     <string name="lyrics_share_style_vivid_glow">Brilho vivo</string>
     <string name="lyrics_share_export_failed">Falha ao criar a imagem: %1$s</string>
-    <string name="lyrics_share_export_not_supported">A partilha de imagens requer o Android 6.0 ou superior</string>
     <string name="more_options">Mais opções</string>
     <string name="remove_from_cache">Remover da cache</string>
     <string name="select">Selecionar tudo</string>
@@ -1168,4 +1167,6 @@
     <string name="theme_harmony_complementary">Complementar</string>
     <string name="theme_presets_desc">Usa uma cor da palete para esta função</string>
     <string name="theme_name_counter">%1$d/%2$d</string>
+    <string name="lyrics_share_style">Estilo</string>
+    <string name="lyrics_share_adjust">Ajustar</string>
 </resources>

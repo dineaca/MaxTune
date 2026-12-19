@@ -53,6 +53,7 @@ playServicesAuth = "22.0.0"
 materialKolor = "5.0.1"
 orgJson = "20260814"
 material3Adaptive = "1.3.0"
+haze = "2.1.0"
 
 
 [libraries]
@@ -174,6 +175,9 @@ material-kolor = { module = "com.materialkolor:material-kolor", version.ref = "m
 org-json = { module = "org.json:json", version.ref = "orgJson" }
 lifecycle-process = { module = "androidx.lifecycle:lifecycle-process", version.ref = "lifecycle" }
 compose-material3-adaptive = { module = "androidx.compose.material3.adaptive:adaptive", version.ref = "material3Adaptive" }
+haze = { module = "dev.chrisbanes.haze:haze", version.ref = "haze" }
+haze-blur = { module = "dev.chrisbanes.haze:haze-blur", version.ref = "haze" }
+haze-glass = { module = "dev.chrisbanes.haze:haze-glass", version.ref = "haze" }
 
 
 

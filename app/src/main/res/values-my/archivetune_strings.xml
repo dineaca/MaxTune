@@ -547,7 +547,6 @@
     <string name="lyrics_share_style_deep_blur">အဝါးရိုက်ပြင်း</string>
     <string name="lyrics_share_style_vivid_glow">တောက်ပသော အလင်းဝင်း</string>
     <string name="lyrics_share_export_failed">ပုံ ဖန်တီးခြင်း မအောင်မြင်ပါ- %1$s</string>
-    <string name="lyrics_share_export_not_supported">ပုံမျှဝေရန် Android 6.0 သို့မဟုတ် ထို့ထက်မြင့်သည့် ဗားရှင်း လိုအပ်သည်</string>
     <string name="more_options">ရွေးချယ်စရာ ပိုမို</string>
     <string name="remove_from_cache">ကက်ရှ်မှ ဖယ်ရှားရန်</string>
     <string name="select">အားလုံး ရွေးရန်</string>
@@ -1144,4 +1143,6 @@
     <string name="theme_harmony_complementary">ဆန့်ကျင်ဘက်အရောင်</string>
     <string name="theme_presets_desc">ဤအခန်းကဏ္ဍအတွက် အရောင်ပေါင်းစပ်မှုမှ အရောင်ကို သုံးပါ</string>
     <string name="theme_name_counter">%1$d/%2$d</string>
+    <string name="lyrics_share_style">ပုံစံ</string>
+    <string name="lyrics_share_adjust">ချိန်ညှိရန်</string>
 </resources>

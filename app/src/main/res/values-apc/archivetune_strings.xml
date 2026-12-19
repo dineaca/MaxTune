@@ -587,7 +587,6 @@
     <string name="lyrics_share_style_deep_blur">ضبابية عميقة</string>
     <string name="lyrics_share_style_vivid_glow">توهّج حيّ</string>
     <string name="lyrics_share_export_failed">فشل إنشاء الصورة: %1$s</string>
-    <string name="lyrics_share_export_not_supported">مشاركة الصور بتتطلب Android 6.0 أو أحدث</string>
     <string name="more_options">خيارات أكتر</string>
     <string name="remove_from_cache">إزالة من الذاكرة المؤقتة</string>
     <string name="select">تحديد الكل</string>
@@ -1214,4 +1213,6 @@
     <string name="theme_harmony_complementary">تكاملية</string>
     <string name="theme_presets_desc">استعمل لون من اللوحة لهالدور</string>
     <string name="theme_name_counter">%1$d/%2$d</string>
+    <string name="lyrics_share_style">النمط</string>
+    <string name="lyrics_share_adjust">التعديل</string>
 </resources>

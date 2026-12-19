@@ -555,7 +555,6 @@
     <string name="lyrics_share_style_deep_blur">درین بولانیقلیق</string>
     <string name="lyrics_share_style_vivid_glow">پارلاق ایشیق</string>
     <string name="lyrics_share_export_failed">شکیل یارادیلمادی: %1$s</string>
-    <string name="lyrics_share_export_not_supported">شکیل پایلاشیمی Android 6.0 و یا داها یئنی نسخه تلب ائدیر</string>
     <string name="more_options">داها چوخ سئچیم</string>
     <string name="remove_from_cache">کئشدن سیل</string>
     <string name="select">هامیسینی سئچ</string>
@@ -1158,4 +1157,6 @@
     <string name="theme_harmony_complementary">تاماملاییجی</string>
     <string name="theme_presets_desc">بو رول اۆچون پالت رنگی ایشله‌دین</string>
     <string name="theme_name_counter">%1$d/%2$d</string>
+    <string name="lyrics_share_style">اوسلوب</string>
+    <string name="lyrics_share_adjust">تنظیم</string>
 </resources>

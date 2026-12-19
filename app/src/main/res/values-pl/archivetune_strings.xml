@@ -571,7 +571,6 @@
     <string name="lyrics_share_style_deep_blur">Głębokie rozmycie</string>
     <string name="lyrics_share_style_vivid_glow">Żywa poświata</string>
     <string name="lyrics_share_export_failed">Nie udało się utworzyć obrazu: %1$s</string>
-    <string name="lyrics_share_export_not_supported">Udostępnianie obrazów wymaga Androida 6.0 lub nowszego</string>
     <string name="more_options">Więcej opcji</string>
     <string name="remove_from_cache">Usuń z pamięci podręcznej</string>
     <string name="select">Zaznacz wszystko</string>
@@ -1186,4 +1185,6 @@
     <string name="theme_harmony_complementary">Dopełniająca</string>
     <string name="theme_presets_desc">Użyj koloru z palety dla tej roli</string>
     <string name="theme_name_counter">%1$d/%2$d</string>
+    <string name="lyrics_share_style">Styl</string>
+    <string name="lyrics_share_adjust">Dostosuj</string>
 </resources>

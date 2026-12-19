@@ -555,7 +555,6 @@
     <string name="lyrics_share_style_deep_blur">गहरा धुंधलापन</string>
     <string name="lyrics_share_style_vivid_glow">चटख चमक</string>
     <string name="lyrics_share_export_failed">छवि बनाने में विफल: %1$s</string>
-    <string name="lyrics_share_export_not_supported">छवि साझा करने के लिए Android 6.0 या नया संस्करण आवश्यक है</string>
     <string name="more_options">और विकल्प</string>
     <string name="remove_from_cache">कैश से हटाएँ</string>
     <string name="select">सभी चुनें</string>
@@ -1158,4 +1157,6 @@
     <string name="theme_harmony_complementary">पूरक</string>
     <string name="theme_presets_desc">इस भूमिका के लिए पैलेट का रंग इस्तेमाल करें</string>
     <string name="theme_name_counter">%1$d/%2$d</string>
+    <string name="lyrics_share_style">शैली</string>
+    <string name="lyrics_share_adjust">समायोजन</string>
 </resources>

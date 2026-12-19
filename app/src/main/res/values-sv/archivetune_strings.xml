@@ -555,7 +555,6 @@
     <string name="lyrics_share_style_deep_blur">Kraftig oskärpa</string>
     <string name="lyrics_share_style_vivid_glow">Livfull glöd</string>
     <string name="lyrics_share_export_failed">Det gick inte att skapa bilden: %1$s</string>
-    <string name="lyrics_share_export_not_supported">Bilddelning kräver Android 6.0 eller senare</string>
     <string name="more_options">Fler alternativ</string>
     <string name="remove_from_cache">Ta bort från cachen</string>
     <string name="select">Markera alla</string>
@@ -1158,4 +1157,6 @@
     <string name="theme_harmony_complementary">Komplementär</string>
     <string name="theme_presets_desc">Använd en palettfärg för den här rollen</string>
     <string name="theme_name_counter">%1$d/%2$d</string>
+    <string name="lyrics_share_style">Stil</string>
+    <string name="lyrics_share_adjust">Justera</string>
 </resources>
