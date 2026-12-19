@@ -1148,4 +1148,11 @@
     <string name="theme_name_counter">%1$d/%2$d</string>
     <string name="lyrics_share_style">Stil</string>
     <string name="lyrics_share_adjust">Justera</string>
+    <string name="player_design_v11">Kinetisk</string>
+    <string name="player_previous">Föregående</string>
+    <string name="player_pause">Pausa</string>
+    <string name="player_collapse">Minimera spelaren</string>
+    <string name="player_state_playing">Spelar</string>
+    <string name="player_state_paused">Pausad</string>
+    <string name="player_sleep_timer_remaining">Insomningstimer, %1$s kvar</string>
 </resources>

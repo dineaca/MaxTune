@@ -1148,4 +1148,11 @@
     <string name="theme_name_counter">%1$d/%2$d</string>
     <string name="lyrics_share_style">Uslub</string>
     <string name="lyrics_share_adjust">Sozlash</string>
+    <string name="player_design_v11">Kinetik</string>
+    <string name="player_previous">Oldingi</string>
+    <string name="player_pause">Pauza</string>
+    <string name="player_collapse">Pleyerni yig\'ish</string>
+    <string name="player_state_playing">Ijro etilmoqda</string>
+    <string name="player_state_paused">Pauzada</string>
+    <string name="player_sleep_timer_remaining">Uyqu taymeri, %1$s qoldi</string>
 </resources>

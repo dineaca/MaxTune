@@ -1148,4 +1148,11 @@
     <string name="theme_name_counter">%1$d/%2$d</string>
     <string name="lyrics_share_style">Istilo</string>
     <string name="lyrics_share_adjust">Ayusin</string>
+    <string name="player_design_v11">Kinetiko</string>
+    <string name="player_previous">Nakaraan</string>
+    <string name="player_pause">I-pause</string>
+    <string name="player_collapse">Paliitin ang player</string>
+    <string name="player_state_playing">Nagpe-play</string>
+    <string name="player_state_paused">Naka-pause</string>
+    <string name="player_sleep_timer_remaining">Sleep timer, %1$s na lang</string>
 </resources>

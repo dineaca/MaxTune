@@ -668,6 +668,8 @@ fun Queue(
                         device = audioDevice,
                     )
                 }
+
+                PlayerDesignStyle.V11 -> Unit
             }
 
             if (showSleepTimerDialog) {

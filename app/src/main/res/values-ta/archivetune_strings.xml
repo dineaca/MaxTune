@@ -1148,4 +1148,11 @@
     <string name="theme_name_counter">%1$d/%2$d</string>
     <string name="lyrics_share_style">பாணி</string>
     <string name="lyrics_share_adjust">சரிசெய்</string>
+    <string name="player_design_v11">கைனடிக்</string>
+    <string name="player_previous">முந்தையது</string>
+    <string name="player_pause">இடைநிறுத்து</string>
+    <string name="player_collapse">பிளேயரைச் சுருக்கு</string>
+    <string name="player_state_playing">இயங்குகிறது</string>
+    <string name="player_state_paused">இடைநிறுத்தப்பட்டது</string>
+    <string name="player_sleep_timer_remaining">தூக்க டைமர், %1$s மீதம்</string>
 </resources>

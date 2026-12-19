@@ -1147,4 +1147,11 @@
     <string name="theme_name_counter">%1$d/%2$d</string>
     <string name="lyrics_share_style">انداز</string>
     <string name="lyrics_share_adjust">ایڈجسٹ</string>
+    <string name="player_design_v11">حرکی</string>
+    <string name="player_previous">پچھلا</string>
+    <string name="player_pause">روکیں</string>
+    <string name="player_collapse">پلیئر سمیٹیں</string>
+    <string name="player_state_playing">چل رہا ہے</string>
+    <string name="player_state_paused">رکا ہوا</string>
+    <string name="player_sleep_timer_remaining">نیند ٹائمر، %1$s باقی</string>
 </resources>

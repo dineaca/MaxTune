@@ -1148,4 +1148,11 @@
     <string name="theme_name_counter">%1$d/%2$d</string>
     <string name="lyrics_share_style">Istile</string>
     <string name="lyrics_share_adjust">Acontza</string>
+    <string name="player_design_v11">Cinèticu</string>
+    <string name="player_previous">Pretzedente</string>
+    <string name="player_pause">Pàusa</string>
+    <string name="player_collapse">Mìnima su riproduidore</string>
+    <string name="player_state_playing">In riprodutzione</string>
+    <string name="player_state_paused">In pàusa</string>
+    <string name="player_sleep_timer_remaining">Temporizadore de sonnu, mancant %1$s</string>
 </resources>

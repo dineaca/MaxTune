@@ -1176,4 +1176,11 @@
     <string name="theme_name_counter">%1$d/%2$d</string>
     <string name="lyrics_share_style">Slog</string>
     <string name="lyrics_share_adjust">Prilagodi</string>
+    <string name="player_design_v11">Kinetično</string>
+    <string name="player_previous">Prejšnja</string>
+    <string name="player_pause">Premor</string>
+    <string name="player_collapse">Strni predvajalnik</string>
+    <string name="player_state_playing">Predvaja se</string>
+    <string name="player_state_paused">Zaustavljeno</string>
+    <string name="player_sleep_timer_remaining">Časovnik za spanje, še %1$s</string>
 </resources>

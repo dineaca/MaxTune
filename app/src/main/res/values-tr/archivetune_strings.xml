@@ -1149,4 +1149,11 @@
     <string name="theme_name_counter">%1$d/%2$d</string>
     <string name="lyrics_share_style">Stil</string>
     <string name="lyrics_share_adjust">Ayarla</string>
+    <string name="player_design_v11">Kinetik</string>
+    <string name="player_previous">Önceki</string>
+    <string name="player_pause">Duraklat</string>
+    <string name="player_collapse">Oynatıcıyı daralt</string>
+    <string name="player_state_playing">Çalıyor</string>
+    <string name="player_state_paused">Duraklatıldı</string>
+    <string name="player_sleep_timer_remaining">Uyku zamanlayıcısı, %1$s kaldı</string>
 </resources>

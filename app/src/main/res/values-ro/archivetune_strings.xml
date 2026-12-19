@@ -1162,4 +1162,11 @@
     <string name="theme_name_counter">%1$d/%2$d</string>
     <string name="lyrics_share_style">Stil</string>
     <string name="lyrics_share_adjust">Ajustare</string>
+    <string name="player_design_v11">Cinetic</string>
+    <string name="player_previous">Anterior</string>
+    <string name="player_pause">Pauză</string>
+    <string name="player_collapse">Restrânge playerul</string>
+    <string name="player_state_playing">Se redă</string>
+    <string name="player_state_paused">În pauză</string>
+    <string name="player_sleep_timer_remaining">Temporizator de oprire, mai sunt %1$s</string>
 </resources>

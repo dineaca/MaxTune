@@ -1161,4 +1161,11 @@
     <string name="theme_name_counter">%1$d/%2$d</string>
     <string name="lyrics_share_style">סגנון</string>
     <string name="lyrics_share_adjust">התאמה</string>
+    <string name="player_design_v11">קינטי</string>
+    <string name="player_previous">הקודם</string>
+    <string name="player_pause">השהיה</string>
+    <string name="player_collapse">כיווץ הנגן</string>
+    <string name="player_state_playing">מתנגן</string>
+    <string name="player_state_paused">מושהה</string>
+    <string name="player_sleep_timer_remaining">טיימר שינה, נותרו %1$s</string>
 </resources>

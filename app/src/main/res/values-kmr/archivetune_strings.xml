@@ -1148,4 +1148,11 @@
     <string name="theme_name_counter">%1$d/%2$d</string>
     <string name="lyrics_share_style">Şêwaz</string>
     <string name="lyrics_share_adjust">Eyarkirin</string>
+    <string name="player_design_v11">Kînetîk</string>
+    <string name="player_previous">Ya berê</string>
+    <string name="player_pause">Raweste</string>
+    <string name="player_collapse">Lêdkarê biçûk bike</string>
+    <string name="player_state_playing">Tê lêdan</string>
+    <string name="player_state_paused">Rawestiyayî</string>
+    <string name="player_sleep_timer_remaining">Demjimêra xewê, %1$s maye</string>
 </resources>

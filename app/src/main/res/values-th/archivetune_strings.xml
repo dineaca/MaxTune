@@ -1133,4 +1133,11 @@
     <string name="theme_name_counter">%1$d/%2$d</string>
     <string name="lyrics_share_style">สไตล์</string>
     <string name="lyrics_share_adjust">ปรับแต่ง</string>
+    <string name="player_design_v11">เคลื่อนไหว</string>
+    <string name="player_previous">ก่อนหน้า</string>
+    <string name="player_pause">หยุดชั่วคราว</string>
+    <string name="player_collapse">ย่อเครื่องเล่น</string>
+    <string name="player_state_playing">กำลังเล่น</string>
+    <string name="player_state_paused">หยุดชั่วคราวแล้ว</string>
+    <string name="player_sleep_timer_remaining">ตั้งเวลาปิด เหลืออีก %1$s</string>
 </resources>

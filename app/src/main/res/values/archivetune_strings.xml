@@ -1160,4 +1160,11 @@
     <string name="create_playlist_confirm">Create</string>
     <string name="lyrics_share_style">Style</string>
     <string name="lyrics_share_adjust">Adjust</string>
+    <string name="player_design_v11">Kinetic</string>
+    <string name="player_previous">Previous</string>
+    <string name="player_pause">Pause</string>
+    <string name="player_collapse">Collapse player</string>
+    <string name="player_state_playing">Playing</string>
+    <string name="player_state_paused">Paused</string>
+    <string name="player_sleep_timer_remaining">Sleep timer, %1$s left</string>
 </resources>

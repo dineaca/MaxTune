@@ -1148,4 +1148,11 @@
     <string name="theme_name_counter">%1$d/%2$d</string>
     <string name="lyrics_share_style">ශෛලිය</string>
     <string name="lyrics_share_adjust">සකසන්න</string>
+    <string name="player_design_v11">චලනය</string>
+    <string name="player_previous">පෙර</string>
+    <string name="player_pause">විරාමය</string>
+    <string name="player_collapse">ප්ලේයරය හකුළන්න</string>
+    <string name="player_state_playing">ප්ලේ වෙමින්</string>
+    <string name="player_state_paused">විරාම කර ඇත</string>
+    <string name="player_sleep_timer_remaining">නින්ද ටයිමරය, %1$s ඉතිරියි</string>
 </resources>

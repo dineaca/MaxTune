@@ -1133,4 +1133,11 @@
     <string name="theme_name_counter">%1$d/%2$d</string>
     <string name="lyrics_share_style">样式</string>
     <string name="lyrics_share_adjust">调整</string>
+    <string name="player_design_v11">动感</string>
+    <string name="player_previous">上一首</string>
+    <string name="player_pause">暂停</string>
+    <string name="player_collapse">收起播放器</string>
+    <string name="player_state_playing">正在播放</string>
+    <string name="player_state_paused">已暂停</string>
+    <string name="player_sleep_timer_remaining">睡眠计时器，剩余 %1$s</string>
 </resources>

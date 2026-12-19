@@ -1135,4 +1135,11 @@
     <string name="theme_name_counter">%1$d/%2$d</string>
     <string name="lyrics_share_style">Gaya</string>
     <string name="lyrics_share_adjust">Laraskan</string>
+    <string name="player_design_v11">Kinetik</string>
+    <string name="player_previous">Sebelumnya</string>
+    <string name="player_pause">Jeda</string>
+    <string name="player_collapse">Kuncupkan pemain</string>
+    <string name="player_state_playing">Sedang dimainkan</string>
+    <string name="player_state_paused">Dijeda</string>
+    <string name="player_sleep_timer_remaining">Pemasa tidur, tinggal %1$s</string>
 </resources>

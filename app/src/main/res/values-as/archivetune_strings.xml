@@ -1148,4 +1148,11 @@
     <string name="theme_name_counter">%1$d/%2$d</string>
     <string name="lyrics_share_style">শৈলী</string>
     <string name="lyrics_share_adjust">সামঞ্জস্য</string>
+    <string name="player_design_v11">গতিশীল</string>
+    <string name="player_previous">আগৰটো</string>
+    <string name="player_pause">বিৰতি</string>
+    <string name="player_collapse">প্লেয়াৰ সংকুচিত কৰক</string>
+    <string name="player_state_playing">বাজি আছে</string>
+    <string name="player_state_paused">বিৰতি দিয়া হৈছে</string>
+    <string name="player_sleep_timer_remaining">শোৱাৰ টাইমাৰ, %1$s বাকী</string>
 </resources>

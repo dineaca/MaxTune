@@ -1187,4 +1187,11 @@
     <string name="theme_name_counter">%1$d/%2$d</string>
     <string name="lyrics_share_style">الشكل</string>
     <string name="lyrics_share_adjust">الضبط</string>
+    <string name="player_design_v11">حركي</string>
+    <string name="player_previous">اللي فات</string>
+    <string name="player_pause">توقيف مؤقت</string>
+    <string name="player_collapse">صغّر المشغل</string>
+    <string name="player_state_playing">شغال دلوقتي</string>
+    <string name="player_state_paused">متوقف مؤقتاً</string>
+    <string name="player_sleep_timer_remaining">تايمر النوم، فاضل %1$s</string>
 </resources>

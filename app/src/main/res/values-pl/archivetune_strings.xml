@@ -1176,4 +1176,11 @@
     <string name="theme_name_counter">%1$d/%2$d</string>
     <string name="lyrics_share_style">Styl</string>
     <string name="lyrics_share_adjust">Dostosuj</string>
+    <string name="player_design_v11">Kinetyczny</string>
+    <string name="player_previous">Poprzedni</string>
+    <string name="player_pause">Wstrzymaj</string>
+    <string name="player_collapse">Zwiń odtwarzacz</string>
+    <string name="player_state_playing">Odtwarzanie</string>
+    <string name="player_state_paused">Wstrzymano</string>
+    <string name="player_sleep_timer_remaining">Wyłącznik czasowy, pozostało %1$s</string>
 </resources>

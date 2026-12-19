@@ -1133,4 +1133,11 @@
     <string name="theme_name_counter">%1$d/%2$d</string>
     <string name="lyrics_share_style">스타일</string>
     <string name="lyrics_share_adjust">조정</string>
+    <string name="player_design_v11">키네틱</string>
+    <string name="player_previous">이전 곡</string>
+    <string name="player_pause">일시정지</string>
+    <string name="player_collapse">플레이어 접기</string>
+    <string name="player_state_playing">재생 중</string>
+    <string name="player_state_paused">일시정지됨</string>
+    <string name="player_sleep_timer_remaining">취침 타이머, %1$s 남음</string>
 </resources>
