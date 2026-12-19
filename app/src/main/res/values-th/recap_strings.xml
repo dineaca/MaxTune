@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recap_period_so_far">%1$s · ตั้งแต่ต้นปีถึงตอนนี้</string>
+    <string name="recap_recorded_listening">การฟังที่บันทึกไว้ของคุณ</string>
+    <string name="recap_highlights">ไฮไลต์</string>
+    <string name="recap_story_intro">นี่คือปีแห่งเสียงเพลงของคุณ</string>
+    <string name="recap_story_end">ยังมีเพลงให้ฟังอีกมาก</string>
+    <string name="recap_replay">ดูไฮไลต์อีกครั้ง</string>
+    <string name="recap_return_overview">กลับไปที่ปีของคุณ</string>
+    <string name="recap_hero_emphasis">ย้อนรำลึก</string>
+    <string name="recap_hero_statement">%1$sปีแห่งเสียงเพลงของคุณ</string>
+    <string name="recap_reel_label">ปีแห่งเสียงเพลง ’%1$s</string>
+    <string name="recap_pause_highlights">หยุดไฮไลต์ชั่วคราว</string>
+    <string name="recap_resume_highlights">เล่นไฮไลต์ต่อ</string>
+    <string name="recap_mute">ปิดเสียงเพลงประกอบ</string>
+    <string name="recap_unmute">เปิดเสียงเพลงประกอบ</string>
+    <string name="recap_soundtrack_error">เพลงประกอบไม่พร้อมใช้งาน</string>
+    <string name="recap_retry_soundtrack">ลองเล่นเพลงประกอบอีกครั้ง</string>
+    <string name="recap_soundtrack_loading">กำลังเริ่มเพลงประกอบ</string>
+    <string name="recap_streak_statement">การฟังต่อเนื่องที่ยาวที่สุดของคุณคือ %1$s</string>
+    <string name="recap_top_song">เพลงอันดับหนึ่ง</string>
+    <string name="recap_top_artist">ศิลปินอันดับหนึ่ง</string>
+    <string name="recap_top_album">อัลบั้มอันดับหนึ่ง</string>
+    <string name="recap_ranked_artist">%1$s · %2$s</string>
+    <string name="recap_top_artists_period">ศิลปินยอดนิยมของคุณในปี %1$s</string>
+    <string name="recap_top_songs_period">เพลงยอดนิยมของคุณในปี %1$s</string>
+    <string name="recap_top_albums_period">อัลบั้มยอดนิยมของคุณในปี %1$s</string>
+    <string name="recap_months">ปีของคุณ ทีละเดือน</string>
+    <string name="recap_habits">จังหวะการฟังของคุณ</string>
+    <string name="recap_distinct_tracks">เพลงที่ไม่ซ้ำกัน</string>
+    <string name="recap_active_days">วันที่มีเสียงเพลง</string>
+    <string name="recap_longest_streak">การฟังต่อเนื่องที่ยาวที่สุด</string>
+    <string name="recap_busiest_month">เดือนที่ฟังมากที่สุด</string>
+    <string name="recap_weekday">วันในสัปดาห์ที่ฟังมากที่สุด</string>
+    <string name="recap_hour">ชั่วโมงที่ฟังมากที่สุด</string>
+    <string name="recap_minutes_value">%1$s นาที</string>
+    <string name="recap_month_listening">คุณฟังเพลงไป %1$s นาทีใน%2$s</string>
+    <string name="recap_listening_minutes">%1$s นาที</string>
+    <plurals name="recap_plays_value">
+        <item quantity="other">เล่น %1$s ครั้ง</item>
+    </plurals>
+    <plurals name="recap_days_value">
+        <item quantity="other">%1$s วัน</item>
+    </plurals>
+    <string name="recap_summary">สรุปเสียงเพลงของคุณ</string>
+    <string name="recap_choose_year">เลือกปี</string>
+    <string name="recap_previous">ไฮไลต์ก่อนหน้า</string>
+    <string name="recap_next">ไฮไลต์ถัดไป</string>
+    <string name="recap_progress">ไฮไลต์ %1$d จาก %2$d</string>
+    <string name="recap_back">กลับ</string>
+    <string name="recap_pause">หยุดชั่วคราว</string>
+    <string name="recap_loading">กำลังรวบรวมประวัติการฟังของคุณ</string>
+    <string name="recap_month_empty">ไม่มีการบันทึกเพลงในเดือนนี้</string>
+    <string name="recap_load_error">ไม่สามารถโหลดประวัติการฟังของคุณได้</string>
+    <string name="recap_action_error">ไม่สามารถดำเนินการนี้ได้ รายการนี้อาจไม่มีให้ใช้งานแล้ว</string>
+    <string name="recap_share_error">ไม่สามารถแชร์รูปภาพสรุปของคุณได้</string>
+    <string name="recap_preparing_share">กำลังเตรียมรูปภาพ</string>
+    <string name="recap_month_accessibility">%1$s, %2$s</string>
+    <string name="recap_future_month">ยังไม่พร้อมใช้งาน</string>
+    <string name="recap_ranked_by_time">จัดอันดับตามเวลาที่ฟัง</string>
+</resources>

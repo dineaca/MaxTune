@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recap_period_so_far">%1$s · 今年これまで</string>
+    <string name="recap_recorded_listening">記録されたリスニング</string>
+    <string name="recap_highlights">ハイライト</string>
+    <string name="recap_story_intro">これがあなたの音楽の一年です。</string>
+    <string name="recap_story_end">まだまだ聴きたい音楽があります。</string>
+    <string name="recap_replay">ハイライトをもう一度見る</string>
+    <string name="recap_return_overview">あなたの一年に戻る</string>
+    <string name="recap_hero_emphasis">振り返ろう</string>
+    <string name="recap_hero_statement">あなたの音楽の一年を%1$s。</string>
+    <string name="recap_reel_label">音楽の一年 ’%1$s</string>
+    <string name="recap_pause_highlights">ハイライトを一時停止</string>
+    <string name="recap_resume_highlights">ハイライトを再開</string>
+    <string name="recap_mute">サウンドトラックをミュート</string>
+    <string name="recap_unmute">サウンドトラックのミュートを解除</string>
+    <string name="recap_soundtrack_error">サウンドトラックを利用できません</string>
+    <string name="recap_retry_soundtrack">サウンドトラックを再試行</string>
+    <string name="recap_soundtrack_loading">サウンドトラックを開始中</string>
+    <string name="recap_streak_statement">最長の連続リスニング記録は%1$sでした。</string>
+    <string name="recap_top_song">トップソング</string>
+    <string name="recap_top_artist">トップアーティスト</string>
+    <string name="recap_top_album">トップアルバム</string>
+    <string name="recap_ranked_artist">%1$s · %2$s</string>
+    <string name="recap_top_artists_period">%1$sのトップアーティスト</string>
+    <string name="recap_top_songs_period">%1$sのトップソング</string>
+    <string name="recap_top_albums_period">%1$sのトップアルバム</string>
+    <string name="recap_months">月ごとのあなたの一年</string>
+    <string name="recap_habits">あなたのリスニングリズム</string>
+    <string name="recap_distinct_tracks">聴いた曲の種類</string>
+    <string name="recap_active_days">音楽を聴いた日</string>
+    <string name="recap_longest_streak">最長連続リスニング</string>
+    <string name="recap_busiest_month">最もよく聴いた月</string>
+    <string name="recap_weekday">最もよく聴いた曜日</string>
+    <string name="recap_hour">最もよく聴いた時間帯</string>
+    <string name="recap_minutes_value">%1$s分</string>
+    <string name="recap_month_listening">%2$sは%1$s分聴きました。</string>
+    <string name="recap_listening_minutes">%1$s分</string>
+    <plurals name="recap_plays_value">
+        <item quantity="other">%1$s回再生</item>
+    </plurals>
+    <plurals name="recap_days_value">
+        <item quantity="other">%1$s日</item>
+    </plurals>
+    <string name="recap_summary">あなたの音楽まとめ</string>
+    <string name="recap_choose_year">年を選択</string>
+    <string name="recap_previous">前のハイライト</string>
+    <string name="recap_next">次のハイライト</string>
+    <string name="recap_progress">ハイライト %1$d/%2$d</string>
+    <string name="recap_back">戻る</string>
+    <string name="recap_pause">一時停止</string>
+    <string name="recap_loading">リスニング履歴を集計中</string>
+    <string name="recap_month_empty">この月の再生記録はありません</string>
+    <string name="recap_load_error">リスニング履歴を読み込めませんでした。</string>
+    <string name="recap_action_error">この操作を完了できませんでした。アイテムが利用できなくなった可能性があります。</string>
+    <string name="recap_share_error">まとめ画像を共有できませんでした。</string>
+    <string name="recap_preparing_share">画像を準備中</string>
+    <string name="recap_month_accessibility">%1$s、%2$s</string>
+    <string name="recap_future_month">まだ利用できません</string>
+    <string name="recap_ranked_by_time">再生時間順</string>
+</resources>

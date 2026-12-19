@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recap_period_so_far">%1$s · এতিয়ালৈকে বছৰটো</string>
+    <string name="recap_recorded_listening">আপোনাৰ ৰেকৰ্ড হোৱা শুনা</string>
+    <string name="recap_highlights">হাইলাইট ৰিল</string>
+    <string name="recap_story_intro">এয়া সংগীতত আপোনাৰ বছৰটো।</string>
+    <string name="recap_story_end">শুনিবলৈ আৰু বহুত আছে।</string>
+    <string name="recap_replay">হাইলাইটবোৰ পুনৰ চাওক</string>
+    <string name="recap_return_overview">আপোনাৰ বছৰলৈ উভতি যাওক</string>
+    <string name="recap_hero_emphasis">পুনৰ উপভোগ কৰক</string>
+    <string name="recap_hero_statement">সংগীতত আপোনাৰ বছৰটো %1$s।</string>
+    <string name="recap_reel_label">সংগীতত বছৰটো ’%1$s</string>
+    <string name="recap_pause_highlights">হাইলাইট বিৰতি দিয়ক</string>
+    <string name="recap_resume_highlights">হাইলাইট পুনৰ আৰম্ভ কৰক</string>
+    <string name="recap_mute">চাউণ্ডট্ৰেক মিউট কৰক</string>
+    <string name="recap_unmute">চাউণ্ডট্ৰেক আনমিউট কৰক</string>
+    <string name="recap_soundtrack_error">চাউণ্ডট্ৰেক উপলব্ধ নহয়</string>
+    <string name="recap_retry_soundtrack">চাউণ্ডট্ৰেক পুনৰ চেষ্টা কৰক</string>
+    <string name="recap_soundtrack_loading">চাউণ্ডট্ৰেক আৰম্ভ হৈছে</string>
+    <string name="recap_streak_statement">আপোনাৰ আটাইতকৈ দীঘলীয়া একেৰাহে শুনাৰ ধাৰা আছিল %1$s।</string>
+    <string name="recap_top_song">শীৰ্ষ গীত</string>
+    <string name="recap_top_artist">শীৰ্ষ শিল্পী</string>
+    <string name="recap_top_album">শীৰ্ষ এলবাম</string>
+    <string name="recap_ranked_artist">%1$s · %2$s</string>
+    <string name="recap_top_artists_period">%1$sৰ আপোনাৰ শীৰ্ষ শিল্পী</string>
+    <string name="recap_top_songs_period">%1$sৰ আপোনাৰ শীৰ্ষ গীত</string>
+    <string name="recap_top_albums_period">%1$sৰ আপোনাৰ শীৰ্ষ এলবাম</string>
+    <string name="recap_months">আপোনাৰ বছৰ, মাহে মাহে</string>
+    <string name="recap_habits">আপোনাৰ শুনাৰ ছন্দ</string>
+    <string name="recap_distinct_tracks">বেলেগ বেলেগ ট্ৰেক</string>
+    <string name="recap_active_days">সংগীতৰ সৈতে দিন</string>
+    <string name="recap_longest_streak">আটাইতকৈ দীঘলীয়া শুনাৰ ধাৰা</string>
+    <string name="recap_busiest_month">আটাইতকৈ ব্যস্ত মাহ</string>
+    <string name="recap_weekday">আটাইতকৈ বেছি শুনা বাৰ</string>
+    <string name="recap_hour">আটাইতকৈ বেছি শুনা সময়</string>
+    <string name="recap_minutes_value">%1$s মিনিট</string>
+    <string name="recap_month_listening">আপুনি %2$sত %1$s মিনিট শুনিছিল।</string>
+    <string name="recap_listening_minutes">%1$s মিনিট</string>
+    <plurals name="recap_plays_value">
+        <item quantity="one">%1$s বাৰ বজোৱা</item>
+        <item quantity="other">%1$s বাৰ বজোৱা</item>
+    </plurals>
+    <plurals name="recap_days_value">
+        <item quantity="one">%1$s দিন</item>
+        <item quantity="other">%1$s দিন</item>
+    </plurals>
+    <string name="recap_summary">আপোনাৰ সংগীত পুনৰালোচনা</string>
+    <string name="recap_choose_year">এটা বছৰ বাছক</string>
+    <string name="recap_previous">আগৰ হাইলাইট</string>
+    <string name="recap_next">পৰৱৰ্তী হাইলাইট</string>
+    <string name="recap_progress">%2$dটাৰ ভিতৰত %1$d নং হাইলাইট</string>
+    <string name="recap_back">উভতি যাওক</string>
+    <string name="recap_pause">বিৰতি</string>
+    <string name="recap_loading">আপোনাৰ শুনাৰ ইতিহাস সংগ্ৰহ কৰি থকা হৈছে</string>
+    <string name="recap_month_empty">এই মাহত কোনো সংগীত ৰেকৰ্ড হোৱা নাই</string>
+    <string name="recap_load_error">আপোনাৰ শুনাৰ ইতিহাস ল’ড কৰিব পৰা নগ’ল।</string>
+    <string name="recap_action_error">এই কাৰ্য সম্পূৰ্ণ কৰিব পৰা নগ’ল। বস্তুটো হয়তো আৰু উপলব্ধ নহয়।</string>
+    <string name="recap_share_error">আপোনাৰ পুনৰালোচনাৰ ছবি শ্বেয়াৰ কৰিব পৰা নগ’ল।</string>
+    <string name="recap_preparing_share">ছবি প্ৰস্তুত কৰি থকা হৈছে</string>
+    <string name="recap_month_accessibility">%1$s, %2$s</string>
+    <string name="recap_future_month">এতিয়াও উপলব্ধ নহয়</string>
+    <string name="recap_ranked_by_time">শুনাৰ সময় অনুসৰি সজোৱা হৈছে</string>
+</resources>

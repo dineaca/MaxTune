@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recap_period_so_far">%1$s · ایلین باشیندان بری</string>
+    <string name="recap_recorded_listening">قئید اولونموش دینله‌مه‌لرینیز</string>
+    <string name="recap_highlights">ان یاخشی آنلار</string>
+    <string name="recap_story_intro">بو، موسیقیده ایلینیزدیر.</string>
+    <string name="recap_story_end">دینله‌مک اۆچون داها چوخ شئی وار.</string>
+    <string name="recap_replay">ان یاخشی آنلارا یئنی‌دن باخین</string>
+    <string name="recap_return_overview">ایلینیزه قاییدین</string>
+    <string name="recap_hero_emphasis">یئنی‌دن یاشایین</string>
+    <string name="recap_hero_statement">موسیقیده ایلینیزی %1$s.</string>
+    <string name="recap_reel_label">موسیقیده ایل ’%1$s</string>
+    <string name="recap_pause_highlights">ان یاخشی آنلاری دایاندیرین</string>
+    <string name="recap_resume_highlights">ان یاخشی آنلارا داوام ائدین</string>
+    <string name="recap_mute">فون موسیقیسینی سسسیز ائدین</string>
+    <string name="recap_unmute">فون موسیقیسینین سسینی آچین</string>
+    <string name="recap_soundtrack_error">فون موسیقیسی الچاتان دئییل</string>
+    <string name="recap_retry_soundtrack">فون موسیقیسینی یئنی‌دن سینایین</string>
+    <string name="recap_soundtrack_loading">فون موسیقیسی باشلانیر</string>
+    <string name="recap_streak_statement">ان اوزون دینله‌مه سیلسیله‌نیز %1$s اولوب.</string>
+    <string name="recap_top_song">اوست آهنگ</string>
+    <string name="recap_top_artist">اوست ایفاچی</string>
+    <string name="recap_top_album">اوست آلبوم</string>
+    <string name="recap_ranked_artist">%1$s · %2$s</string>
+    <string name="recap_top_artists_period">%1$s اۆچون اوست ایفاچیلارینیز</string>
+    <string name="recap_top_songs_period">%1$s اۆچون اوست آهنگلارینیز</string>
+    <string name="recap_top_albums_period">%1$s اۆچون اوست آلبوملارینیز</string>
+    <string name="recap_months">ایلینیز، آی به آی</string>
+    <string name="recap_habits">دینله‌مه ریتمینیز</string>
+    <string name="recap_distinct_tracks">فرقلی ترک‌لر</string>
+    <string name="recap_active_days">موسیقیلی گۆنلر</string>
+    <string name="recap_longest_streak">ان اوزون دینله‌مه سیلسیله‌سی</string>
+    <string name="recap_busiest_month">ان فعال آی</string>
+    <string name="recap_weekday">ان چوخ دینله‌نیلن هفته گۆنو</string>
+    <string name="recap_hour">ان چوخ دینله‌نیلن ساعات</string>
+    <string name="recap_minutes_value">%1$s دق</string>
+    <string name="recap_month_listening">%2$s آییندا %1$s دقیقه دینله‌دینیز.</string>
+    <string name="recap_listening_minutes">%1$s دقیقه</string>
+    <plurals name="recap_plays_value">
+        <item quantity="one">%1$s چالما</item>
+        <item quantity="other">%1$s چالما</item>
+    </plurals>
+    <plurals name="recap_days_value">
+        <item quantity="one">%1$s گۆن</item>
+        <item quantity="other">%1$s گۆن</item>
+    </plurals>
+    <string name="recap_summary">موسیقی خولاصه‌نیز</string>
+    <string name="recap_choose_year">بیر ایل سئچین</string>
+    <string name="recap_previous">اؤنجکی آن</string>
+    <string name="recap_next">سونراکی آن</string>
+    <string name="recap_progress">آن %1$d / %2$d</string>
+    <string name="recap_back">گئری</string>
+    <string name="recap_pause">دایاندیر</string>
+    <string name="recap_loading">دینله‌مه تاریخچه‌نیز توپلانیر</string>
+    <string name="recap_month_empty">بو آی موسیقی قئید اولونمائیب</string>
+    <string name="recap_load_error">دینله‌مه تاریخچه‌نیز یۆکلنه بیلمه‌دی.</string>
+    <string name="recap_action_error">بو ایش تاماملانا بیلمه‌دی. بلکه بو بند آرتیق الچاتان دئییل.</string>
+    <string name="recap_share_error">خولاصه شکیلینیز پایلاشیلا بیلمه‌دی.</string>
+    <string name="recap_preparing_share">شکیل حاضیرلانیر</string>
+    <string name="recap_month_accessibility">%1$s، %2$s</string>
+    <string name="recap_future_month">هله الچاتان دئییل</string>
+    <string name="recap_ranked_by_time">دینله‌مه زامانینا گؤره سیرالانیب</string>
+</resources>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recap_period_so_far">%1$s · ယခုနှစ် ယခုအထိ</string>
+    <string name="recap_recorded_listening">မှတ်တမ်းတင်ထားသော သင့်နားထောင်မှု</string>
+    <string name="recap_highlights">မီးမောင်းထိုးပြချက်များ</string>
+    <string name="recap_story_intro">ဤသည်မှာ သင့်ဂီတနှစ် ဖြစ်သည်။</string>
+    <string name="recap_story_end">နားထောင်စရာ ပိုများသေးသည်။</string>
+    <string name="recap_replay">မီးမောင်းထိုးပြချက်များ ပြန်ကြည့်ရန်</string>
+    <string name="recap_return_overview">သင့်နှစ်သို့ ပြန်သွားရန်</string>
+    <string name="recap_hero_emphasis">ပြန်လည်ခံစားလိုက်ပါ</string>
+    <string name="recap_hero_statement">သင့်ဂီတနှစ်ကို %1$s။</string>
+    <string name="recap_reel_label">ဂီတနှစ် ’%1$s</string>
+    <string name="recap_pause_highlights">မီးမောင်းထိုးပြချက်များ ခေတ္တရပ်ရန်</string>
+    <string name="recap_resume_highlights">မီးမောင်းထိုးပြချက်များ ဆက်ဖွင့်ရန်</string>
+    <string name="recap_mute">နောက်ခံတေးသံ အသံပိတ်ရန်</string>
+    <string name="recap_unmute">နောက်ခံတေးသံ အသံဖွင့်ရန်</string>
+    <string name="recap_soundtrack_error">နောက်ခံတေးသံ မရနိုင်ပါ</string>
+    <string name="recap_retry_soundtrack">နောက်ခံတေးသံ ထပ်စမ်းရန်</string>
+    <string name="recap_soundtrack_loading">နောက်ခံတေးသံ စတင်နေသည်</string>
+    <string name="recap_streak_statement">သင့်အရှည်ဆုံး ဆက်တိုက်နားထောင်မှုမှာ %1$s ဖြစ်သည်။</string>
+    <string name="recap_top_song">ထိပ်တန်း သီချင်း</string>
+    <string name="recap_top_artist">ထိပ်တန်း အနုပညာရှင်</string>
+    <string name="recap_top_album">ထိပ်တန်း အယ်လ်ဘမ်</string>
+    <string name="recap_ranked_artist">%1$s · %2$s</string>
+    <string name="recap_top_artists_period">%1$s ၏ သင့်ထိပ်တန်း အနုပညာရှင်များ</string>
+    <string name="recap_top_songs_period">%1$s ၏ သင့်ထိပ်တန်း သီချင်းများ</string>
+    <string name="recap_top_albums_period">%1$s ၏ သင့်ထိပ်တန်း အယ်လ်ဘမ်များ</string>
+    <string name="recap_months">သင့်နှစ်၊ လအလိုက်</string>
+    <string name="recap_habits">သင့်နားထောင်မှု စည်းချက်</string>
+    <string name="recap_distinct_tracks">မတူညီသော သီချင်းများ</string>
+    <string name="recap_active_days">ဂီတရှိသော ရက်များ</string>
+    <string name="recap_longest_streak">အရှည်ဆုံး ဆက်တိုက်နားထောင်မှု</string>
+    <string name="recap_busiest_month">အများဆုံး နားထောင်သောလ</string>
+    <string name="recap_weekday">အများဆုံး နားထောင်သော ရက်သတ္တပတ်နေ့</string>
+    <string name="recap_hour">အများဆုံး နားထောင်သော နာရီ</string>
+    <string name="recap_minutes_value">%1$s မိနစ်</string>
+    <string name="recap_month_listening">%2$s တွင် %1$s မိနစ် နားထောင်ခဲ့သည်။</string>
+    <string name="recap_listening_minutes">%1$s မိနစ်</string>
+    <plurals name="recap_plays_value">
+        <item quantity="other">%1$s ကြိမ် ဖွင့်ခဲ့သည်</item>
+    </plurals>
+    <plurals name="recap_days_value">
+        <item quantity="other">%1$s ရက်</item>
+    </plurals>
+    <string name="recap_summary">သင့်ဂီတ ပြန်လည်သုံးသပ်ချက်</string>
+    <string name="recap_choose_year">နှစ်တစ်နှစ် ရွေးပါ</string>
+    <string name="recap_previous">ယခင် မီးမောင်းထိုးပြချက်</string>
+    <string name="recap_next">နောက် မီးမောင်းထိုးပြချက်</string>
+    <string name="recap_progress">မီးမောင်းထိုးပြချက် %2$d ခုအနက် %1$d</string>
+    <string name="recap_back">နောက်သို့</string>
+    <string name="recap_pause">ခေတ္တရပ်ရန်</string>
+    <string name="recap_loading">သင့်နားထောင်မှု မှတ်တမ်းကို စုဆောင်းနေသည်</string>
+    <string name="recap_month_empty">ဤလတွင် မှတ်တမ်းတင်ထားသော ဂီတ မရှိပါ</string>
+    <string name="recap_load_error">သင့်နားထောင်မှု မှတ်တမ်းကို ဖွင့်၍မရပါ။</string>
+    <string name="recap_action_error">ဤလုပ်ဆောင်ချက်ကို မပြီးမြောက်နိုင်ပါ။ ဤအရာ မရနိုင်တော့ခြင်း ဖြစ်နိုင်သည်။</string>
+    <string name="recap_share_error">သင့်ပြန်လည်သုံးသပ်ချက် ပုံကို မျှဝေ၍မရပါ။</string>
+    <string name="recap_preparing_share">ပုံကို ပြင်ဆင်နေသည်</string>
+    <string name="recap_month_accessibility">%1$s, %2$s</string>
+    <string name="recap_future_month">မရနိုင်သေးပါ</string>
+    <string name="recap_ranked_by_time">နားထောင်ချိန်အလိုက် အဆင့်သတ်မှတ်ထားသည်</string>
+</resources>

@@ -600,6 +600,14 @@ class MusicService :
     }
 
     private var currentQueue: Queue = EmptyQueue
+        set(value) {
+            if (field !== value && value !== recapAudioQueue) {
+                recapAudioQueue = null
+                recapQueueActive.value = false
+                setRecapMuted(false)
+            }
+            field = value
+        }
     var queueTitle: String? = null
     private var blockedArtistIds: Set<String> = emptySet()
     private var hideMusicVideos = false
@@ -718,6 +726,9 @@ class MusicService :
     var playerVolume = MutableStateFlow(1f)
     private val audioFocusVolumeFactor = MutableStateFlow(1f)
     private val sleepTimerVolumeFactor = MutableStateFlow(1f)
+    val recapAudioMuted = MutableStateFlow(false)
+    val recapQueueActive = MutableStateFlow(false)
+    private var recapAudioQueue: Queue? = null
     private var effectiveVolumeRampJob: Job? = null
     private var crossfadeEnabled = false
     private var crossfadeDurationMs = 0L
@@ -1739,7 +1750,7 @@ class MusicService :
             }
         }
 
-        combine(playerVolume, normalizeFactor, audioFocusVolumeFactor, sleepTimerVolumeFactor) { playerVolume, normalizeFactor, audioFocusVolumeFactor, _ ->
+        combine(playerVolume, normalizeFactor, audioFocusVolumeFactor, sleepTimerVolumeFactor, recapAudioMuted) { playerVolume, normalizeFactor, audioFocusVolumeFactor, _, _ ->
             calculateEffectivePlayerVolume(playerVolume, normalizeFactor, audioFocusVolumeFactor)
         }.collectLatest(scope) { finalVolume ->
             updateEffectiveVolume(finalVolume)
@@ -3166,8 +3177,29 @@ class MusicService :
         val safeAudioFocusVolumeFactor =
             audioFocusVolumeFactor.takeIf { it.isFinite() }?.coerceIn(MIN_AUDIO_FOCUS_VOLUME_FACTOR, 1f) ?: 1f
         val safeSleepTimerVolumeFactor = sleepTimerVolumeFactor.value.takeIf { it.isFinite() }?.coerceIn(0f, 1f) ?: 1f
+        if (recapAudioMuted.value) return 0f
         return (safePlayerVolume * safeNormalizeFactor * safeAudioFocusVolumeFactor * safeSleepTimerVolumeFactor)
             .coerceIn(0f, maxSafeGainFactor)
+    }
+
+    fun setRecapMuted(muted: Boolean) {
+        val nextMuted = muted && recapAudioQueue === currentQueue && recapQueueActive.value
+        if (recapAudioMuted.value == nextMuted) return
+        recapAudioMuted.value = nextMuted
+        if (::player.isInitialized) applyEffectiveVolumeImmediately()
+    }
+
+    fun playRecapQueue(queue: ListQueue): Boolean {
+        setRecapMuted(false)
+        recapAudioQueue = queue
+        playQueue(queue)
+        if (currentQueue !== queue) {
+            recapAudioQueue = null
+            recapQueueActive.value = false
+            return false
+        }
+        recapQueueActive.value = true
+        return true
     }
 
     fun setSleepTimerVolumeFactor(factor: Float) {
@@ -5355,7 +5387,7 @@ class MusicService :
         queueTitle = null
         radioQueueActive = false
         queueAutoExtendAllowed = true
-        val permanentShuffle = dataStore.get(PermanentShuffleKey, false)
+        val permanentShuffle = dataStore.get(PermanentShuffleKey, false) && queue !== recapAudioQueue
         // Permanent shuffle forces shuffle on for every newly started queue (playlists, albums, ...);
         // otherwise a new queue always starts in order.
         player.shuffleModeEnabled = permanentShuffle

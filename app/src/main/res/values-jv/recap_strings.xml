@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recap_period_so_far">%1$s · Nganti saiki</string>
+    <string name="recap_recorded_listening">Riwayat ngrungokake sing kacathet</string>
+    <string name="recap_highlights">Sorotan</string>
+    <string name="recap_story_intro">Iki taunmu ing musik.</string>
+    <string name="recap_story_end">Isih akeh sing bisa dirungokake.</string>
+    <string name="recap_replay">Tonton maneh sorotan</string>
+    <string name="recap_return_overview">Bali menyang taunmu</string>
+    <string name="recap_hero_emphasis">Kenang maneh</string>
+    <string name="recap_hero_statement">%1$s taunmu ing musik.</string>
+    <string name="recap_reel_label">Setahun di Musik ’%1$s</string>
+    <string name="recap_pause_highlights">Jeda sorotan</string>
+    <string name="recap_resume_highlights">Terusake sorotan</string>
+    <string name="recap_mute">Bisokake soundtrack</string>
+    <string name="recap_unmute">Uripake swara soundtrack</string>
+    <string name="recap_soundtrack_error">Soundtrack ora kasedhiya</string>
+    <string name="recap_retry_soundtrack">Coba maneh soundtrack</string>
+    <string name="recap_soundtrack_loading">Miwiti soundtrack</string>
+    <string name="recap_streak_statement">Runtutan ngrungokake paling dawa yaiku %1$s.</string>
+    <string name="recap_top_song">Lagu teratas</string>
+    <string name="recap_top_artist">Artis teratas</string>
+    <string name="recap_top_album">Album teratas</string>
+    <string name="recap_ranked_artist">%1$s · %2$s</string>
+    <string name="recap_top_artists_period">Artis teratasmu ing %1$s</string>
+    <string name="recap_top_songs_period">Lagu teratasmu ing %1$s</string>
+    <string name="recap_top_albums_period">Album teratasmu ing %1$s</string>
+    <string name="recap_months">Taunmu, saben sasi</string>
+    <string name="recap_habits">Irama ngrungokakemu</string>
+    <string name="recap_distinct_tracks">Lagu sing beda</string>
+    <string name="recap_active_days">Dina karo musik</string>
+    <string name="recap_longest_streak">Runtutan ngrungokake paling dawa</string>
+    <string name="recap_busiest_month">Sasi paling rame</string>
+    <string name="recap_weekday">Dina paling akeh dirungokake</string>
+    <string name="recap_hour">Jam paling akeh dirungokake</string>
+    <string name="recap_minutes_value">%1$s mnt</string>
+    <string name="recap_month_listening">Kowe ngrungokake %1$s menit ing sasi %2$s.</string>
+    <string name="recap_listening_minutes">%1$s menit</string>
+    <plurals name="recap_plays_value">
+        <item quantity="other">%1$s kali diputer</item>
+    </plurals>
+    <plurals name="recap_days_value">
+        <item quantity="other">%1$s dina</item>
+    </plurals>
+    <string name="recap_summary">Ringkesan musikmu</string>
+    <string name="recap_choose_year">Pilih taun</string>
+    <string name="recap_previous">Sorotan sadurunge</string>
+    <string name="recap_next">Sorotan sabanjure</string>
+    <string name="recap_progress">Sorotan %1$d saka %2$d</string>
+    <string name="recap_back">Bali</string>
+    <string name="recap_pause">Jeda</string>
+    <string name="recap_loading">Nglumpukake riwayat ngrungokakemu</string>
+    <string name="recap_month_empty">Ora ana musik sing kacathet sasi iki</string>
+    <string name="recap_load_error">Riwayat ngrungokakemu ora bisa dimuat.</string>
+    <string name="recap_action_error">Tumindak iki ora bisa rampung. Item iki bisa uga wis ora kasedhiya.</string>
+    <string name="recap_share_error">Gambar ringkesanmu ora bisa dibagekake.</string>
+    <string name="recap_preparing_share">Nyiapake gambar</string>
+    <string name="recap_month_accessibility">%1$s, %2$s</string>
+    <string name="recap_future_month">Durung kasedhiya</string>
+    <string name="recap_ranked_by_time">Diurutake miturut wektu ngrungokake</string>
+</resources>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recap_period_so_far">%1$s · Rok do tej pory</string>
+    <string name="recap_recorded_listening">Twoja zapisana historia słuchania</string>
+    <string name="recap_highlights">Najważniejsze momenty</string>
+    <string name="recap_story_intro">Oto Twój rok w muzyce.</string>
+    <string name="recap_story_end">Jest jeszcze więcej do usłyszenia.</string>
+    <string name="recap_replay">Obejrzyj momenty ponownie</string>
+    <string name="recap_return_overview">Wróć do swojego roku</string>
+    <string name="recap_hero_emphasis">Przeżyj ponownie</string>
+    <string name="recap_hero_statement">%1$s swój rok w muzyce.</string>
+    <string name="recap_reel_label">Rok w muzyce ’%1$s</string>
+    <string name="recap_pause_highlights">Wstrzymaj momenty</string>
+    <string name="recap_resume_highlights">Wznów momenty</string>
+    <string name="recap_mute">Wycisz ścieżkę dźwiękową</string>
+    <string name="recap_unmute">Wyłącz wyciszenie ścieżki dźwiękowej</string>
+    <string name="recap_soundtrack_error">Ścieżka dźwiękowa niedostępna</string>
+    <string name="recap_retry_soundtrack">Ponów ścieżkę dźwiękową</string>
+    <string name="recap_soundtrack_loading">Uruchamianie ścieżki dźwiękowej</string>
+    <string name="recap_streak_statement">Twoja najdłuższa seria słuchania trwała %1$s.</string>
+    <string name="recap_top_song">Najlepszy utwór</string>
+    <string name="recap_top_artist">Najlepszy artysta</string>
+    <string name="recap_top_album">Najlepszy album</string>
+    <string name="recap_ranked_artist">%1$s · %2$s</string>
+    <string name="recap_top_artists_period">Twoi najlepsi artyści roku %1$s</string>
+    <string name="recap_top_songs_period">Twoje najlepsze utwory roku %1$s</string>
+    <string name="recap_top_albums_period">Twoje najlepsze albumy roku %1$s</string>
+    <string name="recap_months">Twój rok, miesiąc po miesiącu</string>
+    <string name="recap_habits">Twój rytm słuchania</string>
+    <string name="recap_distinct_tracks">Różne utwory</string>
+    <string name="recap_active_days">Dni z muzyką</string>
+    <string name="recap_longest_streak">Najdłuższa seria słuchania</string>
+    <string name="recap_busiest_month">Najbardziej aktywny miesiąc</string>
+    <string name="recap_weekday">Najczęściej słuchany dzień tygodnia</string>
+    <string name="recap_hour">Najczęściej słuchana godzina</string>
+    <string name="recap_minutes_value">%1$s min</string>
+    <string name="recap_month_listening">%2$s: %1$s min słuchania.</string>
+    <string name="recap_listening_minutes">%1$s min</string>
+    <plurals name="recap_plays_value">
+        <item quantity="one">%1$s odtworzenie</item>
+        <item quantity="few">%1$s odtworzenia</item>
+        <item quantity="many">%1$s odtworzeń</item>
+        <item quantity="other">%1$s odtworzenia</item>
+    </plurals>
+    <plurals name="recap_days_value">
+        <item quantity="one">%1$s dzień</item>
+        <item quantity="few">%1$s dni</item>
+        <item quantity="many">%1$s dni</item>
+        <item quantity="other">%1$s dnia</item>
+    </plurals>
+    <string name="recap_summary">Twoje podsumowanie muzyczne</string>
+    <string name="recap_choose_year">Wybierz rok</string>
+    <string name="recap_previous">Poprzedni moment</string>
+    <string name="recap_next">Następny moment</string>
+    <string name="recap_progress">Moment %1$d z %2$d</string>
+    <string name="recap_back">Wstecz</string>
+    <string name="recap_pause">Wstrzymaj</string>
+    <string name="recap_loading">Zbieranie historii słuchania</string>
+    <string name="recap_month_empty">Brak muzyki w tym miesiącu</string>
+    <string name="recap_load_error">Nie udało się wczytać historii słuchania.</string>
+    <string name="recap_action_error">Nie udało się wykonać tej czynności. Element może być już niedostępny.</string>
+    <string name="recap_share_error">Nie udało się udostępnić obrazu podsumowania.</string>
+    <string name="recap_preparing_share">Przygotowywanie obrazu</string>
+    <string name="recap_month_accessibility">%1$s, %2$s</string>
+    <string name="recap_future_month">Jeszcze niedostępne</string>
+    <string name="recap_ranked_by_time">Według czasu słuchania</string>
+</resources>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recap_period_so_far">%1$s · S\'annu finas a como</string>
+    <string name="recap_recorded_listening">S\'ascurtu tuo registradu</string>
+    <string name="recap_highlights">Sos momentos mègius</string>
+    <string name="recap_story_intro">Custu est s\'annu tuo in musica.</string>
+    <string name="recap_story_end">B\'at galu àteru de ascurtare.</string>
+    <string name="recap_replay">Torra a bìdere sos momentos mègius</string>
+    <string name="recap_return_overview">Torra a s\'annu tuo</string>
+    <string name="recap_hero_emphasis">Torra a bìvere</string>
+    <string name="recap_hero_statement">%1$s s\'annu tuo in musica.</string>
+    <string name="recap_reel_label">S\'annu in musica ’%1$s</string>
+    <string name="recap_pause_highlights">Pone in pàusa sos momentos mègius</string>
+    <string name="recap_resume_highlights">Sighi sos momentos mègius</string>
+    <string name="recap_mute">Pone a sa muda sa colona sonora</string>
+    <string name="recap_unmute">Ativa su sonu de sa colona sonora</string>
+    <string name="recap_soundtrack_error">Colona sonora no a disponimentu</string>
+    <string name="recap_retry_soundtrack">Torra a proare sa colona sonora</string>
+    <string name="recap_soundtrack_loading">Aviende sa colona sonora</string>
+    <string name="recap_streak_statement">Sa serie de ascurtu tua prus longa est istada de %1$s.</string>
+    <string name="recap_top_song">Cantone mègius</string>
+    <string name="recap_top_artist">Artista mègius</string>
+    <string name="recap_top_album">Album mègius</string>
+    <string name="recap_ranked_artist">%1$s · %2$s</string>
+    <string name="recap_top_artists_period">Sos artistas mègius tuos de su %1$s</string>
+    <string name="recap_top_songs_period">Sas cantones mègius tuas de su %1$s</string>
+    <string name="recap_top_albums_period">Sos albums mègius tuos de su %1$s</string>
+    <string name="recap_months">S\'annu tuo, mese pro mese</string>
+    <string name="recap_habits">Su ritmu de ascurtu tuo</string>
+    <string name="recap_distinct_tracks">Cantones diferentes</string>
+    <string name="recap_active_days">Dies cun musica</string>
+    <string name="recap_longest_streak">Serie de ascurtu prus longa</string>
+    <string name="recap_busiest_month">Mese prus ativu</string>
+    <string name="recap_weekday">Die de sa chida prus ascurtada</string>
+    <string name="recap_hour">Ora prus ascurtada</string>
+    <string name="recap_minutes_value">%1$s min</string>
+    <string name="recap_month_listening">As ascurtadu %1$s minutos in %2$s.</string>
+    <string name="recap_listening_minutes">%1$s minutos</string>
+    <plurals name="recap_plays_value">
+        <item quantity="one">%1$s riprodutzione</item>
+        <item quantity="other">%1$s riprodutziones</item>
+    </plurals>
+    <plurals name="recap_days_value">
+        <item quantity="one">%1$s die</item>
+        <item quantity="other">%1$s dies</item>
+    </plurals>
+    <string name="recap_summary">Su resumu musicale tuo</string>
+    <string name="recap_choose_year">Sèbera un\'annu</string>
+    <string name="recap_previous">Momentu pretzedente</string>
+    <string name="recap_next">Momentu imbeniente</string>
+    <string name="recap_progress">Momentu %1$d de %2$d</string>
+    <string name="recap_back">In segus</string>
+    <string name="recap_pause">Pàusa</string>
+    <string name="recap_loading">Collende s\'istòria de ascurtu tua</string>
+    <string name="recap_month_empty">Peruna musica registrada custu mese</string>
+    <string name="recap_load_error">No est istadu possìbile carrigare s\'istòria de ascurtu tua.</string>
+    <string name="recap_action_error">No est istadu possìbile cumpletare custa atzione. S\'elementu diat pòdere no èssere prus a disponimentu.</string>
+    <string name="recap_share_error">No est istadu possìbile cumpartzire s\'immàgine de su resumu tuo.</string>
+    <string name="recap_preparing_share">Aprontende s\'immàgine</string>
+    <string name="recap_month_accessibility">%1$s, %2$s</string>
+    <string name="recap_future_month">Galu no a disponimentu</string>
+    <string name="recap_ranked_by_time">Classificadu pro tempus de ascurtu</string>
+</resources>

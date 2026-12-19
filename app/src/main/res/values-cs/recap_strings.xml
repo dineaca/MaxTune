@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recap_period_so_far">%1$s · Zatím letos</string>
+    <string name="recap_recorded_listening">Váš zaznamenaný poslech</string>
+    <string name="recap_highlights">Sestřih</string>
+    <string name="recap_story_intro">Tohle je váš rok v hudbě.</string>
+    <string name="recap_story_end">K poslechu je toho ještě mnohem víc.</string>
+    <string name="recap_replay">Přehrát sestřih znovu</string>
+    <string name="recap_return_overview">Zpět na váš rok</string>
+    <string name="recap_hero_emphasis">Prožijte znovu</string>
+    <string name="recap_hero_statement">%1$s svůj rok v hudbě.</string>
+    <string name="recap_reel_label">Rok v hudbě ’%1$s</string>
+    <string name="recap_pause_highlights">Pozastavit sestřih</string>
+    <string name="recap_resume_highlights">Pokračovat v sestřihu</string>
+    <string name="recap_mute">Ztlumit hudební podkres</string>
+    <string name="recap_unmute">Zrušit ztlumení hudebního podkresu</string>
+    <string name="recap_soundtrack_error">Hudební podkres není k dispozici</string>
+    <string name="recap_retry_soundtrack">Zkusit hudební podkres znovu</string>
+    <string name="recap_soundtrack_loading">Spouštění hudebního podkresu</string>
+    <string name="recap_streak_statement">Vaše nejdelší série poslechu trvala %1$s.</string>
+    <string name="recap_top_song">Nejlepší skladba</string>
+    <string name="recap_top_artist">Nejlepší interpret</string>
+    <string name="recap_top_album">Nejlepší album</string>
+    <string name="recap_ranked_artist">%1$s · %2$s</string>
+    <string name="recap_top_artists_period">Vaši nejlepší interpreti za %1$s</string>
+    <string name="recap_top_songs_period">Vaše nejlepší skladby za %1$s</string>
+    <string name="recap_top_albums_period">Vaše nejlepší alba za %1$s</string>
+    <string name="recap_months">Váš rok měsíc po měsíci</string>
+    <string name="recap_habits">Váš poslechový rytmus</string>
+    <string name="recap_distinct_tracks">Různé skladby</string>
+    <string name="recap_active_days">Dny s hudbou</string>
+    <string name="recap_longest_streak">Nejdelší série poslechu</string>
+    <string name="recap_busiest_month">Nejrušnější měsíc</string>
+    <string name="recap_weekday">Nejposlouchanější den v týdnu</string>
+    <string name="recap_hour">Nejposlouchanější hodina</string>
+    <string name="recap_minutes_value">%1$s min</string>
+    <string name="recap_month_listening">V měsíci %2$s jste poslouchali %1$s min.</string>
+    <string name="recap_listening_minutes">%1$s min</string>
+    <plurals name="recap_plays_value">
+        <item quantity="one">%1$s přehrání</item>
+        <item quantity="few">%1$s přehrání</item>
+        <item quantity="many">%1$s přehrání</item>
+        <item quantity="other">%1$s přehrání</item>
+    </plurals>
+    <plurals name="recap_days_value">
+        <item quantity="one">%1$s den</item>
+        <item quantity="few">%1$s dny</item>
+        <item quantity="many">%1$s dne</item>
+        <item quantity="other">%1$s dní</item>
+    </plurals>
+    <string name="recap_summary">Vaše hudební rekapitulace</string>
+    <string name="recap_choose_year">Vyberte rok</string>
+    <string name="recap_previous">Předchozí moment</string>
+    <string name="recap_next">Další moment</string>
+    <string name="recap_progress">Moment %1$d z %2$d</string>
+    <string name="recap_back">Zpět</string>
+    <string name="recap_pause">Pozastavit</string>
+    <string name="recap_loading">Shromažďování historie poslechu</string>
+    <string name="recap_month_empty">Tento měsíc nebyla zaznamenána žádná hudba</string>
+    <string name="recap_load_error">Historii poslechu se nepodařilo načíst.</string>
+    <string name="recap_action_error">Tuto akci se nepodařilo dokončit. Položka už možná není dostupná.</string>
+    <string name="recap_share_error">Obrázek rekapitulace se nepodařilo sdílet.</string>
+    <string name="recap_preparing_share">Příprava obrázku</string>
+    <string name="recap_month_accessibility">%1$s, %2$s</string>
+    <string name="recap_future_month">Zatím není k dispozici</string>
+    <string name="recap_ranked_by_time">Seřazeno podle doby poslechu</string>
+</resources>

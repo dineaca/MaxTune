@@ -867,6 +867,10 @@ class MainActivity : ComponentActivity() {
                     val (previousTab) = rememberSaveable { mutableStateOf("home") }
                     val currentRoute = navBackStackEntry?.destination?.route
                     val isYearInMusicScreen = currentRoute?.startsWith("year_in_music") == true
+                    val isYearInMusicStory = if (isYearInMusicScreen) {
+                        navBackStackEntry?.savedStateHandle?.getStateFlow("recap_immersive", false)
+                            ?.collectAsStateWithLifecycle()?.value == true
+                    } else false
 
                     val navigationItems =
                         remember(isTvDevice) {
@@ -1092,8 +1096,8 @@ class MainActivity : ComponentActivity() {
                         mutableStateOf(false)
                     }
 
-                    LaunchedEffect(miniPlayerAnchor, isYearInMusicScreen, miniPlayerAnchorPersistenceEnabled) {
-                        if (!isYearInMusicScreen && miniPlayerAnchorPersistenceEnabled) {
+                    LaunchedEffect(miniPlayerAnchor, isYearInMusicStory, miniPlayerAnchorPersistenceEnabled) {
+                        if (!isYearInMusicStory && miniPlayerAnchorPersistenceEnabled) {
                             setSavedMiniPlayerAnchor(miniPlayerAnchor)
                         }
                     }
@@ -1101,7 +1105,7 @@ class MainActivity : ComponentActivity() {
                     var yearInMusicSavedPlayerAnchor by rememberSaveable { mutableStateOf(-1) }
 
                     val shouldHideStatusBars =
-                        isYearInMusicScreen ||
+                        (isYearInMusicScreen && isYearInMusicStory) ||
                             (playerBottomSheetState.isExpandedOrExpanding &&
                                 playerDesignStyle == PlayerDesignStyle.V7)
 
@@ -1110,11 +1114,11 @@ class MainActivity : ComponentActivity() {
                         setStatusBarsHidden(shouldHideStatusBars)
                     }
 
-                    LaunchedEffect(isYearInMusicScreen, playerConnection) {
+                    LaunchedEffect(isYearInMusicStory, playerConnection) {
                         val connection = playerConnection ?: return@LaunchedEffect
                         val player = connection.player
 
-                        if (isYearInMusicScreen) {
+                        if (isYearInMusicStory) {
                             if (yearInMusicSavedPlayerAnchor == -1) {
                                 yearInMusicSavedPlayerAnchor =
                                     when {
@@ -1375,7 +1379,7 @@ class MainActivity : ComponentActivity() {
 
                     var restoredMiniPlayerAnchor by remember(playerConnection) { mutableStateOf(false) }
 
-                    LaunchedEffect(playerConnection, savedMiniPlayerAnchor, isYearInMusicScreen) {
+                    LaunchedEffect(playerConnection, savedMiniPlayerAnchor, isYearInMusicStory) {
                         if (restoredMiniPlayerAnchor) return@LaunchedEffect
                         val connection = playerConnection ?: return@LaunchedEffect
                         connection.queueRestoreCompleted.first { it }
@@ -1384,7 +1388,7 @@ class MainActivity : ComponentActivity() {
                                 playerBottomSheetState.dismiss()
                             }
                         } else {
-                            if (!isYearInMusicScreen) {
+                            if (!isYearInMusicStory) {
                                 when (savedMiniPlayerAnchor) {
                                     EXPANDED_ANCHOR -> playerBottomSheetState.expandSoft()
                                     COLLAPSED_ANCHOR -> playerBottomSheetState.collapseSoft()
@@ -1398,7 +1402,7 @@ class MainActivity : ComponentActivity() {
                     }
 
                     val currentPlayerBottomSheetState = rememberUpdatedState(playerBottomSheetState)
-                    val currentIsYearInMusicScreen = rememberUpdatedState(isYearInMusicScreen)
+                    val currentIsYearInMusicStory = rememberUpdatedState(isYearInMusicStory)
 
                     DisposableEffect(playerConnection) {
                         val player =
@@ -1413,7 +1417,7 @@ class MainActivity : ComponentActivity() {
                                         player.playbackState != Player.STATE_IDLE &&
                                         player.playbackState != Player.STATE_ENDED &&
                                         currentPlayerBottomSheetState.value.isDismissed &&
-                                        !currentIsYearInMusicScreen.value
+                                        !currentIsYearInMusicStory.value
                                     ) {
                                         currentPlayerBottomSheetState.value.collapseSoft()
                                     }

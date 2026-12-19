@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recap_period_so_far">%1$s · 올해 지금까지</string>
+    <string name="recap_recorded_listening">기록된 감상 내역</string>
+    <string name="recap_highlights">하이라이트</string>
+    <string name="recap_story_intro">당신의 올해 음악을 소개합니다.</string>
+    <string name="recap_story_end">아직 들을 음악이 더 많아요.</string>
+    <string name="recap_replay">하이라이트 다시 보기</string>
+    <string name="recap_return_overview">나의 한 해로 돌아가기</string>
+    <string name="recap_hero_emphasis">다시 만나 보세요</string>
+    <string name="recap_hero_statement">당신의 올해 음악을 %1$s.</string>
+    <string name="recap_reel_label">Year in Music ’%1$s</string>
+    <string name="recap_pause_highlights">하이라이트 일시정지</string>
+    <string name="recap_resume_highlights">하이라이트 재개</string>
+    <string name="recap_mute">사운드트랙 음소거</string>
+    <string name="recap_unmute">사운드트랙 음소거 해제</string>
+    <string name="recap_soundtrack_error">사운드트랙을 사용할 수 없음</string>
+    <string name="recap_retry_soundtrack">사운드트랙 다시 시도</string>
+    <string name="recap_soundtrack_loading">사운드트랙 시작 중</string>
+    <string name="recap_streak_statement">가장 긴 연속 감상 기록은 %1$s입니다.</string>
+    <string name="recap_top_song">가장 많이 들은 노래</string>
+    <string name="recap_top_artist">가장 많이 들은 아티스트</string>
+    <string name="recap_top_album">가장 많이 들은 앨범</string>
+    <string name="recap_ranked_artist">%1$s · %2$s</string>
+    <string name="recap_top_artists_period">%1$s 나의 인기 아티스트</string>
+    <string name="recap_top_songs_period">%1$s 나의 인기 곡</string>
+    <string name="recap_top_albums_period">%1$s 나의 인기 앨범</string>
+    <string name="recap_months">월별로 보는 나의 한 해</string>
+    <string name="recap_habits">나의 감상 리듬</string>
+    <string name="recap_distinct_tracks">서로 다른 곡</string>
+    <string name="recap_active_days">음악을 들은 날</string>
+    <string name="recap_longest_streak">최장 연속 감상</string>
+    <string name="recap_busiest_month">가장 많이 들은 달</string>
+    <string name="recap_weekday">가장 많이 들은 요일</string>
+    <string name="recap_hour">가장 많이 들은 시간대</string>
+    <string name="recap_minutes_value">%1$s분</string>
+    <string name="recap_month_listening">%2$s에 %1$s분 동안 들었어요.</string>
+    <string name="recap_listening_minutes">%1$s분</string>
+    <plurals name="recap_plays_value">
+        <item quantity="other">%1$s회 재생</item>
+    </plurals>
+    <plurals name="recap_days_value">
+        <item quantity="other">%1$s일</item>
+    </plurals>
+    <string name="recap_summary">나의 음악 요약</string>
+    <string name="recap_choose_year">연도 선택</string>
+    <string name="recap_previous">이전 하이라이트</string>
+    <string name="recap_next">다음 하이라이트</string>
+    <string name="recap_progress">하이라이트 %2$d개 중 %1$d번째</string>
+    <string name="recap_back">뒤로</string>
+    <string name="recap_pause">일시정지</string>
+    <string name="recap_loading">감상 기록을 모으는 중</string>
+    <string name="recap_month_empty">이번 달에 기록된 음악이 없습니다</string>
+    <string name="recap_load_error">감상 기록을 불러올 수 없습니다.</string>
+    <string name="recap_action_error">이 작업을 완료할 수 없습니다. 항목을 더 이상 사용할 수 없을 수 있습니다.</string>
+    <string name="recap_share_error">요약 이미지를 공유할 수 없습니다.</string>
+    <string name="recap_preparing_share">이미지 준비 중</string>
+    <string name="recap_month_accessibility">%1$s, %2$s</string>
+    <string name="recap_future_month">아직 이용할 수 없음</string>
+    <string name="recap_ranked_by_time">감상 시간 순</string>
+</resources>

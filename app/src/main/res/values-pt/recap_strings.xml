@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recap_period_so_far">%1$s · Até agora</string>
+    <string name="recap_recorded_listening">A tua audição registada</string>
+    <string name="recap_highlights">Destaques</string>
+    <string name="recap_story_intro">Este é o teu ano em música.</string>
+    <string name="recap_story_end">Ainda há muito mais para ouvir.</string>
+    <string name="recap_replay">Rever destaques</string>
+    <string name="recap_return_overview">Voltar ao teu ano</string>
+    <string name="recap_hero_emphasis">Revive</string>
+    <string name="recap_hero_statement">%1$s o teu ano em música.</string>
+    <string name="recap_reel_label">O Ano em Música ’%1$s</string>
+    <string name="recap_pause_highlights">Pausar destaques</string>
+    <string name="recap_resume_highlights">Retomar destaques</string>
+    <string name="recap_mute">Silenciar banda sonora</string>
+    <string name="recap_unmute">Reativar som da banda sonora</string>
+    <string name="recap_soundtrack_error">Banda sonora indisponível</string>
+    <string name="recap_retry_soundtrack">Tentar novamente a banda sonora</string>
+    <string name="recap_soundtrack_loading">A iniciar a banda sonora</string>
+    <string name="recap_streak_statement">A tua maior sequência de audição foi de %1$s.</string>
+    <string name="recap_top_song">Música mais ouvida</string>
+    <string name="recap_top_artist">Artista mais ouvido</string>
+    <string name="recap_top_album">Álbum mais ouvido</string>
+    <string name="recap_ranked_artist">%1$s · %2$s</string>
+    <string name="recap_top_artists_period">Os teus artistas mais ouvidos de %1$s</string>
+    <string name="recap_top_songs_period">As tuas músicas mais ouvidas de %1$s</string>
+    <string name="recap_top_albums_period">Os teus álbuns mais ouvidos de %1$s</string>
+    <string name="recap_months">O teu ano, mês a mês</string>
+    <string name="recap_habits">O teu ritmo de audição</string>
+    <string name="recap_distinct_tracks">Faixas diferentes</string>
+    <string name="recap_active_days">Dias com música</string>
+    <string name="recap_longest_streak">Maior sequência de audição</string>
+    <string name="recap_busiest_month">Mês mais ativo</string>
+    <string name="recap_weekday">Dia da semana mais ouvido</string>
+    <string name="recap_hour">Hora mais ouvida</string>
+    <string name="recap_minutes_value">%1$s min</string>
+    <string name="recap_month_listening">Ouviste %1$s minutos em %2$s.</string>
+    <string name="recap_listening_minutes">%1$s minutos</string>
+    <plurals name="recap_plays_value">
+        <item quantity="one">%1$s reprodução</item>
+        <item quantity="many">%1$s reproduções</item>
+        <item quantity="other">%1$s reproduções</item>
+    </plurals>
+    <plurals name="recap_days_value">
+        <item quantity="one">%1$s dia</item>
+        <item quantity="many">%1$s dias</item>
+        <item quantity="other">%1$s dias</item>
+    </plurals>
+    <string name="recap_summary">O teu resumo musical</string>
+    <string name="recap_choose_year">Escolhe um ano</string>
+    <string name="recap_previous">Destaque anterior</string>
+    <string name="recap_next">Destaque seguinte</string>
+    <string name="recap_progress">Destaque %1$d de %2$d</string>
+    <string name="recap_back">Voltar</string>
+    <string name="recap_pause">Pausar</string>
+    <string name="recap_loading">A reunir o teu histórico de audição</string>
+    <string name="recap_month_empty">Nenhuma música registada este mês</string>
+    <string name="recap_load_error">Não foi possível carregar o teu histórico de audição.</string>
+    <string name="recap_action_error">Não foi possível concluir esta ação. O item pode já não estar disponível.</string>
+    <string name="recap_share_error">Não foi possível partilhar a imagem do teu resumo.</string>
+    <string name="recap_preparing_share">A preparar a imagem</string>
+    <string name="recap_month_accessibility">%1$s, %2$s</string>
+    <string name="recap_future_month">Ainda não disponível</string>
+    <string name="recap_ranked_by_time">Ordenado por tempo de audição</string>
+</resources>

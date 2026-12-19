@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recap_period_so_far">%1$s · Taon hanggang ngayon</string>
+    <string name="recap_recorded_listening">Ang naitala mong pakikinig</string>
+    <string name="recap_highlights">Mga highlight</string>
+    <string name="recap_story_intro">Ito ang iyong taon sa musika.</string>
+    <string name="recap_story_end">Marami pang mapapakinggan.</string>
+    <string name="recap_replay">Panoorin muli ang mga highlight</string>
+    <string name="recap_return_overview">Bumalik sa iyong taon</string>
+    <string name="recap_hero_emphasis">Balikan</string>
+    <string name="recap_hero_statement">%1$s ang iyong taon sa musika.</string>
+    <string name="recap_reel_label">Taon sa Musika ’%1$s</string>
+    <string name="recap_pause_highlights">I-pause ang mga highlight</string>
+    <string name="recap_resume_highlights">Ituloy ang mga highlight</string>
+    <string name="recap_mute">I-mute ang soundtrack</string>
+    <string name="recap_unmute">I-unmute ang soundtrack</string>
+    <string name="recap_soundtrack_error">Hindi available ang soundtrack</string>
+    <string name="recap_retry_soundtrack">Subukan muli ang soundtrack</string>
+    <string name="recap_soundtrack_loading">Sinisimulan ang soundtrack</string>
+    <string name="recap_streak_statement">Ang pinakamahaba mong sunod-sunod na pakikinig ay %1$s.</string>
+    <string name="recap_top_song">Nangungunang Kanta</string>
+    <string name="recap_top_artist">Nangungunang Musikero</string>
+    <string name="recap_top_album">Nangungunang Album</string>
+    <string name="recap_ranked_artist">%1$s · %2$s</string>
+    <string name="recap_top_artists_period">Ang Iyong Mga Nangungunang Musikero ng %1$s</string>
+    <string name="recap_top_songs_period">Ang Iyong Mga Nangungunang Kanta ng %1$s</string>
+    <string name="recap_top_albums_period">Ang Iyong Mga Nangungunang Album ng %1$s</string>
+    <string name="recap_months">Ang iyong taon, buwan-buwan</string>
+    <string name="recap_habits">Ang iyong ritmo sa pakikinig</string>
+    <string name="recap_distinct_tracks">Iba\'t ibang track</string>
+    <string name="recap_active_days">Mga araw na may musika</string>
+    <string name="recap_longest_streak">Pinakamahabang sunod-sunod na pakikinig</string>
+    <string name="recap_busiest_month">Pinakaabalang buwan</string>
+    <string name="recap_weekday">Pinakapinakikinggang araw ng linggo</string>
+    <string name="recap_hour">Pinakapinakikinggang oras</string>
+    <string name="recap_minutes_value">%1$s min</string>
+    <string name="recap_month_listening">Nakinig ka nang %1$s minuto noong %2$s.</string>
+    <string name="recap_listening_minutes">%1$s minuto</string>
+    <plurals name="recap_plays_value">
+        <item quantity="one">%1$s pag-play</item>
+        <item quantity="other">%1$s pag-play</item>
+    </plurals>
+    <plurals name="recap_days_value">
+        <item quantity="one">%1$s araw</item>
+        <item quantity="other">%1$s araw</item>
+    </plurals>
+    <string name="recap_summary">Ang iyong rekap ng musika</string>
+    <string name="recap_choose_year">Pumili ng taon</string>
+    <string name="recap_previous">Nakaraang highlight</string>
+    <string name="recap_next">Susunod na highlight</string>
+    <string name="recap_progress">Highlight %1$d ng %2$d</string>
+    <string name="recap_back">Bumalik</string>
+    <string name="recap_pause">I-pause</string>
+    <string name="recap_loading">Kinokolekta ang iyong kasaysayan ng pakikinig</string>
+    <string name="recap_month_empty">Walang naitalang musika ngayong buwan</string>
+    <string name="recap_load_error">Hindi ma-load ang iyong kasaysayan ng pakikinig.</string>
+    <string name="recap_action_error">Hindi makumpleto ang aksyong ito. Maaaring hindi na available ang item.</string>
+    <string name="recap_share_error">Hindi maibahagi ang larawan ng iyong rekap.</string>
+    <string name="recap_preparing_share">Inihahanda ang larawan</string>
+    <string name="recap_month_accessibility">%1$s, %2$s</string>
+    <string name="recap_future_month">Hindi pa available</string>
+    <string name="recap_ranked_by_time">Niraranggo ayon sa oras ng pakikinig</string>
+</resources>

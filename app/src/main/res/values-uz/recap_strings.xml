@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recap_period_so_far">%1$s · Yil boshidan buyon</string>
+    <string name="recap_recorded_listening">Qayd etilgan tinglashlaringiz</string>
+    <string name="recap_highlights">Eng yorqin lahzalar</string>
+    <string name="recap_story_intro">Bu sizning musiqadagi yilingiz.</string>
+    <string name="recap_story_end">Hali tinglash uchun ko\'p narsa bor.</string>
+    <string name="recap_replay">Yorqin lahzalarni qayta ko\'rish</string>
+    <string name="recap_return_overview">Yilingizga qaytish</string>
+    <string name="recap_hero_emphasis">qayta his eting</string>
+    <string name="recap_hero_statement">Musiqadagi yilingizni %1$s.</string>
+    <string name="recap_reel_label">Musiqadagi yil ’%1$s</string>
+    <string name="recap_pause_highlights">Yorqin lahzalarni pauza qilish</string>
+    <string name="recap_resume_highlights">Yorqin lahzalarni davom ettirish</string>
+    <string name="recap_mute">Fon musiqasi ovozini o\'chirish</string>
+    <string name="recap_unmute">Fon musiqasi ovozini yoqish</string>
+    <string name="recap_soundtrack_error">Fon musiqasi mavjud emas</string>
+    <string name="recap_retry_soundtrack">Fon musiqasini qayta urinish</string>
+    <string name="recap_soundtrack_loading">Fon musiqasi boshlanmoqda</string>
+    <string name="recap_streak_statement">Eng uzun tinglash seriyangiz %1$s davom etdi.</string>
+    <string name="recap_top_song">Top qo\'shiq</string>
+    <string name="recap_top_artist">Top san\'atkor</string>
+    <string name="recap_top_album">Top albom</string>
+    <string name="recap_ranked_artist">%1$s · %2$s</string>
+    <string name="recap_top_artists_period">%1$s yildagi top san\'atkorlaringiz</string>
+    <string name="recap_top_songs_period">%1$s yildagi top qo\'shiqlaringiz</string>
+    <string name="recap_top_albums_period">%1$s yildagi top albomlaringiz</string>
+    <string name="recap_months">Yilingiz, oyma-oy</string>
+    <string name="recap_habits">Tinglash ritmingiz</string>
+    <string name="recap_distinct_tracks">Turli treklar</string>
+    <string name="recap_active_days">Musiqali kunlar</string>
+    <string name="recap_longest_streak">Eng uzun tinglash seriyasi</string>
+    <string name="recap_busiest_month">Eng faol oy</string>
+    <string name="recap_weekday">Eng ko\'p tinglangan hafta kuni</string>
+    <string name="recap_hour">Eng ko\'p tinglangan soat</string>
+    <string name="recap_minutes_value">%1$s daq</string>
+    <string name="recap_month_listening">%2$s oyida %1$s daqiqa tingladingiz.</string>
+    <string name="recap_listening_minutes">%1$s daqiqa</string>
+    <plurals name="recap_plays_value">
+        <item quantity="one">%1$s marta ijro</item>
+        <item quantity="other">%1$s marta ijro</item>
+    </plurals>
+    <plurals name="recap_days_value">
+        <item quantity="one">%1$s kun</item>
+        <item quantity="other">%1$s kun</item>
+    </plurals>
+    <string name="recap_summary">Musiqa xulosangiz</string>
+    <string name="recap_choose_year">Yilni tanlang</string>
+    <string name="recap_previous">Oldingi lahza</string>
+    <string name="recap_next">Keyingi lahza</string>
+    <string name="recap_progress">Lahza %1$d / %2$d</string>
+    <string name="recap_back">Orqaga</string>
+    <string name="recap_pause">Pauza</string>
+    <string name="recap_loading">Tinglash tarixingiz yig\'ilmoqda</string>
+    <string name="recap_month_empty">Bu oyda musiqa qayd etilmagan</string>
+    <string name="recap_load_error">Tinglash tarixingizni yuklab bo\'lmadi.</string>
+    <string name="recap_action_error">Bu amalni bajarib bo\'lmadi. Element endi mavjud bo\'lmasligi mumkin.</string>
+    <string name="recap_share_error">Xulosa rasmingizni ulashib bo\'lmadi.</string>
+    <string name="recap_preparing_share">Rasm tayyorlanmoqda</string>
+    <string name="recap_month_accessibility">%1$s, %2$s</string>
+    <string name="recap_future_month">Hali mavjud emas</string>
+    <string name="recap_ranked_by_time">Tinglash vaqti bo\'yicha saralangan</string>
+</resources>

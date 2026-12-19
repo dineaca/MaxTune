@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recap_period_so_far">%1$s · இதுவரை இந்த ஆண்டு</string>
+    <string name="recap_recorded_listening">நீங்கள் கேட்டவற்றின் பதிவு</string>
+    <string name="recap_highlights">சிறப்புத் தருணங்கள்</string>
+    <string name="recap_story_intro">இது உங்கள் இசை ஆண்டு.</string>
+    <string name="recap_story_end">கேட்க இன்னும் நிறைய உள்ளன.</string>
+    <string name="recap_replay">சிறப்புத் தருணங்களை மீண்டும் பார்</string>
+    <string name="recap_return_overview">உங்கள் ஆண்டுக்குத் திரும்பு</string>
+    <string name="recap_hero_emphasis">மீண்டும் அனுபவியுங்கள்</string>
+    <string name="recap_hero_statement">உங்கள் இசை ஆண்டை %1$s.</string>
+    <string name="recap_reel_label">ஆண்டின் இசை ’%1$s</string>
+    <string name="recap_pause_highlights">சிறப்புத் தருணங்களை இடைநிறுத்து</string>
+    <string name="recap_resume_highlights">சிறப்புத் தருணங்களைத் தொடர்</string>
+    <string name="recap_mute">பின்னணி இசையை முடக்கு</string>
+    <string name="recap_unmute">பின்னணி இசையின் ஒலியை இயக்கு</string>
+    <string name="recap_soundtrack_error">பின்னணி இசை கிடைக்கவில்லை</string>
+    <string name="recap_retry_soundtrack">பின்னணி இசையை மீண்டும் முயல்</string>
+    <string name="recap_soundtrack_loading">பின்னணி இசை தொடங்குகிறது</string>
+    <string name="recap_streak_statement">நீங்கள் தொடர்ந்து கேட்ட மிக நீண்ட காலம் %1$s.</string>
+    <string name="recap_top_song">சிறந்த பாடல்</string>
+    <string name="recap_top_artist">சிறந்த கலைஞர்</string>
+    <string name="recap_top_album">சிறந்த இசைத் தொகுப்பு</string>
+    <string name="recap_ranked_artist">%1$s · %2$s</string>
+    <string name="recap_top_artists_period">%1$s இல் உங்கள் சிறந்த கலைஞர்கள்</string>
+    <string name="recap_top_songs_period">%1$s இல் உங்கள் சிறந்த பாடல்கள்</string>
+    <string name="recap_top_albums_period">%1$s இல் உங்கள் சிறந்த இசைத் தொகுப்புகள்</string>
+    <string name="recap_months">உங்கள் ஆண்டு, மாதம் வாரியாக</string>
+    <string name="recap_habits">உங்கள் கேட்கும் தாளம்</string>
+    <string name="recap_distinct_tracks">வெவ்வேறு பாடல்கள்</string>
+    <string name="recap_active_days">இசையுடன் கழிந்த நாட்கள்</string>
+    <string name="recap_longest_streak">மிக நீண்ட தொடர் கேட்பு</string>
+    <string name="recap_busiest_month">மிகச் சுறுசுறுப்பான மாதம்</string>
+    <string name="recap_weekday">அதிகம் கேட்ட வாரநாள்</string>
+    <string name="recap_hour">அதிகம் கேட்ட மணிநேரம்</string>
+    <string name="recap_minutes_value">%1$s நிமி</string>
+    <string name="recap_month_listening">%2$s இல் நீங்கள் %1$s நிமிடங்கள் கேட்டீர்கள்.</string>
+    <string name="recap_listening_minutes">%1$s நிமிடங்கள்</string>
+    <plurals name="recap_plays_value">
+        <item quantity="one">%1$s இயக்கம்</item>
+        <item quantity="other">%1$s இயக்கங்கள்</item>
+    </plurals>
+    <plurals name="recap_days_value">
+        <item quantity="one">%1$s நாள்</item>
+        <item quantity="other">%1$s நாட்கள்</item>
+    </plurals>
+    <string name="recap_summary">உங்கள் இசைச் சுருக்கம்</string>
+    <string name="recap_choose_year">ஆண்டைத் தேர்ந்தெடு</string>
+    <string name="recap_previous">முந்தைய சிறப்புத் தருணம்</string>
+    <string name="recap_next">அடுத்த சிறப்புத் தருணம்</string>
+    <string name="recap_progress">சிறப்புத் தருணம் %1$d / %2$d</string>
+    <string name="recap_back">பின்செல்</string>
+    <string name="recap_pause">இடைநிறுத்து</string>
+    <string name="recap_loading">நீங்கள் கேட்ட வரலாற்றைச் சேகரிக்கிறது</string>
+    <string name="recap_month_empty">இந்த மாதம் இசை எதுவும் பதிவாகவில்லை</string>
+    <string name="recap_load_error">நீங்கள் கேட்ட வரலாற்றை ஏற்ற முடியவில்லை.</string>
+    <string name="recap_action_error">இந்தச் செயலை முடிக்க முடியவில்லை. இந்த உருப்படி இனி கிடைக்காமல் இருக்கலாம்.</string>
+    <string name="recap_share_error">உங்கள் சுருக்கப் படத்தைப் பகிர முடியவில்லை.</string>
+    <string name="recap_preparing_share">படத்தைத் தயாரிக்கிறது</string>
+    <string name="recap_month_accessibility">%1$s, %2$s</string>
+    <string name="recap_future_month">இன்னும் கிடைக்கவில்லை</string>
+    <string name="recap_ranked_by_time">கேட்ட நேரத்தின்படி வரிசைப்படுத்தப்பட்டது</string>
+</resources>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recap_period_so_far">%1$s · Letos doslej</string>
+    <string name="recap_recorded_listening">Vaše zabeleženo poslušanje</string>
+    <string name="recap_highlights">Izbor vrhuncev</string>
+    <string name="recap_story_intro">To je vaše leto v glasbi.</string>
+    <string name="recap_story_end">Za poslušanje je še veliko več.</string>
+    <string name="recap_replay">Znova si oglejte vrhunce</string>
+    <string name="recap_return_overview">Nazaj na vaše leto</string>
+    <string name="recap_hero_emphasis">Podoživite</string>
+    <string name="recap_hero_statement">%1$s svoje leto v glasbi.</string>
+    <string name="recap_reel_label">Leto v glasbi ’%1$s</string>
+    <string name="recap_pause_highlights">Začasno ustavi vrhunce</string>
+    <string name="recap_resume_highlights">Nadaljuj vrhunce</string>
+    <string name="recap_mute">Utišaj glasbeno podlago</string>
+    <string name="recap_unmute">Vklopi zvok glasbene podlage</string>
+    <string name="recap_soundtrack_error">Glasbena podlaga ni na voljo</string>
+    <string name="recap_retry_soundtrack">Znova poskusi glasbeno podlago</string>
+    <string name="recap_soundtrack_loading">Zaganjanje glasbene podlage</string>
+    <string name="recap_streak_statement">Vaš najdaljši niz poslušanja je trajal %1$s.</string>
+    <string name="recap_top_song">Najboljša skladba</string>
+    <string name="recap_top_artist">Najboljši avtor</string>
+    <string name="recap_top_album">Najboljši album</string>
+    <string name="recap_ranked_artist">%1$s · %2$s</string>
+    <string name="recap_top_artists_period">Vaši najboljši avtorji leta %1$s</string>
+    <string name="recap_top_songs_period">Vaše najboljše skladbe leta %1$s</string>
+    <string name="recap_top_albums_period">Vaši najboljši albumi leta %1$s</string>
+    <string name="recap_months">Vaše leto, mesec za mesecem</string>
+    <string name="recap_habits">Vaš ritem poslušanja</string>
+    <string name="recap_distinct_tracks">Različne skladbe</string>
+    <string name="recap_active_days">Dnevi z glasbo</string>
+    <string name="recap_longest_streak">Najdaljši niz poslušanja</string>
+    <string name="recap_busiest_month">Najbolj dejaven mesec</string>
+    <string name="recap_weekday">Najbolj poslušan dan v tednu</string>
+    <string name="recap_hour">Najbolj poslušana ura</string>
+    <string name="recap_minutes_value">%1$s min</string>
+    <string name="recap_month_listening">%2$s: poslušali ste %1$s min.</string>
+    <string name="recap_listening_minutes">%1$s min</string>
+    <plurals name="recap_plays_value">
+        <item quantity="one">%1$s predvajanje</item>
+        <item quantity="two">%1$s predvajanji</item>
+        <item quantity="few">%1$s predvajanja</item>
+        <item quantity="other">%1$s predvajanj</item>
+    </plurals>
+    <plurals name="recap_days_value">
+        <item quantity="one">%1$s dan</item>
+        <item quantity="two">%1$s dneva</item>
+        <item quantity="few">%1$s dnevi</item>
+        <item quantity="other">%1$s dni</item>
+    </plurals>
+    <string name="recap_summary">Vaš glasbeni povzetek</string>
+    <string name="recap_choose_year">Izberite leto</string>
+    <string name="recap_previous">Prejšnji vrhunec</string>
+    <string name="recap_next">Naslednji vrhunec</string>
+    <string name="recap_progress">Vrhunec %1$d od %2$d</string>
+    <string name="recap_back">Nazaj</string>
+    <string name="recap_pause">Premor</string>
+    <string name="recap_loading">Zbiranje zgodovine poslušanja</string>
+    <string name="recap_month_empty">Ta mesec ni zabeležene glasbe</string>
+    <string name="recap_load_error">Zgodovine poslušanja ni bilo mogoče naložiti.</string>
+    <string name="recap_action_error">Dejanja ni bilo mogoče dokončati. Element morda ni več na voljo.</string>
+    <string name="recap_share_error">Slike povzetka ni bilo mogoče deliti.</string>
+    <string name="recap_preparing_share">Pripravljanje slike</string>
+    <string name="recap_month_accessibility">%1$s, %2$s</string>
+    <string name="recap_future_month">Še ni na voljo</string>
+    <string name="recap_ranked_by_time">Razvrščeno po času poslušanja</string>
+</resources>

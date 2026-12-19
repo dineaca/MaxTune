@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recap_period_so_far">%1$s · Sal heta niha</string>
+    <string name="recap_recorded_listening">Guhdariya te ya tomarkirî</string>
+    <string name="recap_highlights">Kêliyên berbiçav</string>
+    <string name="recap_story_intro">Ev sala te di muzîkê de ye.</string>
+    <string name="recap_story_end">Hêj gelek tişt hene ku werin bihîstin.</string>
+    <string name="recap_replay">Kêliyên berbiçav dîsa temaşe bike</string>
+    <string name="recap_return_overview">Vegere sala xwe</string>
+    <string name="recap_hero_emphasis">Dîsa bijî</string>
+    <string name="recap_hero_statement">%1$s sala xwe di muzîkê de.</string>
+    <string name="recap_reel_label">Sal di muzîkê de ’%1$s</string>
+    <string name="recap_pause_highlights">Kêliyan rawestîne</string>
+    <string name="recap_resume_highlights">Kêliyan bidomîne</string>
+    <string name="recap_mute">Muzîka paşxanê bêdeng bike</string>
+    <string name="recap_unmute">Dengê muzîka paşxanê veke</string>
+    <string name="recap_soundtrack_error">Muzîka paşxanê ne berdest e</string>
+    <string name="recap_retry_soundtrack">Muzîka paşxanê dîsa biceribîne</string>
+    <string name="recap_soundtrack_loading">Muzîka paşxanê dest pê dike</string>
+    <string name="recap_streak_statement">Rêzeya te ya guhdariyê ya herî dirêj %1$s bû.</string>
+    <string name="recap_top_song">Strana herî baş</string>
+    <string name="recap_top_artist">Hunermendê herî baş</string>
+    <string name="recap_top_album">Albûma herî baş</string>
+    <string name="recap_ranked_artist">%1$s · %2$s</string>
+    <string name="recap_top_artists_period">Hunermendên te yên herî baş ên %1$s</string>
+    <string name="recap_top_songs_period">Stranên te yên herî baş ên %1$s</string>
+    <string name="recap_top_albums_period">Albûmên te yên herî baş ên %1$s</string>
+    <string name="recap_months">Sala te, meh bi meh</string>
+    <string name="recap_habits">Rîtma guhdariya te</string>
+    <string name="recap_distinct_tracks">Stranên cuda</string>
+    <string name="recap_active_days">Rojên bi muzîkê</string>
+    <string name="recap_longest_streak">Rêzeya guhdariyê ya herî dirêj</string>
+    <string name="recap_busiest_month">Meha herî mijûl</string>
+    <string name="recap_weekday">Roja hefteyê ya herî zêde guhdarîkirî</string>
+    <string name="recap_hour">Saeta herî zêde guhdarîkirî</string>
+    <string name="recap_minutes_value">%1$s deq</string>
+    <string name="recap_month_listening">Te di %2$s de %1$s deqe guhdarî kir.</string>
+    <string name="recap_listening_minutes">%1$s deqe</string>
+    <plurals name="recap_plays_value">
+        <item quantity="one">%1$s lêdan</item>
+        <item quantity="other">%1$s lêdan</item>
+    </plurals>
+    <plurals name="recap_days_value">
+        <item quantity="one">%1$s roj</item>
+        <item quantity="other">%1$s roj</item>
+    </plurals>
+    <string name="recap_summary">Kurteya te ya muzîkê</string>
+    <string name="recap_choose_year">Salekê hilbijêre</string>
+    <string name="recap_previous">Kêliya berê</string>
+    <string name="recap_next">Kêliya din</string>
+    <string name="recap_progress">Kêlî %1$d ji %2$d</string>
+    <string name="recap_back">Vegere</string>
+    <string name="recap_pause">Raweste</string>
+    <string name="recap_loading">Dîroka te ya guhdariyê tê komkirin</string>
+    <string name="recap_month_empty">Vê mehê tu muzîk nehatiye tomarkirin</string>
+    <string name="recap_load_error">Dîroka te ya guhdariyê nehat barkirin.</string>
+    <string name="recap_action_error">Ev çalakî nehat temamkirin. Dibe ku hêman êdî ne berdest be.</string>
+    <string name="recap_share_error">Wêneyê kurteya te nehat parvekirin.</string>
+    <string name="recap_preparing_share">Wêne tê amadekirin</string>
+    <string name="recap_month_accessibility">%1$s, %2$s</string>
+    <string name="recap_future_month">Hêj ne berdest e</string>
+    <string name="recap_ranked_by_time">Li gorî dema guhdariyê rêzkirî</string>
+</resources>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recap_period_so_far">%1$s · سال اب تک</string>
+    <string name="recap_recorded_listening">آپ کی ریکارڈ شدہ سماعت</string>
+    <string name="recap_highlights">نمایاں لمحات</string>
+    <string name="recap_story_intro">یہ موسیقی میں آپ کا سال ہے۔</string>
+    <string name="recap_story_end">سننے کو ابھی اور بھی بہت کچھ ہے۔</string>
+    <string name="recap_replay">نمایاں لمحات دوبارہ دیکھیں</string>
+    <string name="recap_return_overview">اپنے سال پر واپس جائیں</string>
+    <string name="recap_hero_emphasis">دوبارہ جیئیں</string>
+    <string name="recap_hero_statement">موسیقی میں اپنا سال %1$s۔</string>
+    <string name="recap_reel_label">موسیقی میں سال ’%1$s</string>
+    <string name="recap_pause_highlights">نمایاں لمحات روکیں</string>
+    <string name="recap_resume_highlights">نمایاں لمحات دوبارہ شروع کریں</string>
+    <string name="recap_mute">پس منظر موسیقی خاموش کریں</string>
+    <string name="recap_unmute">پس منظر موسیقی کی آواز کھولیں</string>
+    <string name="recap_soundtrack_error">پس منظر موسیقی دستیاب نہیں</string>
+    <string name="recap_retry_soundtrack">پس منظر موسیقی دوبارہ آزمائیں</string>
+    <string name="recap_soundtrack_loading">پس منظر موسیقی شروع ہو رہی ہے</string>
+    <string name="recap_streak_statement">آپ کا سب سے طویل مسلسل سننے کا سلسلہ %1$s تھا۔</string>
+    <string name="recap_top_song">سب سے مقبول گیت</string>
+    <string name="recap_top_artist">سب سے مقبول کلاکار</string>
+    <string name="recap_top_album">سب سے مقبول البم</string>
+    <string name="recap_ranked_artist">%1$s · %2$s</string>
+    <string name="recap_top_artists_period">%1$s کے آپ کے سب سے مقبول کلاکار</string>
+    <string name="recap_top_songs_period">%1$s کے آپ کے سب سے مقبول گیت</string>
+    <string name="recap_top_albums_period">%1$s کے آپ کے سب سے مقبول البمز</string>
+    <string name="recap_months">آپ کا سال، مہینہ بہ مہینہ</string>
+    <string name="recap_habits">آپ کی سماعت کا انداز</string>
+    <string name="recap_distinct_tracks">مختلف ٹریکس</string>
+    <string name="recap_active_days">موسیقی والے دن</string>
+    <string name="recap_longest_streak">سب سے طویل سماعتی سلسلہ</string>
+    <string name="recap_busiest_month">سب سے مصروف مہینہ</string>
+    <string name="recap_weekday">ہفتے کا سب سے زیادہ سنا گیا دن</string>
+    <string name="recap_hour">سب سے زیادہ سنا گیا گھنٹہ</string>
+    <string name="recap_minutes_value">%1$s منٹ</string>
+    <string name="recap_month_listening">آپ نے %2$s میں %1$s منٹ موسیقی سنی۔</string>
+    <string name="recap_listening_minutes">%1$s منٹ</string>
+    <plurals name="recap_plays_value">
+        <item quantity="one">%1$s بار سنا گیا</item>
+        <item quantity="other">%1$s بار سنا گیا</item>
+    </plurals>
+    <plurals name="recap_days_value">
+        <item quantity="one">%1$s دن</item>
+        <item quantity="other">%1$s دن</item>
+    </plurals>
+    <string name="recap_summary">آپ کا موسیقی کا خلاصہ</string>
+    <string name="recap_choose_year">سال منتخب کریں</string>
+    <string name="recap_previous">پچھلا نمایاں لمحہ</string>
+    <string name="recap_next">اگلا نمایاں لمحہ</string>
+    <string name="recap_progress">نمایاں لمحہ %1$d از %2$d</string>
+    <string name="recap_back">واپس</string>
+    <string name="recap_pause">روکیں</string>
+    <string name="recap_loading">آپ کی سماعت کی تاریخ جمع کی جا رہی ہے</string>
+    <string name="recap_month_empty">اس مہینے کوئی موسیقی ریکارڈ نہیں ہوئی</string>
+    <string name="recap_load_error">آپ کی سماعت کی تاریخ لوڈ نہیں ہو سکی۔</string>
+    <string name="recap_action_error">یہ کارروائی مکمل نہیں ہو سکی۔ ممکن ہے یہ آئٹم اب دستیاب نہ ہو۔</string>
+    <string name="recap_share_error">آپ کے خلاصے کی تصویر شیئر نہیں ہو سکی۔</string>
+    <string name="recap_preparing_share">تصویر تیار کی جا رہی ہے</string>
+    <string name="recap_month_accessibility">%1$s، %2$s</string>
+    <string name="recap_future_month">ابھی دستیاب نہیں</string>
+    <string name="recap_ranked_by_time">سماعت کے وقت کے لحاظ سے درجہ بندی</string>
+</resources>

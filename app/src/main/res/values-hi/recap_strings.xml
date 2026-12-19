@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recap_period_so_far">%1$s · अब तक का साल</string>
+    <string name="recap_recorded_listening">आपकी दर्ज की गई सुनने की गतिविधि</string>
+    <string name="recap_highlights">हाइलाइट रील</string>
+    <string name="recap_story_intro">यह है संगीत में आपका साल।</string>
+    <string name="recap_story_end">सुनने को अभी और भी बहुत कुछ है।</string>
+    <string name="recap_replay">हाइलाइट फिर से देखें</string>
+    <string name="recap_return_overview">अपने साल पर वापस जाएँ</string>
+    <string name="recap_hero_emphasis">फिर से जिएँ</string>
+    <string name="recap_hero_statement">संगीत में अपना साल %1$s।</string>
+    <string name="recap_reel_label">संगीत में साल ’%1$s</string>
+    <string name="recap_pause_highlights">हाइलाइट रोकें</string>
+    <string name="recap_resume_highlights">हाइलाइट फिर से चलाएँ</string>
+    <string name="recap_mute">साउंडट्रैक म्यूट करें</string>
+    <string name="recap_unmute">साउंडट्रैक अनम्यूट करें</string>
+    <string name="recap_soundtrack_error">साउंडट्रैक उपलब्ध नहीं है</string>
+    <string name="recap_retry_soundtrack">साउंडट्रैक फिर से आज़माएँ</string>
+    <string name="recap_soundtrack_loading">साउंडट्रैक शुरू हो रहा है</string>
+    <string name="recap_streak_statement">लगातार सुनने का आपका सबसे लंबा सिलसिला %1$s का था।</string>
+    <string name="recap_top_song">शीर्ष गाना</string>
+    <string name="recap_top_artist">शीर्ष कलाकार</string>
+    <string name="recap_top_album">शीर्ष एल्बम</string>
+    <string name="recap_ranked_artist">%1$s · %2$s</string>
+    <string name="recap_top_artists_period">%1$s के आपके शीर्ष कलाकार</string>
+    <string name="recap_top_songs_period">%1$s के आपके शीर्ष गाने</string>
+    <string name="recap_top_albums_period">%1$s के आपके शीर्ष एल्बम</string>
+    <string name="recap_months">आपका साल, महीने-दर-महीने</string>
+    <string name="recap_habits">आपकी सुनने की लय</string>
+    <string name="recap_distinct_tracks">अलग-अलग ट्रैक</string>
+    <string name="recap_active_days">संगीत वाले दिन</string>
+    <string name="recap_longest_streak">लगातार सुनने का सबसे लंबा सिलसिला</string>
+    <string name="recap_busiest_month">सबसे व्यस्त महीना</string>
+    <string name="recap_weekday">सबसे ज़्यादा सुना गया दिन</string>
+    <string name="recap_hour">सबसे ज़्यादा सुना गया घंटा</string>
+    <string name="recap_minutes_value">%1$s मिनट</string>
+    <string name="recap_month_listening">आपने %2$s में %1$s मिनट संगीत सुना।</string>
+    <string name="recap_listening_minutes">%1$s मिनट</string>
+    <plurals name="recap_plays_value">
+        <item quantity="one">%1$s प्ले</item>
+        <item quantity="other">%1$s प्ले</item>
+    </plurals>
+    <plurals name="recap_days_value">
+        <item quantity="one">%1$s दिन</item>
+        <item quantity="other">%1$s दिन</item>
+    </plurals>
+    <string name="recap_summary">आपका संगीत रीकैप</string>
+    <string name="recap_choose_year">साल चुनें</string>
+    <string name="recap_previous">पिछला हाइलाइट</string>
+    <string name="recap_next">अगला हाइलाइट</string>
+    <string name="recap_progress">%2$d में से हाइलाइट %1$d</string>
+    <string name="recap_back">वापस</string>
+    <string name="recap_pause">रोकें</string>
+    <string name="recap_loading">आपका सुनने का इतिहास जुटाया जा रहा है</string>
+    <string name="recap_month_empty">इस महीने कोई संगीत दर्ज नहीं हुआ</string>
+    <string name="recap_load_error">आपका सुनने का इतिहास लोड नहीं हो सका।</string>
+    <string name="recap_action_error">यह कार्रवाई पूरी नहीं हो सकी। हो सकता है कि आइटम अब उपलब्ध न हो।</string>
+    <string name="recap_share_error">आपकी रीकैप इमेज शेयर नहीं हो सकी।</string>
+    <string name="recap_preparing_share">इमेज तैयार हो रही है</string>
+    <string name="recap_month_accessibility">%1$s, %2$s</string>
+    <string name="recap_future_month">अभी उपलब्ध नहीं</string>
+    <string name="recap_ranked_by_time">सुनने के समय के अनुसार क्रमबद्ध</string>
+</resources>

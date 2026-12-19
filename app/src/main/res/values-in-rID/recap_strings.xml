@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recap_period_so_far">%1$s · Tahun ini sejauh ini</string>
+    <string name="recap_recorded_listening">Aktivitas mendengarkan yang tercatat</string>
+    <string name="recap_highlights">Sorotan</string>
+    <string name="recap_story_intro">Inilah tahunmu dalam musik.</string>
+    <string name="recap_story_end">Masih banyak lagi yang bisa didengar.</string>
+    <string name="recap_replay">Tonton ulang sorotan</string>
+    <string name="recap_return_overview">Kembali ke tahunmu</string>
+    <string name="recap_hero_emphasis">Kenang kembali</string>
+    <string name="recap_hero_statement">%1$s tahunmu dalam musik.</string>
+    <string name="recap_reel_label">Setahun di Musik ’%1$s</string>
+    <string name="recap_pause_highlights">Jeda sorotan</string>
+    <string name="recap_resume_highlights">Lanjutkan sorotan</string>
+    <string name="recap_mute">Bisukan soundtrack</string>
+    <string name="recap_unmute">Bunyikan soundtrack</string>
+    <string name="recap_soundtrack_error">Soundtrack tidak tersedia</string>
+    <string name="recap_retry_soundtrack">Coba lagi soundtrack</string>
+    <string name="recap_soundtrack_loading">Memulai soundtrack</string>
+    <string name="recap_streak_statement">Rentetan mendengarkan terpanjangmu adalah %1$s.</string>
+    <string name="recap_top_song">Lagu teratas</string>
+    <string name="recap_top_artist">Artis teratas</string>
+    <string name="recap_top_album">Album teratas</string>
+    <string name="recap_ranked_artist">%1$s · %2$s</string>
+    <string name="recap_top_artists_period">Artis Teratasmu di %1$s</string>
+    <string name="recap_top_songs_period">Lagu Teratasmu di %1$s</string>
+    <string name="recap_top_albums_period">Album Teratasmu di %1$s</string>
+    <string name="recap_months">Tahunmu, bulan demi bulan</string>
+    <string name="recap_habits">Ritme mendengarkanmu</string>
+    <string name="recap_distinct_tracks">Lagu berbeda</string>
+    <string name="recap_active_days">Hari dengan musik</string>
+    <string name="recap_longest_streak">Rentetan mendengarkan terpanjang</string>
+    <string name="recap_busiest_month">Bulan tersibuk</string>
+    <string name="recap_weekday">Hari paling sering mendengarkan</string>
+    <string name="recap_hour">Jam paling sering mendengarkan</string>
+    <string name="recap_minutes_value">%1$s mnt</string>
+    <string name="recap_month_listening">Kamu mendengarkan selama %1$s menit di bulan %2$s.</string>
+    <string name="recap_listening_minutes">%1$s menit</string>
+    <plurals name="recap_plays_value">
+        <item quantity="other">%1$s kali diputar</item>
+    </plurals>
+    <plurals name="recap_days_value">
+        <item quantity="other">%1$s hari</item>
+    </plurals>
+    <string name="recap_summary">Recap musikmu</string>
+    <string name="recap_choose_year">Pilih tahun</string>
+    <string name="recap_previous">Sorotan sebelumnya</string>
+    <string name="recap_next">Sorotan berikutnya</string>
+    <string name="recap_progress">Sorotan %1$d dari %2$d</string>
+    <string name="recap_back">Kembali</string>
+    <string name="recap_pause">Jeda</string>
+    <string name="recap_loading">Mengumpulkan riwayat mendengarkanmu</string>
+    <string name="recap_month_empty">Tidak ada musik yang tercatat bulan ini</string>
+    <string name="recap_load_error">Riwayat mendengarkanmu tidak dapat dimuat.</string>
+    <string name="recap_action_error">Tindakan ini tidak dapat diselesaikan. Item mungkin sudah tidak tersedia.</string>
+    <string name="recap_share_error">Gambar recap-mu tidak dapat dibagikan.</string>
+    <string name="recap_preparing_share">Menyiapkan gambar</string>
+    <string name="recap_month_accessibility">%1$s, %2$s</string>
+    <string name="recap_future_month">Belum tersedia</string>
+    <string name="recap_ranked_by_time">Diurutkan berdasarkan waktu mendengarkan</string>
+</resources>

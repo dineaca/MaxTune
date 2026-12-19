@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recap_period_so_far">%1$s · एखन धरिक वर्ष</string>
+    <string name="recap_recorded_listening">अहाँक दर्ज कएल सुनबाक इतिहास</string>
+    <string name="recap_highlights">मुख्य झलकी</string>
+    <string name="recap_story_intro">ई अछि अहाँक संगीतमे वर्ष।</string>
+    <string name="recap_story_end">एखन आरो बहुत किछु सुनबाक अछि।</string>
+    <string name="recap_replay">झलकी फेरसँ देखू</string>
+    <string name="recap_return_overview">अपन वर्षपर घुरू</string>
+    <string name="recap_hero_emphasis">फेरसँ जीबू</string>
+    <string name="recap_hero_statement">अपन संगीतमे वर्ष %1$s।</string>
+    <string name="recap_reel_label">संगीतमे वर्ष ’%1$s</string>
+    <string name="recap_pause_highlights">झलकी रोकू</string>
+    <string name="recap_resume_highlights">झलकी फेरसँ चलाउ</string>
+    <string name="recap_mute">साउंडट्रैक म्यूट करू</string>
+    <string name="recap_unmute">साउंडट्रैक अनम्यूट करू</string>
+    <string name="recap_soundtrack_error">साउंडट्रैक उपलब्ध नहि</string>
+    <string name="recap_retry_soundtrack">साउंडट्रैक फेरसँ प्रयास करू</string>
+    <string name="recap_soundtrack_loading">साउंडट्रैक शुरू भऽ रहल अछि</string>
+    <string name="recap_streak_statement">अहाँक सभसँ लंबा सुनबाक सिलसिला %1$s छल।</string>
+    <string name="recap_top_song">शीर्ष गीत</string>
+    <string name="recap_top_artist">शीर्ष कलाकार</string>
+    <string name="recap_top_album">शीर्ष एल्बम</string>
+    <string name="recap_ranked_artist">%1$s · %2$s</string>
+    <string name="recap_top_artists_period">%1$s मे अहाँक शीर्ष कलाकार</string>
+    <string name="recap_top_songs_period">%1$s मे अहाँक शीर्ष गीत</string>
+    <string name="recap_top_albums_period">%1$s मे अहाँक शीर्ष एल्बम</string>
+    <string name="recap_months">अहाँक वर्ष, मास-दर-मास</string>
+    <string name="recap_habits">अहाँक सुनबाक लय</string>
+    <string name="recap_distinct_tracks">अलग-अलग ट्रैक</string>
+    <string name="recap_active_days">संगीतबला दिन</string>
+    <string name="recap_longest_streak">सभसँ लंबा सुनबाक सिलसिला</string>
+    <string name="recap_busiest_month">सभसँ व्यस्त मास</string>
+    <string name="recap_weekday">सभसँ बेसी सुनल सप्ताहक दिन</string>
+    <string name="recap_hour">सभसँ बेसी सुनल घंटा</string>
+    <string name="recap_minutes_value">%1$s मिनट</string>
+    <string name="recap_month_listening">अहाँ %2$s मे %1$s मिनट सुनलहुँ।</string>
+    <string name="recap_listening_minutes">%1$s मिनट</string>
+    <plurals name="recap_plays_value">
+        <item quantity="one">%1$s बेर बजाओल गेल</item>
+        <item quantity="other">%1$s बेर बजाओल गेल</item>
+    </plurals>
+    <plurals name="recap_days_value">
+        <item quantity="one">%1$s दिन</item>
+        <item quantity="other">%1$s दिन</item>
+    </plurals>
+    <string name="recap_summary">अहाँक संगीत रीकैप</string>
+    <string name="recap_choose_year">वर्ष चुनू</string>
+    <string name="recap_previous">पछिला झलकी</string>
+    <string name="recap_next">अगिला झलकी</string>
+    <string name="recap_progress">%2$d मे सँ झलकी %1$d</string>
+    <string name="recap_back">पाछाँ</string>
+    <string name="recap_pause">रोकू</string>
+    <string name="recap_loading">अहाँक सुनबाक इतिहास जमा कएल जा रहल अछि</string>
+    <string name="recap_month_empty">एहि मास कोनो संगीत दर्ज नहि</string>
+    <string name="recap_load_error">अहाँक सुनबाक इतिहास लोड नहि भऽ सकल।</string>
+    <string name="recap_action_error">ई काज पूरा नहि भऽ सकल। संभव अछि जे आइटम आब उपलब्ध नहि हो।</string>
+    <string name="recap_share_error">अहाँक रीकैप छवि साझा नहि भऽ सकल।</string>
+    <string name="recap_preparing_share">छवि तैयार भऽ रहल अछि</string>
+    <string name="recap_month_accessibility">%1$s, %2$s</string>
+    <string name="recap_future_month">एखन उपलब्ध नहि</string>
+    <string name="recap_ranked_by_time">सुनबाक समयक अनुसार क्रमबद्ध</string>
+</resources>

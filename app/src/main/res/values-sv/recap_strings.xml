@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recap_period_so_far">%1$s · Hittills i år</string>
+    <string name="recap_recorded_listening">Din registrerade lyssning</string>
+    <string name="recap_highlights">Höjdpunkter</string>
+    <string name="recap_story_intro">Det här är ditt år i musik.</string>
+    <string name="recap_story_end">Det finns ännu mer att höra.</string>
+    <string name="recap_replay">Se höjdpunkterna igen</string>
+    <string name="recap_return_overview">Tillbaka till ditt år</string>
+    <string name="recap_hero_emphasis">Återupplev</string>
+    <string name="recap_hero_statement">%1$s ditt år i musik.</string>
+    <string name="recap_reel_label">Året i musik ’%1$s</string>
+    <string name="recap_pause_highlights">Pausa höjdpunkterna</string>
+    <string name="recap_resume_highlights">Återuppta höjdpunkterna</string>
+    <string name="recap_mute">Stäng av ljudspåret</string>
+    <string name="recap_unmute">Slå på ljudspåret</string>
+    <string name="recap_soundtrack_error">Ljudspåret är inte tillgängligt</string>
+    <string name="recap_retry_soundtrack">Försök spela ljudspåret igen</string>
+    <string name="recap_soundtrack_loading">Startar ljudspåret</string>
+    <string name="recap_streak_statement">Din längsta lyssningssvit var %1$s.</string>
+    <string name="recap_top_song">Topplåt</string>
+    <string name="recap_top_artist">Toppartist</string>
+    <string name="recap_top_album">Toppalbum</string>
+    <string name="recap_ranked_artist">%1$s · %2$s</string>
+    <string name="recap_top_artists_period">Dina toppartister %1$s</string>
+    <string name="recap_top_songs_period">Dina topplåtar %1$s</string>
+    <string name="recap_top_albums_period">Dina toppalbum %1$s</string>
+    <string name="recap_months">Ditt år, månad för månad</string>
+    <string name="recap_habits">Din lyssningsrytm</string>
+    <string name="recap_distinct_tracks">Olika låtar</string>
+    <string name="recap_active_days">Dagar med musik</string>
+    <string name="recap_longest_streak">Längsta lyssningssvit</string>
+    <string name="recap_busiest_month">Mest aktiva månad</string>
+    <string name="recap_weekday">Mest lyssnade veckodag</string>
+    <string name="recap_hour">Mest lyssnade timme</string>
+    <string name="recap_minutes_value">%1$s min</string>
+    <string name="recap_month_listening">Du lyssnade i %1$s minuter i %2$s.</string>
+    <string name="recap_listening_minutes">%1$s minuter</string>
+    <plurals name="recap_plays_value">
+        <item quantity="one">%1$s spelning</item>
+        <item quantity="other">%1$s spelningar</item>
+    </plurals>
+    <plurals name="recap_days_value">
+        <item quantity="one">%1$s dag</item>
+        <item quantity="other">%1$s dagar</item>
+    </plurals>
+    <string name="recap_summary">Din musikåterblick</string>
+    <string name="recap_choose_year">Välj ett år</string>
+    <string name="recap_previous">Föregående höjdpunkt</string>
+    <string name="recap_next">Nästa höjdpunkt</string>
+    <string name="recap_progress">Höjdpunkt %1$d av %2$d</string>
+    <string name="recap_back">Tillbaka</string>
+    <string name="recap_pause">Pausa</string>
+    <string name="recap_loading">Samlar in din lyssningshistorik</string>
+    <string name="recap_month_empty">Ingen musik registrerad den här månaden</string>
+    <string name="recap_load_error">Din lyssningshistorik kunde inte läsas in.</string>
+    <string name="recap_action_error">Åtgärden kunde inte slutföras. Objektet kanske inte längre är tillgängligt.</string>
+    <string name="recap_share_error">Din återblicksbild kunde inte delas.</string>
+    <string name="recap_preparing_share">Förbereder bild</string>
+    <string name="recap_month_accessibility">%1$s, %2$s</string>
+    <string name="recap_future_month">Inte tillgänglig än</string>
+    <string name="recap_ranked_by_time">Rangordnat efter lyssningstid</string>
+</resources>

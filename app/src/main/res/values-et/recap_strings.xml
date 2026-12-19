@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recap_period_so_far">%1$s · Aasta seni</string>
+    <string name="recap_recorded_listening">Sinu salvestatud kuulamine</string>
+    <string name="recap_highlights">Esiletõstetud hetked</string>
+    <string name="recap_story_intro">See on sinu muusikaaasta.</string>
+    <string name="recap_story_end">Kuulata on veel palju rohkem.</string>
+    <string name="recap_replay">Vaata esiletõstetud hetki uuesti</string>
+    <string name="recap_return_overview">Tagasi oma aasta juurde</string>
+    <string name="recap_hero_emphasis">Ela uuesti läbi</string>
+    <string name="recap_hero_statement">%1$s oma muusikaaasta.</string>
+    <string name="recap_reel_label">Aasta muusikas ’%1$s</string>
+    <string name="recap_pause_highlights">Peata esiletõstetud hetked</string>
+    <string name="recap_resume_highlights">Jätka esiletõstetud hetki</string>
+    <string name="recap_mute">Vaigista taustamuusika</string>
+    <string name="recap_unmute">Taasta taustamuusika heli</string>
+    <string name="recap_soundtrack_error">Taustamuusika pole saadaval</string>
+    <string name="recap_retry_soundtrack">Proovi taustamuusikat uuesti</string>
+    <string name="recap_soundtrack_loading">Taustamuusika käivitamine</string>
+    <string name="recap_streak_statement">Sinu pikim kuulamisseeria kestis %1$s.</string>
+    <string name="recap_top_song">Enimkuulatud lugu</string>
+    <string name="recap_top_artist">Enimkuulatud esitaja</string>
+    <string name="recap_top_album">Enimkuulatud album</string>
+    <string name="recap_ranked_artist">%1$s · %2$s</string>
+    <string name="recap_top_artists_period">Sinu enimkuulatud esitajad (%1$s)</string>
+    <string name="recap_top_songs_period">Sinu enimkuulatud lood (%1$s)</string>
+    <string name="recap_top_albums_period">Sinu enimkuulatud albumid (%1$s)</string>
+    <string name="recap_months">Sinu aasta kuude kaupa</string>
+    <string name="recap_habits">Sinu kuulamisrütm</string>
+    <string name="recap_distinct_tracks">Erinevad lood</string>
+    <string name="recap_active_days">Päevad muusikaga</string>
+    <string name="recap_longest_streak">Pikim kuulamisseeria</string>
+    <string name="recap_busiest_month">Aktiivseim kuu</string>
+    <string name="recap_weekday">Enimkuulatud nädalapäev</string>
+    <string name="recap_hour">Enimkuulatud tund</string>
+    <string name="recap_minutes_value">%1$s min</string>
+    <string name="recap_month_listening">%2$s: kuulasid %1$s min.</string>
+    <string name="recap_listening_minutes">%1$s min</string>
+    <plurals name="recap_plays_value">
+        <item quantity="one">%1$s esitus</item>
+        <item quantity="other">%1$s esitust</item>
+    </plurals>
+    <plurals name="recap_days_value">
+        <item quantity="one">%1$s päev</item>
+        <item quantity="other">%1$s päeva</item>
+    </plurals>
+    <string name="recap_summary">Sinu muusikakokkuvõte</string>
+    <string name="recap_choose_year">Vali aasta</string>
+    <string name="recap_previous">Eelmine hetk</string>
+    <string name="recap_next">Järgmine hetk</string>
+    <string name="recap_progress">Hetk %1$d / %2$d</string>
+    <string name="recap_back">Tagasi</string>
+    <string name="recap_pause">Peata</string>
+    <string name="recap_loading">Kuulamisajaloo kogumine</string>
+    <string name="recap_month_empty">Sel kuul pole muusikat salvestatud</string>
+    <string name="recap_load_error">Kuulamisajalugu ei õnnestunud laadida.</string>
+    <string name="recap_action_error">Seda toimingut ei õnnestunud lõpetada. Üksus ei pruugi enam saadaval olla.</string>
+    <string name="recap_share_error">Kokkuvõtte pilti ei õnnestunud jagada.</string>
+    <string name="recap_preparing_share">Pildi ettevalmistamine</string>
+    <string name="recap_month_accessibility">%1$s, %2$s</string>
+    <string name="recap_future_month">Pole veel saadaval</string>
+    <string name="recap_ranked_by_time">Järjestatud kuulamisaja järgi</string>
+</resources>

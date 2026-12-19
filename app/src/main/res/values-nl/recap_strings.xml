@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recap_period_so_far">%1$s · Tot nu toe</string>
+    <string name="recap_recorded_listening">Je vastgelegde luistergeschiedenis</string>
+    <string name="recap_highlights">Hoogtepunten</string>
+    <string name="recap_story_intro">Dit is jouw jaar in muziek.</string>
+    <string name="recap_story_end">Er is nog veel meer te horen.</string>
+    <string name="recap_replay">Hoogtepunten opnieuw bekijken</string>
+    <string name="recap_return_overview">Terug naar jouw jaar</string>
+    <string name="recap_hero_emphasis">Herbeleef</string>
+    <string name="recap_hero_statement">%1$s jouw jaar in muziek.</string>
+    <string name="recap_reel_label">Jaar in muziek ’%1$s</string>
+    <string name="recap_pause_highlights">Hoogtepunten pauzeren</string>
+    <string name="recap_resume_highlights">Hoogtepunten hervatten</string>
+    <string name="recap_mute">Soundtrack dempen</string>
+    <string name="recap_unmute">Dempen soundtrack opheffen</string>
+    <string name="recap_soundtrack_error">Soundtrack niet beschikbaar</string>
+    <string name="recap_retry_soundtrack">Soundtrack opnieuw proberen</string>
+    <string name="recap_soundtrack_loading">Soundtrack starten</string>
+    <string name="recap_streak_statement">Je langste luisterreeks was %1$s.</string>
+    <string name="recap_top_song">Topnummer</string>
+    <string name="recap_top_artist">Topartiest</string>
+    <string name="recap_top_album">Topalbum</string>
+    <string name="recap_ranked_artist">%1$s · %2$s</string>
+    <string name="recap_top_artists_period">Jouw topartiesten van %1$s</string>
+    <string name="recap_top_songs_period">Jouw topnummers van %1$s</string>
+    <string name="recap_top_albums_period">Jouw topalbums van %1$s</string>
+    <string name="recap_months">Jouw jaar, maand voor maand</string>
+    <string name="recap_habits">Jouw luisterritme</string>
+    <string name="recap_distinct_tracks">Verschillende nummers</string>
+    <string name="recap_active_days">Dagen met muziek</string>
+    <string name="recap_longest_streak">Langste luisterreeks</string>
+    <string name="recap_busiest_month">Drukste maand</string>
+    <string name="recap_weekday">Meest beluisterde weekdag</string>
+    <string name="recap_hour">Meest beluisterde uur</string>
+    <string name="recap_minutes_value">%1$s min</string>
+    <string name="recap_month_listening">Je luisterde %1$s minuten in %2$s.</string>
+    <string name="recap_listening_minutes">%1$s minuten</string>
+    <plurals name="recap_plays_value">
+        <item quantity="one">%1$s keer afgespeeld</item>
+        <item quantity="other">%1$s keer afgespeeld</item>
+    </plurals>
+    <plurals name="recap_days_value">
+        <item quantity="one">%1$s dag</item>
+        <item quantity="other">%1$s dagen</item>
+    </plurals>
+    <string name="recap_summary">Jouw muziekoverzicht</string>
+    <string name="recap_choose_year">Kies een jaar</string>
+    <string name="recap_previous">Vorig hoogtepunt</string>
+    <string name="recap_next">Volgend hoogtepunt</string>
+    <string name="recap_progress">Hoogtepunt %1$d van %2$d</string>
+    <string name="recap_back">Terug</string>
+    <string name="recap_pause">Pauzeren</string>
+    <string name="recap_loading">Je luistergeschiedenis verzamelen</string>
+    <string name="recap_month_empty">Geen muziek vastgelegd deze maand</string>
+    <string name="recap_load_error">Je luistergeschiedenis kon niet worden geladen.</string>
+    <string name="recap_action_error">Deze actie kon niet worden voltooid. Het item is mogelijk niet meer beschikbaar.</string>
+    <string name="recap_share_error">Je overzichtsafbeelding kon niet worden gedeeld.</string>
+    <string name="recap_preparing_share">Afbeelding voorbereiden</string>
+    <string name="recap_month_accessibility">%1$s, %2$s</string>
+    <string name="recap_future_month">Nog niet beschikbaar</string>
+    <string name="recap_ranked_by_time">Gerangschikt op luistertijd</string>
+</resources>

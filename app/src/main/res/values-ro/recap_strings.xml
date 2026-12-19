@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recap_period_so_far">%1$s · Anul până acum</string>
+    <string name="recap_recorded_listening">Ascultările tale înregistrate</string>
+    <string name="recap_highlights">Momente memorabile</string>
+    <string name="recap_story_intro">Acesta este anul tău în muzică.</string>
+    <string name="recap_story_end">Mai este mult de ascultat.</string>
+    <string name="recap_replay">Revezi momentele memorabile</string>
+    <string name="recap_return_overview">Înapoi la anul tău</string>
+    <string name="recap_hero_emphasis">Retrăiește</string>
+    <string name="recap_hero_statement">%1$s anul tău în muzică.</string>
+    <string name="recap_reel_label">Anul tău în muzică ’%1$s</string>
+    <string name="recap_pause_highlights">Pune pe pauză momentele</string>
+    <string name="recap_resume_highlights">Reia momentele</string>
+    <string name="recap_mute">Dezactivează sunetul coloanei sonore</string>
+    <string name="recap_unmute">Activează sunetul coloanei sonore</string>
+    <string name="recap_soundtrack_error">Coloană sonoră indisponibilă</string>
+    <string name="recap_retry_soundtrack">Reîncearcă coloana sonoră</string>
+    <string name="recap_soundtrack_loading">Se pornește coloana sonoră</string>
+    <string name="recap_streak_statement">Cea mai lungă serie de ascultare a ta a fost de %1$s.</string>
+    <string name="recap_top_song">Piesa de top</string>
+    <string name="recap_top_artist">Artistul de top</string>
+    <string name="recap_top_album">Albumul de top</string>
+    <string name="recap_ranked_artist">%1$s · %2$s</string>
+    <string name="recap_top_artists_period">Artiștii tăi de top din %1$s</string>
+    <string name="recap_top_songs_period">Melodiile tale de top din %1$s</string>
+    <string name="recap_top_albums_period">Albumele tale de top din %1$s</string>
+    <string name="recap_months">Anul tău, lună cu lună</string>
+    <string name="recap_habits">Ritmul tău de ascultare</string>
+    <string name="recap_distinct_tracks">Piese diferite</string>
+    <string name="recap_active_days">Zile cu muzică</string>
+    <string name="recap_longest_streak">Cea mai lungă serie de ascultare</string>
+    <string name="recap_busiest_month">Cea mai activă lună</string>
+    <string name="recap_weekday">Ziua cu cele mai multe ascultări</string>
+    <string name="recap_hour">Ora cu cele mai multe ascultări</string>
+    <string name="recap_minutes_value">%1$s min</string>
+    <string name="recap_month_listening">În %2$s ai ascultat %1$s min.</string>
+    <string name="recap_listening_minutes">%1$s min</string>
+    <plurals name="recap_plays_value">
+        <item quantity="one">%1$s redare</item>
+        <item quantity="few">%1$s redări</item>
+        <item quantity="other">%1$s de redări</item>
+    </plurals>
+    <plurals name="recap_days_value">
+        <item quantity="one">%1$s zi</item>
+        <item quantity="few">%1$s zile</item>
+        <item quantity="other">%1$s de zile</item>
+    </plurals>
+    <string name="recap_summary">Rezumatul tău muzical</string>
+    <string name="recap_choose_year">Alege un an</string>
+    <string name="recap_previous">Momentul anterior</string>
+    <string name="recap_next">Momentul următor</string>
+    <string name="recap_progress">Momentul %1$d din %2$d</string>
+    <string name="recap_back">Înapoi</string>
+    <string name="recap_pause">Pauză</string>
+    <string name="recap_loading">Se adună istoricul de ascultare</string>
+    <string name="recap_month_empty">Nicio melodie înregistrată luna aceasta</string>
+    <string name="recap_load_error">Istoricul de ascultare nu a putut fi încărcat.</string>
+    <string name="recap_action_error">Această acțiune nu a putut fi finalizată. Este posibil ca elementul să nu mai fie disponibil.</string>
+    <string name="recap_share_error">Imaginea rezumatului nu a putut fi distribuită.</string>
+    <string name="recap_preparing_share">Se pregătește imaginea</string>
+    <string name="recap_month_accessibility">%1$s, %2$s</string>
+    <string name="recap_future_month">Încă indisponibil</string>
+    <string name="recap_ranked_by_time">Ordonate după timpul de ascultare</string>
+</resources>

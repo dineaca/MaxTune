@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recap_period_so_far">%1$s · سال تا امروز</string>
+    <string name="recap_recorded_listening">شنیده‌های ثبت‌شده شما</string>
+    <string name="recap_highlights">لحظه‌های برتر</string>
+    <string name="recap_story_intro">این سال موسیقی شماست.</string>
+    <string name="recap_story_end">هنوز چیزهای بیشتری برای شنیدن هست.</string>
+    <string name="recap_replay">تماشای دوباره لحظه‌های برتر</string>
+    <string name="recap_return_overview">بازگشت به سال شما</string>
+    <string name="recap_hero_emphasis">دوباره تجربه کنید</string>
+    <string name="recap_hero_statement">سال موسیقی خود را %1$s.</string>
+    <string name="recap_reel_label">سال در موسیقی ’%1$s</string>
+    <string name="recap_pause_highlights">مکث لحظه‌های برتر</string>
+    <string name="recap_resume_highlights">ادامه لحظه‌های برتر</string>
+    <string name="recap_mute">بی‌صدا کردن موسیقی متن</string>
+    <string name="recap_unmute">باصدا کردن موسیقی متن</string>
+    <string name="recap_soundtrack_error">موسیقی متن در دسترس نیست</string>
+    <string name="recap_retry_soundtrack">تلاش دوباره برای موسیقی متن</string>
+    <string name="recap_soundtrack_loading">در حال شروع موسیقی متن</string>
+    <string name="recap_streak_statement">طولانی‌ترین دوره پیاپی شنیدن شما %1$s بود.</string>
+    <string name="recap_top_song">آهنگ برتر</string>
+    <string name="recap_top_artist">هنرمند برتر</string>
+    <string name="recap_top_album">آلبوم برتر</string>
+    <string name="recap_ranked_artist">%1$s · %2$s</string>
+    <string name="recap_top_artists_period">هنرمندان برتر شما در %1$s</string>
+    <string name="recap_top_songs_period">آهنگ‌های برتر شما در %1$s</string>
+    <string name="recap_top_albums_period">آلبوم‌های برتر شما در %1$s</string>
+    <string name="recap_months">سال شما، ماه به ماه</string>
+    <string name="recap_habits">ریتم شنیدن شما</string>
+    <string name="recap_distinct_tracks">قطعه‌های متفاوت</string>
+    <string name="recap_active_days">روزهای همراه با موسیقی</string>
+    <string name="recap_longest_streak">طولانی‌ترین دوره پیاپی شنیدن</string>
+    <string name="recap_busiest_month">پرکارترین ماه</string>
+    <string name="recap_weekday">روز هفته با بیشترین شنیدن</string>
+    <string name="recap_hour">ساعت با بیشترین شنیدن</string>
+    <string name="recap_minutes_value">%1$s دقیقه</string>
+    <string name="recap_month_listening">در %2$s به مدت %1$s دقیقه گوش دادید.</string>
+    <string name="recap_listening_minutes">%1$s دقیقه</string>
+    <plurals name="recap_plays_value">
+        <item quantity="one">%1$s پخش</item>
+        <item quantity="other">%1$s پخش</item>
+    </plurals>
+    <plurals name="recap_days_value">
+        <item quantity="one">%1$s روز</item>
+        <item quantity="other">%1$s روز</item>
+    </plurals>
+    <string name="recap_summary">مرور موسیقی شما</string>
+    <string name="recap_choose_year">انتخاب سال</string>
+    <string name="recap_previous">لحظه قبلی</string>
+    <string name="recap_next">لحظه بعدی</string>
+    <string name="recap_progress">لحظه %1$d از %2$d</string>
+    <string name="recap_back">بازگشت</string>
+    <string name="recap_pause">مکث</string>
+    <string name="recap_loading">در حال جمع‌آوری تاریخچه شنیدن شما</string>
+    <string name="recap_month_empty">این ماه موسیقی‌ای ثبت نشده است</string>
+    <string name="recap_load_error">تاریخچه شنیدن شما بارگیری نشد.</string>
+    <string name="recap_action_error">این کار انجام نشد. ممکن است این مورد دیگر در دسترس نباشد.</string>
+    <string name="recap_share_error">تصویر مرور شما هم‌رسانی نشد.</string>
+    <string name="recap_preparing_share">در حال آماده‌سازی تصویر</string>
+    <string name="recap_month_accessibility">%1$s، %2$s</string>
+    <string name="recap_future_month">هنوز در دسترس نیست</string>
+    <string name="recap_ranked_by_time">مرتب‌شده بر اساس زمان شنیدن</string>
+</resources>

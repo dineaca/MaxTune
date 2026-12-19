@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recap_period_so_far">%1$s · İlin əvvəlindən bəri</string>
+    <string name="recap_recorded_listening">Qeydə alınmış dinləmələriniz</string>
+    <string name="recap_highlights">Ən yaxşı anlar</string>
+    <string name="recap_story_intro">Bu, musiqidə ilinizdir.</string>
+    <string name="recap_story_end">Dinləmək üçün hələ çox şey var.</string>
+    <string name="recap_replay">Ən yaxşı anlara yenidən baxın</string>
+    <string name="recap_return_overview">İlinizə qayıdın</string>
+    <string name="recap_hero_emphasis">Yenidən yaşayın</string>
+    <string name="recap_hero_statement">Musiqidə ilinizi %1$s.</string>
+    <string name="recap_reel_label">İlin musiqisi ’%1$s</string>
+    <string name="recap_pause_highlights">Ən yaxşı anlara fasilə verin</string>
+    <string name="recap_resume_highlights">Ən yaxşı anları davam etdirin</string>
+    <string name="recap_mute">Fon musiqisini səssizləşdirin</string>
+    <string name="recap_unmute">Fon musiqisinin səsini açın</string>
+    <string name="recap_soundtrack_error">Fon musiqisi əlçatan deyil</string>
+    <string name="recap_retry_soundtrack">Fon musiqisini yenidən sınayın</string>
+    <string name="recap_soundtrack_loading">Fon musiqisi başladılır</string>
+    <string name="recap_streak_statement">Ən uzun dinləmə seriyanız %1$s olub.</string>
+    <string name="recap_top_song">Ən çox dinlənilən mahnı</string>
+    <string name="recap_top_artist">Ən çox dinlənilən sənətçi</string>
+    <string name="recap_top_album">Ən çox dinlənilən albom</string>
+    <string name="recap_ranked_artist">%1$s · %2$s</string>
+    <string name="recap_top_artists_period">%1$s üzrə ən yaxşı sənətçiləriniz</string>
+    <string name="recap_top_songs_period">%1$s üzrə ən yaxşı mahnılarınız</string>
+    <string name="recap_top_albums_period">%1$s üzrə ən yaxşı albomlarınız</string>
+    <string name="recap_months">İliniz, ay-ay</string>
+    <string name="recap_habits">Dinləmə ritminiz</string>
+    <string name="recap_distinct_tracks">Fərqli treklər</string>
+    <string name="recap_active_days">Musiqili günlər</string>
+    <string name="recap_longest_streak">Ən uzun dinləmə seriyası</string>
+    <string name="recap_busiest_month">Ən aktiv ay</string>
+    <string name="recap_weekday">Ən çox dinlənilən həftə günü</string>
+    <string name="recap_hour">Ən çox dinlənilən saat</string>
+    <string name="recap_minutes_value">%1$s dəq</string>
+    <string name="recap_month_listening">%2$s ayında %1$s dəqiqə dinlədiniz.</string>
+    <string name="recap_listening_minutes">%1$s dəqiqə</string>
+    <plurals name="recap_plays_value">
+        <item quantity="one">%1$s dinləmə</item>
+        <item quantity="other">%1$s dinləmə</item>
+    </plurals>
+    <plurals name="recap_days_value">
+        <item quantity="one">%1$s gün</item>
+        <item quantity="other">%1$s gün</item>
+    </plurals>
+    <string name="recap_summary">Musiqi icmalınız</string>
+    <string name="recap_choose_year">İl seçin</string>
+    <string name="recap_previous">Əvvəlki an</string>
+    <string name="recap_next">Növbəti an</string>
+    <string name="recap_progress">An %1$d / %2$d</string>
+    <string name="recap_back">Geri</string>
+    <string name="recap_pause">Fasilə</string>
+    <string name="recap_loading">Dinləmə tarixçəniz toplanır</string>
+    <string name="recap_month_empty">Bu ay musiqi qeydə alınmayıb</string>
+    <string name="recap_load_error">Dinləmə tarixçənizi yükləmək mümkün olmadı.</string>
+    <string name="recap_action_error">Bu əməliyyatı tamamlamaq mümkün olmadı. Element artıq əlçatan olmaya bilər.</string>
+    <string name="recap_share_error">İcmal şəklinizi paylaşmaq mümkün olmadı.</string>
+    <string name="recap_preparing_share">Şəkil hazırlanır</string>
+    <string name="recap_month_accessibility">%1$s, %2$s</string>
+    <string name="recap_future_month">Hələ əlçatan deyil</string>
+    <string name="recap_ranked_by_time">Dinləmə vaxtına görə sıralanıb</string>
+</resources>

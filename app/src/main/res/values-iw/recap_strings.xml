@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recap_period_so_far">%1$s · השנה עד כה</string>
+    <string name="recap_recorded_listening">ההאזנות שנרשמו</string>
+    <string name="recap_highlights">רגעי שיא</string>
+    <string name="recap_story_intro">זו השנה שלך במוזיקה.</string>
+    <string name="recap_story_end">יש עוד הרבה מה לשמוע.</string>
+    <string name="recap_replay">צפייה חוזרת ברגעי השיא</string>
+    <string name="recap_return_overview">חזרה לשנה שלך</string>
+    <string name="recap_hero_emphasis">חווה מחדש</string>
+    <string name="recap_hero_statement">%1$s את השנה שלך במוזיקה.</string>
+    <string name="recap_reel_label">שנה במוזיקה ’%1$s</string>
+    <string name="recap_pause_highlights">השהיית רגעי השיא</string>
+    <string name="recap_resume_highlights">המשך רגעי השיא</string>
+    <string name="recap_mute">השתקת הפסקול</string>
+    <string name="recap_unmute">ביטול השתקת הפסקול</string>
+    <string name="recap_soundtrack_error">הפסקול אינו זמין</string>
+    <string name="recap_retry_soundtrack">ניסיון חוזר לפסקול</string>
+    <string name="recap_soundtrack_loading">הפסקול מתחיל</string>
+    <string name="recap_streak_statement">רצף ההאזנה הארוך ביותר שלך היה %1$s.</string>
+    <string name="recap_top_song">השיר המוביל</string>
+    <string name="recap_top_artist">האמן המוביל</string>
+    <string name="recap_top_album">האלבום המוביל</string>
+    <string name="recap_ranked_artist">%1$s · %2$s</string>
+    <string name="recap_top_artists_period">האמנים המובילים שלך ב־%1$s</string>
+    <string name="recap_top_songs_period">השירים המובילים שלך ב־%1$s</string>
+    <string name="recap_top_albums_period">האלבומים המובילים שלך ב־%1$s</string>
+    <string name="recap_months">השנה שלך, חודש אחר חודש</string>
+    <string name="recap_habits">קצב ההאזנה שלך</string>
+    <string name="recap_distinct_tracks">רצועות שונות</string>
+    <string name="recap_active_days">ימים עם מוזיקה</string>
+    <string name="recap_longest_streak">רצף ההאזנה הארוך ביותר</string>
+    <string name="recap_busiest_month">החודש העמוס ביותר</string>
+    <string name="recap_weekday">היום בשבוע עם הכי הרבה האזנה</string>
+    <string name="recap_hour">השעה עם הכי הרבה האזנה</string>
+    <string name="recap_minutes_value">%1$s דק׳</string>
+    <string name="recap_month_listening">האזנת %1$s דקות ב%2$s.</string>
+    <string name="recap_listening_minutes">%1$s דקות</string>
+    <plurals name="recap_plays_value">
+        <item quantity="one">%1$s השמעה</item>
+        <item quantity="two">%1$s השמעות</item>
+        <item quantity="other">%1$s השמעות</item>
+    </plurals>
+    <plurals name="recap_days_value">
+        <item quantity="one">%1$s יום</item>
+        <item quantity="two">%1$s ימים</item>
+        <item quantity="other">%1$s ימים</item>
+    </plurals>
+    <string name="recap_summary">הסיכום המוזיקלי שלך</string>
+    <string name="recap_choose_year">בחירת שנה</string>
+    <string name="recap_previous">רגע השיא הקודם</string>
+    <string name="recap_next">רגע השיא הבא</string>
+    <string name="recap_progress">רגע שיא %1$d מתוך %2$d</string>
+    <string name="recap_back">חזרה</string>
+    <string name="recap_pause">השהיה</string>
+    <string name="recap_loading">אוספים את היסטוריית ההאזנה שלך</string>
+    <string name="recap_month_empty">לא נרשמה מוזיקה החודש</string>
+    <string name="recap_load_error">לא ניתן לטעון את היסטוריית ההאזנה שלך.</string>
+    <string name="recap_action_error">לא ניתן להשלים את הפעולה. ייתכן שהפריט כבר אינו זמין.</string>
+    <string name="recap_share_error">לא ניתן לשתף את תמונת הסיכום שלך.</string>
+    <string name="recap_preparing_share">מכינים תמונה</string>
+    <string name="recap_month_accessibility">%1$s, %2$s</string>
+    <string name="recap_future_month">עדיין לא זמין</string>
+    <string name="recap_ranked_by_time">מדורג לפי זמן האזנה</string>
+</resources>

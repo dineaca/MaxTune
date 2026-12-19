@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recap_period_so_far">%1$s · ഈ വർഷം ഇതുവരെ</string>
+    <string name="recap_recorded_listening">നിങ്ങളുടെ രേഖപ്പെടുത്തിയ കേൾവി</string>
+    <string name="recap_highlights">ഹൈലൈറ്റുകൾ</string>
+    <string name="recap_story_intro">ഇതാണ് സംഗീതത്തിലെ നിങ്ങളുടെ വർഷം.</string>
+    <string name="recap_story_end">ഇനിയും കേൾക്കാൻ ഏറെയുണ്ട്.</string>
+    <string name="recap_replay">ഹൈലൈറ്റുകൾ വീണ്ടും കാണുക</string>
+    <string name="recap_return_overview">നിങ്ങളുടെ വർഷത്തിലേക്ക് മടങ്ങുക</string>
+    <string name="recap_hero_emphasis">വീണ്ടും അനുഭവിക്കൂ</string>
+    <string name="recap_hero_statement">സംഗീതത്തിലെ നിങ്ങളുടെ വർഷം %1$s.</string>
+    <string name="recap_reel_label">സംഗീതത്തിലെ വർഷം ’%1$s</string>
+    <string name="recap_pause_highlights">ഹൈലൈറ്റുകൾ താൽക്കാലികമായി നിർത്തുക</string>
+    <string name="recap_resume_highlights">ഹൈലൈറ്റുകൾ തുടരുക</string>
+    <string name="recap_mute">സൗണ്ട്ട്രാക്ക് മ്യൂട്ട് ചെയ്യുക</string>
+    <string name="recap_unmute">സൗണ്ട്ട്രാക്ക് അൺമ്യൂട്ട് ചെയ്യുക</string>
+    <string name="recap_soundtrack_error">സൗണ്ട്ട്രാക്ക് ലഭ്യമല്ല</string>
+    <string name="recap_retry_soundtrack">സൗണ്ട്ട്രാക്ക് വീണ്ടും ശ്രമിക്കുക</string>
+    <string name="recap_soundtrack_loading">സൗണ്ട്ട്രാക്ക് ആരംഭിക്കുന്നു</string>
+    <string name="recap_streak_statement">നിങ്ങളുടെ ഏറ്റവും നീണ്ട തുടർച്ചയായ കേൾവി %1$s ആയിരുന്നു.</string>
+    <string name="recap_top_song">ടോപ്പ് പാട്ട്</string>
+    <string name="recap_top_artist">ടോപ്പ് ആർട്ടിസ്റ്റ്</string>
+    <string name="recap_top_album">ടോപ്പ് ആൽബം</string>
+    <string name="recap_ranked_artist">%1$s · %2$s</string>
+    <string name="recap_top_artists_period">%1$s-ലെ നിങ്ങളുടെ ടോപ്പ് ആർട്ടിസ്റ്റുകൾ</string>
+    <string name="recap_top_songs_period">%1$s-ലെ നിങ്ങളുടെ ടോപ്പ് പാട്ടുകൾ</string>
+    <string name="recap_top_albums_period">%1$s-ലെ നിങ്ങളുടെ ടോപ്പ് ആൽബങ്ങൾ</string>
+    <string name="recap_months">നിങ്ങളുടെ വർഷം, മാസം തോറും</string>
+    <string name="recap_habits">നിങ്ങളുടെ കേൾവി താളം</string>
+    <string name="recap_distinct_tracks">വ്യത്യസ്ത ട്രാക്കുകൾ</string>
+    <string name="recap_active_days">സംഗീതമുള്ള ദിവസങ്ങൾ</string>
+    <string name="recap_longest_streak">ഏറ്റവും നീണ്ട തുടർച്ചയായ കേൾവി</string>
+    <string name="recap_busiest_month">ഏറ്റവും തിരക്കേറിയ മാസം</string>
+    <string name="recap_weekday">ഏറ്റവും കൂടുതൽ കേട്ട ആഴ്ചദിവസം</string>
+    <string name="recap_hour">ഏറ്റവും കൂടുതൽ കേട്ട മണിക്കൂർ</string>
+    <string name="recap_minutes_value">%1$s മിനി.</string>
+    <string name="recap_month_listening">%2$s-ൽ നിങ്ങൾ %1$s മിനിറ്റ് കേട്ടു.</string>
+    <string name="recap_listening_minutes">%1$s മിനിറ്റ്</string>
+    <plurals name="recap_plays_value">
+        <item quantity="one">%1$s പ്ലേ</item>
+        <item quantity="other">%1$s പ്ലേകൾ</item>
+    </plurals>
+    <plurals name="recap_days_value">
+        <item quantity="one">%1$s ദിവസം</item>
+        <item quantity="other">%1$s ദിവസം</item>
+    </plurals>
+    <string name="recap_summary">നിങ്ങളുടെ സംഗീത റീക്യാപ്പ്</string>
+    <string name="recap_choose_year">ഒരു വർഷം തിരഞ്ഞെടുക്കുക</string>
+    <string name="recap_previous">മുമ്പത്തെ ഹൈലൈറ്റ്</string>
+    <string name="recap_next">അടുത്ത ഹൈലൈറ്റ്</string>
+    <string name="recap_progress">ഹൈലൈറ്റ് %1$d / %2$d</string>
+    <string name="recap_back">പിന്നോട്ട്</string>
+    <string name="recap_pause">താൽക്കാലികമായി നിർത്തുക</string>
+    <string name="recap_loading">നിങ്ങളുടെ കേൾവി ചരിത്രം ശേഖരിക്കുന്നു</string>
+    <string name="recap_month_empty">ഈ മാസം സംഗീതമൊന്നും രേഖപ്പെടുത്തിയിട്ടില്ല</string>
+    <string name="recap_load_error">നിങ്ങളുടെ കേൾവി ചരിത്രം ലോഡ് ചെയ്യാനായില്ല.</string>
+    <string name="recap_action_error">ഈ പ്രവർത്തനം പൂർത്തിയാക്കാനായില്ല. ഇനം ഇനി ലഭ്യമല്ലാതിരിക്കാം.</string>
+    <string name="recap_share_error">നിങ്ങളുടെ റീക്യാപ്പ് ചിത്രം പങ്കിടാനായില്ല.</string>
+    <string name="recap_preparing_share">ചിത്രം തയ്യാറാക്കുന്നു</string>
+    <string name="recap_month_accessibility">%1$s, %2$s</string>
+    <string name="recap_future_month">ഇതുവരെ ലഭ്യമല്ല</string>
+    <string name="recap_ranked_by_time">കേൾവി സമയം അനുസരിച്ച് ക്രമീകരിച്ചത്</string>
+</resources>

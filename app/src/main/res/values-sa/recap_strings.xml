@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recap_period_so_far">%1$s · वर्षारम्भात् अद्यावधि</string>
+    <string name="recap_recorded_listening">भवतः अभिलिखितं श्रवणम्</string>
+    <string name="recap_highlights">विशिष्टक्षणाः</string>
+    <string name="recap_story_intro">इदं भवतः सङ्गीतवर्षम्।</string>
+    <string name="recap_story_end">श्रोतुम् अधिकम् अपि अस्ति।</string>
+    <string name="recap_replay">विशिष्टक्षणान् पुनः पश्यतु</string>
+    <string name="recap_return_overview">स्ववर्षं प्रति प्रत्यागच्छतु</string>
+    <string name="recap_hero_emphasis">पुनः अनुभवतु</string>
+    <string name="recap_hero_statement">स्वस्य सङ्गीतवर्षं %1$s।</string>
+    <string name="recap_reel_label">सङ्गीतवर्षम् ’%1$s</string>
+    <string name="recap_pause_highlights">विशिष्टक्षणान् विरमयतु</string>
+    <string name="recap_resume_highlights">विशिष्टक्षणान् पुनः आरभताम्</string>
+    <string name="recap_mute">पृष्ठसङ्गीतं निःशब्दं करोतु</string>
+    <string name="recap_unmute">पृष्ठसङ्गीतं सशब्दं करोतु</string>
+    <string name="recap_soundtrack_error">पृष्ठसङ्गीतम् अनुपलब्धम्</string>
+    <string name="recap_retry_soundtrack">पृष्ठसङ्गीतं पुनः प्रयतताम्</string>
+    <string name="recap_soundtrack_loading">पृष्ठसङ्गीतम् आरभ्यते</string>
+    <string name="recap_streak_statement">भवतः दीर्घतमा श्रवणशृङ्खला %1$s आसीत्।</string>
+    <string name="recap_top_song">शीर्षगीतम्</string>
+    <string name="recap_top_artist">शीर्षकलाकारः</string>
+    <string name="recap_top_album">शीर्ष-एल्बम्</string>
+    <string name="recap_ranked_artist">%1$s · %2$s</string>
+    <string name="recap_top_artists_period">%1$s वर्षस्य भवतः शीर्षकलाकाराः</string>
+    <string name="recap_top_songs_period">%1$s वर्षस्य भवतः शीर्षगीतानि</string>
+    <string name="recap_top_albums_period">%1$s वर्षस्य भवतः शीर्ष-एल्बम्स्</string>
+    <string name="recap_months">भवतः वर्षम्, मासशः</string>
+    <string name="recap_habits">भवतः श्रवणलयः</string>
+    <string name="recap_distinct_tracks">भिन्नानि गीतानि</string>
+    <string name="recap_active_days">सङ्गीतयुक्ताः दिवसाः</string>
+    <string name="recap_longest_streak">दीर्घतमा श्रवणशृङ्खला</string>
+    <string name="recap_busiest_month">सर्वाधिकसक्रियः मासः</string>
+    <string name="recap_weekday">सर्वाधिकश्रुतः वासरः</string>
+    <string name="recap_hour">सर्वाधिकश्रुता होरा</string>
+    <string name="recap_minutes_value">%1$s निमेषाः</string>
+    <string name="recap_month_listening">%2$s मासे भवान् %1$s निमेषान् अशृणोत्।</string>
+    <string name="recap_listening_minutes">%1$s निमेषाः</string>
+    <plurals name="recap_plays_value">
+        <item quantity="one">%1$s वादनम्</item>
+        <item quantity="other">%1$s वादनानि</item>
+    </plurals>
+    <plurals name="recap_days_value">
+        <item quantity="one">%1$s दिनम्</item>
+        <item quantity="other">%1$s दिनानि</item>
+    </plurals>
+    <string name="recap_summary">भवतः सङ्गीत-पुनरावलोकनम्</string>
+    <string name="recap_choose_year">वर्षं चिनोतु</string>
+    <string name="recap_previous">पूर्वतनः विशिष्टक्षणः</string>
+    <string name="recap_next">अग्रिमः विशिष्टक्षणः</string>
+    <string name="recap_progress">विशिष्टक्षणः %1$d / %2$d</string>
+    <string name="recap_back">प्रत्यागच्छतु</string>
+    <string name="recap_pause">विरमतु</string>
+    <string name="recap_loading">भवतः श्रवणेतिहासः सङ्गृह्यते</string>
+    <string name="recap_month_empty">अस्मिन् मासे सङ्गीतं न अभिलिखितम्</string>
+    <string name="recap_load_error">भवतः श्रवणेतिहासः आरोपयितुं न शक्तः।</string>
+    <string name="recap_action_error">इदं कार्यं पूर्णं कर्तुं न शक्तम्। वस्तु इदानीम् अनुपलब्धं स्यात्।</string>
+    <string name="recap_share_error">भवतः पुनरावलोकन-चित्रं साझीकर्तुं न शक्तम्।</string>
+    <string name="recap_preparing_share">चित्रं सज्जीक्रियते</string>
+    <string name="recap_month_accessibility">%1$s, %2$s</string>
+    <string name="recap_future_month">अद्यापि अनुपलब्धम्</string>
+    <string name="recap_ranked_by_time">श्रवणसमयानुसारं क्रमितम्</string>
+</resources>

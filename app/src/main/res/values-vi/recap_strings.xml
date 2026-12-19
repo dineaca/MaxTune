@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recap_period_so_far">%1$s · Từ đầu năm đến nay</string>
+    <string name="recap_recorded_listening">Lượt nghe đã ghi nhận của bạn</string>
+    <string name="recap_highlights">Khoảnh khắc nổi bật</string>
+    <string name="recap_story_intro">Đây là năm âm nhạc của bạn.</string>
+    <string name="recap_story_end">Vẫn còn nhiều điều để nghe.</string>
+    <string name="recap_replay">Xem lại khoảnh khắc nổi bật</string>
+    <string name="recap_return_overview">Quay lại năm của bạn</string>
+    <string name="recap_hero_emphasis">Sống lại</string>
+    <string name="recap_hero_statement">%1$s năm âm nhạc của bạn.</string>
+    <string name="recap_reel_label">Năm trong nhạc ’%1$s</string>
+    <string name="recap_pause_highlights">Tạm dừng khoảnh khắc nổi bật</string>
+    <string name="recap_resume_highlights">Tiếp tục khoảnh khắc nổi bật</string>
+    <string name="recap_mute">Tắt tiếng nhạc nền</string>
+    <string name="recap_unmute">Bật tiếng nhạc nền</string>
+    <string name="recap_soundtrack_error">Nhạc nền không khả dụng</string>
+    <string name="recap_retry_soundtrack">Thử lại nhạc nền</string>
+    <string name="recap_soundtrack_loading">Đang bắt đầu nhạc nền</string>
+    <string name="recap_streak_statement">Chuỗi ngày nghe dài nhất của bạn là %1$s.</string>
+    <string name="recap_top_song">Bài hát hàng đầu</string>
+    <string name="recap_top_artist">Nghệ sĩ hàng đầu</string>
+    <string name="recap_top_album">Album hàng đầu</string>
+    <string name="recap_ranked_artist">%1$s · %2$s</string>
+    <string name="recap_top_artists_period">Nghệ sĩ hàng đầu của bạn năm %1$s</string>
+    <string name="recap_top_songs_period">Bài hát hàng đầu của bạn năm %1$s</string>
+    <string name="recap_top_albums_period">Album hàng đầu của bạn năm %1$s</string>
+    <string name="recap_months">Năm của bạn, theo từng tháng</string>
+    <string name="recap_habits">Nhịp nghe nhạc của bạn</string>
+    <string name="recap_distinct_tracks">Bài hát khác nhau</string>
+    <string name="recap_active_days">Ngày có âm nhạc</string>
+    <string name="recap_longest_streak">Chuỗi ngày nghe dài nhất</string>
+    <string name="recap_busiest_month">Tháng nghe nhiều nhất</string>
+    <string name="recap_weekday">Ngày trong tuần nghe nhiều nhất</string>
+    <string name="recap_hour">Giờ nghe nhiều nhất</string>
+    <string name="recap_minutes_value">%1$s phút</string>
+    <string name="recap_month_listening">Bạn đã nghe %1$s phút trong %2$s.</string>
+    <string name="recap_listening_minutes">%1$s phút</string>
+    <plurals name="recap_plays_value">
+        <item quantity="other">%1$s lượt phát</item>
+    </plurals>
+    <plurals name="recap_days_value">
+        <item quantity="other">%1$s ngày</item>
+    </plurals>
+    <string name="recap_summary">Tổng kết âm nhạc của bạn</string>
+    <string name="recap_choose_year">Chọn năm</string>
+    <string name="recap_previous">Khoảnh khắc trước</string>
+    <string name="recap_next">Khoảnh khắc tiếp theo</string>
+    <string name="recap_progress">Khoảnh khắc %1$d / %2$d</string>
+    <string name="recap_back">Quay lại</string>
+    <string name="recap_pause">Tạm dừng</string>
+    <string name="recap_loading">Đang thu thập lịch sử nghe của bạn</string>
+    <string name="recap_month_empty">Không có nhạc nào được ghi nhận trong tháng này</string>
+    <string name="recap_load_error">Không thể tải lịch sử nghe của bạn.</string>
+    <string name="recap_action_error">Không thể hoàn tất thao tác này. Mục này có thể không còn khả dụng.</string>
+    <string name="recap_share_error">Không thể chia sẻ hình ảnh tổng kết của bạn.</string>
+    <string name="recap_preparing_share">Đang chuẩn bị hình ảnh</string>
+    <string name="recap_month_accessibility">%1$s, %2$s</string>
+    <string name="recap_future_month">Chưa khả dụng</string>
+    <string name="recap_ranked_by_time">Xếp hạng theo thời gian nghe</string>
+</resources>

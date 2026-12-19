@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recap_period_so_far">%1$s · З початку року</string>
+    <string name="recap_recorded_listening">Ваше записане прослуховування</string>
+    <string name="recap_highlights">Найкращі моменти</string>
+    <string name="recap_story_intro">Це ваш рік у музиці.</string>
+    <string name="recap_story_end">Попереду ще більше музики.</string>
+    <string name="recap_replay">Переглянути найкращі моменти знову</string>
+    <string name="recap_return_overview">Повернутися до вашого року</string>
+    <string name="recap_hero_emphasis">Згадайте</string>
+    <string name="recap_hero_statement">%1$s свій рік у музиці.</string>
+    <string name="recap_reel_label">Рік у музиці ’%1$s</string>
+    <string name="recap_pause_highlights">Призупинити найкращі моменти</string>
+    <string name="recap_resume_highlights">Продовжити найкращі моменти</string>
+    <string name="recap_mute">Вимкнути саундтрек</string>
+    <string name="recap_unmute">Увімкнути саундтрек</string>
+    <string name="recap_soundtrack_error">Саундтрек недоступний</string>
+    <string name="recap_retry_soundtrack">Повторити саундтрек</string>
+    <string name="recap_soundtrack_loading">Запуск саундтреку</string>
+    <string name="recap_streak_statement">Ваша найдовша серія прослуховування тривала %1$s.</string>
+    <string name="recap_top_song">Найкраща пісня</string>
+    <string name="recap_top_artist">Топ-виконавець</string>
+    <string name="recap_top_album">Найкращий альбом</string>
+    <string name="recap_ranked_artist">%1$s · %2$s</string>
+    <string name="recap_top_artists_period">Ваші топ-виконавці %1$s року</string>
+    <string name="recap_top_songs_period">Ваші найкращі пісні %1$s року</string>
+    <string name="recap_top_albums_period">Ваші найкращі альбоми %1$s року</string>
+    <string name="recap_months">Ваш рік місяць за місяцем</string>
+    <string name="recap_habits">Ваш ритм прослуховування</string>
+    <string name="recap_distinct_tracks">Різні треки</string>
+    <string name="recap_active_days">Дні з музикою</string>
+    <string name="recap_longest_streak">Найдовша серія прослуховування</string>
+    <string name="recap_busiest_month">Найактивніший місяць</string>
+    <string name="recap_weekday">Найпопулярніший день тижня</string>
+    <string name="recap_hour">Найпопулярніша година</string>
+    <string name="recap_minutes_value">%1$s хв</string>
+    <string name="recap_month_listening">%2$s: ви слухали музику %1$s хв.</string>
+    <string name="recap_listening_minutes">%1$s хв</string>
+    <plurals name="recap_plays_value">
+        <item quantity="one">%1$s прослуховування</item>
+        <item quantity="few">%1$s прослуховування</item>
+        <item quantity="many">%1$s прослуховувань</item>
+        <item quantity="other">%1$s прослуховування</item>
+    </plurals>
+    <plurals name="recap_days_value">
+        <item quantity="one">%1$s день</item>
+        <item quantity="few">%1$s дні</item>
+        <item quantity="many">%1$s днів</item>
+        <item quantity="other">%1$s дня</item>
+    </plurals>
+    <string name="recap_summary">Ваш музичний підсумок</string>
+    <string name="recap_choose_year">Виберіть рік</string>
+    <string name="recap_previous">Попередній момент</string>
+    <string name="recap_next">Наступний момент</string>
+    <string name="recap_progress">Момент %1$d з %2$d</string>
+    <string name="recap_back">Назад</string>
+    <string name="recap_pause">Пауза</string>
+    <string name="recap_loading">Збираємо вашу історію прослуховування</string>
+    <string name="recap_month_empty">Цього місяця музику не записано</string>
+    <string name="recap_load_error">Не вдалося завантажити вашу історію прослуховування.</string>
+    <string name="recap_action_error">Не вдалося виконати цю дію. Можливо, елемент більше недоступний.</string>
+    <string name="recap_share_error">Не вдалося поділитися зображенням підсумку.</string>
+    <string name="recap_preparing_share">Підготовка зображення</string>
+    <string name="recap_month_accessibility">%1$s, %2$s</string>
+    <string name="recap_future_month">Ще недоступно</string>
+    <string name="recap_ranked_by_time">За часом прослуховування</string>
+</resources>

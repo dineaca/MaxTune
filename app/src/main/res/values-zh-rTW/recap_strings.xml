@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recap_period_so_far">%1$s · 年初至今</string>
+    <string name="recap_recorded_listening">你的收聽紀錄</string>
+    <string name="recap_highlights">精彩集錦</string>
+    <string name="recap_story_intro">這是你這一年的音樂。</string>
+    <string name="recap_story_end">還有更多值得聆聽。</string>
+    <string name="recap_replay">重看精彩集錦</string>
+    <string name="recap_return_overview">返回年度總覽</string>
+    <string name="recap_hero_emphasis">重溫</string>
+    <string name="recap_hero_statement">%1$s你這一年的音樂。</string>
+    <string name="recap_reel_label">年度音樂回顧 ’%1$s</string>
+    <string name="recap_pause_highlights">暫停精彩集錦</string>
+    <string name="recap_resume_highlights">繼續播放精彩集錦</string>
+    <string name="recap_mute">將背景音樂靜音</string>
+    <string name="recap_unmute">取消背景音樂靜音</string>
+    <string name="recap_soundtrack_error">無法使用背景音樂</string>
+    <string name="recap_retry_soundtrack">重試背景音樂</string>
+    <string name="recap_soundtrack_loading">正在啟動背景音樂</string>
+    <string name="recap_streak_statement">你最長的連續收聽紀錄為 %1$s。</string>
+    <string name="recap_top_song">最常聽的歌曲</string>
+    <string name="recap_top_artist">最常聽的藝人</string>
+    <string name="recap_top_album">最常聽的專輯</string>
+    <string name="recap_ranked_artist">%1$s · %2$s</string>
+    <string name="recap_top_artists_period">你的 %1$s 年熱門藝人</string>
+    <string name="recap_top_songs_period">你的 %1$s 年熱門歌曲</string>
+    <string name="recap_top_albums_period">你的 %1$s 年熱門專輯</string>
+    <string name="recap_months">你的一年，逐月回顧</string>
+    <string name="recap_habits">你的收聽節奏</string>
+    <string name="recap_distinct_tracks">不同曲目</string>
+    <string name="recap_active_days">有音樂相伴的日子</string>
+    <string name="recap_longest_streak">最長連續收聽</string>
+    <string name="recap_busiest_month">最活躍月份</string>
+    <string name="recap_weekday">最常收聽的星期</string>
+    <string name="recap_hour">最常收聽的時段</string>
+    <string name="recap_minutes_value">%1$s 分鐘</string>
+    <string name="recap_month_listening">你在 %2$s 收聽了 %1$s 分鐘。</string>
+    <string name="recap_listening_minutes">%1$s 分鐘</string>
+    <plurals name="recap_plays_value">
+        <item quantity="other">%1$s 次播放</item>
+    </plurals>
+    <plurals name="recap_days_value">
+        <item quantity="other">%1$s 天</item>
+    </plurals>
+    <string name="recap_summary">你的音樂回顧</string>
+    <string name="recap_choose_year">選擇年份</string>
+    <string name="recap_previous">上一個精彩時刻</string>
+    <string name="recap_next">下一個精彩時刻</string>
+    <string name="recap_progress">精彩時刻 %1$d / %2$d</string>
+    <string name="recap_back">返回</string>
+    <string name="recap_pause">暫停</string>
+    <string name="recap_loading">正在整理你的收聽紀錄</string>
+    <string name="recap_month_empty">本月沒有收聽紀錄</string>
+    <string name="recap_load_error">無法載入你的收聽紀錄。</string>
+    <string name="recap_action_error">無法完成此操作。該項目可能已無法使用。</string>
+    <string name="recap_share_error">無法分享你的回顧圖片。</string>
+    <string name="recap_preparing_share">正在準備圖片</string>
+    <string name="recap_month_accessibility">%1$s，%2$s</string>
+    <string name="recap_future_month">尚無法使用</string>
+    <string name="recap_ranked_by_time">依收聽時間排名</string>
+</resources>

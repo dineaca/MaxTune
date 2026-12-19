@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recap_period_so_far">%1$s · Bisheriges Jahr</string>
+    <string name="recap_recorded_listening">Dein erfasstes Hörverhalten</string>
+    <string name="recap_highlights">Highlights</string>
+    <string name="recap_story_intro">Das ist dein Jahr in Musik.</string>
+    <string name="recap_story_end">Es gibt noch so viel mehr zu hören.</string>
+    <string name="recap_replay">Highlights erneut ansehen</string>
+    <string name="recap_return_overview">Zurück zu deinem Jahr</string>
+    <string name="recap_hero_emphasis">Erlebe</string>
+    <string name="recap_hero_statement">%1$s dein Jahr in Musik noch einmal.</string>
+    <string name="recap_reel_label">Ein Jahr in Musik ’%1$s</string>
+    <string name="recap_pause_highlights">Highlights pausieren</string>
+    <string name="recap_resume_highlights">Highlights fortsetzen</string>
+    <string name="recap_mute">Soundtrack stummschalten</string>
+    <string name="recap_unmute">Soundtrack-Stummschaltung aufheben</string>
+    <string name="recap_soundtrack_error">Soundtrack nicht verfügbar</string>
+    <string name="recap_retry_soundtrack">Soundtrack erneut versuchen</string>
+    <string name="recap_soundtrack_loading">Soundtrack wird gestartet</string>
+    <string name="recap_streak_statement">Deine längste Hörserie dauerte %1$s.</string>
+    <string name="recap_top_song">Top-Song</string>
+    <string name="recap_top_artist">Top-Künstler</string>
+    <string name="recap_top_album">Top-Album</string>
+    <string name="recap_ranked_artist">%1$s · %2$s</string>
+    <string name="recap_top_artists_period">Deine Top-Künstler %1$s</string>
+    <string name="recap_top_songs_period">Deine Top-Songs %1$s</string>
+    <string name="recap_top_albums_period">Deine Top-Alben %1$s</string>
+    <string name="recap_months">Dein Jahr, Monat für Monat</string>
+    <string name="recap_habits">Dein Hörrhythmus</string>
+    <string name="recap_distinct_tracks">Verschiedene Titel</string>
+    <string name="recap_active_days">Tage mit Musik</string>
+    <string name="recap_longest_streak">Längste Hörserie</string>
+    <string name="recap_busiest_month">Aktivster Monat</string>
+    <string name="recap_weekday">Meistgehörter Wochentag</string>
+    <string name="recap_hour">Meistgehörte Uhrzeit</string>
+    <string name="recap_minutes_value">%1$s Min.</string>
+    <string name="recap_month_listening">Im %2$s hast du %1$s Minuten gehört.</string>
+    <string name="recap_listening_minutes">%1$s Minuten</string>
+    <plurals name="recap_plays_value">
+        <item quantity="one">%1$s Wiedergabe</item>
+        <item quantity="other">%1$s Wiedergaben</item>
+    </plurals>
+    <plurals name="recap_days_value">
+        <item quantity="one">%1$s Tag</item>
+        <item quantity="other">%1$s Tage</item>
+    </plurals>
+    <string name="recap_summary">Dein Musikrückblick</string>
+    <string name="recap_choose_year">Jahr auswählen</string>
+    <string name="recap_previous">Vorheriges Highlight</string>
+    <string name="recap_next">Nächstes Highlight</string>
+    <string name="recap_progress">Highlight %1$d von %2$d</string>
+    <string name="recap_back">Zurück</string>
+    <string name="recap_pause">Pausieren</string>
+    <string name="recap_loading">Dein Hörverlauf wird zusammengestellt</string>
+    <string name="recap_month_empty">In diesem Monat wurde keine Musik erfasst</string>
+    <string name="recap_load_error">Dein Hörverlauf konnte nicht geladen werden.</string>
+    <string name="recap_action_error">Diese Aktion konnte nicht ausgeführt werden. Das Element ist möglicherweise nicht mehr verfügbar.</string>
+    <string name="recap_share_error">Dein Rückblicksbild konnte nicht geteilt werden.</string>
+    <string name="recap_preparing_share">Bild wird vorbereitet</string>
+    <string name="recap_month_accessibility">%1$s, %2$s</string>
+    <string name="recap_future_month">Noch nicht verfügbar</string>
+    <string name="recap_ranked_by_time">Nach Hörzeit sortiert</string>
+</resources>

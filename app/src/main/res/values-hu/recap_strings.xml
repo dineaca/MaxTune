@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recap_period_so_far">%1$s · Eddig az évben</string>
+    <string name="recap_recorded_listening">Rögzített zenehallgatásod</string>
+    <string name="recap_highlights">Kiemelt pillanatok</string>
+    <string name="recap_story_intro">Ez az éved zenében.</string>
+    <string name="recap_story_end">Van még mit hallgatni.</string>
+    <string name="recap_replay">Kiemelt pillanatok újranézése</string>
+    <string name="recap_return_overview">Vissza az évedhez</string>
+    <string name="recap_hero_emphasis">Éld újra</string>
+    <string name="recap_hero_statement">%1$s a zenei évedet.</string>
+    <string name="recap_reel_label">Az év zenében ’%1$s</string>
+    <string name="recap_pause_highlights">Kiemelt pillanatok szüneteltetése</string>
+    <string name="recap_resume_highlights">Kiemelt pillanatok folytatása</string>
+    <string name="recap_mute">Aláfestő zene némítása</string>
+    <string name="recap_unmute">Aláfestő zene némításának feloldása</string>
+    <string name="recap_soundtrack_error">Az aláfestő zene nem érhető el</string>
+    <string name="recap_retry_soundtrack">Aláfestő zene újrapróbálása</string>
+    <string name="recap_soundtrack_loading">Aláfestő zene indítása</string>
+    <string name="recap_streak_statement">A leghosszabb zenehallgatási sorozatod %1$s volt.</string>
+    <string name="recap_top_song">Top szám</string>
+    <string name="recap_top_artist">Top előadó</string>
+    <string name="recap_top_album">Top album</string>
+    <string name="recap_ranked_artist">%1$s · %2$s</string>
+    <string name="recap_top_artists_period">Top előadóid – %1$s</string>
+    <string name="recap_top_songs_period">Top számaid – %1$s</string>
+    <string name="recap_top_albums_period">Top albumaid – %1$s</string>
+    <string name="recap_months">Az éved hónapról hónapra</string>
+    <string name="recap_habits">Zenehallgatási ritmusod</string>
+    <string name="recap_distinct_tracks">Különböző számok</string>
+    <string name="recap_active_days">Zenés napok</string>
+    <string name="recap_longest_streak">Leghosszabb zenehallgatási sorozat</string>
+    <string name="recap_busiest_month">Legaktívabb hónap</string>
+    <string name="recap_weekday">Legtöbbet hallgatott nap</string>
+    <string name="recap_hour">Legtöbbet hallgatott óra</string>
+    <string name="recap_minutes_value">%1$s perc</string>
+    <string name="recap_month_listening">%2$s hónapban %1$s percnyi zenét hallgattál.</string>
+    <string name="recap_listening_minutes">%1$s perc</string>
+    <plurals name="recap_plays_value">
+        <item quantity="one">%1$s lejátszás</item>
+        <item quantity="other">%1$s lejátszás</item>
+    </plurals>
+    <plurals name="recap_days_value">
+        <item quantity="one">%1$s nap</item>
+        <item quantity="other">%1$s nap</item>
+    </plurals>
+    <string name="recap_summary">Zenei összefoglalód</string>
+    <string name="recap_choose_year">Válassz évet</string>
+    <string name="recap_previous">Előző pillanat</string>
+    <string name="recap_next">Következő pillanat</string>
+    <string name="recap_progress">Kiemelés: %1$d / %2$d</string>
+    <string name="recap_back">Vissza</string>
+    <string name="recap_pause">Szünet</string>
+    <string name="recap_loading">Zenehallgatási előzmények összegyűjtése</string>
+    <string name="recap_month_empty">Ebben a hónapban nincs rögzített zene</string>
+    <string name="recap_load_error">Nem sikerült betölteni a zenehallgatási előzményeidet.</string>
+    <string name="recap_action_error">A művelet nem hajtható végre. Lehet, hogy az elem már nem érhető el.</string>
+    <string name="recap_share_error">Nem sikerült megosztani az összefoglaló képét.</string>
+    <string name="recap_preparing_share">Kép előkészítése</string>
+    <string name="recap_month_accessibility">%1$s, %2$s</string>
+    <string name="recap_future_month">Még nem érhető el</string>
+    <string name="recap_ranked_by_time">Hallgatási idő szerint rangsorolva</string>
+</resources>

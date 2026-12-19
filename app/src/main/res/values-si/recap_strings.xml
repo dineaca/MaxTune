@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recap_period_so_far">%1$s · මේ වසරේ මෙතෙක්</string>
+    <string name="recap_recorded_listening">ඔබේ සටහන් වූ සවන්දීම්</string>
+    <string name="recap_highlights">විශේෂ අවස්ථා</string>
+    <string name="recap_story_intro">මේ ඔබේ සංගීත වසරයි.</string>
+    <string name="recap_story_end">සවන් දීමට තව බොහෝ දේ ඇත.</string>
+    <string name="recap_replay">විශේෂ අවස්ථා නැවත බලන්න</string>
+    <string name="recap_return_overview">ඔබේ වසරට ආපසු</string>
+    <string name="recap_hero_emphasis">යළි අත්විඳින්න</string>
+    <string name="recap_hero_statement">ඔබේ සංගීත වසර %1$s.</string>
+    <string name="recap_reel_label">සංගීතයෙන් වසර ’%1$s</string>
+    <string name="recap_pause_highlights">විශේෂ අවස්ථා විරාම කරන්න</string>
+    <string name="recap_resume_highlights">විශේෂ අවස්ථා නැවත අරඹන්න</string>
+    <string name="recap_mute">පසුබිම් සංගීතය නිහඬ කරන්න</string>
+    <string name="recap_unmute">පසුබිම් සංගීතයේ ශබ්දය සක්‍රිය කරන්න</string>
+    <string name="recap_soundtrack_error">පසුබිම් සංගීතය ලබා ගත නොහැක</string>
+    <string name="recap_retry_soundtrack">පසුබිම් සංගීතය නැවත උත්සාහ කරන්න</string>
+    <string name="recap_soundtrack_loading">පසුබිම් සංගීතය ආරම්භ වෙමින්</string>
+    <string name="recap_streak_statement">ඔබේ දිගම අඛණ්ඩ සවන්දීම %1$s විය.</string>
+    <string name="recap_top_song">ඉහළම සින්දුව</string>
+    <string name="recap_top_artist">ඉහළම කලාකරුවා</string>
+    <string name="recap_top_album">ඉහළම ඇල්බමය</string>
+    <string name="recap_ranked_artist">%1$s · %2$s</string>
+    <string name="recap_top_artists_period">%1$s ඔබේ ඉහළම කලා කරුවන්</string>
+    <string name="recap_top_songs_period">%1$s ඔබේ ඉහළම සින්දු</string>
+    <string name="recap_top_albums_period">%1$s ඔබේ ඉහළම ඇල්බම්</string>
+    <string name="recap_months">ඔබේ වසර, මාසයෙන් මාසයට</string>
+    <string name="recap_habits">ඔබේ සවන්දීමේ රිද්මය</string>
+    <string name="recap_distinct_tracks">වෙනස් ගීත</string>
+    <string name="recap_active_days">සංගීතය සහිත දින</string>
+    <string name="recap_longest_streak">දිගම අඛණ්ඩ සවන්දීම</string>
+    <string name="recap_busiest_month">වඩාත්ම ක්‍රියාශීලී මාසය</string>
+    <string name="recap_weekday">වැඩිපුරම සවන් දුන් සතියේ දිනය</string>
+    <string name="recap_hour">වැඩිපුරම සවන් දුන් පැය</string>
+    <string name="recap_minutes_value">මිනිත්තු %1$s</string>
+    <string name="recap_month_listening">ඔබ %2$s මාසයේ මිනිත්තු %1$s ක් සවන් දුන්නා.</string>
+    <string name="recap_listening_minutes">මිනිත්තු %1$s</string>
+    <plurals name="recap_plays_value">
+        <item quantity="one">ප්ලේ %1$s</item>
+        <item quantity="other">ප්ලේ %1$s</item>
+    </plurals>
+    <plurals name="recap_days_value">
+        <item quantity="one">දින %1$s</item>
+        <item quantity="other">දින %1$s</item>
+    </plurals>
+    <string name="recap_summary">ඔබේ සංගීත සාරාංශය</string>
+    <string name="recap_choose_year">වසරක් තෝරන්න</string>
+    <string name="recap_previous">පෙර විශේෂ අවස්ථාව</string>
+    <string name="recap_next">ඊළඟ විශේෂ අවස්ථාව</string>
+    <string name="recap_progress">විශේෂ අවස්ථාව %1$d / %2$d</string>
+    <string name="recap_back">ආපසු</string>
+    <string name="recap_pause">විරාමය</string>
+    <string name="recap_loading">ඔබේ සවන්දීමේ ඉතිහාසය එකතු කරමින්</string>
+    <string name="recap_month_empty">මේ මාසයේ සංගීතයක් සටහන් වී නැත</string>
+    <string name="recap_load_error">ඔබේ සවන්දීමේ ඉතිහාසය පූරණය කළ නොහැකි විය.</string>
+    <string name="recap_action_error">මෙම ක්‍රියාව සම්පූර්ණ කළ නොහැකි විය. අයිතමය තවදුරටත් ලබා ගත නොහැකි විය හැක.</string>
+    <string name="recap_share_error">ඔබේ සාරාංශ රූපය බෙදාගත නොහැකි විය.</string>
+    <string name="recap_preparing_share">රූපය සූදානම් කරමින්</string>
+    <string name="recap_month_accessibility">%1$s, %2$s</string>
+    <string name="recap_future_month">තවම ලබා ගත නොහැක</string>
+    <string name="recap_ranked_by_time">සවන් දුන් කාලය අනුව ශ්‍රේණිගත කර ඇත</string>
+</resources>
