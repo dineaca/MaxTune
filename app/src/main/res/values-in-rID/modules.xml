@@ -21,7 +21,7 @@
     <string name="modules_add_menu_expanded">Opsi tambah ditampilkan</string>
     <string name="modules_add_menu_collapsed">Opsi tambah disembunyikan</string>
     <string name="modules_url">URL</string>
-    <string name="modules_url_hint">URL modul, deskriptor, atau katalog langsung</string>
+    <string name="modules_url_hint">URL modul, deskriptor, katalog, atau add-on HTTP langsung</string>
     <string name="modules_continue">Lanjutkan</string>
     <string name="modules_install">Pasang</string>
     <string name="modules_loading">Memuat modul…</string>
@@ -167,4 +167,12 @@
     <string name="modules_metadata_min_app">Versi API modul minimum</string>
     <string name="modules_metadata_runtime">Fitur runtime yang diperlukan</string>
     <string name="modules_link_failed">Tidak ada aplikasi yang dapat membuka tautan ini.</string>
+    <string name="modules_audio_quality">Kualitas audio modul</string>
+    <string name="modules_audio_quality_description">Diminta dari modul dan add-on HTTP yang tidak memiliki pengaturan kualitas sendiri.</string>
+    <string name="modules_audio_quality_lossless">Lossless</string>
+    <string name="modules_audio_quality_module_default">Bawaan modul</string>
+    <string name="modules_kind_http_addon">Add-on HTTP</string>
+    <string name="modules_addon_playback_only">Hanya pemutaran</string>
+    <string name="modules_addon_lossless_output">Hanya output kabel atau USB</string>
+    <string name="modules_bitchord_compatibility">Modul dan add-on HTTP yang dibuat untuk BitChord juga berfungsi di sini. Tambahkan dengan \"Tambah URL modul\", dan daftar modul BitChord dengan \"Tambah URL katalog\".</string>
 </resources>

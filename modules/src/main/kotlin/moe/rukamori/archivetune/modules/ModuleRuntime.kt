@@ -37,17 +37,22 @@ import java.util.concurrent.atomic.AtomicReference
 class ModuleRuntime(context: Context, private val http: ModuleHttpClient) {
     private companion object {
         const val MAX_LYRICS_BYTES = 1024 * 1024
-        const val MAX_ENGINES = 4
+        const val MAX_ENGINES = 6
     }
 
     private val applicationContext = context.applicationContext
     private val lock = Mutex()
     private val engines = LinkedHashMap<String, Engine>(8, 0.75f, true)
+    val addons = HttpAddonClient(http)
     private data class RequestProblem(val failure: ModuleFailure, val code: String)
     private class Engine(val source: String, val runtime: QuickJs, val manifest: ModuleManifest,
         val timers: ConcurrentHashMap<String, CompletableDeferred<Unit>>, val requestProblem: AtomicReference<RequestProblem?>,
         val host: ModuleExtensionHost) {
+        val mutex = Mutex()
+        @Volatile var retired = false
+        private val closed = java.util.concurrent.atomic.AtomicBoolean(false)
         fun close() {
+            if (!closed.compareAndSet(false, true)) return
             host.cancel()
             timers.values.forEach { it.complete(Unit) }
             timers.clear()
@@ -55,8 +60,14 @@ class ModuleRuntime(context: Context, private val http: ModuleHttpClient) {
         }
     }
 
+    /** Takes an engine out of service; one that is running a call is closed by that call when it finishes. */
+    private fun retire(engine: Engine) {
+        engine.retired = true
+        if (engine.mutex.tryLock()) try { engine.close() } finally { engine.mutex.unlock() }
+    }
+
     suspend fun inspect(source: String, origin: String): ModuleManifest =
-        withTimeoutOrNull(5_000) {
+        if (HttpAddon.isSource(source)) HttpAddon.manifest(HttpAddon.descriptor(source)) else withTimeoutOrNull(5_000) {
             withContext(Dispatchers.Default) {
                 lock.withLock {
                     val engine = create(source, origin)
@@ -68,8 +79,14 @@ class ModuleRuntime(context: Context, private val http: ModuleHttpClient) {
             }
         } ?: throw ModuleException(ModuleFailure.TIMEOUT)
 
-    suspend fun search(id: String, source: String, origin: String, query: String, settings: Map<String, String>, song: ModuleSong? = null): List<ModuleTrack> {
-        val result = call(id, source, origin, "searchTracks", JSONArray().put(query).put(10).put(context(settings, song = song)))
+    /** [onStart] runs once the module begins executing, after any wait for the module's previous call. */
+    suspend fun search(id: String, source: String, origin: String, query: String, settings: Map<String, String>, song: ModuleSong? = null,
+        onStart: (() -> Unit)? = null): List<ModuleTrack> {
+        if (HttpAddon.isSource(source)) {
+            onStart?.invoke()
+            return addons.search(HttpAddon.descriptor(source), query, settings, song)
+        }
+        val result = call(id, source, origin, "searchTracks", JSONArray().put(query).put(10).put(context(settings, song = song)), onStart)
         val tracks = when (result) {
             is JSONArray -> result
             is JSONObject -> result.optJSONArray("tracks")
@@ -99,6 +116,7 @@ class ModuleRuntime(context: Context, private val http: ModuleHttpClient) {
 
     suspend fun playbackError(id: String, source: String, origin: String, trackId: String, failure: ModulePlaybackFailure,
         settings: Map<String, String>, metadata: ModuleTrack? = null, song: ModuleSong? = null): ModulePlaybackDecision {
+        if (HttpAddon.isSource(source)) return ModulePlaybackDecision.Default
         val value = call(id, source, origin, "onPlaybackError",
             JSONArray().put(failure.json(trackId)).put(context(settings, metadata, song)))
         val decision = when (value) {
@@ -118,7 +136,8 @@ class ModuleRuntime(context: Context, private val http: ModuleHttpClient) {
 
     suspend fun stream(id: String, source: String, origin: String, trackId: String, settings: Map<String, String>, metadata: ModuleTrack? = null,
         song: ModuleSong? = null, retry: ModulePlaybackFailure? = null): ModuleStream {
-        val quality = settings["quality"]?.let(::parseJsonValue) ?: JSONObject.NULL
+        if (HttpAddon.isSource(source)) return addons.stream(HttpAddon.descriptor(source), trackId, settings)
+        val quality =settings["quality"]?.let(::parseJsonValue) ?: JSONObject.NULL
         val value = call(id, source, origin, "getTrackStreamUrl", JSONArray().put(trackId).put(quality)
             .put(context(settings, metadata, song).apply { retry?.let { put("playbackError", it.json(trackId)) } })) as? JSONObject
             ?: throw ModuleException(ModuleFailure.EXECUTION, stage = ModuleLoadStage.PROVIDER, diagnosticCode = "INVALID_STREAM_RESULT")
@@ -255,22 +274,41 @@ class ModuleRuntime(context: Context, private val http: ModuleHttpClient) {
     }
 
     suspend fun unload(id: String) {
-        lock.withLock { engines.keys.filter { it == id || it.startsWith("$id:") }.forEach { engines.remove(it)?.close() } }
+        lock.withLock { engines.keys.filter { it == id || it.startsWith("$id:") }.forEach { key -> engines.remove(key)?.let { retire(it) } } }
     }
 
-    private suspend fun call(id: String, source: String, origin: String, function: String, args: JSONArray): Any = withContext(Dispatchers.Default) {
-        lock.withLock {
-            var engine = engines[id]
-            if (engine?.source != source) {
-                engines.remove(id)?.close()
-                engine = create(source, origin, id)
-                engines[id] = engine
-                while (engines.size > MAX_ENGINES) engines.remove(engines.keys.first())?.close()
+    /**
+     * Runs one provider function. The engine table is guarded by [lock], while each engine has its own
+     * mutex, so different modules run concurrently and calls to the same module stay sequential.
+     */
+    private suspend fun call(id: String, source: String, origin: String, function: String, args: JSONArray,
+        onStart: (() -> Unit)? = null): Any = withContext(Dispatchers.Default) {
+        var result: Any = Retired
+        while (result === Retired) {
+            val session = lock.withLock {
+                engines[id]?.takeIf { it.source == source && !it.retired } ?: run {
+                    engines.remove(id)?.let { retire(it) }
+                    create(source, origin, id).also { created ->
+                        engines[id] = created
+                        while (engines.size > MAX_ENGINES) engines.remove(engines.keys.first())?.let { retire(it) }
+                    }
+                }
             }
-            val session = checkNotNull(engine)
+            result = session.mutex.withLock {
+                if (session.retired) { session.close(); Retired }
+                else try { onStart?.invoke(); callEngine(session, function, args) } finally { if (session.retired) session.close() }
+            }
+            if (session.retired && session.mutex.tryLock()) try { session.close() } finally { session.mutex.unlock() }
+        }
+        result
+    }
+
+    private object Retired
+
+    private suspend fun callEngine(session: Engine, function: String, args: JSONArray): Any {
             val runtime = session.runtime
             session.requestProblem.set(null)
-            try {
+            return try {
                 evaluate(runtime, session.host,
                     """
                     globalThis.__moduleResult = null;
@@ -334,7 +372,7 @@ class ModuleRuntime(context: Context, private val http: ModuleHttpClient) {
                 }
                 value
             } catch (error: Throwable) {
-                closeAfterFailure(error) { engines.remove(id)?.close() }
+                closeAfterFailure(error) { session.retired = true; session.close() }
                 when (error) {
                     is CancellationException -> throw error
                     is ModuleException -> throw error
@@ -344,7 +382,6 @@ class ModuleRuntime(context: Context, private val http: ModuleHttpClient) {
                     else -> throw error
                 }
             }
-        }
     }
 
     private suspend fun create(source: String, origin: String, installation: String? = null): Engine {

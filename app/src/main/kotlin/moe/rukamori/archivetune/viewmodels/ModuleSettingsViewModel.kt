@@ -103,7 +103,7 @@ data class ModuleSettingsUiModel(val enabled: Boolean, val rows: ImmutableList<M
     val enabledCount: Int, val tab: Int, val page: ModuleSettingsPage, val module: ModuleDetailUi?, val catalog: ModuleCatalogDetailUi?,
     val dialog: ModuleSettingsDialog?, val url: String, val review: ModuleReviewUi?, val busy: String?,
     @param:StringRes val message: Int?, val messageIsError: Boolean, val menu: String?, val failure: ModuleOperationFailureUi?,
-    val metadataEditor: ModuleMetadataEditorUi?)
+    val metadataEditor: ModuleMetadataEditorUi?, val audioQuality: String = ModuleRegistry.AUDIO_QUALITY_LOSSLESS)
 
 sealed interface ModuleSettingsAction {
     data class EditMetadata(val id: String) : ModuleSettingsAction
@@ -122,6 +122,7 @@ sealed interface ModuleSettingsAction {
     data object Dismiss : ModuleSettingsAction
     data object Confirm : ModuleSettingsAction
     data class SetEnabled(val value: Boolean) : ModuleSettingsAction
+    data class SetAudioQuality(val value: String) : ModuleSettingsAction
     data class Enable(val id: String, val value: Boolean) : ModuleSettingsAction
     data class OpenModule(val id: String) : ModuleSettingsAction
     data class OpenCatalog(val id: String) : ModuleSettingsAction
@@ -319,6 +320,7 @@ class ModuleSettingsViewModel @Inject constructor(private val useCases: ModuleSe
                         if (pending == null) message = R.string.modules_no_updates
                     }
                     is ModuleSettingsAction.SetEnabled -> useCases.setEnabled(action.value)
+                    is ModuleSettingsAction.SetAudioQuality -> useCases.setAudioQuality(action.value)
                     is ModuleSettingsAction.Enable -> useCases.enable(action.id, action.value)
                     ModuleSettingsAction.CommitOrder -> draftOrder?.let { useCases.reorder(it) }
                     ModuleSettingsAction.Save -> {
@@ -408,7 +410,7 @@ class ModuleSettingsViewModel @Inject constructor(private val useCases: ModuleSe
                 listOf(module.displayAuthor, module.manifest.version).filter(String::isNotBlank).joinToString(" \u00b7 "),
                 module.enabled, index + 1, if (busy == module.id) R.string.modules_checking else statusResource((result.playback ?: result.check)?.status),
                 module.updateUrl.isNotBlank(), busy != module.id && result.playback != null,
-                qualityTags(module.manifest.labels, module.manifest.settings), capabilities(module.manifest.capabilities), module.manifest.icon)
+                ImmutableList.copyOf(kindTags(module) + qualityTags(module.manifest.labels, module.manifest.settings)), capabilities(module.manifest.capabilities), module.manifest.icon)
         }
         val catalogs = registry.catalogs.map { ModuleCatalogRowUi(it.id, it.name, safeOrigin(it.url), date(it.refreshedAtMs), it.entries.size) }
         val selected = modules.firstOrNull { it.id == selectedId }
@@ -453,7 +455,7 @@ class ModuleSettingsViewModel @Inject constructor(private val useCases: ModuleSe
             null -> null
         }
         val model = ModuleSettingsUiModel(registry.enabled, ImmutableList.copyOf(rows), ImmutableList.copyOf(catalogs), modules.count { it.enabled },
-            tab, page, module, catalog, dialog, url, review, busy, message, messageIsError, menu, operationFailure, metadataEditor())
+            tab, page, module, catalog, dialog, url, review, busy, message, messageIsError, menu, operationFailure, metadataEditor(), registry.audioQuality)
         mutableState.value = if (modules.isEmpty() && registry.catalogs.isEmpty() && page == ModuleSettingsPage.HOME) ModuleSettingsState.Empty(model) else ModuleSettingsState.Success(model)
     }
 
@@ -472,6 +474,14 @@ class ModuleSettingsViewModel @Inject constructor(private val useCases: ModuleSe
         if (manifest.minAppVersion.isNotBlank()) add(ModuleInfoUi(R.string.modules_metadata_min_app, manifest.minAppVersion))
         if (manifest.requiredRuntimeFeatures.isNotEmpty()) add(ModuleInfoUi(R.string.modules_metadata_runtime, manifest.requiredRuntimeFeatures.joinToString()))
     })
+
+    /** Badges for an HTTP addon and the limits its manifest declares. */
+    private fun kindTags(module: InstalledModule): List<Int> {
+        val addon = module.httpAddon ?: return emptyList()
+        return listOfNotNull(R.string.modules_kind_http_addon,
+            R.string.modules_addon_playback_only.takeUnless { addon.allowDownloads },
+            R.string.modules_addon_lossless_output.takeIf { addon.requiresLosslessOutput })
+    }
 
     private fun qualityTags(labels: List<String>, settings: List<ModuleSetting>): ImmutableList<Int> =
         ImmutableList.copyOf(useCases.qualityTags(labels, settings).map { tag ->

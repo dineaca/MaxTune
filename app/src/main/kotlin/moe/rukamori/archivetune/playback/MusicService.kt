@@ -10430,7 +10430,32 @@ class MusicService :
                 downloadUtil.downloadManager.downloadIndex.getDownload(id)?.state == androidx.media3.exoplayer.offline.Download.STATE_COMPLETED
             },
             selected = ::onModuleSourceOutcome,
+            prepareFallback = ::prepareModuleFallbackStream,
         )
+
+    /** Resolves the YouTube stream of [mediaItem] in the background while a slow module lookup is still running. */
+    private fun prepareModuleFallbackStream(mediaItem: MediaItem) {
+        val mediaId = mediaItem.mediaId.takeIf { it.isNotBlank() && !it.isLocalMediaId() } ?: return
+        scope.launch(Dispatchers.IO) {
+            try {
+                val lowDataModeActive = isLowDataModeActive()
+                resolveAudioStream.preload(
+                    AudioStreamRequest(
+                        mediaId = mediaId,
+                        quality = if (lowDataModeActive) AudioQuality.LOW else audioQuality,
+                        networkMetered = lowDataModeActive,
+                        purpose = StreamPurpose.PLAYBACK,
+                        authState = YouTube.currentPlaybackAuthState(),
+                        allowModules = false,
+                    ),
+                )
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                Timber.tag(TAG).d(error, "Module fallback stream preparation failed for %s", mediaId)
+            }
+        }
+    }
 
     private fun onModuleSourceOutcome(mediaId: String, outcome: ModuleSourceOutcome) {
         moduleSourceOutcomes[mediaId] = outcome

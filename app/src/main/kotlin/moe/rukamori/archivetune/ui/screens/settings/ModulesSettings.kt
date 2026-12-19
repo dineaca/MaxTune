@@ -248,11 +248,23 @@ private fun ModuleHome(model: ModuleSettingsUiModel, listState: LazyListState, o
             verticalArrangement = Arrangement.spacedBy(ModuleSettingsLayout.CardGap),
         ) {
             item(key = "master", contentType = "control") { ModuleControlDeck(model, onAction, moduleItemMotion()) }
+            if (model.tab == 0 && model.rows.isNotEmpty()) item(key = "audio_quality", contentType = "audio_quality") {
+                ModuleAudioQuality(model, onAction, moduleItemMotion())
+            }
             item(key = "tabs", contentType = "tabs") { ModuleTabs(model, onAction, moduleItemMotion().padding(vertical = 8.dp)) }
             if (model.message != null || model.busy != null) item(key = "message", contentType = "message") {
                 ModuleMessage(model, onAction, moduleItemMotion())
             }
             if (model.tab == 0) {
+                item(key = "bitchord_hint", contentType = "hint") {
+                    Row(moduleItemMotion().fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(painterResource(R.drawable.info), contentDescription = null, modifier = Modifier.size(18.dp),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(stringResource(R.string.modules_bitchord_compatibility), style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
                 if (model.rows.size > 1) item(key = "order_hint", contentType = "hint") {
                     Row(moduleItemMotion().fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
                         horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -339,6 +351,40 @@ private fun ModuleControlDeck(model: ModuleSettingsUiModel, onAction: (ModuleSet
                 ModuleStat(model.enabledCount, R.string.modules_provider_enabled, enabled, Modifier.weight(1f))
                 ModuleStat(model.rows.size, R.string.modules_installed, enabled, Modifier.weight(1f))
                 ModuleStat(model.catalogs.size, R.string.modules_catalogs, enabled, Modifier.weight(1f))
+            }
+        }
+    }
+}
+
+@Composable
+private fun ModuleAudioQuality(model: ModuleSettingsUiModel, onAction: (ModuleSettingsAction) -> Unit, modifier: Modifier) {
+    val options = listOf(
+        moe.rukamori.archivetune.modules.ModuleRegistry.AUDIO_QUALITY_LOSSLESS to R.string.modules_audio_quality_lossless,
+        moe.rukamori.archivetune.modules.ModuleRegistry.AUDIO_QUALITY_HIGH to R.string.audio_quality_high,
+        moe.rukamori.archivetune.modules.ModuleRegistry.AUDIO_QUALITY_LOW to R.string.audio_quality_low,
+        moe.rukamori.archivetune.modules.ModuleRegistry.AUDIO_QUALITY_MODULE_DEFAULT to R.string.modules_audio_quality_module_default,
+    )
+    Surface(modifier.fillMaxWidth(), shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
+        Column(Modifier.fillMaxWidth().padding(ModuleSettingsLayout.HeroPadding), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(stringResource(R.string.modules_audio_quality), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.modules_audio_quality_description), style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Row(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
+                options.forEachIndexed { index, (value, label) ->
+                    val checked = model.audioQuality == value
+                    ToggleButton(checked = checked, onCheckedChange = { if (!checked) onAction(ModuleSettingsAction.SetAudioQuality(value)) },
+                        enabled = model.busy == null,
+                        shapes = when (index) {
+                            0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+                            options.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
+                            else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+                        },
+                        modifier = Modifier.weight(1f).heightIn(min = ButtonDefaults.MinHeight)
+                            .semantics { role = Role.RadioButton; selected = checked }) {
+                        Text(stringResource(label), style = MaterialTheme.typography.labelMedium, maxLines = 2,
+                            overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+                    }
+                }
             }
         }
     }

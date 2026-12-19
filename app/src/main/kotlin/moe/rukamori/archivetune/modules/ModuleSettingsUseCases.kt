@@ -34,6 +34,7 @@ class ModuleSettingsUseCases @Inject constructor(
     }
     suspend fun snapshot() = repository.snapshot()
     suspend fun setEnabled(value: Boolean) = repository.setEnabled(value)
+    suspend fun setAudioQuality(value: String) = repository.setAudioQuality(value)
     suspend fun enable(id: String, value: Boolean) = repository.setModuleEnabled(id, value)
     suspend fun reorder(ids: List<String>) = repository.reorder(ids)
     suspend fun remove(id: String, catalog: Boolean) = if (catalog) repository.removeCatalog(id) else repository.removeModule(id)

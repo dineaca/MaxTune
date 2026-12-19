@@ -21,7 +21,7 @@
     <string name="modules_add_menu_expanded">योजन-विकल्पाः दर्शिताः</string>
     <string name="modules_add_menu_collapsed">योजन-विकल्पाः गोपिताः</string>
     <string name="modules_url">URL</string>
-    <string name="modules_url_hint">प्रत्यक्ष-मॉड्यूल्, वर्णक, अथवा सूचीपत्र-URL</string>
+    <string name="modules_url_hint">प्रत्यक्ष-मॉड्यूल्, वर्णक, सूचीपत्र, अथवा HTTP-योजक-URL</string>
     <string name="modules_continue">अनुवर्तताम्</string>
     <string name="modules_install">स्थापयतु</string>
     <string name="modules_loading">मॉड्यूल् आरोप्यते…</string>
@@ -167,4 +167,12 @@
     <string name="modules_metadata_min_app">न्यूनतम-मॉड्यूल्-API-संस्करणम्</string>
     <string name="modules_metadata_runtime">आवश्यक-रनटाइम्-सुविधाः</string>
     <string name="modules_link_failed">कोऽपि अनुप्रयोगः एतं सम्पर्कम् उद्घाटयितुं न शक्तः।</string>
+    <string name="modules_audio_quality">मॉड्यूल्-श्रव्यगुणवत्ता</string>
+    <string name="modules_audio_quality_description">येषां मॉड्यूल्स्-HTTP-योजकानां स्वकीयं गुणवत्ता-सेटिङ्ग् नास्ति, तेभ्यः याच्यते।</string>
+    <string name="modules_audio_quality_lossless">हानिरहिता</string>
+    <string name="modules_audio_quality_module_default">मॉड्यूल्-पूर्वनिर्धारितम्</string>
+    <string name="modules_kind_http_addon">HTTP-योजकम्</string>
+    <string name="modules_addon_playback_only">केवलं वादनम्</string>
+    <string name="modules_addon_lossless_output">केवलं तारयुक्तः वा USB-निर्गमः</string>
+    <string name="modules_bitchord_compatibility">BitChord-निमित्तं निर्मिताः मॉड्यूल्स् HTTP-योजकानि च अत्रापि कार्यं कुर्वन्ति। तानि \"मॉड्यूल्-URL योजयतु\" इत्यनेन, BitChord-मॉड्यूल्-सूचीः \"सूचीपत्र-URL योजयतु\" इत्यनेन च योजयतु।</string>
 </resources>

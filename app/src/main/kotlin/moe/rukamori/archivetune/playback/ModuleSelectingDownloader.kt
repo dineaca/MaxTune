@@ -22,6 +22,7 @@ import kotlinx.coroutines.withTimeout
 import moe.rukamori.archivetune.modules.ModuleDownloadRepository
 import moe.rukamori.archivetune.modules.ModuleMediaStorage
 import moe.rukamori.archivetune.modules.ResolveModuleAudioUseCase
+import moe.rukamori.archivetune.modules.httpAddon
 import java.util.concurrent.ExecutionException
 
 internal class ModuleSelectingDownloader(
@@ -44,8 +45,8 @@ internal class ModuleSelectingDownloader(
         }
         try {
             val selection = await {
-                val pinned = bindings.find(request.id)
-                val audio = if (pinned != null) withTimeout(15_000) { resolver.refresh(pinned) } else resolver.resolve(request.id)
+                val pinned = bindings.find(request.id)?.takeIf { it.module.httpAddon?.allowDownloads != false }
+                val audio = if (pinned != null) withTimeout(15_000) { resolver.refresh(pinned) } else resolver.resolve(request.id, forDownload = true)
                 if (audio != null) { bindings.put(audio); storage.record(audio) }
                 audio
             }

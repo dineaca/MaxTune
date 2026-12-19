@@ -21,7 +21,7 @@
     <string name="modules_add_menu_expanded">Əlavə etmə seçimləri göstərilir</string>
     <string name="modules_add_menu_collapsed">Əlavə etmə seçimləri gizlədilib</string>
     <string name="modules_url">URL</string>
-    <string name="modules_url_hint">Birbaşa modul, deskriptor və ya kataloq URL-i</string>
+    <string name="modules_url_hint">Birbaşa modul, deskriptor, kataloq və ya HTTP əlavəsi URL-i</string>
     <string name="modules_continue">Davam et</string>
     <string name="modules_install">Quraşdır</string>
     <string name="modules_loading">Modul yüklənir…</string>
@@ -167,4 +167,12 @@
     <string name="modules_metadata_min_app">Minimum modul API versiyası</string>
     <string name="modules_metadata_runtime">Tələb olunan icra mühiti funksiyaları</string>
     <string name="modules_link_failed">Bu keçidi heç bir tətbiq aça bilmədi.</string>
+    <string name="modules_audio_quality">Modul audio keyfiyyəti</string>
+    <string name="modules_audio_quality_description">Öz keyfiyyət parametri olmayan modullardan və HTTP əlavələrindən tələb olunur.</string>
+    <string name="modules_audio_quality_lossless">İtkisiz</string>
+    <string name="modules_audio_quality_module_default">Modul standartı</string>
+    <string name="modules_kind_http_addon">HTTP əlavəsi</string>
+    <string name="modules_addon_playback_only">Yalnız oxutma</string>
+    <string name="modules_addon_lossless_output">Yalnız naqilli və ya USB çıxış</string>
+    <string name="modules_bitchord_compatibility">BitChord üçün hazırlanmış modullar və HTTP əlavələri burada da işləyir. Onları «Modul URL-i əlavə et» ilə, BitChord modul siyahılarını isə «Kataloq URL-i əlavə et» ilə əlavə edin.</string>
 </resources>

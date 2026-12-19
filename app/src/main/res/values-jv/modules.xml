@@ -21,7 +21,7 @@
     <string name="modules_add_menu_expanded">Pilihan tambah ditampilake</string>
     <string name="modules_add_menu_collapsed">Pilihan tambah didhelikake</string>
     <string name="modules_url">URL</string>
-    <string name="modules_url_hint">URL modul, deskriptor, utawa katalog langsung</string>
+    <string name="modules_url_hint">URL modul, deskriptor, katalog, utawa add-on HTTP langsung</string>
     <string name="modules_continue">Terusake</string>
     <string name="modules_install">Pasang</string>
     <string name="modules_loading">Ngemot modul…</string>
@@ -167,4 +167,12 @@
     <string name="modules_metadata_min_app">Versi API modul minimal</string>
     <string name="modules_metadata_runtime">Fitur runtime sing dibutuhake</string>
     <string name="modules_link_failed">Ora ana aplikasi sing bisa mbukak pranala iki.</string>
+    <string name="modules_audio_quality">Kualitas audio modul</string>
+    <string name="modules_audio_quality_description">Dijaluk saka modul lan add-on HTTP sing ora duwe setelan kualitas dhewe.</string>
+    <string name="modules_audio_quality_lossless">Lossless</string>
+    <string name="modules_audio_quality_module_default">Gawan modul</string>
+    <string name="modules_kind_http_addon">Add-on HTTP</string>
+    <string name="modules_addon_playback_only">Mung puter</string>
+    <string name="modules_addon_lossless_output">Mung output kabel utawa USB</string>
+    <string name="modules_bitchord_compatibility">Modul lan add-on HTTP sing digawe kanggo BitChord uga bisa dienggo ing kene. Tambahna nganggo \"Tambah URL modul\", lan dhaptar modul BitChord nganggo \"Tambah URL katalog\".</string>
 </resources>

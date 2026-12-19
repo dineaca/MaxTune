@@ -21,7 +21,7 @@
     <string name="modules_add_menu_expanded">추가 옵션 표시됨</string>
     <string name="modules_add_menu_collapsed">추가 옵션 숨겨짐</string>
     <string name="modules_url">URL</string>
-    <string name="modules_url_hint">모듈, 디스크립터 또는 카탈로그의 직접 URL</string>
+    <string name="modules_url_hint">모듈, 디스크립터, 카탈로그 또는 HTTP 애드온의 직접 URL</string>
     <string name="modules_continue">계속</string>
     <string name="modules_install">설치</string>
     <string name="modules_loading">모듈 불러오는 중…</string>
@@ -167,4 +167,12 @@
     <string name="modules_metadata_min_app">최소 모듈 API 버전</string>
     <string name="modules_metadata_runtime">필요한 런타임 기능</string>
     <string name="modules_link_failed">이 링크를 열 수 있는 앱이 없습니다.</string>
+    <string name="modules_audio_quality">모듈 오디오 품질</string>
+    <string name="modules_audio_quality_description">자체 품질 설정이 없는 모듈과 HTTP 애드온에 요청됩니다.</string>
+    <string name="modules_audio_quality_lossless">무손실</string>
+    <string name="modules_audio_quality_module_default">모듈 기본값</string>
+    <string name="modules_kind_http_addon">HTTP 애드온</string>
+    <string name="modules_addon_playback_only">재생 전용</string>
+    <string name="modules_addon_lossless_output">유선 또는 USB 출력 전용</string>
+    <string name="modules_bitchord_compatibility">BitChord용으로 만든 모듈과 HTTP 애드온도 여기서 사용할 수 있습니다. \'모듈 URL 추가\'로 추가하고, BitChord 모듈 목록은 \'카탈로그 URL 추가\'로 추가하세요.</string>
 </resources>

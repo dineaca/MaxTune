@@ -21,7 +21,7 @@
     <string name="modules_add_menu_expanded">जोड़ने के विकल्प दिख रहे हैं</string>
     <string name="modules_add_menu_collapsed">जोड़ने के विकल्प छिपे हैं</string>
     <string name="modules_url">URL</string>
-    <string name="modules_url_hint">सीधा मॉड्यूल, डिस्क्रिप्टर या कैटलॉग URL</string>
+    <string name="modules_url_hint">सीधा मॉड्यूल, डिस्क्रिप्टर, कैटलॉग या HTTP ऐड-ऑन URL</string>
     <string name="modules_continue">जारी रखें</string>
     <string name="modules_install">इंस्टॉल करें</string>
     <string name="modules_loading">मॉड्यूल लोड हो रहा है…</string>
@@ -167,4 +167,12 @@
     <string name="modules_metadata_min_app">न्यूनतम मॉड्यूल API संस्करण</string>
     <string name="modules_metadata_runtime">आवश्यक रनटाइम सुविधाएं</string>
     <string name="modules_link_failed">कोई भी ऐप यह लिंक नहीं खोल सका।</string>
+    <string name="modules_audio_quality">मॉड्यूल ऑडियो गुणवत्ता</string>
+    <string name="modules_audio_quality_description">उन मॉड्यूल और HTTP ऐड-ऑन से मांगी जाती है जिनकी अपनी कोई गुणवत्ता सेटिंग नहीं है।</string>
+    <string name="modules_audio_quality_lossless">लॉसलेस</string>
+    <string name="modules_audio_quality_module_default">मॉड्यूल डिफ़ॉल्ट</string>
+    <string name="modules_kind_http_addon">HTTP ऐड-ऑन</string>
+    <string name="modules_addon_playback_only">केवल प्लेबैक</string>
+    <string name="modules_addon_lossless_output">केवल वायर्ड या USB आउटपुट</string>
+    <string name="modules_bitchord_compatibility">BitChord के लिए बने मॉड्यूल और HTTP ऐड-ऑन यहाँ भी काम करते हैं। उन्हें \"मॉड्यूल URL जोड़ें\" से जोड़ें, और BitChord मॉड्यूल सूचियों को \"कैटलॉग URL जोड़ें\" से।</string>
 </resources>

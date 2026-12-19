@@ -21,7 +21,7 @@
     <string name="modules_add_menu_expanded">Opțiuni de adăugare afișate</string>
     <string name="modules_add_menu_collapsed">Opțiuni de adăugare ascunse</string>
     <string name="modules_url">URL</string>
-    <string name="modules_url_hint">URL direct al unui modul, descriptor sau catalog</string>
+    <string name="modules_url_hint">URL direct al unui modul, descriptor, catalog sau supliment HTTP</string>
     <string name="modules_continue">Continuă</string>
     <string name="modules_install">Instalează</string>
     <string name="modules_loading">Se încarcă modulul…</string>
@@ -167,4 +167,12 @@
     <string name="modules_metadata_min_app">Versiunea minimă a API-ului de module</string>
     <string name="modules_metadata_runtime">Funcționalități de rulare necesare</string>
     <string name="modules_link_failed">Nicio aplicație nu poate deschide acest link.</string>
+    <string name="modules_audio_quality">Calitatea audio a modulelor</string>
+    <string name="modules_audio_quality_description">Solicitată de la modulele și suplimentele HTTP care nu au propria setare de calitate.</string>
+    <string name="modules_audio_quality_lossless">Fără pierderi</string>
+    <string name="modules_audio_quality_module_default">Implicit al modulului</string>
+    <string name="modules_kind_http_addon">Supliment HTTP</string>
+    <string name="modules_addon_playback_only">Doar redare</string>
+    <string name="modules_addon_lossless_output">Doar ieșire prin cablu sau USB</string>
+    <string name="modules_bitchord_compatibility">Modulele și suplimentele HTTP create pentru BitChord funcționează și aici. Adaugă-le cu „Adaugă URL de modul”, iar listele de module BitChord cu „Adaugă URL de catalog”.</string>
 </resources>

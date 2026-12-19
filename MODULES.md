@@ -282,7 +282,12 @@ enum. If the exact key `quality` is declared, its configured value is also passe
 as the second argument of `getTrackStreamUrl`. Null is passed as `undefined` in
 that argument. Other quality-related fields remain available through context.
 
-When there is no quality setting, the script uses its service's own default.
+When there is no `quality` setting, MaxTune sends the *Module audio quality*
+chosen in Settings › Modules, one of `"LOSSLESS"`, `"HIGH"` or `"LOW"`, both as
+the second argument of `getTrackStreamUrl` and as `context.settings.quality.value`
+in search and stream calls. This matches the BitChord module convention. When the
+user picks *Module default*, nothing is sent and the script uses its service's
+own default.
 YouTube Wi-Fi/mobile quality preferences and low-data quality reductions do not
 change module arguments or settings. General connectivity restrictions still
 apply. Saved module configuration changes invalidate that module's resolutions,
@@ -624,7 +629,8 @@ There is no browser cookie jar or interactive OAuth UI supplied to modules.
 | Resource | Current limit |
 | --- | --- |
 | Initialization inspection | 5 seconds |
-| Search, matching, and stream resolution for one module | 15 seconds combined |
+| Search for one module | 8 seconds at first, then adapted to the module's recent timing between 4 and 10 seconds |
+| Stream resolution for one module | 12 seconds at first, then adapted between 5 and 15 seconds |
 | Entire ordered module resolution sequence | 30 seconds |
 | QuickJS memory / stack | 32 MiB / 1 MiB per engine |
 | Fetch request body / response body | 8 MiB each |
@@ -1032,3 +1038,29 @@ The implementation references are [package validation](modules/src/main/kotlin/m
 [runtime and result normalization](modules/src/main/kotlin/moe/rukamori/archivetune/modules/ModuleRuntime.kt),
 [host bindings](modules/src/main/assets/module-host.js), and
 [model/setting contracts](modules/src/main/kotlin/moe/rukamori/archivetune/modules/ModuleModels.kt).
+
+## Resolution order, caching, and HTTP addons
+
+Searches start for all enabled audio modules at once and are awaited in the
+installed order, so a module lower in the list is ready when one above it finds
+no match. Only the chosen candidate's stream is resolved. A search that has not
+started running is cancelled once a module above it succeeds.
+
+A song that a module searched without an acceptable match is not searched on
+that module again for six hours, also after a restart. Updating the module,
+saving its settings, changing the *Module audio quality*, a successful check, or
+signing in asks it again. A module that fails or times out three times in a row
+is skipped for two minutes, and for longer while it keeps failing.
+
+When a module lookup takes longer than 1.5 seconds, the YouTube stream is
+prepared alongside it, so falling back to YouTube adds no extra wait.
+
+HTTP addons that follow the BitChord addon protocol can be added with *Add module
+URL*, using their base address or their `manifest.json` address. MaxTune reads
+`{base}/manifest.json`, searches `{base}/search?q=` with `title` and `artist`, and
+resolves `{base}/stream/{id}`. The addon's declared settings become the module's
+settings and are sent as query parameters on every request. `allowDownloads: 0`
+keeps the addon to playback, and `checkValidLossless: 1` uses it only while a
+wired, USB, HDMI, or line output is connected. Only HTTPS addresses are accepted,
+encrypted streams are refused, and addons that require `bitchordAuth` app
+attestation are not supported.

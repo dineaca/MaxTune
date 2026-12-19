@@ -1557,6 +1557,13 @@ val settingsSearchIndex: List<SettingsSearchEntry> =
             route = "settings/modules",
         ),
         SettingsSearchEntry(
+            key = "settings/modules/modules_audio_quality",
+            titleRes = R.string.modules_audio_quality,
+            summaryRes = R.string.modules_audio_quality_description,
+            screenTitleRes = R.string.modules_title,
+            route = "settings/modules",
+        ),
+        SettingsSearchEntry(
             key = "settings/ai_integration/ai_custom_endpoint",
             titleRes = R.string.ai_custom_endpoint,
             screenTitleRes = R.string.settings_ai_features_title,

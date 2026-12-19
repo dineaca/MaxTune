@@ -66,7 +66,21 @@ data class ModuleRegistry(
     val modules: List<InstalledModule> = emptyList(),
     val catalogs: List<SavedModuleCatalog> = emptyList(),
     val revision: String = UUID.randomUUID().toString(),
-)
+    val audioQuality: String = AUDIO_QUALITY_LOSSLESS,
+) {
+    companion object {
+        const val AUDIO_QUALITY_LOSSLESS = "LOSSLESS"
+        const val AUDIO_QUALITY_HIGH = "HIGH"
+        const val AUDIO_QUALITY_LOW = "LOW"
+        /** Sends no quality, so a module without its own quality setting uses its service's default. */
+        const val AUDIO_QUALITY_MODULE_DEFAULT = ""
+        val audioQualities = listOf(AUDIO_QUALITY_LOSSLESS, AUDIO_QUALITY_HIGH, AUDIO_QUALITY_LOW, AUDIO_QUALITY_MODULE_DEFAULT)
+    }
+}
+
+/** The HTTP addon behind an installed module, or null for a JavaScript module. */
+val InstalledModule.httpAddon: HttpAddonDescriptor?
+    get() = if (HttpAddon.isSource(source)) try { HttpAddon.descriptor(source) } catch (_: ModuleException) { null } else null
 
 sealed interface ModuleImport {
     data class Provider(val document: ModuleDocument, val replacementId: String?) : ModuleImport
@@ -90,6 +104,11 @@ class ModuleRepository @Inject constructor(@ApplicationContext private val conte
     }
 
     suspend fun setEnabled(value: Boolean) = change { it.copy(enabled = value) }
+
+    suspend fun setAudioQuality(value: String) {
+        require(value in ModuleRegistry.audioQualities)
+        change { it.copy(audioQuality = value) }
+    }
 
     suspend fun setModuleEnabled(id: String, value: Boolean) = change { registry ->
         registry.copy(modules = registry.modules.map { if (it.id == id) it.copy(enabled = value) else it })
@@ -134,6 +153,26 @@ class ModuleRepository @Inject constructor(@ApplicationContext private val conte
     }
 
     suspend fun importUrl(url: String, replacementId: String? = null, expectedDigest: String = ""): ModuleImport = try {
+        importDocument(url, replacementId, expectedDigest)
+    } catch (error: ModuleException) {
+        if (error.failure == ModuleFailure.INTEGRITY || expectedDigest.isNotBlank()) throw error
+        addon(url, replacementId) ?: throw error
+    }
+
+    /** Reads [url] as an HTTP addon when it is not a module, descriptor or catalog document. */
+    private suspend fun addon(url: String, replacementId: String?): ModuleImport.Provider? {
+        val address = url.trim()
+        if (!address.startsWith("https://", ignoreCase = true)) return null
+        val descriptor = try { runtime.addons.identify(address) }
+        catch (error: CancellationException) { throw error }
+        catch (error: ModuleException) { if (error.failure == ModuleFailure.UNSUPPORTED) throw error else null }
+        catch (_: Exception) { null } ?: return null
+        val source = HttpAddon.source(descriptor)
+        return ModuleImport.Provider(ModuleDocument(source, descriptor.baseUrl, runtime.inspect(source, descriptor.baseUrl),
+            ModuleHttpClient.webUrl(address)), replacementId)
+    }
+
+    private suspend fun importDocument(url: String, replacementId: String?, expectedDigest: String): ModuleImport = try {
         if (expectedDigest.isNotBlank() && !Regex("[0-9a-f]{64}").matches(expectedDigest)) throw ModuleException(ModuleFailure.INVALID_DOCUMENT)
         val (bytes, origin) = http.source(url.trim())
         if (expectedDigest.isNotBlank()) {
@@ -191,6 +230,7 @@ class ModuleRepository @Inject constructor(@ApplicationContext private val conte
     suspend fun check(module: InstalledModule) {
         validateConfiguration(module.manifest, module.configuration)
         runtime.inspect(module.source, module.origin)
+        module.httpAddon?.let { runtime.addons.check(it) }
         if (module.manifest.authentication) runtime.checkAuthorization(module.id, module.source, module.origin)
     }
 
@@ -247,6 +287,12 @@ class ModuleRepository @Inject constructor(@ApplicationContext private val conte
                 return@withContext ModuleImport.Provider(ModuleDocument(source, origin, runtime.inspect(source, origin)), replacementId)
             }
             val target = json.optString("download").ifBlank { json.optString("download_url") }.ifBlank { json.optString("url") }
+            if (origin.isNotBlank() && HttpAddon.looksLikeManifest(json, strict = target.isNotBlank())) {
+                HttpAddon.requireUsable(json)
+                val descriptor = HttpAddonDescriptor(HttpAddon.normalizeBase(origin), json)
+                val source = HttpAddon.source(descriptor)
+                return@withContext ModuleImport.Provider(ModuleDocument(source, descriptor.baseUrl, runtime.inspect(source, descriptor.baseUrl)), replacementId)
+            }
             if (target.isBlank()) throw ModuleException(ModuleFailure.UNSUPPORTED)
             val (source, address) = http.source(ModuleHttpClient.resolveUrl(target, origin))
             val prepared = prepare(source, address, replacementId, visited + origin, depth + 1)
@@ -279,7 +325,7 @@ class ModuleRepository @Inject constructor(@ApplicationContext private val conte
     }
 
     internal fun encode(registry: ModuleRegistry, portable: Boolean): JSONObject = JSONObject()
-        .put("version", 1).put("enabled", registry.enabled).put("revision", registry.revision)
+        .put("version", 1).put("enabled", registry.enabled).put("revision", registry.revision).put("audioQuality", registry.audioQuality)
         .put("modules", JSONArray().apply {
             registry.modules.forEach { module ->
                 val settings = JSONObject()
@@ -332,7 +378,9 @@ class ModuleRepository @Inject constructor(@ApplicationContext private val conte
                         entry.optString("description"), entry.optString("download").takeIf { it.isNotBlank() && it != "null" }, entry.optBoolean("supported"), entry.optJSONArray("labels").strings(),
                         entry.optJSONArray("capabilities").strings(), entry.optString("sha256"))
                 })
-        }, root.optString("revision", UUID.randomUUID().toString())).also { registry ->
+        }, root.optString("revision", UUID.randomUUID().toString()),
+            root.optString("audioQuality", ModuleRegistry.AUDIO_QUALITY_LOSSLESS).takeIf { it in ModuleRegistry.audioQualities }
+                ?: ModuleRegistry.AUDIO_QUALITY_LOSSLESS).also { registry ->
             if ((!allowRepeatedInstallations && registry.modules.distinctBy { it.id }.size != registry.modules.size) ||
                 registry.catalogs.distinctBy { it.id }.size != registry.catalogs.size) throw ModuleException(ModuleFailure.INVALID_DOCUMENT)
         }

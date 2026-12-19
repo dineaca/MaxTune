@@ -20,7 +20,7 @@
     <string name="modules_add_menu_expanded">Add options shown</string>
     <string name="modules_add_menu_collapsed">Add options hidden</string>
     <string name="modules_url">URL</string>
-    <string name="modules_url_hint">A direct module, descriptor, or catalog URL</string>
+    <string name="modules_url_hint">A direct module, descriptor, catalog, or HTTP addon URL</string>
     <string name="modules_continue">Continue</string>
     <string name="modules_install">Install</string>
     <string name="modules_loading">Loading module…</string>
@@ -166,4 +166,12 @@
     <string name="modules_metadata_min_app">Minimum module API version</string>
     <string name="modules_metadata_runtime">Required runtime features</string>
     <string name="modules_link_failed">No application could open this link.</string>
+    <string name="modules_audio_quality">Module audio quality</string>
+    <string name="modules_audio_quality_description">Requested from modules and HTTP addons that have no quality setting of their own.</string>
+    <string name="modules_audio_quality_lossless">Lossless</string>
+    <string name="modules_audio_quality_module_default">Module default</string>
+    <string name="modules_kind_http_addon">HTTP addon</string>
+    <string name="modules_addon_playback_only">Playback only</string>
+    <string name="modules_addon_lossless_output">Wired or USB output only</string>
+    <string name="modules_bitchord_compatibility">Modules and HTTP addons made for BitChord work here too. Add them with “Add module URL”, and BitChord module lists with “Add catalog URL”.</string>
 </resources>

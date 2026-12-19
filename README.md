@@ -189,6 +189,8 @@ AI is used for lyrics translation and Top mixes.
 - Install external providers from a file, a URL or a catalog, using the ArchiveTune module format.
 - Enabled modules are tried in your chosen order to play and download songs before YouTube, and can also supply lyrics, track details and canvas.
 - Each module has its own settings, update checks and connection diagnostics, and modules are included in backups.
+- Modules, module lists and HTTP addons made for BitChord can be added too: HTTP addons by their HTTPS address with *Add module URL*, and BitChord module lists with *Add catalog URL*.
+- Modules are searched side by side, and *Module audio quality* sets the quality requested from modules without a quality setting of their own.
 
 </details>
 

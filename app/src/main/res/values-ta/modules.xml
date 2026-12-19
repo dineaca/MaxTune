@@ -21,7 +21,7 @@
     <string name="modules_add_menu_expanded">சேர்க்கும் விருப்பங்கள் காட்டப்படுகின்றன</string>
     <string name="modules_add_menu_collapsed">சேர்க்கும் விருப்பங்கள் மறைக்கப்பட்டுள்ளன</string>
     <string name="modules_url">URL</string>
-    <string name="modules_url_hint">நேரடி தொகுதி, விவரிப்பி அல்லது அட்டவணை URL</string>
+    <string name="modules_url_hint">நேரடி தொகுதி, விவரிப்பி, அட்டவணை அல்லது HTTP துணைநிரல் URL</string>
     <string name="modules_continue">தொடர்</string>
     <string name="modules_install">நிறுவு</string>
     <string name="modules_loading">தொகுதி ஏற்றப்படுகிறது…</string>
@@ -167,4 +167,12 @@
     <string name="modules_metadata_min_app">குறைந்தபட்ச தொகுதி API பதிப்பு</string>
     <string name="modules_metadata_runtime">தேவையான இயக்கநேர அம்சங்கள்</string>
     <string name="modules_link_failed">இந்த இணைப்பைத் திறக்க எந்தப் பயன்பாட்டாலும் முடியவில்லை.</string>
+    <string name="modules_audio_quality">தொகுதி ஆடியோ தரம்</string>
+    <string name="modules_audio_quality_description">சொந்த தர அமைப்பு இல்லாத தொகுதிகள், HTTP துணைநிரல்களிடம் கோரப்படுகிறது.</string>
+    <string name="modules_audio_quality_lossless">இழப்பற்றது</string>
+    <string name="modules_audio_quality_module_default">தொகுதி இயல்புநிலை</string>
+    <string name="modules_kind_http_addon">HTTP துணைநிரல்</string>
+    <string name="modules_addon_playback_only">பிளேபேக் மட்டும்</string>
+    <string name="modules_addon_lossless_output">வயர்டு அல்லது USB வெளியீடு மட்டும்</string>
+    <string name="modules_bitchord_compatibility">BitChord-க்காக உருவாக்கப்பட்ட தொகுதிகளும் HTTP துணைநிரல்களும் இங்கேயும் செயல்படும். அவற்றை \"தொகுதி URL-ஐச் சேர்\" மூலமும், BitChord தொகுதிப் பட்டியல்களை \"அட்டவணை URL-ஐச் சேர்\" மூலமும் சேர்க்கவும்.</string>
 </resources>

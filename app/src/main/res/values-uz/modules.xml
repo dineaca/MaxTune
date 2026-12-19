@@ -21,7 +21,7 @@
     <string name="modules_add_menu_expanded">Qoʻshish parametrlari koʻrsatilgan</string>
     <string name="modules_add_menu_collapsed">Qoʻshish parametrlari yashirilgan</string>
     <string name="modules_url">URL</string>
-    <string name="modules_url_hint">Toʻgʻridan-toʻgʻri modul, deskriptor yoki katalog URL manzili</string>
+    <string name="modules_url_hint">Toʻgʻridan-toʻgʻri modul, deskriptor, katalog yoki HTTP qoʻshimchasi URL manzili</string>
     <string name="modules_continue">Davom etish</string>
     <string name="modules_install">Oʻrnatish</string>
     <string name="modules_loading">Modul yuklanmoqda…</string>
@@ -167,4 +167,12 @@
     <string name="modules_metadata_min_app">Minimal modul API versiyasi</string>
     <string name="modules_metadata_runtime">Talab qilinadigan ishga tushirish muhiti funksiyalari</string>
     <string name="modules_link_failed">Bu havolani hech qanday ilova ocha olmadi.</string>
+    <string name="modules_audio_quality">Modul audio sifati</string>
+    <string name="modules_audio_quality_description">Oʻz sifat sozlamasi boʻlmagan modullar va HTTP qoʻshimchalaridan soʻraladi.</string>
+    <string name="modules_audio_quality_lossless">Yoʻqotishsiz</string>
+    <string name="modules_audio_quality_module_default">Modul standarti</string>
+    <string name="modules_kind_http_addon">HTTP qoʻshimchasi</string>
+    <string name="modules_addon_playback_only">Faqat ijro</string>
+    <string name="modules_addon_lossless_output">Faqat simli yoki USB chiqish</string>
+    <string name="modules_bitchord_compatibility">BitChord uchun yaratilgan modullar va HTTP qoʻshimchalari bu yerda ham ishlaydi. Ularni \"Modul URL manzilini qoʻshish\" orqali, BitChord modul roʻyxatlarini esa \"Katalog URL manzilini qoʻshish\" orqali qoʻshing.</string>
 </resources>

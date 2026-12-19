@@ -21,7 +21,7 @@
     <string name="modules_add_menu_expanded">Hozzáadási lehetőségek megjelenítve</string>
     <string name="modules_add_menu_collapsed">Hozzáadási lehetőségek elrejtve</string>
     <string name="modules_url">URL</string>
-    <string name="modules_url_hint">Modul, leíró vagy katalógus közvetlen URL-je</string>
+    <string name="modules_url_hint">Modul, leíró, katalógus vagy HTTP-bővítmény közvetlen URL-je</string>
     <string name="modules_continue">Tovább</string>
     <string name="modules_install">Telepítés</string>
     <string name="modules_loading">Modul betöltése…</string>
@@ -167,4 +167,12 @@
     <string name="modules_metadata_min_app">Minimális modul API-verzió</string>
     <string name="modules_metadata_runtime">Szükséges futtatókörnyezeti funkciók</string>
     <string name="modules_link_failed">Egyik alkalmazás sem tudja megnyitni ezt a hivatkozást.</string>
+    <string name="modules_audio_quality">Modulok hangminősége</string>
+    <string name="modules_audio_quality_description">Azoktól a moduloktól és HTTP-bővítményektől kérjük, amelyeknek nincs saját minőségi beállításuk.</string>
+    <string name="modules_audio_quality_lossless">Veszteségmentes</string>
+    <string name="modules_audio_quality_module_default">Modul alapértelmezése</string>
+    <string name="modules_kind_http_addon">HTTP-bővítmény</string>
+    <string name="modules_addon_playback_only">Csak lejátszás</string>
+    <string name="modules_addon_lossless_output">Csak vezetékes vagy USB-kimenet</string>
+    <string name="modules_bitchord_compatibility">A BitChordhoz készült modulok és HTTP-bővítmények itt is működnek. Ezeket a „Modul URL hozzáadása”, a BitChord modullistákat pedig a „Katalógus URL hozzáadása” gombbal adhatod hozzá.</string>
 </resources>

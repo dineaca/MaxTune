@@ -21,7 +21,7 @@
     <string name="modules_add_menu_expanded">Možnosti přidání zobrazeny</string>
     <string name="modules_add_menu_collapsed">Možnosti přidání skryty</string>
     <string name="modules_url">URL</string>
-    <string name="modules_url_hint">Přímá URL modulu, popisovače nebo katalogu</string>
+    <string name="modules_url_hint">Přímá URL modulu, popisovače, katalogu nebo doplňku HTTP</string>
     <string name="modules_continue">Pokračovat</string>
     <string name="modules_install">Nainstalovat</string>
     <string name="modules_loading">Načítání modulu…</string>
@@ -167,4 +167,12 @@
     <string name="modules_metadata_min_app">Minimální verze API modulů</string>
     <string name="modules_metadata_runtime">Požadované funkce běhového prostředí</string>
     <string name="modules_link_failed">Tento odkaz nelze otevřít v žádné aplikaci.</string>
+    <string name="modules_audio_quality">Kvalita zvuku modulů</string>
+    <string name="modules_audio_quality_description">Vyžaduje se od modulů a doplňků HTTP, které nemají vlastní nastavení kvality.</string>
+    <string name="modules_audio_quality_lossless">Bezztrátová</string>
+    <string name="modules_audio_quality_module_default">Výchozí modulu</string>
+    <string name="modules_kind_http_addon">Doplněk HTTP</string>
+    <string name="modules_addon_playback_only">Jen přehrávání</string>
+    <string name="modules_addon_lossless_output">Jen kabelový nebo USB výstup</string>
+    <string name="modules_bitchord_compatibility">Fungují tu i moduly a doplňky HTTP vytvořené pro BitChord. Přidejte je pomocí „Přidat URL modulu“ a seznamy modulů BitChord pomocí „Přidat URL katalogu“.</string>
 </resources>

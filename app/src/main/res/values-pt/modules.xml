@@ -21,7 +21,7 @@
     <string name="modules_add_menu_expanded">Opções de adição apresentadas</string>
     <string name="modules_add_menu_collapsed">Opções de adição ocultas</string>
     <string name="modules_url">URL</string>
-    <string name="modules_url_hint">URL direto de um módulo, descritor ou catálogo</string>
+    <string name="modules_url_hint">URL direto de um módulo, descritor, catálogo ou suplemento HTTP</string>
     <string name="modules_continue">Continuar</string>
     <string name="modules_install">Instalar</string>
     <string name="modules_loading">A carregar módulo…</string>
@@ -167,4 +167,12 @@
     <string name="modules_metadata_min_app">Versão mínima da API de módulos</string>
     <string name="modules_metadata_runtime">Funcionalidades de execução necessárias</string>
     <string name="modules_link_failed">Nenhuma aplicação consegue abrir esta ligação.</string>
+    <string name="modules_audio_quality">Qualidade de áudio dos módulos</string>
+    <string name="modules_audio_quality_description">Pedida aos módulos e suplementos HTTP que não têm definição de qualidade própria.</string>
+    <string name="modules_audio_quality_lossless">Sem perdas</string>
+    <string name="modules_audio_quality_module_default">Predefinição do módulo</string>
+    <string name="modules_kind_http_addon">Suplemento HTTP</string>
+    <string name="modules_addon_playback_only">Apenas reprodução</string>
+    <string name="modules_addon_lossless_output">Apenas saída com fios ou USB</string>
+    <string name="modules_bitchord_compatibility">Os módulos e suplementos HTTP feitos para o BitChord também funcionam aqui. Adicione-os com «Adicionar URL de módulo» e as listas de módulos do BitChord com «Adicionar URL de catálogo».</string>
 </resources>

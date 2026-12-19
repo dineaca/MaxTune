@@ -21,7 +21,7 @@
     <string name="modules_add_menu_expanded">خيارات الإضافة ظاهرة</string>
     <string name="modules_add_menu_collapsed">خيارات الإضافة مخفية</string>
     <string name="modules_url">URL</string>
-    <string name="modules_url_hint">رابط URL مباشر لوحدة أو واصف أو فهرس</string>
+    <string name="modules_url_hint">رابط URL مباشر لوحدة أو واصف أو فهرس أو إضافة HTTP</string>
     <string name="modules_continue">كمّل</string>
     <string name="modules_install">ثبّت</string>
     <string name="modules_loading">عم يحمّل الوحدة…</string>
@@ -167,4 +167,12 @@
     <string name="modules_metadata_min_app">أقل إصدار لواجهة برمجة الوحدات</string>
     <string name="modules_metadata_runtime">ميزات وقت التشغيل المطلوبة</string>
     <string name="modules_link_failed">ما في تطبيق بيقدر يفتح هالرابط.</string>
+    <string name="modules_audio_quality">جودة صوت الوحدات</string>
+    <string name="modules_audio_quality_description">بتنطلب من الوحدات وإضافات HTTP يلي ما عندها إعداد جودة خاص فيها.</string>
+    <string name="modules_audio_quality_lossless">بلا فقدان</string>
+    <string name="modules_audio_quality_module_default">افتراضي الوحدة</string>
+    <string name="modules_kind_http_addon">إضافة HTTP</string>
+    <string name="modules_addon_playback_only">للتشغيل بس</string>
+    <string name="modules_addon_lossless_output">بس للإخراج السلكي أو USB</string>
+    <string name="modules_bitchord_compatibility">الوحدات وإضافات HTTP المعمولة لـ BitChord بتشتغل هون كمان. ضيفها بـ «ضيف رابط URL لوحدة»، وقوائم وحدات BitChord بـ «ضيف رابط URL لفهرس».</string>
 </resources>

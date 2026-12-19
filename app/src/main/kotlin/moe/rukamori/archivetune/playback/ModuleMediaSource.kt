@@ -30,6 +30,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.android.asCoroutineDispatcher
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import moe.rukamori.archivetune.extensions.metadata
@@ -47,6 +48,7 @@ internal class ModuleMediaSourceFactory(
     private val storage: ModuleMediaStorage,
     private val completedDownload: (String) -> Boolean,
     private val selected: (String, ModuleSourceOutcome) -> Unit,
+    private val prepareFallback: (MediaItem) -> Unit = {},
 ) : MediaSource.Factory by delegate {
     override fun setDrmSessionManagerProvider(drmSessionManagerProvider: DrmSessionManagerProvider): MediaSource.Factory {
         delegate.setDrmSessionManagerProvider(drmSessionManagerProvider)
@@ -62,7 +64,7 @@ internal class ModuleMediaSourceFactory(
         val configuration = mediaItem.localConfiguration ?: return delegate.createMediaSource(mediaItem)
         if (configuration.uri.scheme in listOf("content", "file", "android.resource", "http", "https") ||
             mediaItem.metadata?.let { !it.moduleMatchMetadata().eligible } == true) return delegate.createMediaSource(mediaItem)
-        return ModuleMediaSource(mediaItem, delegate, resolver, bindings, storage, completedDownload, selected)
+        return ModuleMediaSource(mediaItem, delegate, resolver, bindings, storage, completedDownload, selected, prepareFallback)
     }
 }
 
@@ -74,6 +76,7 @@ private class ModuleMediaSource(
     private val storage: ModuleMediaStorage,
     private val completedDownload: (String) -> Boolean,
     private val selected: (String, ModuleSourceOutcome) -> Unit,
+    private val prepareFallback: (MediaItem) -> Unit,
 ) : CompositeMediaSource<Unit>() {
     private var scope: CoroutineScope? = null
     private var child: MediaSource? = null
@@ -88,6 +91,11 @@ private class ModuleMediaSource(
         owner.launch {
             var chosen: ModuleAudioSelection? = null
             var offline = false
+            // A slow module lookup gets the YouTube stream ready alongside it, so falling back costs no extra wait.
+            val fallback = launch {
+                delay(FALLBACK_PREPARE_DELAY_MS)
+                prepareFallback(item)
+            }
             try {
                 val startedAtMs = System.currentTimeMillis()
                 val result = withContext(Dispatchers.IO) {
@@ -100,6 +108,7 @@ private class ModuleMediaSource(
                     if (audio != null) storage.record(audio)
                     audio to consulted
                 }
+                fallback.cancel()
                 val audio = result.first
                 selected(
                     item.mediaId,
@@ -114,10 +123,15 @@ private class ModuleMediaSource(
                 prepareChildSource(Unit, source)
             } catch (error: CancellationException) { throw error }
             catch (error: Exception) {
+                fallback.cancel()
                 selected(item.mediaId, ModuleSourceOutcome.Failed(chosen, offline))
                 failure = ModuleSourcePreparationException(error)
             }
         }
+    }
+
+    private companion object {
+        const val FALLBACK_PREPARE_DELAY_MS = 1_500L
     }
 
     override fun maybeThrowSourceInfoRefreshError() {
