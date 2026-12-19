@@ -20,8 +20,8 @@
     <string name="widget_album_art_name">Album frame</string>
     <string name="widget_now_playing_card_name">Card ng pinapatugtog</string>
     <string name="widget_playback_deck_name">Plakahan</string>
-    <string name="widget_playback_capsule_name">Playback capsule</string>
+    <string name="widget_playback_capsule_name">Kapsula ng playback</string>
     <string name="widget_playback_spotlight_name">Tampok na artwork</string>
-    <string name="widget_playback_command_name">Playback remote</string>
+    <string name="widget_playback_command_name">Remote ng playback</string>
     <string name="widget_listening_insights_name">Talaan ng pakikinig</string>
 </resources>

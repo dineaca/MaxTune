@@ -1223,7 +1223,7 @@
     <string name="usb_bit_perfect_desc">သီချင်းတစ်ပုဒ်စီ၏ မူရင်း sample rate နှင့် bit depth အတိုင်း အသံကို မပြောင်းလဲဘဲ USB DAC သို့ ပို့ပါ။ DAC ကို အသုံးပြုနေစဉ် crossfade၊ အသံတိတ်ကျော်ခြင်းနှင့် audio offload တို့ကို ခေတ္တရပ်ထားပြီး equalizer၊ normalization နှင့် ဖွင့်နှုန်းတို့ သက်ရောက်မှုမရှိပါ။</string>
     <string name="usb_bit_perfect_driver">အထွက် driver</string>
     <string name="usb_bit_perfect_driver_desc">Android mixer သည် Android 14 လိုအပ်ပြီး အသံအတိုးအကျယ်ကို DAC ထံ လွှဲထားသောကြောင့် DAC တွင် အသံကို ဦးစွာ သတ်မှတ်ပါ။ တိုက်ရိုက် driver သည် မည်သည့် Android ဗားရှင်းတွင်မဆို အလုပ်လုပ်ပြီး DAC ၏ ကိုယ်ပိုင်အသံအတိုးအကျယ်ကို သတ်မှတ်ကာ ဖွင့်နေစဉ် အခြားအက်ပ်များ DAC ကို အသုံးမပြုနိုင်အောင် ထိန်းထားသည်။</string>
-    <string name="usb_bit_perfect_driver_android">Android bit-perfect mixer</string>
+    <string name="usb_bit_perfect_driver_android">Android ၏ bit-perfect mixer</string>
     <string name="usb_bit_perfect_driver_direct">တိုက်ရိုက် USB driver</string>
     <string name="usb_dac_volume">DAC အသံအတိုးအကျယ်</string>
     <string name="usb_bit_perfect_fixed_volume">အသံထိန်းချုပ်မှုမရှိသော DAC များကို ခွင့်ပြုရန်</string>

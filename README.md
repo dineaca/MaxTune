@@ -146,6 +146,16 @@ AI is used for lyrics translation and Top mixes.
 - Unplayable songs are skipped right away and marked "Playback error" with the reason in song lists, playlists and the song's details screen. A playlist with such songs lists them so you can remove all of them or only the ones you choose.
 - Albums get a Radio button and artists a *Download all songs* action; Home and Library songs show as compact lists with a three-dot menu.
 - *Top mixes for you* live on Home and in Android Auto and can hold up to 100 songs on larger models.
+- *Play videos as official audio* plays the official song version instead of a music video, and the video only when no audio version exists.
+- *USB DAC bit-perfect output* sends songs to a USB DAC unchanged, at their own sample rate and bit depth, through Android's bit-perfect mixer or a direct USB driver that also sets the DAC's volume.
+- Two more sources for word-by-word lyrics, Binimum and lrc.red, each with its own switch in Lyrics settings.
+- The sleep timer has a new bottom sheet with a dial and presets, and can finish the current song before pausing and fade the music out over the last 10 seconds.
+- The lyrics sync offset is saved for each song, or set once for all songs with the new *Sync offset mode* in Lyrics settings, and can move lyrics by up to 5 seconds.
+- The lyrics screen has a drifting artwork background, and its player controls can be hidden, shown, or hidden automatically after 5 seconds.
+- Lyrics show their source above the first line; for Unison, the source and the submitter's name link to their Unison pages.
+- Search results can be sorted by relevance, views, name, artist, duration or year, in either direction.
+- Four new home screen widgets: *Now playing*, *Mini player*, *Up next* and *Recently played*, and every existing widget has a new design.
+- A new *Kinetic* player style colors the player from the artwork, lets you swipe the artwork to change songs, and keeps queue, lyrics, like, add to playlist and the sleep timer in one toolbar.
 
 </details>
 
@@ -173,6 +183,15 @@ AI is used for lyrics translation and Top mixes.
 
 </details>
 
+<details>
+<summary><b>🧩 Modules</b></summary>
+
+- Install external providers from a file, a URL or a catalog, using the ArchiveTune module format.
+- Enabled modules are tried in your chosen order to play and download songs before YouTube, and can also supply lyrics, track details and canvas.
+- Each module has its own settings, update checks and connection diagnostics, and modules are included in backups.
+
+</details>
+
 **🎨 Many more UI improvements and bug-fixes**
 
 ---
@@ -189,10 +208,12 @@ AI is used for lyrics translation and Top mixes.
         <li>Multiple accounts with quick switching</li>
         <li>Local file playback with folder filters</li>
         <li>Autoplay of similar songs and song radio</li>
-        <li>Sleep timer, also at the end of the current song</li>
+        <li>Sleep timer with fade-out, also at the end of the current song</li>
         <li>Podcast pages with episodes, a podcast search filter and saving shows</li>
         <li>Next-song cache <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>Unplayable songs skipped right away and marked with the reason <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Music videos played as their official audio <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Modules for external audio, lyrics, track details and canvas <img src="assets/new-badge.svg" height="18" alt="New"></li>
       </ul>
     </td>
     <td width="50%" valign="top">
@@ -206,6 +227,7 @@ AI is used for lyrics translation and Top mixes.
         <li>Low data mode on mobile networks</li>
         <li>SponsorBlock segment skipping with a custom server</li>
         <li>Cached songs upgraded to Premium quality with a Premium account <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Bit-perfect output to USB DACs <img src="assets/new-badge.svg" height="18" alt="New"></li>
       </ul>
     </td>
   </tr>
@@ -215,9 +237,11 @@ AI is used for lyrics translation and Top mixes.
       <ul>
         <li>Live synced and word-by-word lyrics from more than ten sources</li>
         <li>Lyrics translation, AI translation and romanisation</li>
-        <li>Lyrics animations, text size and sync offset</li>
+        <li>Lyrics animations, text size and a saved sync offset for each song or for all songs</li>
         <li>Lyrics search, editing and sharing as an image</li>
         <li>Lyrics of upcoming songs loaded in advance</li>
+        <li>Word-by-word lyrics from Binimum and lrc.red <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Lyrics source shown, with links to Unison pages <img src="assets/new-badge.svg" height="18" alt="New"></li>
       </ul>
     </td>
     <td width="50%" valign="top">
@@ -231,6 +255,7 @@ AI is used for lyrics translation and Top mixes.
         <li>Top mixes on Home and in Android Auto <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>Ten more AI providers <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>Radio button on album pages <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Sort search results by views, duration or year <img src="assets/new-badge.svg" height="18" alt="New"></li>
       </ul>
     </td>
   </tr>
@@ -290,13 +315,14 @@ AI is used for lyrics translation and Top mixes.
       <h3>Interface</h3>
       <ul>
         <li>Material 3 with album-art dynamic colours</li>
-        <li>Up to 10 player styles and 8 player backgrounds</li>
+        <li>Up to 11 player styles and 8 player backgrounds</li>
         <li>Responsive layouts for phones, tablets and TV</li>
         <li>Looping Canvas artwork from several sources</li>
         <li>Always-on-display player and screen saver</li>
         <li>Settings search that highlights the result <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>Fully translated into 47 languages <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>App language picker with search <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Kinetic player style with swipeable artwork <img src="assets/new-badge.svg" height="18" alt="New"></li>
       </ul>
     </td>
     <td width="50%" valign="top">
@@ -319,6 +345,7 @@ AI is used for lyrics translation and Top mixes.
         <li>Customisable Android Auto browse tree <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>In-app updates from GitHub releases <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>Error log with export to a folder <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Up next, Recently played and Mini player widgets <img src="assets/new-badge.svg" height="18" alt="New"></li>
       </ul>
     </td>
     <td width="50%" valign="top">

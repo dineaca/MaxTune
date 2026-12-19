@@ -533,6 +533,15 @@ class MusicService :
     private var voiceSearchJob: Job? = null
 
     private var nextTrackCacheCoordinator: NextTrackCacheCoordinator? = null
+
+    private class NextTrackCacheModuleTarget(
+        val cacheKey: String,
+        val mediaId: String,
+        val metadata: moe.rukamori.archivetune.modules.ModuleMatchMetadata,
+    )
+
+    @Volatile
+    private var nextTrackCacheModuleTarget: NextTrackCacheModuleTarget? = null
     private var cacheNextTrackEnabled = false
     private var maxSongCacheSizeMb = MAX_SONG_CACHE_SIZE_DEFAULT
     private var castConnectedForCaching = false
@@ -597,6 +606,10 @@ class MusicService :
                     requestBuilder.build(),
                 )
             }.build()
+    }
+
+    private val mediaCallFactory: okhttp3.Call.Factory by lazy {
+        moe.rukamori.archivetune.playback.stream.PlaybackAddressFamilyCallFactory(mediaOkHttpClient)
     }
 
     private var currentQueue: Queue = EmptyQueue
@@ -1779,7 +1792,7 @@ class MusicService :
         nextTrackCacheCoordinator =
             NextTrackCacheCoordinator(
                 scope = ioScope,
-                isFullyCached = ::isNextTrackFullyCached,
+                isFullyCached = ::isNextTrackCacheSatisfied,
                 createWriter = ::createNextTrackCacheWriter,
                 startDelayMs = NEXT_TRACK_CACHE_START_DELAY_MS,
             )
@@ -2763,9 +2776,21 @@ class MusicService :
             (officialAudioResolver.resolve(metadata) as? OfficialAudioResolver.Resolution.Available)?.song
                 ?: return null
         if (!canSubstituteOfficialAudio()) return null
-        officialAudioSources[song.id] = video
-        return song.toMediaItem()
+        val token = java.util.UUID.randomUUID().toString()
+        officialAudioSources[token] = video
+        return song.toMediaItem().withOfficialAudioSourceToken(token)
     }
+
+    private fun MediaItem.withOfficialAudioSourceToken(token: String): MediaItem {
+        val extras = android.os.Bundle(mediaMetadata.extras ?: android.os.Bundle.EMPTY)
+        extras.putString(EXTRA_OFFICIAL_AUDIO_SOURCE_TOKEN, token)
+        return buildUpon()
+            .setMediaMetadata(mediaMetadata.buildUpon().setExtras(extras).build())
+            .build()
+    }
+
+    private val MediaItem.officialAudioSourceToken: String?
+        get() = mediaMetadata.extras?.getString(EXTRA_OFFICIAL_AUDIO_SOURCE_TOKEN)
 
     private fun findQueueItemIndex(
         mediaId: String,
@@ -2778,13 +2803,20 @@ class MusicService :
     }
 
     private fun restoreOfficialAudioSource(): Boolean {
-        val current = player.currentMediaItem ?: return false
-        val video = officialAudioSources.remove(current.mediaId) ?: return false
-        if (video.mediaId == current.mediaId) return false
-        officialAudioResolver.markUnavailable(video.mediaId)
-        Timber.tag("OfficialAudio").i("Falling back to %s after %s failed to play", video.mediaId, current.mediaId)
-        player.replaceMediaItem(player.currentMediaItemIndex, video)
+        if (!restoreOfficialAudioSourceAt(player.currentMediaItemIndex)) return false
         player.prepare()
+        return true
+    }
+
+    private fun restoreOfficialAudioSourceAt(index: Int): Boolean {
+        if (index !in 0 until player.mediaItemCount) return false
+        val item = player.getMediaItemAt(index)
+        val token = item.officialAudioSourceToken ?: return false
+        val video = officialAudioSources.remove(token) ?: return false
+        if (video.mediaId == item.mediaId) return false
+        officialAudioResolver.markUnavailable(video.mediaId)
+        Timber.tag("OfficialAudio").i("Falling back to %s after %s failed to play", video.mediaId, item.mediaId)
+        player.replaceMediaItem(index, video)
         return true
     }
 
@@ -3415,6 +3447,11 @@ class MusicService :
                         return@launch
                     }
                     if (player.playbackState == Player.STATE_IDLE || player.playbackState == Player.STATE_ENDED) {
+                        return@launch
+                    }
+                    if (sleepTimer.pauseWhenSongEnd) {
+                        localPlayer.pauseAtEndOfMediaItems = false
+                        releaseSecondaryCrossfadePlayer()
                         return@launch
                     }
 
@@ -5398,12 +5435,13 @@ class MusicService :
             val hideExplicit = dataStore.get(HideExplicitKey, false)
             val hideVideo = dataStore.get(HideVideoKey, false)
             val autoLoadMoreEnabled = dataStore.get(AutoLoadMoreKey, true)
-            val preloadItem =
+            val preloadVideo =
                 queue.preloadItem
                     ?.toMediaItem()
                     ?.takeUnless { item ->
                         item.hasBlockedArtist(loadBlockedArtistIds())
                     }
+            val preloadItem = preloadVideo?.let { video -> officialAudioFor(video) ?: video }
             if (preloadItem != null) {
                 player.setMediaItem(preloadItem)
                 player.prepare()
@@ -5437,17 +5475,21 @@ class MusicService :
             }
             if (initialStatus.items.isEmpty()) return@launch
             if (preloadItem != null) {
-                val preloadMediaId = preloadItem.mediaId.trim()
+                val preloadMediaIds =
+                    listOfNotNull(preloadVideo?.mediaId, preloadItem.mediaId)
+                        .map { it.trim() }
+                        .filter { it.isNotEmpty() }
+                        .toSet()
                 val insertionIndex =
                     initialStatus.mediaItemIndex.coerceIn(0, initialStatus.items.size)
                 val itemsBeforeCurrent =
                     initialStatus.items
                         .subList(0, insertionIndex)
-                        .filterNot { preloadMediaId.isNotEmpty() && it.mediaId.trim() == preloadMediaId }
+                        .filterNot { it.mediaId.trim() in preloadMediaIds }
                 val itemsAfterCurrent =
                     initialStatus.items
                         .subList(insertionIndex, initialStatus.items.size)
-                        .filterNot { preloadMediaId.isNotEmpty() && it.mediaId.trim() == preloadMediaId }
+                        .filterNot { it.mediaId.trim() in preloadMediaIds }
 
                 player.addMediaItems(0, itemsBeforeCurrent)
                 player.addMediaItems(itemsAfterCurrent)
@@ -5455,8 +5497,13 @@ class MusicService :
                     applyCurrentFirstShuffleOrder()
                 }
             } else {
-                val items = initialStatus.items
                 val index = initialStatus.mediaItemIndex
+                val items =
+                    initialStatus.items.toMutableList().apply {
+                        getOrNull(index)
+                            ?.let { video -> officialAudioFor(video) }
+                            ?.let { substitute -> set(index, substitute) }
+                    }
 
                 player.setMediaItems(items, index, initialStatus.position)
                 player.prepare()
@@ -8226,6 +8273,10 @@ class MusicService :
                         playTime = playTimeMs,
                     ),
                 ).takeIf { it > 0L }
+            }.also { eventId ->
+                if (eventId != null) {
+                    scope.launch { if (::widgetUpdater.isInitialized) widgetUpdater.update() }
+                }
             }
         } catch (_: SQLException) {
             null
@@ -8725,6 +8776,14 @@ class MusicService :
             )
         ) {
             requestOfficialAudioSubstitution()
+        }
+        if (events.containsAny(
+                Player.EVENT_TIMELINE_CHANGED,
+                Player.EVENT_SHUFFLE_MODE_ENABLED_CHANGED,
+                Player.EVENT_REPEAT_MODE_CHANGED,
+            ) && !events.contains(Player.EVENT_MEDIA_ITEM_TRANSITION) && ::widgetUpdater.isInitialized
+        ) {
+            widgetUpdater.update()
         }
         if (events.containsAny(
                 Player.EVENT_PLAY_WHEN_READY_CHANGED,
@@ -9439,7 +9498,9 @@ class MusicService :
                     unavailableMediaId,
                     currentMediaId,
                 )
-                upcomingIndices.sortedDescending().forEach { index -> player.removeMediaItem(index) }
+                upcomingIndices.sortedDescending().forEach { index ->
+                    if (!restoreOfficialAudioSourceAt(index)) player.removeMediaItem(index)
+                }
                 if (preparePlaybackFromSnapshot(recoverySnapshot)) return
             }
         }
@@ -9452,6 +9513,7 @@ class MusicService :
             // Nothing asked to play this song: it was only prepared, typically as the current song
             // of the queue restored at app start. It can never play, so it leaves the queue instead
             // of greeting every start with an error dialog.
+            if (restoreOfficialAudioSource()) return
             removeUnavailablePreparedItem(currentMediaId)
             return
         }
@@ -9846,7 +9908,7 @@ class MusicService :
     private fun createResolvedUpstreamDataSourceFactory(
         consumer: StreamResolutionConsumer = StreamResolutionConsumer.FOREGROUND,
     ): DataSource.Factory {
-        val httpFactory = OkHttpDataSource.Factory(mediaOkHttpClient)
+        val httpFactory = OkHttpDataSource.Factory(mediaCallFactory)
         val chunkedFactory = DataSource.Factory {
             ChunkedDataSource(httpFactory.createDataSource(), CHUNK_LENGTH)
         }
@@ -9908,6 +9970,14 @@ class MusicService :
     private suspend fun isNextTrackFullyCached(mediaId: String): Boolean =
         downloadCache.isFullyCached(mediaId) || playerCache.isFullyCached(mediaId)
 
+    private suspend fun isNextTrackCacheSatisfied(cacheKey: String): Boolean {
+        if (isNextTrackFullyCached(cacheKey)) return true
+        if (!moduleAudio.enabled()) return false
+        val target = nextTrackCacheModuleTarget?.takeIf { it.cacheKey == cacheKey } ?: return false
+        if (!target.metadata.eligible) return false
+        return moduleAudio.resolve(target.mediaId, target.metadata) != null
+    }
+
     private fun reconcileNextTrackCaching() {
         val coordinator = nextTrackCacheCoordinator ?: return
         val cachingAllowed =
@@ -9942,6 +10012,14 @@ class MusicService :
                 nextUri == null ||
                 nextUri.shouldBypassYouTubeResolver() ||
                 nextMediaId in cacheBypassMediaIds
+        nextTrackCacheModuleTarget =
+            if (nextItem != null && nextMediaId != null && !nextIsLocal) {
+                nextItem.metadata?.moduleMatchMetadata()?.let { metadata ->
+                    NextTrackCacheModuleTarget(nextMediaId, nextItem.mediaId, metadata)
+                }
+            } else {
+                null
+            }
         val targetIndex =
             resolveNextTrackCacheIndex(
                 NextTrackCachePolicyInput(
@@ -11278,6 +11356,7 @@ class MusicService :
         private const val DISCORD_HOLD_TIMEOUT_MS = 7_000L
         private const val MAX_OFFICIAL_AUDIO_SOURCES = 256
         private const val OFFICIAL_AUDIO_CURRENT_ITEM_SWAP_WINDOW_MS = 5_000L
+        private const val EXTRA_OFFICIAL_AUDIO_SOURCE_TOKEN = "moe.rukamori.archivetune.extra.OFFICIAL_AUDIO_SOURCE_TOKEN"
         const val CHANNEL_ID = "music_channel_01"
         const val ACTION_MEDIA_NOTIFICATION_DISMISSED =
             "moe.rukamori.archivetune.action.MEDIA_NOTIFICATION_DISMISSED"

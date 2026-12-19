@@ -12,10 +12,14 @@
 
 package moe.rukamori.archivetune.localmedia
 
+import android.Manifest
 import android.content.Context
+import android.content.pm.PackageManager
 import android.media.MediaScannerConnection
+import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
+import androidx.core.content.ContextCompat
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.File
 import java.util.Locale
@@ -35,6 +39,7 @@ class LocalMediaIndexer @Inject constructor(
     @ApplicationContext private val context: Context,
 ) {
     suspend fun indexMissingAudio() {
+        if (!canReadAudio()) return
         withContext(Dispatchers.IO) {
             val indexed = indexedPaths()
             val missing = findAudioFiles().filter { it.absolutePath !in indexed }.map(File::getAbsolutePath)
@@ -43,6 +48,16 @@ class LocalMediaIndexer @Inject constructor(
             val failed = scan(missing)
             if (failed > 0) Timber.tag(LogTag).w("MediaStore did not index %d of %d audio files", failed, missing.size)
         }
+    }
+
+    private fun canReadAudio(): Boolean {
+        val permission =
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                Manifest.permission.READ_MEDIA_AUDIO
+            } else {
+                Manifest.permission.READ_EXTERNAL_STORAGE
+            }
+        return ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED
     }
 
     @Suppress("DEPRECATION")
@@ -67,11 +82,12 @@ class LocalMediaIndexer @Inject constructor(
     @Suppress("DEPRECATION")
     private suspend fun findAudioFiles(): List<File> {
         val root = Environment.getExternalStorageDirectory()
-        val androidDirectory = File(root, "Android")
+        val androidDataDirectory = File(root, "Android/data")
+        val androidObbDirectory = File(root, "Android/obb")
         val files = mutableListOf<File>()
         root.walkTopDown()
             .onEnter { directory ->
-                directory != androidDirectory &&
+                directory != androidDataDirectory && directory != androidObbDirectory &&
                     (directory == root || !directory.name.startsWith('.')) &&
                     !File(directory, NoMediaFileName).exists()
             }

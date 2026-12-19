@@ -232,7 +232,7 @@ internal fun TopResultCard(
                     },
                     item.shuffleEndpoint?.let { endpoint ->
                         TopResultAction(R.drawable.shuffle, shuffleLabel) {
-                            playerConnection.playQueue(YouTubeQueue.shuffledPlaylist(item.id, endpoint))
+                            playerConnection.playQueue(YouTubeQueue.playlist(endpoint))
                             onLeave()
                         }
                     },

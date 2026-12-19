@@ -32,7 +32,7 @@ internal data class ModuleSessionCallback(val state: String, val grant: String) 
                 diagnosticCode = "SESSION_CALLBACK")
             if (value.length > 16_384) invalid()
             val uri = Uri.parse(value)
-            if (uri.scheme != "archivetune" || uri.host != "module-session" || uri.port != -1 || uri.encodedUserInfo != null ||
+            if (uri.scheme != ModuleSignedSession.CALLBACK_SCHEME || uri.host != ModuleSignedSession.CALLBACK_HOST || uri.port != -1 || uri.encodedUserInfo != null ||
                 !uri.path.isNullOrEmpty() || uri.fragment != null) invalid()
             val states = uri.getQueryParameters("state")
             if (states.size != 1 || states.single().length !in 16..256 || states.single().isBlank()) invalid()
@@ -226,7 +226,9 @@ internal class ModuleSignedSession(
     private fun fail(code: String): Nothing = throw ModuleException(ModuleFailure.INVALID_CONFIGURATION, stage = ModuleLoadStage.PROVIDER, diagnosticCode = code)
 
     companion object {
-        const val CALLBACK = "archivetune://module-session"
+        const val CALLBACK_SCHEME = "maxtune"
+        const val CALLBACK_HOST = "module-session"
+        const val CALLBACK = "$CALLBACK_SCHEME://$CALLBACK_HOST"
         private val random = SecureRandom()
         private fun randomHex(size: Int): String = ByteArray(size).also(random::nextBytes).joinToString("") { "%02x".format(it.toInt() and 255) }
     }

@@ -27,6 +27,7 @@ import moe.rukamori.archivetune.constants.PreloadQueueLyricsEnabledKey
 import moe.rukamori.archivetune.constants.QueueLyricsPreloadCountKey
 import moe.rukamori.archivetune.db.MusicDatabase
 import moe.rukamori.archivetune.db.entities.LyricsEntity
+import moe.rukamori.archivetune.db.entities.needsRemoteFetch
 import moe.rukamori.archivetune.models.MediaMetadata
 import moe.rukamori.archivetune.utils.NetworkConnectivityObserver
 import moe.rukamori.archivetune.utils.dataStore
@@ -148,18 +149,17 @@ class LyricsPreloadManager
 
         private suspend fun preloadLyrics(song: MediaMetadata) {
             val existingLyrics = database.getLyricsById(song.id)
-            if (existingLyrics != null) {
-                if (existingLyrics.lyrics == LyricsEntity.LYRICS_NOT_FOUND) {
-                    Log.d(TAG, "Retrying missing lyrics for: ${song.title}")
-                } else {
-                    Log.d(TAG, "Lyrics already cached for: ${song.title}")
-                    return
-                }
+            if (!existingLyrics.needsRemoteFetch()) {
+                Log.d(TAG, "Lyrics already cached or recently not found for: ${song.title}")
+                return
+            }
+            if (existingLyrics?.lyrics == LyricsEntity.LYRICS_NOT_FOUND) {
+                Log.d(TAG, "Retrying missing lyrics for: ${song.title}")
             }
 
             try {
                 val fetched = lyricsHelper.getLyrics(song)
-                if (!fetched.isFound) return
+                if (!fetched.isConclusive) return
 
                 database.saveFetchedLyrics(
                     id = song.id,

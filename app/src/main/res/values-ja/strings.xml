@@ -1244,7 +1244,7 @@
     <string name="usb_bit_perfect_status_ready">%1$s が接続されています。ビットパーフェクト出力は、次の互換性のあるトラックから始まります。</string>
     <string name="usb_bit_perfect_status_active">%1$s · %2$s kHz / %3$d- ビットまでビットパーフェクト</string>
     <string name="usb_bit_perfect_status_inexact">%1$s · %2$s kHz / %3$d- ビットに直接送信します。このソースは整数 PCM ではないため、サンプルは丸められます。</string>
-    <string name="usb_bit_perfect_status_permission">Tap to allow USB access to %1$s.</string>
+    <string name="usb_bit_perfect_status_permission">タップして %1$s への USB アクセスを許可します。</string>
     <string name="usb_bit_perfect_status_no_volume">%1$s にはハードウェアのボリューム コントロールがありません。ボリュームコントロールのないDACでも使用できるようにします。再生には標準出力が使用されます。</string>
     <string name="usb_bit_perfect_status_fallback">%1$s はこのトラックをビットパーフェクトで再生できません。再生には標準出力が使用されます。</string>
     <string name="modules_session_verify">接続を確認</string>

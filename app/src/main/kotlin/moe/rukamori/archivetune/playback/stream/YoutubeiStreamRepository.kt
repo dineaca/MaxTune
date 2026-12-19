@@ -50,6 +50,7 @@ class YoutubeiStreamRepository
                     proxyPassword = YouTube.proxyPassword,
                     dns = if (YouTube.proxy == null) playbackAddressFamilyDns(context, YouTube.dns) else YouTube.dns,
                     interceptors = listOf(NetworkGatekeeper),
+                    networkIdentity = playbackNetworkIdentity(context),
                 )
             }
 

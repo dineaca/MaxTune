@@ -1237,7 +1237,7 @@
     <string name="play_video_as_official_audio_desc">Palitan ang mga music video ng opisyal na bersyon ng kanta, at i-play lang ang video kapag walang audio na bersyon</string>
     <string name="usb_bit_perfect">Bit-perfect na output sa USB DAC</string>
     <string name="usb_bit_perfect_desc">Ipadala ang audio sa USB DAC nang walang binabago, sa sariling sample rate at bit depth ng bawat track. Habang ginagamit ang DAC, naka-pause ang crossfade, skip silence, at audio offload, at hindi gumagana ang equalizer, normalization, at bilis ng playback.</string>
-    <string name="usb_bit_perfect_driver">Output driver</string>
+    <string name="usb_bit_perfect_driver">Driver ng output</string>
     <string name="usb_bit_perfect_driver_desc">Kailangan ng mixer ng Android ang Android 14 at ipinauubaya nito ang volume sa DAC, kaya doon muna ito itakda. Gumagana ang direct driver sa anumang bersyon ng Android, itinatakda nito ang sariling volume ng DAC, at hindi nito pinagagamit ang DAC sa ibang app habang nagpe-play.</string>
     <string name="usb_bit_perfect_driver_android">Bit-perfect mixer ng Android</string>
     <string name="usb_bit_perfect_driver_direct">Direktang USB driver</string>

@@ -61,6 +61,7 @@ import moe.rukamori.archivetune.playback.stream.AudioStreamRequest
 import moe.rukamori.archivetune.playback.stream.ResolveAudioStreamUseCase
 import moe.rukamori.archivetune.playback.stream.ResolvedAudioStream
 import moe.rukamori.archivetune.playback.stream.StreamPurpose
+import moe.rukamori.archivetune.playback.stream.PlaybackAddressFamilyCallFactory
 import moe.rukamori.archivetune.playback.stream.withPlaybackAddressFamilyFallback
 import moe.rukamori.archivetune.utils.StreamClientUtils
 import moe.rukamori.archivetune.utils.YTPlayerUtils
@@ -155,7 +156,7 @@ class DownloadUtil
         val downloads = MutableStateFlow<Map<String, Download>>(emptyMap())
 
         private val resolvedNetworkDataSourceFactory =
-            OkHttpDataSource.Factory(mediaOkHttpClient).let { httpFactory ->
+            OkHttpDataSource.Factory(PlaybackAddressFamilyCallFactory(mediaOkHttpClient)).let { httpFactory ->
                 ResolvingDataSource.Factory(
                     // googlevideo throttles one request for a whole stream to about twice real time,
                     // which makes a long mix take most of an hour; bounded ranges, as playback
