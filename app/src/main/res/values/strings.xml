@@ -1345,4 +1345,5 @@
     <string name="sleep_timer_minutes_compact">%dm</string>
     <string name="sleep_timer_hours_compact">%dh</string>
     <string name="library_duration_hours_minutes">%1$dh %2$dm</string>
+    <string name="audio_detail_source">Source</string>
 </resources>

@@ -1328,4 +1328,5 @@
     <string name="sleep_timer_minutes_compact">%d நிமி</string>
     <string name="sleep_timer_hours_compact">%d மணி</string>
     <string name="library_duration_hours_minutes">%1$d மணி %2$d நிமி</string>
+    <string name="audio_detail_source">மூலம்</string>
 </resources>

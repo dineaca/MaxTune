@@ -1310,4 +1310,5 @@
     <string name="sleep_timer_minutes_compact">%d분</string>
     <string name="sleep_timer_hours_compact">%d시간</string>
     <string name="library_duration_hours_minutes">%1$d시간 %2$d분</string>
+    <string name="audio_detail_source">소스</string>
 </resources>

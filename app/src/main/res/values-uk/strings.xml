@@ -1369,4 +1369,5 @@
     <string name="sleep_timer_minutes_compact">%d хв</string>
     <string name="sleep_timer_hours_compact">%d год</string>
     <string name="library_duration_hours_minutes">%1$d год %2$d хв</string>
+    <string name="audio_detail_source">Джерело</string>
 </resources>

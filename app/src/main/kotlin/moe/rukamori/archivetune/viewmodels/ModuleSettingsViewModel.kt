@@ -45,7 +45,7 @@ sealed interface ModuleSettingsState {
 }
 
 enum class ModuleSettingsPage { HOME, MODULE, CATALOG }
-enum class ModuleSettingsDialog { MODULE_URL, CATALOG_URL, REVIEW, REMOVE_MODULE, REMOVE_CATALOG, DISCARD, DIAGNOSTICS, EDIT_METADATA, DISCARD_METADATA }
+enum class ModuleSettingsDialog { MODULE_URL, CATALOG_URL, REVIEW, REMOVE_MODULE, REMOVE_CATALOG, DISCARD, DIAGNOSTICS, EDIT_METADATA, DISCARD_METADATA, ISSUE }
 
 enum class ModuleMetadataField { NAME, AUTHOR, DESCRIPTION }
 
@@ -55,7 +55,12 @@ data class ModuleMetadataEditorUi(val name: String, val author: String, val desc
 @Immutable
 data class ModuleRowUi(val id: String, val name: String, val subtitle: String, val enabled: Boolean,
     val position: Int, @param:StringRes val status: Int, val canUpdate: Boolean, val playbackStatus: Boolean,
-    val qualityTags: ImmutableList<Int>, val capabilities: ImmutableList<Int>, val icon: ByteString? = null)
+    val qualityTags: ImmutableList<Int>, val capabilities: ImmutableList<Int>, val icon: ByteString? = null,
+    @param:StringRes val issue: Int? = null)
+
+@Immutable
+data class ModuleIssueUi(val id: String, val name: String, @param:StringRes val summary: Int?,
+    val initialization: ModuleDiagnosticUi?, val playback: ModuleDiagnosticUi?)
 
 @Immutable
 data class ModuleCatalogRowUi(val id: String, val name: String, val origin: String, val refreshed: String, val count: Int)
@@ -103,7 +108,8 @@ data class ModuleSettingsUiModel(val enabled: Boolean, val rows: ImmutableList<M
     val enabledCount: Int, val tab: Int, val page: ModuleSettingsPage, val module: ModuleDetailUi?, val catalog: ModuleCatalogDetailUi?,
     val dialog: ModuleSettingsDialog?, val url: String, val review: ModuleReviewUi?, val busy: String?,
     @param:StringRes val message: Int?, val messageIsError: Boolean, val menu: String?, val failure: ModuleOperationFailureUi?,
-    val metadataEditor: ModuleMetadataEditorUi?, val audioQuality: String = ModuleRegistry.AUDIO_QUALITY_LOSSLESS)
+    val metadataEditor: ModuleMetadataEditorUi?, val audioQuality: String = ModuleRegistry.AUDIO_QUALITY_LOSSLESS,
+    val issue: ModuleIssueUi? = null)
 
 sealed interface ModuleSettingsAction {
     data class EditMetadata(val id: String) : ModuleSettingsAction
@@ -137,6 +143,7 @@ sealed interface ModuleSettingsAction {
     data class Install(val url: String, val sha256: String = "") : ModuleSettingsAction
     data class ToggleEntry(val key: String) : ModuleSettingsAction
     data object FailureDetails : ModuleSettingsAction
+    data class IssueDetails(val id: String) : ModuleSettingsAction
     data class Field(val key: String, val value: String) : ModuleSettingsAction
     data class Reveal(val key: String) : ModuleSettingsAction
     data object Save : ModuleSettingsAction
@@ -219,6 +226,7 @@ class ModuleSettingsViewModel @Inject constructor(private val useCases: ModuleSe
             }
             is ModuleSettingsAction.UrlChanged -> { url = action.value; render() }
             ModuleSettingsAction.Dismiss -> {
+                if (dialog == ModuleSettingsDialog.ISSUE) { dialog = null; targetId = null; render(); return }
                 if (dialog == ModuleSettingsDialog.EDIT_METADATA || dialog == ModuleSettingsDialog.DISCARD_METADATA) {
                     if (busy != null) return
                     if (dialog == ModuleSettingsDialog.DISCARD_METADATA) dialog = ModuleSettingsDialog.EDIT_METADATA
@@ -240,6 +248,10 @@ class ModuleSettingsViewModel @Inject constructor(private val useCases: ModuleSe
                 render()
             }
             ModuleSettingsAction.FailureDetails -> { dialog = ModuleSettingsDialog.DIAGNOSTICS; render() }
+            is ModuleSettingsAction.IssueDetails -> {
+                if (registry.modules.none { it.id == action.id }) return
+                targetId = action.id; menu = null; dialog = ModuleSettingsDialog.ISSUE; render()
+            }
             is ModuleSettingsAction.Drag -> {
                 if (busy == null) {
                     val ids = (draftOrder ?: registry.modules.map { it.id }).toMutableList()
@@ -410,8 +422,14 @@ class ModuleSettingsViewModel @Inject constructor(private val useCases: ModuleSe
                 listOf(module.displayAuthor, module.manifest.version).filter(String::isNotBlank).joinToString(" \u00b7 "),
                 module.enabled, index + 1, if (busy == module.id) R.string.modules_checking else statusResource((result.playback ?: result.check)?.status),
                 module.updateUrl.isNotBlank(), busy != module.id && result.playback != null,
-                ImmutableList.copyOf(kindTags(module) + qualityTags(module.manifest.labels, module.manifest.settings)), capabilities(module.manifest.capabilities), module.manifest.icon)
+                ImmutableList.copyOf(kindTags(module) + qualityTags(module.manifest.labels, module.manifest.settings)), capabilities(module.manifest.capabilities), module.manifest.icon,
+                if (busy == module.id) null else problem(result)?.let { issueResource(it) })
         }
+        val issue = if (dialog == ModuleSettingsDialog.ISSUE) registry.modules.firstOrNull { it.id == targetId }?.let { item ->
+            val result = currentHealth(item)
+            ModuleIssueUi(item.id, item.displayLabel, problem(result)?.let { issueResource(it) },
+                result.check?.let(::diagnosticUi), result.playback?.let(::diagnosticUi))
+        } else null
         val catalogs = registry.catalogs.map { ModuleCatalogRowUi(it.id, it.name, safeOrigin(it.url), date(it.refreshedAtMs), it.entries.size) }
         val selected = modules.firstOrNull { it.id == selectedId }
         val module = selected?.let { item ->
@@ -455,7 +473,7 @@ class ModuleSettingsViewModel @Inject constructor(private val useCases: ModuleSe
             null -> null
         }
         val model = ModuleSettingsUiModel(registry.enabled, ImmutableList.copyOf(rows), ImmutableList.copyOf(catalogs), modules.count { it.enabled },
-            tab, page, module, catalog, dialog, url, review, busy, message, messageIsError, menu, operationFailure, metadataEditor(), registry.audioQuality)
+            tab, page, module, catalog, dialog, url, review, busy, message, messageIsError, menu, operationFailure, metadataEditor(), registry.audioQuality, issue)
         mutableState.value = if (modules.isEmpty() && registry.catalogs.isEmpty() && page == ModuleSettingsPage.HOME) ModuleSettingsState.Empty(model) else ModuleSettingsState.Success(model)
     }
 
@@ -517,7 +535,9 @@ class ModuleSettingsViewModel @Inject constructor(private val useCases: ModuleSe
     private fun diagnosticLabel(value: String): String = moduleDiagnosticLabel(value)
 
     private fun copyDiagnostics() {
-        val entries = registry.modules.filter { selectedId == null || it.id == selectedId }
+        val issueDialog = dialog == ModuleSettingsDialog.ISSUE
+        val scope = if (issueDialog) targetId else selectedId
+        val entries = registry.modules.filter { scope == null || it.id == scope }
         val report = entries.joinToString("\n") { module ->
             val result = currentHealth(module)
             val checks = listOf("initialization" to result.check, "playback" to result.playback).joinToString("\n") { (label, value) ->
@@ -528,7 +548,7 @@ class ModuleSettingsViewModel @Inject constructor(private val useCases: ModuleSe
             }
             "${module.manifest.id} ${module.manifest.version}\n$checks"
         }
-        val text = listOfNotNull(operationFailure?.code, report.takeIf(String::isNotBlank)).joinToString("\n")
+        val text = listOfNotNull(operationFailure?.code?.takeUnless { issueDialog }, report.takeIf(String::isNotBlank)).joinToString("\n")
         eventChannel.trySend(ModuleSettingsEvent.Copy(text))
     }
 
@@ -570,6 +590,13 @@ class ModuleSettingsViewModel @Inject constructor(private val useCases: ModuleSe
             ModuleCheckStatus.RESOLVED -> R.string.modules_resolved
             ModuleCheckStatus.TIMEOUT -> R.string.modules_timeout
         }
+
+        private val IssueStatuses = setOf(ModuleCheckStatus.CONFIGURATION, ModuleCheckStatus.UNAVAILABLE, ModuleCheckStatus.FAILED, ModuleCheckStatus.TIMEOUT)
+
+        private fun problem(health: ModuleHealth): ModuleDiagnostic? =
+            listOfNotNull(health.check, health.playback).maxByOrNull { it.atMs }?.takeIf { it.status in IssueStatuses }
+
+        private fun issueResource(value: ModuleDiagnostic): Int = value.failure?.let { failureResource(ModuleException(it)) } ?: statusResource(value.status)
 
         private fun failureResource(error: Exception): Int = when ((error as? ModuleException)?.failure) {
             ModuleFailure.INVALID_DOCUMENT -> R.string.modules_invalid_document

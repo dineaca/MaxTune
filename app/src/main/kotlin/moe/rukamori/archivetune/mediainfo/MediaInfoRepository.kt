@@ -41,6 +41,8 @@ class MediaInfoRepository @Inject constructor(
                         sampleRate = it.sampleRate,
                         loudnessDb = it.loudnessDb,
                         contentLength = it.contentLength,
+                        sourceName = it.sourceName,
+                        sourceId = it.sourceId,
                     )
                 },
                 playbackError = playbackError,

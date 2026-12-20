@@ -1328,4 +1328,5 @@
     <string name="sleep_timer_minutes_compact">%d मि</string>
     <string name="sleep_timer_hours_compact">%d घं</string>
     <string name="library_duration_hours_minutes">%1$d घं %2$d मि</string>
+    <string name="audio_detail_source">स्रोत</string>
 </resources>

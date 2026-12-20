@@ -1330,4 +1330,5 @@
     <string name="sleep_timer_minutes_compact">%d منٹ</string>
     <string name="sleep_timer_hours_compact">%d گھنٹے</string>
     <string name="library_duration_hours_minutes">%1$d گھنٹے %2$d منٹ</string>
+    <string name="audio_detail_source">مصدر</string>
 </resources>

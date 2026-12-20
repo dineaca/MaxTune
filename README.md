@@ -80,7 +80,7 @@
   <dt>Auto like frequently played</dt>
   <dd>Likes a song automatically once you have played it often enough, using the same play count and minimum percent settings. A song is liked this way only once, so a like you remove stays removed, and the like is synced to your account. Off by default.</dd>
   <dt>Display audio details on player / in songs lists</dt>
-  <dd>Choose which audio details to show (codec, bitrate, sample rate, file size, container and loudness) and in which order, separately for the player and for song lists.</dd>
+  <dd>Choose which audio details to show (codec, bitrate, sample rate, file size, container, loudness and source) and in which order, separately for the player and for song lists.</dd>
   <dt>Share a YouTube Music link to MaxTune</dt>
   <dd>Sharing a song from YouTube Music or another app plays it straight away at the current position in your queue and keeps the rest of the queue, instead of replacing it.</dd>
 </dl>
@@ -156,6 +156,7 @@ AI is used for lyrics translation and Top mixes.
 - Search results can be sorted by relevance, views, name, artist, duration or year, in either direction.
 - Four new home screen widgets: *Now playing*, *Mini player*, *Up next* and *Recently played*, and every existing widget has a new design.
 - A new *Kinetic* player style colors the player from the artwork, lets you swipe the artwork to change songs, and keeps queue, lyrics, like, add to playlist and the sleep timer in one toolbar.
+- A song's details screen and song lists show where the song was played from: YouTube, a module with the service it used, or a local file.
 
 </details>
 
@@ -188,7 +189,7 @@ AI is used for lyrics translation and Top mixes.
 
 - Install external providers from a file, a URL or a catalog, using the ArchiveTune module format.
 - Enabled modules are tried in your chosen order to play and download songs before YouTube, and can also supply lyrics, track details and canvas.
-- Each module has its own settings, update checks and connection diagnostics, and modules are included in backups.
+- Each module has its own settings, update checks and connection diagnostics, and modules are included in backups. A module with a problem shows what went wrong in the module list, with *Show details* for the technical details.
 - Modules, module lists and HTTP addons made for BitChord can be added too: HTTP addons by their HTTPS address with *Add module URL*, and BitChord module lists with *Add catalog URL*.
 - Modules are searched side by side, and *Module audio quality* sets the quality requested from modules without a quality setting of their own.
 
@@ -216,6 +217,7 @@ AI is used for lyrics translation and Top mixes.
         <li>Unplayable songs skipped right away and marked with the reason <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>Music videos played as their official audio <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>Modules for external audio, lyrics, track details and canvas <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Song source shown in song details and lists <img src="assets/new-badge.svg" height="18" alt="New"></li>
       </ul>
     </td>
     <td width="50%" valign="top">

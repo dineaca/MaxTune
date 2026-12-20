@@ -1308,4 +1308,5 @@
     <string name="sleep_timer_minutes_compact">%d min</string>
     <string name="sleep_timer_hours_compact">%d j</string>
     <string name="library_duration_hours_minutes">%1$d j %2$d min</string>
+    <string name="audio_detail_source">Sumber</string>
 </resources>

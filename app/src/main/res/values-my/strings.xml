@@ -1309,4 +1309,5 @@
     <string name="sleep_timer_minutes_compact">%d မိနစ်</string>
     <string name="sleep_timer_hours_compact">%d နာရီ</string>
     <string name="library_duration_hours_minutes">%1$d နာရီ %2$d မိနစ်</string>
+    <string name="audio_detail_source">ရင်းမြစ်</string>
 </resources>

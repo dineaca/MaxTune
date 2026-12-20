@@ -1310,4 +1310,5 @@
     <string name="sleep_timer_minutes_compact">%d分</string>
     <string name="sleep_timer_hours_compact">%d小時</string>
     <string name="library_duration_hours_minutes">%1$d小時 %2$d分</string>
+    <string name="audio_detail_source">來源</string>
 </resources>

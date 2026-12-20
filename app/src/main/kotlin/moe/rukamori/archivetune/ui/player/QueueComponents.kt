@@ -433,7 +433,8 @@ fun CodecInfoRow(
     val orderStr by rememberPreference(PlayerAudioDetailsOrderKey, defaultValue = "")
     val hidden by rememberPreference(PlayerAudioDetailsHiddenKey, defaultValue = DefaultHiddenPlayerAudioDetails)
     val details = remember(orderStr, hidden) { effectiveAudioDetails(orderStr, hidden) }
-    val text = remember(format, details) { format.audioDetailsText(details) } ?: return
+    val localSource = stringResource(R.string.playlist_source_local)
+    val text = remember(format, details, localSource) { format.audioDetailsText(details, localSource) } ?: return
     Row(
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,

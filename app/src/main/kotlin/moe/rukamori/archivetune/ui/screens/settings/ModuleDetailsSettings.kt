@@ -361,7 +361,7 @@ private fun ModuleDiagnosticsPanel(detail: ModuleDetailUi, model: ModuleSettings
 }
 
 @Composable
-private fun ModuleDiagnosticTile(title: Int, diagnostic: ModuleDiagnosticUi?) {
+internal fun ModuleDiagnosticTile(title: Int, diagnostic: ModuleDiagnosticUi?) {
     val motion = MaterialTheme.motionScheme
     val status = diagnostic?.status ?: R.string.modules_not_checked
     val tone = moduleTone(status, diagnostic?.failure != null)

@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import moe.rukamori.archivetune.R
+import moe.rukamori.archivetune.constants.audioSourceLabel
 import moe.rukamori.archivetune.mediainfo.MediaInfoData
 import moe.rukamori.archivetune.mediainfo.MediaInfoDetail
 import moe.rukamori.archivetune.mediainfo.MediaInfoEvent
@@ -114,8 +115,12 @@ class MediaInfoViewModel @Inject constructor(
         val artists = local?.artists ?: metadata?.author
         val fileSize = format?.contentLength?.takeIf { it > 0 }?.let { Formatter.formatShortFileSize(context, it) }
         val bitrate = format?.bitrate?.takeIf { it > 0 }?.let { "${it / 1000} Kbps" }
+        val source = format?.let {
+            audioSourceLabel(videoId, it.sourceName, it.sourceId, context.getString(R.string.playlist_source_local))
+        }
         val technical = buildList {
             format?.let {
+                source?.let { value -> add(MediaInfoDetail(R.string.audio_detail_source, value)) }
                 add(MediaInfoDetail(R.string.media_info_itag, it.itag.toString()))
                 it.mimeType.takeIf(String::isNotBlank)?.let { value -> add(MediaInfoDetail(R.string.mime_type, value)) }
                 it.codecs.takeIf(String::isNotBlank)?.let { value -> add(MediaInfoDetail(R.string.codecs, value)) }
@@ -132,6 +137,7 @@ class MediaInfoViewModel @Inject constructor(
             else -> MediaInfoState.Success(ImmutableList.copyOf(technical))
         }
         val facts = buildList {
+            source?.let { add(MediaInfoQuickFact(if (format?.sourceId != null) R.drawable.extension else R.drawable.language, it)) }
             format?.mimeType?.substringBefore(';')?.takeIf(String::isNotBlank)?.let {
                 add(MediaInfoQuickFact(R.drawable.graphic_eq, it))
             }

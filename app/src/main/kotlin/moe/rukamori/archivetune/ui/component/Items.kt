@@ -429,7 +429,7 @@ private fun SongSourceIcon(isLocal: Boolean) {
 @Composable
 fun storedBitrateText(format: FormatEntity?): String? {
     val details = rememberListAudioDetails() ?: return null
-    return format?.audioDetailsText(details)
+    return format?.audioDetailsText(details, stringResource(R.string.playlist_source_local))
 }
 
 /** Same as [storedBitrateText] but looks the stored format up by song id. */
@@ -438,7 +438,7 @@ fun storedBitrateText(songId: String): String? {
     val details = rememberListAudioDetails() ?: return null
     val database = LocalDatabase.current
     val format by remember(songId) { database.format(songId) }.collectAsState(initial = null)
-    return format?.audioDetailsText(details)
+    return format?.audioDetailsText(details, stringResource(R.string.playlist_source_local))
 }
 
 /**

@@ -121,4 +121,5 @@ internal fun audioDetailTitleRes(detail: AudioDetail): Int =
         AudioDetail.FILE_SIZE -> R.string.audio_detail_file_size
         AudioDetail.CONTAINER -> R.string.audio_detail_container
         AudioDetail.LOUDNESS -> R.string.audio_detail_loudness
+        AudioDetail.SOURCE -> R.string.audio_detail_source
     }

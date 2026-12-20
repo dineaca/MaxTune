@@ -1409,4 +1409,5 @@
     <string name="sleep_timer_minutes_compact">%d د</string>
     <string name="sleep_timer_hours_compact">%d س</string>
     <string name="library_duration_hours_minutes">%1$d س %2$d د</string>
+    <string name="audio_detail_source">المصدر</string>
 </resources>

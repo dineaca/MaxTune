@@ -473,6 +473,9 @@ private fun ModuleCard(
             }
             Column(Modifier.padding(start = 48.dp, end = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 ModuleStatusLine(row.status, moduleStatusLabel(row))
+                row.issue?.let { issue ->
+                    ModuleIssueLine(issue, remember(row.id, onAction) { { onAction(ModuleSettingsAction.IssueDetails(row.id)) } })
+                }
                 if (row.qualityTags.isNotEmpty() || row.capabilities.isNotEmpty()) {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp),
                         itemVerticalAlignment = Alignment.CenterVertically) {
@@ -481,6 +484,22 @@ private fun ModuleCard(
                             style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ModuleIssueLine(issue: Int, onDetails: () -> Unit) {
+    Surface(shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.errorContainer, modifier = Modifier.fillMaxWidth()) {
+        Row(Modifier.padding(start = 12.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(painterResource(R.drawable.error), null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onErrorContainer)
+            Text(stringResource(issue), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onErrorContainer, maxLines = 3, overflow = TextOverflow.Ellipsis)
+            TextButton(onClick = onDetails, shapes = ButtonDefaults.shapes(),
+                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onErrorContainer)) {
+                Text(stringResource(R.string.modules_show_details))
             }
         }
     }
@@ -876,6 +895,42 @@ private fun ModuleDialogs(model: ModuleSettingsUiModel, onAction: (ModuleSetting
                                     modifier = Modifier.fillMaxWidth().padding(12.dp))
                             }
                         }
+                    }
+                },
+                confirmButton = {
+                    TextButton(onClick = remember(onAction) { { onAction(ModuleSettingsAction.CopyDiagnostics) } }, shapes = ButtonDefaults.shapes()) {
+                        Text(stringResource(R.string.modules_diagnostics_copy))
+                    }
+                },
+                dismissButton = { TextButton(onClick = dismiss, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.modules_back)) } },
+            )
+        }
+        ModuleSettingsDialog.ISSUE -> model.issue?.let { issue ->
+            AlertDialog(
+                onDismissRequest = dismiss,
+                icon = { Icon(painterResource(R.drawable.error), null, tint = MaterialTheme.colorScheme.error) },
+                title = { Text(issue.name) },
+                text = {
+                    LazyColumn(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                        item(key = "heading", contentType = "heading") {
+                            Text(stringResource(R.string.modules_diagnostics), style = MaterialTheme.typography.titleSmallEmphasized)
+                        }
+                        issue.summary?.let { summary ->
+                            item(key = "summary", contentType = "summary") {
+                                Text(stringResource(summary), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+                            }
+                        }
+                        item(key = "initialization", contentType = "diagnostic") { ModuleDiagnosticTile(R.string.modules_initialization, issue.initialization) }
+                        item(key = "playback", contentType = "diagnostic") { ModuleDiagnosticTile(R.string.modules_last_playback, issue.playback) }
+                        item(key = "check", contentType = "action") {
+                            FilledTonalButton(onClick = remember(issue.id, onAction) { { onAction(ModuleSettingsAction.Check(issue.id)) } },
+                                shapes = ButtonDefaults.shapes(), enabled = model.busy == null) {
+                                Icon(painterResource(R.drawable.check), null, Modifier.size(ButtonDefaults.IconSize))
+                                Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+                                Text(stringResource(R.string.modules_check))
+                            }
+                        }
+                        if (model.busy == issue.id) item(key = "progress", contentType = "progress") { LinearWavyProgressIndicator(Modifier.fillMaxWidth()) }
                     }
                 },
                 confirmButton = {

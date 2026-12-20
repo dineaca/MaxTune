@@ -1328,4 +1328,5 @@
     <string name="sleep_timer_minutes_compact">මිනි %d</string>
     <string name="sleep_timer_hours_compact">පැය %d</string>
     <string name="library_duration_hours_minutes">පැය %1$d මිනි %2$d</string>
+    <string name="audio_detail_source">මූලාශ්‍රය</string>
 </resources>

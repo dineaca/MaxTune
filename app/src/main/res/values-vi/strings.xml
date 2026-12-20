@@ -1316,4 +1316,5 @@
     <string name="sleep_timer_minutes_compact">%d phút</string>
     <string name="sleep_timer_hours_compact">%d giờ</string>
     <string name="library_duration_hours_minutes">%1$d giờ %2$d phút</string>
+    <string name="audio_detail_source">Nguồn</string>
 </resources>
