@@ -1331,4 +1331,11 @@
     <string name="sleep_timer_hours_compact">%d घ.</string>
     <string name="library_duration_hours_minutes">%1$d घ. %2$d निमि.</string>
     <string name="audio_detail_source">स्रोतः</string>
+    <plurals name="sleep_timer_after_songs">
+        <item quantity="one">%d गीतात् परम्</item>
+        <item quantity="other">%d गीतेभ्यः परम्</item>
+    </plurals>
+    <string name="sleep_timer_after_songs_description">वर्तमानगीतसहितानि अन्तपर्यन्तं वादितानि गीतानि एव गण्यन्ते।</string>
+    <string name="sleep_timer_songs_decrease">न्यूनानि गीतानि</string>
+    <string name="sleep_timer_songs_increase">अधिकानि गीतानि</string>
 </resources>

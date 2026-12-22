@@ -1347,4 +1347,12 @@
     <string name="sleep_timer_hours_compact">%d h</string>
     <string name="library_duration_hours_minutes">%1$d h %2$d min</string>
     <string name="audio_detail_source">Origen</string>
+    <plurals name="sleep_timer_after_songs">
+        <item quantity="one">Después de %d canción</item>
+        <item quantity="many">Después de %d canciones</item>
+        <item quantity="other">Después de %d canciones</item>
+    </plurals>
+    <string name="sleep_timer_after_songs_description">Solo cuentan las canciones reproducidas hasta el final, incluida la actual.</string>
+    <string name="sleep_timer_songs_decrease">Menos canciones</string>
+    <string name="sleep_timer_songs_increase">Más canciones</string>
 </resources>

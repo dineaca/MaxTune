@@ -1330,4 +1330,11 @@
     <string name="sleep_timer_hours_compact">%d saat</string>
     <string name="library_duration_hours_minutes">%1$d saat %2$d dəq</string>
     <string name="audio_detail_source">Mənbə</string>
+    <plurals name="sleep_timer_after_songs">
+        <item quantity="one">%d mahnıdan sonra</item>
+        <item quantity="other">%d mahnıdan sonra</item>
+    </plurals>
+    <string name="sleep_timer_after_songs_description">Cari mahnı daxil olmaqla, yalnız sona qədər səslənən mahnılar sayılır.</string>
+    <string name="sleep_timer_songs_decrease">Daha az mahnı</string>
+    <string name="sleep_timer_songs_increase">Daha çox mahnı</string>
 </resources>

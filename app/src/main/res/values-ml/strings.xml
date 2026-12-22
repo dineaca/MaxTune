@@ -1330,4 +1330,11 @@
     <string name="sleep_timer_hours_compact">%d മ.</string>
     <string name="library_duration_hours_minutes">%1$d മ. %2$d മി.</string>
     <string name="audio_detail_source">ഉറവിടം</string>
+    <plurals name="sleep_timer_after_songs">
+        <item quantity="one">%d പാട്ടിന് ശേഷം</item>
+        <item quantity="other">%d പാട്ടുകൾക്ക് ശേഷം</item>
+    </plurals>
+    <string name="sleep_timer_after_songs_description">നിലവിലെ പാട്ട് ഉൾപ്പെടെ, അവസാനം വരെ പ്ലേ ചെയ്ത പാട്ടുകൾ മാത്രമേ എണ്ണൂ.</string>
+    <string name="sleep_timer_songs_decrease">കുറച്ച് പാട്ടുകൾ</string>
+    <string name="sleep_timer_songs_increase">കൂടുതൽ പാട്ടുകൾ</string>
 </resources>

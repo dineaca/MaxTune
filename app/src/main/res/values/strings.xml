@@ -1346,4 +1346,11 @@
     <string name="sleep_timer_hours_compact">%dh</string>
     <string name="library_duration_hours_minutes">%1$dh %2$dm</string>
     <string name="audio_detail_source">Source</string>
+    <plurals name="sleep_timer_after_songs">
+        <item quantity="one">After %d song</item>
+        <item quantity="other">After %d songs</item>
+    </plurals>
+    <string name="sleep_timer_after_songs_description">Only songs played to the end count, including the current one.</string>
+    <string name="sleep_timer_songs_decrease">Fewer songs</string>
+    <string name="sleep_timer_songs_increase">More songs</string>
 </resources>

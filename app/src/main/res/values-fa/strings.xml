@@ -1330,4 +1330,11 @@
     <string name="sleep_timer_hours_compact">%d س</string>
     <string name="library_duration_hours_minutes">%1$d س %2$d د</string>
     <string name="audio_detail_source">منبع</string>
+    <plurals name="sleep_timer_after_songs">
+        <item quantity="one">بعد از %d آهنگ</item>
+        <item quantity="other">بعد از %d آهنگ</item>
+    </plurals>
+    <string name="sleep_timer_after_songs_description">فقط آهنگ‌هایی که تا پایان پخش شوند شمرده می‌شوند، از جمله آهنگ فعلی.</string>
+    <string name="sleep_timer_songs_decrease">آهنگ‌های کمتر</string>
+    <string name="sleep_timer_songs_increase">آهنگ‌های بیشتر</string>
 </resources>

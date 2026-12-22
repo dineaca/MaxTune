@@ -1317,4 +1317,10 @@
     <string name="sleep_timer_hours_compact">%d giờ</string>
     <string name="library_duration_hours_minutes">%1$d giờ %2$d phút</string>
     <string name="audio_detail_source">Nguồn</string>
+    <plurals name="sleep_timer_after_songs">
+        <item quantity="other">Sau %d bài hát</item>
+    </plurals>
+    <string name="sleep_timer_after_songs_description">Chỉ tính các bài hát được phát đến hết, kể cả bài hiện tại.</string>
+    <string name="sleep_timer_songs_decrease">Ít bài hát hơn</string>
+    <string name="sleep_timer_songs_increase">Nhiều bài hát hơn</string>
 </resources>

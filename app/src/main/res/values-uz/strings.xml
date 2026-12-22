@@ -1330,4 +1330,11 @@
     <string name="sleep_timer_hours_compact">%d soat</string>
     <string name="library_duration_hours_minutes">%1$d soat %2$d daq</string>
     <string name="audio_detail_source">Manba</string>
+    <plurals name="sleep_timer_after_songs">
+        <item quantity="one">%d ta qoʻshiqdan keyin</item>
+        <item quantity="other">%d ta qoʻshiqdan keyin</item>
+    </plurals>
+    <string name="sleep_timer_after_songs_description">Joriy qoʻshiq bilan birga faqat oxirigacha ijro etilgan qoʻshiqlar sanaladi.</string>
+    <string name="sleep_timer_songs_decrease">Kamroq qoʻshiq</string>
+    <string name="sleep_timer_songs_increase">Koʻproq qoʻshiq</string>
 </resources>

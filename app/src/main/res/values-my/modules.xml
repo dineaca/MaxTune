@@ -114,7 +114,6 @@
     <string name="modules_timeout">ပံ့ပိုးသူ အချိန်ကုန်သွားသည်</string>
     <string name="modules_diagnostic_time">%1$s · %2$d ms</string>
     <string name="modules_provider_enabled">ဖွင့်ထားသည်</string>
-    <string name="modules_provider_disabled">ပိတ်ထားသည်</string>
     <string name="modules_catalog_count">ရရှိနိုင်သော အရာ %1$d ခု</string>
     <string name="modules_already_installed">ထည့်သွင်းပြီး</string>
     <string name="modules_capabilities_pending">စွမ်းဆောင်ချက်များကို ထည့်သွင်းမီ အတည်ပြုသည်။</string>
@@ -130,8 +129,6 @@
     <string name="modules_network_failed">ရင်းမြစ်ကို ချိတ်ဆက်၍မရပါ။ ၎င်း၏ URL နှင့် သင့်ချိတ်ဆက်မှုကို စစ်ဆေးပါ။</string>
     <string name="modules_configuration_failed">ပံ့ပိုးသူ ဖွဲ့စည်းပုံကို ပြီးအောင်ဖြည့်ပါ သို့မဟုတ် ပြင်ဆင်ပါ။</string>
     <string name="modules_execution_failed">ပံ့ပိုးသူသည် စတင်ခြင်း သို့မဟုတ် လုပ်ဆောင်ချက်ကို ပြီးဆုံးခြင်း မပြုနိုင်ပါ။</string>
-    <string name="modules_updates">အပ်ဒိတ်များ</string>
-    <string name="modules_updates_file">ဤမော်ဂျူးကို ဖိုင်မှ တင်သွင်းထားသည်။ အပ်ဒိတ်လုပ်ရန် အစားထိုးဖိုင်ကို တင်သွင်းပါ။</string>
     <string name="modules_youtube_quality">YouTube အသံ အရည်အသွေး</string>
     <string name="modules_youtube_quality_description">YouTube ဖွင့်ခြင်းနှင့် ဒေါင်းလုဒ်များအတွက်သာ သက်ရောက်သည်။ မော်ဂျူး အရည်အသွေးကို မော်ဂျူးများတွင် သီးခြား သတ်မှတ်သည်။</string>
     <string name="modules_playback_status">ဖွင့်ခြင်း: %1$s</string>
@@ -153,7 +150,6 @@
     <string name="modules_unsaved_changes">မသိမ်းရသေးသော ပြောင်းလဲမှုများ</string>
     <string name="modules_quality_hi_res">Hi-Res</string>
     <string name="modules_quality_max">အမြင့်ဆုံး အရည်အသွေး</string>
-    <string name="modules_priority_description">အပေါ်ရှိ ပံ့ပိုးသူများကို ဦးစွာ စမ်းသည်။</string>
     <string name="modules_edit_metadata">မော်ဂျူး အချက်အလက် ပြင်ရန်</string>
     <string name="modules_metadata_name">အမည်</string>
     <string name="modules_metadata_author">ရေးသားသူ</string>
@@ -174,5 +170,6 @@
     <string name="modules_kind_http_addon">HTTP အက်ဒ်အွန်</string>
     <string name="modules_addon_playback_only">ဖွင့်ခြင်းအတွက်သာ</string>
     <string name="modules_addon_lossless_output">ကြိုးတပ် သို့မဟုတ် USB အထွက်တွင်သာ</string>
-    <string name="modules_bitchord_compatibility">BitChord အတွက် ပြုလုပ်ထားသော မော်ဂျူးများနှင့် HTTP အက်ဒ်အွန်များကိုလည်း ဤနေရာတွင် သုံးနိုင်သည်။ ၎င်းတို့ကို \"မော်ဂျူး URL ထည့်ရန်\" ဖြင့်၊ BitChord မော်ဂျူးစာရင်းများကို \"ကတ်တလောက် URL ထည့်ရန်\" ဖြင့် ထည့်ပါ။</string>
+    <string name="modules_bitchord_compatibility">BitChord အတွက် ပြုလုပ်ထားသော မော်ဂျူးများနှင့် HTTP အက်ဒ်အွန်များကိုလည်း ပံ့ပိုးသည်။ မော်ဂျူး သို့မဟုတ် အက်ဒ်အွန် ထည့်ရန် \"မော်ဂျူး URL ထည့်ရန်\" ကို သုံးပါ။ BitChord မော်ဂျူးစာရင်း ထည့်ရန် \"ကတ်တလောက် URL ထည့်ရန်\" ကို သုံးပါ။</string>
+    <string name="modules_default_catalog">မူလ ကတ်တလောက်</string>
 </resources>

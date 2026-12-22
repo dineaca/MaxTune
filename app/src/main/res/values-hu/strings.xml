@@ -1329,4 +1329,11 @@
     <string name="sleep_timer_hours_compact">%d ó</string>
     <string name="library_duration_hours_minutes">%1$d ó %2$d p</string>
     <string name="audio_detail_source">Forrás</string>
+    <plurals name="sleep_timer_after_songs">
+        <item quantity="one">%d szám után</item>
+        <item quantity="other">%d szám után</item>
+    </plurals>
+    <string name="sleep_timer_after_songs_description">Csak a végéig lejátszott számok számítanak, a jelenlegit is beleértve.</string>
+    <string name="sleep_timer_songs_decrease">Kevesebb szám</string>
+    <string name="sleep_timer_songs_increase">Több szám</string>
 </resources>

@@ -1329,4 +1329,11 @@
     <string name="sleep_timer_hours_compact">%d oras</string>
     <string name="library_duration_hours_minutes">%1$d oras %2$d min</string>
     <string name="audio_detail_source">Pinagmulan</string>
+    <plurals name="sleep_timer_after_songs">
+        <item quantity="one">Pagkatapos ng %d kanta</item>
+        <item quantity="other">Pagkatapos ng %d na kanta</item>
+    </plurals>
+    <string name="sleep_timer_after_songs_description">Ang mga kantang natapos lang ang binibilang, kasama ang kasalukuyan.</string>
+    <string name="sleep_timer_songs_decrease">Mas kaunting kanta</string>
+    <string name="sleep_timer_songs_increase">Mas maraming kanta</string>
 </resources>

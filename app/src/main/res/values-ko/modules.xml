@@ -114,7 +114,6 @@
     <string name="modules_timeout">제공자 시간 초과</string>
     <string name="modules_diagnostic_time">%1$s · %2$d ms</string>
     <string name="modules_provider_enabled">사용</string>
-    <string name="modules_provider_disabled">사용 안 함</string>
     <string name="modules_catalog_count">사용 가능한 항목 %1$d개</string>
     <string name="modules_already_installed">설치됨</string>
     <string name="modules_capabilities_pending">기능은 설치 전에 확인됩니다.</string>
@@ -130,8 +129,6 @@
     <string name="modules_network_failed">소스에 연결할 수 없습니다. URL과 네트워크 연결을 확인하세요.</string>
     <string name="modules_configuration_failed">제공자 구성을 완료하거나 수정하세요.</string>
     <string name="modules_execution_failed">제공자를 초기화하거나 작업을 완료할 수 없습니다.</string>
-    <string name="modules_updates">업데이트</string>
-    <string name="modules_updates_file">이 모듈은 파일에서 가져왔습니다. 업데이트하려면 교체할 파일을 가져오세요.</string>
     <string name="modules_youtube_quality">YouTube 오디오 품질</string>
     <string name="modules_youtube_quality_description">YouTube 재생 및 다운로드에만 적용됩니다. 모듈 품질은 모듈에서 별도로 구성합니다.</string>
     <string name="modules_playback_status">재생: %1$s</string>
@@ -153,7 +150,6 @@
     <string name="modules_unsaved_changes">저장하지 않은 변경사항</string>
     <string name="modules_quality_hi_res">Hi-Res</string>
     <string name="modules_quality_max">최고 품질</string>
-    <string name="modules_priority_description">위에 있는 제공자를 먼저 시도합니다.</string>
     <string name="modules_edit_metadata">모듈 정보 수정</string>
     <string name="modules_metadata_name">이름</string>
     <string name="modules_metadata_author">작성자</string>
@@ -174,5 +170,6 @@
     <string name="modules_kind_http_addon">HTTP 애드온</string>
     <string name="modules_addon_playback_only">재생 전용</string>
     <string name="modules_addon_lossless_output">유선 또는 USB 출력 전용</string>
-    <string name="modules_bitchord_compatibility">BitChord용으로 만든 모듈과 HTTP 애드온도 여기서 사용할 수 있습니다. \'모듈 URL 추가\'로 추가하고, BitChord 모듈 목록은 \'카탈로그 URL 추가\'로 추가하세요.</string>
+    <string name="modules_bitchord_compatibility">BitChord용으로 만든 모듈과 HTTP 애드온도 지원합니다. 모듈이나 애드온은 \'모듈 URL 추가\', BitChord 모듈 목록은 \'카탈로그 URL 추가\'를 사용해 추가하세요.</string>
+    <string name="modules_default_catalog">기본 카탈로그</string>
 </resources>

@@ -113,7 +113,6 @@
     <string name="modules_timeout">Provider timed out</string>
     <string name="modules_diagnostic_time">%1$s · %2$d ms</string>
     <string name="modules_provider_enabled">Enabled</string>
-    <string name="modules_provider_disabled">Disabled</string>
     <string name="modules_catalog_count">%1$d available entries</string>
     <string name="modules_already_installed">Installed</string>
     <string name="modules_capabilities_pending">Capabilities are verified before installation.</string>
@@ -129,8 +128,6 @@
     <string name="modules_network_failed">The source could not be reached. Check its URL and your connection.</string>
     <string name="modules_configuration_failed">Complete or correct the provider configuration.</string>
     <string name="modules_execution_failed">The provider could not initialize or complete the operation.</string>
-    <string name="modules_updates">Updates</string>
-    <string name="modules_updates_file">This module was imported from a file. Import a replacement file to update it.</string>
     <string name="modules_youtube_quality">YouTube audio quality</string>
     <string name="modules_youtube_quality_description">Applies to YouTube playback and downloads only. Module quality is configured separately in Modules.</string>
     <string name="modules_playback_status">Playback: %1$s</string>
@@ -152,7 +149,6 @@
     <string name="modules_unsaved_changes">Unsaved changes</string>
     <string name="modules_quality_hi_res">Hi-Res</string>
     <string name="modules_quality_max">Max quality</string>
-    <string name="modules_priority_description">Higher providers are tried first.</string>
     <string name="modules_edit_metadata">Edit module metadata</string>
     <string name="modules_metadata_name">Name</string>
     <string name="modules_metadata_author">Author</string>
@@ -173,5 +169,6 @@
     <string name="modules_kind_http_addon">HTTP addon</string>
     <string name="modules_addon_playback_only">Playback only</string>
     <string name="modules_addon_lossless_output">Wired or USB output only</string>
-    <string name="modules_bitchord_compatibility">Modules and HTTP addons made for BitChord work here too. Add them with “Add module URL”, and BitChord module lists with “Add catalog URL”.</string>
+    <string name="modules_bitchord_compatibility">Modules and HTTP addons built for BitChord are also supported. To add a module or an addon, use “Add module URL”. To add a BitChord module list, use “Add catalog URL”.</string>
+    <string name="modules_default_catalog">Default catalog</string>
 </resources>

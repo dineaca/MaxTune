@@ -114,7 +114,6 @@
     <string name="modules_timeout">प्रदाता का समय समाप्त</string>
     <string name="modules_diagnostic_time">%1$s · %2$d ms</string>
     <string name="modules_provider_enabled">चालू</string>
-    <string name="modules_provider_disabled">बंद</string>
     <string name="modules_catalog_count">%1$d प्रविष्टियां उपलब्ध</string>
     <string name="modules_already_installed">इंस्टॉल है</string>
     <string name="modules_capabilities_pending">क्षमताओं की पुष्टि इंस्टॉलेशन से पहले की जाती है।</string>
@@ -130,8 +129,6 @@
     <string name="modules_network_failed">स्रोत तक नहीं पहुंचा जा सका। उसका URL और अपना कनेक्शन जांचें।</string>
     <string name="modules_configuration_failed">प्रदाता कॉन्फ़िगरेशन पूरा करें या सुधारें।</string>
     <string name="modules_execution_failed">प्रदाता प्रारंभ नहीं हो सका या कार्रवाई पूरी नहीं कर सका।</string>
-    <string name="modules_updates">अपडेट</string>
-    <string name="modules_updates_file">यह मॉड्यूल फ़ाइल से इंपोर्ट किया गया था। इसे अपडेट करने के लिए नई फ़ाइल इंपोर्ट करें।</string>
     <string name="modules_youtube_quality">YouTube ऑडियो गुणवत्ता</string>
     <string name="modules_youtube_quality_description">केवल YouTube प्लेबैक और डाउनलोड पर लागू होती है। मॉड्यूल गुणवत्ता मॉड्यूल में अलग से सेट की जाती है।</string>
     <string name="modules_playback_status">प्लेबैक: %1$s</string>
@@ -153,7 +150,6 @@
     <string name="modules_unsaved_changes">बिना सहेजे बदलाव</string>
     <string name="modules_quality_hi_res">Hi-Res</string>
     <string name="modules_quality_max">अधिकतम गुणवत्ता</string>
-    <string name="modules_priority_description">ऊपर वाले प्रदाता पहले आज़माए जाते हैं।</string>
     <string name="modules_edit_metadata">मॉड्यूल मेटाडेटा संपादित करें</string>
     <string name="modules_metadata_name">नाम</string>
     <string name="modules_metadata_author">लेखक</string>
@@ -174,5 +170,6 @@
     <string name="modules_kind_http_addon">HTTP ऐड-ऑन</string>
     <string name="modules_addon_playback_only">केवल प्लेबैक</string>
     <string name="modules_addon_lossless_output">केवल वायर्ड या USB आउटपुट</string>
-    <string name="modules_bitchord_compatibility">BitChord के लिए बने मॉड्यूल और HTTP ऐड-ऑन यहाँ भी काम करते हैं। उन्हें \"मॉड्यूल URL जोड़ें\" से जोड़ें, और BitChord मॉड्यूल सूचियों को \"कैटलॉग URL जोड़ें\" से।</string>
+    <string name="modules_bitchord_compatibility">BitChord के लिए बने मॉड्यूल और HTTP ऐड-ऑन भी समर्थित हैं। मॉड्यूल या ऐड-ऑन जोड़ने के लिए \"मॉड्यूल URL जोड़ें\" का इस्तेमाल करें। BitChord मॉड्यूल सूची जोड़ने के लिए \"कैटलॉग URL जोड़ें\" का इस्तेमाल करें।</string>
+    <string name="modules_default_catalog">डिफ़ॉल्ट कैटलॉग</string>
 </resources>

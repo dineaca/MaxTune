@@ -1350,4 +1350,12 @@
     <string name="sleep_timer_hours_compact">%d h</string>
     <string name="library_duration_hours_minutes">%1$d h %2$d min</string>
     <string name="audio_detail_source">Sursă</string>
+    <plurals name="sleep_timer_after_songs">
+        <item quantity="one">După %d melodie</item>
+        <item quantity="few">După %d melodii</item>
+        <item quantity="other">După %d de melodii</item>
+    </plurals>
+    <string name="sleep_timer_after_songs_description">Se numără doar melodiile redate până la capăt, inclusiv cea curentă.</string>
+    <string name="sleep_timer_songs_decrease">Mai puține melodii</string>
+    <string name="sleep_timer_songs_increase">Mai multe melodii</string>
 </resources>

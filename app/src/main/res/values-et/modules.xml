@@ -114,7 +114,6 @@
     <string name="modules_timeout">Pakkuja ajalõpp</string>
     <string name="modules_diagnostic_time">%1$s · %2$d ms</string>
     <string name="modules_provider_enabled">Lubatud</string>
-    <string name="modules_provider_disabled">Keelatud</string>
     <string name="modules_catalog_count">Saadaolevaid kirjeid: %1$d</string>
     <string name="modules_already_installed">Paigaldatud</string>
     <string name="modules_capabilities_pending">Võimalusi kontrollitakse enne paigaldamist.</string>
@@ -130,8 +129,6 @@
     <string name="modules_network_failed">Allikaga ei saadud ühendust. Kontrolli selle URL-i ja oma ühendust.</string>
     <string name="modules_configuration_failed">Täida või paranda pakkuja seadistus.</string>
     <string name="modules_execution_failed">Pakkuja ei suutnud käivituda ega toimingut lõpetada.</string>
-    <string name="modules_updates">Värskendused</string>
-    <string name="modules_updates_file">See moodul imporditi failist. Värskendamiseks impordi asendusfail.</string>
     <string name="modules_youtube_quality">YouTube’i helikvaliteet</string>
     <string name="modules_youtube_quality_description">Kehtib ainult YouTube’i esituse ja allalaadimiste kohta. Moodulite kvaliteet seadistatakse eraldi jaotises Moodulid.</string>
     <string name="modules_playback_status">Esitus: %1$s</string>
@@ -153,7 +150,6 @@
     <string name="modules_unsaved_changes">Salvestamata muudatused</string>
     <string name="modules_quality_hi_res">Hi-Res</string>
     <string name="modules_quality_max">Maksimaalne kvaliteet</string>
-    <string name="modules_priority_description">Kõrgemal olevaid pakkujaid proovitakse esimesena.</string>
     <string name="modules_edit_metadata">Muuda mooduli metaandmeid</string>
     <string name="modules_metadata_name">Nimi</string>
     <string name="modules_metadata_author">Autor</string>
@@ -174,5 +170,6 @@
     <string name="modules_kind_http_addon">HTTP-lisandmoodul</string>
     <string name="modules_addon_playback_only">Ainult esitus</string>
     <string name="modules_addon_lossless_output">Ainult juhtmega või USB-väljund</string>
-    <string name="modules_bitchord_compatibility">Ka BitChordi jaoks tehtud moodulid ja HTTP-lisandmoodulid töötavad siin. Lisa need valikuga „Lisa mooduli URL“ ja BitChordi moodulite loendid valikuga „Lisa kataloogi URL“.</string>
+    <string name="modules_bitchord_compatibility">Toetatud on ka BitChordi jaoks loodud moodulid ja HTTP-lisandmoodulid. Mooduli või lisandmooduli lisamiseks kasuta valikut „Lisa mooduli URL“, BitChordi moodulite loendi lisamiseks valikut „Lisa kataloogi URL“.</string>
+    <string name="modules_default_catalog">Vaikekataloog</string>
 </resources>

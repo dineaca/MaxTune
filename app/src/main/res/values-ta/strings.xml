@@ -1329,4 +1329,11 @@
     <string name="sleep_timer_hours_compact">%d மணி</string>
     <string name="library_duration_hours_minutes">%1$d மணி %2$d நிமி</string>
     <string name="audio_detail_source">மூலம்</string>
+    <plurals name="sleep_timer_after_songs">
+        <item quantity="one">%d பாடலுக்குப் பிறகு</item>
+        <item quantity="other">%d பாடல்களுக்குப் பிறகு</item>
+    </plurals>
+    <string name="sleep_timer_after_songs_description">தற்போதைய பாடல் உட்பட, இறுதிவரை இயங்கிய பாடல்கள் மட்டுமே கணக்கிடப்படும்.</string>
+    <string name="sleep_timer_songs_decrease">குறைவான பாடல்கள்</string>
+    <string name="sleep_timer_songs_increase">அதிக பாடல்கள்</string>
 </resources>

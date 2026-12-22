@@ -114,7 +114,6 @@
     <string name="modules_timeout">Vypršel časový limit zdroje</string>
     <string name="modules_diagnostic_time">%1$s · %2$d ms</string>
     <string name="modules_provider_enabled">Povoleno</string>
-    <string name="modules_provider_disabled">Zakázáno</string>
     <string name="modules_catalog_count">Dostupné položky: %1$d</string>
     <string name="modules_already_installed">Nainstalováno</string>
     <string name="modules_capabilities_pending">Funkce budou ověřeny před instalací.</string>
@@ -130,8 +129,6 @@
     <string name="modules_network_failed">Zdroj není dostupný. Zkontrolujte jeho URL a své připojení.</string>
     <string name="modules_configuration_failed">Dokončete nebo opravte konfiguraci zdroje.</string>
     <string name="modules_execution_failed">Zdroj se nepodařilo inicializovat nebo dokončit operaci.</string>
-    <string name="modules_updates">Aktualizace</string>
-    <string name="modules_updates_file">Tento modul byl importován ze souboru. Pro aktualizaci importujte náhradní soubor.</string>
     <string name="modules_youtube_quality">Kvalita zvuku YouTube</string>
     <string name="modules_youtube_quality_description">Platí pouze pro přehrávání a stahování z YouTube. Kvalita modulů se nastavuje zvlášť v části Moduly.</string>
     <string name="modules_playback_status">Přehrávání: %1$s</string>
@@ -153,7 +150,6 @@
     <string name="modules_unsaved_changes">Neuložené změny</string>
     <string name="modules_quality_hi_res">Hi-Res</string>
     <string name="modules_quality_max">Maximální kvalita</string>
-    <string name="modules_priority_description">Výše umístěné zdroje se zkoušejí jako první.</string>
     <string name="modules_edit_metadata">Upravit metadata modulu</string>
     <string name="modules_metadata_name">Název</string>
     <string name="modules_metadata_author">Autor</string>
@@ -174,5 +170,6 @@
     <string name="modules_kind_http_addon">Doplněk HTTP</string>
     <string name="modules_addon_playback_only">Jen přehrávání</string>
     <string name="modules_addon_lossless_output">Jen kabelový nebo USB výstup</string>
-    <string name="modules_bitchord_compatibility">Fungují tu i moduly a doplňky HTTP vytvořené pro BitChord. Přidejte je pomocí „Přidat URL modulu“ a seznamy modulů BitChord pomocí „Přidat URL katalogu“.</string>
+    <string name="modules_bitchord_compatibility">Podporovány jsou také moduly a doplňky HTTP vytvořené pro BitChord. Modul nebo doplněk přidáte pomocí „Přidat URL modulu“, seznam modulů BitChord pomocí „Přidat URL katalogu“.</string>
+    <string name="modules_default_catalog">Výchozí katalog</string>
 </resources>

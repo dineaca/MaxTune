@@ -99,7 +99,7 @@ class ModuleRepository @Inject constructor(@ApplicationContext private val conte
 
     suspend fun snapshot(): ModuleRegistry = withContext(Dispatchers.IO) {
         mutex.withLock {
-            mutableState.value ?: read().also { mutableState.value = it }
+            mutableState.value ?: withDefaultCatalog(read()).also { mutableState.value = it }
         }
     }
 
@@ -130,7 +130,10 @@ class ModuleRepository @Inject constructor(@ApplicationContext private val conte
         runtime.forget(id)
     }
 
-    suspend fun removeCatalog(id: String) = change { it.copy(catalogs = it.catalogs.filterNot { catalog -> catalog.id == id }) }
+    suspend fun removeCatalog(id: String) {
+        require(id != DEFAULT_CATALOG_ID)
+        change { it.copy(catalogs = it.catalogs.filterNot { catalog -> catalog.id == id }) }
+    }
 
     suspend fun settings(id: String, values: Map<String, String>) {
         change { registry ->
@@ -187,6 +190,7 @@ class ModuleRepository @Inject constructor(@ApplicationContext private val conte
     catch (error: org.json.JSONException) { throw ModuleException(ModuleFailure.INVALID_DOCUMENT, error, ModuleLoadStage.DECODE) }
 
     suspend fun catalog(url: String, existingId: String? = null, initialText: String? = null): ModuleImport.Catalog {
+        require(existingId != DEFAULT_CATALOG_ID || isDefaultCatalog(url))
         val existing = snapshot().catalogs.firstOrNull { it.id == existingId }
         val document = ModuleCatalogReader(http).read(url, initialText)
         return ModuleImport.Catalog(SavedModuleCatalog(existing?.id ?: UUID.randomUUID().toString(),
@@ -305,7 +309,7 @@ class ModuleRepository @Inject constructor(@ApplicationContext private val conte
     private suspend fun change(replacement: ModuleRegistry? = null, transform: (ModuleRegistry) -> ModuleRegistry) = withContext(Dispatchers.IO) {
         mutex.withLock {
             val current = replacement ?: mutableState.value ?: read()
-            val next = transform(current).copy(revision = UUID.randomUUID().toString())
+            val next = withDefaultCatalog(transform(current)).copy(revision = UUID.randomUUID().toString())
             if (next.modules.size > 256 || next.catalogs.size > 128) throw ModuleException(ModuleFailure.INVALID_DOCUMENT)
             val bytes = encode(next, portable = false).toString().toByteArray()
             if (bytes.size > MAX_REGISTRY_BYTES) throw ModuleException(ModuleFailure.INVALID_DOCUMENT)
@@ -315,6 +319,27 @@ class ModuleRepository @Inject constructor(@ApplicationContext private val conte
             catch (error: Throwable) { storage.failWrite(output); throw error }
             mutableState.value = next
         }
+    }
+
+    /**
+     * Keeps the default catalog first in the list. The entries bundled with the app are used until the
+     * catalog is refreshed from [DEFAULT_CATALOG_URL]. A copy of it that the user added is merged into it.
+     */
+    private suspend fun withDefaultCatalog(registry: ModuleRegistry): ModuleRegistry {
+        val (copies, others) = registry.catalogs.partition { it.id == DEFAULT_CATALOG_ID || isDefaultCatalog(it.url) }
+        val saved = copies.maxByOrNull { it.refreshedAtMs }?.takeIf { it.refreshedAtMs > 0 }
+        val entries = saved?.entries ?: bundledCatalogEntries() ?: copies.firstOrNull()?.entries.orEmpty()
+        val catalog = SavedModuleCatalog(DEFAULT_CATALOG_ID, DEFAULT_CATALOG_NAME, DEFAULT_CATALOG_URL, saved?.refreshedAtMs ?: 0, entries)
+        return registry.copy(catalogs = listOf(catalog) + others)
+    }
+
+    private suspend fun bundledCatalogEntries(): List<ModuleCatalogEntry>? = try {
+        val text = context.assets.open(DEFAULT_CATALOG_ASSET).use { it.readBytes().toString(Charsets.UTF_8) }
+        ModuleCatalogReader(http).read(DEFAULT_CATALOG_URL, text).entries
+    } catch (error: CancellationException) { throw error }
+    catch (error: Exception) {
+        timber.log.Timber.tag("Modules").w(error, "Bundled catalog could not be read")
+        null
     }
 
     private fun read(): ModuleRegistry {
@@ -427,6 +452,17 @@ class ModuleRepository @Inject constructor(@ApplicationContext private val conte
         const val BACKUP_ENTRY = "modules.json"
         const val MAX_REGISTRY_BYTES = 32 * 1024 * 1024
         private const val KEY_ALIAS = "module_configuration_v1"
+
+        /** The catalog that is always available. It cannot be removed or pointed to another address. */
+        const val DEFAULT_CATALOG_ID = "default"
+        private const val DEFAULT_CATALOG_NAME = "Default catalog"
+        private const val DEFAULT_CATALOG_URL = "https://github.com/rukamori/ArchiveTuneModules"
+        private const val DEFAULT_CATALOG_ASSET = "module_catalog.json"
+        private val DEFAULT_CATALOG_ADDRESS = Regex(
+            "https?://(?:(?:www\\.)?github\\.com/rukamori/ArchiveTuneModules(?:\\.git)?(?:/(?:tree|blob|raw)/(?:main|HEAD)(?:/registry\\.json)?)?" +
+                "|raw\\.githubusercontent\\.com/rukamori/ArchiveTuneModules/(?:refs/heads/)?(?:main|HEAD)/registry\\.json)/?", RegexOption.IGNORE_CASE)
+
+        private fun isDefaultCatalog(url: String): Boolean = DEFAULT_CATALOG_ADDRESS.matches(url.trim())
 
         /**
          * Module manifests declare `minAppVersion` against ArchiveTune releases. MaxTune hosts the

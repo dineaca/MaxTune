@@ -1330,4 +1330,11 @@
     <string name="sleep_timer_hours_compact">%d घं</string>
     <string name="library_duration_hours_minutes">%1$d घं %2$d मि</string>
     <string name="audio_detail_source">स्रोत</string>
+    <plurals name="sleep_timer_after_songs">
+        <item quantity="one">%d गाने के बाद</item>
+        <item quantity="other">%d गानों के बाद</item>
+    </plurals>
+    <string name="sleep_timer_after_songs_description">सिर्फ़ अंत तक चले गाने गिने जाते हैं, मौजूदा गाना भी शामिल है।</string>
+    <string name="sleep_timer_songs_decrease">कम गाने</string>
+    <string name="sleep_timer_songs_increase">ज़्यादा गाने</string>
 </resources>

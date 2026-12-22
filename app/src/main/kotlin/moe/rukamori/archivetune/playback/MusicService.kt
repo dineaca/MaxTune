@@ -752,6 +752,8 @@ class MusicService :
     private var secondaryCrossfadeTarget: CrossfadeTarget? = null
     private var isCrossfading = false
     private var crossfadeHandoffInProgress = false
+    val isCrossfadeHandoffInProgress: Boolean
+        get() = crossfadeHandoffInProgress
     private var crossfadeBaseVolume = 1f
     private var crossfadeIncomingBaseVolume = 1f
     private var crossfadeProgress = 0f
@@ -3793,7 +3795,10 @@ class MusicService :
             }
             currentMediaMetadata.value = player.getMediaItemAt(targetIndex).metadata
             handoffCompleted = true
-            if (isSingleRepeatHandoff) consumeSingleRepeat()
+            if (isSingleRepeatHandoff) {
+                consumeSingleRepeat()
+                sleepTimer.countFinishedSong()
+            }
         } finally {
             if (!handoffCompleted) {
                 crossfadeHandoffInProgress = false
@@ -4013,13 +4018,12 @@ class MusicService :
         if (lastPlayWhenReadyChangeReason != Player.PLAY_WHEN_READY_CHANGE_REASON_END_OF_MEDIA_ITEM) return
         if (isCrossfading || crossfadeHandoffInProgress) return
         val mediaId = player.currentMediaItem?.mediaId ?: return
-        // "Pause at the end of the song" from the sleep timer is a pause the user asked for.
-        if (sleepTimer.pauseWhenSongEnd) return
-
         val duration = player.duration
         val atEndOfItem =
             player.playbackState == Player.STATE_ENDED ||
                 (duration != C.TIME_UNSET && duration > 0L && player.currentPosition >= duration - CROSSFADE_END_GUARD_MS)
+        // "Pause at the end of the song" from the sleep timer is a pause the user asked for.
+        if (atEndOfItem && sleepTimer.pauseWhenSongEnd) return
         val nextIndex = player.nextMediaItemIndex
         // The last song of the queue ends here like it would without a crossfade.
         if (atEndOfItem && nextIndex == C.INDEX_UNSET) return
@@ -4033,6 +4037,7 @@ class MusicService :
             if (atEndOfItem) " with the next song" else "",
         )
         if (atEndOfItem) {
+            sleepTimer.countFinishedSong()
             player.seekTo(nextIndex, 0L)
         }
         player.play()
@@ -4057,6 +4062,7 @@ class MusicService :
         if (!shouldResumePlayback || player.currentMediaItem == null) return
 
         if (primaryAtEnd && targetIndex != C.INDEX_UNSET) {
+            sleepTimer.countFinishedSong()
             player.seekTo(targetIndex, 0L)
         }
         player.play()
@@ -8422,7 +8428,7 @@ class MusicService :
             consumeSingleRepeat()
         }
 
-        if (sleepTimer.pauseWhenSongEnd) {
+        if (sleepTimer.pausesOnTransition(reason)) {
             pauseFromSleepTimer()
             return
         }

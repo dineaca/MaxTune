@@ -114,7 +114,6 @@
     <string name="modules_timeout">Tempo limite do fornecedor esgotado</string>
     <string name="modules_diagnostic_time">%1$s · %2$d ms</string>
     <string name="modules_provider_enabled">Ativo</string>
-    <string name="modules_provider_disabled">Desativado</string>
     <string name="modules_catalog_count">%1$d entradas disponíveis</string>
     <string name="modules_already_installed">Instalado</string>
     <string name="modules_capabilities_pending">As funcionalidades são verificadas antes da instalação.</string>
@@ -130,8 +129,6 @@
     <string name="modules_network_failed">Não foi possível aceder à origem. Verifique o URL e a sua ligação.</string>
     <string name="modules_configuration_failed">Complete ou corrija a configuração do fornecedor.</string>
     <string name="modules_execution_failed">O fornecedor não conseguiu inicializar ou concluir a operação.</string>
-    <string name="modules_updates">Atualizações</string>
-    <string name="modules_updates_file">Este módulo foi importado de um ficheiro. Importe um ficheiro de substituição para o atualizar.</string>
     <string name="modules_youtube_quality">Qualidade de áudio do YouTube</string>
     <string name="modules_youtube_quality_description">Aplica-se apenas à reprodução e às transferências do YouTube. A qualidade dos módulos é configurada separadamente em Módulos.</string>
     <string name="modules_playback_status">Reprodução: %1$s</string>
@@ -153,7 +150,6 @@
     <string name="modules_unsaved_changes">Alterações não guardadas</string>
     <string name="modules_quality_hi_res">Hi-Res</string>
     <string name="modules_quality_max">Qualidade máxima</string>
-    <string name="modules_priority_description">Os fornecedores mais acima são tentados primeiro.</string>
     <string name="modules_edit_metadata">Editar metadados do módulo</string>
     <string name="modules_metadata_name">Nome</string>
     <string name="modules_metadata_author">Autor</string>
@@ -174,5 +170,6 @@
     <string name="modules_kind_http_addon">Suplemento HTTP</string>
     <string name="modules_addon_playback_only">Apenas reprodução</string>
     <string name="modules_addon_lossless_output">Apenas saída com fios ou USB</string>
-    <string name="modules_bitchord_compatibility">Os módulos e suplementos HTTP feitos para o BitChord também funcionam aqui. Adicione-os com «Adicionar URL de módulo» e as listas de módulos do BitChord com «Adicionar URL de catálogo».</string>
+    <string name="modules_bitchord_compatibility">Os módulos e suplementos HTTP criados para o BitChord também são suportados. Para adicionar um módulo ou suplemento, utilize «Adicionar URL de módulo». Para adicionar uma lista de módulos do BitChord, utilize «Adicionar URL de catálogo».</string>
+    <string name="modules_default_catalog">Catálogo predefinido</string>
 </resources>

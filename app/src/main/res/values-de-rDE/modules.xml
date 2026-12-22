@@ -114,7 +114,6 @@
     <string name="modules_timeout">Zeitüberschreitung beim Anbieter</string>
     <string name="modules_diagnostic_time">%1$s · %2$d ms</string>
     <string name="modules_provider_enabled">Aktiviert</string>
-    <string name="modules_provider_disabled">Deaktiviert</string>
     <string name="modules_catalog_count">%1$d verfügbare Einträge</string>
     <string name="modules_already_installed">Installiert</string>
     <string name="modules_capabilities_pending">Die Funktionen werden vor der Installation geprüft.</string>
@@ -130,8 +129,6 @@
     <string name="modules_network_failed">Die Quelle ist nicht erreichbar. Prüfe die URL und deine Verbindung.</string>
     <string name="modules_configuration_failed">Vervollständige oder korrigiere die Anbieterkonfiguration.</string>
     <string name="modules_execution_failed">Der Anbieter konnte nicht initialisiert werden oder den Vorgang nicht abschließen.</string>
-    <string name="modules_updates">Updates</string>
-    <string name="modules_updates_file">Dieses Modul wurde aus einer Datei importiert. Importiere eine Ersatzdatei, um es zu aktualisieren.</string>
     <string name="modules_youtube_quality">YouTube-Audioqualität</string>
     <string name="modules_youtube_quality_description">Gilt nur für YouTube-Wiedergabe und -Downloads. Die Modulqualität wird separat unter „Module“ eingestellt.</string>
     <string name="modules_playback_status">Wiedergabe: %1$s</string>
@@ -153,7 +150,6 @@
     <string name="modules_unsaved_changes">Nicht gespeicherte Änderungen</string>
     <string name="modules_quality_hi_res">Hi-Res</string>
     <string name="modules_quality_max">Maximale Qualität</string>
-    <string name="modules_priority_description">Höher stehende Anbieter werden zuerst versucht.</string>
     <string name="modules_edit_metadata">Modul-Metadaten bearbeiten</string>
     <string name="modules_metadata_name">Name</string>
     <string name="modules_metadata_author">Autor</string>
@@ -174,5 +170,6 @@
     <string name="modules_kind_http_addon">HTTP-Add-on</string>
     <string name="modules_addon_playback_only">Nur Wiedergabe</string>
     <string name="modules_addon_lossless_output">Nur kabelgebunden oder USB</string>
-    <string name="modules_bitchord_compatibility">Für BitChord erstellte Module und HTTP-Add-ons funktionieren hier ebenfalls. Füge sie mit „Modul-URL hinzufügen“ hinzu und BitChord-Modullisten mit „Katalog-URL hinzufügen“.</string>
+    <string name="modules_bitchord_compatibility">Für BitChord entwickelte Module und HTTP-Add-ons werden ebenfalls unterstützt. Verwende „Modul-URL hinzufügen“ für ein Modul oder Add-on und „Katalog-URL hinzufügen“ für eine BitChord-Modulliste.</string>
+    <string name="modules_default_catalog">Standardkatalog</string>
 </resources>

@@ -1370,4 +1370,13 @@
     <string name="sleep_timer_hours_compact">%d год</string>
     <string name="library_duration_hours_minutes">%1$d год %2$d хв</string>
     <string name="audio_detail_source">Джерело</string>
+    <plurals name="sleep_timer_after_songs">
+        <item quantity="one">Через %d пісню</item>
+        <item quantity="few">Через %d пісні</item>
+        <item quantity="many">Через %d пісень</item>
+        <item quantity="other">Через %d пісні</item>
+    </plurals>
+    <string name="sleep_timer_after_songs_description">Враховуються лише пісні, дослухані до кінця, зокрема поточна.</string>
+    <string name="sleep_timer_songs_decrease">Менше пісень</string>
+    <string name="sleep_timer_songs_increase">Більше пісень</string>
 </resources>

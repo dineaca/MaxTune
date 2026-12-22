@@ -1329,4 +1329,11 @@
     <string name="sleep_timer_hours_compact">%d sa</string>
     <string name="library_duration_hours_minutes">%1$d sa %2$d dk</string>
     <string name="audio_detail_source">Kaynak</string>
+    <plurals name="sleep_timer_after_songs">
+        <item quantity="one">%d şarkıdan sonra</item>
+        <item quantity="other">%d şarkıdan sonra</item>
+    </plurals>
+    <string name="sleep_timer_after_songs_description">Geçerli şarkı dahil, yalnızca sonuna kadar çalınan şarkılar sayılır.</string>
+    <string name="sleep_timer_songs_decrease">Daha az şarkı</string>
+    <string name="sleep_timer_songs_increase">Daha çok şarkı</string>
 </resources>

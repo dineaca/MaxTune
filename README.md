@@ -149,7 +149,7 @@ AI is used for lyrics translation and Top mixes.
 - *Play videos as official audio* plays the official song version instead of a music video, and the video only when no audio version exists.
 - *USB DAC bit-perfect output* sends songs to a USB DAC unchanged, at their own sample rate and bit depth, through Android's bit-perfect mixer or a direct USB driver that also sets the DAC's volume.
 - Two more sources for word-by-word lyrics, Binimum and lrc.red, each with its own switch in Lyrics settings.
-- The sleep timer has a new bottom sheet with a dial and presets, and can finish the current song before pausing and fade the music out over the last 10 seconds.
+- The sleep timer has a new bottom sheet with a dial and presets, can stop after a chosen number of songs, and can finish the current song before pausing and fade the music out over the last 10 seconds.
 - The lyrics sync offset is saved for each song, or set once for all songs with the new *Sync offset mode* in Lyrics settings, and can move lyrics by up to 5 seconds.
 - The lyrics screen has a drifting artwork background, and its player controls can be hidden, shown, or hidden automatically after 5 seconds.
 - Lyrics show their source above the first line; for Unison, the source and the submitter's name link to their Unison pages.
@@ -187,10 +187,10 @@ AI is used for lyrics translation and Top mixes.
 <details>
 <summary><b>🧩 Modules</b></summary>
 
-- Install external providers from a file, a URL or a catalog, using the ArchiveTune module format.
+- Install external providers from the built-in *Default catalog*, a file, a URL or your own catalogs, using the ArchiveTune module format.
 - Enabled modules are tried in your chosen order to play and download songs before YouTube, and can also supply lyrics, track details and canvas.
-- Each module has its own settings, update checks and connection diagnostics, and modules are included in backups. A module with a problem shows what went wrong in the module list, with *Show details* for the technical details.
-- Modules, module lists and HTTP addons made for BitChord can be added too: HTTP addons by their HTTPS address with *Add module URL*, and BitChord module lists with *Add catalog URL*.
+- Each module has its own settings and connection diagnostics, is managed and updated from the module list, and is included in backups. A module with a problem shows what went wrong in the module list, with *Show details* for the technical details.
+- Modules, module lists and HTTP addons built for BitChord are also supported: HTTP addons by their HTTPS address with *Add module URL*, and BitChord module lists with *Add catalog URL*.
 - Modules are searched side by side, and *Module audio quality* sets the quality requested from modules without a quality setting of their own.
 
 </details>
@@ -211,7 +211,7 @@ AI is used for lyrics translation and Top mixes.
         <li>Multiple accounts with quick switching</li>
         <li>Local file playback with folder filters</li>
         <li>Autoplay of similar songs and song radio</li>
-        <li>Sleep timer with fade-out, also at the end of the current song</li>
+        <li>Sleep timer with fade-out, by time, number of songs or at the end of the current song</li>
         <li>Podcast pages with episodes, a podcast search filter and saving shows</li>
         <li>Next-song cache <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>Unplayable songs skipped right away and marked with the reason <img src="assets/new-badge.svg" height="18" alt="New"></li>

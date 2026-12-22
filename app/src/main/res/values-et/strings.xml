@@ -1329,4 +1329,11 @@
     <string name="sleep_timer_hours_compact">%d h</string>
     <string name="library_duration_hours_minutes">%1$d h %2$d min</string>
     <string name="audio_detail_source">Allikas</string>
+    <plurals name="sleep_timer_after_songs">
+        <item quantity="one">Pärast %d lugu</item>
+        <item quantity="other">Pärast %d lugu</item>
+    </plurals>
+    <string name="sleep_timer_after_songs_description">Arvesse lähevad ainult lõpuni esitatud lood, sealhulgas praegune.</string>
+    <string name="sleep_timer_songs_decrease">Vähem lugusid</string>
+    <string name="sleep_timer_songs_increase">Rohkem lugusid</string>
 </resources>

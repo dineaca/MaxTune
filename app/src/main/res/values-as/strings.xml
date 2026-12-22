@@ -1329,4 +1329,11 @@
     <string name="sleep_timer_hours_compact">%d ঘ</string>
     <string name="library_duration_hours_minutes">%1$d ঘ %2$d মি</string>
     <string name="audio_detail_source">উৎস</string>
+    <plurals name="sleep_timer_after_songs">
+        <item quantity="one">%d টা গীতৰ পিছত</item>
+        <item quantity="other">%d টা গীতৰ পিছত</item>
+    </plurals>
+    <string name="sleep_timer_after_songs_description">কেৱল শেষলৈকে বজোৱা গীতহে গণনা কৰা হয়, বৰ্তমানৰ গীতটোকে ধৰি।</string>
+    <string name="sleep_timer_songs_decrease">কম গীত</string>
+    <string name="sleep_timer_songs_increase">অধিক গীত</string>
 </resources>

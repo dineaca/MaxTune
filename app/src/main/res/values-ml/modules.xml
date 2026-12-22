@@ -114,7 +114,6 @@
     <string name="modules_timeout">ദാതാവിന്റെ സമയപരിധി കഴിഞ്ഞു</string>
     <string name="modules_diagnostic_time">%1$s · %2$d ms</string>
     <string name="modules_provider_enabled">പ്രവർത്തനക്ഷമം</string>
-    <string name="modules_provider_disabled">പ്രവർത്തനരഹിതം</string>
     <string name="modules_catalog_count">%1$d എൻട്രികൾ ലഭ്യമാണ്</string>
     <string name="modules_already_installed">ഇൻസ്റ്റാൾ ചെയ്തു</string>
     <string name="modules_capabilities_pending">ഇൻസ്റ്റാളേഷന് മുമ്പ് കഴിവുകൾ സ്ഥിരീകരിക്കും.</string>
@@ -130,8 +129,6 @@
     <string name="modules_network_failed">ഉറവിടത്തിലേക്ക് എത്താനായില്ല. അതിന്റെ URL-ഉം നിങ്ങളുടെ കണക്ഷനും പരിശോധിക്കുക.</string>
     <string name="modules_configuration_failed">ദാതാവിന്റെ കോൺഫിഗറേഷൻ പൂർത്തിയാക്കുക അല്ലെങ്കിൽ തിരുത്തുക.</string>
     <string name="modules_execution_failed">ദാതാവിന് ആരംഭിക്കാനോ പ്രവർത്തനം പൂർത്തിയാക്കാനോ കഴിഞ്ഞില്ല.</string>
-    <string name="modules_updates">അപ്ഡേറ്റുകൾ</string>
-    <string name="modules_updates_file">ഈ മൊഡ്യൂൾ ഒരു ഫയലിൽ നിന്ന് ഇംപോർട്ട് ചെയ്തതാണ്. അപ്ഡേറ്റ് ചെയ്യാൻ പകരം ഒരു ഫയൽ ഇംപോർട്ട് ചെയ്യുക.</string>
     <string name="modules_youtube_quality">YouTube ഓഡിയോ നിലവാരം</string>
     <string name="modules_youtube_quality_description">YouTube പ്ലേബാക്കിനും ഡൗൺലോഡുകൾക്കും മാത്രം ബാധകം. മൊഡ്യൂൾ നിലവാരം മൊഡ്യൂളുകളിൽ പ്രത്യേകം ക്രമീകരിക്കുന്നു.</string>
     <string name="modules_playback_status">പ്ലേബാക്ക്: %1$s</string>
@@ -153,7 +150,6 @@
     <string name="modules_unsaved_changes">സേവ് ചെയ്യാത്ത മാറ്റങ്ങൾ</string>
     <string name="modules_quality_hi_res">Hi-Res</string>
     <string name="modules_quality_max">പരമാവധി നിലവാരം</string>
-    <string name="modules_priority_description">മുകളിലുള്ള ദാതാക്കളെ ആദ്യം ശ്രമിക്കും.</string>
     <string name="modules_edit_metadata">മൊഡ്യൂൾ മെറ്റാഡാറ്റ എഡിറ്റ് ചെയ്യുക</string>
     <string name="modules_metadata_name">പേര്</string>
     <string name="modules_metadata_author">രചയിതാവ്</string>
@@ -174,5 +170,6 @@
     <string name="modules_kind_http_addon">HTTP ആഡ്-ഓൺ</string>
     <string name="modules_addon_playback_only">പ്ലേബാക്ക് മാത്രം</string>
     <string name="modules_addon_lossless_output">വയർഡ് അല്ലെങ്കിൽ USB ഔട്ട്‌പുട്ട് മാത്രം</string>
-    <string name="modules_bitchord_compatibility">BitChord-നായി നിർമ്മിച്ച മൊഡ്യൂളുകളും HTTP ആഡ്-ഓണുകളും ഇവിടെയും പ്രവർത്തിക്കും. അവ \"മൊഡ്യൂൾ URL ചേർക്കുക\" വഴിയും BitChord മൊഡ്യൂൾ ലിസ്റ്റുകൾ \"കാറ്റലോഗ് URL ചേർക്കുക\" വഴിയും ചേർക്കുക.</string>
+    <string name="modules_bitchord_compatibility">BitChord-നായി നിർമ്മിച്ച മൊഡ്യൂളുകളും HTTP ആഡ്-ഓണുകളും പിന്തുണയ്ക്കുന്നു. മൊഡ്യൂളോ ആഡ്-ഓണോ ചേർക്കാൻ \"മൊഡ്യൂൾ URL ചേർക്കുക\" ഉപയോഗിക്കുക. BitChord മൊഡ്യൂൾ ലിസ്റ്റ് ചേർക്കാൻ \"കാറ്റലോഗ് URL ചേർക്കുക\" ഉപയോഗിക്കുക.</string>
+    <string name="modules_default_catalog">ഡിഫോൾട്ട് കാറ്റലോഗ്</string>
 </resources>

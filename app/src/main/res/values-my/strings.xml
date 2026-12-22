@@ -1310,4 +1310,10 @@
     <string name="sleep_timer_hours_compact">%d နာရီ</string>
     <string name="library_duration_hours_minutes">%1$d နာရီ %2$d မိနစ်</string>
     <string name="audio_detail_source">ရင်းမြစ်</string>
+    <plurals name="sleep_timer_after_songs">
+        <item quantity="other">သီချင်း %d ပုဒ်ပြီးနောက်</item>
+    </plurals>
+    <string name="sleep_timer_after_songs_description">လက်ရှိသီချင်းအပါအဝင် အဆုံးထိဖွင့်ပြီးသော သီချင်းများကိုသာ ရေတွက်သည်။</string>
+    <string name="sleep_timer_songs_decrease">သီချင်း လျှော့ရန်</string>
+    <string name="sleep_timer_songs_increase">သီချင်း တိုးရန်</string>
 </resources>

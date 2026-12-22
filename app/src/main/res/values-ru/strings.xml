@@ -1370,4 +1370,13 @@
     <string name="sleep_timer_hours_compact">%d ч</string>
     <string name="library_duration_hours_minutes">%1$d ч %2$d мин</string>
     <string name="audio_detail_source">Источник</string>
+    <plurals name="sleep_timer_after_songs">
+        <item quantity="one">Через %d песню</item>
+        <item quantity="few">Через %d песни</item>
+        <item quantity="many">Через %d песен</item>
+        <item quantity="other">Через %d песни</item>
+    </plurals>
+    <string name="sleep_timer_after_songs_description">Учитываются только песни, прослушанные до конца, включая текущую.</string>
+    <string name="sleep_timer_songs_decrease">Меньше песен</string>
+    <string name="sleep_timer_songs_increase">Больше песен</string>
 </resources>

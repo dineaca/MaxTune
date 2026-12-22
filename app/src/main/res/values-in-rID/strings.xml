@@ -1310,4 +1310,10 @@
     <string name="sleep_timer_hours_compact">%d j</string>
     <string name="library_duration_hours_minutes">%1$d j %2$d mnt</string>
     <string name="audio_detail_source">Sumber</string>
+    <plurals name="sleep_timer_after_songs">
+        <item quantity="other">Setelah %d lagu</item>
+    </plurals>
+    <string name="sleep_timer_after_songs_description">Hanya lagu yang diputar sampai selesai yang dihitung, termasuk lagu saat ini.</string>
+    <string name="sleep_timer_songs_decrease">Kurangi lagu</string>
+    <string name="sleep_timer_songs_increase">Tambah lagu</string>
 </resources>

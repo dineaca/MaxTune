@@ -1311,4 +1311,10 @@
     <string name="sleep_timer_hours_compact">%d ชม.</string>
     <string name="library_duration_hours_minutes">%1$d ชม. %2$d นาที</string>
     <string name="audio_detail_source">แหล่งที่มา</string>
+    <plurals name="sleep_timer_after_songs">
+        <item quantity="other">หลังจาก %d เพลง</item>
+    </plurals>
+    <string name="sleep_timer_after_songs_description">นับเฉพาะเพลงที่เล่นจนจบ รวมถึงเพลงปัจจุบัน</string>
+    <string name="sleep_timer_songs_decrease">ลดจำนวนเพลง</string>
+    <string name="sleep_timer_songs_increase">เพิ่มจำนวนเพลง</string>
 </resources>

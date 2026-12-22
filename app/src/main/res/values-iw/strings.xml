@@ -1351,4 +1351,12 @@
     <string name="sleep_timer_hours_compact">%d שע׳</string>
     <string name="library_duration_hours_minutes">%1$d שע׳ %2$d דק׳</string>
     <string name="audio_detail_source">מקור</string>
+    <plurals name="sleep_timer_after_songs">
+        <item quantity="one">אחרי שיר אחד</item>
+        <item quantity="two">אחרי שני שירים</item>
+        <item quantity="other">אחרי %d שירים</item>
+    </plurals>
+    <string name="sleep_timer_after_songs_description">נספרים רק שירים שהושמעו עד הסוף, כולל השיר הנוכחי.</string>
+    <string name="sleep_timer_songs_decrease">פחות שירים</string>
+    <string name="sleep_timer_songs_increase">יותר שירים</string>
 </resources>

@@ -114,7 +114,6 @@
     <string name="modules_timeout">প্ৰদানকাৰীৰ সময় উকলিল</string>
     <string name="modules_diagnostic_time">%1$s · %2$d ms</string>
     <string name="modules_provider_enabled">সক্ৰিয়</string>
-    <string name="modules_provider_disabled">নিষ্ক্ৰিয়</string>
     <string name="modules_catalog_count">%1$dটা প্ৰৱিষ্টি উপলব্ধ</string>
     <string name="modules_already_installed">ইনষ্টল কৰা আছে</string>
     <string name="modules_capabilities_pending">ইনষ্টলেচনৰ আগতে সক্ষমতাসমূহ নিশ্চিত কৰা হয়।</string>
@@ -130,8 +129,6 @@
     <string name="modules_network_failed">উৎসলৈ সংযোগ কৰিব পৰা নগ’ল। ইয়াৰ URL আৰু আপোনাৰ সংযোগ পৰীক্ষা কৰক।</string>
     <string name="modules_configuration_failed">প্ৰদানকাৰী কনফিগাৰেচন সম্পূৰ্ণ বা শুদ্ধ কৰক।</string>
     <string name="modules_execution_failed">প্ৰদানকাৰী আৰম্ভ হ’ব পৰা নাই বা কাৰ্যটো সম্পূৰ্ণ কৰিব পৰা নাই।</string>
-    <string name="modules_updates">আপডে’ট</string>
-    <string name="modules_updates_file">এই মডিউলটো এটা ফাইলৰ পৰা আমদানি কৰা হৈছিল। আপডে’ট কৰিবলৈ এটা নতুন ফাইল আমদানি কৰক।</string>
     <string name="modules_youtube_quality">YouTube অডিঅৰ মান</string>
     <string name="modules_youtube_quality_description">কেৱল YouTube প্লেবেক আৰু ডাউনলোডত প্ৰযোজ্য। মডিউলৰ মান মডিউলত পৃথকে কনফিগাৰ কৰা হয়।</string>
     <string name="modules_playback_status">প্লেবেক: %1$s</string>
@@ -153,7 +150,6 @@
     <string name="modules_unsaved_changes">সংৰক্ষণ নকৰা সলনি</string>
     <string name="modules_quality_hi_res">Hi-Res</string>
     <string name="modules_quality_max">সৰ্বোচ্চ মান</string>
-    <string name="modules_priority_description">ওপৰৰ প্ৰদানকাৰীসমূহ প্ৰথমে চেষ্টা কৰা হয়।</string>
     <string name="modules_edit_metadata">মডিউলৰ মেটাডেটা সম্পাদনা কৰক</string>
     <string name="modules_metadata_name">নাম</string>
     <string name="modules_metadata_author">লেখক</string>
@@ -174,5 +170,6 @@
     <string name="modules_kind_http_addon">HTTP এড-অন</string>
     <string name="modules_addon_playback_only">কেৱল প্লেবেক</string>
     <string name="modules_addon_lossless_output">কেৱল তাঁৰযুক্ত বা USB আউটপুট</string>
-    <string name="modules_bitchord_compatibility">BitChord-ৰ বাবে বনোৱা মডিউল আৰু HTTP এড-অনো ইয়াত চলে। সেইবোৰ «মডিউল URL যোগ কৰক»ৰে যোগ কৰক, আৰু BitChord মডিউলৰ তালিকা «কেটেলগ URL যোগ কৰক»ৰে।</string>
+    <string name="modules_bitchord_compatibility">BitChord-ৰ বাবে বনোৱা মডিউল আৰু HTTP এড-অনো সমৰ্থিত। মডিউল বা এড-অন যোগ কৰিবলৈ «মডিউল URL যোগ কৰক» ব্যৱহাৰ কৰক। BitChord মডিউলৰ তালিকা যোগ কৰিবলৈ «কেটেলগ URL যোগ কৰক» ব্যৱহাৰ কৰক।</string>
+    <string name="modules_default_catalog">ডিফ’ল্ট কেটেলগ</string>
 </resources>

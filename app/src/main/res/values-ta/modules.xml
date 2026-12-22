@@ -114,7 +114,6 @@
     <string name="modules_timeout">வழங்குநர் நேரம் முடிந்தது</string>
     <string name="modules_diagnostic_time">%1$s · %2$d ms</string>
     <string name="modules_provider_enabled">இயக்கப்பட்டது</string>
-    <string name="modules_provider_disabled">முடக்கப்பட்டது</string>
     <string name="modules_catalog_count">%1$d உள்ளீடுகள் கிடைக்கின்றன</string>
     <string name="modules_already_installed">நிறுவப்பட்டது</string>
     <string name="modules_capabilities_pending">நிறுவலுக்கு முன் திறன்கள் சரிபார்க்கப்படும்.</string>
@@ -130,8 +129,6 @@
     <string name="modules_network_failed">மூலத்தை அணுக முடியவில்லை. அதன் URL-ஐயும் உங்கள் இணைப்பையும் சரிபார்க்கவும்.</string>
     <string name="modules_configuration_failed">வழங்குநர் உள்ளமைவை நிறைவுசெய்யவும் அல்லது திருத்தவும்.</string>
     <string name="modules_execution_failed">வழங்குநரால் துவங்கவோ செயல்பாட்டை முடிக்கவோ முடியவில்லை.</string>
-    <string name="modules_updates">புதுப்பிப்புகள்</string>
-    <string name="modules_updates_file">இந்தத் தொகுதி ஒரு கோப்பிலிருந்து இறக்குமதி செய்யப்பட்டது. புதுப்பிக்க, மாற்றுக் கோப்பை இறக்குமதி செய்யவும்.</string>
     <string name="modules_youtube_quality">YouTube ஆடியோ தரம்</string>
     <string name="modules_youtube_quality_description">YouTube பிளேபேக், பதிவிறக்கங்களுக்கு மட்டும் பொருந்தும். தொகுதி தரம் தொகுதிகள் பகுதியில் தனியாக அமைக்கப்படுகிறது.</string>
     <string name="modules_playback_status">பிளேபேக்: %1$s</string>
@@ -153,7 +150,6 @@
     <string name="modules_unsaved_changes">சேமிக்கப்படாத மாற்றங்கள்</string>
     <string name="modules_quality_hi_res">Hi-Res</string>
     <string name="modules_quality_max">அதிகபட்ச தரம்</string>
-    <string name="modules_priority_description">மேலே உள்ள வழங்குநர்கள் முதலில் முயலப்படும்.</string>
     <string name="modules_edit_metadata">தொகுதி மெட்டாடேட்டாவைத் திருத்து</string>
     <string name="modules_metadata_name">பெயர்</string>
     <string name="modules_metadata_author">ஆசிரியர்</string>
@@ -174,5 +170,6 @@
     <string name="modules_kind_http_addon">HTTP துணைநிரல்</string>
     <string name="modules_addon_playback_only">பிளேபேக் மட்டும்</string>
     <string name="modules_addon_lossless_output">வயர்டு அல்லது USB வெளியீடு மட்டும்</string>
-    <string name="modules_bitchord_compatibility">BitChord-க்காக உருவாக்கப்பட்ட தொகுதிகளும் HTTP துணைநிரல்களும் இங்கேயும் செயல்படும். அவற்றை \"தொகுதி URL-ஐச் சேர்\" மூலமும், BitChord தொகுதிப் பட்டியல்களை \"அட்டவணை URL-ஐச் சேர்\" மூலமும் சேர்க்கவும்.</string>
+    <string name="modules_bitchord_compatibility">BitChord-க்காக உருவாக்கப்பட்ட தொகுதிகளும் HTTP துணைநிரல்களும் ஆதரிக்கப்படுகின்றன. தொகுதி அல்லது துணைநிரலைச் சேர்க்க \"தொகுதி URL-ஐச் சேர்\" என்பதைப் பயன்படுத்தவும். BitChord தொகுதிப் பட்டியலைச் சேர்க்க \"அட்டவணை URL-ஐச் சேர்\" என்பதைப் பயன்படுத்தவும்.</string>
+    <string name="modules_default_catalog">இயல்புநிலை அட்டவணை</string>
 </resources>

@@ -1324,4 +1324,10 @@
     <string name="sleep_timer_hours_compact">%dh</string>
     <string name="library_duration_hours_minutes">%1$dh %2$dm</string>
     <string name="audio_detail_source">ソース</string>
+    <plurals name="sleep_timer_after_songs">
+        <item quantity="other">%d 曲の再生後</item>
+    </plurals>
+    <string name="sleep_timer_after_songs_description">現在の曲を含め、最後まで再生した曲だけを数えます。</string>
+    <string name="sleep_timer_songs_decrease">曲数を減らす</string>
+    <string name="sleep_timer_songs_increase">曲数を増やす</string>
 </resources>

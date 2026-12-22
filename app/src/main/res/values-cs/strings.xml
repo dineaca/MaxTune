@@ -1370,4 +1370,13 @@
     <string name="sleep_timer_hours_compact">%d h</string>
     <string name="library_duration_hours_minutes">%1$d h %2$d min</string>
     <string name="audio_detail_source">Zdroj</string>
+    <plurals name="sleep_timer_after_songs">
+        <item quantity="one">Po %d skladbě</item>
+        <item quantity="few">Po %d skladbách</item>
+        <item quantity="many">Po %d skladby</item>
+        <item quantity="other">Po %d skladbách</item>
+    </plurals>
+    <string name="sleep_timer_after_songs_description">Počítají se jen skladby přehrané do konce, včetně té aktuální.</string>
+    <string name="sleep_timer_songs_decrease">Méně skladeb</string>
+    <string name="sleep_timer_songs_increase">Více skladeb</string>
 </resources>

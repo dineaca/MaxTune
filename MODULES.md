@@ -19,9 +19,11 @@ existing song. ArchiveTune keeps the song's identity, displayed metadata, librar
 entry, and queue position. Modules do not add a source picker, music search
 destination, or browsing screen.
 
-No provider, account, endpoint, or catalog is bundled by this specification. You
-must implement the integration with your chosen audio source. This guide does
-not provide an audio service or a working lossless provider.
+MaxTune lists the ArchiveTuneModules repository as its built-in **Default
+catalog**. No module, account, or endpoint is bundled or installed from it on its
+own, and this specification does not provide one. You must implement the
+integration with your chosen audio source. This guide does not provide an audio
+service or a working lossless provider.
 
 ## Contents
 
@@ -818,6 +820,10 @@ only refreshes entries, users explicitly install or update executable packages.
 Catalog metadata does not replace package validation. Installed catalog entries
 are shown first without changing playback order. Do not place credentials in
 catalog URLs or descriptions.
+
+The built-in **Default catalog** is always listed and cannot be edited or removed.
+It starts from a copy shipped with the app, and refreshing it loads the latest
+entries from `https://github.com/rukamori/ArchiveTuneModules`.
 
 Catalogs can reference other catalogs using `external_sources`, an array of
 objects with a `url`, an optional `baseUrl` changes their module download base.

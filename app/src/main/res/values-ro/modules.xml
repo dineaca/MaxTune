@@ -114,7 +114,6 @@
     <string name="modules_timeout">Timpul de răspuns al furnizorului a expirat</string>
     <string name="modules_diagnostic_time">%1$s · %2$d ms</string>
     <string name="modules_provider_enabled">Activat</string>
-    <string name="modules_provider_disabled">Dezactivat</string>
     <string name="modules_catalog_count">%1$d intrări disponibile</string>
     <string name="modules_already_installed">Instalat</string>
     <string name="modules_capabilities_pending">Funcționalitățile sunt verificate înainte de instalare.</string>
@@ -130,8 +129,6 @@
     <string name="modules_network_failed">Sursa nu a putut fi accesată. Verifică URL-ul și conexiunea.</string>
     <string name="modules_configuration_failed">Completează sau corectează configurația furnizorului.</string>
     <string name="modules_execution_failed">Furnizorul nu s-a putut inițializa sau nu a putut finaliza operațiunea.</string>
-    <string name="modules_updates">Actualizări</string>
-    <string name="modules_updates_file">Acest modul a fost importat dintr-un fișier. Importă un fișier de înlocuire pentru a-l actualiza.</string>
     <string name="modules_youtube_quality">Calitatea audio YouTube</string>
     <string name="modules_youtube_quality_description">Se aplică doar redării și descărcărilor de pe YouTube. Calitatea modulelor se configurează separat în Module.</string>
     <string name="modules_playback_status">Redare: %1$s</string>
@@ -153,7 +150,6 @@
     <string name="modules_unsaved_changes">Modificări nesalvate</string>
     <string name="modules_quality_hi_res">Hi-Res</string>
     <string name="modules_quality_max">Calitate maximă</string>
-    <string name="modules_priority_description">Furnizorii aflați mai sus sunt încercați primii.</string>
     <string name="modules_edit_metadata">Editează metadatele modulului</string>
     <string name="modules_metadata_name">Nume</string>
     <string name="modules_metadata_author">Autor</string>
@@ -174,5 +170,6 @@
     <string name="modules_kind_http_addon">Supliment HTTP</string>
     <string name="modules_addon_playback_only">Doar redare</string>
     <string name="modules_addon_lossless_output">Doar ieșire prin cablu sau USB</string>
-    <string name="modules_bitchord_compatibility">Modulele și suplimentele HTTP create pentru BitChord funcționează și aici. Adaugă-le cu „Adaugă URL de modul”, iar listele de module BitChord cu „Adaugă URL de catalog”.</string>
+    <string name="modules_bitchord_compatibility">Sunt acceptate și modulele și suplimentele HTTP create pentru BitChord. Pentru a adăuga un modul sau un supliment, folosește „Adaugă URL de modul”. Pentru a adăuga o listă de module BitChord, folosește „Adaugă URL de catalog”.</string>
+    <string name="modules_default_catalog">Catalog implicit</string>
 </resources>

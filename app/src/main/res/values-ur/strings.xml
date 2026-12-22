@@ -1331,4 +1331,11 @@
     <string name="sleep_timer_hours_compact">%d گھنٹے</string>
     <string name="library_duration_hours_minutes">%1$d گھنٹے %2$d منٹ</string>
     <string name="audio_detail_source">مصدر</string>
+    <plurals name="sleep_timer_after_songs">
+        <item quantity="one">%d گانے کے بعد</item>
+        <item quantity="other">%d گانوں کے بعد</item>
+    </plurals>
+    <string name="sleep_timer_after_songs_description">صرف آخر تک چلنے والے گانے گنے جاتے ہیں، موجودہ گانا بھی شامل ہے۔</string>
+    <string name="sleep_timer_songs_decrease">کم گانے</string>
+    <string name="sleep_timer_songs_increase">زیادہ گانے</string>
 </resources>

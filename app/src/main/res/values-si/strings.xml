@@ -1329,4 +1329,11 @@
     <string name="sleep_timer_hours_compact">පැය %d</string>
     <string name="library_duration_hours_minutes">පැය %1$d මිනි %2$d</string>
     <string name="audio_detail_source">මූලාශ්‍රය</string>
+    <plurals name="sleep_timer_after_songs">
+        <item quantity="one">සින්දු %dකට පසු</item>
+        <item quantity="other">සින්දු %dකට පසු</item>
+    </plurals>
+    <string name="sleep_timer_after_songs_description">වත්මන් සින්දුව ඇතුළුව, අවසානය දක්වා වාදනය වූ සින්දු පමණක් ගණන් ගනී.</string>
+    <string name="sleep_timer_songs_decrease">සින්දු අඩු කරන්න</string>
+    <string name="sleep_timer_songs_increase">සින්දු වැඩි කරන්න</string>
 </resources>

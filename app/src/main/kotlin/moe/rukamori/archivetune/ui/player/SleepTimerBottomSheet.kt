@@ -48,15 +48,19 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
@@ -103,12 +107,15 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
@@ -118,8 +125,10 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.constants.EnableHapticFeedbackKey
+import moe.rukamori.archivetune.constants.SleepTimerBySongsKey
 import moe.rukamori.archivetune.constants.SleepTimerFadeOutKey
 import moe.rukamori.archivetune.constants.SleepTimerFinishSongKey
+import moe.rukamori.archivetune.constants.SleepTimerSongCountKey
 import moe.rukamori.archivetune.playback.SleepTimer
 import moe.rukamori.archivetune.utils.rememberPreference
 import java.util.Date
@@ -137,6 +146,10 @@ private const val SleepTimerTickStepMinutes = 5
 private const val SleepTimerMajorTickMinutes = 15
 private const val SleepTimerGlyphPlaceholder = ""
 private val SleepTimerPresets = listOf(5, 10, 15, 30, 45, 60, 90)
+private const val SleepTimerMinSongs = 1
+private const val SleepTimerMaxSongs = 50
+private const val SleepTimerDefaultSongs = 3
+private val SleepTimerSongPresets = listOf(1, 2, 3, 5, 10, 15, 20)
 private val SleepTimerDialMarks = listOf(5, 15, 30, 45, 60, 90, 120)
 private val SleepTimerMono = FontFamily.Monospace
 private val DialStrokeWidth = 12.dp
@@ -154,6 +167,7 @@ fun SleepTimerBottomSheet(
     onValueChange: (Float) -> Unit,
     onDismiss: () -> Unit,
     onStart: (minutes: Int, finishCurrentSong: Boolean, fadeOut: Boolean) -> Unit,
+    onStartAfterSongs: (songs: Int, fadeOut: Boolean) -> Unit,
     onEndOfSong: (fadeOut: Boolean) -> Unit,
 ) {
     val minutes = snapSleepTimerMinutes(value)
@@ -164,6 +178,9 @@ fun SleepTimerBottomSheet(
     val (enableHapticFeedback) = rememberPreference(EnableHapticFeedbackKey, true)
     var finishCurrentSong by rememberPreference(SleepTimerFinishSongKey, false)
     var fadeOut by rememberPreference(SleepTimerFadeOutKey, false)
+    var bySongs by rememberPreference(SleepTimerBySongsKey, false)
+    var storedSongs by rememberPreference(SleepTimerSongCountKey, SleepTimerDefaultSongs)
+    val songs = storedSongs.coerceIn(SleepTimerMinSongs, SleepTimerMaxSongs)
     var starting by remember { mutableStateOf(false) }
     val latestMinutes by rememberUpdatedState(minutes)
     val latestOnDismiss by rememberUpdatedState(onDismiss)
@@ -182,6 +199,12 @@ fun SleepTimerBottomSheet(
             feedback(if (segment) HapticFeedbackType.SegmentTick else HapticFeedbackType.SegmentFrequentTick)
         }
         onValueChange(clamped.toFloat())
+    }
+
+    fun selectSongs(target: Int) {
+        val clamped = target.coerceIn(SleepTimerMinSongs, SleepTimerMaxSongs)
+        if (clamped != songs) feedback(HapticFeedbackType.SegmentTick)
+        storedSongs = clamped
     }
 
     fun hideSheet() {
@@ -205,31 +228,63 @@ fun SleepTimerBottomSheet(
                     .padding(horizontal = 24.dp)
                     .padding(top = 4.dp, bottom = 24.dp),
         ) {
-            SleepTimerSheetHeader(progress = minutes / SleepTimerMaxMinutes.toFloat())
+            SleepTimerSheetHeader(
+                progress = if (bySongs) songs / SleepTimerMaxSongs.toFloat() else minutes / SleepTimerMaxMinutes.toFloat(),
+            )
 
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(16.dp))
 
-            SleepTimerDial(
-                minutes = minutes,
-                haloColor = colors.surfaceContainerLow,
-                onMinutesChange = ::selectMinutes,
-                modifier =
-                    Modifier
-                        .fillMaxWidth(0.68f)
-                        .widthIn(max = 320.dp)
-                        .aspectRatio(1f),
+            SleepTimerModeRow(
+                bySongs = bySongs,
+                onSelect = { selected ->
+                    if (selected != bySongs) feedback(HapticFeedbackType.SegmentTick)
+                    bySongs = selected
+                },
             )
 
             Spacer(Modifier.height(20.dp))
 
-            SleepTimerStopsAt(minutes = minutes)
+            if (bySongs) {
+                SleepTimerSongCounter(
+                    songs = songs,
+                    onSongsChange = ::selectSongs,
+                )
 
-            Spacer(Modifier.height(20.dp))
+                Spacer(Modifier.height(20.dp))
 
-            SleepTimerPresetRow(
-                minutes = minutes,
-                onSelect = ::selectMinutes,
-            )
+                SleepTimerPresetRow(
+                    presets = SleepTimerSongPresets,
+                    selected = songs,
+                    label = { "%d".format(it) },
+                    description = { pluralStringResource(R.plurals.sleep_timer_after_songs, it, it) },
+                    onSelect = ::selectSongs,
+                )
+            } else {
+                SleepTimerDial(
+                    minutes = minutes,
+                    haloColor = colors.surfaceContainerLow,
+                    onMinutesChange = ::selectMinutes,
+                    modifier =
+                        Modifier
+                            .fillMaxWidth(0.68f)
+                            .widthIn(max = 320.dp)
+                            .aspectRatio(1f),
+                )
+
+                Spacer(Modifier.height(20.dp))
+
+                SleepTimerStopsAt(minutes = minutes)
+
+                Spacer(Modifier.height(20.dp))
+
+                SleepTimerPresetRow(
+                    presets = SleepTimerPresets,
+                    selected = minutes,
+                    label = { presetLabel(it) },
+                    description = { pluralStringResource(R.plurals.minute, it, it) },
+                    onSelect = ::selectMinutes,
+                )
+            }
 
             Spacer(Modifier.height(24.dp))
 
@@ -237,16 +292,18 @@ fun SleepTimerBottomSheet(
                 verticalArrangement = Arrangement.spacedBy(6.dp),
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                SleepTimerOptionRow(
-                    icon = R.drawable.music_note,
-                    title = stringResource(R.string.sleep_timer_finish_song),
-                    subtitle = stringResource(R.string.sleep_timer_finish_song_description),
-                    checked = finishCurrentSong,
-                    onCheckedChange = { checked ->
-                        feedback(if (checked) HapticFeedbackType.ToggleOn else HapticFeedbackType.ToggleOff)
-                        finishCurrentSong = checked
-                    },
-                )
+                if (!bySongs) {
+                    SleepTimerOptionRow(
+                        icon = R.drawable.music_note,
+                        title = stringResource(R.string.sleep_timer_finish_song),
+                        subtitle = stringResource(R.string.sleep_timer_finish_song_description),
+                        checked = finishCurrentSong,
+                        onCheckedChange = { checked ->
+                            feedback(if (checked) HapticFeedbackType.ToggleOn else HapticFeedbackType.ToggleOff)
+                            finishCurrentSong = checked
+                        },
+                    )
+                }
                 SleepTimerOptionRow(
                     icon = R.drawable.volume_up,
                     title = stringResource(R.string.sleep_timer_fade_out),
@@ -263,25 +320,27 @@ fun SleepTimerBottomSheet(
                 )
             }
 
-            Spacer(Modifier.height(16.dp))
+            if (!bySongs) {
+                Spacer(Modifier.height(16.dp))
 
-            OutlinedButton(
-                onClick = {
-                    if (!starting) {
-                        starting = true
-                        feedback(HapticFeedbackType.Confirm)
-                        onEndOfSong(fadeOut)
-                        hideSheet()
-                    }
-                },
-                shapes = ButtonDefaults.shapes(),
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-            ) {
-                Text(
-                    text = stringResource(R.string.end_of_song),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+                OutlinedButton(
+                    onClick = {
+                        if (!starting) {
+                            starting = true
+                            feedback(HapticFeedbackType.Confirm)
+                            onEndOfSong(fadeOut)
+                            hideSheet()
+                        }
+                    },
+                    shapes = ButtonDefaults.shapes(),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                ) {
+                    Text(
+                        text = stringResource(R.string.end_of_song),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
 
             Spacer(Modifier.height(20.dp))
@@ -312,7 +371,7 @@ fun SleepTimerBottomSheet(
                         if (!starting) {
                             starting = true
                             feedback(HapticFeedbackType.Confirm)
-                            onStart(minutes, finishCurrentSong, fadeOut)
+                            if (bySongs) onStartAfterSongs(songs, fadeOut) else onStart(minutes, finishCurrentSong, fadeOut)
                             hideSheet()
                         }
                     },
@@ -386,6 +445,119 @@ private fun SleepTimerSheetHeader(
                         .graphicsLayer { rotationZ = moonTilt },
             )
         }
+    }
+}
+
+@Composable
+private fun SleepTimerModeRow(
+    bySongs: Boolean,
+    onSelect: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
+        modifier = modifier.fillMaxWidth().selectableGroup(),
+    ) {
+        listOf(false to R.string.duration_sort, true to R.string.songs).forEach { (songsMode, label) ->
+            val checked = bySongs == songsMode
+            ToggleButton(
+                checked = checked,
+                onCheckedChange = { onSelect(songsMode) },
+                shapes =
+                    if (songsMode) {
+                        ButtonGroupDefaults.connectedTrailingButtonShapes()
+                    } else {
+                        ButtonGroupDefaults.connectedLeadingButtonShapes()
+                    },
+                modifier =
+                    Modifier
+                        .weight(1f)
+                        .heightIn(min = 48.dp)
+                        .semantics {
+                            role = Role.RadioButton
+                            selected = checked
+                        },
+            ) {
+                Text(
+                    text = stringResource(label),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun SleepTimerSongCounter(
+    songs: Int,
+    onSongsChange: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = MaterialTheme.colorScheme
+    val songsState = pluralStringResource(R.plurals.sleep_timer_after_songs, songs, songs)
+
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = modifier.fillMaxWidth(),
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            FilledTonalIconButton(
+                onClick = { onSongsChange(songs - 1) },
+                shapes = IconButtonDefaults.shapes(),
+                enabled = songs > SleepTimerMinSongs,
+                modifier = Modifier.size(56.dp),
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.remove),
+                    contentDescription = stringResource(R.string.sleep_timer_songs_decrease),
+                )
+            }
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier.widthIn(min = 120.dp).clearAndSetSemantics {},
+            ) {
+                RollingText(
+                    text = "%d".format(songs),
+                    order = songs,
+                    style =
+                        MaterialTheme.typography.displayLarge.copy(
+                            fontWeight = FontWeight.Black,
+                            fontFeatureSettings = "tnum",
+                        ),
+                    color = colors.onSurface,
+                )
+            }
+            FilledTonalIconButton(
+                onClick = { onSongsChange(songs + 1) },
+                shapes = IconButtonDefaults.shapes(),
+                enabled = songs < SleepTimerMaxSongs,
+                modifier = Modifier.size(56.dp),
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.add),
+                    contentDescription = stringResource(R.string.sleep_timer_songs_increase),
+                )
+            }
+        }
+        Spacer(Modifier.height(8.dp))
+        Text(
+            text = songsState,
+            style = MaterialTheme.typography.titleMedium,
+            color = colors.primary,
+            textAlign = TextAlign.Center,
+        )
+        Spacer(Modifier.height(4.dp))
+        Text(
+            text = stringResource(R.string.sleep_timer_after_songs_description),
+            style = MaterialTheme.typography.bodyMedium,
+            color = colors.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+        )
     }
 }
 
@@ -605,7 +777,10 @@ private fun SleepTimerStopsAt(
 
 @Composable
 private fun SleepTimerPresetRow(
-    minutes: Int,
+    presets: List<Int>,
+    selected: Int,
+    label: @Composable (Int) -> String,
+    description: @Composable (Int) -> String,
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -626,10 +801,10 @@ private fun SleepTimerPresetRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.horizontalScroll(rememberScrollState()),
         ) {
-            SleepTimerPresets.forEach { preset ->
-                val accessibilityLabel = pluralStringResource(R.plurals.minute, preset, preset)
+            presets.forEach { preset ->
+                val accessibilityLabel = description(preset)
                 ToggleButton(
-                    checked = minutes == preset,
+                    checked = selected == preset,
                     onCheckedChange = { onSelect(preset) },
                     colors = presetColors,
                     contentPadding = PaddingValues(horizontal = 14.dp),
@@ -639,7 +814,7 @@ private fun SleepTimerPresetRow(
                             .semantics { contentDescription = accessibilityLabel },
                 ) {
                     Text(
-                        text = presetLabel(preset),
+                        text = label(preset),
                         style = MaterialTheme.typography.labelLarge.copy(fontFamily = SleepTimerMono),
                         maxLines = 1,
                     )

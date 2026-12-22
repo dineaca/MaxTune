@@ -1311,4 +1311,10 @@
     <string name="sleep_timer_hours_compact">%d 小时</string>
     <string name="library_duration_hours_minutes">%1$d 小时 %2$d 分钟</string>
     <string name="audio_detail_source">来源</string>
+    <plurals name="sleep_timer_after_songs">
+        <item quantity="other">%d 首歌曲后</item>
+    </plurals>
+    <string name="sleep_timer_after_songs_description">仅计算完整播放的歌曲，包括当前歌曲。</string>
+    <string name="sleep_timer_songs_decrease">减少歌曲</string>
+    <string name="sleep_timer_songs_increase">增加歌曲</string>
 </resources>

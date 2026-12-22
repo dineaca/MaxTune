@@ -1311,4 +1311,10 @@
     <string name="sleep_timer_hours_compact">%d시간</string>
     <string name="library_duration_hours_minutes">%1$d시간 %2$d분</string>
     <string name="audio_detail_source">소스</string>
+    <plurals name="sleep_timer_after_songs">
+        <item quantity="other">%d곡 재생 후</item>
+    </plurals>
+    <string name="sleep_timer_after_songs_description">현재 곡을 포함해 끝까지 재생한 곡만 셉니다.</string>
+    <string name="sleep_timer_songs_decrease">곡 수 줄이기</string>
+    <string name="sleep_timer_songs_increase">곡 수 늘리기</string>
 </resources>

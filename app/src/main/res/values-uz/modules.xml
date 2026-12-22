@@ -114,7 +114,6 @@
     <string name="modules_timeout">Provayder vaqti tugadi</string>
     <string name="modules_diagnostic_time">%1$s · %2$d ms</string>
     <string name="modules_provider_enabled">Yoqilgan</string>
-    <string name="modules_provider_disabled">Oʻchirilgan</string>
     <string name="modules_catalog_count">%1$d ta yozuv mavjud</string>
     <string name="modules_already_installed">Oʻrnatilgan</string>
     <string name="modules_capabilities_pending">Imkoniyatlar oʻrnatishdan oldin tekshiriladi.</string>
@@ -130,8 +129,6 @@
     <string name="modules_network_failed">Manbaga ulanib boʻlmadi. Uning URL manzilini va ulanishingizni tekshiring.</string>
     <string name="modules_configuration_failed">Provayder konfiguratsiyasini toʻldiring yoki tuzating.</string>
     <string name="modules_execution_failed">Provayder ishga tusha olmadi yoki amalni yakunlay olmadi.</string>
-    <string name="modules_updates">Yangilanishlar</string>
-    <string name="modules_updates_file">Bu modul fayldan import qilingan. Uni yangilash uchun oʻrnini bosuvchi faylni import qiling.</string>
     <string name="modules_youtube_quality">YouTube audio sifati</string>
     <string name="modules_youtube_quality_description">Faqat YouTube ijrosi va yuklamalariga taalluqli. Modul sifati Modullar boʻlimida alohida sozlanadi.</string>
     <string name="modules_playback_status">Ijro: %1$s</string>
@@ -153,7 +150,6 @@
     <string name="modules_unsaved_changes">Saqlanmagan oʻzgarishlar</string>
     <string name="modules_quality_hi_res">Hi-Res</string>
     <string name="modules_quality_max">Maksimal sifat</string>
-    <string name="modules_priority_description">Yuqoridagi provayderlar birinchi sinab koʻriladi.</string>
     <string name="modules_edit_metadata">Modul metamaʼlumotlarini tahrirlash</string>
     <string name="modules_metadata_name">Nomi</string>
     <string name="modules_metadata_author">Muallif</string>
@@ -174,5 +170,6 @@
     <string name="modules_kind_http_addon">HTTP qoʻshimchasi</string>
     <string name="modules_addon_playback_only">Faqat ijro</string>
     <string name="modules_addon_lossless_output">Faqat simli yoki USB chiqish</string>
-    <string name="modules_bitchord_compatibility">BitChord uchun yaratilgan modullar va HTTP qoʻshimchalari bu yerda ham ishlaydi. Ularni \"Modul URL manzilini qoʻshish\" orqali, BitChord modul roʻyxatlarini esa \"Katalog URL manzilini qoʻshish\" orqali qoʻshing.</string>
+    <string name="modules_bitchord_compatibility">BitChord uchun yaratilgan modullar va HTTP qoʻshimchalari ham qoʻllab-quvvatlanadi. Modul yoki qoʻshimcha uchun \"Modul URL manzilini qoʻshish\", BitChord modul roʻyxati uchun \"Katalog URL manzilini qoʻshish\" bandidan foydalaning.</string>
+    <string name="modules_default_catalog">Standart katalog</string>
 </resources>

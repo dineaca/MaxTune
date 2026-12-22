@@ -63,7 +63,8 @@ data class ModuleIssueUi(val id: String, val name: String, @param:StringRes val 
     val initialization: ModuleDiagnosticUi?, val playback: ModuleDiagnosticUi?)
 
 @Immutable
-data class ModuleCatalogRowUi(val id: String, val name: String, val origin: String, val refreshed: String, val count: Int)
+data class ModuleCatalogRowUi(val id: String, val name: String, val origin: String, val refreshed: String, val count: Int,
+    val builtIn: Boolean = false)
 
 @Immutable
 data class ModuleCatalogEntryUi(val key: String, val name: String, val subtitle: String, val description: String,
@@ -430,7 +431,8 @@ class ModuleSettingsViewModel @Inject constructor(private val useCases: ModuleSe
             ModuleIssueUi(item.id, item.displayLabel, problem(result)?.let { issueResource(it) },
                 result.check?.let(::diagnosticUi), result.playback?.let(::diagnosticUi))
         } else null
-        val catalogs = registry.catalogs.map { ModuleCatalogRowUi(it.id, it.name, safeOrigin(it.url), date(it.refreshedAtMs), it.entries.size) }
+        val catalogs = registry.catalogs.map { ModuleCatalogRowUi(it.id, it.name, safeOrigin(it.url), date(it.refreshedAtMs), it.entries.size,
+            it.id == ModuleRepository.DEFAULT_CATALOG_ID) }
         val selected = modules.firstOrNull { it.id == selectedId }
         val module = selected?.let { item ->
             val diagnostic = currentHealth(item)

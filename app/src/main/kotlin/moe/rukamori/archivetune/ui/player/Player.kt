@@ -809,6 +809,7 @@ fun BottomSheetPlayer(
         remember(
             playerConnection.service.sleepTimer.triggerTime,
             playerConnection.service.sleepTimer.pauseWhenSongEnd,
+            playerConnection.service.sleepTimer.songsRemaining,
         ) {
             playerConnection.service.sleepTimer.isActive
         }
@@ -820,12 +821,7 @@ fun BottomSheetPlayer(
     LaunchedEffect(sleepTimerEnabled) {
         if (sleepTimerEnabled) {
             while (isActive) {
-                sleepTimerTimeLeft =
-                    if (playerConnection.service.sleepTimer.pauseWhenSongEnd) {
-                        playerConnection.player.duration - playerConnection.player.currentPosition
-                    } else {
-                        playerConnection.service.sleepTimer.triggerTime - System.currentTimeMillis()
-                    }
+                sleepTimerTimeLeft = playerConnection.service.sleepTimer.timeLeftMs()
                 delay(1000L)
             }
         }
@@ -845,6 +841,9 @@ fun BottomSheetPlayer(
             onDismiss = { showSleepTimerDialog = false },
             onStart = { mins, finishCurrentSong, fadeOut ->
                 playerConnection.service.sleepTimer.start(mins, finishCurrentSong, fadeOut)
+            },
+            onStartAfterSongs = { songs, fadeOut ->
+                playerConnection.service.sleepTimer.startAfterSongs(songs, fadeOut)
             },
             onEndOfSong = { fadeOut ->
                 playerConnection.service.sleepTimer.start(-1, fadeOut = fadeOut)

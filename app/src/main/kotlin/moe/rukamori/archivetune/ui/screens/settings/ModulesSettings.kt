@@ -159,7 +159,7 @@ private fun ModuleSettingsContent(state: ModuleSettingsState, onAction: (ModuleS
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
             LargeFlexibleTopAppBar(title = { Text(model?.module?.row?.name?.takeIf { model.page == ModuleSettingsPage.MODULE }
-                ?: model?.catalog?.row?.name?.takeIf { model.page == ModuleSettingsPage.CATALOG && it.isNotBlank() }
+                ?: model?.catalog?.row?.takeIf { model.page == ModuleSettingsPage.CATALOG }?.let { moduleCatalogName(it) }?.takeIf(String::isNotBlank)
                 ?: stringResource(R.string.modules_title), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 subtitle = {
                     Text(when (model?.page) {
@@ -356,6 +356,8 @@ private fun ModuleControlDeck(model: ModuleSettingsUiModel, onAction: (ModuleSet
     }
 }
 
+private const val AudioQualityMenu = "audio_quality"
+
 @Composable
 private fun ModuleAudioQuality(model: ModuleSettingsUiModel, onAction: (ModuleSettingsAction) -> Unit, modifier: Modifier) {
     val options = listOf(
@@ -364,25 +366,33 @@ private fun ModuleAudioQuality(model: ModuleSettingsUiModel, onAction: (ModuleSe
         moe.rukamori.archivetune.modules.ModuleRegistry.AUDIO_QUALITY_LOW to R.string.audio_quality_low,
         moe.rukamori.archivetune.modules.ModuleRegistry.AUDIO_QUALITY_MODULE_DEFAULT to R.string.modules_audio_quality_module_default,
     )
+    val interactive = model.busy == null
+    val expanded = model.menu == AudioQualityMenu
     Surface(modifier.fillMaxWidth(), shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
         Column(Modifier.fillMaxWidth().padding(ModuleSettingsLayout.HeroPadding), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(stringResource(R.string.modules_audio_quality), style = MaterialTheme.typography.titleMedium)
             Text(stringResource(R.string.modules_audio_quality_description), style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Row(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
-                options.forEachIndexed { index, (value, label) ->
-                    val checked = model.audioQuality == value
-                    ToggleButton(checked = checked, onCheckedChange = { if (!checked) onAction(ModuleSettingsAction.SetAudioQuality(value)) },
-                        enabled = model.busy == null,
-                        shapes = when (index) {
-                            0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
-                            options.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
-                            else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
-                        },
-                        modifier = Modifier.weight(1f).heightIn(min = ButtonDefaults.MinHeight)
-                            .semantics { role = Role.RadioButton; selected = checked }) {
-                        Text(stringResource(label), style = MaterialTheme.typography.labelMedium, maxLines = 2,
-                            overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+            ExposedDropdownMenuBox(expanded = expanded,
+                onExpandedChange = { open -> onAction(ModuleSettingsAction.Menu(if (open && interactive) AudioQualityMenu else null)) }) {
+                OutlinedTextField(value = stringResource(options.firstOrNull { it.first == model.audioQuality }?.second ?: options.first().second),
+                    onValueChange = {}, readOnly = true, singleLine = true, enabled = interactive,
+                    modifier = Modifier.fillMaxWidth().menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, enabled = interactive),
+                    leadingIcon = { Icon(painterResource(R.drawable.graphic_eq), contentDescription = null) },
+                    trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded) },
+                    shape = MaterialTheme.shapes.medium)
+                ExposedDropdownMenu(expanded = expanded, onDismissRequest = { onAction(ModuleSettingsAction.Menu(null)) },
+                    shape = MaterialTheme.shapes.large) {
+                    options.forEach { (value, label) ->
+                        val checked = model.audioQuality == value
+                        DropdownMenuItem(text = { Text(stringResource(label)) },
+                            onClick = {
+                                onAction(ModuleSettingsAction.Menu(null))
+                                if (!checked) onAction(ModuleSettingsAction.SetAudioQuality(value))
+                            },
+                            modifier = Modifier.semantics { selected = checked },
+                            trailingIcon = if (checked) { { Icon(painterResource(R.drawable.check), contentDescription = null) } } else null,
+                            contentPadding = ExposedDropdownMenuDefaults.ItemContentPadding)
                     }
                 }
             }
@@ -527,6 +537,10 @@ private fun ModuleAvatar(icon: ByteString?, position: Int, count: Int, enabled: 
 }
 
 @Composable
+private fun moduleCatalogName(row: ModuleCatalogRowUi): String =
+    if (row.builtIn) stringResource(R.string.modules_default_catalog) else row.name
+
+@Composable
 private fun ModuleCatalogCard(row: ModuleCatalogRowUi, model: ModuleSettingsUiModel, onAction: (ModuleSettingsAction) -> Unit, modifier: Modifier) {
     Surface(
         onClick = remember(row.id, onAction) { { onAction(ModuleSettingsAction.OpenCatalog(row.id)) } },
@@ -543,7 +557,7 @@ private fun ModuleCatalogCard(row: ModuleCatalogRowUi, model: ModuleSettingsUiMo
                     modifier = Modifier.size(SettingsDimensions.RowIconInnerSize))
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(row.name.ifBlank { stringResource(R.string.modules_file_origin) }, style = MaterialTheme.typography.titleMediumEmphasized,
+                Text(moduleCatalogName(row).ifBlank { stringResource(R.string.modules_file_origin) }, style = MaterialTheme.typography.titleMediumEmphasized,
                     maxLines = 2, overflow = TextOverflow.Ellipsis)
                 if (row.origin.isNotBlank() && row.origin != row.name) Text(row.origin, style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -556,8 +570,10 @@ private fun ModuleCatalogCard(row: ModuleCatalogRowUi, model: ModuleSettingsUiMo
                 remember(row.id, onAction) { { onAction(ModuleSettingsAction.Menu(row.id)) } },
                 remember(onAction) { { onAction(ModuleSettingsAction.Menu(null)) } }) {
                 ModuleMenuItem(R.string.modules_refresh, R.drawable.update, row.origin.isNotBlank(), onAction, ModuleSettingsAction.Refresh(row.id))
-                ModuleMenuItem(R.string.modules_edit_catalog, R.drawable.edit, true, onAction, ModuleSettingsAction.Url(true, row.id))
-                ModuleMenuItem(R.string.modules_remove, R.drawable.delete, true, onAction, ModuleSettingsAction.Remove(row.id, true))
+                if (!row.builtIn) {
+                    ModuleMenuItem(R.string.modules_edit_catalog, R.drawable.edit, true, onAction, ModuleSettingsAction.Url(true, row.id))
+                    ModuleMenuItem(R.string.modules_remove, R.drawable.delete, true, onAction, ModuleSettingsAction.Remove(row.id, true))
+                }
             }
         }
     }

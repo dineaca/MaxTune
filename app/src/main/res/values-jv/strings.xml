@@ -1311,4 +1311,10 @@
     <string name="sleep_timer_hours_compact">%d j</string>
     <string name="library_duration_hours_minutes">%1$d j %2$d min</string>
     <string name="audio_detail_source">Sumber</string>
+    <plurals name="sleep_timer_after_songs">
+        <item quantity="other">Sawise %d lagu</item>
+    </plurals>
+    <string name="sleep_timer_after_songs_description">Mung lagu sing diputer nganti rampung sing diitung, kalebu lagu saiki.</string>
+    <string name="sleep_timer_songs_decrease">Luwih sithik lagu</string>
+    <string name="sleep_timer_songs_increase">Luwih akeh lagu</string>
 </resources>

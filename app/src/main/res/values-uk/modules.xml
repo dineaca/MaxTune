@@ -114,7 +114,6 @@
     <string name="modules_timeout">Час очікування джерела вичерпано</string>
     <string name="modules_diagnostic_time">%1$s · %2$d мс</string>
     <string name="modules_provider_enabled">Увімкнено</string>
-    <string name="modules_provider_disabled">Вимкнено</string>
     <string name="modules_catalog_count">Доступно записів: %1$d</string>
     <string name="modules_already_installed">Встановлено</string>
     <string name="modules_capabilities_pending">Можливості перевіряються перед встановленням.</string>
@@ -130,8 +129,6 @@
     <string name="modules_network_failed">Не вдалося під’єднатися до джерела. Перевірте його URL і підключення до мережі.</string>
     <string name="modules_configuration_failed">Заповніть або виправте конфігурацію джерела.</string>
     <string name="modules_execution_failed">Джерелу не вдалося ініціалізуватися або завершити операцію.</string>
-    <string name="modules_updates">Оновлення</string>
-    <string name="modules_updates_file">Цей модуль імпортовано з файлу. Щоб оновити його, імпортуйте новий файл.</string>
     <string name="modules_youtube_quality">Якість звуку YouTube</string>
     <string name="modules_youtube_quality_description">Застосовується лише до відтворення та завантажень із YouTube. Якість модулів налаштовується окремо в розділі «Модулі».</string>
     <string name="modules_playback_status">Відтворення: %1$s</string>
@@ -153,7 +150,6 @@
     <string name="modules_unsaved_changes">Незбережені зміни</string>
     <string name="modules_quality_hi_res">Hi-Res</string>
     <string name="modules_quality_max">Максимальна якість</string>
-    <string name="modules_priority_description">Джерела вище у списку перевіряються першими.</string>
     <string name="modules_edit_metadata">Змінити метадані модуля</string>
     <string name="modules_metadata_name">Назва</string>
     <string name="modules_metadata_author">Автор</string>
@@ -174,5 +170,6 @@
     <string name="modules_kind_http_addon">HTTP-доповнення</string>
     <string name="modules_addon_playback_only">Лише відтворення</string>
     <string name="modules_addon_lossless_output">Лише дротовий або USB-вихід</string>
-    <string name="modules_bitchord_compatibility">Модулі та HTTP-доповнення, створені для BitChord, теж працюють тут. Додавайте їх через «Додати URL модуля», а списки модулів BitChord — через «Додати URL каталогу».</string>
+    <string name="modules_bitchord_compatibility">Модулі та HTTP-доповнення, створені для BitChord, також підтримуються. Щоб додати модуль або доповнення, скористайтеся «Додати URL модуля». Щоб додати список модулів BitChord, скористайтеся «Додати URL каталогу».</string>
+    <string name="modules_default_catalog">Типовий каталог</string>
 </resources>

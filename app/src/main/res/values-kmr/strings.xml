@@ -1329,4 +1329,11 @@
     <string name="sleep_timer_hours_compact">%d st</string>
     <string name="library_duration_hours_minutes">%1$d st %2$d xul</string>
     <string name="audio_detail_source">Çavkanî</string>
+    <plurals name="sleep_timer_after_songs">
+        <item quantity="one">Piştî %d stranê</item>
+        <item quantity="other">Piştî %d stranan</item>
+    </plurals>
+    <string name="sleep_timer_after_songs_description">Tenê stranên ku heta dawiyê tên lêdan tên hejmartin, strana niha jî tê de.</string>
+    <string name="sleep_timer_songs_decrease">Kêmtir stran</string>
+    <string name="sleep_timer_songs_increase">Zêdetir stran</string>
 </resources>

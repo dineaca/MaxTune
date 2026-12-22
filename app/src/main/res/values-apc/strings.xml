@@ -1410,4 +1410,15 @@
     <string name="sleep_timer_hours_compact">%d س</string>
     <string name="library_duration_hours_minutes">%1$d س %2$d د</string>
     <string name="audio_detail_source">المصدر</string>
+    <plurals name="sleep_timer_after_songs">
+        <item quantity="zero">بعد %d أغنية</item>
+        <item quantity="one">بعد أغنية وحدة</item>
+        <item quantity="two">بعد أغنيتين</item>
+        <item quantity="few">بعد %d أغاني</item>
+        <item quantity="many">بعد %d أغنية</item>
+        <item quantity="other">بعد %d أغنية</item>
+    </plurals>
+    <string name="sleep_timer_after_songs_description">بتنحسب بس الأغاني يلي بتخلص للآخر، ومعها الأغنية الحالية.</string>
+    <string name="sleep_timer_songs_decrease">أغاني أقل</string>
+    <string name="sleep_timer_songs_increase">أغاني أكتر</string>
 </resources>

@@ -35,7 +35,6 @@ import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Visibility
@@ -54,7 +53,6 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
@@ -191,8 +189,16 @@ internal fun ModuleDetails(detail: ModuleDetailUi, model: ModuleSettingsUiModel,
             if (model.message != null || model.busy != null) item(key = "message", contentType = "message") {
                 ModuleMessage(model, onAction, moduleItemMotion())
             }
-            item(key = "hero", contentType = "hero") { ModuleDetailHero(detail, model, onAction, moduleItemMotion()) }
-            item(key = "priority", contentType = "priority") { ModulePriorityPanel(detail, model, onAction, moduleItemMotion()) }
+            item(key = "hero", contentType = "hero") { ModuleDetailHero(detail, model, moduleItemMotion()) }
+            item(key = "configuration_header", contentType = "heading") {
+                ModuleSectionHeading(R.string.modules_configuration,
+                    if (detail.qualityDeclared) R.string.modules_quality_description else R.string.modules_quality_default)
+            }
+            items(detail.fields, key = { it.key }, contentType = { it.type.name }) { field ->
+                ModuleField(field, model, onAction, moduleItemMotion())
+            }
+            item(key = "diagnostics_header", contentType = "heading") { ModuleSectionHeading(R.string.modules_diagnostics) }
+            item(key = "diagnostics", contentType = "diagnostics") { ModuleDiagnosticsPanel(detail, model, onAction) }
             if (detail.information.isNotEmpty()) {
                 item(key = "information_header", contentType = "heading") { ModuleSectionHeading(R.string.modules_metadata_information) }
                 item(key = "information", contentType = "information") {
@@ -203,24 +209,13 @@ internal fun ModuleDetails(detail: ModuleDetailUi, model: ModuleSettingsUiModel,
                     }
                 }
             }
-            item(key = "configuration_header", contentType = "heading") {
-                ModuleSectionHeading(R.string.modules_configuration,
-                    if (detail.qualityDeclared) R.string.modules_quality_description else R.string.modules_quality_default)
-            }
-            items(detail.fields, key = { it.key }, contentType = { it.type.name }) { field ->
-                ModuleField(field, model, onAction, moduleItemMotion())
-            }
-            item(key = "diagnostics_header", contentType = "heading") { ModuleSectionHeading(R.string.modules_diagnostics) }
-            item(key = "diagnostics", contentType = "diagnostics") { ModuleDiagnosticsPanel(detail, model, onAction) }
-            item(key = "maintenance_header", contentType = "heading") { ModuleSectionHeading(R.string.modules_updates) }
-            item(key = "maintenance", contentType = "maintenance") { ModuleMaintenancePanel(detail, model, onAction) }
         }
         ModuleSaveToolbar(visible = showSave, enabled = detail.fields.none { it.error != null } && model.busy == null, onSave = save)
     }
 }
 
 @Composable
-private fun ModuleDetailHero(detail: ModuleDetailUi, model: ModuleSettingsUiModel, onAction: (ModuleSettingsAction) -> Unit, modifier: Modifier) {
+private fun ModuleDetailHero(detail: ModuleDetailUi, model: ModuleSettingsUiModel, modifier: Modifier) {
     Surface(modifier.fillMaxWidth(), shape = MaterialTheme.shapes.extraLargeIncreased, color = MaterialTheme.colorScheme.surfaceContainer) {
         Column(Modifier.padding(ModuleSettingsLayout.HeroPadding), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -243,65 +238,6 @@ private fun ModuleDetailHero(detail: ModuleDetailUi, model: ModuleSettingsUiMode
                         detail.row.qualityTags.forEach { ModuleBadge(stringResource(it), accent = true) }
                         detail.capabilities.forEach { ModuleBadge(stringResource(it)) }
                     }
-                }
-            }
-            ModuleEnableToggle(detail, model, onAction)
-        }
-    }
-}
-
-@Composable
-private fun ModuleEnableToggle(detail: ModuleDetailUi, model: ModuleSettingsUiModel, onAction: (ModuleSettingsAction) -> Unit) {
-    val motion = MaterialTheme.motionScheme
-    val checked = detail.row.enabled
-    val interactive = model.busy == null
-    val corner by animateDpAsState(if (checked) 32.dp else 12.dp, motion.defaultSpatialSpec(), label = "moduleToggleCorner")
-    val container by animateColorAsState(if (checked) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerHighest,
-        motion.defaultEffectsSpec(), label = "moduleToggleContainer")
-    val content by animateColorAsState(if (checked) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
-        motion.defaultEffectsSpec(), label = "moduleToggleContent")
-    val toggle = remember(detail.row.id, onAction) { { value: Boolean -> onAction(ModuleSettingsAction.Enable(detail.row.id, value)) } }
-    Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(corner), color = container, contentColor = content) {
-        Row(Modifier.toggleable(value = checked, enabled = interactive, role = Role.Switch, onValueChange = toggle)
-            .heightIn(min = 64.dp).padding(start = 20.dp, end = 16.dp, top = 12.dp, bottom = 12.dp),
-            horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                AnimatedContent(targetState = checked, transitionSpec = {
-                    (slideInVertically(motion.fastSpatialSpec()) { it / 2 } + fadeIn(motion.defaultEffectsSpec())) togetherWith
-                        (slideOutVertically(motion.fastSpatialSpec()) { -it / 2 } + fadeOut(motion.fastEffectsSpec()))
-                }, label = "moduleToggleLabel") { enabled ->
-                    Text(stringResource(if (enabled) R.string.modules_provider_enabled else R.string.modules_provider_disabled),
-                        style = MaterialTheme.typography.titleMediumEmphasized)
-                }
-                if (!model.enabled) Text(stringResource(R.string.modules_off), style = MaterialTheme.typography.bodySmall)
-            }
-            Switch(checked, onCheckedChange = null, enabled = interactive)
-        }
-    }
-}
-
-@Composable
-private fun ModulePriorityPanel(detail: ModuleDetailUi, model: ModuleSettingsUiModel, onAction: (ModuleSettingsAction) -> Unit, modifier: Modifier) {
-    Surface(modifier.fillMaxWidth(), shape = MaterialTheme.shapes.largeIncreased, color = MaterialTheme.colorScheme.surfaceContainerLow) {
-        Row(Modifier.padding(ModuleSettingsLayout.CardPadding), horizontalArrangement = Arrangement.spacedBy(16.dp),
-            verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(56.dp).background(MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.shapes.large).clearAndSetSemantics {},
-                contentAlignment = Alignment.Center) {
-                ModuleCounter(detail.row.position, MaterialTheme.typography.headlineSmallEmphasized, color = MaterialTheme.colorScheme.onTertiaryContainer)
-            }
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(stringResource(R.string.modules_position, detail.row.position, model.rows.size), style = MaterialTheme.typography.titleSmallEmphasized)
-                Text(stringResource(R.string.modules_priority_description), style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
-                FilledTonalIconButton(onClick = remember(detail.row.id, onAction) { { onAction(ModuleSettingsAction.Move(detail.row.id, -1)) } },
-                    shapes = IconButtonDefaults.shapes(), enabled = model.busy == null && detail.row.position > 1) {
-                    Icon(painterResource(R.drawable.arrow_upward), stringResource(R.string.modules_move_up))
-                }
-                FilledTonalIconButton(onClick = remember(detail.row.id, onAction) { { onAction(ModuleSettingsAction.Move(detail.row.id, 1)) } },
-                    shapes = IconButtonDefaults.shapes(), enabled = model.busy == null && detail.row.position < model.rows.size) {
-                    Icon(painterResource(R.drawable.arrow_downward), stringResource(R.string.modules_move_down))
                 }
             }
         }
@@ -393,30 +329,6 @@ internal fun ModuleDiagnosticTile(title: Int, diagnostic: ModuleDiagnosticUi?) {
                     Text(diagnostic.code, style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp))
                 }
-            }
-        }
-    }
-}
-
-@Composable
-private fun ModuleMaintenancePanel(detail: ModuleDetailUi, model: ModuleSettingsUiModel, onAction: (ModuleSettingsAction) -> Unit) {
-    val interactive = model.busy == null
-    Surface(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.largeIncreased, color = MaterialTheme.colorScheme.surfaceContainerLow) {
-        Column(Modifier.padding(ModuleSettingsLayout.CardPadding), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            if (detail.row.canUpdate) FilledTonalButton(onClick = remember(detail.row.id, onAction) { { onAction(ModuleSettingsAction.Update(detail.row.id)) } },
-                shapes = ButtonDefaults.shapes(), enabled = interactive, modifier = Modifier.fillMaxWidth()) {
-                Icon(painterResource(R.drawable.update), null, Modifier.size(ButtonDefaults.IconSize))
-                Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                Text(stringResource(R.string.modules_check_update))
-            } else Text(stringResource(R.string.modules_updates_file), style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant)
-            OutlinedButton(onClick = remember(detail.row.id, onAction) { { onAction(ModuleSettingsAction.Remove(detail.row.id, false)) } },
-                shapes = ButtonDefaults.shapes(), enabled = interactive, modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
-                border = BorderStroke(1.dp, if (interactive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f))) {
-                Icon(painterResource(R.drawable.delete), null, Modifier.size(ButtonDefaults.IconSize))
-                Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                Text(stringResource(R.string.modules_remove))
             }
         }
     }
