@@ -306,7 +306,7 @@
     <string name="action_login">Iniciar sesión</string>
     <string name="login">Acceder</string>
     <string name="not_logged_in">No has iniciado sesión</string>
-    <string name="playback_error_reporting_hint">Antes de informar de este problema en el servidor o grupo de soporte, actualiza a la última versión nightly o de artefactos e inténtalo de nuevo.</string>
+    <string name="playback_error_reporting_hint">Antes de informar de este problema en el servidor o grupo de soporte, actualiza a la última versión e inténtalo de nuevo.</string>
     <string name="content_language">Idioma por defecto del contenido</string>
     <string name="content_country">País por defecto del contenido</string>
     <string name="system_default">Predeterminado del sistema</string>

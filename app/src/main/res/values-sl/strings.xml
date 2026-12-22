@@ -107,7 +107,7 @@
         <item quantity="few">%d mešanice</item>
         <item quantity="other">%d mešanic</item>
     </plurals>
-    <string name="playback_error_reporting_hint">Preden to težavo prijavite na strežniku ali v skupini za podporo, posodobite na najnovejšo nočno različico ali različico artefakta in poskusite znova.</string>
+    <string name="playback_error_reporting_hint">Preden to težavo prijavite na strežniku ali v skupini za podporo, posodobite na najnovejšo različico in poskusite znova.</string>
     <string name="paxsenix_api_key">Ključ API za Paxsenix</string>
     <string name="paxsenix_api_key_configured">Konfigurirano</string>
     <string name="paxsenix_api_key_missing">Potreben za overjene zahteve Paxsenix</string>

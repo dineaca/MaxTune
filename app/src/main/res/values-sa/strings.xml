@@ -43,7 +43,7 @@
     <string name="album_backdrop_desc">प्लेयरे कलाकृतिं धुंधलीपृष्ठभूमिरूपेण दर्शयतु</string>
     <string name="backdrop_blur_amount">पृष्ठभूमिधुंधलापनमात्रा</string>
     <string name="backdrop_blur_amount_value">%1$d%%</string>
-    <string name="playback_error_reporting_hint">समर्थनसर्वरे समूहे वा इमां समस्यां निवेदयितुं पूर्वं नवीनतमं नाइट्ली अथवा आर्टिफैक्ट् बिल्ड् प्रति अद्यतनं कृत्वा पुनः प्रयतताम्।</string>
+    <string name="playback_error_reporting_hint">समर्थनसर्वरे समूहे वा इमां समस्यां निवेदयितुं पूर्वं नवीनतमं संस्करणं प्रति अद्यतनं कृत्वा पुनः प्रयतताम्।</string>
     <string name="paxsenix_api_key">Paxsenix API कुञ्जी</string>
     <string name="paxsenix_api_key_configured">विन्यस्तम्</string>
     <string name="paxsenix_api_key_missing">प्रमाणीकृताभ्यर्थनार्थम् आवश्यकम्</string>

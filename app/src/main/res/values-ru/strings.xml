@@ -316,7 +316,7 @@
     <string name="action_login">Войти</string>
     <string name="login">Вход</string>
     <string name="not_logged_in">Вход не выполнен</string>
-    <string name="playback_error_reporting_hint">Прежде чем сообщать об этой проблеме на сервере или в группе поддержки, обновитесь до последней nightly- или artifact-сборки и повторите попытку.</string>
+    <string name="playback_error_reporting_hint">Прежде чем сообщать об этой проблеме на сервере или в группе поддержки, обновитесь до последней версии и повторите попытку.</string>
     <string name="content_language">Язык контента по умолчанию</string>
     <string name="content_country">Страна контента по умолчанию</string>
     <string name="system_default">По умолчанию системы</string>

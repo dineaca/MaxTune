@@ -39,7 +39,7 @@
         <item quantity="one">%d मिक्स</item>
         <item quantity="other">%d मिक्स</item>
     </plurals>
-    <string name="playback_error_reporting_hint">एहि समस्याक रिपोर्ट सपोर्ट सर्वर वा समूहमे करबासँ पहिने, नवीनतम नाइटली वा आर्टिफैक्ट बिल्डमे अपडेट करू आ फेरसँ प्रयास करू।</string>
+    <string name="playback_error_reporting_hint">एहि समस्याक रिपोर्ट सपोर्ट सर्वर वा समूहमे करबासँ पहिने, नवीनतम संस्करणमे अपडेट करू आ फेरसँ प्रयास करू।</string>
     <string name="paxsenix_api_key">Paxsenix API कुंजी</string>
     <string name="paxsenix_api_key_configured">कॉन्फ़िगर कएल गेल</string>
     <string name="paxsenix_api_key_missing">प्रमाणित Paxsenix अनुरोधक लेल आवश्यक</string>

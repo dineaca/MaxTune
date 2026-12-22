@@ -318,7 +318,7 @@
     <string name="action_login">تسجيل دخول</string>
     <string name="login">تسجيل الدخول</string>
     <string name="not_logged_in">لم يتم تسجيل الدخول</string>
-    <string name="playback_error_reporting_hint">قبل الإبلاغ عن هذه المشكلة في خادم الدعم أو المجموعة، حدّث إلى أحدث إصدار Nightly أو Artifact وحاول مرة أخرى.</string>
+    <string name="playback_error_reporting_hint">قبل الإبلاغ عن هذه المشكلة في خادم الدعم أو المجموعة، حدّث إلى أحدث إصدار وحاول مرة أخرى.</string>
     <string name="content_language">لغة المحتوى الافتراضي</string>
     <string name="content_country">البلد الافتراضي للمحتوى</string>
     <string name="system_default">النمط الافتراضي</string>

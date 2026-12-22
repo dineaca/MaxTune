@@ -74,7 +74,7 @@
         <item quantity="one">Mix %d</item>
         <item quantity="other">Mixes %d</item>
     </plurals>
-    <string name="playback_error_reporting_hint">මේ ප්‍රශ්නය සහාය සර්වර් එකේ හෝ ග්‍රූප් එකේ රිපෝට් කරන්න කලින්, අලුත්ම nightly හෝ artifact බිල්ඩ් එකට අප්ඩේට් කරලා ආයෙත් බලන්න.</string>
+    <string name="playback_error_reporting_hint">මේ ප්‍රශ්නය සහාය සර්වර් එකේ හෝ ග්‍රූප් එකේ රිපෝට් කරන්න කලින්, අලුත්ම අනුවාදයට අප්ඩේට් කරලා ආයෙත් බලන්න.</string>
     <string name="paxsenix_api_key">Paxsenix API key</string>
     <string name="paxsenix_api_key_configured">සකසලා තියෙනවා</string>
     <string name="paxsenix_api_key_missing">Paxsenix අවසර සහිත ඉල්ලීම් සඳහා අවශ්‍යයි</string>

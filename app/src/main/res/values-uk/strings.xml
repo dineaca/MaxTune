@@ -348,7 +348,7 @@
     <string name="action_login">Увійти</string>
     <string name="login">Логін</string>
     <string name="not_logged_in">Ви не увійшли в систему</string>
-    <string name="playback_error_reporting_hint">Перш ніж повідомляти про цю проблему на сервері підтримки або в групі, оновіть застосунок до останньої нічної збірки або збірки з артефактів і спробуйте ще раз.</string>
+    <string name="playback_error_reporting_hint">Перш ніж повідомляти про цю проблему на сервері підтримки або в групі, оновіть застосунок до останньої версії і спробуйте ще раз.</string>
     <string name="content_language">Стандартна мова контенту</string>
     <string name="content_country">Стандартна країна походження контенту</string>
     <string name="system_default">Налаштування системи</string>

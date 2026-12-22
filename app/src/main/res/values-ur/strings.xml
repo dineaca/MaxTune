@@ -483,7 +483,7 @@
     <string name="action_login">لاگ ان</string>
     <string name="login">لاگن</string>
     <string name="not_logged_in">لاگ ان لردہ نہیں</string>
-    <string name="playback_error_reporting_hint">اس مسئلے کی اطلاع سپورٹ سرور یا گروپ میں دینے سے پہلے، تازہ ترین نائٹلی یا آرٹیفیکٹ بلڈ پر اپ ڈیٹ کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="playback_error_reporting_hint">اس مسئلے کی اطلاع سپورٹ سرور یا گروپ میں دینے سے پہلے، تازہ ترین نسخے پر اپ ڈیٹ کریں اور دوبارہ کوشش کریں۔</string>
     <string name="content_language">مواد کی ڈیفالٹ زبان</string>
     <string name="content_country">مواد کا ڈیفالٹ ملک</string>
     <string name="system_default">سسٹم کا ڈیفالٹ</string>

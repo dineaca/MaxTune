@@ -36,7 +36,7 @@
     <plurals name="n_mix_count">
         <item quantity="other">မစ်စ် %d ခု</item>
     </plurals>
-    <string name="playback_error_reporting_hint">ဤပြဿနာကို ပံ့ပိုးမှုဆာဗာ သို့မဟုတ် အုပ်စုတွင် မတင်ပြမီ နောက်ဆုံး nightly သို့မဟုတ် artifact ဗားရှင်းသို့ အပ်ဒိတ်လုပ်ပြီး ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="playback_error_reporting_hint">ဤပြဿနာကို ပံ့ပိုးမှုဆာဗာ သို့မဟုတ် အုပ်စုတွင် မတင်ပြမီ နောက်ဆုံးဗားရှင်းသို့ အပ်ဒိတ်လုပ်ပြီး ထပ်စမ်းကြည့်ပါ။</string>
     <string name="paxsenix_api_key">Paxsenix API ကီး</string>
     <string name="paxsenix_api_key_configured">သတ်မှတ်ပြီး</string>
     <string name="paxsenix_api_key_missing">အထောက်အထားစစ်ဆေးသော Paxsenix တောင်းဆိုမှုများအတွက် လိုအပ်သည်</string>

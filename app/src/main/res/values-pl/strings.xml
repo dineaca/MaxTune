@@ -150,7 +150,7 @@
         <item quantity="many">%d miksów</item>
         <item quantity="other">%d miksu</item>
     </plurals>
-    <string name="playback_error_reporting_hint">Zanim zgłosisz ten problem na serwerze lub w grupie wsparcia, zaktualizuj aplikację do najnowszej wersji nightly lub artifact i spróbuj ponownie.</string>
+    <string name="playback_error_reporting_hint">Zanim zgłosisz ten problem na serwerze lub w grupie wsparcia, zaktualizuj aplikację do najnowszej wersji i spróbuj ponownie.</string>
     <string name="paxsenix_api_key">Klucz API Paxsenix</string>
     <string name="paxsenix_api_key_configured">Skonfigurowano</string>
     <string name="paxsenix_api_key_missing">Wymagany do uwierzytelnionych żądań Paxsenix</string>

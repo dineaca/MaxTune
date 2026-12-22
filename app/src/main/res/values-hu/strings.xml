@@ -110,7 +110,7 @@
         <item quantity="one">%d mix</item>
         <item quantity="other">%d mix</item>
     </plurals>
-    <string name="playback_error_reporting_hint">Mielőtt ezt a hibát jelentenéd a támogatói szerveren vagy csoportban, frissíts a legújabb nightly vagy artifact buildre, majd próbáld újra.</string>
+    <string name="playback_error_reporting_hint">Mielőtt ezt a hibát jelentenéd a támogatói szerveren vagy csoportban, frissíts a legújabb verzióra, majd próbáld újra.</string>
     <string name="paxsenix_api_key">Paxsenix API-kulcs</string>
     <string name="paxsenix_api_key_configured">Beállítva</string>
     <string name="paxsenix_api_key_missing">Hitelesített Paxsenix-kérésekhez szükséges</string>

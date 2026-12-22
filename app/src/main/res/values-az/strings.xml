@@ -69,7 +69,7 @@
         <item quantity="one">%d miks</item>
         <item quantity="other">%d miks</item>
     </plurals>
-    <string name="playback_error_reporting_hint">Bu problemi dəstək serverində və ya qrupda bildirməzdən əvvəl ən son nightly və ya artifact versiyasına yeniləyin və yenidən cəhd edin.</string>
+    <string name="playback_error_reporting_hint">Bu problemi dəstək serverində və ya qrupda bildirməzdən əvvəl ən son versiyaya yeniləyin və yenidən cəhd edin.</string>
     <string name="paxsenix_api_key">Paxsenix API açarı</string>
     <string name="paxsenix_api_key_configured">Konfiqurasiya edilib</string>
     <string name="paxsenix_api_key_missing">Autentifikasiya tələb edən Paxsenix sorğuları üçün lazımdır</string>

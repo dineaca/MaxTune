@@ -39,7 +39,7 @@
         <item quantity="one">%d میکس</item>
         <item quantity="other">%d میکس</item>
     </plurals>
-    <string name="playback_error_reporting_hint">بو مسئله‌نی دستک سروریندە یا قروپوندا بیلدیرمزدن اول، ان سون نایتلی (nightly) یا آرتیفکت بیلدینه یئنیله‌ین و یئنیدن جهد ائدین.</string>
+    <string name="playback_error_reporting_hint">بو مسئله‌نی دستک سرورینده یا قروپوندا بیلدیرمزدن اول، ان سون نسخه‌یه یئنیله‌ین و یئنیدن جهد ائدین.</string>
     <string name="paxsenix_api_key">Paxsenix API آچاری</string>
     <string name="paxsenix_api_key_configured">تنظیم اولونوب</string>
     <string name="paxsenix_api_key_missing">دوغرولانمیش Paxsenix ایستکلری اوچون لازیمدیر</string>

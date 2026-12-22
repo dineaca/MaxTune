@@ -527,7 +527,7 @@
     <string name="action_login">تسجيل الدخول</string>
     <string name="login">تسجيل الدخول</string>
     <string name="not_logged_in">مش مسجل الدخول</string>
-    <string name="playback_error_reporting_hint">قبل ما تبلّغ عن المشكلة دي في سيرفر أو جروب الدعم، حدّث لآخر نسخة nightly أو artifact وجرب تاني.</string>
+    <string name="playback_error_reporting_hint">قبل ما تبلّغ عن المشكلة دي في سيرفر أو جروب الدعم، حدّث لآخر إصدار وجرب تاني.</string>
     <string name="content_language">لغة المحتوى الافتراضية</string>
     <string name="content_country">بلد المحتوى الافتراضية</string>
     <string name="system_default">افتراضي النظام</string>

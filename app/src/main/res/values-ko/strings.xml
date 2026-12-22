@@ -327,7 +327,7 @@
     <string name="action_login">로그인</string>
     <string name="login">로그인</string>
     <string name="not_logged_in">로그인되지 않음</string>
-    <string name="playback_error_reporting_hint">지원 서버나 그룹에 이 문제를 신고하기 전에 최신 나이틀리 또는 아티팩트 빌드로 업데이트한 후 다시 시도해 주세요.</string>
+    <string name="playback_error_reporting_hint">지원 서버나 그룹에 이 문제를 신고하기 전에 최신 버전으로 업데이트한 후 다시 시도해 주세요.</string>
     <string name="content_language">선호하는 콘텐츠 언어</string>
     <string name="content_country">선호하는 콘텐츠 국가</string>
     <string name="system_default">시스템 기본값</string>

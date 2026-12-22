@@ -518,7 +518,7 @@
     <string name="action_login">Masuk</string>
     <string name="login">Masuk</string>
     <string name="not_logged_in">Belum Masuk</string>
-    <string name="playback_error_reporting_hint">Sebelum melaporkan masalah ini di server atau grup dukungan, perbarui ke build nightly atau artifact terbaru lalu coba lagi.</string>
+    <string name="playback_error_reporting_hint">Sebelum melaporkan masalah ini di server atau grup dukungan, perbarui ke versi terbaru lalu coba lagi.</string>
     <string name="content_language">Bahasa konten default</string>
     <string name="content_country">Negara konten default</string>
     <string name="system_default">Bawaan sistem</string>

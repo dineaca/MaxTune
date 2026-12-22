@@ -469,7 +469,7 @@
     <string name="action_login">登入</string>
     <string name="login">登入</string>
     <string name="not_logged_in">未登入</string>
-    <string name="playback_error_reporting_hint">在支援伺服器或群組中回報此問題之前，請先更新至最新的 nightly 或 artifact 版本，然後再試一次。</string>
+    <string name="playback_error_reporting_hint">在支援伺服器或群組中回報此問題之前，請先更新至最新版本，然後再試一次。</string>
     <string name="content_language">預設內容語言</string>
     <string name="content_country">預設內容地區</string>
     <string name="system_default">系統預設</string>

@@ -520,7 +520,7 @@
     <string name="action_login">ログイン</string>
     <string name="login">ログイン</string>
     <string name="not_logged_in">ログインしていません</string>
-    <string name="playback_error_reporting_hint">サポートサーバーやグループにこの問題を報告する前に、最新のナイトリービルドまたはアーティファクトビルドに更新して、もう一度お試しください。</string>
+    <string name="playback_error_reporting_hint">サポートサーバーやグループにこの問題を報告する前に、最新バージョンに更新して、もう一度お試しください。</string>
     <string name="content_language">デフォルトのコンテンツ言語</string>
     <string name="content_country">デフォルトのコンテンツの国</string>
     <string name="system_default">システムのデフォルト</string>

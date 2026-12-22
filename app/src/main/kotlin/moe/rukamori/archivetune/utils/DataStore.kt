@@ -93,6 +93,8 @@ object PreferenceStore {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val _prefs = MutableStateFlow<Preferences?>(null)
 
+    @Volatile private var source: DataStore<Preferences>? = null
+
     @Volatile private var started = false
 
     fun start(context: Context) {
@@ -100,8 +102,10 @@ object PreferenceStore {
         synchronized(this) {
             if (started) return
             started = true
+            val settings = context.dataStore
+            source = settings
             scope.launch {
-                context.dataStore.data.collect { preferences ->
+                settings.data.collect { preferences ->
                     _prefs.value = preferences
                 }
             }
@@ -109,6 +113,9 @@ object PreferenceStore {
     }
 
     fun <T> get(key: Preferences.Key<T>): T? = _prefs.value?.get(key)
+
+    internal fun snapshotFor(dataStore: DataStore<Preferences>): Preferences? =
+        if (dataStore === source) _prefs.value else null
 
     fun launchEdit(
         dataStore: DataStore<Preferences>,
@@ -138,7 +145,8 @@ fun <T> DataStore<Preferences>.get(
     key: Preferences.Key<T>,
     defaultValue: T,
 ): T =
-    PreferenceStore.get(key)
+    PreferenceStore.snapshotFor(this)?.let { snapshot -> snapshot[key] ?: defaultValue }
+        ?: PreferenceStore.get(key)
         ?: if (Looper.getMainLooper().thread == Thread.currentThread()) {
             defaultValue
         } else {

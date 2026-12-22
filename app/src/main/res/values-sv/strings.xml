@@ -39,7 +39,7 @@
         <item quantity="one">%d mix</item>
         <item quantity="other">%d mixar</item>
     </plurals>
-    <string name="playback_error_reporting_hint">Innan du rapporterar det här problemet på supportservern eller i gruppen bör du uppdatera till den senaste nightly- eller artifact-versionen och försöka igen.</string>
+    <string name="playback_error_reporting_hint">Innan du rapporterar det här problemet på supportservern eller i gruppen bör du uppdatera till den senaste versionen och försöka igen.</string>
     <string name="paxsenix_api_key">API-nyckel för Paxsenix</string>
     <string name="paxsenix_api_key_configured">Konfigurerad</string>
     <string name="paxsenix_api_key_missing">Krävs för autentiserade Paxsenix-förfrågningar</string>

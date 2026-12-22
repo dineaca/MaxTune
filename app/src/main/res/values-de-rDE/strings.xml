@@ -267,7 +267,7 @@
     <string name="action_login">Anmelden</string>
     <string name="login">Login</string>
     <string name="not_logged_in">Nicht angemeldet</string>
-    <string name="playback_error_reporting_hint">Aktualisiere vor dem Melden dieses Problems im Support-Server oder in der Support-Gruppe auf den neuesten Nightly- oder Artifact-Build und versuche es erneut.</string>
+    <string name="playback_error_reporting_hint">Aktualisiere vor dem Melden dieses Problems im Support-Server oder in der Support-Gruppe auf die neueste Version und versuche es erneut.</string>
     <string name="content_language">Standardinhaltssprache</string>
     <string name="content_country">Standardinhaltsland</string>
     <string name="system_default">Systemstandard</string>

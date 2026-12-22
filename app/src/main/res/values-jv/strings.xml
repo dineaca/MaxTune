@@ -332,7 +332,7 @@
     <string name="action_login">Mlebu</string>
     <string name="login">Mlebu</string>
     <string name="not_logged_in">Belum Mlebu</string>
-    <string name="playback_error_reporting_hint">Sadurunge nglaporake masalah iki ing server utawa grup dhukungan, nganyari menyang build nightly utawa artifact paling anyar lan coba maneh.</string>
+    <string name="playback_error_reporting_hint">Sadurunge nglaporake masalah iki ing server utawa grup dhukungan, nganyari menyang versi paling anyar lan coba maneh.</string>
     <string name="content_language">Bahasa konten default</string>
     <string name="content_country">Negara konten default</string>
     <string name="system_default">Bawaan sistem</string>

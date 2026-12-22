@@ -71,10 +71,9 @@ internal fun SearchGenreTile(
         5 -> large
         else -> medium
     }
-    val compact = variant == 3 || variant == 4
+    val prefersCompact = variant == 3 || variant == 4
     val ratio = when (variant) {
         1, 2 -> 0.8f
-        3, 4 -> 2.6f
         else -> 1.2f
     }
 
@@ -98,13 +97,21 @@ internal fun SearchGenreTile(
         ) { measurables, constraints ->
             val width = constraints.maxWidth
             val padding = 16.dp.roundToPx()
-            val artworkWidth = if (compact) (width * 0.4f).roundToInt() else width
+            val compactArtworkWidth =
+                if (prefersCompact) {
+                    val longestWordWidth = measurables[0].minIntrinsicWidth(Constraints.Infinity)
+                    minOf((width * 0.4f).roundToInt(), width - padding * 2 - longestWordWidth)
+                } else {
+                    0
+                }
+            val compact = prefersCompact && compactArtworkWidth >= (width * 0.22f).roundToInt()
+            val artworkWidth = if (compact) compactArtworkWidth else width
             val labelWidth = (width - padding * 2 - if (compact) artworkWidth else 0).coerceAtLeast(0)
             val label = measurables[0].measure(Constraints(maxWidth = labelWidth))
             val labelHeight = label.height + padding * 2
             val height = constraints.constrainHeight(
                 max(
-                    (width / ratio).roundToInt(),
+                    (width / if (compact) 2.6f else ratio).roundToInt(),
                     labelHeight + if (compact) 0 else 48.dp.roundToPx(),
                 ),
             )

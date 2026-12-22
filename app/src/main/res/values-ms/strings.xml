@@ -40,7 +40,7 @@
     <string name="album_backdrop_desc">Tunjukkan karya seni sebagai latar belakang kabur pada pemain</string>
     <string name="backdrop_blur_amount">Jumlah kabus latar belakang</string>
     <string name="backdrop_blur_amount_value">%1$d%%</string>
-    <string name="playback_error_reporting_hint">Sebelum melaporkan isu ini di pelayan atau kumpulan sokongan, kemas kini kepada binaan nightly atau artifact terkini dan cuba lagi.</string>
+    <string name="playback_error_reporting_hint">Sebelum melaporkan isu ini di pelayan atau kumpulan sokongan, kemas kini kepada versi terkini dan cuba lagi.</string>
     <string name="paxsenix_api_key">Kunci API Paxsenix</string>
     <string name="paxsenix_api_key_configured">Dikonfigurasi</string>
     <string name="paxsenix_api_key_missing">Diperlukan untuk permintaan Paxsenix yang disahkan</string>

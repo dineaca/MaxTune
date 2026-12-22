@@ -532,7 +532,7 @@
     <string name="action_login">লগ ইন কৰক</string>
     <string name="login">লগইন</string>
     <string name="not_logged_in">লগ ইন কৰা হোৱা নাই</string>
-    <string name="playback_error_reporting_hint">এই সমস্যাটো সহায় চাৰ্ভাৰ বা গ্ৰুপত জনোৱাৰ আগতে, শেহতীয়া নাইটলি বা আৰ্টিফেক্ট বিল্ডলৈ আপডেট কৰি পুনৰ চেষ্টা কৰক।</string>
+    <string name="playback_error_reporting_hint">এই সমস্যাটো সহায় চাৰ্ভাৰ বা গ্ৰুপত জনোৱাৰ আগতে, শেহতীয়া সংস্কৰণলৈ আপডেট কৰি পুনৰ চেষ্টা কৰক।</string>
     <string name="content_language">ডিফল্ট বিষয়বস্তুৰ ভাষা</string>
     <string name="content_country">ডিফল্ট বিষয়বস্তুৰ দেশ</string>
     <string name="system_default">ছিষ্টেম ডিফল্ট</string>

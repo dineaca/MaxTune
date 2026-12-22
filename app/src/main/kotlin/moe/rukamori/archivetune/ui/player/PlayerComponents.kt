@@ -352,7 +352,7 @@ fun PlayerTopActions(
                 ) {
                     Image(
                         painter = painterResource(R.drawable.share),
-                        contentDescription = null,
+                        contentDescription = stringResource(R.string.share),
                         colorFilter = ColorFilter.tint(iconButtonColor),
                         modifier =
                             Modifier
@@ -373,7 +373,7 @@ fun PlayerTopActions(
                 ) {
                     Image(
                         painter = painterResource(likeIconRes(currentSongLiked, currentSongLikedMore)),
-                        contentDescription = null,
+                        contentDescription = stringResource(if (currentSongLiked) R.string.action_remove_like else R.string.action_like),
                         colorFilter = ColorFilter.tint(iconButtonColor),
                         modifier =
                             Modifier
@@ -410,7 +410,7 @@ fun PlayerTopActions(
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.share),
-                        contentDescription = null,
+                        contentDescription = stringResource(R.string.share),
                         tint = textBackgroundColor.copy(alpha = 0.7f),
                         modifier = Modifier.size(20.dp),
                     )
@@ -425,7 +425,7 @@ fun PlayerTopActions(
                 ) {
                     Icon(
                         painter = painterResource(likeIconRes(currentSongLiked, currentSongLikedMore)),
-                        contentDescription = null,
+                        contentDescription = stringResource(if (currentSongLiked) R.string.action_remove_like else R.string.action_like),
                         tint =
                             if (currentSongLiked) {
                                 MaterialTheme.colorScheme.error.copy(alpha = 0.9f)
@@ -466,7 +466,7 @@ fun PlayerTopActions(
                     Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
                         Icon(
                             painter = painterResource(R.drawable.share),
-                            contentDescription = null,
+                            contentDescription = stringResource(R.string.share),
                             tint = textBackgroundColor,
                             modifier = Modifier.size(22.dp),
                         )
@@ -490,7 +490,7 @@ fun PlayerTopActions(
                     Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
                         Icon(
                             painter = painterResource(likeIconRes(currentSongLiked, currentSongLikedMore)),
-                            contentDescription = null,
+                            contentDescription = stringResource(if (currentSongLiked) R.string.action_remove_like else R.string.action_like),
                             tint =
                                 if (currentSongLiked) {
                                     MaterialTheme.colorScheme.error
@@ -531,7 +531,7 @@ fun PlayerTopActions(
                     Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
                         Icon(
                             painter = painterResource(R.drawable.more_horiz),
-                            contentDescription = null,
+                            contentDescription = stringResource(R.string.more_options),
                             tint = textBackgroundColor,
                             modifier = Modifier.size(22.dp),
                         )
@@ -562,7 +562,7 @@ fun PlayerTopActions(
             ) {
                 Image(
                     painter = painterResource(R.drawable.share),
-                    contentDescription = null,
+                    contentDescription = stringResource(R.string.share),
                     colorFilter = ColorFilter.tint(iconButtonColor),
                     modifier =
                         Modifier
@@ -600,7 +600,7 @@ fun PlayerTopActions(
             ) {
                 Image(
                     painter = painterResource(R.drawable.more_horiz),
-                    contentDescription = null,
+                    contentDescription = stringResource(R.string.more_options),
                     colorFilter = ColorFilter.tint(iconButtonColor),
                 )
             }
@@ -640,7 +640,7 @@ fun PlayerTopActions(
                     Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
                         Icon(
                             painter = painterResource(R.drawable.share),
-                            contentDescription = null,
+                            contentDescription = stringResource(R.string.share),
                             tint = textBackgroundColor,
                             modifier = Modifier.size(20.dp),
                         )
@@ -664,7 +664,7 @@ fun PlayerTopActions(
                     Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
                         Icon(
                             painter = painterResource(likeIconRes(currentSongLiked, currentSongLikedMore)),
-                            contentDescription = null,
+                            contentDescription = stringResource(if (currentSongLiked) R.string.action_remove_like else R.string.action_like),
                             tint =
                                 if (currentSongLiked) {
                                     MaterialTheme.colorScheme.error
@@ -710,7 +710,7 @@ fun PlayerTopActions(
                     Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
                         Icon(
                             painter = painterResource(R.drawable.more_horiz),
-                            contentDescription = null,
+                            contentDescription = stringResource(R.string.more_options),
                             tint = textBackgroundColor,
                             modifier = Modifier.size(20.dp),
                         )
@@ -974,7 +974,7 @@ fun PlayerPlaybackControls(
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.skip_previous),
-                            contentDescription = null,
+                            contentDescription = stringResource(R.string.player_previous),
                             modifier = Modifier.size(32.dp),
                         )
                     }
@@ -1016,7 +1016,7 @@ fun PlayerPlaybackControls(
                                             else -> R.drawable.play
                                         },
                                     ),
-                                contentDescription = null,
+                                contentDescription = stringResource(if (isPlaying && playbackState != STATE_ENDED) R.string.player_pause else R.string.play),
                                 modifier = Modifier.size(42.dp),
                             )
                         }
@@ -1042,7 +1042,7 @@ fun PlayerPlaybackControls(
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.skip_next),
-                            contentDescription = null,
+                            contentDescription = stringResource(R.string.next),
                             modifier = Modifier.size(32.dp),
                         )
                     }
@@ -1076,7 +1076,7 @@ fun PlayerPlaybackControls(
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.shuffle),
-                            contentDescription = null,
+                            contentDescription = stringResource(R.string.shuffle),
                             tint =
                                 textBackgroundColor.copy(
                                     alpha = if (shuffleModeEnabled) 1f else 0.4f,
@@ -1099,7 +1099,7 @@ fun PlayerPlaybackControls(
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.skip_previous),
-                            contentDescription = null,
+                            contentDescription = stringResource(R.string.player_previous),
                             tint = textBackgroundColor.copy(alpha = if (canSkipPrevious) 0.9f else 0.4f),
                             modifier = Modifier.size(26.dp),
                         )
@@ -1137,7 +1137,7 @@ fun PlayerPlaybackControls(
                                             else -> R.drawable.play
                                         },
                                     ),
-                                contentDescription = null,
+                                contentDescription = stringResource(if (isPlaying && playbackState != STATE_ENDED) R.string.player_pause else R.string.play),
                                 tint = icBackgroundColor,
                                 modifier = Modifier.size(34.dp),
                             )
@@ -1158,7 +1158,7 @@ fun PlayerPlaybackControls(
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.skip_next),
-                            contentDescription = null,
+                            contentDescription = stringResource(R.string.next),
                             tint = textBackgroundColor.copy(alpha = if (canSkipNext) 0.9f else 0.4f),
                             modifier = Modifier.size(26.dp),
                         )
@@ -1185,7 +1185,7 @@ fun PlayerPlaybackControls(
                                 painterResource(
                                     repeatModeIconRes(repeatMode, R.drawable.repeat_one),
                                 ),
-                            contentDescription = null,
+                            contentDescription = stringResource(repeatModeLabelRes(repeatMode)),
                             tint =
                                 textBackgroundColor.copy(
                                     alpha = if (repeatMode == Player.REPEAT_MODE_OFF) 0.4f else 1f,
@@ -1256,7 +1256,7 @@ fun PlayerPlaybackControls(
                             ) {
                                 Icon(
                                     painter = painterResource(R.drawable.shuffle),
-                                    contentDescription = null,
+                                    contentDescription = stringResource(R.string.shuffle),
                                     tint =
                                         textBackgroundColor.copy(
                                             alpha = if (shuffleModeEnabled) 1f else 0.6f,
@@ -1284,7 +1284,7 @@ fun PlayerPlaybackControls(
                             ) {
                                 Icon(
                                     painter = painterResource(R.drawable.skip_previous),
-                                    contentDescription = null,
+                                    contentDescription = stringResource(R.string.player_previous),
                                     tint =
                                         textBackgroundColor.copy(
                                             alpha = if (canSkipPrevious) 1f else 0.4f,
@@ -1331,7 +1331,7 @@ fun PlayerPlaybackControls(
                                                 else -> R.drawable.play
                                             },
                                         ),
-                                    contentDescription = null,
+                                    contentDescription = stringResource(if (isPlaying && playbackState != STATE_ENDED) R.string.player_pause else R.string.play),
                                     tint = icBackgroundColor,
                                     modifier = Modifier.size(44.dp),
                                 )
@@ -1359,7 +1359,7 @@ fun PlayerPlaybackControls(
                             ) {
                                 Icon(
                                     painter = painterResource(R.drawable.skip_next),
-                                    contentDescription = null,
+                                    contentDescription = stringResource(R.string.next),
                                     tint =
                                         textBackgroundColor.copy(
                                             alpha = if (canSkipNext) 1f else 0.4f,
@@ -1397,7 +1397,7 @@ fun PlayerPlaybackControls(
                                         painterResource(
                                             repeatModeIconRes(repeatMode, R.drawable.repeat_one),
                                         ),
-                                    contentDescription = null,
+                                    contentDescription = stringResource(repeatModeLabelRes(repeatMode)),
                                     tint =
                                         textBackgroundColor.copy(
                                             alpha = if (repeatMode == Player.REPEAT_MODE_OFF) 0.6f else 1f,
@@ -1498,7 +1498,7 @@ fun PlayerPlaybackControls(
                                         R.drawable.play
                                     },
                                 ),
-                            contentDescription = null,
+                            contentDescription = stringResource(if (isPlaying && playbackState != STATE_ENDED) R.string.player_pause else R.string.play),
                             colorFilter = ColorFilter.tint(iconButtonColor),
                             modifier =
                                 Modifier
@@ -1587,7 +1587,7 @@ fun PlayerPlaybackControls(
                             ) {
                                 Icon(
                                     painter = painterResource(R.drawable.skip_previous),
-                                    contentDescription = null,
+                                    contentDescription = stringResource(R.string.player_previous),
                                     tint =
                                         MaterialTheme.colorScheme.onSecondaryContainer.copy(
                                             alpha = if (canSkipPrevious) 1f else 0.4f,
@@ -1634,7 +1634,7 @@ fun PlayerPlaybackControls(
                                                     else -> R.drawable.play
                                                 },
                                             ),
-                                        contentDescription = null,
+                                        contentDescription = stringResource(if (isPlaying && playbackState != STATE_ENDED) R.string.player_pause else R.string.play),
                                         tint = iconButtonColor,
                                         modifier = Modifier.size(44.dp),
                                     )
@@ -1669,7 +1669,7 @@ fun PlayerPlaybackControls(
                             ) {
                                 Icon(
                                     painter = painterResource(R.drawable.skip_next),
-                                    contentDescription = null,
+                                    contentDescription = stringResource(R.string.next),
                                     tint =
                                         MaterialTheme.colorScheme.onSecondaryContainer.copy(
                                             alpha = if (canSkipNext) 1f else 0.4f,
@@ -1713,7 +1713,7 @@ fun PlayerPlaybackControls(
                         ) {
                             Icon(
                                 painter = painterResource(R.drawable.shuffle),
-                                contentDescription = null,
+                                contentDescription = stringResource(R.string.shuffle),
                                 tint =
                                     if (shuffleModeEnabled) {
                                         MaterialTheme.colorScheme.onTertiaryContainer
@@ -1755,7 +1755,7 @@ fun PlayerPlaybackControls(
                                     painterResource(
                                         repeatModeIconRes(repeatMode, R.drawable.repeat_one),
                                     ),
-                                contentDescription = null,
+                                contentDescription = stringResource(repeatModeLabelRes(repeatMode)),
                                 tint =
                                     if (repeatMode != Player.REPEAT_MODE_OFF) {
                                         MaterialTheme.colorScheme.onTertiaryContainer

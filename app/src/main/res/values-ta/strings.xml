@@ -48,7 +48,7 @@
         <item quantity="one">%d மிக்ஸ்</item>
         <item quantity="other">%d மிக்ஸ்கள்</item>
     </plurals>
-    <string name="playback_error_reporting_hint">இந்தச் சிக்கலை ஆதரவுச் சர்வர் அல்லது குழுவில் தெரிவிக்கும் முன், சமீபத்திய நைட்லி அல்லது ஆர்ட்டிஃபேக்ட் பதிப்பிற்குப் புதுப்பித்து மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="playback_error_reporting_hint">இந்தச் சிக்கலை ஆதரவுச் சர்வர் அல்லது குழுவில் தெரிவிக்கும் முன், சமீபத்திய பதிப்பிற்குப் புதுப்பித்து மீண்டும் முயற்சிக்கவும்.</string>
     <string name="paxsenix_api_key">Paxsenix API விசை</string>
     <string name="paxsenix_api_key_configured">அமைக்கப்பட்டது</string>
     <string name="paxsenix_api_key_missing">அங்கீகரிக்கப்பட்ட Paxsenix கோரிக்கைகளுக்குத் தேவை</string>

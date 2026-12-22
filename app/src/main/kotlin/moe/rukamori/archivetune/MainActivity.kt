@@ -2918,9 +2918,8 @@ class MainActivity : ComponentActivity() {
             window.statusBarColor =
                 (if (isDark) Color.Transparent else Color.Black.copy(alpha = 0.2f)).toArgb()
         }
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
-            window.navigationBarColor =
-                (if (isDark) Color.Transparent else Color.Black.copy(alpha = 0.2f)).toArgb()
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            window.navigationBarColor = if (isDark) NavigationBarDarkScrim else NavigationBarLightScrim
         }
     }
 
@@ -3216,6 +3215,8 @@ private fun HomeOverflowMenuIcon(
 }
 
 private const val TopAppBarIconButtonContainerAlpha = 0.48f
+private val NavigationBarLightScrim = 0xE6FFFFFF.toInt()
+private val NavigationBarDarkScrim = 0x801B1B1B.toInt()
 
 @Composable
 private fun TranslucentTopAppBarIconButton(

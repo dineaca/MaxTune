@@ -532,7 +532,7 @@
     <string name="action_login">Intra</string>
     <string name="login">Atzessu</string>
     <string name="not_logged_in">Atzessu no fatu</string>
-    <string name="playback_error_reporting_hint">Antes de sinnalare custu problema in su server o in su grupu de suportu, agiorna a s\'ùrtima versione nightly o artifact e torra a proare.</string>
+    <string name="playback_error_reporting_hint">Antes de sinnalare custu problema in su server o in su grupu de suportu, agiorna a s\'ùrtima versione e torra a proare.</string>
     <string name="content_language">Limba predefinida de su cuntenutu</string>
     <string name="content_country">Paisu predefinidu de su cuntenutu</string>
     <string name="system_default">Predefinidu de su sistema</string>

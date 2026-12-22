@@ -9,6 +9,7 @@ package moe.rukamori.archivetune
 
 import android.app.Application
 import android.content.Context
+import androidx.core.content.ContextCompat
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import java.util.concurrent.atomic.AtomicBoolean
@@ -51,7 +52,9 @@ internal object LeakCanaryVariant {
       application.dataStore.data
         .map { preferences -> preferences[leakCanaryEnabledKey] ?: false }
         .distinctUntilChanged()
-        .collect { enabled -> application.mainExecutor.execute { applyTrackingEnabled(enabled) } }
+        .collect { enabled ->
+          ContextCompat.getMainExecutor(application).execute { applyTrackingEnabled(enabled) }
+        }
     }
   }
 

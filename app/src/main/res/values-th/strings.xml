@@ -382,7 +382,7 @@
     <string name="palette_golden_hour">โกลด์เด้น</string>
     <string name="palette_warm_amber">แอมเบอร์</string>
     <string name="palette_tangerine_blast">แทนเจอรีน</string>
-    <string name="playback_error_reporting_hint">ก่อนรายงานปัญหานี้ในเซิร์ฟเวอร์หรือกลุ่มสนับสนุน โปรดอัปเดตเป็นเวอร์ชัน Nightly หรือ Artifact ล่าสุดแล้วลองอีกครั้ง</string>
+    <string name="playback_error_reporting_hint">ก่อนรายงานปัญหานี้ในเซิร์ฟเวอร์หรือกลุ่มสนับสนุน โปรดอัปเดตเป็นเวอร์ชันล่าสุดแล้วลองอีกครั้ง</string>
     <string name="paxsenix_api_key">คีย์ API ของ Paxsenix</string>
     <string name="paxsenix_api_key_configured">ตั้งค่าแล้ว</string>
     <string name="paxsenix_api_key_missing">จำเป็นสำหรับคำขอ Paxsenix ที่ต้องยืนยันตัวตน</string>

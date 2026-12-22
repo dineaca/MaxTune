@@ -290,7 +290,7 @@
     <string name="action_login">Giriş yap</string>
     <string name="login">Giriş yap</string>
     <string name="not_logged_in">Giriş yapılmadı</string>
-    <string name="playback_error_reporting_hint">Bu sorunu destek sunucusunda veya grubunda bildirmeden önce en son nightly ya da artifact sürümüne güncelleyin ve tekrar deneyin.</string>
+    <string name="playback_error_reporting_hint">Bu sorunu destek sunucusunda veya grubunda bildirmeden önce en son sürüme güncelleyin ve tekrar deneyin.</string>
     <string name="content_language">Varsayılan içerik dili</string>
     <string name="content_country">Varsayılan içerik ülkesi</string>
     <string name="system_default">Sistem varsayılanı</string>

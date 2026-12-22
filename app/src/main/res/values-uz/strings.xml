@@ -83,7 +83,7 @@
         <item quantity="one">%d ta miks</item>
         <item quantity="other">%d ta miks</item>
     </plurals>
-    <string name="playback_error_reporting_hint">Ushbu muammo haqida qo\'llab-quvvatlash serveri yoki guruhiga xabar berishdan oldin, eng so\'nggi nightly yoki artifact versiyasiga yangilang va qayta urinib ko\'ring.</string>
+    <string name="playback_error_reporting_hint">Ushbu muammo haqida qo\'llab-quvvatlash serveri yoki guruhiga xabar berishdan oldin, eng so\'nggi versiyaga yangilang va qayta urinib ko\'ring.</string>
     <string name="paxsenix_api_key">Paxsenix API kaliti</string>
     <string name="paxsenix_api_key_configured">Sozlangan</string>
     <string name="paxsenix_api_key_missing">Paxsenix\'ning autentifikatsiyalangan so\'rovlari uchun talab qilinadi</string>

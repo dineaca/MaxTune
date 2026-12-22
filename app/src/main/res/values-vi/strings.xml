@@ -347,7 +347,7 @@
     <string name="action_login">Đăng nhập</string>
     <string name="login">Đăng nhập</string>
     <string name="not_logged_in">Chưa đăng nhập</string>
-    <string name="playback_error_reporting_hint">Trước khi báo cáo sự cố này trong máy chủ hỗ trợ hoặc nhóm, hãy cập nhật lên bản nightly hoặc bản artifact mới nhất rồi thử lại.</string>
+    <string name="playback_error_reporting_hint">Trước khi báo cáo sự cố này trong máy chủ hỗ trợ hoặc nhóm, hãy cập nhật lên phiên bản mới nhất rồi thử lại.</string>
     <string name="content_language">Ngôn ngữ nội dung mặc định</string>
     <string name="content_country">Quốc gia nội dung mặc định</string>
     <string name="system_default">Mặc định hệ thống</string>

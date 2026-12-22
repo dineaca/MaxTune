@@ -51,7 +51,7 @@
         <item quantity="many">%d مكس</item>
         <item quantity="other">%d مكس</item>
     </plurals>
-    <string name="playback_error_reporting_hint">قبل ما تبلّغ عن هالمشكلة بسيرفر أو مجموعة الدعم، حدّث لآخر نسخة Nightly أو Artifact وجرّب مرة تانية.</string>
+    <string name="playback_error_reporting_hint">قبل ما تبلّغ عن هالمشكلة بسيرفر أو مجموعة الدعم، حدّث لآخر إصدار وجرّب مرة تانية.</string>
     <string name="paxsenix_api_key">مفتاح API لـ Paxsenix</string>
     <string name="paxsenix_api_key_configured">مضبوط</string>
     <string name="paxsenix_api_key_missing">مطلوب لطلبات Paxsenix الموثّقة</string>

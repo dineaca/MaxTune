@@ -112,7 +112,7 @@
         <item quantity="one">%d میکس</item>
         <item quantity="other">%d میکس</item>
     </plurals>
-    <string name="playback_error_reporting_hint">پیش از گزارش این مشکل در سرور یا گروه پشتیبانی، به آخرین نسخه nightly یا artifact به‌روزرسانی کنید و دوباره امتحان کنید.</string>
+    <string name="playback_error_reporting_hint">پیش از گزارش این مشکل در سرور یا گروه پشتیبانی، به آخرین نسخه به‌روزرسانی کنید و دوباره امتحان کنید.</string>
     <string name="paxsenix_api_key">کلید API سرویس Paxsenix</string>
     <string name="paxsenix_api_key_configured">پیکربندی شده</string>
     <string name="paxsenix_api_key_missing">برای درخواست‌های احرازهویت‌شده Paxsenix لازم است</string>

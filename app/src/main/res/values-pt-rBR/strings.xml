@@ -494,7 +494,7 @@
     <string name="action_login">Entrar</string>
     <string name="login">Login</string>
     <string name="not_logged_in">Não conectado</string>
-    <string name="playback_error_reporting_hint">Antes de relatar este problema no servidor ou grupo de suporte, atualize para a versão nightly ou artifact mais recente e tente novamente.</string>
+    <string name="playback_error_reporting_hint">Antes de relatar este problema no servidor ou grupo de suporte, atualize para a versão mais recente e tente novamente.</string>
     <string name="content_language">Idioma de conteúdo padrão</string>
     <string name="content_country">País de conteúdo padrão</string>
     <string name="system_default">Padrão do sistema</string>

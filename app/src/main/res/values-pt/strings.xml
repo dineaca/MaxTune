@@ -536,7 +536,7 @@
     <string name="action_login">Entrar</string>
     <string name="login">Entrar</string>
     <string name="not_logged_in">Não conectado</string>
-    <string name="playback_error_reporting_hint">Antes de comunicares este problema no servidor ou grupo de suporte, atualiza para a versão nightly ou de artefacto mais recente e tenta novamente.</string>
+    <string name="playback_error_reporting_hint">Antes de comunicares este problema no servidor ou grupo de suporte, atualiza para a versão mais recente e tenta novamente.</string>
     <string name="content_language">Idioma de conteúdo padrão</string>
     <string name="content_country">País de conteúdo padrão</string>
     <string name="system_default">Padrão do sistema</string>

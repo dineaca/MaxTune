@@ -302,7 +302,7 @@
     <string name="action_login">登录</string>
     <string name="login">登录</string>
     <string name="not_logged_in">未登录</string>
-    <string name="playback_error_reporting_hint">在支持服务器或群组中反馈此问题之前，请先更新到最新的 nightly 或 artifact 构建版本，然后重试。</string>
+    <string name="playback_error_reporting_hint">在支持服务器或群组中反馈此问题之前，请先更新到最新版本，然后重试。</string>
     <string name="content_language">默认内容语言</string>
     <string name="content_country">默认内容国家</string>
     <string name="system_default">系统默认</string>

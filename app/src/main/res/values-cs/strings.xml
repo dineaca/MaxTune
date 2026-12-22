@@ -129,7 +129,7 @@
         <item quantity="many">%d mixu</item>
         <item quantity="other">%d mixů</item>
     </plurals>
-    <string name="playback_error_reporting_hint">Než tento problém nahlásíte na serveru podpory nebo ve skupině, aktualizujte na nejnovější nightly nebo artifact sestavení a zkuste to znovu.</string>
+    <string name="playback_error_reporting_hint">Než tento problém nahlásíte na serveru podpory nebo ve skupině, aktualizujte na nejnovější verzi a zkuste to znovu.</string>
     <string name="paxsenix_api_key">Klíč API Paxsenix</string>
     <string name="paxsenix_api_key_configured">Nakonfigurováno</string>
     <string name="paxsenix_api_key_missing">Vyžadováno pro ověřené požadavky Paxsenix</string>

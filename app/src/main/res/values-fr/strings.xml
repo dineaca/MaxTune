@@ -278,7 +278,7 @@
     <string name="action_login">Connexion</string>
     <string name="login">Se connecter</string>
     <string name="not_logged_in">Non connecté</string>
-    <string name="playback_error_reporting_hint">Avant de signaler ce problème sur le serveur ou le groupe d\'assistance, passez à la dernière version nightly ou artifact et réessayez.</string>
+    <string name="playback_error_reporting_hint">Avant de signaler ce problème sur le serveur ou le groupe d\'assistance, passez à la dernière version et réessayez.</string>
     <string name="content_language">Langue du contenu par défaut</string>
     <string name="content_country">Pays de contenu par défaut</string>
     <string name="system_default">Valeurs du système</string>

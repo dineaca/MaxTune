@@ -39,7 +39,7 @@
         <item quantity="one">%d mix</item>
         <item quantity="other">%d mix</item>
     </plurals>
-    <string name="playback_error_reporting_hint">Bago i-report ang isyung ito sa support server o group, mag-update muna sa pinakabagong nightly o artifact build at subukan ulit.</string>
+    <string name="playback_error_reporting_hint">Bago i-report ang isyung ito sa support server o group, mag-update muna sa pinakabagong bersyon at subukan ulit.</string>
     <string name="paxsenix_api_key">API key ng Paxsenix</string>
     <string name="paxsenix_api_key_configured">Naka-configure</string>
     <string name="paxsenix_api_key_missing">Kailangan para sa mga authenticated na request ng Paxsenix</string>

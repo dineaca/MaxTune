@@ -272,7 +272,7 @@
     <string name="action_login">Accedi</string>
     <string name="login">Accedi</string>
     <string name="not_logged_in">Non effettuato l\'accesso</string>
-    <string name="playback_error_reporting_hint">Prima di segnalare questo problema nel server o gruppo di supporto, aggiorna all\'ultima build nightly o artifact e riprova.</string>
+    <string name="playback_error_reporting_hint">Prima di segnalare questo problema nel server o gruppo di supporto, aggiorna all\'ultima versione e riprova.</string>
     <string name="content_language">Lingua del contenuto predefinita</string>
     <string name="content_country">Paese dei contenuti predefinito</string>
     <string name="system_default">Predefinito del sistema</string>

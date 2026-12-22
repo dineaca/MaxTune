@@ -1001,7 +1001,7 @@ fun BottomSheetPlayer(
         modifier =
             modifier
                 .focusRequester(focusRequester)
-                .focusable()
+                .focusable(enabled = state.isExpanded)
                 .onKeyEvent { keyEvent ->
                     if (keyEvent.type != KeyEventType.KeyDown || state.isCollapsed) return@onKeyEvent false
 

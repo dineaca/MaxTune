@@ -43,7 +43,7 @@
     <string name="album_backdrop_desc">പ്ലെയറിൽ ആർട്ട്വർക്ക് മങ്ങിയ പശ്ചാത്തലമായി കാണിക്കുക</string>
     <string name="backdrop_blur_amount">പശ്ചാത്തല മങ്ങലിന്റെ അളവ്</string>
     <string name="backdrop_blur_amount_value">%1$d%%</string>
-    <string name="playback_error_reporting_hint">ഈ പ്രശ്നം സപ്പോർട്ട് സെർവറിലോ ഗ്രൂപ്പിലോ റിപ്പോർട്ട് ചെയ്യുന്നതിന് മുമ്പ്, ഏറ്റവും പുതിയ നൈറ്റ്ലി അല്ലെങ്കിൽ ആർട്ടിഫാക്റ്റ് ബിൽഡിലേക്ക് അപ്ഡേറ്റ് ചെയ്ത് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="playback_error_reporting_hint">ഈ പ്രശ്നം സപ്പോർട്ട് സെർവറിലോ ഗ്രൂപ്പിലോ റിപ്പോർട്ട് ചെയ്യുന്നതിന് മുമ്പ്, ഏറ്റവും പുതിയ പതിപ്പിലേക്ക് അപ്ഡേറ്റ് ചെയ്ത് വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="paxsenix_api_key">Paxsenix API കീ</string>
     <string name="paxsenix_api_key_configured">കോൺഫിഗർ ചെയ്തു</string>
     <string name="paxsenix_api_key_missing">പ്രാമാണീകരിച്ച Paxsenix അഭ്യർത്ഥനകൾക്ക് ആവശ്യമാണ്</string>

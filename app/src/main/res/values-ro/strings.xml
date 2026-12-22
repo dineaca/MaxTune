@@ -548,7 +548,7 @@
     <string name="action_login">Conectează-te</string>
     <string name="login">Conectare</string>
     <string name="not_logged_in">Neconectat</string>
-    <string name="playback_error_reporting_hint">Înainte de a raporta această problemă pe serverul sau în grupul de asistență, actualizează la cea mai recentă versiune nightly sau artifact și încearcă din nou.</string>
+    <string name="playback_error_reporting_hint">Înainte de a raporta această problemă pe serverul sau în grupul de asistență, actualizează la cea mai recentă versiune și încearcă din nou.</string>
     <string name="content_language">Limba implicită a conținutului</string>
     <string name="content_country">Țara implicită a conținutului</string>
     <string name="system_default">Implicit sistem</string>

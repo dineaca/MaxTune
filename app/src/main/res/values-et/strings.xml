@@ -228,7 +228,7 @@
     <string name="action_login">Logi sisse</string>
     <string name="login">Kasutajanimi</string>
     <string name="not_logged_in">Pole sisselogitud</string>
-    <string name="playback_error_reporting_hint">Enne selle probleemi teatamist tugiserveris või -grupis uuenda uusimale öisele või artefaktiversioonile ja proovi uuesti.</string>
+    <string name="playback_error_reporting_hint">Enne selle probleemi teatamist tugiserveris või -grupis uuenda uusimale versioonile ja proovi uuesti.</string>
     <string name="content_language">Vaikimisi eelistatav keel sisu kuvamisel</string>
     <string name="content_country">Vaikimisi eelistatav riik sisu kuvamisel</string>
     <string name="system_default">Süsteemi vaikeväärtus</string>

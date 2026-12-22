@@ -4,7 +4,7 @@
     <string name="album_backdrop_desc">Toon artwork als vervaagde achtergrond op de speler</string>
     <string name="backdrop_blur_amount">Hoeveelheid achtergrondvervaging</string>
     <string name="backdrop_blur_amount_value">%1$d%%</string>
-    <string name="playback_error_reporting_hint">Update voordat je dit probleem meldt in de supportserver of -groep eerst naar de nieuwste nightly- of artifact-build en probeer het opnieuw.</string>
+    <string name="playback_error_reporting_hint">Update voordat je dit probleem meldt in de supportserver of -groep eerst naar de nieuwste versie en probeer het opnieuw.</string>
     <string name="paxsenix_api_key">Paxsenix API-sleutel</string>
     <string name="paxsenix_api_key_configured">Ingesteld</string>
     <string name="paxsenix_api_key_missing">Vereist voor geverifieerde Paxsenix-verzoeken</string>

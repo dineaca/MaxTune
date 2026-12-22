@@ -63,7 +63,9 @@ internal fun PlaybackException.toPlaybackErrorInfo(): PlaybackErrorInfo {
                 setOf(YoutubeiFailureKind.DECIPHER, YoutubeiFailureKind.INVALID_RESPONSE)
             -> PlaybackErrorKind.MalformedStream
 
-            errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED &&
+            resolutionFailure?.kind == YoutubeiFailureKind.NETWORK -> PlaybackErrorKind.NoInternet
+
+            hasErrorCode(PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED) &&
                 hasNetworkConnectionFailureCause() -> PlaybackErrorKind.NoInternet
 
             errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT -> PlaybackErrorKind.Timeout
@@ -124,10 +126,12 @@ private inline fun <reified T : Throwable> Throwable.findCause(): T? {
     return null
 }
 
-private fun PlaybackException.hasContentUnavailableCode(): Boolean {
+private fun PlaybackException.hasContentUnavailableCode(): Boolean = hasErrorCode(MusicService.ERROR_CODE_CONTENT_UNAVAILABLE)
+
+private fun PlaybackException.hasErrorCode(code: Int): Boolean {
     var throwable: Throwable? = this
     while (throwable != null) {
-        if (throwable is PlaybackException && throwable.errorCode == MusicService.ERROR_CODE_CONTENT_UNAVAILABLE) return true
+        if (throwable is PlaybackException && throwable.errorCode == code) return true
         throwable = throwable.cause
     }
     return false

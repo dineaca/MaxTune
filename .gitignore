@@ -124,3 +124,34 @@ core.*
 
 # graft's local repository settings — not committed.
 /.graft/
+/.claude/helpers/graft-hooks.cjs
+/.claude/helpers/graft-statusline.cjs
+/.claude/settings.json
+/.claude/skills/graft/SKILL.md
+/.github/dependabot.yml
+/.github/release-notes/unreleased.md
+/.ignore
+/.kilo/jetbrains.json
+/.kilo/kilo.json
+/.kilo/kilo.jsonc
+/.kilo/plans/1788693861934-playback-regression-review.md
+/.kilo/plans/1793339082912-pick-unplayable-songs-to-remove.md
+/.kilo/plans/1794737798694-replace-privacy-focused-tagline.md
+/.kilo/plans/1794893609227-lastfm-github-secrets.md
+/.kilo/rules/changelog.md
+/.kilo/rules/graft-first.md
+/.kilo/rules/graft.md
+/.kilo/rules/localization.md
+/.kilo/rules/unreleased-changelog.md
+/.kilo/rules/upstream-merge-versions.md
+/.kilo/rules/upstream-merge.md
+/.kilo/skills/graft/SKILL.md
+/.mcp.json
+/homepage/changelog-1.0.0.html
+/homepage/color-variants.html
+/homepage/release new version.txt
+/homepage/release-guide.html
+/homepage/variant-1-readme.html
+/upstream-57732a1-integration-report.html
+/youtube-streaming-comparison-report.html
+/youtube-streaming-main-vs-dev-report.html

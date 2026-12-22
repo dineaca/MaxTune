@@ -432,7 +432,7 @@
         <item quantity="other">%d שנים</item>
     </plurals>
     <string name="not_logged_in">לא מחובר</string>
-    <string name="playback_error_reporting_hint">לפני שמדווחים על בעיה זו בשרת התמיכה או בקבוצה, עדכן לגרסת ה-nightly או ה-artifact האחרונה ונסה שוב.</string>
+    <string name="playback_error_reporting_hint">לפני שמדווחים על בעיה זו בשרת התמיכה או בקבוצה, עדכן לגרסה האחרונה ונסה שוב.</string>
     <string name="palette_grape_purple">ענבים</string>
     <string name="audio_offload">ניתוק שמע</string>
     <string name="custom_font">גופן מותאם אישית</string>
