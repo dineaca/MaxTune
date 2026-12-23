@@ -39,12 +39,14 @@ import moe.rukamori.archivetune.together.MusicTogetherSessionActionsUseCase
 import moe.rukamori.archivetune.together.MusicTogetherSnapshot
 import moe.rukamori.archivetune.together.ObserveMusicTogetherStateUseCase
 import moe.rukamori.archivetune.together.TogetherLink
+import moe.rukamori.archivetune.together.TogetherQrCode
 import moe.rukamori.archivetune.together.TogetherRole
 import moe.rukamori.archivetune.together.TogetherRoomSettings
 import moe.rukamori.archivetune.together.TogetherRoomState
 import moe.rukamori.archivetune.together.TogetherSessionState
 import moe.rukamori.archivetune.together.UpdateMusicTogetherPreferencesUseCase
 import moe.rukamori.archivetune.together.isConnectedToSession
+import java.io.File
 import java.text.DateFormat
 import java.util.Date
 import javax.inject.Inject
@@ -128,6 +130,7 @@ data class MusicTogetherSessionShareUiModel(
     @StringRes val labelResId: Int,
     val value: String,
     val maxLines: Int,
+    val qrValue: String,
 )
 
 @Immutable
@@ -410,14 +413,39 @@ class MusicTogetherViewModel
             val model = successModel() ?: return
             val trimmed = value.trim()
             if (trimmed.isBlank()) return
+            val onlineCode = TogetherLink.decodeOnlineCode(trimmed)
+            val input = onlineCode ?: trimmed
+            val online = onlineCode != null || (model.join.onlineMode && TogetherLink.decode(trimmed) == null)
+            joinModeOnline.value = online && onlineAvailable.value
             viewModelScope.launch(Dispatchers.IO) {
-                updatePreferences.setLastJoinLink(trimmed)
+                updatePreferences.setLastJoinLink(input)
             }
             sessionActions.joinSession(
-                mode = if (model.join.onlineMode) MusicTogetherConnectionMode.ONLINE else MusicTogetherConnectionMode.LAN,
-                rawInput = trimmed,
+                mode = if (online) MusicTogetherConnectionMode.ONLINE else MusicTogetherConnectionMode.LAN,
+                rawInput = input,
                 displayName = model.host.displayName,
             )
+        }
+
+        /** Joins the session whose QR code is in [photo], and deletes the photo. */
+        fun joinFromQrPhoto(photo: File) {
+            viewModelScope.launch {
+                val invitation =
+                    withContext(Dispatchers.IO) {
+                        try {
+                            TogetherQrCode.decode(photo)
+                        } finally {
+                            photo.delete()
+                        }
+                    }
+                if (invitation == null ||
+                    (TogetherLink.decodeOnlineCode(invitation) == null && TogetherLink.decode(invitation) == null)
+                ) {
+                    effectsFlow.tryEmit(MusicTogetherEffect.ToastMessage(R.string.together_qr_not_found))
+                } else {
+                    submitJoinInput(invitation)
+                }
+            }
         }
 
         fun dismissDialog() {
@@ -633,6 +661,7 @@ class MusicTogetherViewModel
                             labelResId = R.string.session_link,
                             value = state.joinLink,
                             maxLines = 3,
+                            qrValue = state.joinLink,
                         )
                     }
 
@@ -641,6 +670,7 @@ class MusicTogetherViewModel
                             labelResId = R.string.session_code,
                             value = state.code,
                             maxLines = 2,
+                            qrValue = TogetherLink.encodeOnlineCode(state.code),
                         )
                     }
 

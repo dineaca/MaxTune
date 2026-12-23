@@ -1253,8 +1253,8 @@
     <string name="usb_bit_perfect_status_no_volume">%1$s cihazında donanımsal ses kontrolü yok. Kullanmak için “Ses kontrolü olmayan DAC\'lere izin ver” seçeneğini açın. Oynatma standart çıkışı kullanıyor.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s bu parçayı bit-perfect çalamıyor. Oynatma standart çıkışı kullanıyor.</string>
     <string name="modules_session_verify">Bağlantıyı doğrula</string>
-    <string name="modules_session_connected">Modül bağlantısı doğrulandı</string>
-    <string name="modules_session_failed">Modül doğrulaması başarısız oldu veya süresi doldu. Yeniden denemek için modül ayarlarını açın.</string>
+    <string name="modules_session_connected">Eklenti bağlantısı doğrulandı</string>
+    <string name="modules_session_failed">Eklenti doğrulaması başarısız oldu veya süresi doldu. Yeniden denemek için eklenti ayarlarını açın.</string>
     <string name="enable_binimum_lyrics">Binimum şarkı sözlerini etkinleştir</string>
     <string name="enable_lrcred_lyrics">lrc.red şarkı sözlerini etkinleştir</string>
     <string name="show_lyrics_translation">Çeviriyi göster</string>

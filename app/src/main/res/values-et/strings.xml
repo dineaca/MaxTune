@@ -1253,8 +1253,8 @@
     <string name="usb_bit_perfect_status_no_volume">Seadmel %1$s pole riistvaralist helitugevuse juhtimist. Selle kasutamiseks lülita sisse „Luba helitugevuse juhtimiseta DAC-id“. Taasesitus kasutab tavalist väljundit.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s ei saa seda lugu bit-perfect kujul esitada. Taasesitus kasutab tavalist väljundit.</string>
     <string name="modules_session_verify">Kinnita ühendus</string>
-    <string name="modules_session_connected">Mooduli ühendus kinnitatud</string>
-    <string name="modules_session_failed">Mooduli kinnitamine nurjus või aegus. Ava mooduli seaded ja proovi uuesti.</string>
+    <string name="modules_session_connected">Lisandmooduli ühendus kinnitatud</string>
+    <string name="modules_session_failed">Lisandmooduli kinnitamine nurjus või aegus. Ava lisandmooduli seaded ja proovi uuesti.</string>
     <string name="enable_binimum_lyrics">Luba Binimum laulusõnad</string>
     <string name="enable_lrcred_lyrics">Luba lrc.red laulusõnad</string>
     <string name="show_lyrics_translation">Näita tõlget</string>

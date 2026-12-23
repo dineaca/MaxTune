@@ -997,7 +997,7 @@
     <string name="canvas_spotify">Spotify</string>
     <string name="canvas_spotify_desc">Ulangan Spotify hisobingizdan foydalanadi</string>
     <string name="canvas_source_all">Hammasi</string>
-    <string name="canvas_source_all_desc">Avval BetterLyrics, Apple Music, TIDAL, so\'ng Spotify sinab ko\'riladi</string>
+    <string name="canvas_source_all_desc">Avval qoʻshimchalar, BetterLyrics, Apple Music, TIDAL, so\'ng Spotify sinab ko\'riladi</string>
     <string name="canvas_wifi_only">Faqat Wi-Fi’dan foydalanish</string>
     <string name="canvas_wifi_only_desc">Mobil internetga ruxsat berish uchun o\'chiring. Yuklab olingan canvaslar oflayn rejimda ham mavjud bo\'ladi.</string>
     <string name="canvas_provider_health">Provayder holati</string>
@@ -1163,4 +1163,25 @@
     <string name="sync_downloaded_playlists_desc">Yuklab olgan playlistlaringizdagi yangi qo\'shiqlar Wi-Fi orqali yuklab olinadi. Hech narsa o\'chirilmaydi</string>
     <string name="skip_to_best_part">Eng yaxshi qismiga o\'tish</string>
     <string name="best_part_not_found">Bu qo\'shiqning eng yaxshi qismi topilmadi</string>
+    <string name="player_lyric_line">Pleyerda joriy qo\'shiq qatori</string>
+    <string name="player_lyric_line_desc">Kuylanayotgan qatorni jarayon chizig\'i ustida ko\'rsatadi. Qo\'shiq matnini ochish uchun unga bosing</string>
+    <string name="hide_status_bar_in_player">Pleyerda holat satrini yashirish</string>
+    <string name="hide_status_bar_in_player_desc">To\'liq ekranli pleyer ochiq turganda soat, batareya va bildirishnoma belgilarini yashiradi</string>
+    <string name="hide_status_bar_in_player_always">Bu pleyer uslubi holat satrini doim yashiradi</string>
+    <string name="together_show_qr">QR kodni ko\'rsatish</string>
+    <string name="together_qr_hint">Boshqa telefonda %1$s bo\'limini oching va “%2$s” tugmasini bosing</string>
+    <string name="together_scan_qr">QR kodni skanerlash</string>
+    <string name="together_scan_qr_desc">Mezbon ekranidagi kodni suratga oling</string>
+    <string name="together_qr_not_found">Suratda seans kodi topilmadi</string>
+    <string name="together_no_camera_app">Kamera ilovasi topilmadi</string>
+    <string name="audio_path">Ovoz yo\'li</string>
+    <string name="audio_path_changed">Bit-perfect emas. O\'zgartirgan: %1$s</string>
+    <string name="audio_path_song">Qo\'shiq</string>
+    <string name="audio_path_decoder">Dekoder</string>
+    <string name="audio_path_processing">Ovozga ishlov berish</string>
+    <string name="audio_path_output">Chiqish</string>
+    <string name="audio_path_mixer">Android ovoz mikseri</string>
+    <string name="audio_path_no_effects">Hech qanday ovoz effekti yoqilmagan</string>
+    <string name="audio_path_offload">Ovoz chipi dekodlaydi</string>
+    <string name="audio_path_remote">Qo\'shiq boshqa qurilmada ijro etilmoqda, shuning uchun ovoz yo\'li noma\'lum</string>
 </resources>

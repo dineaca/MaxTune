@@ -973,7 +973,7 @@
     <string name="canvas_spotify">Spotify</string>
     <string name="canvas_spotify_desc">Dùng tài khoản Spotify đã kết nối của bạn</string>
     <string name="canvas_source_all">Tất cả</string>
-    <string name="canvas_source_all_desc">Thử BetterLyrics, Apple Music, TIDAL, rồi đến Spotify</string>
+    <string name="canvas_source_all_desc">Thử tiện ích, BetterLyrics, Apple Music, TIDAL, rồi đến Spotify</string>
     <string name="canvas_wifi_only">Chỉ dùng Wi-Fi</string>
     <string name="canvas_wifi_only_desc">Tắt để cho phép dùng dữ liệu di động. Canvas đã tải xuống vẫn khả dụng khi ngoại tuyến.</string>
     <string name="canvas_provider_health">Tình trạng nhà cung cấp</string>
@@ -1143,4 +1143,25 @@
     <string name="sync_downloaded_playlists_desc">Bài hát mới trong danh sách phát bạn đã tải xuống sẽ được tải qua Wi-Fi. Không có gì bị xóa</string>
     <string name="skip_to_best_part">Chuyển đến đoạn hay nhất</string>
     <string name="best_part_not_found">Không tìm thấy đoạn hay nhất của bài hát này</string>
+    <string name="player_lyric_line">Câu hát hiện tại trong trình phát</string>
+    <string name="player_lyric_line_desc">Hiển thị câu đang được hát phía trên thanh tiến trình. Nhấn vào để mở lời bài hát</string>
+    <string name="hide_status_bar_in_player">Ẩn thanh trạng thái trong trình phát</string>
+    <string name="hide_status_bar_in_player_desc">Ẩn đồng hồ, pin và biểu tượng thông báo khi trình phát toàn màn hình đang mở</string>
+    <string name="hide_status_bar_in_player_always">Kiểu trình phát này luôn ẩn thanh trạng thái</string>
+    <string name="together_show_qr">Hiện mã QR</string>
+    <string name="together_qr_hint">Trên điện thoại kia, mở %1$s và nhấn “%2$s”</string>
+    <string name="together_scan_qr">Quét mã QR</string>
+    <string name="together_scan_qr_desc">Chụp ảnh mã trên màn hình của chủ phiên</string>
+    <string name="together_qr_not_found">Không tìm thấy mã phiên trong ảnh</string>
+    <string name="together_no_camera_app">Không tìm thấy ứng dụng máy ảnh</string>
+    <string name="audio_path">Đường đi của âm thanh</string>
+    <string name="audio_path_changed">Không phải bit-perfect. Bị thay đổi bởi: %1$s</string>
+    <string name="audio_path_song">Bài hát</string>
+    <string name="audio_path_decoder">Bộ giải mã</string>
+    <string name="audio_path_processing">Xử lý âm thanh</string>
+    <string name="audio_path_output">Đầu ra</string>
+    <string name="audio_path_mixer">Bộ trộn âm thanh của Android</string>
+    <string name="audio_path_no_effects">Không có hiệu ứng âm thanh nào đang bật</string>
+    <string name="audio_path_offload">Được chip âm thanh giải mã</string>
+    <string name="audio_path_remote">Bài hát đang phát trên thiết bị khác nên không rõ đường đi của âm thanh</string>
 </resources>

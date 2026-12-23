@@ -997,7 +997,7 @@
     <string name="canvas_spotify">Spotify</string>
     <string name="canvas_spotify_desc">A csatlakoztatott Spotify-fiókodat használja</string>
     <string name="canvas_source_all">Összes</string>
-    <string name="canvas_source_all_desc">Sorrend: BetterLyrics, Apple Music, TIDAL, majd Spotify</string>
+    <string name="canvas_source_all_desc">Sorrend: bővítmények, BetterLyrics, Apple Music, TIDAL, majd Spotify</string>
     <string name="canvas_wifi_only">Csak Wi-Fi használata</string>
     <string name="canvas_wifi_only_desc">Kapcsold ki a mobiladat engedélyezéséhez. A letöltött canvasok offline is elérhetők maradnak.</string>
     <string name="canvas_provider_health">Szolgáltató állapota</string>
@@ -1163,4 +1163,25 @@
     <string name="sync_downloaded_playlists_desc">A letöltött lejátszási listák új dalai Wi-Fi-n töltődnek le. Semmi sem törlődik</string>
     <string name="skip_to_best_part">Ugrás a legjobb részhez</string>
     <string name="best_part_not_found">Ennél a dalnál nem található legjobb rész</string>
+    <string name="player_lyric_line">Aktuális dalszövegsor a lejátszóban</string>
+    <string name="player_lyric_line_desc">Az éppen énekelt sort mutatja a folyamatjelző sáv felett. Koppints rá a dalszöveg megnyitásához</string>
+    <string name="hide_status_bar_in_player">Állapotsor elrejtése a lejátszóban</string>
+    <string name="hide_status_bar_in_player_desc">Elrejti az órát, az akkumulátort és az értesítési ikonokat, amíg a teljes képernyős lejátszó nyitva van</string>
+    <string name="hide_status_bar_in_player_always">Ez a lejátszóstílus mindig elrejti az állapotsort</string>
+    <string name="together_show_qr">QR-kód megjelenítése</string>
+    <string name="together_qr_hint">A másik telefonon nyisd meg ezt: %1$s, majd koppints erre: „%2$s”</string>
+    <string name="together_scan_qr">QR-kód beolvasása</string>
+    <string name="together_scan_qr_desc">Fényképezd le a házigazda képernyőjén látható kódot</string>
+    <string name="together_qr_not_found">Nem található munkamenetkód a fotón</string>
+    <string name="together_no_camera_app">Nem található kameraalkalmazás</string>
+    <string name="audio_path">A hang útja</string>
+    <string name="audio_path_changed">Nem bit-perfect. Módosítja: %1$s</string>
+    <string name="audio_path_song">Dal</string>
+    <string name="audio_path_decoder">Dekóder</string>
+    <string name="audio_path_processing">Hangfeldolgozás</string>
+    <string name="audio_path_output">Kimenet</string>
+    <string name="audio_path_mixer">Android hangkeverő</string>
+    <string name="audio_path_no_effects">Nincs bekapcsolt hanghatás</string>
+    <string name="audio_path_offload">A hangchip dekódolja</string>
+    <string name="audio_path_remote">A dal egy másik eszközön szól, ezért a hang útja nem ismert</string>
 </resources>

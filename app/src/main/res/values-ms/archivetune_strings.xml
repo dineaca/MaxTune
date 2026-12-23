@@ -987,7 +987,7 @@
     <string name="canvas_spotify">Spotify</string>
     <string name="canvas_spotify_desc">Menggunakan akaun Spotify anda yang disambungkan</string>
     <string name="canvas_source_all">Semua</string>
-    <string name="canvas_source_all_desc">Cuba BetterLyrics, Apple Music, TIDAL, kemudian Spotify</string>
+    <string name="canvas_source_all_desc">Cuba alat tambah, BetterLyrics, Apple Music, TIDAL, kemudian Spotify</string>
     <string name="canvas_wifi_only">Guna Wi-Fi sahaja</string>
     <string name="canvas_wifi_only_desc">Matikan untuk membenarkan data mudah alih. Kanvas yang dimuat turun kekal tersedia di luar talian.</string>
     <string name="canvas_provider_health">Kesihatan penyedia</string>
@@ -1150,4 +1150,25 @@
     <string name="sync_downloaded_playlists_desc">Lagu baharu dalam senarai main yang anda muat turun akan dimuat turun melalui Wi-Fi. Tiada apa-apa dipadamkan</string>
     <string name="skip_to_best_part">Langkau ke bahagian terbaik</string>
     <string name="best_part_not_found">Bahagian terbaik lagu ini tidak ditemui</string>
+    <string name="player_lyric_line">Baris lirik semasa dalam pemain</string>
+    <string name="player_lyric_line_desc">Menunjukkan baris yang sedang dinyanyikan di atas bar kemajuan. Ketik untuk membuka lirik</string>
+    <string name="hide_status_bar_in_player">Sembunyikan bar status dalam pemain</string>
+    <string name="hide_status_bar_in_player_desc">Menyembunyikan jam, bateri dan ikon pemberitahuan semasa pemain skrin penuh dibuka</string>
+    <string name="hide_status_bar_in_player_always">Gaya pemain ini sentiasa menyembunyikan bar status</string>
+    <string name="together_show_qr">Tunjukkan kod QR</string>
+    <string name="together_qr_hint">Pada telefon yang satu lagi, buka %1$s dan ketik “%2$s”</string>
+    <string name="together_scan_qr">Imbas kod QR</string>
+    <string name="together_scan_qr_desc">Ambil foto kod pada skrin hos</string>
+    <string name="together_qr_not_found">Tiada kod sesi ditemui dalam foto</string>
+    <string name="together_no_camera_app">Tiada aplikasi kamera ditemui</string>
+    <string name="audio_path">Laluan audio</string>
+    <string name="audio_path_changed">Bukan bit-perfect. Diubah oleh: %1$s</string>
+    <string name="audio_path_song">Lagu</string>
+    <string name="audio_path_decoder">Penyahkod</string>
+    <string name="audio_path_processing">Pemprosesan bunyi</string>
+    <string name="audio_path_output">Output</string>
+    <string name="audio_path_mixer">Pengadun audio Android</string>
+    <string name="audio_path_no_effects">Tiada kesan bunyi yang dihidupkan</string>
+    <string name="audio_path_offload">Dinyahkod oleh cip audio</string>
+    <string name="audio_path_remote">Lagu sedang dimainkan pada peranti lain, jadi laluan audionya tidak diketahui</string>
 </resources>

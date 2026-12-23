@@ -1238,8 +1238,8 @@
     <string name="usb_bit_perfect_status_no_volume">%1$s 沒有硬體音量控制。請開啟「允許沒有音量控制的 DAC」以使用此裝置。目前使用標準輸出播放。</string>
     <string name="usb_bit_perfect_status_fallback">%1$s 無法以位元完美方式播放此曲目。目前使用標準輸出播放。</string>
     <string name="modules_session_verify">驗證連線</string>
-    <string name="modules_session_connected">模組連線已驗證</string>
-    <string name="modules_session_failed">模組驗證失敗或已過期。請開啟模組設定後再試一次。</string>
+    <string name="modules_session_connected">附加元件連線已驗證</string>
+    <string name="modules_session_failed">附加元件驗證失敗或已過期。請開啟附加元件設定後再試一次。</string>
     <string name="enable_binimum_lyrics">啟用 Binimum 歌詞</string>
     <string name="enable_lrcred_lyrics">啟用 lrc.red 歌詞</string>
     <string name="show_lyrics_translation">顯示翻譯</string>

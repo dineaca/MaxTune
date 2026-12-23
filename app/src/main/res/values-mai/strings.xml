@@ -1253,8 +1253,8 @@
     <string name="usb_bit_perfect_status_no_volume">%1$s मे हार्डवेयर वॉल्यूम नियंत्रण नहि अछि। एकर उपयोग करबाक लेल ‘बिना वॉल्यूम नियंत्रण बला DAC केँ अनुमति दिअ’ चालू करू। प्लेबैक मानक आउटपुटक उपयोग करैत अछि।</string>
     <string name="usb_bit_perfect_status_fallback">%1$s ई ट्रैक बिट-परफेक्ट रूपमे नहि बजा सकैत अछि। प्लेबैक मानक आउटपुटक उपयोग करैत अछि।</string>
     <string name="modules_session_verify">कनेक्शन सत्यापित करू</string>
-    <string name="modules_session_connected">मॉड्यूल कनेक्शन सत्यापित भेल</string>
-    <string name="modules_session_failed">मॉड्यूल सत्यापन विफल भेल वा समाप्त भ\' गेल। फेर प्रयास करबाक लेल मॉड्यूल सेटिंग खोलू।</string>
+    <string name="modules_session_connected">ऐड-ऑन कनेक्शन सत्यापित भेल</string>
+    <string name="modules_session_failed">ऐड-ऑन सत्यापन विफल भेल वा समाप्त भ\' गेल। फेर प्रयास करबाक लेल ऐड-ऑन सेटिंग खोलू।</string>
     <string name="enable_binimum_lyrics">Binimum गीतक बोल सक्षम करू</string>
     <string name="enable_lrcred_lyrics">lrc.red गीतक बोल सक्षम करू</string>
     <string name="show_lyrics_translation">अनुवाद देखाउ</string>

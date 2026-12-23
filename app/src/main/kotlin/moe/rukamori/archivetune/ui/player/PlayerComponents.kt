@@ -1855,6 +1855,12 @@ fun PlayerControlsContent(
 
     Spacer(Modifier.height(12.dp))
 
+    PlayerLyricLine(
+        positionMs = sliderPosition ?: position,
+        color = textBackgroundColor,
+        modifier = Modifier.padding(horizontal = PlayerHorizontalPadding),
+    )
+
     PlayerSlider(
         sliderStyle = sliderStyle,
         sliderPosition = sliderPosition,
@@ -2329,7 +2335,8 @@ private fun V8PortraitContent(
                 progressToTransportGap +
                 72.dp +
                 volumeControlsHeight +
-                bottomGap
+                bottomGap +
+                (if (LocalPlayerLyricLineState.current.isVisible) PlayerLyricLineHeight else 0.dp)
         val maxArtworkSize =
             (maxWidth - contentPadding * 2)
                 .coerceAtMost(if (compactHeight) 360.dp else 420.dp)
@@ -2741,6 +2748,7 @@ private fun V8PlaybackProgress(
     val safeValue = (sliderPosition ?: position).toFloat().coerceIn(0f, safeDuration.coerceAtLeast(0f))
 
     Column(modifier = Modifier.fillMaxWidth()) {
+        PlayerLyricLine(positionMs = sliderPosition ?: position, color = foreground)
         V8FlatSlider(
             value = safeValue,
             valueRange = 0f..safeDuration.coerceAtLeast(0f),
@@ -3338,6 +3346,7 @@ private fun V9PortraitContent(
             )
 
             Column(modifier = Modifier.fillMaxWidth()) {
+                PlayerLyricLine(positionMs = sliderPosition ?: position, color = textBackgroundColor)
                 WavySliderExpressive(
                     value = { smoothProgressFraction.value },
                     onValueChange = { fraction ->
@@ -3744,6 +3753,7 @@ private fun V9PlaybackProgress(
     )
 
     Column(modifier = Modifier.fillMaxWidth()) {
+        PlayerLyricLine(positionMs = sliderPosition ?: position, color = textColor)
         WavySliderExpressive(
             value = { smoothProgressFraction.value },
             onValueChange = { fraction ->
@@ -4629,6 +4639,12 @@ fun V10PlayerContent(
                 )
             }
         }
+
+        PlayerLyricLine(
+            positionMs = sliderPosition ?: position,
+            color = accent,
+            modifier = Modifier.padding(horizontal = 24.dp),
+        )
 
         Spacer(modifier = Modifier.height(4.dp))
 

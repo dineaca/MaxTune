@@ -986,7 +986,7 @@
     <string name="canvas_spotify">Spotify</string>
     <string name="canvas_spotify_desc">သင်ချိတ်ဆက်ထားသော Spotify အကောင့်ကို အသုံးပြုသည်</string>
     <string name="canvas_source_all">အားလုံး</string>
-    <string name="canvas_source_all_desc">BetterLyrics၊ Apple Music၊ TIDAL၊ ထို့နောက် Spotify ကို စမ်းကြည့်ပါ</string>
+    <string name="canvas_source_all_desc">အက်ဒ်အွန်များ၊ BetterLyrics၊ Apple Music၊ TIDAL၊ ထို့နောက် Spotify ကို စမ်းကြည့်ပါ</string>
     <string name="canvas_wifi_only">Wi-Fi သာ သုံးရန်</string>
     <string name="canvas_wifi_only_desc">မိုဘိုင်းဒေတာ ခွင့်ပြုရန် ပိတ်ပါ။ ဒေါင်းလုဒ်လုပ်ထားသော ကင်းဗတ်စ်များကို အော့ဖ်လိုင်းတွင် ဆက်လက်သုံးနိုင်သည်။</string>
     <string name="canvas_provider_health">ပံ့ပိုးသူ အခြေအနေ</string>
@@ -1149,4 +1149,25 @@
     <string name="sync_downloaded_playlists_desc">သင် ဒေါင်းလုဒ်လုပ်ထားသော ပလေးလစ်များရှိ သီချင်းအသစ်များကို Wi-Fi ဖြင့် ဒေါင်းလုဒ်လုပ်မည်။ ဘာကိုမျှ မဖျက်ပါ</string>
     <string name="skip_to_best_part">အကောင်းဆုံးအပိုင်းသို့ သွားရန်</string>
     <string name="best_part_not_found">ဤသီချင်း၏ အကောင်းဆုံးအပိုင်းကို ရှာမတွေ့ပါ</string>
+    <string name="player_lyric_line">ပလေယာတွင် လက်ရှိ သီချင်းစာသားကြောင်း</string>
+    <string name="player_lyric_line_desc">ဆိုနေသော စာကြောင်းကို တိုးတက်မှုဘားအပေါ်တွင် ပြသည်။ သီချင်းစာသားဖွင့်ရန် ၎င်းကို နှိပ်ပါ</string>
+    <string name="hide_status_bar_in_player">ပလေယာတွင် အခြေအနေဘားကို ဖျောက်ရန်</string>
+    <string name="hide_status_bar_in_player_desc">မျက်နှာပြင်အပြည့် ပလေယာ ဖွင့်ထားစဉ် နာရီ၊ ဘက်ထရီနှင့် အကြောင်းကြားချက် အိုင်ကွန်များကို ဖျောက်ထားသည်</string>
+    <string name="hide_status_bar_in_player_always">ဤပလေယာပုံစံသည် အခြေအနေဘားကို အမြဲဖျောက်ထားသည်</string>
+    <string name="together_show_qr">QR ကုဒ် ပြရန်</string>
+    <string name="together_qr_hint">အခြားဖုန်းတွင် %1$s ကိုဖွင့်ပြီး “%2$s” ကိုနှိပ်ပါ</string>
+    <string name="together_scan_qr">QR ကုဒ် စကင်ဖတ်ရန်</string>
+    <string name="together_scan_qr_desc">အိမ်ရှင်၏ မျက်နှာပြင်ပေါ်ရှိ ကုဒ်ကို ဓာတ်ပုံရိုက်ပါ</string>
+    <string name="together_qr_not_found">ဓာတ်ပုံတွင် စက်ရှင်ကုဒ် မတွေ့ပါ</string>
+    <string name="together_no_camera_app">ကင်မရာအက်ပ် မတွေ့ပါ</string>
+    <string name="audio_path">အသံလမ်းကြောင်း</string>
+    <string name="audio_path_changed">bit-perfect မဟုတ်ပါ။ ပြောင်းလဲစေသည့်အရာ- %1$s</string>
+    <string name="audio_path_song">သီချင်း</string>
+    <string name="audio_path_decoder">ဒီကုဒ်ဒါ</string>
+    <string name="audio_path_processing">အသံပြုပြင်ခြင်း</string>
+    <string name="audio_path_output">အထွက်</string>
+    <string name="audio_path_mixer">Android အသံ mixer</string>
+    <string name="audio_path_no_effects">ဖွင့်ထားသော အသံအကျိုးသက်ရောက်မှု မရှိပါ</string>
+    <string name="audio_path_offload">အသံချစ်ပ်က ဒီကုဒ်လုပ်သည်</string>
+    <string name="audio_path_remote">သီချင်းကို အခြားစက်တွင် ဖွင့်နေသောကြောင့် အသံလမ်းကြောင်းကို မသိရပါ</string>
 </resources>

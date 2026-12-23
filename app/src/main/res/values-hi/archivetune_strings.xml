@@ -997,7 +997,7 @@
     <string name="canvas_spotify">Spotify</string>
     <string name="canvas_spotify_desc">आपके कनेक्ट किए गए Spotify खाते का इस्तेमाल करता है</string>
     <string name="canvas_source_all">सभी</string>
-    <string name="canvas_source_all_desc">BetterLyrics, Apple Music, TIDAL, फिर Spotify आज़माएँ</string>
+    <string name="canvas_source_all_desc">ऐड-ऑन, BetterLyrics, Apple Music, TIDAL, फिर Spotify आज़माएँ</string>
     <string name="canvas_wifi_only">केवल Wi-Fi इस्तेमाल करें</string>
     <string name="canvas_wifi_only_desc">मोबाइल डेटा की अनुमति देने के लिए बंद करें। डाउनलोड किए गए कैनवास ऑफ़लाइन उपलब्ध रहते हैं।</string>
     <string name="canvas_provider_health">प्रदाता की स्थिति</string>
@@ -1163,4 +1163,25 @@
     <string name="sync_downloaded_playlists_desc">आपकी डाउनलोड की गई प्लेलिस्ट के नए गाने Wi-Fi से डाउनलोड होते हैं। कुछ भी हटाया नहीं जाता</string>
     <string name="skip_to_best_part">सबसे अच्छे हिस्से पर जाएँ</string>
     <string name="best_part_not_found">इस गाने का सबसे अच्छा हिस्सा नहीं मिला</string>
+    <string name="player_lyric_line">प्लेयर में गीत की मौजूदा पंक्ति</string>
+    <string name="player_lyric_line_desc">गाई जा रही पंक्ति को प्रोग्रेस बार के ऊपर दिखाता है। गीत के बोल खोलने के लिए उस पर टैप करें</string>
+    <string name="hide_status_bar_in_player">प्लेयर में स्टेटस बार छिपाएँ</string>
+    <string name="hide_status_bar_in_player_desc">फ़ुल-स्क्रीन प्लेयर खुला रहने पर घड़ी, बैटरी और सूचना के आइकन छिपाता है</string>
+    <string name="hide_status_bar_in_player_always">यह प्लेयर शैली हमेशा स्टेटस बार छिपाती है</string>
+    <string name="together_show_qr">QR कोड दिखाएँ</string>
+    <string name="together_qr_hint">दूसरे फ़ोन पर %1$s खोलें और “%2$s” पर टैप करें</string>
+    <string name="together_scan_qr">QR कोड स्कैन करें</string>
+    <string name="together_scan_qr_desc">होस्ट की स्क्रीन पर दिख रहे कोड की फ़ोटो लें</string>
+    <string name="together_qr_not_found">फ़ोटो में कोई सेशन कोड नहीं मिला</string>
+    <string name="together_no_camera_app">कोई कैमरा ऐप नहीं मिला</string>
+    <string name="audio_path">ऑडियो का रास्ता</string>
+    <string name="audio_path_changed">बिट-परफ़ेक्ट नहीं। बदलाव इनसे: %1$s</string>
+    <string name="audio_path_song">गाना</string>
+    <string name="audio_path_decoder">डिकोडर</string>
+    <string name="audio_path_processing">ध्वनि प्रोसेसिंग</string>
+    <string name="audio_path_output">आउटपुट</string>
+    <string name="audio_path_mixer">Android ऑडियो मिक्सर</string>
+    <string name="audio_path_no_effects">कोई ध्वनि प्रभाव चालू नहीं है</string>
+    <string name="audio_path_offload">ऑडियो चिप डिकोड करती है</string>
+    <string name="audio_path_remote">गाना किसी दूसरे डिवाइस पर चल रहा है, इसलिए ऑडियो का रास्ता पता नहीं है</string>
 </resources>

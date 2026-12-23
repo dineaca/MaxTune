@@ -52,6 +52,18 @@ object TogetherLink {
         return null
     }
 
+    /** Link for a QR code that opens an online session, which otherwise is only a code to type. */
+    fun encodeOnlineCode(code: String): String =
+        "maxtune://together?code=${URLEncoder.encode(code, StandardCharsets.UTF_8.name())}"
+
+    /** Code of the online session in a link made by [encodeOnlineCode], or null for anything else. */
+    fun decodeOnlineCode(raw: String): String? {
+        val uri = runCatching { URI(raw.trim()) }.getOrNull() ?: return null
+        if (!uri.scheme.equals("maxtune", ignoreCase = true)) return null
+        if (!uri.authority.equals("together", ignoreCase = true)) return null
+        return runCatching { parseQuery(uri.rawQuery)["code"] }.getOrNull()?.trim()?.takeIf { it.isNotEmpty() }
+    }
+
     private fun decodeDeepLink(uri: URI): TogetherJoinInfo? {
         if (!uri.scheme.equals("maxtune", ignoreCase = true)) return null
         val authority = uri.host?.lowercase() ?: uri.authority?.lowercase() ?: return null

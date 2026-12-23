@@ -1254,8 +1254,8 @@
     <string name="usb_bit_perfect_status_no_volume">%1$s-ന് ഹാർഡ്‌വെയർ വോളിയം നിയന്ത്രണമില്ല. ഇത് ഉപയോഗിക്കാൻ ‘വോളിയം നിയന്ത്രണമില്ലാത്ത DAC-കൾ അനുവദിക്കുക’ ഓണാക്കുക. പ്ലേബാക്ക് സാധാരണ ഔട്ട്പുട്ട് ഉപയോഗിക്കുന്നു.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s-ന് ഈ ട്രാക്ക് ബിറ്റ്-പെർഫെക്റ്റായി പ്ലേ ചെയ്യാനാകില്ല. പ്ലേബാക്ക് സാധാരണ ഔട്ട്പുട്ട് ഉപയോഗിക്കുന്നു.</string>
     <string name="modules_session_verify">കണക്ഷൻ പരിശോധിക്കുക</string>
-    <string name="modules_session_connected">മൊഡ്യൂൾ കണക്ഷൻ സ്ഥിരീകരിച്ചു</string>
-    <string name="modules_session_failed">മൊഡ്യൂൾ സ്ഥിരീകരണം പരാജയപ്പെട്ടു അല്ലെങ്കിൽ കാലഹരണപ്പെട്ടു. വീണ്ടും ശ്രമിക്കാൻ മൊഡ്യൂൾ ക്രമീകരണങ്ങൾ തുറക്കുക.</string>
+    <string name="modules_session_connected">ആഡ്-ഓൺ കണക്ഷൻ സ്ഥിരീകരിച്ചു</string>
+    <string name="modules_session_failed">ആഡ്-ഓൺ സ്ഥിരീകരണം പരാജയപ്പെട്ടു അല്ലെങ്കിൽ കാലഹരണപ്പെട്ടു. വീണ്ടും ശ്രമിക്കാൻ ആഡ്-ഓൺ ക്രമീകരണങ്ങൾ തുറക്കുക.</string>
     <string name="enable_binimum_lyrics">Binimum വരികൾ പ്രവർത്തനക്ഷമമാക്കുക</string>
     <string name="enable_lrcred_lyrics">lrc.red വരികൾ പ്രവർത്തനക്ഷമമാക്കുക</string>
     <string name="show_lyrics_translation">വിവർത്തനം കാണിക്കുക</string>

@@ -175,6 +175,7 @@ import moe.rukamori.archivetune.constants.PlayerCustomContrastKey
 import moe.rukamori.archivetune.constants.PlayerCustomImageUriKey
 import moe.rukamori.archivetune.constants.PlayerDesignStyle
 import moe.rukamori.archivetune.constants.PlayerDesignStyleKey
+import moe.rukamori.archivetune.constants.PlayerLyricLineKey
 import moe.rukamori.archivetune.constants.QueuePeekHeight
 import moe.rukamori.archivetune.constants.ShowPlayerVolumeBarKey
 import moe.rukamori.archivetune.constants.SliderStyle
@@ -947,6 +948,8 @@ fun BottomSheetPlayer(
             QueuePeekHeight
         }
 
+    val playerInsets = WindowInsets.systemBars.union(WindowInsets.displayCutout.only(WindowInsetsSides.Top))
+
     val dismissedBound = dynamicQueuePeekHeight + WindowInsets.systemBars.asPaddingValues().calculateBottomPadding()
 
     val queueSheetState =
@@ -960,6 +963,24 @@ fun BottomSheetPlayer(
     var isLyricsScreenVisible by rememberSaveable {
         mutableStateOf(false)
     }
+
+    val lyricLineEnabled by rememberPreference(PlayerLyricLineKey, defaultValue = false)
+    val lyricLineFits =
+        with(LocalConfiguration.current) {
+            screenHeightDp >= 480 ||
+                orientation != Configuration.ORIENTATION_LANDSCAPE ||
+                playerDesignStyle == PlayerDesignStyle.V5 ||
+                playerDesignStyle == PlayerDesignStyle.V11
+        }
+    LocalPlayerLyricLineState.current.Fill(
+        enabled = lyricLineEnabled && lyricLineFits && !aodModeEnabled,
+        fetchMissing = state.isExpanded,
+        mediaMetadata = mediaMetadata,
+        lyricsEntity = currentLyricsEntity,
+        syncOffset = lyricsSyncOffset,
+        onClick = { isLyricsScreenVisible = true },
+    )
+
     val openQueue =
         remember(state, queueSheetState) {
             {
@@ -1247,7 +1268,7 @@ fun BottomSheetPlayer(
                             .fillMaxSize()
                             .padding(bottom = dismissedBound)
                             .windowInsetsPadding(
-                                WindowInsets.systemBars.only(
+                                playerInsets.only(
                                     WindowInsetsSides.Top + WindowInsetsSides.Horizontal,
                                 ),
                             ).nestedScroll(state.preUpPostDownNestedScrollConnection),
@@ -1354,7 +1375,7 @@ fun BottomSheetPlayer(
                                         onSkipPrevious = playerConnection::seekToPrevious,
                                         onSkipNext = playerConnection::seekToNext,
                                     ).windowInsetsPadding(
-                                        WindowInsets.systemBars.only(
+                                        playerInsets.only(
                                             WindowInsetsSides.Horizontal + WindowInsetsSides.Top + WindowInsetsSides.Bottom,
                                         ),
                                     ),
@@ -1505,7 +1526,7 @@ fun BottomSheetPlayer(
                                         .fillMaxSize()
                                         .padding(bottom = queueSheetState.collapsedBound)
                                         .windowInsetsPadding(
-                                            WindowInsets.systemBars.only(
+                                            playerInsets.only(
                                                 WindowInsetsSides.Top + WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom,
                                             ),
                                         ).nestedScroll(state.preUpPostDownNestedScrollConnection),
@@ -1545,7 +1566,7 @@ fun BottomSheetPlayer(
                                     .fillMaxSize()
                                     .padding(bottom = queueSheetState.collapsedBound)
                                     .windowInsetsPadding(
-                                        WindowInsets.systemBars.only(
+                                        playerInsets.only(
                                             WindowInsetsSides.Top + WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom,
                                         ),
                                     ).nestedScroll(state.preUpPostDownNestedScrollConnection),
@@ -1607,7 +1628,7 @@ fun BottomSheetPlayer(
                                     .fillMaxSize()
                                     .padding(bottom = queueSheetState.collapsedBound)
                                     .windowInsetsPadding(
-                                        WindowInsets.systemBars.only(
+                                        playerInsets.only(
                                             WindowInsetsSides.Top + WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom,
                                         ),
                                     )
@@ -1620,7 +1641,7 @@ fun BottomSheetPlayer(
                     Row(
                         modifier =
                             Modifier
-                                .windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Horizontal))
+                                .windowInsetsPadding(playerInsets.only(WindowInsetsSides.Horizontal))
                                 .padding(bottom = queueSheetState.collapsedBound + 48.dp),
                     ) {
                         Box(
@@ -1641,7 +1662,7 @@ fun BottomSheetPlayer(
                             modifier =
                                 Modifier
                                     .weight(1f)
-                                    .windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Top)),
+                                    .windowInsetsPadding(playerInsets.only(WindowInsetsSides.Top)),
                         ) {
                             Spacer(Modifier.weight(1f))
 
@@ -1700,7 +1721,7 @@ fun BottomSheetPlayer(
                                         onSkipPrevious = playerConnection::seekToPrevious,
                                         onSkipNext = playerConnection::seekToNext,
                                     ).windowInsetsPadding(
-                                        WindowInsets.systemBars.only(
+                                        playerInsets.only(
                                             WindowInsetsSides.Horizontal + WindowInsetsSides.Top + WindowInsetsSides.Bottom,
                                         ),
                                     ),
@@ -1850,7 +1871,7 @@ fun BottomSheetPlayer(
                                         .fillMaxSize()
                                         .padding(bottom = queueSheetState.collapsedBound)
                                         .windowInsetsPadding(
-                                            WindowInsets.systemBars.only(
+                                            playerInsets.only(
                                                 WindowInsetsSides.Top + WindowInsetsSides.Horizontal,
                                             ),
                                         ).nestedScroll(state.preUpPostDownNestedScrollConnection),
@@ -1889,7 +1910,7 @@ fun BottomSheetPlayer(
                                     .fillMaxSize()
                                     .padding(bottom = queueSheetState.collapsedBound)
                                     .windowInsetsPadding(
-                                        WindowInsets.systemBars.only(
+                                        playerInsets.only(
                                             WindowInsetsSides.Top + WindowInsetsSides.Horizontal,
                                         ),
                                     ).nestedScroll(state.preUpPostDownNestedScrollConnection),
@@ -1951,7 +1972,7 @@ fun BottomSheetPlayer(
                                     .fillMaxSize()
                                     .padding(bottom = queueSheetState.collapsedBound)
                                     .windowInsetsPadding(
-                                        WindowInsets.systemBars.only(
+                                        playerInsets.only(
                                             WindowInsetsSides.Top + WindowInsetsSides.Horizontal,
                                         ),
                                     )
@@ -1966,7 +1987,7 @@ fun BottomSheetPlayer(
                         modifier =
                             Modifier
                                 .windowInsetsPadding(
-                                    WindowInsets.systemBars.only(
+                                    playerInsets.only(
                                         WindowInsetsSides.Horizontal,
                                     ),
                                 ).padding(bottom = queueSheetState.collapsedBound),
@@ -2831,6 +2852,8 @@ private fun LittlePlayerContent(
             }
 
             Spacer(Modifier.height((14f * scale).dp))
+
+            PlayerLyricLine(positionMs = displayPositionMs, color = titleColor)
 
             Spacer(Modifier.height((6f * scale).dp))
 

@@ -1019,7 +1019,7 @@
     <string name="canvas_spotify">Spotify</string>
     <string name="canvas_spotify_desc">Używa połączonego konta Spotify</string>
     <string name="canvas_source_all">Wszystkie</string>
-    <string name="canvas_source_all_desc">Spróbuj BetterLyrics, Apple Music, TIDAL, a potem Spotify</string>
+    <string name="canvas_source_all_desc">Spróbuj dodatków, BetterLyrics, Apple Music, TIDAL, a potem Spotify</string>
     <string name="canvas_wifi_only">Tylko Wi-Fi</string>
     <string name="canvas_wifi_only_desc">Wyłącz, aby zezwolić na dane komórkowe. Pobrane animacje Canvas pozostają dostępne offline.</string>
     <string name="canvas_provider_health">Stan dostawców</string>
@@ -1191,4 +1191,25 @@
     <string name="sync_downloaded_playlists_desc">Nowe utwory z pobranych playlist są pobierane przez Wi-Fi. Nic nie jest usuwane</string>
     <string name="skip_to_best_part">Przejdź do najlepszego fragmentu</string>
     <string name="best_part_not_found">Nie znaleziono najlepszego fragmentu tego utworu</string>
+    <string name="player_lyric_line">Bieżący wers tekstu w odtwarzaczu</string>
+    <string name="player_lyric_line_desc">Pokazuje śpiewany wers nad paskiem postępu. Dotknij go, aby otworzyć tekst piosenki</string>
+    <string name="hide_status_bar_in_player">Ukryj pasek stanu w odtwarzaczu</string>
+    <string name="hide_status_bar_in_player_desc">Ukrywa zegar, baterię i ikony powiadomień, gdy odtwarzacz pełnoekranowy jest otwarty</string>
+    <string name="hide_status_bar_in_player_always">Ten styl odtwarzacza zawsze ukrywa pasek stanu</string>
+    <string name="together_show_qr">Pokaż kod QR</string>
+    <string name="together_qr_hint">Na drugim telefonie otwórz %1$s i dotknij „%2$s”</string>
+    <string name="together_scan_qr">Zeskanuj kod QR</string>
+    <string name="together_scan_qr_desc">Zrób zdjęcie kodu na ekranie gospodarza</string>
+    <string name="together_qr_not_found">Na zdjęciu nie znaleziono kodu sesji</string>
+    <string name="together_no_camera_app">Nie znaleziono aplikacji aparatu</string>
+    <string name="audio_path">Ścieżka dźwięku</string>
+    <string name="audio_path_changed">Nie bit-perfect. Zmieniane przez: %1$s</string>
+    <string name="audio_path_song">Utwór</string>
+    <string name="audio_path_decoder">Dekoder</string>
+    <string name="audio_path_processing">Przetwarzanie dźwięku</string>
+    <string name="audio_path_output">Wyjście</string>
+    <string name="audio_path_mixer">Mikser dźwięku systemu Android</string>
+    <string name="audio_path_no_effects">Żadne efekty dźwiękowe nie są włączone</string>
+    <string name="audio_path_offload">Dekodowane przez układ audio</string>
+    <string name="audio_path_remote">Utwór jest odtwarzany na innym urządzeniu, więc jego ścieżka dźwięku nie jest znana</string>
 </resources>

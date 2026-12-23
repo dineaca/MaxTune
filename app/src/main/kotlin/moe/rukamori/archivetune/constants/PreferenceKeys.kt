@@ -455,6 +455,8 @@ val WakelockKey = booleanPreferencesKey("wakelock")
 
 // Keeps the display on while the full-screen player is open and music is playing.
 val KeepScreenOnInPlayerKey = booleanPreferencesKey("keepScreenOnInPlayer")
+val PlayerLyricLineKey = booleanPreferencesKey("playerLyricLine")
+val HideStatusBarInPlayerKey = booleanPreferencesKey("hideStatusBarInPlayer")
 val ArtistSeparatorsKey = stringPreferencesKey("artistSeparators")
 val ExternalDownloaderEnabledKey = booleanPreferencesKey("externalDownloaderEnabled")
 val ExternalDownloaderPackageKey = stringPreferencesKey("externalDownloaderPackage")

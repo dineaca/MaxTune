@@ -985,7 +985,7 @@
     <string name="canvas_spotify">Spotify</string>
     <string name="canvas_spotify_desc">ใช้บัญชี Spotify ที่เชื่อมต่อไว้</string>
     <string name="canvas_source_all">ทั้งหมด</string>
-    <string name="canvas_source_all_desc">ลอง BetterLyrics, Apple Music, TIDAL แล้วจึง Spotify</string>
+    <string name="canvas_source_all_desc">ลองส่วนเสริม, BetterLyrics, Apple Music, TIDAL แล้วจึง Spotify</string>
     <string name="canvas_wifi_only">ใช้ Wi-Fi เท่านั้น</string>
     <string name="canvas_wifi_only_desc">ปิดเพื่ออนุญาตให้ใช้ข้อมูลมือถือ Canvas ที่ดาวน์โหลดแล้วจะยังใช้งานแบบออฟไลน์ได้</string>
     <string name="canvas_provider_health">สถานะผู้ให้บริการ</string>
@@ -1148,4 +1148,25 @@
     <string name="sync_downloaded_playlists_desc">เพลงใหม่ในเพลย์ลิสต์ที่คุณดาวน์โหลดจะถูกดาวน์โหลดผ่าน Wi-Fi โดยไม่มีการลบสิ่งใด</string>
     <string name="skip_to_best_part">ข้ามไปท่อนที่ดีที่สุด</string>
     <string name="best_part_not_found">ไม่พบท่อนที่ดีที่สุดของเพลงนี้</string>
+    <string name="player_lyric_line">เนื้อเพลงบรรทัดปัจจุบันในเครื่องเล่น</string>
+    <string name="player_lyric_line_desc">แสดงบรรทัดที่กำลังร้องเหนือแถบความคืบหน้า แตะเพื่อเปิดเนื้อเพลง</string>
+    <string name="hide_status_bar_in_player">ซ่อนแถบสถานะในเครื่องเล่น</string>
+    <string name="hide_status_bar_in_player_desc">ซ่อนนาฬิกา แบตเตอรี่ และไอคอนการแจ้งเตือนขณะที่เปิดเครื่องเล่นแบบเต็มหน้าจอ</string>
+    <string name="hide_status_bar_in_player_always">เครื่องเล่นรูปแบบนี้ซ่อนแถบสถานะเสมอ</string>
+    <string name="together_show_qr">แสดงคิวอาร์โค้ด</string>
+    <string name="together_qr_hint">บนโทรศัพท์อีกเครื่อง เปิด%1$sแล้วแตะ “%2$s”</string>
+    <string name="together_scan_qr">สแกนคิวอาร์โค้ด</string>
+    <string name="together_scan_qr_desc">ถ่ายรูปโค้ดบนหน้าจอของโฮสต์</string>
+    <string name="together_qr_not_found">ไม่พบรหัสเซสชันในรูปภาพ</string>
+    <string name="together_no_camera_app">ไม่พบแอปกล้อง</string>
+    <string name="audio_path">เส้นทางเสียง</string>
+    <string name="audio_path_changed">ไม่ใช่ bit-perfect เปลี่ยนโดย: %1$s</string>
+    <string name="audio_path_song">เพลง</string>
+    <string name="audio_path_decoder">ตัวถอดรหัส</string>
+    <string name="audio_path_processing">การประมวลผลเสียง</string>
+    <string name="audio_path_output">เอาต์พุต</string>
+    <string name="audio_path_mixer">มิกเซอร์เสียงของ Android</string>
+    <string name="audio_path_no_effects">ไม่ได้เปิดเอฟเฟกต์เสียง</string>
+    <string name="audio_path_offload">ถอดรหัสโดยชิปเสียง</string>
+    <string name="audio_path_remote">เพลงกำลังเล่นบนอุปกรณ์อื่น จึงไม่ทราบเส้นทางเสียง</string>
 </resources>

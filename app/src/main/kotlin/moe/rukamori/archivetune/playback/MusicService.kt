@@ -113,6 +113,7 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -512,6 +513,9 @@ class MusicService :
 
     val bitPerfectStatus get() = bitPerfectOutput.status
 
+    private val audioPathMonitor = AudioPathMonitor()
+    val audioPath get() = audioPathMonitor.state
+
     fun requestBitPerfectUsbPermission() = bitPerfectOutput.requestUsbPermission()
 
     fun refreshActiveDevice() = audioOutputResolver.refresh()
@@ -745,6 +749,7 @@ class MusicService :
             }.flowOn(Dispatchers.IO)
 
     private val normalizeFactor = MutableStateFlow(1f)
+    val audioNormalizationFactor = normalizeFactor.asStateFlow()
     private val audioNormalizationFactorCache = ConcurrentHashMap<String, Float>()
     private var audioNormalizationEnabled = true
     var playerVolume = MutableStateFlow(1f)
@@ -1050,6 +1055,7 @@ class MusicService :
                 autoHeadroomEnabled = false,
             ),
         )
+    val equalizerSettings = desiredEqSettings.asStateFlow()
 
     private var audioEffectsSessionId: Int? = null
     private var audioEffectsInitializationJob: Job? = null
@@ -1552,6 +1558,7 @@ class MusicService :
                 .build()
                 .apply {
                     addAnalyticsListener(PlaybackStatsListener(false, this@MusicService))
+                    addAnalyticsListener(audioPathMonitor)
                     addListener(audioEffectPlayerListener)
                     setOffloadEnabled(false)
                 }

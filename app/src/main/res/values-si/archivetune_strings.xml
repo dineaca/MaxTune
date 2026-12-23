@@ -997,7 +997,7 @@
     <string name="canvas_spotify">Spotify</string>
     <string name="canvas_spotify_desc">ඔයා සම්බන්ධ කළ Spotify ගිණුම භාවිත කරයි</string>
     <string name="canvas_source_all">ඔක්කොම</string>
-    <string name="canvas_source_all_desc">BetterLyrics, Apple Music, TIDAL, ඊට පස්සේ Spotify උත්සාහ කරන්න</string>
+    <string name="canvas_source_all_desc">ඇඩෝන, BetterLyrics, Apple Music, TIDAL, ඊට පස්සේ Spotify උත්සාහ කරන්න</string>
     <string name="canvas_wifi_only">Wi-Fi පමණක් භාවිත කරන්න</string>
     <string name="canvas_wifi_only_desc">මොබයිල් ඩේටා වලට ඉඩ දෙන්න අක්‍රිය කරන්න. ඩවුන්ලෝඩ් කළ කැන්වස් ඔෆ්ලයින් තියෙනවා.</string>
     <string name="canvas_provider_health">සපයන්නාගේ තත්ත්වය</string>
@@ -1163,4 +1163,25 @@
     <string name="sync_downloaded_playlists_desc">ඔයා ඩවුන්ලෝඩ් කළ ප්ලේ ලිස්ට්වල අලුත් සින්දු Wi-Fi හරහා ඩවුන්ලෝඩ් වෙනවා. කිසිවක් මැකෙන්නේ නැහැ</string>
     <string name="skip_to_best_part">හොඳම කොටසට යන්න</string>
     <string name="best_part_not_found">මේ සින්දුවේ හොඳම කොටස හොයාගන්න බැරි වුණා</string>
+    <string name="player_lyric_line">ප්ලේයර් එකේ දැනට ගයන පේළිය</string>
+    <string name="player_lyric_line_desc">ගයන පේළිය ප්‍රගති තීරයට ඉහළින් පෙන්වයි. පද රචනා විවෘත කරන්න එය තට්ටු කරන්න</string>
+    <string name="hide_status_bar_in_player">ප්ලේයර් එකේ තත්ත්ව තීරුව සඟවන්න</string>
+    <string name="hide_status_bar_in_player_desc">සම්පූර්ණ තිර ප්ලේයර් එක විවෘතව තියෙද්දී ඔරලෝසුව, බැටරිය සහ දැනුම්දීම් අයිකන සඟවයි</string>
+    <string name="hide_status_bar_in_player_always">මේ ප්ලේයර් විලාසය හැමවිටම තත්ත්ව තීරුව සඟවයි</string>
+    <string name="together_show_qr">QR කේතය පෙන්වන්න</string>
+    <string name="together_qr_hint">අනෙක් දුරකථනයේ %1$s විවෘත කර “%2$s” තට්ටු කරන්න</string>
+    <string name="together_scan_qr">QR කේතය ස්කෑන් කරන්න</string>
+    <string name="together_scan_qr_desc">සත්කාරකයාගේ තිරයේ ඇති කේතයේ ඡායාරූපයක් ගන්න</string>
+    <string name="together_qr_not_found">ඡායාරූපයේ සැසි කේතයක් හමු නොවීය</string>
+    <string name="together_no_camera_app">කැමරා යෙදුමක් හමු නොවීය</string>
+    <string name="audio_path">ශ්‍රව්‍ය මාර්ගය</string>
+    <string name="audio_path_changed">bit-perfect නොවේ. වෙනස් කරන්නේ: %1$s</string>
+    <string name="audio_path_song">ගීතය</string>
+    <string name="audio_path_decoder">විකේතකය</string>
+    <string name="audio_path_processing">ශබ්ද සැකසීම</string>
+    <string name="audio_path_output">ප්‍රතිදානය</string>
+    <string name="audio_path_mixer">Android ශ්‍රව්‍ය මික්සරය</string>
+    <string name="audio_path_no_effects">ශබ්ද ප්‍රයෝග කිසිවක් සක්‍රිය නැත</string>
+    <string name="audio_path_offload">ශ්‍රව්‍ය චිපය විකේතනය කරයි</string>
+    <string name="audio_path_remote">ගීතය වෙනත් උපාංගයක ප්ලේ වන නිසා එහි ශ්‍රව්‍ය මාර්ගය නොදනී</string>
 </resources>

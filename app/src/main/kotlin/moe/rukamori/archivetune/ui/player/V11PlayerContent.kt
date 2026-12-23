@@ -772,6 +772,7 @@ private fun V11SeekSection(
         label = "v11TimeScale",
     )
     Column(modifier = Modifier.fillMaxWidth()) {
+        PlayerLyricLine(positionMs = sliderPosition ?: position, color = palette.onField)
         WavySliderExpressive(
             value = { smoothFraction.value },
             onValueChange = { fraction -> onSliderValueChange((fraction * duration.coerceAtLeast(0L)).toLong()) },

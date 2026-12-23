@@ -1236,8 +1236,8 @@
     <string name="usb_bit_perfect_status_no_volume">%1$s tiada kawalan kelantangan perkakasan. Hidupkan “Benarkan DAC tanpa kawalan kelantangan” untuk menggunakannya. Main balik menggunakan output standard.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s tidak dapat memainkan lagu ini secara bit-perfect. Main balik menggunakan output standard.</string>
     <string name="modules_session_verify">Sahkan sambungan</string>
-    <string name="modules_session_connected">Sambungan modul disahkan</string>
-    <string name="modules_session_failed">Pengesahan modul gagal atau telah tamat tempoh. Buka tetapan modul untuk mencuba lagi.</string>
+    <string name="modules_session_connected">Sambungan alat tambah disahkan</string>
+    <string name="modules_session_failed">Pengesahan alat tambah gagal atau telah tamat tempoh. Buka tetapan alat tambah untuk mencuba lagi.</string>
     <string name="enable_binimum_lyrics">Dayakan lirik Binimum</string>
     <string name="enable_lrcred_lyrics">Dayakan lirik lrc.red</string>
     <string name="show_lyrics_translation">Tunjukkan terjemahan</string>

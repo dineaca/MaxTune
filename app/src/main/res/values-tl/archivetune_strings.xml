@@ -997,7 +997,7 @@
     <string name="canvas_spotify">Spotify</string>
     <string name="canvas_spotify_desc">Gumagamit ng nakakonektang Spotify account mo</string>
     <string name="canvas_source_all">Lahat</string>
-    <string name="canvas_source_all_desc">Subukan ang BetterLyrics, Apple Music, TIDAL, pagkatapos Spotify</string>
+    <string name="canvas_source_all_desc">Subukan ang mga addon, BetterLyrics, Apple Music, TIDAL, pagkatapos Spotify</string>
     <string name="canvas_wifi_only">Wi-Fi lang ang gamitin</string>
     <string name="canvas_wifi_only_desc">I-off para payagan ang mobile data. Mananatiling available offline ang mga na-download na canvas.</string>
     <string name="canvas_provider_health">Kalagayan ng provider</string>
@@ -1163,4 +1163,25 @@
     <string name="sync_downloaded_playlists_desc">Ang mga bagong kanta sa mga playlist na na-download mo ay dina-download sa Wi-Fi. Walang binubura</string>
     <string name="skip_to_best_part">Lumaktaw sa pinakamagandang bahagi</string>
     <string name="best_part_not_found">Walang nahanap na pinakamagandang bahagi sa kantang ito</string>
+    <string name="player_lyric_line">Kasalukuyang linya ng lyrics sa player</string>
+    <string name="player_lyric_line_desc">Ipinapakita ang kinakantang linya sa itaas ng progress bar. I-tap ito para buksan ang lyrics</string>
+    <string name="hide_status_bar_in_player">Itago ang status bar sa player</string>
+    <string name="hide_status_bar_in_player_desc">Itinatago ang orasan, baterya at mga icon ng notification habang nakabukas ang full-screen na player</string>
+    <string name="hide_status_bar_in_player_always">Laging itinatago ng estilo ng player na ito ang status bar</string>
+    <string name="together_show_qr">Ipakita ang QR code</string>
+    <string name="together_qr_hint">Sa kabilang telepono, buksan ang %1$s at i-tap ang “%2$s”</string>
+    <string name="together_scan_qr">I-scan ang QR code</string>
+    <string name="together_scan_qr_desc">Kunan ng litrato ang code sa screen ng host</string>
+    <string name="together_qr_not_found">Walang nakitang code ng session sa litrato</string>
+    <string name="together_no_camera_app">Walang nakitang camera app</string>
+    <string name="audio_path">Daanan ng audio</string>
+    <string name="audio_path_changed">Hindi bit-perfect. Binago ng: %1$s</string>
+    <string name="audio_path_song">Kanta</string>
+    <string name="audio_path_decoder">Taga-decode</string>
+    <string name="audio_path_processing">Pagproseso ng tunog</string>
+    <string name="audio_path_output">Labasan</string>
+    <string name="audio_path_mixer">Audio mixer ng Android</string>
+    <string name="audio_path_no_effects">Walang naka-on na sound effect</string>
+    <string name="audio_path_offload">Dine-decode ng audio chip</string>
+    <string name="audio_path_remote">Tumutugtog ang kanta sa ibang device, kaya hindi alam ang daanan ng audio nito</string>
 </resources>

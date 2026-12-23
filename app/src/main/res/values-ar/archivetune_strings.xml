@@ -1033,7 +1033,7 @@
     <string name="canvas_spotify">Spotify</string>
     <string name="canvas_spotify_desc">يستخدم حسابك المتصل على Spotify</string>
     <string name="canvas_source_all">الكل</string>
-    <string name="canvas_source_all_desc">جرّب BetterLyrics ثم Apple Music ثم TIDAL ثم Spotify</string>
+    <string name="canvas_source_all_desc">جرّب الإضافات ثم BetterLyrics ثم Apple Music ثم TIDAL ثم Spotify</string>
     <string name="canvas_wifi_only">استخدام Wi-Fi فقط</string>
     <string name="canvas_wifi_only_desc">أوقف التفعيل للسماح ببيانات الجوال. تبقى الشاشات التفاعلية التي تم تنزيلها متاحة دون إنترنت.</string>
     <string name="canvas_provider_health">حالة المزودين</string>
@@ -1218,4 +1218,25 @@
     <string name="sync_downloaded_playlists_desc">تُنزَّل الأغاني الجديدة في قوائم التشغيل التي نزّلتها عبر Wi-Fi. لا يُحذف أي شيء</string>
     <string name="skip_to_best_part">الانتقال إلى أفضل مقطع</string>
     <string name="best_part_not_found">لم يُعثر على أفضل مقطع في هذه الأغنية</string>
+    <string name="player_lyric_line">سطر الكلمات الحالي في المشغل</string>
+    <string name="player_lyric_line_desc">يعرض السطر الذي يُغنّى الآن فوق شريط التقدم. اضغط عليه لفتح كلمات الأغنية</string>
+    <string name="hide_status_bar_in_player">إخفاء شريط الحالة في المشغل</string>
+    <string name="hide_status_bar_in_player_desc">يخفي الساعة والبطارية وأيقونات الإشعارات ما دام المشغل مفتوحًا بملء الشاشة</string>
+    <string name="hide_status_bar_in_player_always">نمط المشغل هذا يخفي شريط الحالة دائمًا</string>
+    <string name="together_show_qr">عرض رمز QR</string>
+    <string name="together_qr_hint">على الهاتف الآخر، افتح %1$s واضغط على ”%2$s“</string>
+    <string name="together_scan_qr">مسح رمز QR</string>
+    <string name="together_scan_qr_desc">التقط صورة للرمز الظاهر على شاشة المضيف</string>
+    <string name="together_qr_not_found">لم يُعثر على رمز جلسة في الصورة</string>
+    <string name="together_no_camera_app">لم يُعثر على تطبيق كاميرا</string>
+    <string name="audio_path">مسار الصوت</string>
+    <string name="audio_path_changed">ليس Bit-perfect. غيّره: %1$s</string>
+    <string name="audio_path_song">الأغنية</string>
+    <string name="audio_path_decoder">فك الترميز</string>
+    <string name="audio_path_processing">معالجة الصوت</string>
+    <string name="audio_path_output">الإخراج</string>
+    <string name="audio_path_mixer">مازج الصوت في Android</string>
+    <string name="audio_path_no_effects">لا توجد مؤثرات صوتية مفعّلة</string>
+    <string name="audio_path_offload">تفك شريحة الصوت الترميز</string>
+    <string name="audio_path_remote">الأغنية قيد التشغيل على جهاز آخر، لذلك مسار الصوت غير معروف</string>
 </resources>

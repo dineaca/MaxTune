@@ -156,10 +156,14 @@ AI is used for lyrics translation and Top mixes.
 - Search results can be sorted by relevance, views, name, artist, duration or year, in either direction.
 - Four new home screen widgets: *Now playing*, *Mini player*, *Up next* and *Recently played*, and every existing widget has a new design.
 - A new *Kinetic* player style colors the player from the artwork, lets you swipe the artwork to change songs, and keeps queue, lyrics, like, add to playlist and the sleep timer in one toolbar.
-- A song's details screen and song lists show where the song was played from: YouTube, a module with the service it used, or a local file.
+- A song's details screen and song lists show where the song was played from: YouTube, an addon with the service it used, or a local file.
 - *Skip to best part* jumps to the part of a song that listeners replay most, or to its chorus.
 - Autoplay and radio skip songs you played recently, and *Keep screen on in the player* stops the screen from turning off while you listen.
 - Songs played offline are scrobbled to Last.fm, Libre.fm and ListenBrainz with their original time once you are back online.
+- *Current lyric line in the player* shows the line being sung above the progress bar in every player style, and a tap on it opens the full lyrics.
+- *Hide status bar in the player* gives the full-screen player the whole screen.
+- Friends join a Music Together session by scanning its QR code.
+- *Audio path* shows how a song gets to your headphones, from its format and decoder to the output, and what changes the sound on the way.
 
 </details>
 
@@ -189,13 +193,13 @@ AI is used for lyrics translation and Top mixes.
 </details>
 
 <details>
-<summary><b>🧩 Modules</b></summary>
+<summary><b>🧩 Addons</b></summary>
 
-- Install external providers from the built-in *Default catalog*, a file, a URL or your own catalogs, using the ArchiveTune module format.
-- Enabled modules are tried in your chosen order to play and download songs before YouTube, and can also supply lyrics, track details and canvas.
-- Each module has its own settings and connection diagnostics, is managed and updated from the module list, and is included in backups. A module with a problem shows what went wrong in the module list, with *Show details* for the technical details.
-- *Add module URL* adds a single module, or an HTTP addon by its HTTPS address, and *Add catalog URL* adds a list of modules. Both also work with modules, addons and module lists made for BitChord.
-- Modules are searched side by side, and *Module audio quality* sets the quality requested from modules without a quality setting of their own.
+- Install addons from the built-in *Default catalog*, a file, a URL or your own catalogs. ArchiveTune modules work as addons.
+- Enabled addons are tried in your chosen order to play and download songs before YouTube, and can also supply lyrics, track details and canvas.
+- Each addon has its own settings and connection diagnostics, is managed and updated from the addon list, and is included in backups. An addon with a problem shows what went wrong in the addon list, with *Show details* for the technical details.
+- *Add addon URL* adds a single addon, including an HTTP addon by its HTTPS address, and *Add catalog URL* adds a list of addons. Those made for BitChord work too.
+- Addons are searched side by side, and *Addon audio quality* sets the quality requested from addons without a quality setting of their own.
 
 </details>
 
@@ -220,7 +224,7 @@ AI is used for lyrics translation and Top mixes.
         <li>Next-song cache <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>Unplayable songs skipped right away and marked with the reason <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>Music videos played as their official audio <img src="assets/new-badge.svg" height="18" alt="New"></li>
-        <li>Modules for external audio, lyrics, track details and canvas <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Addons for external audio, lyrics, track details and canvas <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>Song source shown in song details and lists <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>Autoplay and radio without recently played songs <img src="assets/new-badge.svg" height="18" alt="New"></li>
       </ul>
@@ -237,6 +241,7 @@ AI is used for lyrics translation and Top mixes.
         <li>SponsorBlock segment skipping with a custom server</li>
         <li>Cached songs upgraded to Premium quality with a Premium account <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>Bit-perfect output to USB DACs <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Audio path from the file to your headphones <img src="assets/new-badge.svg" height="18" alt="New"></li>
       </ul>
     </td>
   </tr>
@@ -251,6 +256,7 @@ AI is used for lyrics translation and Top mixes.
         <li>Lyrics of upcoming songs loaded in advance</li>
         <li>Word-by-word lyrics from Binimum and lrc.red <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>Lyrics source shown, with links to Unison pages <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Current lyric line in the player <img src="assets/new-badge.svg" height="18" alt="New"></li>
       </ul>
     </td>
     <td width="50%" valign="top">
@@ -307,6 +313,7 @@ AI is used for lyrics translation and Top mixes.
         <li>Offline like and history sync, "Liked more songs" <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>Automatic Spotify playlist sync on app start <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>Offline scrobbles sent once you are back online <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Join Music Together by QR code <img src="assets/new-badge.svg" height="18" alt="New"></li>
       </ul>
     </td>
     <td width="50%" valign="top">
@@ -335,6 +342,7 @@ AI is used for lyrics translation and Top mixes.
         <li>App language picker with search <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>Kinetic player style with swipeable artwork <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>Screen kept on in the player <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Status bar hidden in the player <img src="assets/new-badge.svg" height="18" alt="New"></li>
       </ul>
     </td>
     <td width="50%" valign="top">

@@ -997,7 +997,7 @@
     <string name="canvas_spotify">Spotify</string>
     <string name="canvas_spotify_desc">قوشولموش Spotify حسابینیزدان ایستیفاده ائدیر</string>
     <string name="canvas_source_all">هامیسی</string>
-    <string name="canvas_source_all_desc">اول BetterLyrics، Apple Music، TIDAL، سونرا Spotify سینانیر</string>
+    <string name="canvas_source_all_desc">اول افزونه‌لر، BetterLyrics، Apple Music، TIDAL، سونرا Spotify سینانیر</string>
     <string name="canvas_wifi_only">یالنیز Wi-Fi ایستیفاده ائت</string>
     <string name="canvas_wifi_only_desc">موبایل اینترنته ایجازه وئرمک اۆچون سؤندورون. یوکلنمیش کانواسلار افلاین مؤوجود قالیر.</string>
     <string name="canvas_provider_health">تأمینچی وضعیتی</string>
@@ -1163,4 +1163,25 @@
     <string name="sync_downloaded_playlists_desc">یوکله‌دیگینیز پلی‌لیستلره آرتیریلان یئنی ماهنیلار Wi-Fi ایله یوکلنیر. هئچ نه سیلینمیر</string>
     <string name="skip_to_best_part">ان یاخشی حیصه‌یه کئچ</string>
     <string name="best_part_not_found">بو ماهنی اوچون ان یاخشی حیصه تاپیلمادی</string>
+    <string name="player_lyric_line">پلیئرده ایندیکی آهنگ سطری</string>
+    <string name="player_lyric_line_desc">اوخونان سطری ایره‌لیله‌مه چوبوغونون اوستونده گؤستریر. آهنگ سؤزلرینی آچماق اوچون اونا توخونون</string>
+    <string name="hide_status_bar_in_player">پلیئرده وضعیت چوبوغونو گیزلت</string>
+    <string name="hide_status_bar_in_player_desc">تام اکران پلیئر آچیق اولاندا ساعاتی، باتری‌نی و بیلدیریش آیکونلارینی گیزلدیر</string>
+    <string name="hide_status_bar_in_player_always">بو پلیئر اوسلوبو وضعیت چوبوغونو همیشه گیزلدیر</string>
+    <string name="together_show_qr">QR کودونو گؤستر</string>
+    <string name="together_qr_hint">او بیری تلفوندا %1$s بؤلومونو آچین و «%2$s» دویمه‌سینه توخونون</string>
+    <string name="together_scan_qr">QR کودونو اسکن ائت</string>
+    <string name="together_scan_qr_desc">میزبانین اکرانینداکی کودون شکلینی چکین</string>
+    <string name="together_qr_not_found">شکیلده سئانس کودو تاپیلمادی</string>
+    <string name="together_no_camera_app">دوربین برنامه‌سی تاپیلمادی</string>
+    <string name="audio_path">سس یولو</string>
+    <string name="audio_path_changed">بیت‌پرفکت دئییل. دَییشدیرن: %1$s</string>
+    <string name="audio_path_song">آهنگ</string>
+    <string name="audio_path_decoder">دیکودر</string>
+    <string name="audio_path_processing">سس ایشله‌مه‌سی</string>
+    <string name="audio_path_output">چیخیش</string>
+    <string name="audio_path_mixer">Android سس میکسری</string>
+    <string name="audio_path_no_effects">هئچ بیر سس افکتی آچیق دئییل</string>
+    <string name="audio_path_offload">سس چیپی دیکود ائدیر</string>
+    <string name="audio_path_remote">آهنگ باشقا جهازدا چالینیر، اونا گؤره سس یولو بللی دئییل</string>
 </resources>

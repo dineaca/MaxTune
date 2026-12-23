@@ -997,7 +997,7 @@
     <string name="canvas_spotify">Spotify</string>
     <string name="canvas_spotify_desc">Använder ditt anslutna Spotify-konto</string>
     <string name="canvas_source_all">Alla</string>
-    <string name="canvas_source_all_desc">Prova BetterLyrics, Apple Music, TIDAL och därefter Spotify</string>
+    <string name="canvas_source_all_desc">Prova tillägg, BetterLyrics, Apple Music, TIDAL och därefter Spotify</string>
     <string name="canvas_wifi_only">Använd endast Wi-Fi</string>
     <string name="canvas_wifi_only_desc">Stäng av för att tillåta mobildata. Nedladdade canvas-videor finns kvar offline.</string>
     <string name="canvas_provider_health">Leverantörens status</string>
@@ -1163,4 +1163,25 @@
     <string name="sync_downloaded_playlists_desc">Nya låtar i spellistor du har laddat ned laddas ned via Wi-Fi. Inget tas bort</string>
     <string name="skip_to_best_part">Hoppa till bästa delen</string>
     <string name="best_part_not_found">Ingen bästa del hittades för den här låten</string>
+    <string name="player_lyric_line">Aktuell låttextrad i spelaren</string>
+    <string name="player_lyric_line_desc">Visar raden som sjungs ovanför förloppsindikatorn. Tryck på den för att öppna låttexten</string>
+    <string name="hide_status_bar_in_player">Dölj statusfältet i spelaren</string>
+    <string name="hide_status_bar_in_player_desc">Döljer klockan, batteriet och aviseringsikonerna medan helskärmsspelaren är öppen</string>
+    <string name="hide_status_bar_in_player_always">Den här spelarstilen döljer alltid statusfältet</string>
+    <string name="together_show_qr">Visa QR-kod</string>
+    <string name="together_qr_hint">Öppna %1$s på den andra telefonen och tryck på ”%2$s”</string>
+    <string name="together_scan_qr">Skanna QR-kod</string>
+    <string name="together_scan_qr_desc">Ta ett foto av koden på värdens skärm</string>
+    <string name="together_qr_not_found">Ingen sessionskod hittades på fotot</string>
+    <string name="together_no_camera_app">Ingen kameraapp hittades</string>
+    <string name="audio_path">Ljudets väg</string>
+    <string name="audio_path_changed">Inte bitperfekt. Ändras av: %1$s</string>
+    <string name="audio_path_song">Låt</string>
+    <string name="audio_path_decoder">Avkodare</string>
+    <string name="audio_path_processing">Ljudbearbetning</string>
+    <string name="audio_path_output">Utgång</string>
+    <string name="audio_path_mixer">Androids ljudmixer</string>
+    <string name="audio_path_no_effects">Inga ljudeffekter är på</string>
+    <string name="audio_path_offload">Avkodas av ljudkretsen</string>
+    <string name="audio_path_remote">Låten spelas på en annan enhet, så ljudets väg är inte känd</string>
 </resources>

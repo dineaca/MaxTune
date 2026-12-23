@@ -1253,8 +1253,8 @@
     <string name="usb_bit_perfect_status_no_volume">%1$s ne xwedî kontrola dengê ya hardware ye. Ji bo bikaranîna wê «Destûrê bide DAC-ên bê kontrola dengê» çalak bike. Lêdan derketina standard bikar tîne.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s nikare vê stranê bi awayê bit-perfect lê bide. Lêdan derketina standard bikar tîne.</string>
     <string name="modules_session_verify">Girêdanê piştrast bike</string>
-    <string name="modules_session_connected">Girêdana modûlê hate piştrastkirin</string>
-    <string name="modules_session_failed">Piştrastkirina modûlê bi ser neket an jî dema wê qediya. Ji bo dîsa biceribînî, mîhengên modûlê veke.</string>
+    <string name="modules_session_connected">Girêdana pêvekê hate piştrastkirin</string>
+    <string name="modules_session_failed">Piştrastkirina pêvekê bi ser neket an jî dema wê qediya. Ji bo dîsa biceribînî, mîhengên pêvekê veke.</string>
     <string name="enable_binimum_lyrics">Gotinên stranê yên Binimum çalak bike</string>
     <string name="enable_lrcred_lyrics">Gotinên stranê yên lrc.red çalak bike</string>
     <string name="show_lyrics_translation">Wergerê nîşan bide</string>

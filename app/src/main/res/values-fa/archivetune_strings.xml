@@ -997,7 +997,7 @@
     <string name="canvas_spotify">Spotify</string>
     <string name="canvas_spotify_desc">از حساب Spotify متصل‌شده شما استفاده می‌کند</string>
     <string name="canvas_source_all">همه</string>
-    <string name="canvas_source_all_desc">به‌ترتیب BetterLyrics، Apple Music، TIDAL و سپس Spotify را امتحان می‌کند</string>
+    <string name="canvas_source_all_desc">به‌ترتیب افزونه‌ها، BetterLyrics، Apple Music، TIDAL و سپس Spotify را امتحان می‌کند</string>
     <string name="canvas_wifi_only">فقط با Wi-Fi</string>
     <string name="canvas_wifi_only_desc">برای اجازه استفاده از داده تلفن همراه خاموش کنید. کنواس‌های دانلودشده به‌صورت آفلاین در دسترس می‌مانند.</string>
     <string name="canvas_provider_health">وضعیت ارائه‌دهندگان</string>
@@ -1163,4 +1163,25 @@
     <string name="sync_downloaded_playlists_desc">آهنگ‌های جدید لیست‌های پخشی که دانلود کرده‌اید با Wi-Fi دانلود می‌شوند. چیزی حذف نمی‌شود</string>
     <string name="skip_to_best_part">رفتن به بهترین بخش</string>
     <string name="best_part_not_found">بهترین بخش این آهنگ پیدا نشد</string>
+    <string name="player_lyric_line">خط فعلی ترانه در پخش‌کننده</string>
+    <string name="player_lyric_line_desc">خطی را که در حال خوانده شدن است بالای نوار پیشرفت نشان می‌دهد. برای باز کردن متن ترانه روی آن بزنید</string>
+    <string name="hide_status_bar_in_player">پنهان کردن نوار وضعیت در پخش‌کننده</string>
+    <string name="hide_status_bar_in_player_desc">تا وقتی پخش‌کننده تمام‌صفحه باز است، ساعت، باتری و نمادهای اعلان را پنهان می‌کند</string>
+    <string name="hide_status_bar_in_player_always">این سبک پخش‌کننده همیشه نوار وضعیت را پنهان می‌کند</string>
+    <string name="together_show_qr">نمایش کد QR</string>
+    <string name="together_qr_hint">در گوشی دیگر، %1$s را باز کنید و روی «%2$s» بزنید</string>
+    <string name="together_scan_qr">اسکن کد QR</string>
+    <string name="together_scan_qr_desc">از کد روی صفحه میزبان عکس بگیرید</string>
+    <string name="together_qr_not_found">کد جلسه‌ای در عکس پیدا نشد</string>
+    <string name="together_no_camera_app">برنامه دوربین پیدا نشد</string>
+    <string name="audio_path">مسیر صدا</string>
+    <string name="audio_path_changed">بیت‌پرفکت نیست. تغییردهنده: %1$s</string>
+    <string name="audio_path_song">آهنگ</string>
+    <string name="audio_path_decoder">رمزگشا</string>
+    <string name="audio_path_processing">پردازش صدا</string>
+    <string name="audio_path_output">خروجی</string>
+    <string name="audio_path_mixer">میکسر صدای Android</string>
+    <string name="audio_path_no_effects">هیچ جلوه صوتی روشن نیست</string>
+    <string name="audio_path_offload">رمزگشایی با تراشه صوتی</string>
+    <string name="audio_path_remote">آهنگ در دستگاه دیگری پخش می‌شود، بنابراین مسیر صدای آن مشخص نیست</string>
 </resources>

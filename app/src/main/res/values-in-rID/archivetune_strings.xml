@@ -770,7 +770,7 @@
     <string name="canvas_spotify">Spotify</string>
     <string name="canvas_spotify_desc">Menggunakan akun Spotify yang terhubung</string>
     <string name="canvas_source_all">Semua</string>
-    <string name="canvas_source_all_desc">Coba modul, BetterLyrics, Apple Music, TIDAL, lalu Spotify</string>
+    <string name="canvas_source_all_desc">Coba add-on, BetterLyrics, Apple Music, TIDAL, lalu Spotify</string>
     <string name="canvas_wifi_only">Gunakan Wi-Fi saja</string>
     <string name="canvas_wifi_only_desc">Matikan untuk mengizinkan data seluler. Kanvas yang diunduh tetap tersedia secara offline.</string>
     <string name="canvas_provider_health">Kesehatan penyedia</string>
@@ -1149,4 +1149,25 @@
     <string name="sync_downloaded_playlists_desc">Lagu baru di playlist yang Anda unduh akan diunduh lewat Wi-Fi. Tidak ada yang dihapus</string>
     <string name="skip_to_best_part">Lompat ke bagian terbaik</string>
     <string name="best_part_not_found">Bagian terbaik lagu ini tidak ditemukan</string>
+    <string name="player_lyric_line">Baris lirik saat ini di pemutar</string>
+    <string name="player_lyric_line_desc">Menampilkan baris yang sedang dinyanyikan di atas bilah progres. Ketuk untuk membuka lirik</string>
+    <string name="hide_status_bar_in_player">Sembunyikan bilah status di pemutar</string>
+    <string name="hide_status_bar_in_player_desc">Menyembunyikan jam, baterai, dan ikon notifikasi selama pemutar layar penuh terbuka</string>
+    <string name="hide_status_bar_in_player_always">Gaya pemutar ini selalu menyembunyikan bilah status</string>
+    <string name="together_show_qr">Tampilkan kode QR</string>
+    <string name="together_qr_hint">Di ponsel lain, buka %1$s lalu ketuk “%2$s”</string>
+    <string name="together_scan_qr">Pindai kode QR</string>
+    <string name="together_scan_qr_desc">Ambil foto kode di layar tuan rumah</string>
+    <string name="together_qr_not_found">Tidak ada kode sesi yang ditemukan di foto</string>
+    <string name="together_no_camera_app">Aplikasi kamera tidak ditemukan</string>
+    <string name="audio_path">Jalur audio</string>
+    <string name="audio_path_changed">Bukan bit-perfect. Diubah oleh: %1$s</string>
+    <string name="audio_path_song">Lagu</string>
+    <string name="audio_path_decoder">Dekoder</string>
+    <string name="audio_path_processing">Pemrosesan suara</string>
+    <string name="audio_path_output">Keluaran</string>
+    <string name="audio_path_mixer">Mixer audio Android</string>
+    <string name="audio_path_no_effects">Tidak ada efek suara yang aktif</string>
+    <string name="audio_path_offload">Didekode oleh chip audio</string>
+    <string name="audio_path_remote">Lagu diputar di perangkat lain, jadi jalur audionya tidak diketahui</string>
 </resources>

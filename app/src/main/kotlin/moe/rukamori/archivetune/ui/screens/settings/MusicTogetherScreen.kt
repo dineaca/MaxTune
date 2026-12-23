@@ -9,25 +9,32 @@
 
 package moe.rukamori.archivetune.ui.screens.settings
 
+import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -40,10 +47,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -74,21 +83,32 @@ import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.content.FileProvider
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
@@ -96,6 +116,7 @@ import androidx.window.core.layout.WindowSizeClass
 import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
 import moe.rukamori.archivetune.LocalPlayerConnection
 import moe.rukamori.archivetune.R
+import moe.rukamori.archivetune.together.TogetherQrCode
 import moe.rukamori.archivetune.ui.component.TextFieldDialog
 import moe.rukamori.archivetune.ui.utils.appBarScrollBehavior
 import moe.rukamori.archivetune.ui.utils.backToMain
@@ -114,6 +135,8 @@ import moe.rukamori.archivetune.viewmodels.MusicTogetherSessionShareUiModel
 import moe.rukamori.archivetune.viewmodels.MusicTogetherStatusUiModel
 import moe.rukamori.archivetune.viewmodels.MusicTogetherUiModel
 import moe.rukamori.archivetune.viewmodels.MusicTogetherViewModel
+import java.io.File
+import kotlin.math.floor
 import moe.rukamori.archivetune.ui.component.IconButton as AtIconButton
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -561,6 +584,11 @@ private fun SessionShareCard(
     onCopy: (Int, String) -> Unit,
     onShare: (String) -> Unit,
 ) {
+    var showQrCode by rememberSaveable { mutableStateOf(false) }
+    if (showQrCode) {
+        SessionQrDialog(qrValue = sessionShare.qrValue, onDismiss = { showQrCode = false })
+    }
+
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.large,
@@ -582,7 +610,19 @@ private fun SessionShareCard(
                 maxLines = sessionShare.maxLines,
                 overflow = TextOverflow.Ellipsis,
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(MusicTogetherSpacing.xs)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(MusicTogetherSpacing.xs)) {
+                FilledTonalButton(
+                    onClick = { showQrCode = true },
+                    shapes = ButtonDefaults.shapes(),
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.qr_code),
+                        contentDescription = null,
+                        modifier = Modifier.size(16.dp),
+                    )
+                    Spacer(Modifier.width(MusicTogetherSpacing.xs))
+                    Text(text = stringResource(R.string.together_show_qr))
+                }
                 FilledTonalButton(
                     onClick = { onCopy(sessionShare.labelResId, sessionShare.value) },
                     shapes = ButtonDefaults.shapes(),
@@ -610,6 +650,70 @@ private fun SessionShareCard(
             }
         }
     }
+}
+
+@Composable
+private fun SessionQrDialog(
+    qrValue: String,
+    onDismiss: () -> Unit,
+) {
+    val description = stringResource(R.string.together_show_qr)
+    val modules = remember(qrValue) { TogetherQrCode.encode(qrValue) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        confirmButton = {
+            TextButton(onClick = onDismiss, shapes = ButtonDefaults.shapes()) {
+                Text(text = stringResource(R.string.close))
+            }
+        },
+        title = { Text(text = stringResource(R.string.music_together)) },
+        text = {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(MusicTogetherSpacing.sm),
+                modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
+            ) {
+                Canvas(
+                    modifier =
+                        Modifier
+                            .widthIn(max = 280.dp)
+                            .fillMaxWidth()
+                            .aspectRatio(1f)
+                            .clip(MaterialTheme.shapes.large)
+                            .background(Color.White)
+                            .padding(MusicTogetherSpacing.md)
+                            .semantics {
+                                contentDescription = description
+                                role = Role.Image
+                            },
+                ) {
+                    val cell = floor(size.minDimension / modules.size).coerceAtLeast(1f)
+                    val start = (size.minDimension - cell * modules.size) / 2f
+                    for (y in 0 until modules.size) {
+                        for (x in 0 until modules.size) {
+                            if (modules.isDark(x, y)) {
+                                drawRect(
+                                    color = Color.Black,
+                                    topLeft = Offset(start + x * cell, start + y * cell),
+                                    size = Size(cell, cell),
+                                )
+                            }
+                        }
+                    }
+                }
+                Text(
+                    text =
+                        stringResource(
+                            R.string.together_qr_hint,
+                            stringResource(R.string.music_together),
+                            stringResource(R.string.together_scan_qr),
+                        ),
+                    style = MaterialTheme.typography.bodyMedium,
+                    textAlign = TextAlign.Center,
+                )
+            }
+        },
+    )
 }
 
 @Composable
@@ -774,6 +878,15 @@ private fun JoinControlsCard(
     join: MusicTogetherJoinUiModel,
     viewModel: MusicTogetherViewModel,
 ) {
+    val context = LocalContext.current
+    val hasCamera = remember(context) { context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY) }
+    val qrPhoto = remember(context) { File(context.cacheDir, "together_qr.jpg") }
+    val scanLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { taken ->
+            if (taken) viewModel.joinFromQrPhoto(qrPhoto) else qrPhoto.delete()
+        }
+    val canEnterInvitation = !join.disabled && !join.joining && !join.joined && !join.waitingApproval
+
     SectionCard(
         iconResId = R.drawable.multi_user,
         titleResId = R.string.together_join_section,
@@ -807,8 +920,30 @@ private fun JoinControlsCard(
             titleResId = R.string.join_session,
             subtitle = join.input.trim().ifBlank { stringResource(join.hintResId) },
             subtitleMaxLines = 2,
-            onClick = if (!join.disabled && !join.joining && !join.joined && !join.waitingApproval) viewModel::openJoinDialog else null,
+            onClick = if (canEnterInvitation) viewModel::openJoinDialog else null,
         )
+        if (hasCamera) {
+            SettingsRow(
+                iconResId = R.drawable.qr_code,
+                titleResId = R.string.together_scan_qr,
+                subtitle = stringResource(R.string.together_scan_qr_desc),
+                subtitleMaxLines = 2,
+                onClick =
+                    if (canEnterInvitation) {
+                        {
+                            try {
+                                scanLauncher.launch(
+                                    FileProvider.getUriForFile(context, "${context.packageName}.FileProvider", qrPhoto),
+                                )
+                            } catch (_: ActivityNotFoundException) {
+                                AppToast.show(context, R.string.together_no_camera_app, Toast.LENGTH_SHORT)
+                            }
+                        }
+                    } else {
+                        null
+                    },
+            )
+        }
         FilledTonalButton(
             enabled = join.canJoin,
             onClick = viewModel::joinSession,

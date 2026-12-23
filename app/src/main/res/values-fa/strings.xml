@@ -1254,8 +1254,8 @@
     <string name="usb_bit_perfect_status_no_volume">%1$s کنترل صدای سخت‌افزاری ندارد. برای استفاده از آن، «اجازه به DACهای بدون کنترل صدا» را روشن کنید. پخش از خروجی استاندارد استفاده می‌کند.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s نمی‌تواند این آهنگ را به‌صورت بیت‌پرفکت پخش کند. پخش از خروجی استاندارد استفاده می‌کند.</string>
     <string name="modules_session_verify">تأیید اتصال</string>
-    <string name="modules_session_connected">اتصال ماژول تأیید شد</string>
-    <string name="modules_session_failed">تأیید ماژول ناموفق بود یا منقضی شد. برای تلاش دوباره، تنظیمات ماژول را باز کنید.</string>
+    <string name="modules_session_connected">اتصال افزونه تأیید شد</string>
+    <string name="modules_session_failed">تأیید افزونه ناموفق بود یا منقضی شد. برای تلاش دوباره، تنظیمات افزونه را باز کنید.</string>
     <string name="enable_binimum_lyrics">فعال‌سازی ترانه Binimum</string>
     <string name="enable_lrcred_lyrics">فعال‌سازی ترانه lrc.red</string>
     <string name="show_lyrics_translation">نمایش ترجمه</string>

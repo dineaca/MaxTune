@@ -1323,8 +1323,8 @@
     <string name="usb_bit_perfect_status_no_volume">لا يحتوي %1$s على تحكم مادي في مستوى الصوت. فعّل «السماح بأجهزة DAC بدون تحكم في مستوى الصوت» لاستخدامه. يستخدم التشغيل الإخراج القياسي.</string>
     <string name="usb_bit_perfect_status_fallback">لا يستطيع %1$s تشغيل هذا المقطع بنمط Bit-perfect. يستخدم التشغيل الإخراج القياسي.</string>
     <string name="modules_session_verify">التحقق من الاتصال</string>
-    <string name="modules_session_connected">تم التحقق من اتصال الوحدة</string>
-    <string name="modules_session_failed">فشل التحقق من الوحدة أو انتهت صلاحيته. افتح إعدادات الوحدة وحاول مرة أخرى.</string>
+    <string name="modules_session_connected">تم التحقق من اتصال الإضافة</string>
+    <string name="modules_session_failed">فشل التحقق من الإضافة أو انتهت صلاحيته. افتح إعدادات الإضافة وحاول مرة أخرى.</string>
     <string name="enable_binimum_lyrics">تفعيل كلمات Binimum</string>
     <string name="enable_lrcred_lyrics">تفعيل كلمات lrc.red</string>
     <string name="show_lyrics_translation">إظهار الترجمة</string>

@@ -1255,8 +1255,8 @@
     <string name="usb_bit_perfect_status_no_volume">%1$s-मध्ये यान्त्रिक-ध्वनिमात्रा-नियन्त्रणं नास्ति। तस्य उपयोगाय “ध्वनिमात्रा-नियन्त्रणरहितान् DAC अनुमन्यताम्” सक्रियं करोतु। वादनं मानक-निर्गमम् उपयुङ्क्ते।</string>
     <string name="usb_bit_perfect_status_fallback">%1$s एतत् गीतं बिट्-परिपूर्णरूपेण वादयितुं न शक्नोति। वादनं मानक-निर्गमम् उपयुङ्क्ते।</string>
     <string name="modules_session_verify">सम्पर्कं सत्यापयतु</string>
-    <string name="modules_session_connected">मॉड्यूल्-सम्पर्कः सत्यापितः</string>
-    <string name="modules_session_failed">मॉड्यूल्-सत्यापनं विफलम् अथवा समाप्तम्। पुनः प्रयत्नाय मॉड्यूल्-विन्यासान् उद्घाटयतु।</string>
+    <string name="modules_session_connected">योजक-सम्पर्कः सत्यापितः</string>
+    <string name="modules_session_failed">योजक-सत्यापनं विफलम् अथवा समाप्तम्। पुनः प्रयत्नाय योजक-विन्यासान् उद्घाटयतु।</string>
     <string name="enable_binimum_lyrics">Binimum गीतपङ्क्तीः सक्रियाः करोतु</string>
     <string name="enable_lrcred_lyrics">lrc.red गीतपङ्क्तीः सक्रियाः करोतु</string>
     <string name="show_lyrics_translation">अनुवादं दर्शयतु</string>

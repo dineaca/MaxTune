@@ -1288,8 +1288,8 @@
     <string name="usb_bit_perfect_status_no_volume">У %1$s нет аппаратной регулировки громкости. Чтобы использовать его, включите «Разрешить DAC без регулировки громкости». Воспроизведение идёт через стандартный вывод.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s не может воспроизвести этот трек в режиме bit-perfect. Воспроизведение идёт через стандартный вывод.</string>
     <string name="modules_session_verify">Проверить подключение</string>
-    <string name="modules_session_connected">Подключение модуля подтверждено</string>
-    <string name="modules_session_failed">Не удалось проверить модуль, или срок проверки истёк. Откройте настройки модуля и повторите попытку.</string>
+    <string name="modules_session_connected">Подключение дополнения подтверждено</string>
+    <string name="modules_session_failed">Не удалось проверить дополнение, или срок проверки истёк. Откройте настройки дополнения и повторите попытку.</string>
     <string name="enable_binimum_lyrics">Включить тексты Binimum</string>
     <string name="enable_lrcred_lyrics">Включить тексты lrc.red</string>
     <string name="show_lyrics_translation">Показывать перевод</string>

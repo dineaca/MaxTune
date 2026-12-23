@@ -1004,7 +1004,7 @@
     <string name="canvas_spotify">Spotify</string>
     <string name="canvas_spotify_desc">Usa a tua conta do Spotify ligada</string>
     <string name="canvas_source_all">Tudo</string>
-    <string name="canvas_source_all_desc">Tenta BetterLyrics, Apple Music, TIDAL e depois Spotify</string>
+    <string name="canvas_source_all_desc">Tenta os suplementos, BetterLyrics, Apple Music, TIDAL e depois Spotify</string>
     <string name="canvas_wifi_only">Usar apenas Wi-Fi</string>
     <string name="canvas_wifi_only_desc">Desativa para permitir dados móveis. Os canvas transferidos continuam disponíveis offline.</string>
     <string name="canvas_provider_health">Estado dos provedores</string>
@@ -1173,4 +1173,25 @@
     <string name="sync_downloaded_playlists_desc">As músicas novas das listas que transferiste são transferidas por Wi-Fi. Nada é eliminado</string>
     <string name="skip_to_best_part">Ir para a melhor parte</string>
     <string name="best_part_not_found">Não foi encontrada a melhor parte desta música</string>
+    <string name="player_lyric_line">Linha atual da letra no reprodutor</string>
+    <string name="player_lyric_line_desc">Mostra a linha que está a ser cantada por cima da barra de progresso. Toque nela para abrir a letra</string>
+    <string name="hide_status_bar_in_player">Ocultar a barra de estado no reprodutor</string>
+    <string name="hide_status_bar_in_player_desc">Oculta o relógio, a bateria e os ícones de notificações enquanto o reprodutor em ecrã inteiro estiver aberto</string>
+    <string name="hide_status_bar_in_player_always">Este estilo de reprodutor oculta sempre a barra de estado</string>
+    <string name="together_show_qr">Mostrar código QR</string>
+    <string name="together_qr_hint">No outro telemóvel, abra %1$s e toque em “%2$s”</string>
+    <string name="together_scan_qr">Ler código QR</string>
+    <string name="together_scan_qr_desc">Tire uma foto ao código no ecrã do anfitrião</string>
+    <string name="together_qr_not_found">Nenhum código de sessão encontrado na foto</string>
+    <string name="together_no_camera_app">Nenhuma aplicação de câmara encontrada</string>
+    <string name="audio_path">Percurso do áudio</string>
+    <string name="audio_path_changed">Não é bit-perfect. Alterado por: %1$s</string>
+    <string name="audio_path_song">Música</string>
+    <string name="audio_path_decoder">Descodificador</string>
+    <string name="audio_path_processing">Processamento do som</string>
+    <string name="audio_path_output">Saída</string>
+    <string name="audio_path_mixer">Misturador de áudio do Android</string>
+    <string name="audio_path_no_effects">Nenhum efeito sonoro ligado</string>
+    <string name="audio_path_offload">Descodificado pelo chip de áudio</string>
+    <string name="audio_path_remote">A música está a tocar noutro dispositivo, por isso o percurso do áudio não é conhecido</string>
 </resources>

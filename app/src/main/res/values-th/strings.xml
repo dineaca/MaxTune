@@ -1238,8 +1238,8 @@
     <string name="usb_bit_perfect_status_no_volume">%1$s ไม่มีการควบคุมระดับเสียงฮาร์ดแวร์ เปิด “อนุญาต DAC ที่ไม่มีการควบคุมระดับเสียง” เพื่อใช้งาน การเล่นใช้เอาต์พุตมาตรฐาน</string>
     <string name="usb_bit_perfect_status_fallback">%1$s ไม่สามารถเล่นแทร็กนี้แบบ bit-perfect ได้ การเล่นใช้เอาต์พุตมาตรฐาน</string>
     <string name="modules_session_verify">ยืนยันการเชื่อมต่อ</string>
-    <string name="modules_session_connected">ยืนยันการเชื่อมต่อโมดูลแล้ว</string>
-    <string name="modules_session_failed">การยืนยันโมดูลล้มเหลวหรือหมดอายุ เปิดการตั้งค่าโมดูลเพื่อลองอีกครั้ง</string>
+    <string name="modules_session_connected">ยืนยันการเชื่อมต่อส่วนเสริมแล้ว</string>
+    <string name="modules_session_failed">การยืนยันส่วนเสริมล้มเหลวหรือหมดอายุ เปิดการตั้งค่าส่วนเสริมเพื่อลองอีกครั้ง</string>
     <string name="enable_binimum_lyrics">เปิดใช้งานเนื้อเพลง Binimum</string>
     <string name="enable_lrcred_lyrics">เปิดใช้งานเนื้อเพลง lrc.red</string>
     <string name="show_lyrics_translation">แสดงคำแปล</string>

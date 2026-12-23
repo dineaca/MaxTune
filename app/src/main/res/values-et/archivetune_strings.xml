@@ -998,7 +998,7 @@
     <string name="canvas_spotify">Spotify</string>
     <string name="canvas_spotify_desc">Kasutab sinu ühendatud Spotify kasutajakontot</string>
     <string name="canvas_source_all">Kõik</string>
-    <string name="canvas_source_all_desc">Proovi BetterLyricsit, Apple Musicut, TIDALit ja seejärel Spotifyd</string>
+    <string name="canvas_source_all_desc">Proovi lisandmooduleid, BetterLyricsit, Apple Musicut, TIDALit ja seejärel Spotifyd</string>
     <string name="canvas_wifi_only">Kasuta ainult Wi-Fi-t</string>
     <string name="canvas_wifi_only_desc">Mobiilse andmeside lubamiseks lülita välja. Allalaaditud lõuendid jäävad kättesaadavaks ka võrguühenduseta.</string>
     <string name="canvas_provider_health">Pakkuja seisund</string>
@@ -1164,4 +1164,25 @@
     <string name="sync_downloaded_playlists_desc">Allalaaditud esitusloenditesse lisatud uued lood laaditakse alla Wi-Fi kaudu. Midagi ei kustutata</string>
     <string name="skip_to_best_part">Liigu parima kohani</string>
     <string name="best_part_not_found">Selle loo parimat kohta ei leitud</string>
+    <string name="player_lyric_line">Praegune laulurida pleieris</string>
+    <string name="player_lyric_line_desc">Näitab lauldavat rida edenemisriba kohal. Laulusõnade avamiseks puuduta seda</string>
+    <string name="hide_status_bar_in_player">Peida pleieris olekuriba</string>
+    <string name="hide_status_bar_in_player_desc">Peidab kella, aku ja märguannete ikoonid, kuni täisekraanil pleier on avatud</string>
+    <string name="hide_status_bar_in_player_always">See pleieri stiil peidab olekuriba alati</string>
+    <string name="together_show_qr">Näita QR-koodi</string>
+    <string name="together_qr_hint">Ava teises telefonis %1$s ja puuduta valikut „%2$s“</string>
+    <string name="together_scan_qr">Skanni QR-kood</string>
+    <string name="together_scan_qr_desc">Tee foto koodist võõrustaja ekraanil</string>
+    <string name="together_qr_not_found">Fotolt ei leitud seansi koodi</string>
+    <string name="together_no_camera_app">Kaamerarakendust ei leitud</string>
+    <string name="audio_path">Heli teekond</string>
+    <string name="audio_path_changed">Pole bit-perfect. Heli muudab: %1$s</string>
+    <string name="audio_path_song">Laul</string>
+    <string name="audio_path_decoder">Dekooder</string>
+    <string name="audio_path_processing">Helitöötlus</string>
+    <string name="audio_path_output">Väljund</string>
+    <string name="audio_path_mixer">Androidi helimikser</string>
+    <string name="audio_path_no_effects">Ükski heliefekt pole sees</string>
+    <string name="audio_path_offload">Dekodeerib helikiip</string>
+    <string name="audio_path_remote">Lugu mängib teises seadmes, seega pole heli teekond teada</string>
 </resources>

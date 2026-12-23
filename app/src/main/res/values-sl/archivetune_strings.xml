@@ -1019,7 +1019,7 @@
     <string name="canvas_spotify">Spotify</string>
     <string name="canvas_spotify_desc">Uporablja vaš povezani račun Spotify</string>
     <string name="canvas_source_all">Vse</string>
-    <string name="canvas_source_all_desc">Poskusi BetterLyrics, Apple Music, TIDAL, nato Spotify</string>
+    <string name="canvas_source_all_desc">Poskusi dodatke, BetterLyrics, Apple Music, TIDAL, nato Spotify</string>
     <string name="canvas_wifi_only">Uporabi samo Wi-Fi</string>
     <string name="canvas_wifi_only_desc">Izklopite, če želite dovoliti mobilne podatke. Preneseno platno ostane na voljo brez povezave.</string>
     <string name="canvas_provider_health">Stanje ponudnika</string>
@@ -1191,4 +1191,25 @@
     <string name="sync_downloaded_playlists_desc">Nove skladbe na prenesenih seznamih predvajanja se prenesejo prek omrežja Wi-Fi. Nič se ne izbriše</string>
     <string name="skip_to_best_part">Skoči na najboljši del</string>
     <string name="best_part_not_found">Najboljšega dela te skladbe ni bilo mogoče najti</string>
+    <string name="player_lyric_line">Trenutna vrstica besedila v predvajalniku</string>
+    <string name="player_lyric_line_desc">Prikaže vrstico, ki se poje, nad vrstico napredka. Tapnite jo, da odprete besedilo</string>
+    <string name="hide_status_bar_in_player">Skrij vrstico stanja v predvajalniku</string>
+    <string name="hide_status_bar_in_player_desc">Skrije uro, baterijo in ikone obvestil, dokler je odprt celozaslonski predvajalnik</string>
+    <string name="hide_status_bar_in_player_always">Ta slog predvajalnika vedno skrije vrstico stanja</string>
+    <string name="together_show_qr">Pokaži kodo QR</string>
+    <string name="together_qr_hint">Na drugem telefonu odprite %1$s in tapnite »%2$s«</string>
+    <string name="together_scan_qr">Skeniraj kodo QR</string>
+    <string name="together_scan_qr_desc">Fotografirajte kodo na zaslonu gostitelja</string>
+    <string name="together_qr_not_found">Na fotografiji ni kode seje</string>
+    <string name="together_no_camera_app">Aplikacije za kamero ni mogoče najti</string>
+    <string name="audio_path">Pot zvoka</string>
+    <string name="audio_path_changed">Ni bit-perfect. Spreminja ga: %1$s</string>
+    <string name="audio_path_song">Skladba</string>
+    <string name="audio_path_decoder">Dekoder</string>
+    <string name="audio_path_processing">Obdelava zvoka</string>
+    <string name="audio_path_output">Izhod</string>
+    <string name="audio_path_mixer">Zvočni mešalnik sistema Android</string>
+    <string name="audio_path_no_effects">Noben zvočni učinek ni vklopljen</string>
+    <string name="audio_path_offload">Dekodira zvočni čip</string>
+    <string name="audio_path_remote">Skladba se predvaja v drugi napravi, zato pot zvoka ni znana</string>
 </resources>

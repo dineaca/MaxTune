@@ -1254,8 +1254,8 @@
     <string name="usb_bit_perfect_status_no_volume">%1$s hat keine Hardware-Lautstärkeregelung. „DACs ohne Lautstärkeregelung zulassen“ aktivieren, um ihn zu verwenden. Die Wiedergabe nutzt die Standardausgabe.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s kann diesen Titel nicht bit-perfekt wiedergeben. Die Wiedergabe nutzt die Standardausgabe.</string>
     <string name="modules_session_verify">Verbindung prüfen</string>
-    <string name="modules_session_connected">Modulverbindung bestätigt</string>
-    <string name="modules_session_failed">Die Modulprüfung ist fehlgeschlagen oder abgelaufen. Öffne die Moduleinstellungen, um es erneut zu versuchen.</string>
+    <string name="modules_session_connected">Add-on-Verbindung bestätigt</string>
+    <string name="modules_session_failed">Die Add-on-Prüfung ist fehlgeschlagen oder abgelaufen. Öffne die Add-on-Einstellungen, um es erneut zu versuchen.</string>
     <string name="enable_binimum_lyrics">Binimum-Songtexte aktivieren</string>
     <string name="enable_lrcred_lyrics">lrc.red-Songtexte aktivieren</string>
     <string name="show_lyrics_translation">Übersetzung anzeigen</string>

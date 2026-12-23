@@ -1293,8 +1293,8 @@
     <string name="usb_bit_perfect_status_no_volume">%1$s has no hardware volume control. Allow DACs without volume control to use it. Playback uses standard output.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s can\'t play this track bit-perfect. Playback uses standard output.</string>
     <string name="modules_session_verify">Verify connection</string>
-    <string name="modules_session_connected">Module connection verified</string>
-    <string name="modules_session_failed">Module verification failed or expired. Open module settings to try again.</string>
+    <string name="modules_session_connected">Addon connection verified</string>
+    <string name="modules_session_failed">Addon verification failed or expired. Open addon settings to try again.</string>
     <string name="enable_binimum_lyrics">Enable Binimum lyrics</string>
     <string name="enable_lrcred_lyrics">Enable lrc.red lyrics</string>
     <string name="sleep_timer_finish_song">Finish current song</string>

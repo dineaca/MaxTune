@@ -1270,8 +1270,8 @@
     <string name="usb_bit_perfect_status_no_volume">%1$s não tem controlo de volume por hardware. Ative «Permitir DACs sem controlo de volume» para o utilizar. A reprodução usa a saída padrão.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s não consegue reproduzir esta faixa em bit-perfect. A reprodução usa a saída padrão.</string>
     <string name="modules_session_verify">Verificar ligação</string>
-    <string name="modules_session_connected">Ligação do módulo verificada</string>
-    <string name="modules_session_failed">A verificação do módulo falhou ou expirou. Abra as definições do módulo para tentar novamente.</string>
+    <string name="modules_session_connected">Ligação do suplemento verificada</string>
+    <string name="modules_session_failed">A verificação do suplemento falhou ou expirou. Abra as definições do suplemento para tentar novamente.</string>
     <string name="enable_binimum_lyrics">Ativar letras do Binimum</string>
     <string name="enable_lrcred_lyrics">Ativar letras do lrc.red</string>
     <string name="show_lyrics_translation">Mostrar tradução</string>

@@ -1041,7 +1041,7 @@
     <string name="canvas_spotify">Spotify</string>
     <string name="canvas_spotify_desc">بيستخدم حساب Spotify المتصل</string>
     <string name="canvas_source_all">الكل</string>
-    <string name="canvas_source_all_desc">جرّب BetterLyrics، بعدين Apple Music، بعدين TIDAL، بعدين Spotify</string>
+    <string name="canvas_source_all_desc">جرّب الإضافات، بعدين BetterLyrics، بعدين Apple Music، بعدين TIDAL، بعدين Spotify</string>
     <string name="canvas_wifi_only">استخدام Wi-Fi بس</string>
     <string name="canvas_wifi_only_desc">طفّي الخيار لتسمح ببيانات الجوال. الكانفاس المنزّل بيضل متاح بدون إنترنت.</string>
     <string name="canvas_provider_health">حالة المزوّد</string>
@@ -1219,4 +1219,25 @@
     <string name="sync_downloaded_playlists_desc">الأغاني الجديدة بقوائم التشغيل اللي نزّلتها بتتنزّل عبر Wi-Fi. ما بينحذف شي</string>
     <string name="skip_to_best_part">انتقل لأحلى مقطع</string>
     <string name="best_part_not_found">ما لقينا أحلى مقطع بهالأغنية</string>
+    <string name="player_lyric_line">سطر الكلمات الحالي بالمشغّل</string>
+    <string name="player_lyric_line_desc">بيعرض السطر اللي عم ينغنّى فوق شريط التقدّم. اضغط عليه لتفتح الكلمات</string>
+    <string name="hide_status_bar_in_player">إخفاء شريط الحالة بالمشغّل</string>
+    <string name="hide_status_bar_in_player_desc">بيخفي الساعة والبطارية وأيقونات الإشعارات طول ما المشغّل مفتوح على كامل الشاشة</string>
+    <string name="hide_status_bar_in_player_always">هالستايل من المشغّل بيخفي شريط الحالة دايمًا</string>
+    <string name="together_show_qr">عرض رمز QR</string>
+    <string name="together_qr_hint">على التلفون التاني، افتح %1$s واضغط على ”%2$s“</string>
+    <string name="together_scan_qr">مسح رمز QR</string>
+    <string name="together_scan_qr_desc">صوّر الرمز اللي على شاشة المضيف</string>
+    <string name="together_qr_not_found">ما لقينا رمز جلسة بالصورة</string>
+    <string name="together_no_camera_app">ما لقينا تطبيق كاميرا</string>
+    <string name="audio_path">مسار الصوت</string>
+    <string name="audio_path_changed">مش Bit-perfect. اللي غيّر الصوت: %1$s</string>
+    <string name="audio_path_song">الغنية</string>
+    <string name="audio_path_decoder">فك الترميز</string>
+    <string name="audio_path_processing">معالجة الصوت</string>
+    <string name="audio_path_output">الإخراج</string>
+    <string name="audio_path_mixer">ميكسر الصوت تبع Android</string>
+    <string name="audio_path_no_effects">ما في تأثيرات صوت شغّالة</string>
+    <string name="audio_path_offload">شريحة الصوت عم تفك الترميز</string>
+    <string name="audio_path_remote">الغنية عم تشتغل على جهاز تاني، فمسار الصوت مش معروف</string>
 </resources>

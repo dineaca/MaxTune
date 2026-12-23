@@ -997,7 +997,7 @@
     <string name="canvas_spotify">Spotify</string>
     <string name="canvas_spotify_desc">நீங்கள் இணைத்த Spotify கணக்கைப் பயன்படுத்தும்</string>
     <string name="canvas_source_all">அனைத்தும்</string>
-    <string name="canvas_source_all_desc">BetterLyrics, Apple Music, TIDAL, பிறகு Spotify என முயலும்</string>
+    <string name="canvas_source_all_desc">துணைநிரல்கள், BetterLyrics, Apple Music, TIDAL, பிறகு Spotify என முயலும்</string>
     <string name="canvas_wifi_only">Wi-Fi மட்டும் பயன்படுத்து</string>
     <string name="canvas_wifi_only_desc">மொபைல் டேட்டாவை அனுமதிக்க அணைக்கவும். பதிவிறக்கிய கேன்வாஸ்கள் ஆஃப்லைனிலும் கிடைக்கும்.</string>
     <string name="canvas_provider_health">வழங்குநர் நிலை</string>
@@ -1163,4 +1163,25 @@
     <string name="sync_downloaded_playlists_desc">நீங்கள் பதிவிறக்கிய பிளேலிஸ்ட்களில் உள்ள புதிய பாடல்கள் Wi-Fi மூலம் பதிவிறக்கப்படும். எதுவும் நீக்கப்படாது</string>
     <string name="skip_to_best_part">சிறந்த பகுதிக்குச் செல்</string>
     <string name="best_part_not_found">இந்தப் பாடலின் சிறந்த பகுதி கிடைக்கவில்லை</string>
+    <string name="player_lyric_line">பிளேயரில் தற்போதைய பாடல் வரி</string>
+    <string name="player_lyric_line_desc">பாடப்படும் வரியை முன்னேற்றப் பட்டிக்கு மேலே காட்டும். பாடல் வரிகளைத் திறக்க அதைத் தட்டவும்</string>
+    <string name="hide_status_bar_in_player">பிளேயரில் நிலைப் பட்டியை மறை</string>
+    <string name="hide_status_bar_in_player_desc">முழுத்திரை பிளேயர் திறந்திருக்கும் வரை கடிகாரம், பேட்டரி, அறிவிப்பு ஐகான்களை மறைக்கும்</string>
+    <string name="hide_status_bar_in_player_always">இந்த பிளேயர் பாணி எப்போதும் நிலைப் பட்டியை மறைக்கும்</string>
+    <string name="together_show_qr">QR குறியீட்டைக் காட்டு</string>
+    <string name="together_qr_hint">மற்ற மொபைலில் %1$s ஐத் திறந்து “%2$s” என்பதைத் தட்டவும்</string>
+    <string name="together_scan_qr">QR குறியீட்டை ஸ்கேன் செய்</string>
+    <string name="together_scan_qr_desc">ஹோஸ்ட்டின் திரையில் உள்ள குறியீட்டைப் படம் எடுக்கவும்</string>
+    <string name="together_qr_not_found">படத்தில் அமர்வு குறியீடு எதுவும் இல்லை</string>
+    <string name="together_no_camera_app">கேமரா ஆப்ஸ் எதுவும் இல்லை</string>
+    <string name="audio_path">ஆடியோ பாதை</string>
+    <string name="audio_path_changed">பிட்-பெர்ஃபெக்ட் அல்ல. மாற்றுவது: %1$s</string>
+    <string name="audio_path_song">பாடல்</string>
+    <string name="audio_path_decoder">டிகோடர்</string>
+    <string name="audio_path_processing">ஒலிச் செயலாக்கம்</string>
+    <string name="audio_path_output">வெளியீடு</string>
+    <string name="audio_path_mixer">Android ஆடியோ மிக்ஸர்</string>
+    <string name="audio_path_no_effects">ஒலி விளைவுகள் எதுவும் இயக்கத்தில் இல்லை</string>
+    <string name="audio_path_offload">ஆடியோ சிப் டிகோட் செய்கிறது</string>
+    <string name="audio_path_remote">பாடல் வேறொரு சாதனத்தில் ஒலிப்பதால், அதன் ஆடியோ பாதை தெரியவில்லை</string>
 </resources>

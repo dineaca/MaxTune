@@ -1012,7 +1012,7 @@
     <string name="canvas_spotify">Spotify</string>
     <string name="canvas_spotify_desc">Использует подключённый аккаунт Spotify</string>
     <string name="canvas_source_all">Все</string>
-    <string name="canvas_source_all_desc">Поочерёдно: BetterLyrics, Apple Music, TIDAL, затем Spotify</string>
+    <string name="canvas_source_all_desc">Поочерёдно: дополнения, BetterLyrics, Apple Music, TIDAL, затем Spotify</string>
     <string name="canvas_wifi_only">Только по Wi-Fi</string>
     <string name="canvas_wifi_only_desc">Отключите, чтобы разрешить мобильный интернет. Загруженные анимированные обложки остаются доступными офлайн.</string>
     <string name="canvas_provider_health">Состояние источников</string>
@@ -1191,4 +1191,25 @@
     <string name="sync_downloaded_playlists_desc">Новые треки из загруженных плейлистов загружаются по Wi-Fi. Ничего не удаляется</string>
     <string name="skip_to_best_part">Перейти к лучшему моменту</string>
     <string name="best_part_not_found">Лучший момент этого трека не найден</string>
+    <string name="player_lyric_line">Текущая строка текста в плеере</string>
+    <string name="player_lyric_line_desc">Показывает строку, которая сейчас поётся, над полосой прогресса. Нажмите на неё, чтобы открыть текст</string>
+    <string name="hide_status_bar_in_player">Скрывать строку состояния в плеере</string>
+    <string name="hide_status_bar_in_player_desc">Скрывает часы, заряд батареи и значки уведомлений, пока открыт полноэкранный плеер</string>
+    <string name="hide_status_bar_in_player_always">Этот стиль плеера всегда скрывает строку состояния</string>
+    <string name="together_show_qr">Показать QR-код</string>
+    <string name="together_qr_hint">На другом телефоне откройте %1$s и нажмите «%2$s»</string>
+    <string name="together_scan_qr">Сканировать QR-код</string>
+    <string name="together_scan_qr_desc">Сфотографируйте код на экране организатора</string>
+    <string name="together_qr_not_found">На фото не найден код сессии</string>
+    <string name="together_no_camera_app">Приложение камеры не найдено</string>
+    <string name="audio_path">Путь звука</string>
+    <string name="audio_path_changed">Не bit-perfect. Звук меняют: %1$s</string>
+    <string name="audio_path_song">Трек</string>
+    <string name="audio_path_decoder">Декодер</string>
+    <string name="audio_path_processing">Обработка звука</string>
+    <string name="audio_path_output">Вывод</string>
+    <string name="audio_path_mixer">Аудиомикшер Android</string>
+    <string name="audio_path_no_effects">Звуковые эффекты не включены</string>
+    <string name="audio_path_offload">Декодирует аудиочип</string>
+    <string name="audio_path_remote">Трек играет на другом устройстве, поэтому путь звука неизвестен</string>
 </resources>

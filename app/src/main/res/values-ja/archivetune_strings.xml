@@ -990,7 +990,7 @@
     <string name="canvas_spotify">スポティファイ</string>
     <string name="canvas_spotify_desc">接続されている Spotify アカウントを使用します</string>
     <string name="canvas_source_all">すべて</string>
-    <string name="canvas_source_all_desc">モジュール、BetterLyrics、Apple Music、TIDAL、次に Spotify を試してください</string>
+    <string name="canvas_source_all_desc">アドオン、BetterLyrics、Apple Music、TIDAL、次に Spotify を試してください</string>
     <string name="canvas_wifi_only">Wi-Fiのみを使用する</string>
     <string name="canvas_wifi_only_desc">モバイルデータを許可するにはオフにします。ダウンロードしたキャンバスはオフラインでも利用できます。</string>
     <string name="canvas_provider_health">プロバイダーの健康状態</string>
@@ -1154,4 +1154,25 @@
     <string name="sync_downloaded_playlists_desc">ダウンロードしたプレイリストに追加された曲を Wi-Fi でダウンロードします。何も削除されません</string>
     <string name="skip_to_best_part">聴きどころへ移動</string>
     <string name="best_part_not_found">この曲の聴きどころが見つかりませんでした</string>
+    <string name="player_lyric_line">プレーヤーに現在の歌詞を表示</string>
+    <string name="player_lyric_line_desc">歌われている行を再生バーの上に表示します。タップすると歌詞が開きます</string>
+    <string name="hide_status_bar_in_player">プレーヤーでステータスバーを隠す</string>
+    <string name="hide_status_bar_in_player_desc">全画面プレーヤーを開いている間、時計、バッテリー、通知アイコンを隠します</string>
+    <string name="hide_status_bar_in_player_always">このプレーヤースタイルは常にステータスバーを隠します</string>
+    <string name="together_show_qr">QR コードを表示</string>
+    <string name="together_qr_hint">もう一方のスマートフォンで%1$sを開き、「%2$s」をタップしてください</string>
+    <string name="together_scan_qr">QR コードをスキャン</string>
+    <string name="together_scan_qr_desc">ホストの画面に表示されたコードを撮影します</string>
+    <string name="together_qr_not_found">写真にセッションコードが見つかりませんでした</string>
+    <string name="together_no_camera_app">カメラアプリが見つかりません</string>
+    <string name="audio_path">オーディオ経路</string>
+    <string name="audio_path_changed">ビットパーフェクトではありません。変更の要因: %1$s</string>
+    <string name="audio_path_song">曲</string>
+    <string name="audio_path_decoder">デコーダー</string>
+    <string name="audio_path_processing">音声処理</string>
+    <string name="audio_path_output">出力</string>
+    <string name="audio_path_mixer">Android のオーディオミキサー</string>
+    <string name="audio_path_no_effects">オンになっている音響効果はありません</string>
+    <string name="audio_path_offload">オーディオチップでデコード</string>
+    <string name="audio_path_remote">曲は別のデバイスで再生中のため、オーディオ経路は不明です</string>
 </resources>

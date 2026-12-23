@@ -991,7 +991,7 @@
     <string name="canvas_spotify">Spotify</string>
     <string name="canvas_spotify_desc">Bağlı Spotify hesabınızı kullanır</string>
     <string name="canvas_source_all">Hepsi</string>
-    <string name="canvas_source_all_desc">Sırasıyla BetterLyrics, Apple Music, TIDAL, ardından Spotify denenir</string>
+    <string name="canvas_source_all_desc">Sırasıyla eklentiler, BetterLyrics, Apple Music, TIDAL, ardından Spotify denenir</string>
     <string name="canvas_wifi_only">Yalnızca Wi-Fi kullan</string>
     <string name="canvas_wifi_only_desc">Mobil veriye izin vermek için kapatın. İndirilen canvas\'lar çevrimdışı kullanılabilir kalır.</string>
     <string name="canvas_provider_health">Sağlayıcı durumu</string>
@@ -1164,4 +1164,25 @@
     <string name="sync_downloaded_playlists_desc">İndirdiğiniz çalma listelerindeki yeni şarkılar Wi-Fi üzerinden indirilir. Hiçbir şey silinmez</string>
     <string name="skip_to_best_part">En iyi bölüme atla</string>
     <string name="best_part_not_found">Bu şarkının en iyi bölümü bulunamadı</string>
+    <string name="player_lyric_line">Oynatıcıda geçerli şarkı sözü satırı</string>
+    <string name="player_lyric_line_desc">Söylenen satırı ilerleme çubuğunun üstünde gösterir. Şarkı sözlerini açmak için dokunun</string>
+    <string name="hide_status_bar_in_player">Oynatıcıda durum çubuğunu gizle</string>
+    <string name="hide_status_bar_in_player_desc">Tam ekran oynatıcı açıkken saati, pili ve bildirim simgelerini gizler</string>
+    <string name="hide_status_bar_in_player_always">Bu oynatıcı stili durum çubuğunu her zaman gizler</string>
+    <string name="together_show_qr">QR kodunu göster</string>
+    <string name="together_qr_hint">Diğer telefonda %1$s bölümünü açın ve “%2$s” seçeneğine dokunun</string>
+    <string name="together_scan_qr">QR kodunu tara</string>
+    <string name="together_scan_qr_desc">Oturum sahibinin ekranındaki kodun fotoğrafını çekin</string>
+    <string name="together_qr_not_found">Fotoğrafta oturum kodu bulunamadı</string>
+    <string name="together_no_camera_app">Kamera uygulaması bulunamadı</string>
+    <string name="audio_path">Ses yolu</string>
+    <string name="audio_path_changed">Bit-perfect değil. Değiştiren: %1$s</string>
+    <string name="audio_path_song">Şarkı</string>
+    <string name="audio_path_decoder">Kod çözücü</string>
+    <string name="audio_path_processing">Ses işleme</string>
+    <string name="audio_path_output">Çıkış</string>
+    <string name="audio_path_mixer">Android ses mikseri</string>
+    <string name="audio_path_no_effects">Açık ses efekti yok</string>
+    <string name="audio_path_offload">Ses yongası tarafından çözülüyor</string>
+    <string name="audio_path_remote">Şarkı başka bir cihazda çalıyor, bu yüzden ses yolu bilinmiyor</string>
 </resources>

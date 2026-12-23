@@ -71,6 +71,8 @@ import moe.rukamori.archivetune.constants.BackdropBlurAmountKey
 import moe.rukamori.archivetune.constants.BackdropEnabledKey
 import moe.rukamori.archivetune.constants.CropThumbnailToSquareKey
 import moe.rukamori.archivetune.constants.HidePlayerThumbnailKey
+import moe.rukamori.archivetune.constants.HideStatusBarInPlayerKey
+import moe.rukamori.archivetune.constants.KeepScreenOnInPlayerKey
 import moe.rukamori.archivetune.constants.LikedMoreSongsKey
 import moe.rukamori.archivetune.constants.LyricsBackgroundStyle
 import moe.rukamori.archivetune.constants.LyricsBackgroundStyleKey
@@ -81,8 +83,8 @@ import moe.rukamori.archivetune.constants.PlayerBackgroundStyleKey
 import moe.rukamori.archivetune.constants.PlayerButtonsStyle
 import moe.rukamori.archivetune.constants.PlayerButtonsStyleKey
 import moe.rukamori.archivetune.constants.PlayerDesignStyle
-import moe.rukamori.archivetune.constants.KeepScreenOnInPlayerKey
 import moe.rukamori.archivetune.constants.PlayerDesignStyleKey
+import moe.rukamori.archivetune.constants.PlayerLyricLineKey
 import moe.rukamori.archivetune.constants.PreviousRestartThresholdPercentKey
 import moe.rukamori.archivetune.constants.SeekExtraSeconds
 import moe.rukamori.archivetune.constants.ShowPlayerVolumeBarKey
@@ -177,6 +179,16 @@ fun PlayerScreenSettings(navController: NavController) {
     val (keepScreenOn, onKeepScreenOnChange) =
         rememberPreference(
             KeepScreenOnInPlayerKey,
+            defaultValue = false,
+        )
+    val (hideStatusBar, onHideStatusBarChange) =
+        rememberPreference(
+            HideStatusBarInPlayerKey,
+            defaultValue = false,
+        )
+    val (playerLyricLine, onPlayerLyricLineChange) =
+        rememberPreference(
+            PlayerLyricLineKey,
             defaultValue = false,
         )
     val (seekExtraSeconds, onSeekExtraSeconds) =
@@ -432,6 +444,35 @@ fun PlayerScreenSettings(navController: NavController) {
                         icon = { Icon(painterResource(R.drawable.bolt), null) },
                         checked = keepScreenOn,
                         onCheckedChange = onKeepScreenOnChange,
+                    )
+                }
+
+                item {
+                    val alwaysHidden = playerDesignStyle == PlayerDesignStyle.V7
+                    SwitchPreference(
+                        title = { Text(stringResource(R.string.hide_status_bar_in_player)) },
+                        description =
+                            stringResource(
+                                if (alwaysHidden) {
+                                    R.string.hide_status_bar_in_player_always
+                                } else {
+                                    R.string.hide_status_bar_in_player_desc
+                                },
+                            ),
+                        icon = { Icon(painterResource(R.drawable.visibility_off), null) },
+                        checked = hideStatusBar || alwaysHidden,
+                        onCheckedChange = onHideStatusBarChange,
+                        isEnabled = !alwaysHidden,
+                    )
+                }
+
+                item {
+                    SwitchPreference(
+                        title = { Text(stringResource(R.string.player_lyric_line)) },
+                        description = stringResource(R.string.player_lyric_line_desc),
+                        icon = { Icon(painterResource(R.drawable.lyrics), null) },
+                        checked = playerLyricLine,
+                        onCheckedChange = onPlayerLyricLineChange,
                     )
                 }
             }

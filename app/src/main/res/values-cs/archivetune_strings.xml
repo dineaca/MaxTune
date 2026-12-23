@@ -1019,7 +1019,7 @@
     <string name="canvas_spotify">Spotify</string>
     <string name="canvas_spotify_desc">Používá váš připojený účet Spotify</string>
     <string name="canvas_source_all">Vše</string>
-    <string name="canvas_source_all_desc">Zkusit BetterLyrics, Apple Music, TIDAL a poté Spotify</string>
+    <string name="canvas_source_all_desc">Zkusit doplňky, BetterLyrics, Apple Music, TIDAL a poté Spotify</string>
     <string name="canvas_wifi_only">Používat pouze Wi-Fi</string>
     <string name="canvas_wifi_only_desc">Vypnutím povolíte mobilní data. Stažené Canvas zůstávají dostupné offline.</string>
     <string name="canvas_provider_health">Stav poskytovatelů</string>
@@ -1191,4 +1191,25 @@
     <string name="sync_downloaded_playlists_desc">Nové skladby ve stažených playlistech se stahují přes Wi-Fi. Nic se nemaže</string>
     <string name="skip_to_best_part">Přejít na nejlepší část</string>
     <string name="best_part_not_found">U této skladby se nenašla nejlepší část</string>
+    <string name="player_lyric_line">Aktuální řádek textu v přehrávači</string>
+    <string name="player_lyric_line_desc">Zobrazuje právě zpívaný řádek nad ukazatelem průběhu. Klepnutím otevřete text písně</string>
+    <string name="hide_status_bar_in_player">Skrýt stavový řádek v přehrávači</string>
+    <string name="hide_status_bar_in_player_desc">Skryje hodiny, baterii a ikony oznámení, dokud je otevřený přehrávač na celou obrazovku</string>
+    <string name="hide_status_bar_in_player_always">Tento styl přehrávače stavový řádek skrývá vždy</string>
+    <string name="together_show_qr">Zobrazit QR kód</string>
+    <string name="together_qr_hint">Na druhém telefonu otevřete %1$s a klepněte na „%2$s“</string>
+    <string name="together_scan_qr">Naskenovat QR kód</string>
+    <string name="together_scan_qr_desc">Vyfoťte kód na obrazovce hostitele</string>
+    <string name="together_qr_not_found">Na fotce nebyl nalezen žádný kód relace</string>
+    <string name="together_no_camera_app">Nebyla nalezena aplikace fotoaparátu</string>
+    <string name="audio_path">Cesta zvuku</string>
+    <string name="audio_path_changed">Není bit-perfect. Zvuk mění: %1$s</string>
+    <string name="audio_path_song">Skladba</string>
+    <string name="audio_path_decoder">Dekodér</string>
+    <string name="audio_path_processing">Zpracování zvuku</string>
+    <string name="audio_path_output">Výstup</string>
+    <string name="audio_path_mixer">Zvukový mixér systému Android</string>
+    <string name="audio_path_no_effects">Žádné zvukové efekty nejsou zapnuté</string>
+    <string name="audio_path_offload">Dekóduje zvukový čip</string>
+    <string name="audio_path_remote">Skladba hraje na jiném zařízení, takže cesta zvuku není známá</string>
 </resources>

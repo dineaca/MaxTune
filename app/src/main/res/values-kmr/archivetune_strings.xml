@@ -997,7 +997,7 @@
     <string name="canvas_spotify">Spotify</string>
     <string name="canvas_spotify_desc">Hesabê te yê Spotify yê girêdayî bi kar tîne</string>
     <string name="canvas_source_all">Hemû</string>
-    <string name="canvas_source_all_desc">BetterLyrics, Apple Music, TIDAL, paşê Spotify biceribîne</string>
+    <string name="canvas_source_all_desc">Pêvekan, BetterLyrics, Apple Music, TIDAL, paşê Spotify biceribîne</string>
     <string name="canvas_wifi_only">Tenê Wi-Fi bi kar bîne</string>
     <string name="canvas_wifi_only_desc">Ji bo destûrdana daneyên mobîl vemirîne. Canvasên daxistî negirêdayî berdest dimînin.</string>
     <string name="canvas_provider_health">Rewşa pêşkêşkaran</string>
@@ -1163,4 +1163,25 @@
     <string name="sync_downloaded_playlists_desc">Stranên nû yên lîsteyên ku te daxistine bi Wi-Fi tên daxistin. Tiştek nayê jêbirin</string>
     <string name="skip_to_best_part">Biçe beşa herî baş</string>
     <string name="best_part_not_found">Ji bo vê stranê beşa herî baş nehat dîtin</string>
+    <string name="player_lyric_line">Rêza stranê ya niha di lêdkarê de</string>
+    <string name="player_lyric_line_desc">Rêza ku tê gotin li jor darika pêşveçûnê nîşan dide. Ji bo vekirina gotinên stranê lê bixe</string>
+    <string name="hide_status_bar_in_player">Darika rewşê di lêdkarê de veşêre</string>
+    <string name="hide_status_bar_in_player_desc">Heta ku lêdkara dîmendera tije vekirî be saet, batarî û îkonên agahdariyan vedişêre</string>
+    <string name="hide_status_bar_in_player_always">Ev şêwaza lêdkarê her tim darika rewşê vedişêre</string>
+    <string name="together_show_qr">Koda QR nîşan bide</string>
+    <string name="together_qr_hint">Di telefona din de %1$s veke û li “%2$s” bixe</string>
+    <string name="together_scan_qr">Koda QR bixwîne</string>
+    <string name="together_scan_qr_desc">Wêneyê koda li ser ekrana mazûvan bikişîne</string>
+    <string name="together_qr_not_found">Di wêneyê de koda danişînê nehat dîtin</string>
+    <string name="together_no_camera_app">Sepana kamerayê nehat dîtin</string>
+    <string name="audio_path">Rêya deng</string>
+    <string name="audio_path_changed">Ne bit-perfect e. Yê ku diguherîne: %1$s</string>
+    <string name="audio_path_song">Stran</string>
+    <string name="audio_path_decoder">Dekoder</string>
+    <string name="audio_path_processing">Pêvajoya deng</string>
+    <string name="audio_path_output">Derketin</string>
+    <string name="audio_path_mixer">Mîksera deng a Android</string>
+    <string name="audio_path_no_effects">Tu bandora deng ne vekirî ye</string>
+    <string name="audio_path_offload">Ji aliyê çîpa deng ve tê dekodkirin</string>
+    <string name="audio_path_remote">Stran li ser cîhazeke din lê dide, loma rêya deng nayê zanîn</string>
 </resources>

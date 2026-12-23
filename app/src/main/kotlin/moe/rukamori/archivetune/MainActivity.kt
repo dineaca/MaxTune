@@ -211,6 +211,7 @@ import moe.rukamori.archivetune.constants.MiniPlayerLastAnchorKey
 import moe.rukamori.archivetune.constants.NavigationBarAnimationSpec
 import moe.rukamori.archivetune.constants.NavigationBarBottomPadding
 import moe.rukamori.archivetune.constants.NavigationBarHeight
+import moe.rukamori.archivetune.constants.HideStatusBarInPlayerKey
 import moe.rukamori.archivetune.constants.NavigationBarHorizontalPadding
 import moe.rukamori.archivetune.constants.PauseSearchHistoryKey
 import moe.rukamori.archivetune.constants.PlayerBackgroundStyle
@@ -455,7 +456,12 @@ class MainActivity : ComponentActivity() {
                     .orEmpty()
                     .ifBlank { Build.MODEL ?: getString(R.string.app_name) }
             withContext(Dispatchers.Main) {
-                connection.service.joinTogether(pending, displayName)
+                val onlineCode = moe.rukamori.archivetune.together.TogetherLink.decodeOnlineCode(pending)
+                if (onlineCode != null) {
+                    connection.service.joinTogetherOnline(onlineCode, displayName)
+                } else {
+                    connection.service.joinTogether(pending, displayName)
+                }
             }
         }
     }
@@ -1015,6 +1021,7 @@ class MainActivity : ComponentActivity() {
                         key = PlayerDesignStyleKey,
                         defaultValue = PlayerDesignStyle.V4,
                     )
+                    val hideStatusBarInPlayer by rememberPreference(HideStatusBarInPlayerKey, defaultValue = false)
 
                     val aodModeEnabled by remember(playerConnection) {
                         playerConnection?.aodModeEnabled ?: MutableStateFlow(false)
@@ -1107,7 +1114,7 @@ class MainActivity : ComponentActivity() {
                     val shouldHideStatusBars =
                         (isYearInMusicScreen && isYearInMusicStory) ||
                             (playerBottomSheetState.isExpandedOrExpanding &&
-                                playerDesignStyle == PlayerDesignStyle.V7)
+                                (hideStatusBarInPlayer || playerDesignStyle == PlayerDesignStyle.V7))
 
                     LaunchedEffect(shouldHideStatusBars, aodModeEnabled) {
                         if (aodModeEnabled) return@LaunchedEffect

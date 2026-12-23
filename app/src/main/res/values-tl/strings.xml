@@ -1253,8 +1253,8 @@
     <string name="usb_bit_perfect_status_no_volume">Walang hardware volume control ang %1$s. I-on ang “Payagan ang mga DAC na walang volume control” para magamit ito. Gumagamit ang playback ng karaniwang output.</string>
     <string name="usb_bit_perfect_status_fallback">Hindi ma-play ng %1$s ang track na ito nang bit-perfect. Gumagamit ang playback ng karaniwang output.</string>
     <string name="modules_session_verify">I-verify ang koneksyon</string>
-    <string name="modules_session_connected">Na-verify ang koneksyon ng module</string>
-    <string name="modules_session_failed">Nabigo o nag-expire ang pag-verify ng module. Buksan ang mga setting ng module para subukang muli.</string>
+    <string name="modules_session_connected">Na-verify ang koneksyon ng addon</string>
+    <string name="modules_session_failed">Nabigo o nag-expire ang pag-verify ng addon. Buksan ang mga setting ng addon para subukang muli.</string>
     <string name="enable_binimum_lyrics">I-enable ang lyrics ng Binimum</string>
     <string name="enable_lrcred_lyrics">I-enable ang lyrics ng lrc.red</string>
     <string name="show_lyrics_translation">Ipakita ang salin</string>

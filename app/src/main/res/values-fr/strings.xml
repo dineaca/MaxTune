@@ -1271,8 +1271,8 @@
     <string name="usb_bit_perfect_status_no_volume">%1$s n\'a pas de contrôle de volume matériel. Activez « Autoriser les DAC sans contrôle du volume » pour l\'utiliser. La lecture utilise la sortie standard.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s ne peut pas lire ce titre en bit-perfect. La lecture utilise la sortie standard.</string>
     <string name="modules_session_verify">Vérifier la connexion</string>
-    <string name="modules_session_connected">Connexion du module vérifiée</string>
-    <string name="modules_session_failed">La vérification du module a échoué ou a expiré. Ouvrez les paramètres du module pour réessayer.</string>
+    <string name="modules_session_connected">Connexion de l\'extension vérifiée</string>
+    <string name="modules_session_failed">La vérification de l\'extension a échoué ou a expiré. Ouvrez les paramètres de l\'extension pour réessayer.</string>
     <string name="enable_binimum_lyrics">Activer les paroles de Binimum</string>
     <string name="enable_lrcred_lyrics">Activer les paroles de lrc.red</string>
     <string name="show_lyrics_translation">Afficher la traduction</string>

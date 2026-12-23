@@ -384,6 +384,7 @@ dependencies {
     implementation(libs.coil.network.okhttp)
 
     implementation(libs.shimmer)
+    implementation(libs.zxing.core)
 
     // Glance Widget support
     implementation(libs.glance)

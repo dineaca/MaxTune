@@ -1254,8 +1254,8 @@
     <string name="usb_bit_perfect_status_no_volume">%1$s में हार्डवेयर वॉल्यूम कंट्रोल नहीं है। इसे इस्तेमाल करने के लिए “बिना वॉल्यूम कंट्रोल वाले DAC की अनुमति दें” चालू करें। प्लेबैक स्टैंडर्ड आउटपुट का उपयोग करता है।</string>
     <string name="usb_bit_perfect_status_fallback">%1$s इस ट्रैक को बिट-परफ़ेक्ट नहीं चला सकता। प्लेबैक स्टैंडर्ड आउटपुट का उपयोग करता है।</string>
     <string name="modules_session_verify">कनेक्शन सत्यापित करें</string>
-    <string name="modules_session_connected">मॉड्यूल कनेक्शन सत्यापित हुआ</string>
-    <string name="modules_session_failed">मॉड्यूल सत्यापन विफल हुआ या समाप्त हो गया। फिर से कोशिश करने के लिए मॉड्यूल सेटिंग्स खोलें।</string>
+    <string name="modules_session_connected">ऐड-ऑन कनेक्शन सत्यापित हुआ</string>
+    <string name="modules_session_failed">ऐड-ऑन सत्यापन विफल हुआ या समाप्त हो गया। फिर से कोशिश करने के लिए ऐड-ऑन सेटिंग्स खोलें।</string>
     <string name="enable_binimum_lyrics">Binimum गीत के बोल चालू करें</string>
     <string name="enable_lrcred_lyrics">lrc.red गीत के बोल चालू करें</string>
     <string name="show_lyrics_translation">अनुवाद दिखाएँ</string>

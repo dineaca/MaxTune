@@ -1007,7 +1007,7 @@
     <string name="canvas_spotify">Spotify</string>
     <string name="canvas_spotify_desc">משתמש בחשבון Spotify המחובר שלך</string>
     <string name="canvas_source_all">הכל</string>
-    <string name="canvas_source_all_desc">ניסיון עם BetterLyrics, Apple Music, TIDAL ואז Spotify</string>
+    <string name="canvas_source_all_desc">ניסיון עם תוספים, BetterLyrics, Apple Music, TIDAL ואז Spotify</string>
     <string name="canvas_wifi_only">שימוש ב-Wi-Fi בלבד</string>
     <string name="canvas_wifi_only_desc">כבה כדי לאפשר שימוש בחבילת גלישה. קטעי Canvas שהורדו נשארים זמינים במצב לא מקוון.</string>
     <string name="canvas_provider_health">תקינות הספק</string>
@@ -1176,4 +1176,25 @@
     <string name="sync_downloaded_playlists_desc">שירים חדשים בפלייליסטים שהורדת יורדים דרך Wi-Fi. שום דבר לא נמחק</string>
     <string name="skip_to_best_part">מעבר לקטע הכי טוב</string>
     <string name="best_part_not_found">לא נמצא הקטע הכי טוב בשיר הזה</string>
+    <string name="player_lyric_line">שורת השיר הנוכחית בנגן</string>
+    <string name="player_lyric_line_desc">מציג את השורה המושרת מעל סרגל ההתקדמות. הקש עליה כדי לפתוח את מילות השיר</string>
+    <string name="hide_status_bar_in_player">הסתר את שורת המצב בנגן</string>
+    <string name="hide_status_bar_in_player_desc">מסתיר את השעון, הסוללה וסמלי ההתראות כל עוד הנגן פתוח במסך מלא</string>
+    <string name="hide_status_bar_in_player_always">סגנון הנגן הזה תמיד מסתיר את שורת המצב</string>
+    <string name="together_show_qr">הצג קוד QR</string>
+    <string name="together_qr_hint">בטלפון השני, פתח את %1$s והקש על ”%2$s“</string>
+    <string name="together_scan_qr">סרוק קוד QR</string>
+    <string name="together_scan_qr_desc">צלם את הקוד שעל המסך של המארח</string>
+    <string name="together_qr_not_found">לא נמצא קוד סשן בתמונה</string>
+    <string name="together_no_camera_app">לא נמצאה אפליקציית מצלמה</string>
+    <string name="audio_path">נתיב השמע</string>
+    <string name="audio_path_changed">לא bit-perfect. שונה על ידי: %1$s</string>
+    <string name="audio_path_song">שיר</string>
+    <string name="audio_path_decoder">מפענח</string>
+    <string name="audio_path_processing">עיבוד צליל</string>
+    <string name="audio_path_output">פלט</string>
+    <string name="audio_path_mixer">מיקסר השמע של Android</string>
+    <string name="audio_path_no_effects">אין אפקטי צליל פעילים</string>
+    <string name="audio_path_offload">מפוענח על ידי שבב השמע</string>
+    <string name="audio_path_remote">השיר מתנגן במכשיר אחר, ולכן נתיב השמע שלו אינו ידוע</string>
 </resources>

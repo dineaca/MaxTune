@@ -985,7 +985,7 @@
     <string name="canvas_spotify">Spotify</string>
     <string name="canvas_spotify_desc">Nggunakake akun Spotify kowe sing disambungake</string>
     <string name="canvas_source_all">Kabeh</string>
-    <string name="canvas_source_all_desc">Jajal BetterLyrics, Apple Music, TIDAL, banjur Spotify</string>
+    <string name="canvas_source_all_desc">Jajal add-on, BetterLyrics, Apple Music, TIDAL, banjur Spotify</string>
     <string name="canvas_wifi_only">Gunakake Wi-Fi wae</string>
     <string name="canvas_wifi_only_desc">Pateni kanggo ngidini data seluler. Kanvas sing wis diunduh tetep kasedhiya offline.</string>
     <string name="canvas_provider_health">Kahanan panyedhia</string>
@@ -1148,4 +1148,25 @@
     <string name="sync_downloaded_playlists_desc">Lagu anyar ing playlist sing wis kowe unduh bakal diunduh liwat Wi-Fi. Ora ana sing dibusak</string>
     <string name="skip_to_best_part">Mlumpat menyang bagean paling apik</string>
     <string name="best_part_not_found">Bagean paling apik ing lagu iki ora ketemu</string>
+    <string name="player_lyric_line">Larik lirik saiki ing pamuter</string>
+    <string name="player_lyric_line_desc">Nuduhake larik sing lagi ditembangake ing sadhuwure bilah kemajuan. Tutul kanggo mbukak lirik</string>
+    <string name="hide_status_bar_in_player">Dhelikake bilah status ing pamuter</string>
+    <string name="hide_status_bar_in_player_desc">Ndhelikake jam, baterei lan ikon notifikasi nalika pamuter layar kebak dibukak</string>
+    <string name="hide_status_bar_in_player_always">Gaya pamuter iki tansah ndhelikake bilah status</string>
+    <string name="together_show_qr">Tuduhake kode QR</string>
+    <string name="together_qr_hint">Ing hape liyane, bukak %1$s banjur tutul “%2$s”</string>
+    <string name="together_scan_qr">Pindai kode QR</string>
+    <string name="together_scan_qr_desc">Foto kode ing layar tuan rumah</string>
+    <string name="together_qr_not_found">Ora ana kode sesi ing foto</string>
+    <string name="together_no_camera_app">Ora ana aplikasi kamera</string>
+    <string name="audio_path">Dalan audio</string>
+    <string name="audio_path_changed">Dudu bit-perfect. Diowahi dening: %1$s</string>
+    <string name="audio_path_song">Lagu</string>
+    <string name="audio_path_decoder">Dekoder</string>
+    <string name="audio_path_processing">Pangolahan swara</string>
+    <string name="audio_path_output">Wetonan</string>
+    <string name="audio_path_mixer">Mixer audio Android</string>
+    <string name="audio_path_no_effects">Ora ana efek swara sing aktif</string>
+    <string name="audio_path_offload">Didekode dening chip audio</string>
+    <string name="audio_path_remote">Lagu diputer ing piranti liya, mula dalan audione ora dingerteni</string>
 </resources>

@@ -1253,8 +1253,8 @@
     <string name="usb_bit_perfect_status_no_volume">%1$sত হাৰ্ডৱেৰ ভলিউম নিয়ন্ত্ৰণ নাই। ইয়াক ব্যৱহাৰ কৰিবলৈ “ভলিউম নিয়ন্ত্ৰণ নথকা DACৰ অনুমতি দিয়ক” অন কৰক। প্লেবেকে মানক আউটপুট ব্যৱহাৰ কৰে।</string>
     <string name="usb_bit_perfect_status_fallback">%1$sএ এই ট্ৰেকটো বিট-পাৰফেক্টকৈ বজাব নোৱাৰে। প্লেবেকে মানক আউটপুট ব্যৱহাৰ কৰে।</string>
     <string name="modules_session_verify">সংযোগ সত্যাপন কৰক</string>
-    <string name="modules_session_connected">মডিউলৰ সংযোগ সত্যাপিত হ’ল</string>
-    <string name="modules_session_failed">মডিউল সত্যাপন বিফল হ’ল বা ম্যাদ উকলিল। পুনৰ চেষ্টা কৰিবলৈ মডিউলৰ ছেটিংছ খোলক।</string>
+    <string name="modules_session_connected">এড-অনৰ সংযোগ সত্যাপিত হ’ল</string>
+    <string name="modules_session_failed">এড-অন সত্যাপন বিফল হ’ল বা ম্যাদ উকলিল। পুনৰ চেষ্টা কৰিবলৈ এড-অনৰ ছেটিংছ খোলক।</string>
     <string name="enable_binimum_lyrics">Binimum গীতৰ কথা সক্ষম কৰক</string>
     <string name="enable_lrcred_lyrics">lrc.red গীতৰ কথা সক্ষম কৰক</string>
     <string name="show_lyrics_translation">অনুবাদ দেখুৱাওক</string>

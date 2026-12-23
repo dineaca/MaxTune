@@ -792,7 +792,7 @@
     <string name="canvas_spotify">Spotify</string>
     <string name="canvas_spotify_desc">Imprea su contu de Spotify connètidu</string>
     <string name="canvas_source_all">Totus</string>
-    <string name="canvas_source_all_desc">Proa BetterLyrics, Apple Music, TIDAL e pustis Spotify</string>
+    <string name="canvas_source_all_desc">Proa is cumplementos, BetterLyrics, Apple Music, TIDAL e pustis Spotify</string>
     <string name="canvas_wifi_only">Imprea isceti su Wi-Fi</string>
     <string name="canvas_wifi_only_desc">Disativa pro permìtere is datos mòbiles. Is canvas iscarrigados abarrant disponibiles foras de lìnia.</string>
     <string name="canvas_provider_health">Istadu de su frunidore</string>
@@ -1163,4 +1163,25 @@
     <string name="sync_downloaded_playlists_desc">Sas cantzones noas de sas listas chi as iscarrigadu si nd\'iscàrrigant cun su Wi-Fi. No si cantzellat nudda</string>
     <string name="skip_to_best_part">Bae a sa parte mègius</string>
     <string name="best_part_not_found">Peruna parte mègius agatada pro custa cantzone</string>
+    <string name="player_lyric_line">Riga de su testu in cursu in su riproduidore</string>
+    <string name="player_lyric_line_desc">Ammustrat sa riga cantada subra de sa barra de progressu. Toca·la pro abèrrere su testu</string>
+    <string name="hide_status_bar_in_player">Cua sa barra de istadu in su riproduidore</string>
+    <string name="hide_status_bar_in_player_desc">Cuat s\'orologiu, sa bateria e sas iconas de notìfica cando su riproduidore a ischermu intreu est abertu</string>
+    <string name="hide_status_bar_in_player_always">Custu istile de riproduidore cuat semper sa barra de istadu</string>
+    <string name="together_show_qr">Ammustra su còdighe QR</string>
+    <string name="together_qr_hint">In s\'àteru telèfonu, aberi %1$s e toca “%2$s”</string>
+    <string name="together_scan_qr">Iscansiona su còdighe QR</string>
+    <string name="together_scan_qr_desc">Faghe una foto de su còdighe in s\'ischermu de s\'anfitrione</string>
+    <string name="together_qr_not_found">Perunu còdighe de sessione agatadu in sa foto</string>
+    <string name="together_no_camera_app">Peruna aplicatzione de fotocàmera agatada</string>
+    <string name="audio_path">Àndala de s\'àudio</string>
+    <string name="audio_path_changed">No est bit-perfect. Mudadu dae: %1$s</string>
+    <string name="audio_path_song">Cantone</string>
+    <string name="audio_path_decoder">Decodificadore</string>
+    <string name="audio_path_processing">Elaboratzione de su sonu</string>
+    <string name="audio_path_output">Essida</string>
+    <string name="audio_path_mixer">Mischiadore àudio de Android</string>
+    <string name="audio_path_no_effects">Perunu efetu sonoru ativu</string>
+    <string name="audio_path_offload">Decodificadu dae su chip àudio</string>
+    <string name="audio_path_remote">Sa cantone est sonende in un\'àteru dispositivu, duncas s\'àndala de s\'àudio no est connota</string>
 </resources>

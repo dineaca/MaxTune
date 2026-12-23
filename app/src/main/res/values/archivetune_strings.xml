@@ -870,7 +870,7 @@
     <string name="canvas_spotify">Spotify</string>
     <string name="canvas_spotify_desc">Uses your connected Spotify account</string>
     <string name="canvas_source_all">All</string>
-    <string name="canvas_source_all_desc">Try modules, BetterLyrics, Apple Music, TIDAL, then Spotify</string>
+    <string name="canvas_source_all_desc">Try addons, BetterLyrics, Apple Music, TIDAL, then Spotify</string>
     <string name="canvas_wifi_only">Use Wi-Fi only</string>
     <string name="canvas_wifi_only_desc">Turn off to allow mobile data. Downloaded canvases remain available offline.</string>
     <string name="canvas_provider_health">Provider health</string>
@@ -1175,4 +1175,25 @@
     <string name="sync_downloaded_playlists_desc">New songs in playlists you downloaded are downloaded over Wi-Fi. Nothing is deleted</string>
     <string name="skip_to_best_part">Skip to best part</string>
     <string name="best_part_not_found">No best part found for this song</string>
+    <string name="player_lyric_line">Current lyric line in the player</string>
+    <string name="player_lyric_line_desc">Shows the line being sung above the progress bar. Tap it to open the lyrics</string>
+    <string name="hide_status_bar_in_player">Hide status bar in the player</string>
+    <string name="hide_status_bar_in_player_desc">Hides the clock, battery and notification icons while the full-screen player is open</string>
+    <string name="hide_status_bar_in_player_always">This player style always hides the status bar</string>
+    <string name="together_show_qr">Show QR code</string>
+    <string name="together_qr_hint">On the other phone, open %1$s and tap “%2$s”</string>
+    <string name="together_scan_qr">Scan QR code</string>
+    <string name="together_scan_qr_desc">Take a photo of the code on the host\'s screen</string>
+    <string name="together_qr_not_found">No session code found in the photo</string>
+    <string name="together_no_camera_app">No camera app found</string>
+    <string name="audio_path">Audio path</string>
+    <string name="audio_path_changed">Not bit-perfect. Changed by: %1$s</string>
+    <string name="audio_path_song">Song</string>
+    <string name="audio_path_decoder">Decoder</string>
+    <string name="audio_path_processing">Sound processing</string>
+    <string name="audio_path_output">Output</string>
+    <string name="audio_path_mixer">Android audio mixer</string>
+    <string name="audio_path_no_effects">No sound effects are on</string>
+    <string name="audio_path_offload">Decoded by the audio chip</string>
+    <string name="audio_path_remote">The song is playing on another device, so its audio path isn\'t known</string>
 </resources>

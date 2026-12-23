@@ -1253,8 +1253,8 @@
     <string name="usb_bit_perfect_status_no_volume">%1$s saknar volymkontroll i hårdvaran. Aktivera ”Tillåt DAC:ar utan volymkontroll” för att använda den. Uppspelningen använder standardutgången.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s kan inte spela upp det här spåret bitperfekt. Uppspelningen använder standardutgången.</string>
     <string name="modules_session_verify">Verifiera anslutning</string>
-    <string name="modules_session_connected">Modulanslutningen är verifierad</string>
-    <string name="modules_session_failed">Modulverifieringen misslyckades eller har gått ut. Öppna modulinställningarna för att försöka igen.</string>
+    <string name="modules_session_connected">Tilläggsanslutningen är verifierad</string>
+    <string name="modules_session_failed">Tilläggsverifieringen misslyckades eller har gått ut. Öppna tilläggsinställningarna för att försöka igen.</string>
     <string name="enable_binimum_lyrics">Aktivera låttexter från Binimum</string>
     <string name="enable_lrcred_lyrics">Aktivera låttexter från lrc.red</string>
     <string name="show_lyrics_translation">Visa översättning</string>

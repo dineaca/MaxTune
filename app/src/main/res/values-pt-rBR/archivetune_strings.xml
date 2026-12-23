@@ -1000,7 +1000,7 @@
     <string name="canvas_spotify">Spotify</string>
     <string name="canvas_spotify_desc">Usa a sua conta conectada do Spotify</string>
     <string name="canvas_source_all">Todas</string>
-    <string name="canvas_source_all_desc">Tenta BetterLyrics, Apple Music, TIDAL e depois Spotify</string>
+    <string name="canvas_source_all_desc">Tenta os complementos, BetterLyrics, Apple Music, TIDAL e depois Spotify</string>
     <string name="canvas_wifi_only">Usar somente Wi-Fi</string>
     <string name="canvas_wifi_only_desc">Desative para permitir dados móveis. Os canvases baixados continuam disponíveis offline.</string>
     <string name="canvas_provider_health">Status dos provedores</string>
@@ -1176,4 +1176,25 @@
     <string name="sync_downloaded_playlists_desc">As músicas novas das playlists que você baixou são baixadas por Wi-Fi. Nada é excluído</string>
     <string name="skip_to_best_part">Ir para a melhor parte</string>
     <string name="best_part_not_found">A melhor parte desta música não foi encontrada</string>
+    <string name="player_lyric_line">Linha atual da letra no player</string>
+    <string name="player_lyric_line_desc">Mostra a linha que está sendo cantada acima da barra de progresso. Toque nela para abrir a letra</string>
+    <string name="hide_status_bar_in_player">Ocultar a barra de status no player</string>
+    <string name="hide_status_bar_in_player_desc">Oculta o relógio, a bateria e os ícones de notificação enquanto o player em tela cheia estiver aberto</string>
+    <string name="hide_status_bar_in_player_always">Este estilo de player sempre oculta a barra de status</string>
+    <string name="together_show_qr">Mostrar código QR</string>
+    <string name="together_qr_hint">No outro celular, abra %1$s e toque em “%2$s”</string>
+    <string name="together_scan_qr">Escanear código QR</string>
+    <string name="together_scan_qr_desc">Tire uma foto do código na tela do anfitrião</string>
+    <string name="together_qr_not_found">Nenhum código de sessão encontrado na foto</string>
+    <string name="together_no_camera_app">Nenhum app de câmera encontrado</string>
+    <string name="audio_path">Caminho do áudio</string>
+    <string name="audio_path_changed">Não é bit-perfect. Alterado por: %1$s</string>
+    <string name="audio_path_song">Música</string>
+    <string name="audio_path_decoder">Decodificador</string>
+    <string name="audio_path_processing">Processamento do som</string>
+    <string name="audio_path_output">Saída</string>
+    <string name="audio_path_mixer">Mixer de áudio do Android</string>
+    <string name="audio_path_no_effects">Nenhum efeito sonoro ativado</string>
+    <string name="audio_path_offload">Decodificado pelo chip de áudio</string>
+    <string name="audio_path_remote">A música está tocando em outro dispositivo, então o caminho do áudio não é conhecido</string>
 </resources>

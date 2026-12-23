@@ -792,7 +792,7 @@
     <string name="canvas_spotify">Spotify</string>
     <string name="canvas_spotify_desc">আপোনাৰ সংযুক্ত Spotify একাউণ্ট ব্যৱহাৰ কৰে</string>
     <string name="canvas_source_all">সকলো</string>
-    <string name="canvas_source_all_desc">BetterLyrics, Apple Music, TIDAL, তাৰ পিছত Spotify চেষ্টা কৰক</string>
+    <string name="canvas_source_all_desc">এড-অন, BetterLyrics, Apple Music, TIDAL, তাৰ পিছত Spotify চেষ্টা কৰক</string>
     <string name="canvas_wifi_only">কেৱল Wi-Fi ব্যৱহাৰ কৰক</string>
     <string name="canvas_wifi_only_desc">মবাইল ডেটাৰ অনুমতি দিবলৈ বন্ধ কৰক। ডাউনল\'ড কৰা কেনভাছ অফলাইনত উপলব্ধ থাকে।</string>
     <string name="canvas_provider_health">প্ৰদানকাৰীৰ অৱস্থা</string>
@@ -1163,4 +1163,25 @@
     <string name="sync_downloaded_playlists_desc">আপুনি ডাউনল\'ড কৰা প্লেলিষ্টৰ নতুন গীত Wi-Fiৰে ডাউনল\'ড হয়। একো মচা নহয়</string>
     <string name="skip_to_best_part">আটাইতকৈ ভাল অংশলৈ যাওক</string>
     <string name="best_part_not_found">এই গীতটোৰ আটাইতকৈ ভাল অংশ পোৱা নগ\'ল</string>
+    <string name="player_lyric_line">প্লেয়াৰত চলি থকা গীতৰ শাৰী</string>
+    <string name="player_lyric_line_desc">গোৱা হৈ থকা শাৰীটো প্ৰগতি বাৰৰ ওপৰত দেখুৱায়। গীতৰ কথা খুলিবলৈ ইয়াত টিপক</string>
+    <string name="hide_status_bar_in_player">প্লেয়াৰত ষ্টেটাছ বাৰ লুকুৱাওক</string>
+    <string name="hide_status_bar_in_player_desc">সম্পূৰ্ণ স্ক্ৰীণৰ প্লেয়াৰ খোলা থাকোঁতে ঘড়ী, বেটাৰী আৰু জাননীৰ আইকনবোৰ লুকুৱায়</string>
+    <string name="hide_status_bar_in_player_always">এই প্লেয়াৰ শৈলীয়ে সদায় ষ্টেটাছ বাৰ লুকুৱায়</string>
+    <string name="together_show_qr">QR ক\'ড দেখুৱাওক</string>
+    <string name="together_qr_hint">আনটো ফোনত %1$s খুলি “%2$s” টিপক</string>
+    <string name="together_scan_qr">QR ক\'ড স্কেন কৰক</string>
+    <string name="together_scan_qr_desc">হোষ্টৰ স্ক্ৰীণত থকা ক\'ডটোৰ ফটো তোলক</string>
+    <string name="together_qr_not_found">ফটোত কোনো ছেশ্বনৰ ক\'ড পোৱা নগ\'ল</string>
+    <string name="together_no_camera_app">কোনো কেমেৰা এপ্ পোৱা নগ\'ল</string>
+    <string name="audio_path">অডিঅ\'ৰ পথ</string>
+    <string name="audio_path_changed">বিট-পাৰফেক্ট নহয়। সলনি কৰিছে: %1$s</string>
+    <string name="audio_path_song">গীত</string>
+    <string name="audio_path_decoder">ডিক\'ডাৰ</string>
+    <string name="audio_path_processing">শব্দ প্ৰক্ৰিয়াকৰণ</string>
+    <string name="audio_path_output">আউটপুট</string>
+    <string name="audio_path_mixer">Android অডিঅ\' মিক্সাৰ</string>
+    <string name="audio_path_no_effects">কোনো শব্দ প্ৰভাৱ অন নাই</string>
+    <string name="audio_path_offload">অডিঅ\' চিপে ডিক\'ড কৰে</string>
+    <string name="audio_path_remote">গীতটো আন এটা ডিভাইচত বাজি আছে, সেয়ে অডিঅ\'ৰ পথ জনা নাযায়</string>
 </resources>

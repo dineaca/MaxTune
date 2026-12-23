@@ -997,7 +997,7 @@
     <string name="canvas_spotify">Spotify</string>
     <string name="canvas_spotify_desc">भवतः संयुक्तं Spotify खातां उपयुनक्ति</string>
     <string name="canvas_source_all">सर्वे</string>
-    <string name="canvas_source_all_desc">BetterLyrics, Apple Music, TIDAL, ततः Spotify प्रयतताम्</string>
+    <string name="canvas_source_all_desc">योजकानि, BetterLyrics, Apple Music, TIDAL, ततः Spotify प्रयतताम्</string>
     <string name="canvas_wifi_only">केवलं Wi-Fi उपयुनक्तु</string>
     <string name="canvas_wifi_only_desc">मोबाइल्-दत्तांशम् अनुमन्तुं निष्क्रियं करोतु। डाउनलोड्कृताः कैन्वास् ऑफ़्लाइन् उपलभ्यन्ते।</string>
     <string name="canvas_provider_health">प्रदातुः स्वास्थ्यम्</string>
@@ -1163,4 +1163,25 @@
     <string name="sync_downloaded_playlists_desc">भवता डाउनलोड्-कृतासु प्लेलिस्ट्सु नूतनानि गीतानि Wi-Fi द्वारा डाउनलोड् भवन्ति। किमपि न अपाक्रियते</string>
     <string name="skip_to_best_part">श्रेष्ठं भागं गच्छतु</string>
     <string name="best_part_not_found">अस्य गीतस्य श्रेष्ठः भागः न लब्धः</string>
+    <string name="player_lyric_line">प्लेयर्-मध्ये वर्तमाना गीतपङ्क्तिः</string>
+    <string name="player_lyric_line_desc">गीयमानां पङ्क्तिं प्रगतिपट्टिकायाः उपरि दर्शयति। गीतपङ्क्तीः उद्घाटयितुं तां स्पृशतु</string>
+    <string name="hide_status_bar_in_player">प्लेयर्-मध्ये स्थितिपट्टिकां गोपयतु</string>
+    <string name="hide_status_bar_in_player_desc">यावत् पूर्णपटल-प्लेयर् उद्घाटितः तावत् घटीं विद्युत्कोषं सूचनाचिह्नानि च गोपयति</string>
+    <string name="hide_status_bar_in_player_always">एषा प्लेयर्-शैली सर्वदा स्थितिपट्टिकां गोपयति</string>
+    <string name="together_show_qr">QR सङ्केतं दर्शयतु</string>
+    <string name="together_qr_hint">अन्यस्मिन् दूरवाण्यां %1$s उद्घाट्य “%2$s” स्पृशतु</string>
+    <string name="together_scan_qr">QR सङ्केतं पठतु</string>
+    <string name="together_scan_qr_desc">आतिथेयस्य पटले स्थितस्य सङ्केतस्य चित्रं गृह्णातु</string>
+    <string name="together_qr_not_found">चित्रे सत्रसङ्केतः न लब्धः</string>
+    <string name="together_no_camera_app">चित्रग्राहक-अनुप्रयोगः न लब्धः</string>
+    <string name="audio_path">ध्वनिमार्गः</string>
+    <string name="audio_path_changed">बिट्-परिपूर्णं नास्ति। परिवर्तकाः: %1$s</string>
+    <string name="audio_path_song">गीतम्</string>
+    <string name="audio_path_decoder">विसङ्केतकः</string>
+    <string name="audio_path_processing">ध्वनिसंस्करणम्</string>
+    <string name="audio_path_output">निर्गमः</string>
+    <string name="audio_path_mixer">Android ध्वनिमिश्रकः</string>
+    <string name="audio_path_no_effects">कोऽपि ध्वनिप्रभावः सक्रियः नास्ति</string>
+    <string name="audio_path_offload">ध्वनिचिप्-द्वारा विसङ्केतितम्</string>
+    <string name="audio_path_remote">गीतम् अन्यस्मिन् यन्त्रे वाद्यते, अतः तस्य ध्वनिमार्गः न ज्ञायते</string>
 </resources>

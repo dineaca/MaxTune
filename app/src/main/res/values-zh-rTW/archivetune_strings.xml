@@ -978,7 +978,7 @@
     <string name="canvas_spotify">Spotify</string>
     <string name="canvas_spotify_desc">使用你已連結的 Spotify 帳戶</string>
     <string name="canvas_source_all">全部</string>
-    <string name="canvas_source_all_desc">依序嘗試 BetterLyrics、Apple Music、TIDAL，再嘗試 Spotify</string>
+    <string name="canvas_source_all_desc">依序嘗試附加元件、BetterLyrics、Apple Music、TIDAL，再嘗試 Spotify</string>
     <string name="canvas_wifi_only">僅使用 Wi-Fi</string>
     <string name="canvas_wifi_only_desc">關閉後即可使用行動數據。已下載的畫布可離線使用。</string>
     <string name="canvas_provider_health">來源狀態</string>
@@ -1148,4 +1148,25 @@
     <string name="sync_downloaded_playlists_desc">您下載的播放清單中新增的歌曲會透過 Wi-Fi 下載，不會刪除任何內容</string>
     <string name="skip_to_best_part">跳到最精彩的部分</string>
     <string name="best_part_not_found">找不到這首歌最精彩的部分</string>
+    <string name="player_lyric_line">在播放器顯示目前歌詞</string>
+    <string name="player_lyric_line_desc">在進度列上方顯示正在演唱的歌詞。輕觸即可開啟歌詞</string>
+    <string name="hide_status_bar_in_player">在播放器隱藏狀態列</string>
+    <string name="hide_status_bar_in_player_desc">全螢幕播放器開啟時，隱藏時鐘、電量和通知圖示</string>
+    <string name="hide_status_bar_in_player_always">此播放器樣式一律隱藏狀態列</string>
+    <string name="together_show_qr">顯示 QR 碼</string>
+    <string name="together_qr_hint">在另一支手機上開啟「%1$s」，然後輕觸「%2$s」</string>
+    <string name="together_scan_qr">掃描 QR 碼</string>
+    <string name="together_scan_qr_desc">拍下主持人螢幕上的 QR 碼</string>
+    <string name="together_qr_not_found">照片中找不到邀請碼</string>
+    <string name="together_no_camera_app">找不到相機應用程式</string>
+    <string name="audio_path">音訊路徑</string>
+    <string name="audio_path_changed">非位元完美。改變聲音的因素：%1$s</string>
+    <string name="audio_path_song">歌曲</string>
+    <string name="audio_path_decoder">解碼器</string>
+    <string name="audio_path_processing">聲音處理</string>
+    <string name="audio_path_output">輸出</string>
+    <string name="audio_path_mixer">Android 音訊混音器</string>
+    <string name="audio_path_no_effects">未開啟任何音效</string>
+    <string name="audio_path_offload">由音訊晶片解碼</string>
+    <string name="audio_path_remote">歌曲正在其他裝置上播放，因此無法得知其音訊路徑</string>
 </resources>

@@ -997,7 +997,7 @@
     <string name="canvas_spotify">Spotify</string>
     <string name="canvas_spotify_desc">अहाँक जुड़ल Spotify खाताक उपयोग करैत अछि</string>
     <string name="canvas_source_all">सभ</string>
-    <string name="canvas_source_all_desc">BetterLyrics, Apple Music, TIDAL, फेर Spotify आजमाउ</string>
+    <string name="canvas_source_all_desc">ऐड-ऑन, BetterLyrics, Apple Music, TIDAL, फेर Spotify आजमाउ</string>
     <string name="canvas_wifi_only">केवल Wi-Fi उपयोग करू</string>
     <string name="canvas_wifi_only_desc">मोबाइल डेटाक अनुमति देबाक लेल बंद करू। डाउनलोड कएल कैनवस ऑफलाइन उपलब्ध रहैत अछि।</string>
     <string name="canvas_provider_health">प्रदाताक स्थिति</string>
@@ -1163,4 +1163,25 @@
     <string name="sync_downloaded_playlists_desc">अहाँक डाउनलोड कएल प्लेलिस्टक नव गीत Wi-Fi सँ डाउनलोड होइत अछि। किछु नहि मेटाओल जाइत अछि</string>
     <string name="skip_to_best_part">सभसँ नीक भाग पर जाउ</string>
     <string name="best_part_not_found">एहि गीतक सभसँ नीक भाग नहि भेटल</string>
+    <string name="player_lyric_line">प्लेयरमे गीतक वर्तमान पाँति</string>
+    <string name="player_lyric_line_desc">गाओल जा रहल पाँति केँ प्रगति पट्टीक ऊपर देखबैत अछि। गीतक बोल खोलबाक लेल ओहि पर टैप करू</string>
+    <string name="hide_status_bar_in_player">प्लेयरमे स्टेटस बार नुकाउ</string>
+    <string name="hide_status_bar_in_player_desc">जाबत फुल-स्क्रीन प्लेयर खुजल अछि, घड़ी, बैटरी आ सूचनाक आइकन नुकबैत अछि</string>
+    <string name="hide_status_bar_in_player_always">ई प्लेयर शैली सदिखन स्टेटस बार नुकबैत अछि</string>
+    <string name="together_show_qr">QR कोड देखाउ</string>
+    <string name="together_qr_hint">दोसर फोन पर %1$s खोलू आ “%2$s” पर टैप करू</string>
+    <string name="together_scan_qr">QR कोड स्कैन करू</string>
+    <string name="together_scan_qr_desc">मेजबानक स्क्रीन पर देखाइत कोडक फोटो लिअ</string>
+    <string name="together_qr_not_found">फोटोमे कोनो सत्र कोड नहि भेटल</string>
+    <string name="together_no_camera_app">कोनो कैमरा ऐप नहि भेटल</string>
+    <string name="audio_path">ऑडियोक बाट</string>
+    <string name="audio_path_changed">बिट-परफेक्ट नहि अछि। बदलाव एहिसँ: %1$s</string>
+    <string name="audio_path_song">गीत</string>
+    <string name="audio_path_decoder">डिकोडर</string>
+    <string name="audio_path_processing">ध्वनि प्रसंस्करण</string>
+    <string name="audio_path_output">आउटपुट</string>
+    <string name="audio_path_mixer">Android ऑडियो मिक्सर</string>
+    <string name="audio_path_no_effects">कोनो ध्वनि प्रभाव चालू नहि अछि</string>
+    <string name="audio_path_offload">ऑडियो चिप डिकोड करैत अछि</string>
+    <string name="audio_path_remote">गीत दोसर डिवाइस पर बाजि रहल अछि, तेँ ऑडियोक बाट ज्ञात नहि अछि</string>
 </resources>

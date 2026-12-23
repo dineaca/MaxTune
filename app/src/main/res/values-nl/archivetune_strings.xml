@@ -996,7 +996,7 @@
     <string name="canvas_spotify">Spotify</string>
     <string name="canvas_spotify_desc">Gebruikt je gekoppelde Spotify-account</string>
     <string name="canvas_source_all">Alles</string>
-    <string name="canvas_source_all_desc">Probeer BetterLyrics, Apple Music, TIDAL en daarna Spotify</string>
+    <string name="canvas_source_all_desc">Probeer add-ons, BetterLyrics, Apple Music, TIDAL en daarna Spotify</string>
     <string name="canvas_wifi_only">Alleen Wi-Fi gebruiken</string>
     <string name="canvas_wifi_only_desc">Schakel uit om mobiele data toe te staan. Gedownloade canvassen blijven offline beschikbaar.</string>
     <string name="canvas_provider_health">Status van aanbieders</string>
@@ -1162,4 +1162,25 @@
     <string name="sync_downloaded_playlists_desc">Nieuwe nummers in gedownloade afspeellijsten worden via wifi gedownload. Er wordt niets verwijderd</string>
     <string name="skip_to_best_part">Naar het beste stuk</string>
     <string name="best_part_not_found">Geen beste stuk gevonden voor dit nummer</string>
+    <string name="player_lyric_line">Huidige songtekstregel in de speler</string>
+    <string name="player_lyric_line_desc">Toont de regel die wordt gezongen boven de voortgangsbalk. Tik erop om de songtekst te openen</string>
+    <string name="hide_status_bar_in_player">Statusbalk verbergen in de speler</string>
+    <string name="hide_status_bar_in_player_desc">Verbergt de klok, batterij en meldingspictogrammen zolang de speler op volledig scherm is geopend</string>
+    <string name="hide_status_bar_in_player_always">Deze spelerstijl verbergt de statusbalk altijd</string>
+    <string name="together_show_qr">QR-code tonen</string>
+    <string name="together_qr_hint">Open %1$s op de andere telefoon en tik op ‘%2$s’</string>
+    <string name="together_scan_qr">QR-code scannen</string>
+    <string name="together_scan_qr_desc">Maak een foto van de code op het scherm van de host</string>
+    <string name="together_qr_not_found">Geen sessiecode gevonden op de foto</string>
+    <string name="together_no_camera_app">Geen camera-app gevonden</string>
+    <string name="audio_path">Audiopad</string>
+    <string name="audio_path_changed">Niet bit-perfect. Gewijzigd door: %1$s</string>
+    <string name="audio_path_song">Nummer</string>
+    <string name="audio_path_decoder">Decoder</string>
+    <string name="audio_path_processing">Geluidsbewerking</string>
+    <string name="audio_path_output">Uitvoer</string>
+    <string name="audio_path_mixer">Audiomixer van Android</string>
+    <string name="audio_path_no_effects">Er zijn geen geluidseffecten ingeschakeld</string>
+    <string name="audio_path_offload">Gedecodeerd door de audiochip</string>
+    <string name="audio_path_remote">Het nummer speelt op een ander apparaat, dus het audiopad is niet bekend</string>
 </resources>

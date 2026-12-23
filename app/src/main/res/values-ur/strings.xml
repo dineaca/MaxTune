@@ -1255,8 +1255,8 @@
     <string name="usb_bit_perfect_status_no_volume">%1$s میں ہارڈویئر والیوم کنٹرول نہیں ہے۔ اسے استعمال کرنے کے لیے “والیوم کنٹرول کے بغیر DACs کی اجازت دیں” آن کریں۔ پلے بیک معیاری آؤٹ پٹ استعمال کر رہا ہے۔</string>
     <string name="usb_bit_perfect_status_fallback">%1$s یہ ٹریک بٹ پرفیکٹ نہیں چلا سکتا۔ پلے بیک معیاری آؤٹ پٹ استعمال کر رہا ہے۔</string>
     <string name="modules_session_verify">کنکشن کی تصدیق کریں</string>
-    <string name="modules_session_connected">ماڈیول کنکشن کی تصدیق ہو گئی</string>
-    <string name="modules_session_failed">ماڈیول کی تصدیق ناکام ہو گئی یا میعاد ختم ہو گئی۔ دوبارہ کوشش کرنے کے لیے ماڈیول کی ترتیبات کھولیں۔</string>
+    <string name="modules_session_connected">ایڈ آن کنکشن کی تصدیق ہو گئی</string>
+    <string name="modules_session_failed">ایڈ آن کی تصدیق ناکام ہو گئی یا میعاد ختم ہو گئی۔ دوبارہ کوشش کرنے کے لیے ایڈ آن کی ترتیبات کھولیں۔</string>
     <string name="enable_binimum_lyrics">‫Binimum کے کلمات کو فعل کریں</string>
     <string name="enable_lrcred_lyrics">‫lrc.red کے کلمات کو فعل کریں</string>
     <string name="show_lyrics_translation">ترجمہ دکھائیں</string>

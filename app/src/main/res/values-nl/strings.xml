@@ -1255,8 +1255,8 @@
     <string name="usb_bit_perfect_status_no_volume">%1$s heeft geen hardwarematige volumeregeling. Schakel ‘DAC\'s zonder volumeregeling toestaan’ in om deze te gebruiken. Er wordt via de standaarduitvoer afgespeeld.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s kan dit nummer niet bit-perfect afspelen. Er wordt via de standaarduitvoer afgespeeld.</string>
     <string name="modules_session_verify">Verbinding verifiëren</string>
-    <string name="modules_session_connected">Moduleverbinding geverifieerd</string>
-    <string name="modules_session_failed">Moduleverificatie mislukt of verlopen. Open de module-instellingen om het opnieuw te proberen.</string>
+    <string name="modules_session_connected">Add-on-verbinding geverifieerd</string>
+    <string name="modules_session_failed">Add-on-verificatie mislukt of verlopen. Open de add-on-instellingen om het opnieuw te proberen.</string>
     <string name="enable_binimum_lyrics">Binimum-songteksten inschakelen</string>
     <string name="enable_lrcred_lyrics">lrc.red-songteksten inschakelen</string>
     <string name="show_lyrics_translation">Vertaling tonen</string>

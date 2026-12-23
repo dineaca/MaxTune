@@ -1238,8 +1238,8 @@
     <string name="usb_bit_perfect_status_no_volume">%1$s ora duwe kontrol volume hardware. Aktifake “Idini DAC tanpa kontrol volume” kanggo nggunakake. Puteran nganggo output standar.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s ora bisa muter trek iki kanthi bit-perfect. Puteran nganggo output standar.</string>
     <string name="modules_session_verify">Verifikasi sambungan</string>
-    <string name="modules_session_connected">Sambungan modul wis diverifikasi</string>
-    <string name="modules_session_failed">Verifikasi modul gagal utawa kadaluwarsa. Bukak setelan modul kanggo njajal maneh.</string>
+    <string name="modules_session_connected">Sambungan add-on wis diverifikasi</string>
+    <string name="modules_session_failed">Verifikasi add-on gagal utawa kadaluwarsa. Bukak setelan add-on kanggo njajal maneh.</string>
     <string name="enable_binimum_lyrics">Aktifake lirik Binimum</string>
     <string name="enable_lrcred_lyrics">Aktifake lirik lrc.red</string>
     <string name="show_lyrics_translation">Tampilake terjemahan</string>

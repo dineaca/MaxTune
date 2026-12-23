@@ -60,6 +60,20 @@ val settingsSearchIndex: List<SettingsSearchEntry> =
             route = "settings/player_screen",
         ),
         SettingsSearchEntry(
+            key = "settings/player_screen/hide_status_bar_in_player",
+            titleRes = R.string.hide_status_bar_in_player,
+            summaryRes = R.string.hide_status_bar_in_player_desc,
+            screenTitleRes = R.string.settings_player_screen_title,
+            route = "settings/player_screen",
+        ),
+        SettingsSearchEntry(
+            key = "settings/player_screen/player_lyric_line",
+            titleRes = R.string.player_lyric_line,
+            summaryRes = R.string.player_lyric_line_desc,
+            screenTitleRes = R.string.settings_player_screen_title,
+            route = "settings/player_screen",
+        ),
+        SettingsSearchEntry(
             key = "settings/player_screen/liked_more_songs",
             titleRes = R.string.liked_more_songs,
             summaryRes = R.string.liked_more_songs_desc,

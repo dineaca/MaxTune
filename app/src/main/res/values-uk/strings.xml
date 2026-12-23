@@ -1288,8 +1288,8 @@
     <string name="usb_bit_perfect_status_no_volume">%1$s не має апаратного регулювання гучності. Увімкніть «Дозволити DAC без регулювання гучності», щоб використовувати його. Відтворення використовує стандартний вивід.</string>
     <string name="usb_bit_perfect_status_fallback">%1$s не може відтворити цей трек у режимі bit-perfect. Відтворення використовує стандартний вивід.</string>
     <string name="modules_session_verify">Перевірити підключення</string>
-    <string name="modules_session_connected">Підключення модуля підтверджено</string>
-    <string name="modules_session_failed">Не вдалося перевірити модуль, або термін перевірки минув. Відкрийте налаштування модуля та спробуйте ще раз.</string>
+    <string name="modules_session_connected">Підключення доповнення підтверджено</string>
+    <string name="modules_session_failed">Не вдалося перевірити доповнення, або термін перевірки минув. Відкрийте налаштування доповнення та спробуйте ще раз.</string>
     <string name="enable_binimum_lyrics">Увімкнути тексти Binimum</string>
     <string name="enable_lrcred_lyrics">Увімкнути тексти lrc.red</string>
     <string name="show_lyrics_translation">Показувати переклад</string>

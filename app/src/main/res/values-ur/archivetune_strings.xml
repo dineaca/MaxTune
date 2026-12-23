@@ -996,7 +996,7 @@
     <string name="canvas_spotify">Spotify</string>
     <string name="canvas_spotify_desc">آپ کا منسلک Spotify اکاؤنٹ استعمال کرتا ہے</string>
     <string name="canvas_source_all">سب</string>
-    <string name="canvas_source_all_desc">BetterLyrics، Apple Music، TIDAL، پھر Spotify آزمائیں</string>
+    <string name="canvas_source_all_desc">ایڈ آنز، BetterLyrics، Apple Music، TIDAL، پھر Spotify آزمائیں</string>
     <string name="canvas_wifi_only">صرف Wi-Fi استعمال کریں</string>
     <string name="canvas_wifi_only_desc">موبائل ڈیٹا کی اجازت کے لیے بند کریں۔ ڈاؤنلوڈ شدہ کینوس آف لائن دستیاب رہتے ہیں۔</string>
     <string name="canvas_provider_health">مہیا کار کی حالت</string>
@@ -1162,4 +1162,25 @@
     <string name="sync_downloaded_playlists_desc">آپ کے ڈاؤنلوڈ شدہ مجموعوں کے نئے گیت وائی فائی پر ڈاؤنلوڈ ہوتے ہیں۔ کچھ حذف نہیں ہوتا</string>
     <string name="skip_to_best_part">بہترین حصے پر جائیں</string>
     <string name="best_part_not_found">اس گیت کا بہترین حصہ نہیں ملا</string>
+    <string name="player_lyric_line">سازندہ میں موجودہ بول کی سطر</string>
+    <string name="player_lyric_line_desc">گائی جانے والی سطر کو پیش رفت کی پٹی کے اوپر دکھاتا ہے۔ بول کھولنے کے لیے اس پر ٹیپ کریں</string>
+    <string name="hide_status_bar_in_player">سازندہ میں سٹیٹس بار چھپائیں</string>
+    <string name="hide_status_bar_in_player_desc">جب تک سازندہ پوری سکرین پر کھلا ہو، گھڑی، بیٹری اور اطلاعات کے آئیکن چھپاتا ہے</string>
+    <string name="hide_status_bar_in_player_always">سازندہ کا یہ انداز ہمیشہ سٹیٹس بار چھپاتا ہے</string>
+    <string name="together_show_qr">QR کوڈ دکھائیں</string>
+    <string name="together_qr_hint">دوسرے فون پر %1$s کھولیں اور ”%2$s“ پر ٹیپ کریں</string>
+    <string name="together_scan_qr">QR کوڈ سکین کریں</string>
+    <string name="together_scan_qr_desc">میزبان کی سکرین پر موجود کوڈ کی تصویر لیں</string>
+    <string name="together_qr_not_found">تصویر میں سشن رمز نہیں ملا</string>
+    <string name="together_no_camera_app">کیمرا ایپ نہیں ملی</string>
+    <string name="audio_path">آڈیو کا راستہ</string>
+    <string name="audio_path_changed">بٹ پرفیکٹ نہیں۔ تبدیل کرنے والے: %1$s</string>
+    <string name="audio_path_song">گانا</string>
+    <string name="audio_path_decoder">ڈیکوڈر</string>
+    <string name="audio_path_processing">آواز کی پروسیسنگ</string>
+    <string name="audio_path_output">آؤٹ پٹ</string>
+    <string name="audio_path_mixer">Android آڈیو مکسر</string>
+    <string name="audio_path_no_effects">کوئی صوتی اثر چالو نہیں</string>
+    <string name="audio_path_offload">آڈیو چپ ڈیکوڈ کرتی ہے</string>
+    <string name="audio_path_remote">گانا کسی اور آلے پر چل رہا ہے، اس لیے اس کی آڈیو کا راستہ معلوم نہیں</string>
 </resources>
