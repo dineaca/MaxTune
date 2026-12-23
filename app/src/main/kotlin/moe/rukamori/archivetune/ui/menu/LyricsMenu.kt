@@ -60,6 +60,7 @@ import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
@@ -114,7 +115,7 @@ import moe.rukamori.archivetune.ui.component.DefaultDialog
 import moe.rukamori.archivetune.ui.component.LyricsSyncOffsetDialog
 import moe.rukamori.archivetune.ui.component.MenuSurfaceSection
 import moe.rukamori.archivetune.ui.component.NewAction
-import moe.rukamori.archivetune.ui.component.NewActionGrid
+import moe.rukamori.archivetune.ui.component.NewActionList
 import moe.rukamori.archivetune.ui.component.NewMenuItem
 import moe.rukamori.archivetune.ui.component.TextFieldDialog
 import moe.rukamori.archivetune.utils.AppToast
@@ -692,7 +693,7 @@ fun LyricsMenu(
     ) {
         item {
             MenuSurfaceSection(modifier = Modifier.padding(vertical = 6.dp)) {
-                NewActionGrid(
+                NewActionList(
                     actions =
                         listOf(
                             NewAction(
@@ -759,7 +760,10 @@ fun LyricsMenu(
                                 onClick = { showSearchDialog = true },
                             ),
                         ),
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp),
+                )
+                HorizontalDivider(
+                    modifier = Modifier.padding(start = 56.dp),
+                    color = MaterialTheme.colorScheme.outlineVariant,
                 )
                 NewMenuItem(
                     headlineContent = { Text(stringResource(R.string.show_lyrics_translation)) },

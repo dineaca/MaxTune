@@ -1334,6 +1334,13 @@ class MainActivity : ComponentActivity() {
                             playerBottomSheetState.collapseSoft()
                         }
 
+                        navBackStackEntry?.id?.let(menuState::takeReturnPoint)?.let { returnPoint ->
+                            if (!playerBottomSheetState.isDismissed) {
+                                playerBottomSheetState.snapTo(playerBottomSheetState.expandedBound)
+                                menuState.reopen(returnPoint)
+                            }
+                        }
+
                         if (navBackStackEntry?.destination?.route?.startsWith(OnlineSearchResultRoutePrefix) == true) {
                             val searchQuery =
                                 decodeOnlineSearchQuery(

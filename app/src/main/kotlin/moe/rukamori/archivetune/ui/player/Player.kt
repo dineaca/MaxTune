@@ -1010,9 +1010,7 @@ fun BottomSheetPlayer(
 
     if (!aodModeEnabled) {
         BackHandler(
-            enabled =
-                queueSheetState.isExpandedOrExpanding ||
-                    state.isExpandedOrExpanding,
+            enabled = state.isExpandedOrExpanding,
         ) {
             when {
                 isLyricsScreenVisible && state.isExpandedOrExpanding -> isLyricsScreenVisible = false

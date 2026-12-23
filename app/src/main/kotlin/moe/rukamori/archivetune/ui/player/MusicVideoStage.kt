@@ -28,8 +28,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -44,6 +47,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.DeviceInfo
@@ -51,22 +55,25 @@ import androidx.media3.common.Player
 import androidx.media3.ui.compose.ContentFrame
 import androidx.media3.ui.compose.SURFACE_TYPE_TEXTURE_VIEW
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import moe.rukamori.archivetune.LocalPlayerConnection
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.constants.HideVideoKey
+import moe.rukamori.archivetune.constants.LowDataModeKey
 import moe.rukamori.archivetune.constants.MusicVideoQuality
 import moe.rukamori.archivetune.constants.MusicVideoQualityKey
 import moe.rukamori.archivetune.constants.MusicVideosWifiOnlyKey
 import moe.rukamori.archivetune.constants.ShowMusicVideosKey
+import moe.rukamori.archivetune.extensions.toEnum
 import moe.rukamori.archivetune.models.MediaMetadata
 import moe.rukamori.archivetune.playback.PlayerConnection
 import moe.rukamori.archivetune.playback.video.MusicVideoController
 import moe.rukamori.archivetune.together.TogetherRole
 import moe.rukamori.archivetune.together.TogetherSessionState
+import moe.rukamori.archivetune.utils.dataStore
 import moe.rukamori.archivetune.utils.isLocalMediaId
-import moe.rukamori.archivetune.utils.rememberEnumPreference
 import moe.rukamori.archivetune.utils.rememberLowDataModeActive
-import moe.rukamori.archivetune.utils.rememberPreference
 
 private const val LOOKUP_DELAY_MS = 700L
 private const val PICTURE_FADE_MS = 250
@@ -85,12 +92,12 @@ internal fun MusicVideoEffects(
 ) {
     val playerConnection = LocalPlayerConnection.current ?: return
     val controller = playerConnection.service.musicVideoController
-    val enabled by rememberPreference(ShowMusicVideosKey, defaultValue = false)
-    val hideVideos by rememberPreference(HideVideoKey, defaultValue = false)
-    if (enabled && !hideVideos) {
+    val settings = rememberMusicVideoSettings() ?: return
+    if (settings.isEnabled) {
         ActiveMusicVideoEffects(
             playerConnection = playerConnection,
             controller = controller,
+            settings = settings,
             mediaMetadata = mediaMetadata,
             isPlayerOpen = isPlayerOpen,
             isArtworkVisible = isArtworkVisible,
@@ -102,18 +109,46 @@ internal fun MusicVideoEffects(
     }
 }
 
+private data class MusicVideoSettings(
+    val isEnabled: Boolean,
+    val wifiOnly: Boolean,
+    val lowDataMode: Boolean,
+    val quality: MusicVideoQuality,
+)
+
+/**
+ * Null until the saved settings are read. Defaults must not stand in for them: they would switch the
+ * video off each time the screen is recreated, for example by a rotation.
+ */
+@Composable
+private fun rememberMusicVideoSettings(): MusicVideoSettings? {
+    val context = LocalContext.current
+    val settings by remember(context) {
+        context.dataStore.data
+            .map { preferences ->
+                MusicVideoSettings(
+                    isEnabled = preferences[ShowMusicVideosKey] == true && preferences[HideVideoKey] != true,
+                    wifiOnly = preferences[MusicVideosWifiOnlyKey] ?: true,
+                    lowDataMode = preferences[LowDataModeKey] ?: false,
+                    quality = preferences[MusicVideoQualityKey].toEnum(MusicVideoQuality.P720),
+                )
+            }.distinctUntilChanged()
+    }.collectAsState(initial = null)
+    return settings
+}
+
 @Composable
 private fun ActiveMusicVideoEffects(
     playerConnection: PlayerConnection,
     controller: MusicVideoController,
+    settings: MusicVideoSettings,
     mediaMetadata: MediaMetadata?,
     isPlayerOpen: Boolean,
     isArtworkVisible: Boolean,
 ) {
-    val wifiOnly by rememberPreference(MusicVideosWifiOnlyKey, defaultValue = true)
-    val quality by rememberEnumPreference(MusicVideoQualityKey, defaultValue = MusicVideoQuality.P720)
-    val waitsForWifi = rememberLowDataModeActive(wifiOnly)
-    val savesData = rememberLowDataModeActive()
+    val quality = settings.quality
+    val waitsForWifi = rememberLowDataModeActive(settings.wifiOnly)
+    val savesData = rememberLowDataModeActive(settings.lowDataMode)
     val togetherState by playerConnection.service.togetherSessionState.collectAsStateWithLifecycle()
     val isGuest = (togetherState as? TogetherSessionState.Joined)?.role is TogetherRole.Guest
     val isAllowed = !waitsForWifi && !isGuest && !rememberPlaysRemotely(playerConnection.player)
@@ -174,6 +209,18 @@ internal fun MusicVideoStage(
     }
 }
 
+/** Changes each time the screen comes back, after another one may have taken the picture over. */
+@Composable
+private fun rememberReturnCount(): Int {
+    var returns by remember { mutableIntStateOf(0) }
+    var wasPaused by remember { mutableStateOf(false) }
+    LifecycleResumeEffect(Unit) {
+        if (wasPaused) returns++
+        onPauseOrDispose { wasPaused = true }
+    }
+    return returns
+}
+
 /** The picture of the music video. Draws nothing until the video is chosen; a tap opens it full screen. */
 @Composable
 internal fun MusicVideoPicture(
@@ -204,14 +251,16 @@ internal fun MusicVideoPicture(
                         role = Role.Button,
                     ) { MusicVideoActivity.open(context) },
         ) {
-            ContentFrame(
-                player = state.picture,
-                surfaceType = SURFACE_TYPE_TEXTURE_VIEW,
-                contentScale = ContentScale.Fit,
-                keepContentOnReset = false,
-                shutter = {},
-                modifier = Modifier.fillMaxSize(),
-            )
+            key(rememberReturnCount()) {
+                ContentFrame(
+                    player = state.picture,
+                    surfaceType = SURFACE_TYPE_TEXTURE_VIEW,
+                    contentScale = ContentScale.Fit,
+                    keepContentOnReset = false,
+                    shutter = {},
+                    modifier = Modifier.fillMaxSize(),
+                )
+            }
             if (showFullScreenIcon) {
                 Icon(
                     painter = painterResource(R.drawable.fullscreen),

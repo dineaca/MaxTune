@@ -104,9 +104,10 @@ import moe.rukamori.archivetune.playback.ExoDownloadService
 import moe.rukamori.archivetune.ui.component.BottomSheetState
 import moe.rukamori.archivetune.ui.component.ListDialog
 import moe.rukamori.archivetune.ui.component.LocalBottomSheetPageState
+import moe.rukamori.archivetune.ui.component.LocalMenuState
 import moe.rukamori.archivetune.ui.component.MenuSurfaceSection
 import moe.rukamori.archivetune.ui.component.NewAction
-import moe.rukamori.archivetune.ui.component.NewActionGrid
+import moe.rukamori.archivetune.ui.component.NewActionList
 import moe.rukamori.archivetune.ui.player.AudioPathSheet
 import moe.rukamori.archivetune.ui.player.rememberDeviceMusicVolumeController
 import moe.rukamori.archivetune.utils.AppToast
@@ -144,6 +145,18 @@ fun PlayerMenu(
     val database = LocalDatabase.current
     val playerConnection = LocalPlayerConnection.current ?: return
     val bottomSheetPageState = LocalBottomSheetPageState.current
+    val menuState = LocalMenuState.current
+    val navigateWithReturn: (String) -> Unit = { route ->
+        navController.currentBackStackEntry?.id?.let { entryId ->
+            val queueItemIds = playerConnection.queueWindows.value.map { it.uid }
+            menuState.saveReturnPoint(entryId) {
+                isQueueTrigger != true || playerConnection.queueWindows.value.map { it.uid } == queueItemIds
+            }
+        }
+        onDismiss()
+        playerBottomSheetState.snapTo(playerBottomSheetState.collapsedBound)
+        navController.navigate(route)
+    }
     val deviceMusicVolumeController = rememberDeviceMusicVolumeController()
     val onPlayerVolumeChange =
         remember(deviceMusicVolumeController) {
@@ -292,10 +305,8 @@ fun PlayerMenu(
                             .fillMaxWidth()
                             .clickable {
                                 splitArtist.originalArtist?.let { artist ->
-                                    navController.navigate("artist/${artist.id}")
                                     showSelectArtistDialog = false
-                                    playerBottomSheetState.collapseSoft()
-                                    onDismiss()
+                                    navigateWithReturn("artist/${artist.id}")
                                 }
                             },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
@@ -429,6 +440,7 @@ fun PlayerMenu(
     Spacer(modifier = Modifier.height(16.dp))
 
     LazyColumn(
+        state = menuState.listState,
         modifier = Modifier.fillMaxWidth(),
         contentPadding =
             PaddingValues(
@@ -440,7 +452,7 @@ fun PlayerMenu(
     ) {
         item {
             MenuSurfaceSection(modifier = Modifier.padding(vertical = 6.dp)) {
-                NewActionGrid(
+                NewActionList(
                     actions =
                         buildList {
                             castPlayerMenuAction?.let(::add)
@@ -644,8 +656,7 @@ fun PlayerMenu(
                                 )
                             }
                             if (isQueueTrigger != true) {
-                                val aodBgColor = if (aodFeatureEnabled) MaterialTheme.colorScheme.primary else Color.Unspecified
-                                val aodContentColor = if (aodFeatureEnabled) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
+                                val aodContentColor = if (aodFeatureEnabled) MaterialTheme.colorScheme.primary else Color.Unspecified
                                 add(
                                     NewAction(
                                         icon = {
@@ -653,7 +664,12 @@ fun PlayerMenu(
                                                 painter = painterResource(R.drawable.bedtime),
                                                 contentDescription = null,
                                                 modifier = Modifier.size(28.dp),
-                                                tint = aodContentColor,
+                                                tint =
+                                                    if (aodFeatureEnabled) {
+                                                        MaterialTheme.colorScheme.primary
+                                                    } else {
+                                                        MaterialTheme.colorScheme.onSurfaceVariant
+                                                    },
                                             )
                                         },
                                         text = stringResource(R.string.aod_mode),
@@ -664,13 +680,11 @@ fun PlayerMenu(
                                             playerConnection.aodModeEnabled.value = true
                                             onDismiss()
                                         },
-                                        backgroundColor = aodBgColor,
                                         contentColor = aodContentColor,
                                     ),
                                 )
                             }
                         },
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp),
                 )
             }
         }
@@ -693,9 +707,7 @@ fun PlayerMenu(
                                 modifier =
                                     Modifier.clickable {
                                         if (splitArtists.size == 1 && splitArtists[0].originalArtist != null) {
-                                            onDismiss()
-                                            playerBottomSheetState.snapTo(playerBottomSheetState.collapsedBound)
-                                            navController.navigate("artist/${splitArtists[0].originalArtist!!.id}")
+                                            navigateWithReturn("artist/${splitArtists[0].originalArtist!!.id}")
                                         } else {
                                             showSelectArtistDialog = true
                                         }
@@ -722,9 +734,7 @@ fun PlayerMenu(
                                 },
                                 modifier =
                                     Modifier.clickable {
-                                        onDismiss()
-                                        playerBottomSheetState.snapTo(playerBottomSheetState.collapsedBound)
-                                        navController.navigate("album/${mediaMetadata.album.id}")
+                                        navigateWithReturn("album/${mediaMetadata.album.id}")
                                     },
                                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                             )

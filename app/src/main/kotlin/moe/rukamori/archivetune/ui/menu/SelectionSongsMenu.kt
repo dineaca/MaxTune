@@ -70,7 +70,7 @@ import moe.rukamori.archivetune.playback.queues.ListQueue
 import moe.rukamori.archivetune.ui.component.DefaultDialog
 import moe.rukamori.archivetune.ui.component.MenuSurfaceSection
 import moe.rukamori.archivetune.ui.component.NewAction
-import moe.rukamori.archivetune.ui.component.NewActionGrid
+import moe.rukamori.archivetune.ui.component.NewActionList
 import moe.rukamori.archivetune.ui.utils.HeaderDownloadItem
 import moe.rukamori.archivetune.ui.utils.sendAddMissingDownloads
 import moe.rukamori.archivetune.utils.AppToast
@@ -240,7 +240,7 @@ fun SelectionSongMenu(
 
         item {
             MenuSurfaceSection(modifier = Modifier.padding(vertical = 6.dp)) {
-                NewActionGrid(
+                NewActionList(
                     actions =
                         listOf(
                             NewAction(
@@ -300,7 +300,6 @@ fun SelectionSongMenu(
                                 },
                             ),
                         ),
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp),
                 )
             }
         }
@@ -755,7 +754,7 @@ fun SelectionMediaMetadataMenu(
 
         item {
             MenuSurfaceSection(modifier = Modifier.padding(vertical = 6.dp)) {
-                NewActionGrid(
+                NewActionList(
                     actions =
                         listOf(
                             NewAction(
@@ -815,7 +814,6 @@ fun SelectionMediaMetadataMenu(
                                 },
                             ),
                         ),
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp),
                 )
             }
         }
