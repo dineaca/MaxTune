@@ -1170,4 +1170,14 @@
     <string name="audio_path_no_effects">ဖွင့်ထားသော အသံအကျိုးသက်ရောက်မှု မရှိပါ</string>
     <string name="audio_path_offload">အသံချစ်ပ်က ဒီကုဒ်လုပ်သည်</string>
     <string name="audio_path_remote">သီချင်းကို အခြားစက်တွင် ဖွင့်နေသောကြောင့် အသံလမ်းကြောင်းကို မသိရပါ</string>
+    <string name="moving_artist_header">လှုပ်ရှားသော အနုပညာရှင် ခေါင်းစီး</string>
+    <string name="moving_artist_header_desc">Apple Music တွင် ရှိပါက အနုပညာရှင်အမည်နောက်ကွယ်၌ အသံမပါသော ကလစ်ကို ဖွင့်ပြသည်။ ဒေတာချွေတာမုဒ်တွင် အသုံးမပြုပါ</string>
+    <string name="show_music_videos">ဂီတဗီဒီယိုများကို ပြရန်</string>
+    <string name="show_music_videos_desc">သီချင်းတွင် တရားဝင်ဗီဒီယို ရှိပါက ပလေယာတွင် သီချင်း | ဗီဒီယို ခလုတ်ကို ထည့်ပေးသည်။ သင်ရွေးချယ်မှသာ ဗီဒီယိုကို ဖွင့်ယူသည်</string>
+    <string name="show_music_videos_hidden">“ဂီတဗီဒီယိုများကို ဝှက်ရန်” ဖွင့်ထားစဉ် မရရှိနိုင်ပါ</string>
+    <string name="music_videos_wifi_only_desc">မိုဘိုင်းဒေတာ သို့မဟုတ် အကန့်အသတ်ရှိသော အခြားကွန်ရက်များတွင် ဗီဒီယိုများကို မပြရန်နှင့် မဖွင့်ယူရန်</string>
+    <string name="music_video_quality">ဗီဒီယို အရည်အသွေး</string>
+    <string name="music_video_failed">ဤဗီဒီယိုကို ယခု မပြသနိုင်ပါ</string>
+    <string name="music_video_full_screen">မျက်နှာပြင်အပြည့်</string>
+    <string name="music_video_exit_full_screen">မျက်နှာပြင်အပြည့်မှ ထွက်ရန်</string>
 </resources>

@@ -1184,4 +1184,14 @@
     <string name="audio_path_no_effects">ශබ්ද ප්‍රයෝග කිසිවක් සක්‍රිය නැත</string>
     <string name="audio_path_offload">ශ්‍රව්‍ය චිපය විකේතනය කරයි</string>
     <string name="audio_path_remote">ගීතය වෙනත් උපාංගයක ප්ලේ වන නිසා එහි ශ්‍රව්‍ය මාර්ගය නොදනී</string>
+    <string name="moving_artist_header">චලනය වන කලා කරුවාගේ ශීර්ෂය</string>
+    <string name="moving_artist_header_desc">Apple Music හි තිබේ නම් කලා කරුවාගේ නම පිටුපස නිහඬ ක්ලිප් එකක් ධාවනය කරයි. අඩු ඩේටා ප්‍රකාරයේදී භාවිත නොවේ</string>
+    <string name="show_music_videos">සංගීත වීඩියෝ පෙන්වන්න</string>
+    <string name="show_music_videos_desc">සින්දුවට නිල වීඩියෝවක් ඇති විට ප්ලේයරයට සින්දුව | වීඩියෝ ස්විචයක් එක් කරයි. ඔබ තෝරාගත් විට පමණක් වීඩියෝව පූරණය වේ</string>
+    <string name="show_music_videos_hidden">“සංගීත වීඩියෝ හංගන්න” සක්‍රිය විට ලබා ගත නොහැක</string>
+    <string name="music_videos_wifi_only_desc">ජංගම දත්ත හෝ වෙනත් සීමිත ජාල හරහා වීඩියෝ පෙන්වන්න හෝ පූරණය කරන්න එපා</string>
+    <string name="music_video_quality">වීඩියෝ ගුණාත්මකභාවය</string>
+    <string name="music_video_failed">මේ වීඩියෝව දැන් පෙන්විය නොහැක</string>
+    <string name="music_video_full_screen">පූර්ණ තිරය</string>
+    <string name="music_video_exit_full_screen">පූර්ණ තිරයෙන් ඉවත් වන්න</string>
 </resources>

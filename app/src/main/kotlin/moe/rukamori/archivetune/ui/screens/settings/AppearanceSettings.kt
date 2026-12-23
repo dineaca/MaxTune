@@ -60,6 +60,7 @@ import moe.rukamori.archivetune.constants.DynamicThemeKey
 import moe.rukamori.archivetune.constants.EnableHapticFeedbackKey
 import moe.rukamori.archivetune.constants.FontPreferenceKey
 import moe.rukamori.archivetune.constants.ForceHighRefreshRateKey
+import moe.rukamori.archivetune.constants.MovingArtistHeaderKey
 import moe.rukamori.archivetune.constants.PureBlackKey
 import moe.rukamori.archivetune.constants.RandomThemeOnStartupKey
 import moe.rukamori.archivetune.constants.WallpaperExtractionFailedKey
@@ -111,6 +112,11 @@ fun AppearanceSettings(navController: NavController) {
         rememberPreference(
             DisableAnimationsKey,
             defaultValue = defaultDisableAnimations,
+        )
+    val (movingArtistHeader, onMovingArtistHeaderChange) =
+        rememberPreference(
+            MovingArtistHeaderKey,
+            defaultValue = false,
         )
     val (forceHighRefreshRate, onForceHighRefreshRateChange) =
         rememberPreference(
@@ -371,6 +377,17 @@ fun AppearanceSettings(navController: NavController) {
                         icon = { Icon(painterResource(R.drawable.animation), null) },
                         checked = disableAnimations,
                         onCheckedChange = onDisableAnimationsChange,
+                    )
+                }
+
+                item {
+                    SwitchPreference(
+                        title = { Text(stringResource(R.string.moving_artist_header)) },
+                        description = stringResource(R.string.moving_artist_header_desc),
+                        icon = { Icon(painterResource(R.drawable.motion_photos_on), null) },
+                        checked = movingArtistHeader && !disableAnimations,
+                        onCheckedChange = onMovingArtistHeaderChange,
+                        isEnabled = !disableAnimations,
                     )
                 }
 

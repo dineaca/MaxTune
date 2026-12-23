@@ -304,6 +304,8 @@ import moe.rukamori.archivetune.playback.stream.ResolvedAudioStream
 import moe.rukamori.archivetune.playback.stream.StreamPurpose
 import moe.rukamori.archivetune.playback.stream.StreamResolutionConsumer
 import moe.rukamori.archivetune.playback.stream.withPlaybackAddressFamilyFallback
+import moe.rukamori.archivetune.playback.video.MusicVideoController
+import moe.rukamori.archivetune.playback.video.MusicVideoHost
 import moe.rukamori.archivetune.playback.queues.EmptyQueue
 import moe.rukamori.archivetune.playback.queues.ListQueue
 import moe.rukamori.archivetune.playback.queues.Queue
@@ -640,6 +642,29 @@ class MusicService :
 
     @Inject
     lateinit var officialAudioResolver: OfficialAudioResolver
+
+    @Inject
+    lateinit var musicVideoController: MusicVideoController
+
+    private val musicVideoHost =
+        object : MusicVideoHost {
+            override val player: Player get() = this@MusicService.player
+
+            override fun playMusicVideo(video: SongItem): Boolean {
+                val song = player.currentMediaItem ?: return false
+                val token = java.util.UUID.randomUUID().toString()
+                officialAudioSources[token] = song
+                replaceCurrentItem(video.toMediaItem().withOfficialAudioSourceToken(token))
+                return true
+            }
+
+            override fun playReplacedSong(): Boolean {
+                val token = player.currentMediaItem?.officialAudioSourceToken ?: return false
+                val song = officialAudioSources.remove(token) ?: return false
+                replaceCurrentItem(song)
+                return true
+            }
+        }
 
     private var playVideoAsOfficialAudio = false
     private var officialAudioSubstitutionJob: Job? = null
@@ -1590,6 +1615,7 @@ class MusicService :
                     addListener(sleepTimer)
                 }
         sponsorBlockPlaybackController.attach(player, scope)
+        musicVideoController.attach(musicVideoHost)
         playerInitialized.value = true
         observePlaybackPreloadConfiguration()
             .collect(scope) { configuration ->
@@ -2790,16 +2816,26 @@ class MusicService :
     private suspend fun officialAudioFor(video: MediaItem): MediaItem? {
         if (!canSubstituteOfficialAudio()) return null
         val metadata = video.metadata?.takeIf { it.isMusicVideo && !it.isPodcast } ?: return null
+        if (musicVideoController.keepsVideo(video.mediaId)) return null
         val uri = video.localConfiguration?.uri
         if (video.mediaId.isLocalMediaId() || uri == null || uri.shouldBypassYouTubeResolver()) return null
         if (withContext(Dispatchers.IO) { downloadCache.isFullyCached(video.mediaId) }) return null
         val song =
             (officialAudioResolver.resolve(metadata) as? OfficialAudioResolver.Resolution.Available)?.song
                 ?: return null
-        if (!canSubstituteOfficialAudio()) return null
+        if (!canSubstituteOfficialAudio() || musicVideoController.keepsVideo(video.mediaId)) return null
         val token = java.util.UUID.randomUUID().toString()
         officialAudioSources[token] = video
         return song.toMediaItem().withOfficialAudioSourceToken(token)
+    }
+
+    private fun replaceCurrentItem(item: MediaItem) {
+        val index = player.currentMediaItemIndex
+        val durationMs = (item.metadata?.duration ?: 0) * 1000L
+        val positionMs = player.currentPosition.takeIf { durationMs <= 0L || it < durationMs - 5_000L } ?: 0L
+        player.replaceMediaItem(index, item)
+        player.seekTo(index, positionMs)
+        player.prepare()
     }
 
     private fun MediaItem.withOfficialAudioSourceToken(token: String): MediaItem {
@@ -11136,6 +11172,7 @@ class MusicService :
         voiceSearchJob = null
         equalizerPlaybackController.detach(this)
         sponsorBlockPlaybackController.detach()
+        musicVideoController.detach()
         discordServiceStopping = true
         requestDiscordSync(
             reason = "service_destroy",

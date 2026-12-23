@@ -1184,4 +1184,14 @@
     <string name="audio_path_no_effects">Nincs bekapcsolt hanghatás</string>
     <string name="audio_path_offload">A hangchip dekódolja</string>
     <string name="audio_path_remote">A dal egy másik eszközön szól, ezért a hang útja nem ismert</string>
+    <string name="moving_artist_header">Mozgó előadófejléc</string>
+    <string name="moving_artist_header_desc">Néma klipet játszik le az előadó neve mögött, ha az Apple Musicon van ilyen. Adatforgalom-csökkentő módban nem használja</string>
+    <string name="show_music_videos">Zenei videók megjelenítése</string>
+    <string name="show_music_videos_desc">Zeneszám | Videó kapcsolót ad a lejátszóhoz, ha a zeneszámnak van hivatalos videója. A videó csak akkor töltődik be, ha kiválasztod</string>
+    <string name="show_music_videos_hidden">Nem érhető el, amíg a(z) „Zenei videók elrejtése” be van kapcsolva</string>
+    <string name="music_videos_wifi_only_desc">Ne ajánljon fel és ne töltsön be videókat mobiladaton vagy más forgalomkorlátos hálózaton</string>
+    <string name="music_video_quality">Videóminőség</string>
+    <string name="music_video_failed">Ez a videó most nem jeleníthető meg</string>
+    <string name="music_video_full_screen">Teljes képernyő</string>
+    <string name="music_video_exit_full_screen">Kilépés a teljes képernyőből</string>
 </resources>

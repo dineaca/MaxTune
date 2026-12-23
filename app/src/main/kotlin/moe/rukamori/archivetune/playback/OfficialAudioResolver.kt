@@ -20,8 +20,6 @@ import moe.rukamori.archivetune.innertube.YouTube
 import moe.rukamori.archivetune.innertube.models.SongItem
 import moe.rukamori.archivetune.innertube.models.WatchEndpoint.WatchEndpointMusicSupportedConfigs.WatchEndpointMusicConfig.Companion.MUSIC_VIDEO_TYPE_ATV
 import moe.rukamori.archivetune.models.MediaMetadata
-import java.text.Normalizer
-import java.util.Locale
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -101,7 +99,7 @@ class OfficialAudioResolver
                 }
             val videoTitle = video.title.comparableTitle()
             if (artistMatches && videoTitle == candidateTitle) return true
-            val separator = TITLE_ARTIST_SEPARATOR.find(videoTitle) ?: return false
+            val separator = TitleArtistSeparator.find(videoTitle) ?: return false
             val titledArtist = videoTitle.substring(0, separator.range.first).trim()
             val titledSong = videoTitle.substring(separator.range.last + 1).trim()
             val titledArtistMatches =
@@ -111,37 +109,7 @@ class OfficialAudioResolver
             return (artistMatches || titledArtistMatches) && titledSong == candidateTitle
         }
 
-        private fun String.withoutVideoMarkers(): String =
-            replace(BRACKETED_SEGMENT) { match ->
-                if (VIDEO_MARKER.containsMatchIn(match.groupValues[1])) " " else match.value
-            }.replace(PIPED_SUFFIX) { match ->
-                if (VIDEO_MARKER.containsMatchIn(match.groupValues[1])) "" else match.value
-            }.replace(WHITESPACE, " ")
-                .trim()
-
-        private fun String.comparable(): String =
-            Normalizer
-                .normalize(this, Normalizer.Form.NFKC)
-                .lowercase(Locale.ROOT)
-                .replace(SINGLE_QUOTES, "'")
-                .replace(DOUBLE_QUOTES, "\"")
-                .replace(WHITESPACE, " ")
-                .trim()
-
-        private fun String.comparableTitle(): String = withoutVideoMarkers().comparable()
-
         private companion object {
             const val MAX_CACHED_RESOLUTIONS = 512
-            val BRACKETED_SEGMENT = Regex("""[(\[【「]([^)\]】」]*)[)\]】」]""")
-            val PIPED_SUFFIX = Regex("""\s+[|｜]\s+(.*)$""")
-            val VIDEO_MARKER =
-                Regex(
-                    """\b(official|video|audio|lyrics?|visuali[sz]er|mv|m/v|4k|hd|hq|remaster(ed)?)\b""",
-                    RegexOption.IGNORE_CASE,
-                )
-            val TITLE_ARTIST_SEPARATOR = Regex("""\s[-–—]\s""")
-            val SINGLE_QUOTES = Regex("""[‘’‛′]""")
-            val DOUBLE_QUOTES = Regex("""[“”„″]""")
-            val WHITESPACE = Regex("""\s+""")
         }
     }

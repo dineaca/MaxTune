@@ -1184,4 +1184,14 @@
     <string name="audio_path_no_effects">Hech qanday ovoz effekti yoqilmagan</string>
     <string name="audio_path_offload">Ovoz chipi dekodlaydi</string>
     <string name="audio_path_remote">Qo\'shiq boshqa qurilmada ijro etilmoqda, shuning uchun ovoz yo\'li noma\'lum</string>
+    <string name="moving_artist_header">Harakatli san\'atkor sarlavhasi</string>
+    <string name="moving_artist_header_desc">Apple Music\'da bo\'lsa, san\'atkor nomi ortida ovozsiz klip ijro etadi. Trafikni tejash rejimida ishlatilmaydi</string>
+    <string name="show_music_videos">Musiqiy videolarni ko\'rsatish</string>
+    <string name="show_music_videos_desc">Qo\'shiqning rasmiy videosi bo\'lsa, pleyerga Qo\'shiq | Video almashtirgichini qo\'shadi. Video faqat siz tanlaganingizda yuklanadi</string>
+    <string name="show_music_videos_hidden">“Musiqiy videolarni yashirish” yoqilganida mavjud emas</string>
+    <string name="music_videos_wifi_only_desc">Mobil internet yoki boshqa cheklangan tarmoqlarda videolarni taklif qilmaslik va yuklamaslik</string>
+    <string name="music_video_quality">Video sifati</string>
+    <string name="music_video_failed">Bu videoni hozir ko\'rsatib bo\'lmaydi</string>
+    <string name="music_video_full_screen">To\'liq ekran</string>
+    <string name="music_video_exit_full_screen">To\'liq ekrandan chiqish</string>
 </resources>

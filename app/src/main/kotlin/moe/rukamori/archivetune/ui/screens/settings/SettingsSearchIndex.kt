@@ -74,6 +74,13 @@ val settingsSearchIndex: List<SettingsSearchEntry> =
             route = "settings/player_screen",
         ),
         SettingsSearchEntry(
+            key = "settings/player_screen/show_music_videos",
+            titleRes = R.string.show_music_videos,
+            summaryRes = R.string.show_music_videos_desc,
+            screenTitleRes = R.string.settings_player_screen_title,
+            route = "settings/player_screen",
+        ),
+        SettingsSearchEntry(
             key = "settings/player_screen/liked_more_songs",
             titleRes = R.string.liked_more_songs,
             summaryRes = R.string.liked_more_songs_desc,
@@ -173,6 +180,13 @@ val settingsSearchIndex: List<SettingsSearchEntry> =
             key = "settings/appearance/disable_animations",
             titleRes = R.string.disable_animations,
             summaryRes = R.string.disable_animations_desc,
+            screenTitleRes = R.string.appearance,
+            route = "settings/appearance",
+        ),
+        SettingsSearchEntry(
+            key = "settings/appearance/moving_artist_header",
+            titleRes = R.string.moving_artist_header,
+            summaryRes = R.string.moving_artist_header_desc,
             screenTitleRes = R.string.appearance,
             route = "settings/appearance",
         ),

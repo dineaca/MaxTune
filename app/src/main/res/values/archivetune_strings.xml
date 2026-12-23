@@ -1196,4 +1196,14 @@
     <string name="audio_path_no_effects">No sound effects are on</string>
     <string name="audio_path_offload">Decoded by the audio chip</string>
     <string name="audio_path_remote">The song is playing on another device, so its audio path isn\'t known</string>
+    <string name="moving_artist_header">Moving artist header</string>
+    <string name="moving_artist_header_desc">Plays a silent clip behind the artist\'s name when Apple Music has one. Not used in low data mode</string>
+    <string name="show_music_videos">Show music videos</string>
+    <string name="show_music_videos_desc">Adds a Song | Video switch to the player when a song has an official video. The video loads only when you choose it</string>
+    <string name="show_music_videos_hidden">Not available while “Hide music videos” is on</string>
+    <string name="music_videos_wifi_only_desc">Don\'t offer or load videos on mobile data or other metered networks</string>
+    <string name="music_video_quality">Video quality</string>
+    <string name="music_video_failed">This video can\'t be shown right now</string>
+    <string name="music_video_full_screen">Full screen</string>
+    <string name="music_video_exit_full_screen">Exit full screen</string>
 </resources>

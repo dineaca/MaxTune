@@ -1184,4 +1184,14 @@
     <string name="audio_path_no_effects">Walang naka-on na sound effect</string>
     <string name="audio_path_offload">Dine-decode ng audio chip</string>
     <string name="audio_path_remote">Tumutugtog ang kanta sa ibang device, kaya hindi alam ang daanan ng audio nito</string>
+    <string name="moving_artist_header">Gumagalaw na header ng musikero</string>
+    <string name="moving_artist_header_desc">Nagpe-play ng clip na walang tunog sa likod ng pangalan ng musikero kapag mayroon sa Apple Music. Hindi ginagamit sa low data mode</string>
+    <string name="show_music_videos">Ipakita ang mga music video</string>
+    <string name="show_music_videos_desc">Nagdaragdag ng switch na Kanta | Video sa player kapag may opisyal na video ang kanta. Naglo-load lang ang video kapag pinili mo ito</string>
+    <string name="show_music_videos_hidden">Hindi available habang naka-on ang “Itago ang mga music video”</string>
+    <string name="music_videos_wifi_only_desc">Huwag mag-alok o mag-load ng mga video sa mobile data o iba pang metered na network</string>
+    <string name="music_video_quality">Kalidad ng video</string>
+    <string name="music_video_failed">Hindi maipakita ang video na ito ngayon</string>
+    <string name="music_video_full_screen">Buong screen</string>
+    <string name="music_video_exit_full_screen">Lumabas sa buong screen</string>
 </resources>

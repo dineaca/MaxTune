@@ -28,6 +28,7 @@ import moe.rukamori.archivetune.innertube.YouTube
 import moe.rukamori.archivetune.innertube.models.YouTubeClient
 import moe.rukamori.archivetune.innertube.models.YouTubeClient.Companion.ANDROID_MUSIC
 import moe.rukamori.archivetune.innertube.models.YouTubeClient.Companion.ANDROID_VR_1_65_10
+import moe.rukamori.archivetune.innertube.models.YouTubeClient.Companion.ANDROID_VR_NO_AUTH
 import moe.rukamori.archivetune.innertube.models.YouTubeClient.Companion.IOS
 import moe.rukamori.archivetune.innertube.models.YouTubeClient.Companion.MWEB
 import moe.rukamori.archivetune.innertube.models.YouTubeClient.Companion.TVHTML5
@@ -156,6 +157,23 @@ object YTPlayerUtils {
             MWEB,
             WEB_CREATOR,
         )
+
+    /**
+     * Logged-out clients that hand out picture-only streams as plain URLs. googlevideo serves those of
+     * VISIONOS in full, but may refuse the later parts of the ANDROID_VR ones.
+     */
+    private val VIDEO_STREAM_CLIENTS: Array<YouTubeClient> =
+        arrayOf(
+            VISIONOS,
+            ANDROID_VR_NO_AUTH,
+            ANDROID_VR_1_65_10,
+        )
+
+    class VideoStreams(
+        val clientKey: String,
+        val formats: List<PlayerResponse.StreamingData.Format>,
+        val expiresAtMs: Long,
+    )
 
     private data class CachedStreamUrl(
         val url: String,
@@ -1417,6 +1435,44 @@ object YTPlayerUtils {
             streamExpiresInSeconds,
             authState.streamCacheFingerprint,
         )
+    }
+
+    /**
+     * Picture-only streams of [videoId], or null when no client outside [excludedClientKeys] offers any.
+     *
+     * The request is made logged out and touches neither the account nor the stream the song itself
+     * plays from, so a failure here never affects the sound.
+     */
+    suspend fun videoStreams(
+        videoId: String,
+        excludedClientKeys: Set<String> = emptySet(),
+    ): VideoStreams? {
+        val authState =
+            ensureVisitorDataReady(
+                videoId = videoId,
+                authState = YouTube.currentPlaybackAuthState().withoutAccountBoundPlaybackState(),
+                reason = "music video",
+            )
+        for (client in VIDEO_STREAM_CLIENTS) {
+            val clientKey = StreamClientUtils.buildClientKey(client)
+            if (clientKey in excludedClientKeys) continue
+            val response =
+                YouTube
+                    .player(videoId = videoId, client = client, setLogin = false, authState = authState)
+                    .onFailure { Timber.tag(logTag).w(it, "No video streams of %s from %s", videoId, describeClient(client)) }
+                    .getOrNull()
+                    ?: continue
+            val streamingData = response.streamingData?.takeIf { response.playabilityStatus.status == "OK" } ?: continue
+            val formats = streamingData.adaptiveFormats.filter { !it.isAudio && !it.url.isNullOrBlank() }
+            if (formats.isEmpty()) continue
+            val expireSeconds = resolveExpireSeconds(streamingData.expiresInSeconds, formats.first().url)
+            return VideoStreams(
+                clientKey = clientKey,
+                formats = formats,
+                expiresAtMs = System.currentTimeMillis() + expireSeconds * 1000L - STREAM_URL_EXPIRY_SAFETY_MS,
+            )
+        }
+        return null
     }
 
     /**

@@ -25,6 +25,11 @@ fun CanvasArtwork.matchesSongIdentity(
         resolvedArtist == requestedArtist
 }
 
+internal fun String?.isSameArtistName(other: String): Boolean {
+    val name = this?.toCanvasIdentity().orEmpty()
+    return name.isNotEmpty() && name == other.toCanvasIdentity()
+}
+
 private fun String.toCanvasSongIdentity(): String =
     replace(CanvasFeaturingQualifierRegex, "")
         .replace(CanvasPresentationQualifierRegex, "")

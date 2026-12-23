@@ -1184,4 +1184,14 @@
     <string name="audio_path_no_effects">Perunu efetu sonoru ativu</string>
     <string name="audio_path_offload">Decodificadu dae su chip àudio</string>
     <string name="audio_path_remote">Sa cantone est sonende in un\'àteru dispositivu, duncas s\'àndala de s\'àudio no est connota</string>
+    <string name="moving_artist_header">Intestatzione de s\'artista in movimentu</string>
+    <string name="moving_artist_header_desc">Riproduet unu clip chene sonu a palas de su nùmene de s\'artista cando Apple Music nde tenet unu. No impreadu in sa modalidade de datos limitados</string>
+    <string name="show_music_videos">Ammustra is vìdeos musicales</string>
+    <string name="show_music_videos_desc">Annanghet unu seletore Cantone | Vìdeu a su riproduidore cando una cantone tenet unu vìdeu ufitziale. Su vìdeu si càrrigat isceti cando ddu seberas</string>
+    <string name="show_music_videos_hidden">No disponìbile cando “Cua is vìdeos musicales” est ativadu</string>
+    <string name="music_videos_wifi_only_desc">Non propòngias nen càrrighes vìdeos cun datos mòbiles o àteras retes cun lìmitu de datos</string>
+    <string name="music_video_quality">Calidade de su vìdeu</string>
+    <string name="music_video_failed">Custu vìdeu no si podet ammustrare immoe</string>
+    <string name="music_video_full_screen">Ischermu intreu</string>
+    <string name="music_video_exit_full_screen">Essi dae s\'ischermu intreu</string>
 </resources>

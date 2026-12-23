@@ -2632,6 +2632,8 @@ private fun V8Artwork(
                 modifier = Modifier.fillMaxSize(),
             )
         }
+
+        MusicVideoStage(modifier = Modifier.fillMaxSize())
     }
 }
 
@@ -3685,6 +3687,8 @@ private fun V9Artwork(
                 modifier = Modifier.fillMaxSize(),
             )
         }
+
+        MusicVideoStage(modifier = Modifier.fillMaxSize())
     }
 }
 
@@ -4948,6 +4952,8 @@ private fun EditorialDieCutArt(
                 )
             }
         }
+
+        MusicVideoStage(modifier = Modifier.fillMaxSize(), background = field)
     }
 }
 

@@ -1175,4 +1175,14 @@
     <string name="audio_path_no_effects">オンになっている音響効果はありません</string>
     <string name="audio_path_offload">オーディオチップでデコード</string>
     <string name="audio_path_remote">曲は別のデバイスで再生中のため、オーディオ経路は不明です</string>
+    <string name="moving_artist_header">動くアーティストヘッダー</string>
+    <string name="moving_artist_header_desc">Apple Music にクリップがある場合、アーティスト名の背景で音声なしで再生します。低データモードでは使用しません</string>
+    <string name="show_music_videos">ミュージックビデオを表示する</string>
+    <string name="show_music_videos_desc">曲に公式ビデオがある場合、プレーヤーに「歌 | ビデオ」の切り替えを追加します。ビデオは選択したときだけ読み込まれます</string>
+    <string name="show_music_videos_hidden">「ミュージックビデオを非表示にする」がオンの間は利用できません</string>
+    <string name="music_videos_wifi_only_desc">モバイルデータやその他の従量制ネットワークではビデオを表示も読み込みもしない</string>
+    <string name="music_video_quality">ビデオの画質</string>
+    <string name="music_video_failed">このビデオは現在表示できません</string>
+    <string name="music_video_full_screen">全画面表示</string>
+    <string name="music_video_exit_full_screen">全画面表示を終了</string>
 </resources>

@@ -1198,4 +1198,14 @@
     <string name="audio_path_no_effects">Niciun efect sonor nu este activ</string>
     <string name="audio_path_offload">Decodat de cipul audio</string>
     <string name="audio_path_remote">Melodia rulează pe alt dispozitiv, așa că traseul ei audio nu este cunoscut</string>
+    <string name="moving_artist_header">Antet de artist animat</string>
+    <string name="moving_artist_header_desc">Redă un clip fără sunet în spatele numelui artistului, când Apple Music are unul. Nu se folosește în modul Date reduse</string>
+    <string name="show_music_videos">Afișează videoclipurile muzicale</string>
+    <string name="show_music_videos_desc">Adaugă în player un comutator Melodie | Videoclip când o melodie are un videoclip oficial. Videoclipul se încarcă doar când îl alegi</string>
+    <string name="show_music_videos_hidden">Indisponibil cât timp „Ascunde videoclipurile muzicale” este activat</string>
+    <string name="music_videos_wifi_only_desc">Nu oferi și nu încărca videoclipuri prin date mobile sau alte rețele cu taxare pe trafic</string>
+    <string name="music_video_quality">Calitate video</string>
+    <string name="music_video_failed">Acest videoclip nu poate fi afișat acum</string>
+    <string name="music_video_full_screen">Ecran complet</string>
+    <string name="music_video_exit_full_screen">Ieși din ecranul complet</string>
 </resources>

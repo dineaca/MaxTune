@@ -1164,4 +1164,14 @@
     <string name="audio_path_no_effects">Không có hiệu ứng âm thanh nào đang bật</string>
     <string name="audio_path_offload">Được chip âm thanh giải mã</string>
     <string name="audio_path_remote">Bài hát đang phát trên thiết bị khác nên không rõ đường đi của âm thanh</string>
+    <string name="moving_artist_header">Ảnh đầu trang nghệ sĩ chuyển động</string>
+    <string name="moving_artist_header_desc">Phát một đoạn clip không tiếng phía sau tên nghệ sĩ khi Apple Music có. Không dùng trong chế độ dữ liệu thấp</string>
+    <string name="show_music_videos">Hiện video âm nhạc</string>
+    <string name="show_music_videos_desc">Thêm nút chuyển Bài hát | Video vào trình phát khi bài hát có video chính thức. Video chỉ tải khi bạn chọn</string>
+    <string name="show_music_videos_hidden">Không khả dụng khi “Ẩn video âm nhạc” đang bật</string>
+    <string name="music_videos_wifi_only_desc">Không đề xuất hoặc tải video bằng dữ liệu di động hay mạng đo lưu lượng khác</string>
+    <string name="music_video_quality">Chất lượng video</string>
+    <string name="music_video_failed">Hiện không thể hiển thị video này</string>
+    <string name="music_video_full_screen">Toàn màn hình</string>
+    <string name="music_video_exit_full_screen">Thoát toàn màn hình</string>
 </resources>

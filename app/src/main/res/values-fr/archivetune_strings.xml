@@ -1198,4 +1198,14 @@
     <string name="audio_path_no_effects">Aucun effet sonore activé</string>
     <string name="audio_path_offload">Décodé par la puce audio</string>
     <string name="audio_path_remote">Le titre est lu sur un autre appareil, son parcours audio n\'est donc pas connu</string>
+    <string name="moving_artist_header">En-tête d\'artiste animé</string>
+    <string name="moving_artist_header_desc">Lit un clip muet derrière le nom de l\'artiste lorsqu\'Apple Music en propose un. Non utilisé en mode économie de données</string>
+    <string name="show_music_videos">Afficher les clips musicaux</string>
+    <string name="show_music_videos_desc">Ajoute un sélecteur Titre | Vidéo au lecteur lorsqu\'un titre a un clip officiel. La vidéo ne se charge que si vous la choisissez</string>
+    <string name="show_music_videos_hidden">Indisponible tant que « Masquer les clips musicaux » est activé</string>
+    <string name="music_videos_wifi_only_desc">Ne pas proposer ni charger de vidéos sur les données mobiles ou d\'autres réseaux limités</string>
+    <string name="music_video_quality">Qualité vidéo</string>
+    <string name="music_video_failed">Impossible d\'afficher cette vidéo pour le moment</string>
+    <string name="music_video_full_screen">Plein écran</string>
+    <string name="music_video_exit_full_screen">Quitter le plein écran</string>
 </resources>

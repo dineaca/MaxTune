@@ -981,6 +981,22 @@ fun BottomSheetPlayer(
         onClick = { isLyricsScreenVisible = true },
     )
 
+    MusicVideoEffects(
+        mediaMetadata = mediaMetadata,
+        isPlayerOpen = state.isExpanded && !aodModeEnabled,
+        isArtworkVisible =
+            state.isExpanded &&
+                !aodModeEnabled &&
+                !isLyricsScreenVisible &&
+                !queueSheetState.isExpanded &&
+                playerDesignStyle != PlayerDesignStyle.V5,
+    )
+
+    DisposableEffect(playerConnection, state.isExpanded) {
+        playerConnection.isPlayerExpanded.value = state.isExpanded
+        onDispose { playerConnection.isPlayerExpanded.value = false }
+    }
+
     val openQueue =
         remember(state, queueSheetState) {
             {
@@ -1436,6 +1452,14 @@ fun BottomSheetPlayer(
                             label = "v7BackdropLandscape",
                         )
 
+                        MusicVideoSwitch(
+                            modifier =
+                                Modifier
+                                    .align(Alignment.TopCenter)
+                                    .windowInsetsPadding(playerInsets.only(WindowInsetsSides.Top))
+                                    .padding(top = 12.dp),
+                        )
+
                         Column(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             modifier =
@@ -1782,6 +1806,14 @@ fun BottomSheetPlayer(
                             disableBlur = disableBlur,
                             backdropBlurAmount = backdropBlurAmount,
                             label = "v7BackdropPortrait",
+                        )
+
+                        MusicVideoSwitch(
+                            modifier =
+                                Modifier
+                                    .align(Alignment.TopCenter)
+                                    .windowInsetsPadding(playerInsets.only(WindowInsetsSides.Top))
+                                    .padding(top = 12.dp),
                         )
 
                         Column(
@@ -2658,6 +2690,12 @@ private fun V7PlayerBackdrop(
                         modifier = canvasStageModifier,
                     )
                 }
+
+                MusicVideoPicture(
+                    background = backdropPalette.top,
+                    modifier = Modifier.fillMaxSize(),
+                    showFullScreenIcon = false,
+                )
             }
         }
 
@@ -2852,6 +2890,12 @@ private fun LittlePlayerContent(
             }
 
             Spacer(Modifier.height((14f * scale).dp))
+
+            val context = LocalContext.current
+            MusicVideoSwitch(
+                modifier = Modifier.padding(bottom = 6.dp),
+                onVideoChosen = { MusicVideoActivity.open(context) },
+            )
 
             PlayerLyricLine(positionMs = displayPositionMs, color = titleColor)
 

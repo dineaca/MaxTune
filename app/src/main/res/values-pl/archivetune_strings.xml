@@ -1212,4 +1212,14 @@
     <string name="audio_path_no_effects">Żadne efekty dźwiękowe nie są włączone</string>
     <string name="audio_path_offload">Dekodowane przez układ audio</string>
     <string name="audio_path_remote">Utwór jest odtwarzany na innym urządzeniu, więc jego ścieżka dźwięku nie jest znana</string>
+    <string name="moving_artist_header">Ruchomy nagłówek wykonawcy</string>
+    <string name="moving_artist_header_desc">Odtwarza niemy klip za nazwą wykonawcy, jeśli jest dostępny w Apple Music. Nieużywane w trybie oszczędzania danych</string>
+    <string name="show_music_videos">Pokazuj teledyski</string>
+    <string name="show_music_videos_desc">Dodaje do odtwarzacza przełącznik Piosenka | Film, gdy piosenka ma oficjalny teledysk. Film wczytuje się dopiero po wybraniu</string>
+    <string name="show_music_videos_hidden">Niedostępne, gdy włączono „Ukryj teledyski”</string>
+    <string name="music_videos_wifi_only_desc">Nie proponuj ani nie wczytuj filmów przez dane komórkowe lub inne sieci z limitem danych</string>
+    <string name="music_video_quality">Jakość wideo</string>
+    <string name="music_video_failed">Nie można teraz wyświetlić tego filmu</string>
+    <string name="music_video_full_screen">Pełny ekran</string>
+    <string name="music_video_exit_full_screen">Zamknij pełny ekran</string>
 </resources>

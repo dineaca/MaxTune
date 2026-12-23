@@ -96,6 +96,9 @@ class PlayerConnection(
 
     val aodModeEnabled = MutableStateFlow(false)
 
+    /** Whether the open player covers the rest of the app. */
+    val isPlayerExpanded = MutableStateFlow(false)
+
     val error = MutableStateFlow<PlaybackException?>(null)
     private var dismissedPlaybackError: PlaybackException? = null
 

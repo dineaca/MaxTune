@@ -1212,4 +1212,14 @@
     <string name="audio_path_no_effects">Noben zvočni učinek ni vklopljen</string>
     <string name="audio_path_offload">Dekodira zvočni čip</string>
     <string name="audio_path_remote">Skladba se predvaja v drugi napravi, zato pot zvoka ni znana</string>
+    <string name="moving_artist_header">Premikajoča se glava avtorja</string>
+    <string name="moving_artist_header_desc">Za imenom avtorja predvaja posnetek brez zvoka, če ga ima Apple Music. V načinu varčevanja s podatki se ne uporablja</string>
+    <string name="show_music_videos">Prikaži glasbene videe</string>
+    <string name="show_music_videos_desc">V predvajalnik doda preklop Skladba | Video, če ima skladba uradni video. Video se naloži šele, ko ga izberete</string>
+    <string name="show_music_videos_hidden">Ni na voljo, ko je vklopljeno »Skrij glasbene videe«</string>
+    <string name="music_videos_wifi_only_desc">Ne ponujaj in ne nalagaj videov prek mobilnih podatkov ali drugih omejenih omrežij</string>
+    <string name="music_video_quality">Kakovost videa</string>
+    <string name="music_video_failed">Tega videa trenutno ni mogoče prikazati</string>
+    <string name="music_video_full_screen">Celozaslonsko</string>
+    <string name="music_video_exit_full_screen">Zapri celozaslonski prikaz</string>
 </resources>

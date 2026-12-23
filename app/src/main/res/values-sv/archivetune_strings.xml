@@ -1184,4 +1184,14 @@
     <string name="audio_path_no_effects">Inga ljudeffekter är på</string>
     <string name="audio_path_offload">Avkodas av ljudkretsen</string>
     <string name="audio_path_remote">Låten spelas på en annan enhet, så ljudets väg är inte känd</string>
+    <string name="moving_artist_header">Rörligt artisthuvud</string>
+    <string name="moving_artist_header_desc">Spelar ett klipp utan ljud bakom artistens namn när Apple Music har ett. Används inte i datasparläget</string>
+    <string name="show_music_videos">Visa musikvideor</string>
+    <string name="show_music_videos_desc">Lägger till en växlare Låt | Video i spelaren när en låt har en officiell video. Videon laddas bara när du väljer den</string>
+    <string name="show_music_videos_hidden">Inte tillgängligt när ”Dölj musikvideor” är på</string>
+    <string name="music_videos_wifi_only_desc">Erbjud eller ladda inte videor via mobildata eller andra begränsade nätverk</string>
+    <string name="music_video_quality">Videokvalitet</string>
+    <string name="music_video_failed">Den här videon kan inte visas just nu</string>
+    <string name="music_video_full_screen">Helskärm</string>
+    <string name="music_video_exit_full_screen">Avsluta helskärm</string>
 </resources>

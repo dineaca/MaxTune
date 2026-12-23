@@ -1184,4 +1184,14 @@
     <string name="audio_path_no_effects">هیچ جلوه صوتی روشن نیست</string>
     <string name="audio_path_offload">رمزگشایی با تراشه صوتی</string>
     <string name="audio_path_remote">آهنگ در دستگاه دیگری پخش می‌شود، بنابراین مسیر صدای آن مشخص نیست</string>
+    <string name="moving_artist_header">سربرگ متحرک هنرمند</string>
+    <string name="moving_artist_header_desc">اگر Apple Music کلیپی داشته باشد، آن را بی‌صدا پشت نام هنرمند پخش می‌کند. در حالت صرفه‌جویی داده استفاده نمی‌شود</string>
+    <string name="show_music_videos">نمایش موزیک ویدیوها</string>
+    <string name="show_music_videos_desc">وقتی آهنگ ویدیوی رسمی دارد، کلید آهنگ | ویدیو را به پخش‌کننده اضافه می‌کند. ویدیو فقط وقتی انتخابش کنید بارگیری می‌شود</string>
+    <string name="show_music_videos_hidden">تا وقتی «پنهان کردن موزیک ویدیوها» روشن است در دسترس نیست</string>
+    <string name="music_videos_wifi_only_desc">با داده تلفن همراه یا شبکه‌های دارای محدودیت حجم، ویدیو پیشنهاد یا بارگیری نشود</string>
+    <string name="music_video_quality">کیفیت ویدیو</string>
+    <string name="music_video_failed">این ویدیو اکنون قابل نمایش نیست</string>
+    <string name="music_video_full_screen">تمام‌صفحه</string>
+    <string name="music_video_exit_full_screen">خروج از تمام‌صفحه</string>
 </resources>

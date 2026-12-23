@@ -1184,4 +1184,14 @@
     <string name="audio_path_no_effects">कोऽपि ध्वनिप्रभावः सक्रियः नास्ति</string>
     <string name="audio_path_offload">ध्वनिचिप्-द्वारा विसङ्केतितम्</string>
     <string name="audio_path_remote">गीतम् अन्यस्मिन् यन्त्रे वाद्यते, अतः तस्य ध्वनिमार्गः न ज्ञायते</string>
+    <string name="moving_artist_header">चलत् कलाकारशीर्षकम्</string>
+    <string name="moving_artist_header_desc">Apple Music मध्ये अस्ति चेत् कलाकारस्य नाम्नः पृष्ठतः निःशब्दं लघुचलचित्रं चालयति। न्यूनदत्तांश-मोडे न प्रयुज्यते</string>
+    <string name="show_music_videos">सङ्गीतचलचित्राणि दर्शयतु</string>
+    <string name="show_music_videos_desc">गीतस्य आधिकारिकं चलचित्रम् अस्ति चेत् वादके गीतम् | चलचित्रम् इति परिवर्तकं योजयति। भवता चिते एव चलचित्रम् आरोप्यते</string>
+    <string name="show_music_videos_hidden">“सङ्गीतचलचित्राणि गोपयतु” सक्रिये सति अनुपलब्धम्</string>
+    <string name="music_videos_wifi_only_desc">चलदूरवाणीदत्तांशेन अन्येषु सीमितजालेषु वा चलचित्राणि न दर्शयतु न च आरोपयतु</string>
+    <string name="music_video_quality">चलचित्रगुणवत्ता</string>
+    <string name="music_video_failed">एतत् चलचित्रम् इदानीं दर्शयितुं न शक्यते</string>
+    <string name="music_video_full_screen">पूर्णपटलम्</string>
+    <string name="music_video_exit_full_screen">पूर्णपटलात् निर्गच्छतु</string>
 </resources>

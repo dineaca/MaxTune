@@ -164,6 +164,8 @@ AI is used for lyrics translation and Top mixes.
 - *Hide status bar in the player* gives the full-screen player the whole screen.
 - Friends join a Music Together session by scanning its QR code.
 - *Audio path* shows how a song gets to your headphones, from its format and decoder to the output, and what changes the sound on the way.
+- *Show music videos* adds a *Song | Video* switch to the player for songs with an official video, with a full-screen view.
+- *Moving artist header* plays a short silent clip behind the artist's name.
 
 </details>
 
@@ -343,6 +345,8 @@ AI is used for lyrics translation and Top mixes.
         <li>Kinetic player style with swipeable artwork <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>Screen kept on in the player <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>Status bar hidden in the player <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Music videos in the player <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Moving artist header <img src="assets/new-badge.svg" height="18" alt="New"></li>
       </ul>
     </td>
     <td width="50%" valign="top">

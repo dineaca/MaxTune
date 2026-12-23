@@ -1184,4 +1184,14 @@
     <string name="audio_path_no_effects">Tu bandora deng ne vekirî ye</string>
     <string name="audio_path_offload">Ji aliyê çîpa deng ve tê dekodkirin</string>
     <string name="audio_path_remote">Stran li ser cîhazeke din lê dide, loma rêya deng nayê zanîn</string>
+    <string name="moving_artist_header">Sernivîsa hunermend a livok</string>
+    <string name="moving_artist_header_desc">Heke li Apple Music hebe, klîbeke bêdeng li pişt navê hunermend lê dide. Di moda daneyên kêm de nayê bikaranîn</string>
+    <string name="show_music_videos">Vîdyoyên muzîkê nîşan bide</string>
+    <string name="show_music_videos_desc">Dema ku vîdyoyeke fermî ya stranê hebe, guhêrbara Stran | Vîdyo li lêderê zêde dike. Vîdyo tenê dema ku tu hilbijêrî tê barkirin</string>
+    <string name="show_music_videos_hidden">Dema ku “Vîdyoyên muzîkê veşêre” vekirî be ne berdest e</string>
+    <string name="music_videos_wifi_only_desc">Li ser daneyên mobîl an torên din ên bisînor vîdyoyan pêşniyar neke û bar neke</string>
+    <string name="music_video_quality">Kalîteya vîdyoyê</string>
+    <string name="music_video_failed">Ev vîdyo niha nayê nîşandan</string>
+    <string name="music_video_full_screen">Dîmendera tevahî</string>
+    <string name="music_video_exit_full_screen">Ji dîmendera tevahî derkeve</string>
 </resources>

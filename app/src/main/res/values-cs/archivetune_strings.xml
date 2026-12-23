@@ -1212,4 +1212,14 @@
     <string name="audio_path_no_effects">Žádné zvukové efekty nejsou zapnuté</string>
     <string name="audio_path_offload">Dekóduje zvukový čip</string>
     <string name="audio_path_remote">Skladba hraje na jiném zařízení, takže cesta zvuku není známá</string>
+    <string name="moving_artist_header">Pohyblivé záhlaví interpreta</string>
+    <string name="moving_artist_header_desc">Za jménem interpreta přehrává tichý klip, pokud ho Apple Music nabízí. Nepoužívá se v režimu spořiče dat</string>
+    <string name="show_music_videos">Zobrazovat hudební videa</string>
+    <string name="show_music_videos_desc">Přidá do přehrávače přepínač Skladba | Video, když má skladba oficiální video. Video se načte, až když ho vyberete</string>
+    <string name="show_music_videos_hidden">Není dostupné, když je zapnuto „Skrýt hudební videa“</string>
+    <string name="music_videos_wifi_only_desc">Nenabízet ani nenačítat videa přes mobilní data nebo jiné měřené sítě</string>
+    <string name="music_video_quality">Kvalita videa</string>
+    <string name="music_video_failed">Toto video teď nelze zobrazit</string>
+    <string name="music_video_full_screen">Celá obrazovka</string>
+    <string name="music_video_exit_full_screen">Ukončit celou obrazovku</string>
 </resources>

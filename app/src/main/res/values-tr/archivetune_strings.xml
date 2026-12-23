@@ -1185,4 +1185,14 @@
     <string name="audio_path_no_effects">Açık ses efekti yok</string>
     <string name="audio_path_offload">Ses yongası tarafından çözülüyor</string>
     <string name="audio_path_remote">Şarkı başka bir cihazda çalıyor, bu yüzden ses yolu bilinmiyor</string>
+    <string name="moving_artist_header">Hareketli sanatçı başlığı</string>
+    <string name="moving_artist_header_desc">Apple Music\'te varsa sanatçının adının arkasında sessiz bir klip oynatır. Düşük veri modunda kullanılmaz</string>
+    <string name="show_music_videos">Müzik videolarını göster</string>
+    <string name="show_music_videos_desc">Şarkının resmi videosu olduğunda oynatıcıya Şarkı | Video geçişi ekler. Video yalnızca siz seçtiğinizde yüklenir</string>
+    <string name="show_music_videos_hidden">“Müzik videolarını gizle” açıkken kullanılamaz</string>
+    <string name="music_videos_wifi_only_desc">Mobil veride veya diğer sınırlı ağlarda video önerme ve yükleme</string>
+    <string name="music_video_quality">Video kalitesi</string>
+    <string name="music_video_failed">Bu video şu anda gösterilemiyor</string>
+    <string name="music_video_full_screen">Tam ekran</string>
+    <string name="music_video_exit_full_screen">Tam ekrandan çık</string>
 </resources>

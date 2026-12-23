@@ -1184,4 +1184,14 @@
     <string name="audio_path_no_effects">هئچ بیر سس افکتی آچیق دئییل</string>
     <string name="audio_path_offload">سس چیپی دیکود ائدیر</string>
     <string name="audio_path_remote">آهنگ باشقا جهازدا چالینیر، اونا گؤره سس یولو بللی دئییل</string>
+    <string name="moving_artist_header">حرکتلی ایفاچی باشلیغی</string>
+    <string name="moving_artist_header_desc">Apple Music-ده اولسا، ایفاچی‌نین آدی‌نین آرخاسیندا سس‌سیز کلیپ اوینادیر. آز اینترنت رژیمینده ایشله‌دیلمیر</string>
+    <string name="show_music_videos">موسیقی ویدئولارینی گؤستر</string>
+    <string name="show_music_videos_desc">آهنگین رسمی ویدئوسو اولاندا پلیره آهنگ | ویدئو دَییشدیریجی‌سی آرتیریر. ویدئو یالنیز سیز سئچنده یوکلنیر</string>
+    <string name="show_music_videos_hidden">“موسیقی ویدئولارینی گیزلت” آچیق اولاندا مؤوجود دئییل</string>
+    <string name="music_videos_wifi_only_desc">موبایل اینترنتی یا باشقا لیمیتلی شبکه‌لرده ویدئولاری تکلیف ائتمه و یوکلمه</string>
+    <string name="music_video_quality">ویدئو کیفیتی</string>
+    <string name="music_video_failed">بو ویدئو ایندی گؤستریله بیلمیر</string>
+    <string name="music_video_full_screen">تام ائکران</string>
+    <string name="music_video_exit_full_screen">تام ائکراندان چیخ</string>
 </resources>

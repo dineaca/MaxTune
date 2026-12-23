@@ -1212,4 +1212,14 @@
     <string name="audio_path_no_effects">Звуковые эффекты не включены</string>
     <string name="audio_path_offload">Декодирует аудиочип</string>
     <string name="audio_path_remote">Трек играет на другом устройстве, поэтому путь звука неизвестен</string>
+    <string name="moving_artist_header">Движущаяся шапка исполнителя</string>
+    <string name="moving_artist_header_desc">Показывает клип без звука за именем исполнителя, если он есть в Apple Music. Не используется в режиме экономии трафика</string>
+    <string name="show_music_videos">Показывать музыкальные клипы</string>
+    <string name="show_music_videos_desc">Добавляет в плеер переключатель «Песня | Видео», если у песни есть официальный клип. Видео загружается, только когда вы его выберете</string>
+    <string name="show_music_videos_hidden">Недоступно, пока включено «Скрывать музыкальные клипы»</string>
+    <string name="music_videos_wifi_only_desc">Не предлагать и не загружать видео через мобильный интернет и другие лимитные сети</string>
+    <string name="music_video_quality">Качество видео</string>
+    <string name="music_video_failed">Сейчас это видео нельзя показать</string>
+    <string name="music_video_full_screen">Полный экран</string>
+    <string name="music_video_exit_full_screen">Выйти из полноэкранного режима</string>
 </resources>

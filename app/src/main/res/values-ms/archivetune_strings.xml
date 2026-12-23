@@ -1171,4 +1171,14 @@
     <string name="audio_path_no_effects">Tiada kesan bunyi yang dihidupkan</string>
     <string name="audio_path_offload">Dinyahkod oleh cip audio</string>
     <string name="audio_path_remote">Lagu sedang dimainkan pada peranti lain, jadi laluan audionya tidak diketahui</string>
+    <string name="moving_artist_header">Pengepala artis bergerak</string>
+    <string name="moving_artist_header_desc">Memainkan klip tanpa bunyi di belakang nama artis apabila Apple Music memilikinya. Tidak digunakan dalam mod data rendah</string>
+    <string name="show_music_videos">Tunjukkan video muzik</string>
+    <string name="show_music_videos_desc">Menambah suis Lagu | Video pada pemain apabila lagu mempunyai video rasmi. Video hanya dimuatkan apabila anda memilihnya</string>
+    <string name="show_music_videos_hidden">Tidak tersedia semasa “Sembunyikan video muzik” dihidupkan</string>
+    <string name="music_videos_wifi_only_desc">Jangan tawarkan atau muatkan video melalui data mudah alih atau rangkaian bermeter lain</string>
+    <string name="music_video_quality">Kualiti video</string>
+    <string name="music_video_failed">Video ini tidak dapat ditunjukkan sekarang</string>
+    <string name="music_video_full_screen">Skrin penuh</string>
+    <string name="music_video_exit_full_screen">Keluar dari skrin penuh</string>
 </resources>

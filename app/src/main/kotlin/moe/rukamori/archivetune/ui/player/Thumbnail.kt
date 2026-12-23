@@ -538,6 +538,8 @@ fun Thumbnail(
                                         )
                                     }
                                 }
+
+                                if (shouldUseCanvas) MusicVideoStage(modifier = Modifier.fillMaxSize())
                             }
                         }
                     }

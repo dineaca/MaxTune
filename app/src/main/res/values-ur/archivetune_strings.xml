@@ -1183,4 +1183,14 @@
     <string name="audio_path_no_effects">کوئی صوتی اثر چالو نہیں</string>
     <string name="audio_path_offload">آڈیو چپ ڈیکوڈ کرتی ہے</string>
     <string name="audio_path_remote">گانا کسی اور آلے پر چل رہا ہے، اس لیے اس کی آڈیو کا راستہ معلوم نہیں</string>
+    <string name="moving_artist_header">متحرک کلاکار ہیڈر</string>
+    <string name="moving_artist_header_desc">اگر Apple Music پر موجود ہو تو کلاکار کے نام کے پیچھے بے آواز کلپ چلاتا ہے۔ کم ڈیٹا موڈ میں استعمال نہیں ہوتا</string>
+    <string name="show_music_videos">موسیقی کی ویڈیوز دکھائیں</string>
+    <string name="show_music_videos_desc">جب گیت کی سرکاری ویڈیو ہو تو پلیئر میں گیت | ویڈیو سوئچ شامل کرتا ہے۔ ویڈیو صرف آپ کے منتخب کرنے پر لوڈ ہوتی ہے</string>
+    <string name="show_music_videos_hidden">جب تک “موسیقی کی ویڈیومات کو چھپائیں” آن ہے دستیاب نہیں</string>
+    <string name="music_videos_wifi_only_desc">موبائل ڈیٹا یا دیگر محدود نیٹ ورکس پر ویڈیوز پیش یا لوڈ نہ کریں</string>
+    <string name="music_video_quality">ویڈیو کا معیار</string>
+    <string name="music_video_failed">یہ ویڈیو ابھی نہیں دکھائی جا سکتی</string>
+    <string name="music_video_full_screen">پوری اسکرین</string>
+    <string name="music_video_exit_full_screen">پوری اسکرین سے باہر نکلیں</string>
 </resources>

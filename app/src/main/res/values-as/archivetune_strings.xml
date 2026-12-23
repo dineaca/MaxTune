@@ -1184,4 +1184,14 @@
     <string name="audio_path_no_effects">কোনো শব্দ প্ৰভাৱ অন নাই</string>
     <string name="audio_path_offload">অডিঅ\' চিপে ডিক\'ড কৰে</string>
     <string name="audio_path_remote">গীতটো আন এটা ডিভাইচত বাজি আছে, সেয়ে অডিঅ\'ৰ পথ জনা নাযায়</string>
+    <string name="moving_artist_header">চলমান শিল্পী হেডাৰ</string>
+    <string name="moving_artist_header_desc">Apple Music-ত থাকিলে শিল্পীৰ নামৰ পিছফালে এটা নিঃশব্দ ক্লিপ চলায়। নিম্ন ডেটা মোডত ব্যৱহাৰ নহয়</string>
+    <string name="show_music_videos">সংগীত ভিডিঅ\' দেখুৱাওক</string>
+    <string name="show_music_videos_desc">গীতৰ আনুষ্ঠানিক ভিডিঅ\' থাকিলে প্লেয়াৰত গীত | ভিডিঅ\' চুইচ যোগ কৰে। আপুনি বাছনি কৰিলেহে ভিডিঅ\' ল\'ড হয়</string>
+    <string name="show_music_videos_hidden">“সংগীত ভিডিঅ\' লুকুৱাওক” অন থাকিলে উপলব্ধ নহয়</string>
+    <string name="music_videos_wifi_only_desc">ম\'বাইল ডেটা বা আন সীমিত নেটৱৰ্কত ভিডিঅ\' নেদেখুৱাব বা ল\'ড নকৰিব</string>
+    <string name="music_video_quality">ভিডিঅ\'ৰ মান</string>
+    <string name="music_video_failed">এই ভিডিঅ\'টো এতিয়া দেখুৱাব নোৱাৰি</string>
+    <string name="music_video_full_screen">সম্পূৰ্ণ স্ক্ৰীন</string>
+    <string name="music_video_exit_full_screen">সম্পূৰ্ণ স্ক্ৰীনৰ পৰা ওলাওক</string>
 </resources>

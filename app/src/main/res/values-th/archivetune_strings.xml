@@ -1169,4 +1169,14 @@
     <string name="audio_path_no_effects">ไม่ได้เปิดเอฟเฟกต์เสียง</string>
     <string name="audio_path_offload">ถอดรหัสโดยชิปเสียง</string>
     <string name="audio_path_remote">เพลงกำลังเล่นบนอุปกรณ์อื่น จึงไม่ทราบเส้นทางเสียง</string>
+    <string name="moving_artist_header">ส่วนหัวศิลปินแบบเคลื่อนไหว</string>
+    <string name="moving_artist_header_desc">เล่นคลิปไม่มีเสียงหลังชื่อศิลปินเมื่อ Apple Music มีคลิป ไม่ใช้ในโหมดประหยัดอินเทอร์เน็ต</string>
+    <string name="show_music_videos">แสดงมิวสิกวิดีโอ</string>
+    <string name="show_music_videos_desc">เพิ่มปุ่มสลับ เพลง | วิดีโอ ในเครื่องเล่นเมื่อเพลงมีวิดีโออย่างเป็นทางการ วิดีโอจะโหลดเมื่อคุณเลือกเท่านั้น</string>
+    <string name="show_music_videos_hidden">ใช้ไม่ได้ขณะเปิด “ซ่อนมิวสิกวิดีโอ”</string>
+    <string name="music_videos_wifi_only_desc">ไม่เสนอหรือโหลดวิดีโอเมื่อใช้อินเทอร์เน็ตมือถือหรือเครือข่ายอื่นที่จำกัดปริมาณ</string>
+    <string name="music_video_quality">คุณภาพวิดีโอ</string>
+    <string name="music_video_failed">ไม่สามารถแสดงวิดีโอนี้ได้ในขณะนี้</string>
+    <string name="music_video_full_screen">เต็มหน้าจอ</string>
+    <string name="music_video_exit_full_screen">ออกจากโหมดเต็มหน้าจอ</string>
 </resources>

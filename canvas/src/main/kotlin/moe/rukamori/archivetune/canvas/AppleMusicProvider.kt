@@ -25,12 +25,16 @@ import io.ktor.serialization.kotlinx.KotlinxSerializationConverter
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import moe.rukamori.archivetune.canvas.models.ArtistMotion
 import moe.rukamori.archivetune.canvas.models.CanvasArtwork
+import moe.rukamori.archivetune.canvas.models.isSameArtistName
+import java.io.IOException
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 
@@ -55,6 +59,7 @@ object AppleMusicProvider {
 
     private const val AMP_BASE_URL = "https://amp-api.music.apple.com"
     private const val CACHE_TTL_MS = 1000L * 60 * 60 * 24 // 24 hours
+    private const val DEFAULT_STOREFRONT = "us"
 
     // ── Networking ───────────────────────────────────────────────────────────────────
 
@@ -93,14 +98,22 @@ object AppleMusicProvider {
     )
 
     private val cache = ConcurrentHashMap<String, CacheEntry>()
+
+    private data class ArtistCacheEntry(
+        val value: ArtistMotion?,
+        val expiresAtMs: Long,
+    )
+
+    private val artistCache = ConcurrentHashMap<String, ArtistCacheEntry>()
     private val webToken by lazy { AppleMusicWebToken(client) }
 
     private suspend fun catalogGet(
         url: String,
+        checkAllowed: () -> Unit = { CanvasRequestPolicy.check(CanvasSource.APPLE_MUSIC) },
         block: HttpRequestBuilder.() -> Unit,
     ): HttpResponse {
         suspend fun request(token: String): HttpResponse {
-            CanvasRequestPolicy.check(CanvasSource.APPLE_MUSIC)
+            checkAllowed()
             return client.get(url) {
                 header("Authorization", "Bearer $token")
                 header("Origin", "https://music.apple.com")
@@ -109,10 +122,10 @@ object AppleMusicProvider {
                 block()
             }
         }
-        val token = webToken.get()
+        val token = webToken.get(checkAllowed = checkAllowed)
         val response = request(token)
         return if (response.status == HttpStatusCode.Unauthorized || response.status == HttpStatusCode.Forbidden) {
-            request(webToken.get(rejectedToken = token))
+            request(webToken.get(rejectedToken = token, checkAllowed = checkAllowed))
         } else {
             response
         }
@@ -188,6 +201,67 @@ object AppleMusicProvider {
         val result = fetchMotionArtwork(albumId, storefront, null)
         cache[key] = CacheEntry(result, System.currentTimeMillis() + CACHE_TTL_MS)
         return result
+    }
+
+    /**
+     * Looks up the looping clip Apple Music shows on the page of [artist], or null when there is none.
+     *
+     * The canvas policy governs song artwork and is not consulted here: callers decide whether this
+     * lookup may run. Fails with an [IOException] when the catalog cannot be read.
+     */
+    suspend fun getArtistMotion(
+        artist: String,
+        storefront: String = DEFAULT_STOREFRONT,
+    ): ArtistMotion? {
+        val key = cacheKey("artist", artist, storefront)
+        artistCache[key]?.takeIf { it.expiresAtMs > System.currentTimeMillis() }?.let { return it.value }
+
+        var response = searchArtists(artist, storefront)
+        if (response.status != HttpStatusCode.OK && storefront != DEFAULT_STOREFRONT) {
+            response = searchArtists(artist, DEFAULT_STOREFRONT)
+        }
+        if (response.status != HttpStatusCode.OK) {
+            throw IOException("Apple Music artist search failed: ${response.status.value}")
+        }
+
+        val attributes =
+            (response.body<JsonObject>()["results"] as? JsonObject)
+                ?.let { it["artists"] as? JsonObject }
+                ?.let { it["data"] as? JsonArray }
+                .orEmpty()
+                .mapNotNull { (it as? JsonObject)?.get("attributes") as? JsonObject }
+                .firstOrNull { it["name"]?.jsonPrimitive?.contentOrNull.isSameArtistName(artist) }
+        val motion = (attributes?.get("editorialVideo") as? JsonObject)?.toArtistMotion()
+        if (artistCache.size >= 128) artistCache.clear()
+        artistCache[key] = ArtistCacheEntry(motion, System.currentTimeMillis() + CACHE_TTL_MS)
+        return motion
+    }
+
+    private suspend fun searchArtists(
+        artist: String,
+        storefront: String,
+    ): HttpResponse =
+        catalogGet("$AMP_BASE_URL/v1/catalog/$storefront/search", checkAllowed = {}) {
+            parameter("term", artist)
+            parameter("types", "artists")
+            parameter("limit", "5")
+            parameter("extend", "editorialVideo")
+        }
+
+    private fun JsonObject.toArtistMotion(): ArtistMotion? {
+        fun clip(name: String): String? =
+            (this[name] as? JsonObject)
+                ?.get("video")
+                ?.jsonPrimitive
+                ?.contentOrNull
+                ?.takeIf { it.startsWith("https://") }
+
+        val square = clip("motionArtistSquare1x1")
+        val wide = clip("motionArtistWide16x9") ?: clip("motionArtistFullscreen16x9")
+        return ArtistMotion(
+            squareUrl = square ?: wide ?: return null,
+            wideUrl = wide ?: square ?: return null,
+        )
     }
 
     // ── Core Logic ───────────────────────────────────────────────────────────────────

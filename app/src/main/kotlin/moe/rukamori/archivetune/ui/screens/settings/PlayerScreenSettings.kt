@@ -72,12 +72,16 @@ import moe.rukamori.archivetune.constants.BackdropEnabledKey
 import moe.rukamori.archivetune.constants.CropThumbnailToSquareKey
 import moe.rukamori.archivetune.constants.HidePlayerThumbnailKey
 import moe.rukamori.archivetune.constants.HideStatusBarInPlayerKey
+import moe.rukamori.archivetune.constants.HideVideoKey
 import moe.rukamori.archivetune.constants.KeepScreenOnInPlayerKey
 import moe.rukamori.archivetune.constants.LikedMoreSongsKey
 import moe.rukamori.archivetune.constants.LyricsBackgroundStyle
 import moe.rukamori.archivetune.constants.LyricsBackgroundStyleKey
 import moe.rukamori.archivetune.constants.MiniPlayerBackgroundStyle
 import moe.rukamori.archivetune.constants.MiniPlayerBackgroundStyleKey
+import moe.rukamori.archivetune.constants.MusicVideoQuality
+import moe.rukamori.archivetune.constants.MusicVideoQualityKey
+import moe.rukamori.archivetune.constants.MusicVideosWifiOnlyKey
 import moe.rukamori.archivetune.constants.PlayerBackgroundStyle
 import moe.rukamori.archivetune.constants.PlayerBackgroundStyleKey
 import moe.rukamori.archivetune.constants.PlayerButtonsStyle
@@ -87,6 +91,7 @@ import moe.rukamori.archivetune.constants.PlayerDesignStyleKey
 import moe.rukamori.archivetune.constants.PlayerLyricLineKey
 import moe.rukamori.archivetune.constants.PreviousRestartThresholdPercentKey
 import moe.rukamori.archivetune.constants.SeekExtraSeconds
+import moe.rukamori.archivetune.constants.ShowMusicVideosKey
 import moe.rukamori.archivetune.constants.ShowPlayerVolumeBarKey
 import moe.rukamori.archivetune.constants.SliderStyle
 import moe.rukamori.archivetune.constants.SliderStyleKey
@@ -191,6 +196,22 @@ fun PlayerScreenSettings(navController: NavController) {
             PlayerLyricLineKey,
             defaultValue = false,
         )
+    val (showMusicVideos, onShowMusicVideosChange) =
+        rememberPreference(
+            ShowMusicVideosKey,
+            defaultValue = false,
+        )
+    val (musicVideosWifiOnly, onMusicVideosWifiOnlyChange) =
+        rememberPreference(
+            MusicVideosWifiOnlyKey,
+            defaultValue = true,
+        )
+    val (musicVideoQuality, onMusicVideoQualityChange) =
+        rememberEnumPreference(
+            MusicVideoQualityKey,
+            defaultValue = MusicVideoQuality.P720,
+        )
+    val hideMusicVideos by rememberPreference(HideVideoKey, defaultValue = false)
     val (seekExtraSeconds, onSeekExtraSeconds) =
         rememberPreference(
             SeekExtraSeconds,
@@ -624,6 +645,44 @@ fun PlayerScreenSettings(navController: NavController) {
                         description = stringResource(R.string.canvas_entry_desc),
                         icon = { Icon(painterResource(R.drawable.motion_photos_on), null) },
                         onClick = { navController.navigate("settings/canvas") },
+                    )
+                }
+
+                item {
+                    SwitchPreference(
+                        title = { Text(stringResource(R.string.show_music_videos)) },
+                        description =
+                            stringResource(
+                                if (hideMusicVideos) {
+                                    R.string.show_music_videos_hidden
+                                } else {
+                                    R.string.show_music_videos_desc
+                                },
+                            ),
+                        icon = { Icon(painterResource(R.drawable.music_video), null) },
+                        checked = showMusicVideos && !hideMusicVideos,
+                        onCheckedChange = onShowMusicVideosChange,
+                        isEnabled = !hideMusicVideos,
+                    )
+                }
+
+                item(visible = showMusicVideos && !hideMusicVideos) {
+                    SwitchPreference(
+                        title = { Text(stringResource(R.string.canvas_wifi_only)) },
+                        description = stringResource(R.string.music_videos_wifi_only_desc),
+                        icon = { Icon(painterResource(R.drawable.wifi), null) },
+                        checked = musicVideosWifiOnly,
+                        onCheckedChange = onMusicVideosWifiOnlyChange,
+                    )
+                }
+
+                item(visible = showMusicVideos && !hideMusicVideos) {
+                    EnumListPreference(
+                        title = { Text(stringResource(R.string.music_video_quality)) },
+                        icon = { Icon(painterResource(R.drawable.tune), null) },
+                        selectedValue = musicVideoQuality,
+                        onValueSelected = onMusicVideoQualityChange,
+                        valueText = { it.label },
                     )
                 }
             }

@@ -1184,4 +1184,14 @@
     <string name="audio_path_no_effects">कोई ध्वनि प्रभाव चालू नहीं है</string>
     <string name="audio_path_offload">ऑडियो चिप डिकोड करती है</string>
     <string name="audio_path_remote">गाना किसी दूसरे डिवाइस पर चल रहा है, इसलिए ऑडियो का रास्ता पता नहीं है</string>
+    <string name="moving_artist_header">चलता हुआ कलाकार हेडर</string>
+    <string name="moving_artist_header_desc">Apple Music पर उपलब्ध होने पर कलाकार के नाम के पीछे बिना आवाज़ की क्लिप चलाता है। कम डेटा मोड में इस्तेमाल नहीं होता</string>
+    <string name="show_music_videos">म्यूज़िक वीडियो दिखाएँ</string>
+    <string name="show_music_videos_desc">गाने का आधिकारिक वीडियो होने पर प्लेयर में गाना | वीडियो स्विच जोड़ता है। वीडियो तभी लोड होता है जब आप उसे चुनते हैं</string>
+    <string name="show_music_videos_hidden">“म्यूज़िक वीडियो छिपाएँ” चालू रहने पर उपलब्ध नहीं</string>
+    <string name="music_videos_wifi_only_desc">मोबाइल डेटा या अन्य सीमित नेटवर्क पर वीडियो न दिखाएँ और न लोड करें</string>
+    <string name="music_video_quality">वीडियो गुणवत्ता</string>
+    <string name="music_video_failed">यह वीडियो अभी नहीं दिखाया जा सकता</string>
+    <string name="music_video_full_screen">पूर्ण स्क्रीन</string>
+    <string name="music_video_exit_full_screen">पूर्ण स्क्रीन से बाहर निकलें</string>
 </resources>

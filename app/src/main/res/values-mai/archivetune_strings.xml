@@ -1184,4 +1184,14 @@
     <string name="audio_path_no_effects">कोनो ध्वनि प्रभाव चालू नहि अछि</string>
     <string name="audio_path_offload">ऑडियो चिप डिकोड करैत अछि</string>
     <string name="audio_path_remote">गीत दोसर डिवाइस पर बाजि रहल अछि, तेँ ऑडियोक बाट ज्ञात नहि अछि</string>
+    <string name="moving_artist_header">चलैत कलाकार हेडर</string>
+    <string name="moving_artist_header_desc">Apple Music पर उपलब्ध रहला पर कलाकारक नामक पाछाँ बिना आवाजक क्लिप चलबैत अछि। कम डेटा मोडमे प्रयोग नहि होइत अछि</string>
+    <string name="show_music_videos">म्यूजिक वीडियो देखाउ</string>
+    <string name="show_music_videos_desc">गीतक आधिकारिक वीडियो रहला पर प्लेयरमे गीत | वीडियो स्विच जोड़ैत अछि। वीडियो तखने लोड होइत अछि जखन अहाँ ओकरा चुनैत छी</string>
+    <string name="show_music_videos_hidden">“म्यूजिक वीडियो नुकाउ” चालू रहला पर उपलब्ध नहि</string>
+    <string name="music_videos_wifi_only_desc">मोबाइल डेटा वा आन सीमित नेटवर्क पर वीडियो नहि देखाउ आ नहि लोड करू</string>
+    <string name="music_video_quality">वीडियो गुणवत्ता</string>
+    <string name="music_video_failed">ई वीडियो एखन नहि देखाओल जा सकैत अछि</string>
+    <string name="music_video_full_screen">पूर्ण स्क्रीन</string>
+    <string name="music_video_exit_full_screen">पूर्ण स्क्रीनसँ बाहर निकलू</string>
 </resources>

@@ -1169,4 +1169,14 @@
     <string name="audio_path_no_effects">未开启任何音效</string>
     <string name="audio_path_offload">由音频芯片解码</string>
     <string name="audio_path_remote">歌曲正在其他设备上播放，因此无法得知其音频路径</string>
+    <string name="moving_artist_header">动态艺人头图</string>
+    <string name="moving_artist_header_desc">当 Apple Music 提供短片时，在艺人名称后方静音播放。流量节省模式下不使用</string>
+    <string name="show_music_videos">显示音乐视频</string>
+    <string name="show_music_videos_desc">歌曲有官方视频时，在播放器中添加“歌曲 | 视频”切换开关。仅在您选择时才会加载视频</string>
+    <string name="show_music_videos_hidden">开启“隐藏音乐视频”时不可用</string>
+    <string name="music_videos_wifi_only_desc">使用移动数据或其他按流量计费的网络时，不提供也不加载视频</string>
+    <string name="music_video_quality">视频质量</string>
+    <string name="music_video_failed">目前无法显示此视频</string>
+    <string name="music_video_full_screen">全屏</string>
+    <string name="music_video_exit_full_screen">退出全屏</string>
 </resources>

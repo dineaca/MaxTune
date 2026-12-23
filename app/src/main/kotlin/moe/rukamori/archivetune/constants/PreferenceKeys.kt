@@ -457,6 +457,24 @@ val WakelockKey = booleanPreferencesKey("wakelock")
 val KeepScreenOnInPlayerKey = booleanPreferencesKey("keepScreenOnInPlayer")
 val PlayerLyricLineKey = booleanPreferencesKey("playerLyricLine")
 val HideStatusBarInPlayerKey = booleanPreferencesKey("hideStatusBarInPlayer")
+
+val MovingArtistHeaderKey = booleanPreferencesKey("movingArtistHeader")
+val ShowMusicVideosKey = booleanPreferencesKey("showMusicVideos")
+val MusicVideosWifiOnlyKey = booleanPreferencesKey("musicVideosWifiOnly")
+val MusicVideoQualityKey = stringPreferencesKey("musicVideoQuality")
+
+enum class MusicVideoQuality(
+    val resolution: Int,
+) {
+    P360(360),
+    P480(480),
+    P720(720),
+    P1080(1080),
+    ;
+
+    val label: String get() = "${resolution}p"
+}
+
 val ArtistSeparatorsKey = stringPreferencesKey("artistSeparators")
 val ExternalDownloaderEnabledKey = booleanPreferencesKey("externalDownloaderEnabled")
 val ExternalDownloaderPackageKey = stringPreferencesKey("externalDownloaderPackage")

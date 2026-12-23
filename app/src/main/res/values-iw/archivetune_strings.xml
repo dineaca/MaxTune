@@ -1197,4 +1197,14 @@
     <string name="audio_path_no_effects">אין אפקטי צליל פעילים</string>
     <string name="audio_path_offload">מפוענח על ידי שבב השמע</string>
     <string name="audio_path_remote">השיר מתנגן במכשיר אחר, ולכן נתיב השמע שלו אינו ידוע</string>
+    <string name="moving_artist_header">כותרת אמן נעה</string>
+    <string name="moving_artist_header_desc">מציג קליפ ללא קול מאחורי שם האמן כשיש כזה ב-Apple Music. לא בשימוש במצב חיסכון בנתונים</string>
+    <string name="show_music_videos">הצגת סרטוני מוזיקה</string>
+    <string name="show_music_videos_desc">מוסיף לנגן מתג שיר | סרטון כשיש לשיר סרטון רשמי. הסרטון נטען רק כשבוחרים בו</string>
+    <string name="show_music_videos_hidden">לא זמין כש“הסתרת סרטוני מוזיקה” פועל</string>
+    <string name="music_videos_wifi_only_desc">לא להציע ולא לטעון סרטונים בנתונים סלולריים או ברשתות אחרות עם הגבלת נתונים</string>
+    <string name="music_video_quality">איכות הסרטון</string>
+    <string name="music_video_failed">אי אפשר להציג את הסרטון הזה כרגע</string>
+    <string name="music_video_full_screen">מסך מלא</string>
+    <string name="music_video_exit_full_screen">יציאה ממסך מלא</string>
 </resources>

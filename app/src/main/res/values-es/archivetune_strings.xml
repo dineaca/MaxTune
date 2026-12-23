@@ -1198,4 +1198,14 @@
     <string name="audio_path_no_effects">No hay efectos de sonido activos</string>
     <string name="audio_path_offload">Decodificado por el chip de audio</string>
     <string name="audio_path_remote">La canción suena en otro dispositivo, así que no se conoce su recorrido de audio</string>
+    <string name="moving_artist_header">Cabecera de artista animada</string>
+    <string name="moving_artist_header_desc">Reproduce un clip sin sonido detrás del nombre del artista cuando Apple Music tiene uno. No se usa en el modo de datos reducidos</string>
+    <string name="show_music_videos">Mostrar vídeos musicales</string>
+    <string name="show_music_videos_desc">Añade un selector Canción | Vídeo al reproductor cuando una canción tiene un vídeo oficial. El vídeo solo se carga cuando lo eliges</string>
+    <string name="show_music_videos_hidden">No disponible mientras «Ocultar vídeos musicales» esté activado</string>
+    <string name="music_videos_wifi_only_desc">No ofrecer ni cargar vídeos con datos móviles u otras redes de uso medido</string>
+    <string name="music_video_quality">Calidad de vídeo</string>
+    <string name="music_video_failed">Este vídeo no se puede mostrar ahora</string>
+    <string name="music_video_full_screen">Pantalla completa</string>
+    <string name="music_video_exit_full_screen">Salir de pantalla completa</string>
 </resources>

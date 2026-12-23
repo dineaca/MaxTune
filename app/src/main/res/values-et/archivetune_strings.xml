@@ -1185,4 +1185,14 @@
     <string name="audio_path_no_effects">Ükski heliefekt pole sees</string>
     <string name="audio_path_offload">Dekodeerib helikiip</string>
     <string name="audio_path_remote">Lugu mängib teises seadmes, seega pole heli teekond teada</string>
+    <string name="moving_artist_header">Liikuv esitaja päis</string>
+    <string name="moving_artist_header_desc">Esitab esitaja nime taga helita klippi, kui see on Apple Musicus olemas. Andmemahtu säästvas režiimis ei kasutata</string>
+    <string name="show_music_videos">Näita muusikavideoid</string>
+    <string name="show_music_videos_desc">Lisab pleierisse lüliti Lugu | Video, kui lool on ametlik video. Video laaditakse alles siis, kui selle valid</string>
+    <string name="show_music_videos_hidden">Pole saadaval, kui „Peida muusikavideod“ on sees</string>
+    <string name="music_videos_wifi_only_desc">Ära paku ega laadi videoid mobiilse andmeside ega muude mahupiiranguga võrkude kaudu</string>
+    <string name="music_video_quality">Video kvaliteet</string>
+    <string name="music_video_failed">Seda videot ei saa praegu näidata</string>
+    <string name="music_video_full_screen">Täisekraan</string>
+    <string name="music_video_exit_full_screen">Välju täisekraanilt</string>
 </resources>

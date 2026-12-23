@@ -493,6 +493,14 @@
             android:resource="@xml/automotive_app_desc" />
 
         <activity
+            android:name=".ui.player.MusicVideoActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:screenOrientation="sensorLandscape"
+            android:theme="@style/Theme.ArchiveTune.Video" />
+
+        <activity
             android:name=".AppRestartActivity"
             android:excludeFromRecents="true"
             android:exported="false"

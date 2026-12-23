@@ -1169,4 +1169,14 @@
     <string name="audio_path_no_effects">켜진 음향 효과 없음</string>
     <string name="audio_path_offload">오디오 칩에서 디코딩</string>
     <string name="audio_path_remote">노래가 다른 기기에서 재생 중이어서 오디오 경로를 알 수 없습니다</string>
+    <string name="moving_artist_header">움직이는 아티스트 헤더</string>
+    <string name="moving_artist_header_desc">Apple Music에 클립이 있으면 아티스트 이름 뒤에서 소리 없이 재생합니다. 데이터 절약 모드에서는 사용하지 않습니다</string>
+    <string name="show_music_videos">뮤직비디오 표시</string>
+    <string name="show_music_videos_desc">노래에 공식 동영상이 있으면 플레이어에 노래 | 동영상 전환 버튼을 추가합니다. 동영상은 선택할 때만 로드됩니다</string>
+    <string name="show_music_videos_hidden">‘뮤직비디오 숨기기’가 켜져 있으면 사용할 수 없습니다</string>
+    <string name="music_videos_wifi_only_desc">모바일 데이터나 기타 데이터 제한 네트워크에서는 동영상을 제공하거나 로드하지 않습니다</string>
+    <string name="music_video_quality">동영상 화질</string>
+    <string name="music_video_failed">지금은 이 동영상을 표시할 수 없습니다</string>
+    <string name="music_video_full_screen">전체 화면</string>
+    <string name="music_video_exit_full_screen">전체 화면 종료</string>
 </resources>

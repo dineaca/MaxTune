@@ -1223,4 +1223,14 @@
     <string name="audio_path_no_effects">مفيش مؤثرات صوت شغالة</string>
     <string name="audio_path_offload">شريحة الصوت بتفك الترميز</string>
     <string name="audio_path_remote">الأغنية شغالة على جهاز تاني، فمسار الصوت مش معروف</string>
+    <string name="moving_artist_header">صورة فنان متحركة</string>
+    <string name="moving_artist_header_desc">بيشغّل مقطع صامت ورا اسم الفنان لو موجود على Apple Music. مش بيشتغل في وضع توفير البيانات</string>
+    <string name="show_music_videos">إظهار فيديوهات المزيكا</string>
+    <string name="show_music_videos_desc">بيضيف زرار تبديل أغنية | فيديو للمشغّل لما يكون للأغنية فيديو رسمي. الفيديو بيتحمّل بس لما تختاره</string>
+    <string name="show_music_videos_hidden">مش متاح طول ما “إخفاء فيديوهات المزيكا” شغّال</string>
+    <string name="music_videos_wifi_only_desc">ماتعرضش ولا تحمّلش الفيديوهات على بيانات الموبايل أو الشبكات المحدودة</string>
+    <string name="music_video_quality">جودة الفيديو</string>
+    <string name="music_video_failed">مش ممكن عرض الفيديو ده دلوقتي</string>
+    <string name="music_video_full_screen">ملء الشاشة</string>
+    <string name="music_video_exit_full_screen">الخروج من ملء الشاشة</string>
 </resources>

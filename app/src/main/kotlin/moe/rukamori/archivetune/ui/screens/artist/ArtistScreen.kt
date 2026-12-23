@@ -433,6 +433,11 @@ fun ArtistScreen(
                             }
                         }
 
+                        ArtistMotionHeader(
+                            artistName = artistName.takeUnless { isArtistBlocked || showLocal },
+                            modifier = Modifier.matchParentSize(),
+                        )
+
                         Box(
                             modifier =
                                 Modifier

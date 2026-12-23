@@ -1184,4 +1184,14 @@
     <string name="audio_path_no_effects">Heç bir səs effekti aktiv deyil</string>
     <string name="audio_path_offload">Səs çipi tərəfindən dekodlanır</string>
     <string name="audio_path_remote">Mahnı başqa cihazda səslənir, ona görə səs yolu məlum deyil</string>
+    <string name="moving_artist_header">Hərəkətli sənətkar başlığı</string>
+    <string name="moving_artist_header_desc">Apple Music-də varsa, sənətkarın adının arxasında səssiz klip oynadır. Aşağı data rejimində istifadə olunmur</string>
+    <string name="show_music_videos">Musiqi videolarını göstər</string>
+    <string name="show_music_videos_desc">Mahnının rəsmi videosu olduqda pleyerə Mahnı | Video keçidi əlavə edir. Video yalnız siz seçəndə yüklənir</string>
+    <string name="show_music_videos_hidden">“Musiqi videolarını gizlət” aktiv olduqda əlçatan deyil</string>
+    <string name="music_videos_wifi_only_desc">Mobil data və ya digər limitli şəbəkələrdə videoları təklif etmə və yükləmə</string>
+    <string name="music_video_quality">Video keyfiyyəti</string>
+    <string name="music_video_failed">Bu video hazırda göstərilə bilmir</string>
+    <string name="music_video_full_screen">Tam ekran</string>
+    <string name="music_video_exit_full_screen">Tam ekrandan çıx</string>
 </resources>

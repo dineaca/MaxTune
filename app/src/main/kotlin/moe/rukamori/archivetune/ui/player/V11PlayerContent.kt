@@ -676,6 +676,7 @@ private fun V11ArtworkStage(
                         modifier = Modifier.fillMaxSize(),
                     )
                 }
+                if (shown.key.id == frame.key.id) MusicVideoStage(modifier = Modifier.fillMaxSize())
             }
         }
     }

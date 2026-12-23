@@ -1169,4 +1169,14 @@
     <string name="audio_path_no_effects">未開啟任何音效</string>
     <string name="audio_path_offload">由音訊晶片解碼</string>
     <string name="audio_path_remote">歌曲正在其他裝置上播放，因此無法得知其音訊路徑</string>
+    <string name="moving_artist_header">動態藝人頁首</string>
+    <string name="moving_artist_header_desc">當 Apple Music 提供短片時，在藝人名稱後方靜音播放。數據節省模式下不使用</string>
+    <string name="show_music_videos">顯示音樂影片</string>
+    <string name="show_music_videos_desc">歌曲有官方影片時，在播放器中加入「歌曲 | 影片」切換開關。只有在您選擇時才會載入影片</string>
+    <string name="show_music_videos_hidden">開啟「隱藏音樂影片」時無法使用</string>
+    <string name="music_videos_wifi_only_desc">使用行動數據或其他計量付費網路時，不提供也不載入影片</string>
+    <string name="music_video_quality">影片品質</string>
+    <string name="music_video_failed">目前無法顯示此影片</string>
+    <string name="music_video_full_screen">全螢幕</string>
+    <string name="music_video_exit_full_screen">結束全螢幕</string>
 </resources>

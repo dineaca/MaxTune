@@ -1239,4 +1239,14 @@
     <string name="audio_path_no_effects">لا توجد مؤثرات صوتية مفعّلة</string>
     <string name="audio_path_offload">تفك شريحة الصوت الترميز</string>
     <string name="audio_path_remote">الأغنية قيد التشغيل على جهاز آخر، لذلك مسار الصوت غير معروف</string>
+    <string name="moving_artist_header">صورة فنان متحركة</string>
+    <string name="moving_artist_header_desc">تشغيل مقطع صامت خلف اسم الفنان عند توفره على Apple Music. لا يُستخدم في وضع توفير البيانات</string>
+    <string name="show_music_videos">إظهار مقاطع الفيديو الموسيقية</string>
+    <string name="show_music_videos_desc">يضيف مفتاح تبديل أغنية | فيديو إلى المشغّل عندما يكون للأغنية فيديو رسمي. لا يُحمَّل الفيديو إلا عند اختياره</string>
+    <string name="show_music_videos_hidden">غير متاح أثناء تفعيل “إخفاء مقاطع الفيديو الموسيقية”</string>
+    <string name="music_videos_wifi_only_desc">عدم عرض مقاطع الفيديو أو تحميلها عبر بيانات الجوال أو الشبكات المحدودة</string>
+    <string name="music_video_quality">جودة الفيديو</string>
+    <string name="music_video_failed">لا يمكن عرض هذا الفيديو الآن</string>
+    <string name="music_video_full_screen">ملء الشاشة</string>
+    <string name="music_video_exit_full_screen">الخروج من ملء الشاشة</string>
 </resources>

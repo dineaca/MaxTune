@@ -1240,4 +1240,14 @@
     <string name="audio_path_no_effects">ما في تأثيرات صوت شغّالة</string>
     <string name="audio_path_offload">شريحة الصوت عم تفك الترميز</string>
     <string name="audio_path_remote">الغنية عم تشتغل على جهاز تاني، فمسار الصوت مش معروف</string>
+    <string name="moving_artist_header">صورة فنان متحركة</string>
+    <string name="moving_artist_header_desc">بيشغّل مقطع صامت ورا اسم الفنان إذا كان متوفر على Apple Music. ما بيشتغل بوضع توفير البيانات</string>
+    <string name="show_music_videos">إظهار الفيديوهات الموسيقية</string>
+    <string name="show_music_videos_desc">بيضيف زر تبديل أغنية | فيديو للمشغّل لما يكون للأغنية فيديو رسمي. الفيديو بيتحمّل بس لما تختاره</string>
+    <string name="show_music_videos_hidden">مش متاح لما يكون “إخفاء الفيديوهات الموسيقية” شغّال</string>
+    <string name="music_videos_wifi_only_desc">ما تعرض ولا تحمّل الفيديوهات على بيانات الموبايل أو الشبكات المحدودة</string>
+    <string name="music_video_quality">جودة الفيديو</string>
+    <string name="music_video_failed">ما فينا نعرض هالفيديو هلّق</string>
+    <string name="music_video_full_screen">ملء الشاشة</string>
+    <string name="music_video_exit_full_screen">الخروج من ملء الشاشة</string>
 </resources>

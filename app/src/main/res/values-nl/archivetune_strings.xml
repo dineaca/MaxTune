@@ -1183,4 +1183,14 @@
     <string name="audio_path_no_effects">Er zijn geen geluidseffecten ingeschakeld</string>
     <string name="audio_path_offload">Gedecodeerd door de audiochip</string>
     <string name="audio_path_remote">Het nummer speelt op een ander apparaat, dus het audiopad is niet bekend</string>
+    <string name="moving_artist_header">Bewegende artiestenheader</string>
+    <string name="moving_artist_header_desc">Speelt een clip zonder geluid af achter de naam van de artiest als Apple Music er een heeft. Niet gebruikt in databesparingsmodus</string>
+    <string name="show_music_videos">Muziekvideo\'s tonen</string>
+    <string name="show_music_videos_desc">Voegt een schakelaar Liedje | Video toe aan de speler als een liedje een officiële video heeft. De video wordt pas geladen als je ervoor kiest</string>
+    <string name="show_music_videos_hidden">Niet beschikbaar zolang ‘Muziekvideo\'s verbergen’ aanstaat</string>
+    <string name="music_videos_wifi_only_desc">Geen video\'s aanbieden of laden via mobiele data of andere netwerken met datalimiet</string>
+    <string name="music_video_quality">Videokwaliteit</string>
+    <string name="music_video_failed">Deze video kan nu niet worden getoond</string>
+    <string name="music_video_full_screen">Volledig scherm</string>
+    <string name="music_video_exit_full_screen">Volledig scherm sluiten</string>
 </resources>

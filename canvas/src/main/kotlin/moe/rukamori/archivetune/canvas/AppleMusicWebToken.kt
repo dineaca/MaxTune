@@ -30,12 +30,15 @@ internal class AppleMusicWebToken(private val client: HttpClient) {
     private val tokenPattern = Regex("eyJ[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+")
     private val scriptPattern = Regex("""<script\b[^>]*\bsrc=["']([^"']+)["']""", RegexOption.IGNORE_CASE)
 
-    suspend fun get(rejectedToken: String? = null): String = mutex.withLock {
+    suspend fun get(
+        rejectedToken: String? = null,
+        checkAllowed: () -> Unit,
+    ): String = mutex.withLock {
         cached?.takeIf {
             it.value != rejectedToken && it.expiresAtSeconds > System.currentTimeMillis() / 1_000 + 300
         }?.let { return@withLock it.value }
         val pageUrl = URI("https://music.apple.com/us/new")
-        val page = fetch(pageUrl.toString())
+        val page = fetch(pageUrl.toString(), checkAllowed)
         val embedded = findToken(page)
         if (embedded != null) {
             cached = embedded
@@ -47,15 +50,18 @@ internal class AppleMusicWebToken(private val client: HttpClient) {
             .distinct()
             .take(3)
         for (url in scriptUrls) {
-            val token = findToken(fetch(url.toString())) ?: continue
+            val token = findToken(fetch(url.toString(), checkAllowed)) ?: continue
             cached = token
             return@withLock token.value
         }
         throw IOException("Apple Music web catalog token is unavailable")
     }
 
-    private suspend fun fetch(url: String): String {
-        CanvasRequestPolicy.check(CanvasSource.APPLE_MUSIC)
+    private suspend fun fetch(
+        url: String,
+        checkAllowed: () -> Unit,
+    ): String {
+        checkAllowed()
         val response = client.get(url) {
             header("User-Agent", "Mozilla/5.0")
             header("Cache-Control", "no-cache")

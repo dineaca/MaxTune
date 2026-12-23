@@ -1170,4 +1170,14 @@
     <string name="audio_path_no_effects">Tidak ada efek suara yang aktif</string>
     <string name="audio_path_offload">Didekode oleh chip audio</string>
     <string name="audio_path_remote">Lagu diputar di perangkat lain, jadi jalur audionya tidak diketahui</string>
+    <string name="moving_artist_header">Header artis bergerak</string>
+    <string name="moving_artist_header_desc">Memutar klip tanpa suara di belakang nama artis jika tersedia di Apple Music. Tidak digunakan dalam mode data rendah</string>
+    <string name="show_music_videos">Tampilkan video musik</string>
+    <string name="show_music_videos_desc">Menambahkan tombol Lagu | Video ke pemutar jika lagu memiliki video resmi. Video hanya dimuat saat Anda memilihnya</string>
+    <string name="show_music_videos_hidden">Tidak tersedia selama “Sembunyikan video musik” aktif</string>
+    <string name="music_videos_wifi_only_desc">Jangan tawarkan atau muat video lewat data seluler atau jaringan berkuota lainnya</string>
+    <string name="music_video_quality">Kualitas video</string>
+    <string name="music_video_failed">Video ini tidak dapat ditampilkan saat ini</string>
+    <string name="music_video_full_screen">Layar penuh</string>
+    <string name="music_video_exit_full_screen">Keluar dari layar penuh</string>
 </resources>

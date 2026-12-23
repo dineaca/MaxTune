@@ -1184,4 +1184,14 @@
     <string name="audio_path_no_effects">ஒலி விளைவுகள் எதுவும் இயக்கத்தில் இல்லை</string>
     <string name="audio_path_offload">ஆடியோ சிப் டிகோட் செய்கிறது</string>
     <string name="audio_path_remote">பாடல் வேறொரு சாதனத்தில் ஒலிப்பதால், அதன் ஆடியோ பாதை தெரியவில்லை</string>
+    <string name="moving_artist_header">நகரும் கலைஞர் தலைப்பு</string>
+    <string name="moving_artist_header_desc">Apple Music-இல் இருந்தால் கலைஞர் பெயரின் பின்னால் ஒலியில்லா கிளிப்பை இயக்கும். குறைந்த டேட்டா பயன்முறையில் பயன்படுத்தப்படாது</string>
+    <string name="show_music_videos">இசை வீடியோக்களைக் காட்டு</string>
+    <string name="show_music_videos_desc">பாடலுக்கு அதிகாரப்பூர்வ வீடியோ இருக்கும்போது பிளேயரில் பாடல் | வீடியோ மாற்றியைச் சேர்க்கும். நீங்கள் தேர்ந்தெடுத்தால் மட்டுமே வீடியோ ஏற்றப்படும்</string>
+    <string name="show_music_videos_hidden">“இசை வீடியோக்களை மறை” இயக்கத்தில் இருக்கும்போது கிடைக்காது</string>
+    <string name="music_videos_wifi_only_desc">மொபைல் டேட்டா அல்லது பிற வரம்புள்ள நெட்வொர்க்குகளில் வீடியோக்களைக் காட்டவோ ஏற்றவோ வேண்டாம்</string>
+    <string name="music_video_quality">வீடியோ தரம்</string>
+    <string name="music_video_failed">இந்த வீடியோவை இப்போது காட்ட முடியவில்லை</string>
+    <string name="music_video_full_screen">முழுத்திரை</string>
+    <string name="music_video_exit_full_screen">முழுத்திரையிலிருந்து வெளியேறு</string>
 </resources>

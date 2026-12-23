@@ -1184,4 +1184,14 @@
     <string name="audio_path_no_effects">Keine Klangeffekte aktiv</string>
     <string name="audio_path_offload">Vom Audiochip dekodiert</string>
     <string name="audio_path_remote">Der Titel läuft auf einem anderen Gerät, daher ist sein Audiopfad nicht bekannt</string>
+    <string name="moving_artist_header">Bewegter Künstler-Header</string>
+    <string name="moving_artist_header_desc">Spielt hinter dem Künstlernamen einen stummen Clip ab, wenn Apple Music einen hat. Im Datensparmodus nicht aktiv</string>
+    <string name="show_music_videos">Musikvideos anzeigen</string>
+    <string name="show_music_videos_desc">Fügt dem Player einen Umschalter Song | Video hinzu, wenn ein Song ein offizielles Video hat. Das Video wird erst geladen, wenn du es auswählst</string>
+    <string name="show_music_videos_hidden">Nicht verfügbar, solange „Musikvideos verstecken“ aktiviert ist</string>
+    <string name="music_videos_wifi_only_desc">Videos über mobile Daten oder andere getaktete Netzwerke weder anbieten noch laden</string>
+    <string name="music_video_quality">Videoqualität</string>
+    <string name="music_video_failed">Dieses Video kann gerade nicht angezeigt werden</string>
+    <string name="music_video_full_screen">Vollbild</string>
+    <string name="music_video_exit_full_screen">Vollbild beenden</string>
 </resources>

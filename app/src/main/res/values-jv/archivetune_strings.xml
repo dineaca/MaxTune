@@ -1169,4 +1169,14 @@
     <string name="audio_path_no_effects">Ora ana efek swara sing aktif</string>
     <string name="audio_path_offload">Didekode dening chip audio</string>
     <string name="audio_path_remote">Lagu diputer ing piranti liya, mula dalan audione ora dingerteni</string>
+    <string name="moving_artist_header">Header artis obah</string>
+    <string name="moving_artist_header_desc">Muter klip tanpa swara ing mburine jeneng artis yen ana ing Apple Music. Ora digunakake ing mode data sithik</string>
+    <string name="show_music_videos">Tampilake video musik</string>
+    <string name="show_music_videos_desc">Nambahake saklar Lagu | Video ing pamuter yen lagu duwe video resmi. Video mung dimuat nalika sampeyan milih</string>
+    <string name="show_music_videos_hidden">Ora kasedhiya nalika “Delikake video musik” urip</string>
+    <string name="music_videos_wifi_only_desc">Aja nawakake utawa ngemot video liwat data seluler utawa jaringan liyane sing diwatesi</string>
+    <string name="music_video_quality">Kualitas video</string>
+    <string name="music_video_failed">Video iki ora bisa ditampilake saiki</string>
+    <string name="music_video_full_screen">Layar kebak</string>
+    <string name="music_video_exit_full_screen">Metu saka layar kebak</string>
 </resources>
