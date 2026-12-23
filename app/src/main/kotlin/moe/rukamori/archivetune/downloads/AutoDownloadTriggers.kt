@@ -18,6 +18,7 @@ enum class AutoDownloadTrigger(
 ) {
     ON_LIKE(R.string.auto_download_on_like),
     FREQUENTLY_PLAYED(R.string.auto_download_on_repeat),
+    PLAYLIST_SYNC(R.string.sync_downloaded_playlists),
 }
 
 /** How many songs of the current run of automatic downloads are downloaded, out of how many it holds. */

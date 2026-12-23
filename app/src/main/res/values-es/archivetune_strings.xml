@@ -1169,4 +1169,12 @@
     <string name="player_state_playing">Reproduciendo</string>
     <string name="player_state_paused">En pausa</string>
     <string name="player_sleep_timer_remaining">Temporizador de reposo, quedan %1$s</string>
+    <string name="avoid_autoplay_repeats">No repetir canciones en la reproducción automática</string>
+    <string name="avoid_autoplay_repeats_desc">La reproducción automática y la radio omiten las canciones que has escuchado hace poco</string>
+    <string name="keep_screen_on_in_player">Mantener la pantalla encendida en el reproductor</string>
+    <string name="keep_screen_on_in_player_desc">La pantalla no se apaga mientras el reproductor a pantalla completa está abierto y suena música</string>
+    <string name="sync_downloaded_playlists">Mantener sincronizadas las listas descargadas</string>
+    <string name="sync_downloaded_playlists_desc">Las canciones nuevas de las listas que has descargado se descargan por Wi-Fi. No se elimina nada</string>
+    <string name="skip_to_best_part">Ir a la mejor parte</string>
+    <string name="best_part_not_found">No se ha encontrado la mejor parte de esta canción</string>
 </resources>

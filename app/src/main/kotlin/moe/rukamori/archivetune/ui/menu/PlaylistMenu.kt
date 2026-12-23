@@ -70,6 +70,7 @@ import moe.rukamori.archivetune.constants.SpeedDialSongIdsKey
 import moe.rukamori.archivetune.db.entities.Playlist
 import moe.rukamori.archivetune.db.entities.PlaylistSong
 import moe.rukamori.archivetune.db.entities.Song
+import moe.rukamori.archivetune.downloads.DownloadedPlaylists
 import moe.rukamori.archivetune.extensions.isSyncEnabled
 import moe.rukamori.archivetune.extensions.isUserLoggedIn
 import moe.rukamori.archivetune.extensions.toMediaItem
@@ -351,6 +352,9 @@ public fun PlaylistMenu(
                 TextButton(
                     onClick = {
                         showRemoveDownloadDialog = false
+                        if (autoPlaylist != true) {
+                            DownloadedPlaylists.untrack(context, playlist.playlist.browseId, playlist.id)
+                        }
                         songs.forEach { song ->
                             DownloadService.sendRemoveDownload(
                                 context,
@@ -883,6 +887,14 @@ public fun PlaylistMenu(
                                 },
                                 modifier =
                                     Modifier.clickable {
+                                        if (autoPlaylist != true) {
+                                            DownloadedPlaylists.track(
+                                                context = context,
+                                                browseId = playlist.playlist.browseId,
+                                                playlistId = playlist.id,
+                                                songIds = songs.map { it.id },
+                                            )
+                                        }
                                         sendAddMissingDownloads(
                                             context = context,
                                             songs =

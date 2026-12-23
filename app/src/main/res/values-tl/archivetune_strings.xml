@@ -1155,4 +1155,12 @@
     <string name="player_state_playing">Nagpe-play</string>
     <string name="player_state_paused">Naka-pause</string>
     <string name="player_sleep_timer_remaining">Sleep timer, %1$s na lang</string>
+    <string name="avoid_autoplay_repeats">Huwag ulitin ang mga kanta sa autoplay</string>
+    <string name="avoid_autoplay_repeats_desc">Nilalaktawan ng autoplay at radyo ang mga kantang kamakailan mong pinatugtog</string>
+    <string name="keep_screen_on_in_player">Panatilihing bukas ang screen sa player</string>
+    <string name="keep_screen_on_in_player_desc">Nananatiling bukas ang screen habang nakabukas ang full-screen na player at tumutugtog ang musika</string>
+    <string name="sync_downloaded_playlists">Panatilihing naka-sync ang mga na-download na playlist</string>
+    <string name="sync_downloaded_playlists_desc">Ang mga bagong kanta sa mga playlist na na-download mo ay dina-download sa Wi-Fi. Walang binubura</string>
+    <string name="skip_to_best_part">Lumaktaw sa pinakamagandang bahagi</string>
+    <string name="best_part_not_found">Walang nahanap na pinakamagandang bahagi sa kantang ito</string>
 </resources>

@@ -1155,4 +1155,12 @@
     <string name="player_state_playing">در حال پخش</string>
     <string name="player_state_paused">مکث شده</string>
     <string name="player_sleep_timer_remaining">تایمر خواب، %1$s باقی مانده</string>
+    <string name="avoid_autoplay_repeats">آهنگ‌های پخش خودکار تکرار نشوند</string>
+    <string name="avoid_autoplay_repeats_desc">پخش خودکار و رادیو از آهنگ‌هایی که به‌تازگی پخش کرده‌اید می‌گذرند</string>
+    <string name="keep_screen_on_in_player">روشن ماندن صفحه در پخش‌کننده</string>
+    <string name="keep_screen_on_in_player_desc">تا وقتی پخش‌کننده تمام‌صفحه باز است و موسیقی پخش می‌شود، صفحه روشن می‌ماند</string>
+    <string name="sync_downloaded_playlists">همگام نگه داشتن لیست‌های پخش دانلودشده</string>
+    <string name="sync_downloaded_playlists_desc">آهنگ‌های جدید لیست‌های پخشی که دانلود کرده‌اید با Wi-Fi دانلود می‌شوند. چیزی حذف نمی‌شود</string>
+    <string name="skip_to_best_part">رفتن به بهترین بخش</string>
+    <string name="best_part_not_found">بهترین بخش این آهنگ پیدا نشد</string>
 </resources>

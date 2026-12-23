@@ -1160,4 +1160,12 @@
     <string name="player_state_playing">In riproduzione</string>
     <string name="player_state_paused">In pausa</string>
     <string name="player_sleep_timer_remaining">Temporizzatore di sonno, %1$s rimanenti</string>
+    <string name="avoid_autoplay_repeats">Non ripetere i brani in riproduzione automatica</string>
+    <string name="avoid_autoplay_repeats_desc">La riproduzione automatica e la radio saltano i brani ascoltati di recente</string>
+    <string name="keep_screen_on_in_player">Mantieni lo schermo acceso nel lettore</string>
+    <string name="keep_screen_on_in_player_desc">Lo schermo resta acceso finché il lettore a schermo intero è aperto e la musica è in riproduzione</string>
+    <string name="sync_downloaded_playlists">Mantieni sincronizzate le playlist scaricate</string>
+    <string name="sync_downloaded_playlists_desc">I nuovi brani delle playlist che hai scaricato vengono scaricati tramite Wi-Fi. Non viene eliminato nulla</string>
+    <string name="skip_to_best_part">Vai alla parte migliore</string>
+    <string name="best_part_not_found">Nessuna parte migliore trovata per questo brano</string>
 </resources>

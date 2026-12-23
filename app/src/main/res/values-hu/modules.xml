@@ -170,6 +170,6 @@
     <string name="modules_kind_http_addon">HTTP-bővítmény</string>
     <string name="modules_addon_playback_only">Csak lejátszás</string>
     <string name="modules_addon_lossless_output">Csak vezetékes vagy USB-kimenet</string>
-    <string name="modules_bitchord_compatibility">A BitChordhoz készült modulok és HTTP-bővítmények is támogatottak. Modul vagy bővítmény hozzáadásához használd a „Modul URL hozzáadása”, BitChord modullista hozzáadásához a „Katalógus URL hozzáadása” lehetőséget.</string>
+    <string name="modules_bitchord_compatibility">Egyetlen modul vagy HTTP-bővítmény hozzáadásához használd a „Modul URL hozzáadása”, modullista hozzáadásához a „Katalógus URL hozzáadása” lehetőséget. Mindkettő működik a BitChordhoz készült modulokkal, bővítményekkel és modullistákkal is.</string>
     <string name="modules_default_catalog">Alapértelmezett katalógus</string>
 </resources>

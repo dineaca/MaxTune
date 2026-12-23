@@ -170,6 +170,6 @@
     <string name="modules_kind_http_addon">إضافة HTTP</string>
     <string name="modules_addon_playback_only">للتشغيل بس</string>
     <string name="modules_addon_lossless_output">للإخراج السلكي أو USB بس</string>
-    <string name="modules_bitchord_compatibility">الموديولات وإضافات HTTP المعمولة لـ BitChord مدعومة كمان. عشان تضيف موديول أو إضافة، استخدم «ضيف لينك URL لموديول». وعشان تضيف قايمة موديولات BitChord، استخدم «ضيف لينك URL لكتالوج».</string>
+    <string name="modules_bitchord_compatibility">استخدم «ضيف لينك URL لموديول» عشان تضيف موديول واحد أو إضافة HTTP، و«ضيف لينك URL لكتالوج» عشان تضيف قايمة موديولات. والاتنين بيشتغلوا كمان مع الموديولات والإضافات وقوايم الموديولات المعمولة لـ BitChord.</string>
     <string name="modules_default_catalog">الكتالوج الافتراضي</string>
 </resources>

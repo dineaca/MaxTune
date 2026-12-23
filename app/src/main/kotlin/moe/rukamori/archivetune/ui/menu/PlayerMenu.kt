@@ -621,6 +621,25 @@ fun PlayerMenu(
                                     ),
                                 )
                             }
+                            if (isQueueTrigger != true && !mediaMetadata.isPodcast) {
+                                add(
+                                    NewAction(
+                                        icon = {
+                                            Icon(
+                                                painter = painterResource(R.drawable.fast_forward),
+                                                contentDescription = null,
+                                                modifier = Modifier.size(28.dp),
+                                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            )
+                                        },
+                                        text = stringResource(R.string.skip_to_best_part),
+                                        onClick = {
+                                            playerConnection.skipToBestPart()
+                                            onDismiss()
+                                        },
+                                    ),
+                                )
+                            }
                             if (isQueueTrigger != true) {
                                 val aodBgColor = if (aodFeatureEnabled) MaterialTheme.colorScheme.primary else Color.Unspecified
                                 val aodContentColor = if (aodFeatureEnabled) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant

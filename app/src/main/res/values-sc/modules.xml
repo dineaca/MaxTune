@@ -170,6 +170,6 @@
     <string name="modules_kind_http_addon">Cumplementu HTTP</string>
     <string name="modules_addon_playback_only">Isceti riprodutzione</string>
     <string name="modules_addon_lossless_output">Isceti essida cun filu o USB</string>
-    <string name="modules_bitchord_compatibility">Sunt suportados fintzas is mòdulos e is cumplementos HTTP fatos pro BitChord. Pro agiùnghere unu mòdulu o unu cumplementu, imprea «Agiunghe URL de mòdulu». Pro agiùnghere una lista de mòdulos de BitChord, imprea «Agiunghe URL de catàlogu».</string>
+    <string name="modules_bitchord_compatibility">Imprea «Agiunghe URL de mòdulu» pro agiùnghere unu mòdulu o unu cumplementu HTTP ebbia, e «Agiunghe URL de catàlogu» pro agiùnghere una lista de mòdulos. Ambas funtzionant fintzas cun mòdulos, cumplementos e listas de mòdulos fatos pro BitChord.</string>
     <string name="modules_default_catalog">Catàlogu predefinidu</string>
 </resources>

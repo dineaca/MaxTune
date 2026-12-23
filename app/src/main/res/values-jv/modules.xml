@@ -170,6 +170,6 @@
     <string name="modules_kind_http_addon">Add-on HTTP</string>
     <string name="modules_addon_playback_only">Mung puter</string>
     <string name="modules_addon_lossless_output">Mung output kabel utawa USB</string>
-    <string name="modules_bitchord_compatibility">Modul lan add-on HTTP sing digawe kanggo BitChord uga didhukung. Kanggo nambah modul utawa add-on, gunakake \"Tambah URL modul\". Kanggo nambah dhaptar modul BitChord, gunakake \"Tambah URL katalog\".</string>
+    <string name="modules_bitchord_compatibility">Gunakake \"Tambah URL modul\" kanggo nambah siji modul utawa add-on HTTP, lan \"Tambah URL katalog\" kanggo nambah dhaptar modul. Loro-lorone uga bisa digunakake karo modul, add-on, lan dhaptar modul sing digawe kanggo BitChord.</string>
     <string name="modules_default_catalog">Katalog gawan</string>
 </resources>

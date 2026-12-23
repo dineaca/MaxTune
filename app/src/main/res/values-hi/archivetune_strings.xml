@@ -1155,4 +1155,12 @@
     <string name="player_state_playing">चल रहा है</string>
     <string name="player_state_paused">रुका हुआ</string>
     <string name="player_sleep_timer_remaining">स्लीप टाइमर, %1$s बाकी</string>
+    <string name="avoid_autoplay_repeats">ऑटोप्ले के गाने न दोहराएँ</string>
+    <string name="avoid_autoplay_repeats_desc">ऑटोप्ले और रेडियो हाल ही में चलाए गए गाने छोड़ देते हैं</string>
+    <string name="keep_screen_on_in_player">प्लेयर में स्क्रीन चालू रखें</string>
+    <string name="keep_screen_on_in_player_desc">जब तक फ़ुल-स्क्रीन प्लेयर खुला है और संगीत चल रहा है, स्क्रीन चालू रहती है</string>
+    <string name="sync_downloaded_playlists">डाउनलोड की गई प्लेलिस्ट सिंक रखें</string>
+    <string name="sync_downloaded_playlists_desc">आपकी डाउनलोड की गई प्लेलिस्ट के नए गाने Wi-Fi से डाउनलोड होते हैं। कुछ भी हटाया नहीं जाता</string>
+    <string name="skip_to_best_part">सबसे अच्छे हिस्से पर जाएँ</string>
+    <string name="best_part_not_found">इस गाने का सबसे अच्छा हिस्सा नहीं मिला</string>
 </resources>

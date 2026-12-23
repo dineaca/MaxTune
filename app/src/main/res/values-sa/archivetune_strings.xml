@@ -1155,4 +1155,12 @@
     <string name="player_state_playing">वाद्यते</string>
     <string name="player_state_paused">विरामितम्</string>
     <string name="player_sleep_timer_remaining">निद्रासमयमापकः, %1$s शिष्टम्</string>
+    <string name="avoid_autoplay_repeats">स्वयंवादने गीतानि मा पुनरावर्तयतु</string>
+    <string name="avoid_autoplay_repeats_desc">स्वयंवादनं रेडियो च भवता सद्यः श्रुतानि गीतानि त्यजतः</string>
+    <string name="keep_screen_on_in_player">प्लेयर्-मध्ये पटलं प्रज्वलितं स्थापयतु</string>
+    <string name="keep_screen_on_in_player_desc">यावत् पूर्णपटल-प्लेयर् उद्घाटितः सङ्गीतं च वाद्यते तावत् पटलं प्रज्वलितं तिष्ठति</string>
+    <string name="sync_downloaded_playlists">डाउनलोड्-कृताः प्लेलिस्ट्स् समकालिकाः स्थापयतु</string>
+    <string name="sync_downloaded_playlists_desc">भवता डाउनलोड्-कृतासु प्लेलिस्ट्सु नूतनानि गीतानि Wi-Fi द्वारा डाउनलोड् भवन्ति। किमपि न अपाक्रियते</string>
+    <string name="skip_to_best_part">श्रेष्ठं भागं गच्छतु</string>
+    <string name="best_part_not_found">अस्य गीतस्य श्रेष्ठः भागः न लब्धः</string>
 </resources>

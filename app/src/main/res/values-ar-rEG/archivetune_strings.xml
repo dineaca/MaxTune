@@ -1194,4 +1194,12 @@
     <string name="player_state_playing">شغال دلوقتي</string>
     <string name="player_state_paused">متوقف مؤقتاً</string>
     <string name="player_sleep_timer_remaining">تايمر النوم، فاضل %1$s</string>
+    <string name="avoid_autoplay_repeats">متكررش أغاني التشغيل التلقائي</string>
+    <string name="avoid_autoplay_repeats_desc">التشغيل التلقائي والراديو بيعدّوا الأغاني اللي شغلتها قريب</string>
+    <string name="keep_screen_on_in_player">سيب الشاشة منورة في المشغل</string>
+    <string name="keep_screen_on_in_player_desc">الشاشة بتفضل منورة طول ما المشغل مفتوح بملء الشاشة والمزيكا شغالة</string>
+    <string name="sync_downloaded_playlists">خلي البلاي ليستات المتنزلة متزامنة</string>
+    <string name="sync_downloaded_playlists_desc">الأغاني الجديدة في البلاي ليستات اللي نزلتها بتتنزل على الـ Wi-Fi. مفيش حاجة بتتمسح</string>
+    <string name="skip_to_best_part">روح لأحلى جزء</string>
+    <string name="best_part_not_found">ملقيناش أحلى جزء في الأغنية دي</string>
 </resources>

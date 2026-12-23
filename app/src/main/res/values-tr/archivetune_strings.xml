@@ -1156,4 +1156,12 @@
     <string name="player_state_playing">Çalıyor</string>
     <string name="player_state_paused">Duraklatıldı</string>
     <string name="player_sleep_timer_remaining">Uyku zamanlayıcısı, %1$s kaldı</string>
+    <string name="avoid_autoplay_repeats">Otomatik oynatmada şarkıları tekrarlama</string>
+    <string name="avoid_autoplay_repeats_desc">Otomatik oynatma ve radyo, yakın zamanda çaldığınız şarkıları atlar</string>
+    <string name="keep_screen_on_in_player">Oynatıcıda ekranı açık tut</string>
+    <string name="keep_screen_on_in_player_desc">Tam ekran oynatıcı açıkken ve müzik çalarken ekran kapanmaz</string>
+    <string name="sync_downloaded_playlists">İndirilen çalma listelerini senkronize tut</string>
+    <string name="sync_downloaded_playlists_desc">İndirdiğiniz çalma listelerindeki yeni şarkılar Wi-Fi üzerinden indirilir. Hiçbir şey silinmez</string>
+    <string name="skip_to_best_part">En iyi bölüme atla</string>
+    <string name="best_part_not_found">Bu şarkının en iyi bölümü bulunamadı</string>
 </resources>

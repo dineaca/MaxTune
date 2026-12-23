@@ -1154,4 +1154,12 @@
     <string name="player_state_playing">چل رہا ہے</string>
     <string name="player_state_paused">رکا ہوا</string>
     <string name="player_sleep_timer_remaining">نیند ٹائمر، %1$s باقی</string>
+    <string name="avoid_autoplay_repeats">خود بجنے والے گیت نہ دہرائیں</string>
+    <string name="avoid_autoplay_repeats_desc">خود بجنے والے گیت اور ریڈیو حال ہی میں بجائے گئے گیت چھوڑ دیتے ہیں</string>
+    <string name="keep_screen_on_in_player">سازندہ میں سکرین روشن رکھیں</string>
+    <string name="keep_screen_on_in_player_desc">جب تک سازندہ پوری سکرین پر کھلا ہو اور موسیقی بج رہی ہو، سکرین روشن رہتی ہے</string>
+    <string name="sync_downloaded_playlists">ڈاؤنلوڈ شدہ مجموعہ گیت ہم آہنگ رکھیں</string>
+    <string name="sync_downloaded_playlists_desc">آپ کے ڈاؤنلوڈ شدہ مجموعوں کے نئے گیت وائی فائی پر ڈاؤنلوڈ ہوتے ہیں۔ کچھ حذف نہیں ہوتا</string>
+    <string name="skip_to_best_part">بہترین حصے پر جائیں</string>
+    <string name="best_part_not_found">اس گیت کا بہترین حصہ نہیں ملا</string>
 </resources>

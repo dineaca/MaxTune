@@ -169,6 +169,6 @@
     <string name="modules_kind_http_addon">HTTP addon</string>
     <string name="modules_addon_playback_only">Playback only</string>
     <string name="modules_addon_lossless_output">Wired or USB output only</string>
-    <string name="modules_bitchord_compatibility">Modules and HTTP addons built for BitChord are also supported. To add a module or an addon, use “Add module URL”. To add a BitChord module list, use “Add catalog URL”.</string>
+    <string name="modules_bitchord_compatibility">Use “Add module URL” to add a single module or HTTP addon, and “Add catalog URL” to add a list of modules. Both also work with modules, addons and module lists made for BitChord.</string>
     <string name="modules_default_catalog">Default catalog</string>
 </resources>

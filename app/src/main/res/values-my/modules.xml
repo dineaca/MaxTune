@@ -170,6 +170,6 @@
     <string name="modules_kind_http_addon">HTTP အက်ဒ်အွန်</string>
     <string name="modules_addon_playback_only">ဖွင့်ခြင်းအတွက်သာ</string>
     <string name="modules_addon_lossless_output">ကြိုးတပ် သို့မဟုတ် USB အထွက်တွင်သာ</string>
-    <string name="modules_bitchord_compatibility">BitChord အတွက် ပြုလုပ်ထားသော မော်ဂျူးများနှင့် HTTP အက်ဒ်အွန်များကိုလည်း ပံ့ပိုးသည်။ မော်ဂျူး သို့မဟုတ် အက်ဒ်အွန် ထည့်ရန် \"မော်ဂျူး URL ထည့်ရန်\" ကို သုံးပါ။ BitChord မော်ဂျူးစာရင်း ထည့်ရန် \"ကတ်တလောက် URL ထည့်ရန်\" ကို သုံးပါ။</string>
+    <string name="modules_bitchord_compatibility">မော်ဂျူး သို့မဟုတ် HTTP အက်ဒ်အွန် တစ်ခုချင်း ထည့်ရန် \"မော်ဂျူး URL ထည့်ရန်\" ကို သုံးပြီး မော်ဂျူးစာရင်း ထည့်ရန် \"ကတ်တလောက် URL ထည့်ရန်\" ကို သုံးပါ။ နှစ်ခုစလုံးသည် BitChord အတွက် ပြုလုပ်ထားသော မော်ဂျူးများ၊ အက်ဒ်အွန်များနှင့် မော်ဂျူးစာရင်းများဖြင့်လည်း အလုပ်လုပ်သည်။</string>
     <string name="modules_default_catalog">မူလ ကတ်တလောက်</string>
 </resources>

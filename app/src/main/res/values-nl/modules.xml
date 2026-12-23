@@ -170,6 +170,6 @@
     <string name="modules_kind_http_addon">HTTP-add-on</string>
     <string name="modules_addon_playback_only">Alleen afspelen</string>
     <string name="modules_addon_lossless_output">Alleen bedrade of USB-uitvoer</string>
-    <string name="modules_bitchord_compatibility">Modules en HTTP-add-ons die voor BitChord zijn gemaakt, worden ook ondersteund. Gebruik \'Module-URL toevoegen\' voor een module of add-on en \'Catalogus-URL toevoegen\' voor een BitChord-modulelijst.</string>
+    <string name="modules_bitchord_compatibility">Gebruik \'Module-URL toevoegen\' voor een enkele module of HTTP-add-on en \'Catalogus-URL toevoegen\' voor een lijst met modules. Beide werken ook met modules, add-ons en modulelijsten die voor BitChord zijn gemaakt.</string>
     <string name="modules_default_catalog">Standaardcatalogus</string>
 </resources>

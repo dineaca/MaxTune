@@ -1155,4 +1155,12 @@
     <string name="player_state_playing">Tê lêdan</string>
     <string name="player_state_paused">Rawestiyayî</string>
     <string name="player_sleep_timer_remaining">Demjimêra xewê, %1$s maye</string>
+    <string name="avoid_autoplay_repeats">Stranên lêdana xweber dubare neke</string>
+    <string name="avoid_autoplay_repeats_desc">Lêdana xweber û radyo stranên ku te di van demên dawî de guhdarî kirine derbas dikin</string>
+    <string name="keep_screen_on_in_player">Di lêdkarê de ekranê vekirî bihêle</string>
+    <string name="keep_screen_on_in_player_desc">Heta ku lêdkara dîmendera tije vekirî be û muzîk lê bide, ekran venamire</string>
+    <string name="sync_downloaded_playlists">Lîsteyên stranan ên daxistî senkronîze bihêle</string>
+    <string name="sync_downloaded_playlists_desc">Stranên nû yên lîsteyên ku te daxistine bi Wi-Fi tên daxistin. Tiştek nayê jêbirin</string>
+    <string name="skip_to_best_part">Biçe beşa herî baş</string>
+    <string name="best_part_not_found">Ji bo vê stranê beşa herî baş nehat dîtin</string>
 </resources>

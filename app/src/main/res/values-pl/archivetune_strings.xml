@@ -1183,4 +1183,12 @@
     <string name="player_state_playing">Odtwarzanie</string>
     <string name="player_state_paused">Wstrzymano</string>
     <string name="player_sleep_timer_remaining">Wyłącznik czasowy, pozostało %1$s</string>
+    <string name="avoid_autoplay_repeats">Nie powtarzaj utworów w autoodtwarzaniu</string>
+    <string name="avoid_autoplay_repeats_desc">Autoodtwarzanie i radio pomijają niedawno słuchane utwory</string>
+    <string name="keep_screen_on_in_player">Nie wygaszaj ekranu w odtwarzaczu</string>
+    <string name="keep_screen_on_in_player_desc">Ekran pozostaje włączony, gdy odtwarzacz pełnoekranowy jest otwarty i gra muzyka</string>
+    <string name="sync_downloaded_playlists">Synchronizuj pobrane playlisty</string>
+    <string name="sync_downloaded_playlists_desc">Nowe utwory z pobranych playlist są pobierane przez Wi-Fi. Nic nie jest usuwane</string>
+    <string name="skip_to_best_part">Przejdź do najlepszego fragmentu</string>
+    <string name="best_part_not_found">Nie znaleziono najlepszego fragmentu tego utworu</string>
 </resources>

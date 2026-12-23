@@ -1146,4 +1146,12 @@
     <string name="player_state_playing">遊ぶ</string>
     <string name="player_state_paused">一時停止中</string>
     <string name="player_sleep_timer_remaining">スリープ タイマー、残り %1$s</string>
+    <string name="avoid_autoplay_repeats">自動再生で同じ曲を繰り返さない</string>
+    <string name="avoid_autoplay_repeats_desc">自動再生とラジオで、最近再生した曲をスキップします</string>
+    <string name="keep_screen_on_in_player">プレーヤーで画面をオンのままにする</string>
+    <string name="keep_screen_on_in_player_desc">全画面プレーヤーを開いて音楽を再生している間、画面を消しません</string>
+    <string name="sync_downloaded_playlists">ダウンロード済みプレイリストを同期する</string>
+    <string name="sync_downloaded_playlists_desc">ダウンロードしたプレイリストに追加された曲を Wi-Fi でダウンロードします。何も削除されません</string>
+    <string name="skip_to_best_part">聴きどころへ移動</string>
+    <string name="best_part_not_found">この曲の聴きどころが見つかりませんでした</string>
 </resources>

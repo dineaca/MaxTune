@@ -1155,4 +1155,12 @@
     <string name="player_state_playing">Spelar</string>
     <string name="player_state_paused">Pausad</string>
     <string name="player_sleep_timer_remaining">Insomningstimer, %1$s kvar</string>
+    <string name="avoid_autoplay_repeats">Upprepa inte låtar vid automatisk uppspelning</string>
+    <string name="avoid_autoplay_repeats_desc">Automatisk uppspelning och radio hoppar över låtar du nyligen har spelat</string>
+    <string name="keep_screen_on_in_player">Håll skärmen tänd i spelaren</string>
+    <string name="keep_screen_on_in_player_desc">Skärmen förblir tänd medan helskärmsspelaren är öppen och musiken spelas</string>
+    <string name="sync_downloaded_playlists">Håll nedladdade spellistor synkroniserade</string>
+    <string name="sync_downloaded_playlists_desc">Nya låtar i spellistor du har laddat ned laddas ned via Wi-Fi. Inget tas bort</string>
+    <string name="skip_to_best_part">Hoppa till bästa delen</string>
+    <string name="best_part_not_found">Ingen bästa del hittades för den här låten</string>
 </resources>

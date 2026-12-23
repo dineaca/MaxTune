@@ -1211,4 +1211,12 @@
     <string name="player_state_playing">قيد التشغيل</string>
     <string name="player_state_paused">متوقف مؤقتاً</string>
     <string name="player_sleep_timer_remaining">مؤقّت النوم، باقي %1$s</string>
+    <string name="avoid_autoplay_repeats">ما تعيد أغاني التشغيل التلقائي</string>
+    <string name="avoid_autoplay_repeats_desc">التشغيل التلقائي والراديو بيتخطوا الأغاني اللي سمعتها من قريب</string>
+    <string name="keep_screen_on_in_player">خلّي الشاشة شغّالة بالمشغّل</string>
+    <string name="keep_screen_on_in_player_desc">بتضل الشاشة شغّالة طول ما المشغّل مفتوح على كامل الشاشة والموسيقى عم تشتغل</string>
+    <string name="sync_downloaded_playlists">خلّي قوائم التشغيل المنزّلة متزامنة</string>
+    <string name="sync_downloaded_playlists_desc">الأغاني الجديدة بقوائم التشغيل اللي نزّلتها بتتنزّل عبر Wi-Fi. ما بينحذف شي</string>
+    <string name="skip_to_best_part">انتقل لأحلى مقطع</string>
+    <string name="best_part_not_found">ما لقينا أحلى مقطع بهالأغنية</string>
 </resources>

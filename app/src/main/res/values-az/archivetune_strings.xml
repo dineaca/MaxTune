@@ -1155,4 +1155,12 @@
     <string name="player_state_playing">Səslənir</string>
     <string name="player_state_paused">Fasilədədir</string>
     <string name="player_sleep_timer_remaining">Yuxu taymeri, %1$s qalıb</string>
+    <string name="avoid_autoplay_repeats">Avtomatik oxudulan mahnıları təkrarlama</string>
+    <string name="avoid_autoplay_repeats_desc">Avtomatik oxutma və radio bu yaxınlarda dinlədiyiniz mahnıları ötürür</string>
+    <string name="keep_screen_on_in_player">Pleyerdə ekranı açıq saxla</string>
+    <string name="keep_screen_on_in_player_desc">Tam ekran pleyer açıq olduqda və musiqi səslənərkən ekran sönmür</string>
+    <string name="sync_downloaded_playlists">Yüklənmiş pleylistləri sinxron saxla</string>
+    <string name="sync_downloaded_playlists_desc">Yüklədiyiniz pleylistlərə əlavə olunan yeni mahnılar Wi-Fi ilə yüklənir. Heç nə silinmir</string>
+    <string name="skip_to_best_part">Ən yaxşı hissəyə keç</string>
+    <string name="best_part_not_found">Bu mahnı üçün ən yaxşı hissə tapılmadı</string>
 </resources>

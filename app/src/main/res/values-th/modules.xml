@@ -170,6 +170,6 @@
     <string name="modules_kind_http_addon">ส่วนเสริม HTTP</string>
     <string name="modules_addon_playback_only">เล่นเท่านั้น</string>
     <string name="modules_addon_lossless_output">เฉพาะเอาต์พุตแบบมีสายหรือ USB</string>
-    <string name="modules_bitchord_compatibility">รองรับโมดูลและส่วนเสริม HTTP ที่สร้างมาสำหรับ BitChord ด้วย หากต้องการเพิ่มโมดูลหรือส่วนเสริม ให้ใช้ \"เพิ่ม URL ของโมดูล\" หากต้องการเพิ่มรายการโมดูลของ BitChord ให้ใช้ \"เพิ่ม URL ของแคตตาล็อก\"</string>
+    <string name="modules_bitchord_compatibility">ใช้ \"เพิ่ม URL ของโมดูล\" เพื่อเพิ่มโมดูลหรือส่วนเสริม HTTP ทีละรายการ และใช้ \"เพิ่ม URL ของแคตตาล็อก\" เพื่อเพิ่มรายการโมดูล ทั้งสองแบบใช้ได้กับโมดูล ส่วนเสริม และรายการโมดูลที่สร้างมาสำหรับ BitChord ด้วย</string>
     <string name="modules_default_catalog">แคตตาล็อกเริ่มต้น</string>
 </resources>

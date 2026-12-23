@@ -170,6 +170,6 @@
     <string name="modules_kind_http_addon">HTTP-tillägg</string>
     <string name="modules_addon_playback_only">Endast uppspelning</string>
     <string name="modules_addon_lossless_output">Endast trådbunden eller USB-utgång</string>
-    <string name="modules_bitchord_compatibility">Moduler och HTTP-tillägg som skapats för BitChord stöds också. Använd ”Lägg till modul-URL” för att lägga till en modul eller ett tillägg och ”Lägg till katalog-URL” för att lägga till en BitChord-modullista.</string>
+    <string name="modules_bitchord_compatibility">Använd ”Lägg till modul-URL” för att lägga till en enskild modul eller ett HTTP-tillägg och ”Lägg till katalog-URL” för att lägga till en lista med moduler. Båda fungerar även med moduler, tillägg och modullistor som skapats för BitChord.</string>
     <string name="modules_default_catalog">Standardkatalog</string>
 </resources>

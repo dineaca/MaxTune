@@ -1155,4 +1155,12 @@
     <string name="player_state_playing">چالینیر</string>
     <string name="player_state_paused">دایاندیریلیب</string>
     <string name="player_sleep_timer_remaining">یوخو زامانلاییجیسی، %1$s قالیب</string>
+    <string name="avoid_autoplay_repeats">اؤزو چالینان ماهنیلاری تکرارلاما</string>
+    <string name="avoid_autoplay_repeats_desc">اؤزو چالما و رادیو سون زامان دینله‌دیگینیز ماهنیلاری اؤتورور</string>
+    <string name="keep_screen_on_in_player">پلیئرده اکرانی آچیق ساخلا</string>
+    <string name="keep_screen_on_in_player_desc">تام اکران پلیئر آچیق اولاندا و موسیقی چالیناندا اکران سؤنمور</string>
+    <string name="sync_downloaded_playlists">یوکلنمیش پلی‌لیستلری سینخرون ساخلا</string>
+    <string name="sync_downloaded_playlists_desc">یوکله‌دیگینیز پلی‌لیستلره آرتیریلان یئنی ماهنیلار Wi-Fi ایله یوکلنیر. هئچ نه سیلینمیر</string>
+    <string name="skip_to_best_part">ان یاخشی حیصه‌یه کئچ</string>
+    <string name="best_part_not_found">بو ماهنی اوچون ان یاخشی حیصه تاپیلمادی</string>
 </resources>

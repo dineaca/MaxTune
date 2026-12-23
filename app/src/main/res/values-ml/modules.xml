@@ -170,6 +170,6 @@
     <string name="modules_kind_http_addon">HTTP ആഡ്-ഓൺ</string>
     <string name="modules_addon_playback_only">പ്ലേബാക്ക് മാത്രം</string>
     <string name="modules_addon_lossless_output">വയർഡ് അല്ലെങ്കിൽ USB ഔട്ട്‌പുട്ട് മാത്രം</string>
-    <string name="modules_bitchord_compatibility">BitChord-നായി നിർമ്മിച്ച മൊഡ്യൂളുകളും HTTP ആഡ്-ഓണുകളും പിന്തുണയ്ക്കുന്നു. മൊഡ്യൂളോ ആഡ്-ഓണോ ചേർക്കാൻ \"മൊഡ്യൂൾ URL ചേർക്കുക\" ഉപയോഗിക്കുക. BitChord മൊഡ്യൂൾ ലിസ്റ്റ് ചേർക്കാൻ \"കാറ്റലോഗ് URL ചേർക്കുക\" ഉപയോഗിക്കുക.</string>
+    <string name="modules_bitchord_compatibility">ഒരൊറ്റ മൊഡ്യൂളോ HTTP ആഡ്-ഓണോ ചേർക്കാൻ \"മൊഡ്യൂൾ URL ചേർക്കുക\", മൊഡ്യൂളുകളുടെ ലിസ്റ്റ് ചേർക്കാൻ \"കാറ്റലോഗ് URL ചേർക്കുക\" എന്നിവ ഉപയോഗിക്കുക. BitChord-നായി നിർമ്മിച്ച മൊഡ്യൂളുകൾ, ആഡ്-ഓണുകൾ, മൊഡ്യൂൾ ലിസ്റ്റുകൾ എന്നിവയിലും ഇവ രണ്ടും പ്രവർത്തിക്കും.</string>
     <string name="modules_default_catalog">ഡിഫോൾട്ട് കാറ്റലോഗ്</string>
 </resources>

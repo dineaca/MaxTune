@@ -170,6 +170,6 @@
     <string name="modules_kind_http_addon">HTTP eklentisi</string>
     <string name="modules_addon_playback_only">Yalnızca oynatma</string>
     <string name="modules_addon_lossless_output">Yalnızca kablolu veya USB çıkış</string>
-    <string name="modules_bitchord_compatibility">BitChord için geliştirilen modüller ve HTTP eklentileri de desteklenir. Modül veya eklenti eklemek için \"Modül URL\'si ekle\", BitChord modül listesi eklemek için \"Katalog URL\'si ekle\" seçeneğini kullanın.</string>
+    <string name="modules_bitchord_compatibility">Tek bir modül veya HTTP eklentisi eklemek için \"Modül URL\'si ekle\", modül listesi eklemek için \"Katalog URL\'si ekle\" seçeneğini kullanın. Her ikisi de BitChord için geliştirilen modüller, eklentiler ve modül listeleriyle de çalışır.</string>
     <string name="modules_default_catalog">Varsayılan katalog</string>
 </resources>

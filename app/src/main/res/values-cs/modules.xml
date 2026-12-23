@@ -170,6 +170,6 @@
     <string name="modules_kind_http_addon">Doplněk HTTP</string>
     <string name="modules_addon_playback_only">Jen přehrávání</string>
     <string name="modules_addon_lossless_output">Jen kabelový nebo USB výstup</string>
-    <string name="modules_bitchord_compatibility">Podporovány jsou také moduly a doplňky HTTP vytvořené pro BitChord. Modul nebo doplněk přidáte pomocí „Přidat URL modulu“, seznam modulů BitChord pomocí „Přidat URL katalogu“.</string>
+    <string name="modules_bitchord_compatibility">Jednotlivý modul nebo doplněk HTTP přidáte pomocí „Přidat URL modulu“, seznam modulů pomocí „Přidat URL katalogu“. Obojí funguje i s moduly, doplňky a seznamy modulů vytvořenými pro BitChord.</string>
     <string name="modules_default_catalog">Výchozí katalog</string>
 </resources>

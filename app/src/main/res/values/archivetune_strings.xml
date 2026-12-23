@@ -1167,4 +1167,12 @@
     <string name="player_state_playing">Playing</string>
     <string name="player_state_paused">Paused</string>
     <string name="player_sleep_timer_remaining">Sleep timer, %1$s left</string>
+    <string name="avoid_autoplay_repeats">Don\'t repeat autoplay songs</string>
+    <string name="avoid_autoplay_repeats_desc">Autoplay and radio skip songs you played recently</string>
+    <string name="keep_screen_on_in_player">Keep screen on in the player</string>
+    <string name="keep_screen_on_in_player_desc">The screen stays on while the full-screen player is open and music is playing</string>
+    <string name="sync_downloaded_playlists">Keep downloaded playlists in sync</string>
+    <string name="sync_downloaded_playlists_desc">New songs in playlists you downloaded are downloaded over Wi-Fi. Nothing is deleted</string>
+    <string name="skip_to_best_part">Skip to best part</string>
+    <string name="best_part_not_found">No best part found for this song</string>
 </resources>

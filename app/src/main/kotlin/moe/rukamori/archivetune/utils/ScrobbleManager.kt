@@ -14,11 +14,13 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import moe.rukamori.archivetune.lastfm.LastFM
 import moe.rukamori.archivetune.models.MediaMetadata
+import moe.rukamori.archivetune.scrobbling.PendingScrobbleQueue
 import timber.log.Timber
 import kotlin.math.min
 
 class ScrobbleManager(
     private val scope: CoroutineScope,
+    private val scrobbleQueue: PendingScrobbleQueue,
     var minSongDuration: Int = 30,
     var scrobbleDelayPercent: Float = 0.5f,
     var scrobbleDelaySeconds: Int = 180,
@@ -118,23 +120,21 @@ class ScrobbleManager(
     }
 
     private fun scrobbleSong(metadata: MediaMetadata) {
+        val startedAt = songStartedAt
         scope.launch {
-            LastFM
-                .scrobble(
+            try {
+                scrobbleQueue.scrobbleToLastFm(
                     artist = metadata.artists.joinToString(", ") { artist -> artist.name },
                     track = metadata.title,
-                    duration = metadata.duration,
-                    timestamp = songStartedAt,
                     album = metadata.album?.title,
-                ).onSuccess {
-                    Timber
-                        .tag(
-                            "ScrobbleManager",
-                        ).d("Scrobbled: ${metadata.title} by ${metadata.artists.joinToString(", ") { artist -> artist.name }}")
-                }.onFailure { throwable ->
-                    if (throwable is CancellationException) throw throwable
-                    Timber.tag("ScrobbleManager").e(throwable, "Failed to scrobble: ${metadata.title}")
-                }
+                    durationSeconds = metadata.duration,
+                    startedAtSeconds = startedAt,
+                )
+            } catch (cancellation: CancellationException) {
+                throw cancellation
+            } catch (error: Exception) {
+                Timber.tag("ScrobbleManager").e(error, "Failed to scrobble: ${metadata.title}")
+            }
         }
     }
 

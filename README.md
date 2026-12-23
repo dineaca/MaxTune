@@ -157,6 +157,9 @@ AI is used for lyrics translation and Top mixes.
 - Four new home screen widgets: *Now playing*, *Mini player*, *Up next* and *Recently played*, and every existing widget has a new design.
 - A new *Kinetic* player style colors the player from the artwork, lets you swipe the artwork to change songs, and keeps queue, lyrics, like, add to playlist and the sleep timer in one toolbar.
 - A song's details screen and song lists show where the song was played from: YouTube, a module with the service it used, or a local file.
+- *Skip to best part* jumps to the part of a song that listeners replay most, or to its chorus.
+- Autoplay and radio skip songs you played recently, and *Keep screen on in the player* stops the screen from turning off while you listen.
+- Songs played offline are scrobbled to Last.fm, Libre.fm and ListenBrainz with their original time once you are back online.
 
 </details>
 
@@ -167,6 +170,7 @@ AI is used for lyrics translation and Top mixes.
 - A screen for cached songs with the same chained sorting.
 - *Auto download on like* downloads every liked song or only your "Liked more songs".
 - A notification shows when a batch of downloads finishes, and long songs and mixes download much faster.
+- *Keep downloaded playlists in sync* downloads songs added to a playlist after you downloaded it, over Wi-Fi only and without deleting anything.
 - Scheduled backups run as a foreground service with catch-up runs, show when the last backup succeeded or why it failed, and restores re-queue your downloaded songs with their download date, listening time and play counts. Backups also include your Home layout and playlists. You can also restore during onboarding.
 - Settings are reorganised into Look &amp; feel, Listening, Content &amp; services, Data &amp; privacy and System. Settings search jumps to the setting and highlights it.
 - The app is fully translated into 47 languages, including the new Assamese, Romanian and Sardinian.
@@ -190,7 +194,7 @@ AI is used for lyrics translation and Top mixes.
 - Install external providers from the built-in *Default catalog*, a file, a URL or your own catalogs, using the ArchiveTune module format.
 - Enabled modules are tried in your chosen order to play and download songs before YouTube, and can also supply lyrics, track details and canvas.
 - Each module has its own settings and connection diagnostics, is managed and updated from the module list, and is included in backups. A module with a problem shows what went wrong in the module list, with *Show details* for the technical details.
-- Modules, module lists and HTTP addons built for BitChord are also supported: HTTP addons by their HTTPS address with *Add module URL*, and BitChord module lists with *Add catalog URL*.
+- *Add module URL* adds a single module, or an HTTP addon by its HTTPS address, and *Add catalog URL* adds a list of modules. Both also work with modules, addons and module lists made for BitChord.
 - Modules are searched side by side, and *Module audio quality* sets the quality requested from modules without a quality setting of their own.
 
 </details>
@@ -218,6 +222,7 @@ AI is used for lyrics translation and Top mixes.
         <li>Music videos played as their official audio <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>Modules for external audio, lyrics, track details and canvas <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>Song source shown in song details and lists <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Autoplay and radio without recently played songs <img src="assets/new-badge.svg" height="18" alt="New"></li>
       </ul>
     </td>
     <td width="50%" valign="top">
@@ -285,6 +290,7 @@ AI is used for lyrics translation and Top mixes.
         <li>Download all on Home shelves and artist pages <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>Auto download on like for all or only "Liked more songs" <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>Notification when a batch of downloads finishes <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Downloaded playlists kept in sync with new songs <img src="assets/new-badge.svg" height="18" alt="New"></li>
       </ul>
     </td>
   </tr>
@@ -300,6 +306,7 @@ AI is used for lyrics translation and Top mixes.
         <li>Chromecast and cast-device playback (Google Play Services build)</li>
         <li>Offline like and history sync, "Liked more songs" <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>Automatic Spotify playlist sync on app start <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Offline scrobbles sent once you are back online <img src="assets/new-badge.svg" height="18" alt="New"></li>
       </ul>
     </td>
     <td width="50%" valign="top">
@@ -327,6 +334,7 @@ AI is used for lyrics translation and Top mixes.
         <li>Fully translated into 47 languages <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>App language picker with search <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>Kinetic player style with swipeable artwork <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Screen kept on in the player <img src="assets/new-badge.svg" height="18" alt="New"></li>
       </ul>
     </td>
     <td width="50%" valign="top">
@@ -383,6 +391,7 @@ AI is used for lyrics translation and Top mixes.
         <li>Auto download frequently played songs <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>Auto like frequently played songs <img src="assets/new-badge.svg" height="18" alt="New"></li>
         <li>Shared links play now and keep your queue <img src="assets/new-badge.svg" height="18" alt="New"></li>
+        <li>Skip to the best part of a song <img src="assets/new-badge.svg" height="18" alt="New"></li>
       </ul>
     </td>
   </tr>

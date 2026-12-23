@@ -1141,4 +1141,12 @@
     <string name="player_state_playing">ဖွင့်နေသည်</string>
     <string name="player_state_paused">ခေတ္တရပ်ထားသည်</string>
     <string name="player_sleep_timer_remaining">အိပ်ချိန် ဆက်တင်၊ %1$s ကျန်သည်</string>
+    <string name="avoid_autoplay_repeats">အလိုအလျောက်ဖွင့်သည့် သီချင်းများ ထပ်မဖွင့်ပါနှင့်</string>
+    <string name="avoid_autoplay_repeats_desc">အလိုအလျောက်ဖွင့်ခြင်းနှင့် ရေဒီယိုသည် မကြာသေးမီက ဖွင့်ခဲ့သော သီချင်းများကို ကျော်သွားမည်</string>
+    <string name="keep_screen_on_in_player">ပလေယာတွင် မျက်နှာပြင်ကို ဖွင့်ထားရန်</string>
+    <string name="keep_screen_on_in_player_desc">မျက်နှာပြင်အပြည့် ပလေယာ ဖွင့်ထားပြီး ဂီတဖွင့်နေစဉ် မျက်နှာပြင် ပိတ်မသွားပါ</string>
+    <string name="sync_downloaded_playlists">ဒေါင်းလုဒ်လုပ်ထားသော ပလေးလစ်များကို ထပ်တူပြုထားရန်</string>
+    <string name="sync_downloaded_playlists_desc">သင် ဒေါင်းလုဒ်လုပ်ထားသော ပလေးလစ်များရှိ သီချင်းအသစ်များကို Wi-Fi ဖြင့် ဒေါင်းလုဒ်လုပ်မည်။ ဘာကိုမျှ မဖျက်ပါ</string>
+    <string name="skip_to_best_part">အကောင်းဆုံးအပိုင်းသို့ သွားရန်</string>
+    <string name="best_part_not_found">ဤသီချင်း၏ အကောင်းဆုံးအပိုင်းကို ရှာမတွေ့ပါ</string>
 </resources>

@@ -81,6 +81,7 @@ import moe.rukamori.archivetune.constants.SpeedDialSongIdsKey
 import moe.rukamori.archivetune.constants.ThumbnailCornerRadius
 import moe.rukamori.archivetune.db.entities.PlaylistEntity
 import moe.rukamori.archivetune.db.entities.PlaylistSongMap
+import moe.rukamori.archivetune.downloads.DownloadedPlaylists
 import moe.rukamori.archivetune.extensions.toMediaItem
 import moe.rukamori.archivetune.innertube.YouTube
 import moe.rukamori.archivetune.innertube.models.PlaylistItem
@@ -364,6 +365,7 @@ fun YouTubePlaylistMenu(
                 TextButton(
                     onClick = {
                         showRemoveDownloadDialog = false
+                        DownloadedPlaylists.untrack(context, playlist.id, null)
                         songs.forEach { song ->
                             DownloadService.sendRemoveDownload(
                                 context,
@@ -954,6 +956,12 @@ fun YouTubePlaylistMenu(
                                                         .orEmpty()
                                                 }
                                             }.let { playlistSongs ->
+                                                DownloadedPlaylists.track(
+                                                    context = context,
+                                                    browseId = playlist.id,
+                                                    playlistId = dbPlaylist?.id,
+                                                    songIds = playlistSongs.map { it.id },
+                                                )
                                                 sendAddMissingDownloads(
                                                     context = context,
                                                     songs =

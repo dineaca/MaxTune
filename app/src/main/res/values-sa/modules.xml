@@ -170,6 +170,6 @@
     <string name="modules_kind_http_addon">HTTP-योजकम्</string>
     <string name="modules_addon_playback_only">केवलं वादनम्</string>
     <string name="modules_addon_lossless_output">केवलं तारयुक्तः वा USB-निर्गमः</string>
-    <string name="modules_bitchord_compatibility">BitChord-निमित्तं निर्मिताः मॉड्यूल्स् HTTP-योजकानि च अपि समर्थितानि। मॉड्यूल् योजकं वा योजयितुं \"मॉड्यूल्-URL योजयतु\" इति उपयुज्यताम्। BitChord-मॉड्यूल्-सूचीं योजयितुं \"सूचीपत्र-URL योजयतु\" इति उपयुज्यताम्।</string>
+    <string name="modules_bitchord_compatibility">एकं मॉड्यूल् HTTP-योजकं वा योजयितुं \"मॉड्यूल्-URL योजयतु\" इति, मॉड्यूल्-सूचीं योजयितुं च \"सूचीपत्र-URL योजयतु\" इति उपयुज्यताम्। उभयम् अपि BitChord-निमित्तं निर्मितैः मॉड्यूल्स्, योजकैः, मॉड्यूल्-सूचीभिः च सह कार्यं करोति।</string>
     <string name="modules_default_catalog">पूर्वनिर्धारितं सूचीपत्रम्</string>
 </resources>

@@ -1140,4 +1140,12 @@
     <string name="player_state_playing">กำลังเล่น</string>
     <string name="player_state_paused">หยุดชั่วคราวแล้ว</string>
     <string name="player_sleep_timer_remaining">ตั้งเวลาปิด เหลืออีก %1$s</string>
+    <string name="avoid_autoplay_repeats">ไม่เล่นเพลงซ้ำในการเล่นอัตโนมัติ</string>
+    <string name="avoid_autoplay_repeats_desc">การเล่นอัตโนมัติและวิทยุจะข้ามเพลงที่คุณเพิ่งเล่นไป</string>
+    <string name="keep_screen_on_in_player">เปิดหน้าจอค้างไว้ในเครื่องเล่น</string>
+    <string name="keep_screen_on_in_player_desc">หน้าจอจะไม่ดับขณะที่เปิดเครื่องเล่นแบบเต็มหน้าจอและมีเพลงเล่นอยู่</string>
+    <string name="sync_downloaded_playlists">ซิงค์เพลย์ลิสต์ที่ดาวน์โหลดไว้เสมอ</string>
+    <string name="sync_downloaded_playlists_desc">เพลงใหม่ในเพลย์ลิสต์ที่คุณดาวน์โหลดจะถูกดาวน์โหลดผ่าน Wi-Fi โดยไม่มีการลบสิ่งใด</string>
+    <string name="skip_to_best_part">ข้ามไปท่อนที่ดีที่สุด</string>
+    <string name="best_part_not_found">ไม่พบท่อนที่ดีที่สุดของเพลงนี้</string>
 </resources>

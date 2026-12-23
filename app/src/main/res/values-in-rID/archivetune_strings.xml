@@ -1141,4 +1141,12 @@
     <string name="player_state_playing">Memutar</string>
     <string name="player_state_paused">Dijeda</string>
     <string name="player_sleep_timer_remaining">Pengatur waktu tidur, sisa %1$s</string>
+    <string name="avoid_autoplay_repeats">Jangan ulangi lagu putar otomatis</string>
+    <string name="avoid_autoplay_repeats_desc">Putar otomatis dan radio melewati lagu yang baru saja Anda putar</string>
+    <string name="keep_screen_on_in_player">Biarkan layar menyala di pemutar</string>
+    <string name="keep_screen_on_in_player_desc">Layar tetap menyala selama pemutar layar penuh terbuka dan musik diputar</string>
+    <string name="sync_downloaded_playlists">Jaga playlist yang diunduh tetap sinkron</string>
+    <string name="sync_downloaded_playlists_desc">Lagu baru di playlist yang Anda unduh akan diunduh lewat Wi-Fi. Tidak ada yang dihapus</string>
+    <string name="skip_to_best_part">Lompat ke bagian terbaik</string>
+    <string name="best_part_not_found">Bagian terbaik lagu ini tidak ditemukan</string>
 </resources>

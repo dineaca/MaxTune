@@ -132,6 +132,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import moe.rukamori.archivetune.MainActivity
 import moe.rukamori.archivetune.R
+import moe.rukamori.archivetune.bestpart.BestPartRepository
 import moe.rukamori.archivetune.aod.ACTION_AOD_MODE
 import moe.rukamori.archivetune.constants.AodAutoStartScreenOffKey
 import moe.rukamori.archivetune.constants.AodModeEnabledKey
@@ -166,6 +167,7 @@ import moe.rukamori.archivetune.constants.AutoLikeOnRepeatKey
 import moe.rukamori.archivetune.constants.AutoLikeOnRepeatPercentageKey
 import moe.rukamori.archivetune.constants.AutoLikeOnRepeatPlayCountKey
 import moe.rukamori.archivetune.constants.AutoLoadMoreKey
+import moe.rukamori.archivetune.constants.AvoidAutoplayRepeatsKey
 import moe.rukamori.archivetune.constants.CacheNextTrackKey
 import moe.rukamori.archivetune.constants.AutoPlaybackButton
 import moe.rukamori.archivetune.constants.AutoPlaybackButtonsHiddenKey
@@ -310,6 +312,7 @@ import moe.rukamori.archivetune.playback.queues.filterExplicit
 import moe.rukamori.archivetune.playback.queues.filterVideo
 import moe.rukamori.archivetune.playback.queues.hasBlockedArtist
 import moe.rukamori.archivetune.scrobbling.LastFmServiceConfig
+import moe.rukamori.archivetune.scrobbling.PendingScrobbleQueue
 import moe.rukamori.archivetune.sponsorblock.SponsorBlockPlaybackController
 import moe.rukamori.archivetune.storage.StorageFolderKind
 import moe.rukamori.archivetune.storage.StorageLocationRepository
@@ -384,6 +387,12 @@ class MusicService :
 
     @Inject
     lateinit var pendingYouTubeSync: PendingYouTubeSyncStore
+
+    @Inject
+    lateinit var pendingScrobbles: PendingScrobbleQueue
+
+    @Inject
+    lateinit var bestPartRepository: BestPartRepository
 
     @Inject
     lateinit var mediaLibrarySessionCallback: MediaLibrarySessionCallback
@@ -639,6 +648,8 @@ class MusicService :
     private var infiniteQueueJob: Job? = null
     private var infiniteQueueGeneration = 0L
     private var queueAutoExtendAllowed = true
+    private val autoplayHistory = AutoplayHistory()
+    private var bestPartJob: Job? = null
     private var radioQueueActive = false
     private var lastPublishedCustomLayout: List<CommandButton>? = null
     private var lastPublishedAutoCustomLayout: List<CommandButton>? = null
@@ -2123,6 +2134,7 @@ class MusicService :
                     scrobbleManager =
                         moe.rukamori.archivetune.utils.ScrobbleManager(
                             ioScope,
+                            pendingScrobbles,
                             minSongDuration = minSongDuration,
                             scrobbleDelayPercent = delayPercent,
                             scrobbleDelaySeconds = delaySeconds,
@@ -5655,6 +5667,32 @@ class MusicService :
         }
     }
 
+    /** Jumps to the part of the current song listeners replay most, or to its chorus. */
+    fun skipToBestPart() {
+        if (bestPartJob?.isActive == true) return
+        val joined = togetherSessionState.value as? moe.rukamori.archivetune.together.TogetherSessionState.Joined
+        if (joined?.role is moe.rukamori.archivetune.together.TogetherRole.Guest &&
+            !joined.roomState.settings.allowGuestsToControlPlayback
+        ) {
+            showTogetherNotice(getString(R.string.not_allowed), key = "GUEST_BEST_PART_DISABLED")
+            return
+        }
+        val mediaId = player.currentMediaItem?.mediaId ?: return
+        val durationMs = player.duration.takeIf { it != C.TIME_UNSET && it > 0L } ?: return
+
+        bestPartJob =
+            scope.launch(SilentHandler) {
+                val positionMs = bestPartRepository.findBestPart(mediaId, durationMs)
+                // The song may have ended while the data was loading.
+                if (player.currentMediaItem?.mediaId != mediaId) return@launch
+                if (positionMs == null) {
+                    AppToast.show(this@MusicService, R.string.best_part_not_found, Toast.LENGTH_SHORT)
+                } else {
+                    player.seekTo(positionMs)
+                }
+            }
+    }
+
     fun clearAutomix() {
         autoAddedMediaIds.clear()
     }
@@ -5704,7 +5742,22 @@ class MusicService :
                     val knownIds =
                         (0 until player.mediaItemCount)
                             .mapTo(mutableSetOf()) { player.getMediaItemAt(it).mediaId }
-                    val newItems = status.items.filter { knownIds.add(it.mediaId) }.toMutableList()
+                    val avoidRepeats = dataStore.get(AvoidAutoplayRepeatsKey, true)
+                    val newItems = mutableListOf<MediaItem>()
+                    val repeatedItems = mutableListOf<MediaItem>()
+
+                    fun collectNewItems(items: List<MediaItem>) {
+                        val unknownItems = items.filter { knownIds.add(it.mediaId) }
+                        if (avoidRepeats) {
+                            val (fresh, repeated) = autoplayHistory.partition(unknownItems, player.mediaItems)
+                            newItems += fresh
+                            repeatedItems += repeated
+                        } else {
+                            newItems += unknownItems
+                        }
+                    }
+
+                    collectNewItems(status.items)
                     var loadedPageCount = 1
 
                     while (
@@ -5719,8 +5772,10 @@ class MusicService :
                                     .nextPage()
                                     .filterPlaybackContent(hideExplicit, hideVideo)
                             }
-                        newItems += page.filter { knownIds.add(it.mediaId) }
+                        collectNewItems(page)
                     }
+                    // A song heard before is still better than silence.
+                    if (newItems.isEmpty()) newItems += repeatedItems
 
                     if (generation != infiniteQueueGeneration) return@launch
 
@@ -5751,6 +5806,30 @@ class MusicService :
                     }
                 }
             }
+    }
+
+    /**
+     * The next songs of an autoplay or radio [queue], without the ones played lately. Further pages
+     * are loaded when [firstPage] holds nothing new; if they do not either, the repeated songs are
+     * used so the music does not stop.
+     */
+    private suspend fun withoutAutoplayRepeats(
+        queue: Queue,
+        firstPage: List<MediaItem>,
+        hideExplicit: Boolean,
+        hideVideo: Boolean,
+    ): List<MediaItem> {
+        var (newItems, repeatedItems) = autoplayHistory.partition(firstPage, player.mediaItems)
+        var loadedPageCount = 1
+        while (newItems.isEmpty() && queue.hasNextPage() && loadedPageCount < INFINITE_QUEUE_MAX_BOOTSTRAP_PAGES) {
+            loadedPageCount++
+            val page = queue.nextPage().filterPlaybackContent(hideExplicit, hideVideo)
+            val nextItems = if (queue.nextPageRepeatsLastItem()) page.drop(1) else page
+            val (fresh, repeated) = autoplayHistory.partition(nextItems, player.mediaItems)
+            newItems = fresh
+            repeatedItems = repeatedItems + repeated
+        }
+        return newItems.ifEmpty { repeatedItems.distinctBy { it.mediaId } }
     }
 
     private fun cancelInfiniteQueueBootstrap() {
@@ -8436,6 +8515,7 @@ class MusicService :
         crossfadeSuppressedMediaId = null
 
         beginHistorySession(mediaItem?.mediaId, forceNew = true)
+        mediaItem?.let(autoplayHistory::record)
 
         val joined = togetherSessionState.value as? moe.rukamori.archivetune.together.TogetherSessionState.Joined
         if (joined?.role is moe.rukamori.archivetune.together.TogetherRole.Guest &&
@@ -8496,15 +8576,23 @@ class MusicService :
         ) {
             scope.launch(SilentHandler) {
                 val queue = currentQueue
+                val hideExplicit = dataStore.get(HideExplicitKey, false)
+                val hideVideo = dataStore.get(HideVideoKey, false)
+                val page = queue.nextPage().filterPlaybackContent(hideExplicit, hideVideo)
+                val nextItems = if (queue.nextPageRepeatsLastItem()) page.drop(1) else page
                 val mediaItems =
-                    queue
-                        .nextPage()
-                        .filterPlaybackContent(
-                            hideExplicit = dataStore.get(HideExplicitKey, false),
-                            hideVideo = dataStore.get(HideVideoKey, false),
-                        )
+                    if (queue is YouTubeQueue &&
+                        queue.followAutomixPreview &&
+                        dataStore.get(AvoidAutoplayRepeatsKey, true)
+                    ) {
+                        withoutAutoplayRepeats(queue, nextItems, hideExplicit, hideVideo)
+                    } else {
+                        nextItems
+                    }
+                // Another queue was started while the songs were loading.
+                if (currentQueue !== queue) return@launch
                 if (player.playbackState != STATE_IDLE) {
-                    player.addMediaItems(if (queue.nextPageRepeatsLastItem()) mediaItems.drop(1) else mediaItems)
+                    player.addMediaItems(mediaItems)
                 } else {
                     requestDiscordSync(
                         reason = "player_idle_after_queue_extension",
@@ -10702,7 +10790,14 @@ class MusicService :
                             val endMs = System.currentTimeMillis()
                             val startMs = endMs - playbackStats.totalPlayTimeMs
                             try {
-                                ListenBrainzManager.submitFinished(this@MusicService, lbToken, song, startMs, endMs)
+                                pendingScrobbles.scrobbleToListenBrainz(
+                                    artist = ListenBrainzManager.artistNames(song),
+                                    track = song.title,
+                                    album = song.album?.title,
+                                    durationSeconds = song.song.duration,
+                                    startedAtMs = startMs,
+                                    endedAtMs = endMs,
+                                )
                             } catch (ie: Exception) {
                                 Timber.tag("MusicService").v(ie, "ListenBrainz finished submit failed")
                             }

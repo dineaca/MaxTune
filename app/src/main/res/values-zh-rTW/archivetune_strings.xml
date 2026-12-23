@@ -1140,4 +1140,12 @@
     <string name="player_state_playing">正在播放</string>
     <string name="player_state_paused">已暫停</string>
     <string name="player_sleep_timer_remaining">睡眠定時，剩餘 %1$s</string>
+    <string name="avoid_autoplay_repeats">自動播放時不重複歌曲</string>
+    <string name="avoid_autoplay_repeats_desc">自動播放和電台會略過您最近播放過的歌曲</string>
+    <string name="keep_screen_on_in_player">在播放器中保持螢幕開啟</string>
+    <string name="keep_screen_on_in_player_desc">全螢幕播放器開啟且正在播放音樂時，螢幕會保持開啟</string>
+    <string name="sync_downloaded_playlists">讓已下載的播放清單保持同步</string>
+    <string name="sync_downloaded_playlists_desc">您下載的播放清單中新增的歌曲會透過 Wi-Fi 下載，不會刪除任何內容</string>
+    <string name="skip_to_best_part">跳到最精彩的部分</string>
+    <string name="best_part_not_found">找不到這首歌最精彩的部分</string>
 </resources>

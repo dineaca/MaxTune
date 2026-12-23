@@ -170,6 +170,6 @@
     <string name="modules_kind_http_addon">HTTP アドオン</string>
     <string name="modules_addon_playback_only">再生のみ</string>
     <string name="modules_addon_lossless_output">有線または USB 出力のみ</string>
-    <string name="modules_bitchord_compatibility">BitChord 向けに作られたモジュールと HTTP アドオンにも対応しています。モジュールやアドオンは「モジュール URL を追加」、BitChord のモジュールリストは「カタログ URL を追加」から追加してください。</string>
+    <string name="modules_bitchord_compatibility">モジュールや HTTP アドオンを 1 つずつ追加するには「モジュール URL を追加」、モジュールのリストを追加するには「カタログ URL を追加」を使用してください。どちらも BitChord 向けに作られたモジュール、アドオン、モジュールリストに対応しています。</string>
     <string name="modules_default_catalog">既定のカタログ</string>
 </resources>

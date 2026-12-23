@@ -170,6 +170,6 @@
     <string name="modules_kind_http_addon">תוסף HTTP</string>
     <string name="modules_addon_playback_only">ניגון בלבד</string>
     <string name="modules_addon_lossless_output">פלט חוטי או USB בלבד</string>
-    <string name="modules_bitchord_compatibility">יש תמיכה גם במודולים ובתוספי HTTP שנוצרו עבור BitChord. להוספת מודול או תוסף, השתמשו ב„הוספת URL של מודול”. להוספת רשימת מודולים של BitChord, השתמשו ב„הוספת URL של קטלוג”.</string>
+    <string name="modules_bitchord_compatibility">השתמשו ב„הוספת URL של מודול” להוספת מודול יחיד או תוסף HTTP, וב„הוספת URL של קטלוג” להוספת רשימת מודולים. שתי האפשרויות פועלות גם עם מודולים, תוספים ורשימות מודולים שנוצרו עבור BitChord.</string>
     <string name="modules_default_catalog">קטלוג ברירת המחדל</string>
 </resources>

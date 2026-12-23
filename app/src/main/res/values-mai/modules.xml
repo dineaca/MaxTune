@@ -170,6 +170,6 @@
     <string name="modules_kind_http_addon">HTTP ऐड-ऑन</string>
     <string name="modules_addon_playback_only">केवल प्लेबैक</string>
     <string name="modules_addon_lossless_output">केवल वायर्ड वा USB आउटपुट</string>
-    <string name="modules_bitchord_compatibility">BitChord लेल बनल मॉड्यूल आ HTTP ऐड-ऑन सेहो समर्थित अछि। मॉड्यूल वा ऐड-ऑन जोड़बाक लेल \"मॉड्यूल URL जोड़ू\" क उपयोग करू। BitChord मॉड्यूल सूची जोड़बाक लेल \"कैटलॉग URL जोड़ू\" क उपयोग करू।</string>
+    <string name="modules_bitchord_compatibility">एकटा मॉड्यूल वा HTTP ऐड-ऑन जोड़बाक लेल \"मॉड्यूल URL जोड़ू\" आ मॉड्यूल सूची जोड़बाक लेल \"कैटलॉग URL जोड़ू\" क उपयोग करू। दुनू BitChord लेल बनल मॉड्यूल, ऐड-ऑन आ मॉड्यूल सूचीक संग सेहो काज करैत अछि।</string>
     <string name="modules_default_catalog">डिफ़ॉल्ट कैटलॉग</string>
 </resources>

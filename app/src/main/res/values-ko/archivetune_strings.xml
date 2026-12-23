@@ -1140,4 +1140,12 @@
     <string name="player_state_playing">재생 중</string>
     <string name="player_state_paused">일시정지됨</string>
     <string name="player_sleep_timer_remaining">취침 타이머, %1$s 남음</string>
+    <string name="avoid_autoplay_repeats">자동 재생 노래 반복하지 않기</string>
+    <string name="avoid_autoplay_repeats_desc">자동 재생과 라디오에서 최근에 재생한 노래를 건너뜁니다</string>
+    <string name="keep_screen_on_in_player">플레이어에서 화면 켜짐 유지</string>
+    <string name="keep_screen_on_in_player_desc">전체 화면 플레이어가 열려 있고 음악이 재생되는 동안 화면이 꺼지지 않습니다</string>
+    <string name="sync_downloaded_playlists">다운로드한 재생목록 동기화 유지</string>
+    <string name="sync_downloaded_playlists_desc">다운로드한 재생목록에 추가된 새 노래를 Wi-Fi로 다운로드합니다. 아무것도 삭제되지 않습니다</string>
+    <string name="skip_to_best_part">하이라이트로 이동</string>
+    <string name="best_part_not_found">이 노래의 하이라이트를 찾지 못했습니다</string>
 </resources>

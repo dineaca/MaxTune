@@ -1154,4 +1154,12 @@
     <string name="player_state_playing">Speelt af</string>
     <string name="player_state_paused">Gepauzeerd</string>
     <string name="player_sleep_timer_remaining">Slaaptimer, nog %1$s</string>
+    <string name="avoid_autoplay_repeats">Automatisch afgespeelde nummers niet herhalen</string>
+    <string name="avoid_autoplay_repeats_desc">Automatisch afspelen en radio slaan nummers over die je onlangs hebt afgespeeld</string>
+    <string name="keep_screen_on_in_player">Scherm aan houden in de speler</string>
+    <string name="keep_screen_on_in_player_desc">Het scherm blijft aan zolang de speler op volledig scherm is geopend en er muziek speelt</string>
+    <string name="sync_downloaded_playlists">Gedownloade afspeellijsten synchroon houden</string>
+    <string name="sync_downloaded_playlists_desc">Nieuwe nummers in gedownloade afspeellijsten worden via wifi gedownload. Er wordt niets verwijderd</string>
+    <string name="skip_to_best_part">Naar het beste stuk</string>
+    <string name="best_part_not_found">Geen beste stuk gevonden voor dit nummer</string>
 </resources>

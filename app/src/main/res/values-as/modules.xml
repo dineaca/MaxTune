@@ -170,6 +170,6 @@
     <string name="modules_kind_http_addon">HTTP এড-অন</string>
     <string name="modules_addon_playback_only">কেৱল প্লেবেক</string>
     <string name="modules_addon_lossless_output">কেৱল তাঁৰযুক্ত বা USB আউটপুট</string>
-    <string name="modules_bitchord_compatibility">BitChord-ৰ বাবে বনোৱা মডিউল আৰু HTTP এড-অনো সমৰ্থিত। মডিউল বা এড-অন যোগ কৰিবলৈ «মডিউল URL যোগ কৰক» ব্যৱহাৰ কৰক। BitChord মডিউলৰ তালিকা যোগ কৰিবলৈ «কেটেলগ URL যোগ কৰক» ব্যৱহাৰ কৰক।</string>
+    <string name="modules_bitchord_compatibility">এটা মডিউল বা HTTP এড-অন যোগ কৰিবলৈ «মডিউল URL যোগ কৰক» আৰু মডিউলৰ তালিকা যোগ কৰিবলৈ «কেটেলগ URL যোগ কৰক» ব্যৱহাৰ কৰক। দুয়োটাই BitChord-ৰ বাবে বনোৱা মডিউল, এড-অন আৰু মডিউলৰ তালিকাৰ সৈতেও কাম কৰে।</string>
     <string name="modules_default_catalog">ডিফ’ল্ট কেটেলগ</string>
 </resources>

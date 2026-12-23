@@ -1155,4 +1155,12 @@
     <string name="player_state_playing">बजि रहल अछि</string>
     <string name="player_state_paused">रोकल गेल</string>
     <string name="player_sleep_timer_remaining">स्लीप टाइमर, %1$s बाँकी</string>
+    <string name="avoid_autoplay_repeats">ऑटोप्लेक गीत नहि दोहराउ</string>
+    <string name="avoid_autoplay_repeats_desc">ऑटोप्ले आ रेडियो हालमे बजाओल गीत छोड़ि दैत अछि</string>
+    <string name="keep_screen_on_in_player">प्लेयरमे स्क्रीन चालू राखू</string>
+    <string name="keep_screen_on_in_player_desc">जाबत फुल-स्क्रीन प्लेयर खुजल अछि आ संगीत बाजि रहल अछि, स्क्रीन चालू रहैत अछि</string>
+    <string name="sync_downloaded_playlists">डाउनलोड कएल प्लेलिस्ट सिंक राखू</string>
+    <string name="sync_downloaded_playlists_desc">अहाँक डाउनलोड कएल प्लेलिस्टक नव गीत Wi-Fi सँ डाउनलोड होइत अछि। किछु नहि मेटाओल जाइत अछि</string>
+    <string name="skip_to_best_part">सभसँ नीक भाग पर जाउ</string>
+    <string name="best_part_not_found">एहि गीतक सभसँ नीक भाग नहि भेटल</string>
 </resources>

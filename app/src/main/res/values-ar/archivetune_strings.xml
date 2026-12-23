@@ -1210,4 +1210,12 @@
     <string name="player_state_playing">قيد التشغيل</string>
     <string name="player_state_paused">متوقف مؤقتًا</string>
     <string name="player_sleep_timer_remaining">مؤقت النوم، يتبقى %1$s</string>
+    <string name="avoid_autoplay_repeats">عدم تكرار أغاني التشغيل التلقائي</string>
+    <string name="avoid_autoplay_repeats_desc">يتخطى التشغيل التلقائي والراديو الأغاني التي شغّلتها مؤخرًا</string>
+    <string name="keep_screen_on_in_player">إبقاء الشاشة مضاءة في المشغل</string>
+    <string name="keep_screen_on_in_player_desc">تبقى الشاشة مضاءة ما دام المشغل مفتوحًا بملء الشاشة والموسيقى قيد التشغيل</string>
+    <string name="sync_downloaded_playlists">إبقاء قوائم التشغيل المنزّلة متزامنة</string>
+    <string name="sync_downloaded_playlists_desc">تُنزَّل الأغاني الجديدة في قوائم التشغيل التي نزّلتها عبر Wi-Fi. لا يُحذف أي شيء</string>
+    <string name="skip_to_best_part">الانتقال إلى أفضل مقطع</string>
+    <string name="best_part_not_found">لم يُعثر على أفضل مقطع في هذه الأغنية</string>
 </resources>

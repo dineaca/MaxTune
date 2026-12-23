@@ -170,6 +170,6 @@
     <string name="modules_kind_http_addon">إضافة HTTP</string>
     <string name="modules_addon_playback_only">للتشغيل فقط</string>
     <string name="modules_addon_lossless_output">للإخراج السلكي أو USB فقط</string>
-    <string name="modules_bitchord_compatibility">الوحدات وإضافات HTTP المصممة لـ BitChord مدعومة أيضًا. لإضافة وحدة أو إضافة HTTP، استخدم «إضافة رابط URL لوحدة». ولإضافة قائمة وحدات BitChord، استخدم «إضافة رابط URL لفهرس».</string>
+    <string name="modules_bitchord_compatibility">استخدم «إضافة رابط URL لوحدة» لإضافة وحدة مفردة أو إضافة HTTP، و«إضافة رابط URL لفهرس» لإضافة قائمة وحدات. يعمل كلاهما أيضًا مع الوحدات والإضافات وقوائم الوحدات المصممة لـ BitChord.</string>
     <string name="modules_default_catalog">الفهرس الافتراضي</string>
 </resources>

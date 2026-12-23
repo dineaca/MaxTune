@@ -170,6 +170,6 @@
     <string name="modules_kind_http_addon">Tiện ích HTTP</string>
     <string name="modules_addon_playback_only">Chỉ phát</string>
     <string name="modules_addon_lossless_output">Chỉ đầu ra có dây hoặc USB</string>
-    <string name="modules_bitchord_compatibility">Các mô-đun và tiện ích HTTP được tạo cho BitChord cũng được hỗ trợ. Để thêm mô-đun hoặc tiện ích, hãy dùng \"Thêm URL mô-đun\". Để thêm danh sách mô-đun BitChord, hãy dùng \"Thêm URL danh mục\".</string>
+    <string name="modules_bitchord_compatibility">Dùng \"Thêm URL mô-đun\" để thêm một mô-đun hoặc tiện ích HTTP, và \"Thêm URL danh mục\" để thêm danh sách mô-đun. Cả hai cũng hoạt động với các mô-đun, tiện ích và danh sách mô-đun được tạo cho BitChord.</string>
     <string name="modules_default_catalog">Danh mục mặc định</string>
 </resources>

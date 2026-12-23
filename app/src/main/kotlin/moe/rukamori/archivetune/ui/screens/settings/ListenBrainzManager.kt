@@ -142,73 +142,62 @@ object ListenBrainzManager {
         }
     }
 
+    fun artistNames(song: Song): String = song.artists.joinToString(" & ") { artist -> extractArtistName(artist) }
+
+    /** Submits a finished listen and returns the HTTP status; connection problems are thrown. */
     suspend fun submitFinished(
-        context: Context,
         token: String,
-        song: Song?,
+        artistName: String,
+        trackName: String,
+        releaseName: String,
+        durationSeconds: Int,
         startMs: Long,
         endMs: Long,
-    ): Boolean {
-        if (token.isBlank()) return false
-        if (song == null) return false
-        return withContext(Dispatchers.IO) {
-            try {
-                val listenedAt = endMs / 1000L
-                val duration = song.song.duration
-                val durationMs = (duration * 1000).toLong()
-                val artistNames =
-                    song.artists
-                        .map { artist -> extractArtistName(artist) }
-                        .joinToString(" & ")
-                val releaseName = song.album?.title ?: ""
-                val releasePart = if (releaseName.isBlank()) "" else "\"release_name\":\"${escapeJson(releaseName)}\","
-                var listenedAtStart = (startMs / 1000L)
-                val MIN_LISTEN_TS = 1033430400L
-                if (listenedAtStart < MIN_LISTEN_TS) {
-                    Timber.tag(logTag).w("listened_at %s looks too small, replacing with current epoch seconds", listenedAtStart)
-                    listenedAtStart = System.currentTimeMillis() / 1000L
-                }
-                val trackMetadataSingle = "{\"listened_at\":$listenedAtStart,\"track_metadata\":{\"artist_name\":\"${escapeJson(
-                    artistNames,
-                )}\",\"track_name\":\"${escapeJson(
-                    song.title,
-                )}\",${releasePart}\"additional_info\":{\"duration_ms\":$durationMs,\"start_ms\":$startMs,\"end_ms\":$endMs,\"submission_client\":\"MaxTune\"}}}"
-                val listensJson = "[$trackMetadataSingle]"
-                val bodyJson = "{\"listen_type\":\"single\",\"payload\":$listensJson}"
-                Timber.tag(logTag).d("submitFinished JSON: %s", bodyJson)
-                val mediaType = "application/json".toMediaType()
-                val body = bodyJson.toRequestBody(mediaType)
-                val request =
-                    Request
-                        .Builder()
-                        .url("https://api.listenbrainz.org/1/submit-listens")
-                        .post(body)
-                        .addHeader("Content-Type", "application/json")
-                        .addHeader("Authorization", "Token $token")
-                        .build()
+    ): Int =
+        withContext(Dispatchers.IO) {
+            val durationPart = if (durationSeconds > 0) "\"duration_ms\":${durationSeconds * 1000L}," else ""
+            val releasePart = if (releaseName.isBlank()) "" else "\"release_name\":\"${escapeJson(releaseName)}\","
+            var listenedAtStart = (startMs / 1000L)
+            val MIN_LISTEN_TS = 1033430400L
+            if (listenedAtStart < MIN_LISTEN_TS) {
+                Timber.tag(logTag).w("listened_at %s looks too small, replacing with current epoch seconds", listenedAtStart)
+                listenedAtStart = System.currentTimeMillis() / 1000L
+            }
+            val trackMetadataSingle = "{\"listened_at\":$listenedAtStart,\"track_metadata\":{\"artist_name\":\"${escapeJson(
+                artistName,
+            )}\",\"track_name\":\"${escapeJson(
+                trackName,
+            )}\",${releasePart}\"additional_info\":{${durationPart}\"start_ms\":$startMs,\"end_ms\":$endMs,\"submission_client\":\"MaxTune\"}}}"
+            val listensJson = "[$trackMetadataSingle]"
+            val bodyJson = "{\"listen_type\":\"single\",\"payload\":$listensJson}"
+            Timber.tag(logTag).d("submitFinished JSON: %s", bodyJson)
+            val mediaType = "application/json".toMediaType()
+            val body = bodyJson.toRequestBody(mediaType)
+            val request =
+                Request
+                    .Builder()
+                    .url("https://api.listenbrainz.org/1/submit-listens")
+                    .post(body)
+                    .addHeader("Content-Type", "application/json")
+                    .addHeader("Authorization", "Token $token")
+                    .build()
 
-                httpClient.newCall(request).execute().use { resp ->
-                    val success = resp.isSuccessful
-                    if (success) {
-                        _lastSubmitTime.value = System.currentTimeMillis()
-                        Timber.tag(logTag).d("finished listen submitted for %s", song.title)
-                    } else {
-                        val respBody =
-                            try {
-                                resp.body?.string() ?: ""
-                            } catch (e: Exception) {
-                                "<unable to read>"
-                            }
-                        Timber.tag(logTag).w("finished listen submit failed: %s - %s", resp.code, respBody)
-                    }
-                    success
+            httpClient.newCall(request).execute().use { resp ->
+                if (resp.isSuccessful) {
+                    _lastSubmitTime.value = System.currentTimeMillis()
+                    Timber.tag(logTag).d("finished listen submitted for %s", trackName)
+                } else {
+                    val respBody =
+                        try {
+                            resp.body?.string() ?: ""
+                        } catch (e: Exception) {
+                            "<unable to read>"
+                        }
+                    Timber.tag(logTag).w("finished listen submit failed: %s - %s", resp.code, respBody)
                 }
-            } catch (ex: Exception) {
-                Timber.tag(logTag).e(ex, "submitFinished failed")
-                false
+                resp.code
             }
         }
-    }
 
     private fun escapeJson(s: String): String = s.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", "\\n")
 

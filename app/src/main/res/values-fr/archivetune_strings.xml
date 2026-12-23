@@ -1169,4 +1169,12 @@
     <string name="player_state_playing">Lecture en cours</string>
     <string name="player_state_paused">En pause</string>
     <string name="player_sleep_timer_remaining">Minuterie de sommeil, encore %1$s</string>
+    <string name="avoid_autoplay_repeats">Ne pas répéter les titres en lecture automatique</string>
+    <string name="avoid_autoplay_repeats_desc">La lecture automatique et la radio ignorent les titres écoutés récemment</string>
+    <string name="keep_screen_on_in_player">Garder l\'écran allumé dans le lecteur</string>
+    <string name="keep_screen_on_in_player_desc">L\'écran reste allumé tant que le lecteur plein écran est ouvert et que la musique joue</string>
+    <string name="sync_downloaded_playlists">Garder les playlists téléchargées à jour</string>
+    <string name="sync_downloaded_playlists_desc">Les nouveaux titres des playlists que vous avez téléchargées sont téléchargés en Wi-Fi. Rien n\'est supprimé</string>
+    <string name="skip_to_best_part">Aller au meilleur passage</string>
+    <string name="best_part_not_found">Aucun meilleur passage trouvé pour ce titre</string>
 </resources>

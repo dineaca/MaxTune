@@ -46,6 +46,9 @@
 ## Markwon — optional GIF support (android-gif-drawable) not bundled
 -dontwarn pl.droidsonroids.gif.**
 
+## Markwon — optional SVG support (androidsvg) not bundled
+-dontwarn com.caverock.androidsvg.**
+
 -dontwarn javax.servlet.ServletContainerInitializer
 -dontwarn org.conscrypt.Conscrypt$Version
 -dontwarn org.conscrypt.Conscrypt

@@ -170,6 +170,6 @@
     <string name="modules_kind_http_addon">HTTP-дополнение</string>
     <string name="modules_addon_playback_only">Только воспроизведение</string>
     <string name="modules_addon_lossless_output">Только проводной или USB-выход</string>
-    <string name="modules_bitchord_compatibility">Модули и HTTP-дополнения, созданные для BitChord, также поддерживаются. Чтобы добавить модуль или дополнение, используйте «Добавить URL модуля». Чтобы добавить список модулей BitChord, используйте «Добавить URL каталога».</string>
+    <string name="modules_bitchord_compatibility">Используйте «Добавить URL модуля», чтобы добавить отдельный модуль или HTTP-дополнение, и «Добавить URL каталога», чтобы добавить список модулей. Оба варианта работают и с модулями, дополнениями и списками модулей, созданными для BitChord.</string>
     <string name="modules_default_catalog">Каталог по умолчанию</string>
 </resources>

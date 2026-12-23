@@ -40,6 +40,7 @@ import moe.rukamori.archivetune.backup.EnsureScheduledBackupUseCase
 import moe.rukamori.archivetune.canvas.StartCanvasPolicyUseCase
 import moe.rukamori.archivetune.constants.*
 import moe.rukamori.archivetune.downloads.DownloadedArtworkRepository
+import moe.rukamori.archivetune.downloads.PlaylistDownloadSyncScheduler
 import moe.rukamori.archivetune.errorlog.ErrorLogRecorder
 import moe.rukamori.archivetune.errorlog.ExportClosedDayErrorLogsUseCase
 import moe.rukamori.archivetune.extensions.*
@@ -53,6 +54,7 @@ import moe.rukamori.archivetune.lastfm.LastFM
 import moe.rukamori.archivetune.paxsenix.PaxsenixLyrics
 import moe.rukamori.archivetune.playback.stream.YoutubeiStreamRepository
 import moe.rukamori.archivetune.scrobbling.LastFmServiceConfig
+import moe.rukamori.archivetune.scrobbling.PendingScrobbleQueue
 import moe.rukamori.archivetune.storage.StorageFolderKind
 import moe.rukamori.archivetune.storage.StorageLocationRepository
 import moe.rukamori.archivetune.ui.screens.settings.ThemePalettes
@@ -110,6 +112,12 @@ class App :
 
     @Inject
     lateinit var restoreLauncherEntry: RestoreLauncherEntryUseCase
+
+    @Inject
+    lateinit var pendingScrobbles: PendingScrobbleQueue
+
+    @Inject
+    lateinit var playlistDownloadSyncScheduler: PlaylistDownloadSyncScheduler
 
     private val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
 
@@ -303,6 +311,26 @@ class App :
                 throw cancellation
             } catch (throwable: Throwable) {
                 Timber.w(throwable, "Unable to restore the automatic backup schedule")
+            }
+        }
+
+        applicationScope.launch(Dispatchers.IO) {
+            try {
+                pendingScrobbles.scheduleIfPending()
+            } catch (cancellation: CancellationException) {
+                throw cancellation
+            } catch (throwable: Throwable) {
+                Timber.w(throwable, "Unable to schedule the queued plays")
+            }
+        }
+
+        applicationScope.launch(Dispatchers.IO) {
+            try {
+                playlistDownloadSyncScheduler.watch()
+            } catch (cancellation: CancellationException) {
+                throw cancellation
+            } catch (throwable: Throwable) {
+                Timber.w(throwable, "Downloaded playlists are no longer watched for new songs")
             }
         }
 

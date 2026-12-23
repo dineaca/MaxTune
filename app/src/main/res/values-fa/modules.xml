@@ -170,6 +170,6 @@
     <string name="modules_kind_http_addon">افزونهٔ HTTP</string>
     <string name="modules_addon_playback_only">فقط پخش</string>
     <string name="modules_addon_lossless_output">فقط خروجی سیمی یا USB</string>
-    <string name="modules_bitchord_compatibility">ماژول‌ها و افزونه‌های HTTP ساخته‌شده برای BitChord نیز پشتیبانی می‌شوند. برای افزودن ماژول یا افزونه از «افزودن URL ماژول» و برای افزودن فهرست ماژول‌های BitChord از «افزودن URL کاتالوگ» استفاده کنید.</string>
+    <string name="modules_bitchord_compatibility">برای افزودن یک ماژول یا افزونهٔ HTTP از «افزودن URL ماژول» و برای افزودن فهرستی از ماژول‌ها از «افزودن URL کاتالوگ» استفاده کنید. هر دو با ماژول‌ها، افزونه‌ها و فهرست‌های ماژول ساخته‌شده برای BitChord نیز کار می‌کنند.</string>
     <string name="modules_default_catalog">کاتالوگ پیش‌فرض</string>
 </resources>

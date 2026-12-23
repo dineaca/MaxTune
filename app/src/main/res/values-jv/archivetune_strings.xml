@@ -1140,4 +1140,12 @@
     <string name="player_state_playing">Lagi diputer</string>
     <string name="player_state_paused">Dijeda</string>
     <string name="player_sleep_timer_remaining">Pengatur waktu tidur, kari %1$s</string>
+    <string name="avoid_autoplay_repeats">Aja mbaleni lagu puter otomatis</string>
+    <string name="avoid_autoplay_repeats_desc">Puter otomatis lan radio nglewati lagu sing lagi wae kowe puter</string>
+    <string name="keep_screen_on_in_player">Layar tetep murub ing pamuter</string>
+    <string name="keep_screen_on_in_player_desc">Layar tetep murub nalika pamuter layar kebak dibukak lan musik lagi muni</string>
+    <string name="sync_downloaded_playlists">Njaga playlist sing wis diunduh tetep sinkron</string>
+    <string name="sync_downloaded_playlists_desc">Lagu anyar ing playlist sing wis kowe unduh bakal diunduh liwat Wi-Fi. Ora ana sing dibusak</string>
+    <string name="skip_to_best_part">Mlumpat menyang bagean paling apik</string>
+    <string name="best_part_not_found">Bagean paling apik ing lagu iki ora ketemu</string>
 </resources>

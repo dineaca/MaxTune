@@ -1155,4 +1155,12 @@
     <string name="player_state_playing">Ijro etilmoqda</string>
     <string name="player_state_paused">Pauzada</string>
     <string name="player_sleep_timer_remaining">Uyqu taymeri, %1$s qoldi</string>
+    <string name="avoid_autoplay_repeats">Avtomatik ijroda qo\'shiqlarni takrorlamaslik</string>
+    <string name="avoid_autoplay_repeats_desc">Avtomatik ijro va radio yaqinda tinglangan qo\'shiqlarni o\'tkazib yuboradi</string>
+    <string name="keep_screen_on_in_player">Pleyerda ekranni yoqiq saqlash</string>
+    <string name="keep_screen_on_in_player_desc">To\'liq ekranli pleyer ochiq va musiqa ijro etilayotganda ekran o\'chmaydi</string>
+    <string name="sync_downloaded_playlists">Yuklab olingan playlistlarni sinxron saqlash</string>
+    <string name="sync_downloaded_playlists_desc">Yuklab olgan playlistlaringizdagi yangi qo\'shiqlar Wi-Fi orqali yuklab olinadi. Hech narsa o\'chirilmaydi</string>
+    <string name="skip_to_best_part">Eng yaxshi qismiga o\'tish</string>
+    <string name="best_part_not_found">Bu qo\'shiqning eng yaxshi qismi topilmadi</string>
 </resources>

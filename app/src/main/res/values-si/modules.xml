@@ -170,6 +170,6 @@
     <string name="modules_kind_http_addon">HTTP ඇඩෝනය</string>
     <string name="modules_addon_playback_only">වාදනයට පමණි</string>
     <string name="modules_addon_lossless_output">රැහැන්ගත හෝ USB ප්‍රතිදානය පමණි</string>
-    <string name="modules_bitchord_compatibility">BitChord සඳහා සෑදූ මොඩියුල සහ HTTP ඇඩෝන ද සහාය දක්වයි. මොඩියුලයක් හෝ ඇඩෝනයක් එක් කිරීමට \"මොඩියුල URL එක් කරන්න\" භාවිත කරන්න. BitChord මොඩියුල ලැයිස්තුවක් එක් කිරීමට \"නාමාවලි URL එක් කරන්න\" භාවිත කරන්න.</string>
+    <string name="modules_bitchord_compatibility">තනි මොඩියුලයක් හෝ HTTP ඇඩෝනයක් එක් කිරීමට \"මොඩියුල URL එක් කරන්න\" ද, මොඩියුල ලැයිස්තුවක් එක් කිරීමට \"නාමාවලි URL එක් කරන්න\" ද භාවිත කරන්න. මේ දෙකම BitChord සඳහා සෑදූ මොඩියුල, ඇඩෝන සහ මොඩියුල ලැයිස්තු සමඟ ද ක්‍රියා කරයි.</string>
     <string name="modules_default_catalog">පෙරනිමි නාමාවලිය</string>
 </resources>

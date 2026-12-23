@@ -170,6 +170,6 @@
     <string name="modules_kind_http_addon">HTTP qoʻshimchasi</string>
     <string name="modules_addon_playback_only">Faqat ijro</string>
     <string name="modules_addon_lossless_output">Faqat simli yoki USB chiqish</string>
-    <string name="modules_bitchord_compatibility">BitChord uchun yaratilgan modullar va HTTP qoʻshimchalari ham qoʻllab-quvvatlanadi. Modul yoki qoʻshimcha uchun \"Modul URL manzilini qoʻshish\", BitChord modul roʻyxati uchun \"Katalog URL manzilini qoʻshish\" bandidan foydalaning.</string>
+    <string name="modules_bitchord_compatibility">Bitta modul yoki HTTP qoʻshimchasi uchun \"Modul URL manzilini qoʻshish\", modullar roʻyxati uchun \"Katalog URL manzilini qoʻshish\" bandidan foydalaning. Ikkalasi ham BitChord uchun yaratilgan modullar, qoʻshimchalar va modul roʻyxatlari bilan ham ishlaydi.</string>
     <string name="modules_default_catalog">Standart katalog</string>
 </resources>

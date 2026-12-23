@@ -384,6 +384,9 @@ val CrossfadeEnabledKey = booleanPreferencesKey("crossfadeEnabled")
 val CrossfadeDurationKey = floatPreferencesKey("crossfadeDuration")
 val CrossfadeGaplessKey = booleanPreferencesKey("crossfadeGapless")
 val AutoLoadMoreKey = booleanPreferencesKey("autoLoadMore")
+
+// Whether songs added by autoplay and radio skip the ones that were played a short while ago.
+val AvoidAutoplayRepeatsKey = booleanPreferencesKey("avoidAutoplayRepeats")
 val AutoDownloadOnLikeKey = booleanPreferencesKey("autoDownloadOnLike")
 
 // Which likes start an "Auto download on like" download: every liked song, or only songs that are
@@ -423,6 +426,9 @@ const val AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_DEFAULT = 3
 const val AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_MIN = 1
 const val AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_MAX = 20
 
+// Downloads songs that are added to a playlist after the playlist was downloaded.
+val SyncDownloadedPlaylistsKey = booleanPreferencesKey("syncDownloadedPlaylists")
+
 // Auto-like a song once it has been listened to often enough: every play that reached at least
 // AutoLikeOnRepeatPercentageKey percent of the track counts, and the song is liked once
 // AutoLikeOnRepeatPlayCountKey such plays have been recorded. Songs are only ever liked, never unliked.
@@ -446,6 +452,9 @@ val DeviceMutePlaybackRecoveryVolumeKey = intPreferencesKey("deviceMutePlaybackR
 val AutoStartOnBluetoothKey = booleanPreferencesKey("autoStartOnBluetooth")
 val StopMusicOnTaskClearKey = booleanPreferencesKey("stopMusicOnTaskClear")
 val WakelockKey = booleanPreferencesKey("wakelock")
+
+// Keeps the display on while the full-screen player is open and music is playing.
+val KeepScreenOnInPlayerKey = booleanPreferencesKey("keepScreenOnInPlayer")
 val ArtistSeparatorsKey = stringPreferencesKey("artistSeparators")
 val ExternalDownloaderEnabledKey = booleanPreferencesKey("externalDownloaderEnabled")
 val ExternalDownloaderPackageKey = stringPreferencesKey("externalDownloaderPackage")

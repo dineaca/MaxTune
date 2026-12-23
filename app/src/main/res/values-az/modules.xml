@@ -170,6 +170,6 @@
     <string name="modules_kind_http_addon">HTTP əlavəsi</string>
     <string name="modules_addon_playback_only">Yalnız oxutma</string>
     <string name="modules_addon_lossless_output">Yalnız naqilli və ya USB çıxış</string>
-    <string name="modules_bitchord_compatibility">BitChord üçün hazırlanmış modullar və HTTP əlavələri də dəstəklənir. Modul və ya əlavə üçün «Modul URL-i əlavə et», BitChord modul siyahısı üçün isə «Kataloq URL-i əlavə et» seçimindən istifadə edin.</string>
+    <string name="modules_bitchord_compatibility">Tək modul və ya HTTP əlavəsi üçün «Modul URL-i əlavə et», modul siyahısı üçün isə «Kataloq URL-i əlavə et» seçimindən istifadə edin. Hər ikisi BitChord üçün hazırlanmış modullar, əlavələr və modul siyahıları ilə də işləyir.</string>
     <string name="modules_default_catalog">Standart kataloq</string>
 </resources>

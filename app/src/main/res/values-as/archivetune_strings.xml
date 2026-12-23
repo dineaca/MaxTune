@@ -1155,4 +1155,12 @@
     <string name="player_state_playing">বাজি আছে</string>
     <string name="player_state_paused">বিৰতি দিয়া হৈছে</string>
     <string name="player_sleep_timer_remaining">শোৱাৰ টাইমাৰ, %1$s বাকী</string>
+    <string name="avoid_autoplay_repeats">স্বয়ংক্ৰিয়ভাৱে বজা গীত পুনৰ নবজাব</string>
+    <string name="avoid_autoplay_repeats_desc">স্বয়ংক্ৰিয় প্লে আৰু ৰেডিঅ\'ই আপুনি শেহতীয়াকৈ বজোৱা গীত এৰি যায়</string>
+    <string name="keep_screen_on_in_player">প্লেয়াৰত স্ক্ৰীণ অন ৰাখক</string>
+    <string name="keep_screen_on_in_player_desc">সম্পূৰ্ণ স্ক্ৰীণৰ প্লেয়াৰ খোলা আৰু সংগীত বাজি থকালৈকে স্ক্ৰীণ অন থাকে</string>
+    <string name="sync_downloaded_playlists">ডাউনল\'ড কৰা প্লেলিষ্ট ছিংক কৰি ৰাখক</string>
+    <string name="sync_downloaded_playlists_desc">আপুনি ডাউনল\'ড কৰা প্লেলিষ্টৰ নতুন গীত Wi-Fiৰে ডাউনল\'ড হয়। একো মচা নহয়</string>
+    <string name="skip_to_best_part">আটাইতকৈ ভাল অংশলৈ যাওক</string>
+    <string name="best_part_not_found">এই গীতটোৰ আটাইতকৈ ভাল অংশ পোৱা নগ\'ল</string>
 </resources>

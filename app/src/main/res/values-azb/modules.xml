@@ -170,6 +170,6 @@
     <string name="modules_kind_http_addon">HTTP افزونه‌سی</string>
     <string name="modules_addon_playback_only">یالنیز اوخوتما</string>
     <string name="modules_addon_lossless_output">یالنیز سیملی یا USB چیخیشی</string>
-    <string name="modules_bitchord_compatibility">BitChord اوچون حاضیرلانان ماژوللار و HTTP افزونه‌لری ده دستکله‌نیر. ماژول یا افزونه آرتیرماق اوچون «ماژول URL آرتیر»، BitChord ماژول لیستی آرتیرماق اوچون ایسه «کاتالوق URL آرتیر» ایشلدین.</string>
+    <string name="modules_bitchord_compatibility">تک بیر ماژول یا HTTP افزونه‌سی آرتیرماق اوچون «ماژول URL آرتیر»، ماژول لیستی آرتیرماق اوچون ایسه «کاتالوق URL آرتیر» ایشلدین. هر ایکیسی BitChord اوچون حاضیرلانان ماژوللار، افزونه‌لر و ماژول لیستلری ایله ده ایشله‌ییر.</string>
     <string name="modules_default_catalog">وارساییلان کاتالوق</string>
 </resources>

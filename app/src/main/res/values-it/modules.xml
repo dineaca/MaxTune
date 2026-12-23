@@ -170,6 +170,6 @@
     <string name="modules_kind_http_addon">Add-on HTTP</string>
     <string name="modules_addon_playback_only">Solo riproduzione</string>
     <string name="modules_addon_lossless_output">Solo uscita cablata o USB</string>
-    <string name="modules_bitchord_compatibility">Sono supportati anche i moduli e gli add-on HTTP creati per BitChord. Per aggiungere un modulo o un add-on usa «Aggiungi URL modulo». Per aggiungere un elenco di moduli BitChord usa «Aggiungi URL catalogo».</string>
+    <string name="modules_bitchord_compatibility">Usa «Aggiungi URL modulo» per aggiungere un singolo modulo o add-on HTTP e «Aggiungi URL catalogo» per aggiungere un elenco di moduli. Entrambe le opzioni funzionano anche con moduli, add-on ed elenchi di moduli creati per BitChord.</string>
     <string name="modules_default_catalog">Catalogo predefinito</string>
 </resources>

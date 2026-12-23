@@ -51,6 +51,7 @@ import moe.rukamori.archivetune.constants.AudioOffload
 import moe.rukamori.archivetune.constants.AudioQuality
 import moe.rukamori.archivetune.constants.AudioQualityKey
 import moe.rukamori.archivetune.constants.AutoSkipNextOnErrorKey
+import moe.rukamori.archivetune.constants.AvoidAutoplayRepeatsKey
 import moe.rukamori.archivetune.constants.CacheNextTrackKey
 import moe.rukamori.archivetune.constants.CrossfadeDurationKey
 import moe.rukamori.archivetune.constants.CrossfadeEnabledKey
@@ -261,6 +262,12 @@ fun PlayerSettings(navController: NavController) {
         rememberPreference(
             WakelockKey,
             defaultValue = false,
+        )
+
+    val (avoidAutoplayRepeats, onAvoidAutoplayRepeatsChange) =
+        rememberPreference(
+            AvoidAutoplayRepeatsKey,
+            defaultValue = true,
         )
 
     SponsorBlockApiUrlDialog(
@@ -509,6 +516,16 @@ fun PlayerSettings(navController: NavController) {
                         icon = { Icon(painterResource(R.drawable.shuffle), null) },
                         checked = permanentShuffle,
                         onCheckedChange = onPermanentShuffleChange,
+                    )
+                }
+
+                item {
+                    SwitchPreference(
+                        title = { Text(stringResource(R.string.avoid_autoplay_repeats)) },
+                        description = stringResource(R.string.avoid_autoplay_repeats_desc),
+                        icon = { Icon(painterResource(R.drawable.queue_music), null) },
+                        checked = avoidAutoplayRepeats,
+                        onCheckedChange = onAvoidAutoplayRepeatsChange,
                     )
                 }
 

@@ -1183,4 +1183,12 @@
     <string name="player_state_playing">Přehrává se</string>
     <string name="player_state_paused">Pozastaveno</string>
     <string name="player_sleep_timer_remaining">Časovač vypnutí, zbývá %1$s</string>
+    <string name="avoid_autoplay_repeats">Neopakovat skladby v automatickém přehrávání</string>
+    <string name="avoid_autoplay_repeats_desc">Automatické přehrávání a rádio přeskočí skladby, které jste nedávno poslouchali</string>
+    <string name="keep_screen_on_in_player">Nechat obrazovku v přehrávači zapnutou</string>
+    <string name="keep_screen_on_in_player_desc">Obrazovka zůstane zapnutá, dokud je otevřený přehrávač na celou obrazovku a hraje hudba</string>
+    <string name="sync_downloaded_playlists">Udržovat stažené playlisty synchronizované</string>
+    <string name="sync_downloaded_playlists_desc">Nové skladby ve stažených playlistech se stahují přes Wi-Fi. Nic se nemaže</string>
+    <string name="skip_to_best_part">Přejít na nejlepší část</string>
+    <string name="best_part_not_found">U této skladby se nenašla nejlepší část</string>
 </resources>

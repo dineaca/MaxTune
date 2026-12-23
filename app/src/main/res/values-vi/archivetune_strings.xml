@@ -1135,4 +1135,12 @@
     <string name="player_state_playing">Đang phát</string>
     <string name="player_state_paused">Đã tạm dừng</string>
     <string name="player_sleep_timer_remaining">Hẹn giờ ngủ, còn %1$s</string>
+    <string name="avoid_autoplay_repeats">Không lặp lại bài hát khi tự động phát</string>
+    <string name="avoid_autoplay_repeats_desc">Tự động phát và radio bỏ qua các bài hát bạn vừa nghe gần đây</string>
+    <string name="keep_screen_on_in_player">Giữ màn hình sáng trong trình phát</string>
+    <string name="keep_screen_on_in_player_desc">Màn hình luôn sáng khi trình phát toàn màn hình đang mở và nhạc đang phát</string>
+    <string name="sync_downloaded_playlists">Giữ danh sách phát đã tải xuống luôn đồng bộ</string>
+    <string name="sync_downloaded_playlists_desc">Bài hát mới trong danh sách phát bạn đã tải xuống sẽ được tải qua Wi-Fi. Không có gì bị xóa</string>
+    <string name="skip_to_best_part">Chuyển đến đoạn hay nhất</string>
+    <string name="best_part_not_found">Không tìm thấy đoạn hay nhất của bài hát này</string>
 </resources>

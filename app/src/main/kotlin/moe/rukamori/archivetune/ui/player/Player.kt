@@ -164,6 +164,7 @@ import moe.rukamori.archivetune.constants.DarkModeKey
 import moe.rukamori.archivetune.constants.DisableBlurKey
 import moe.rukamori.archivetune.constants.EnableHapticFeedbackKey
 import moe.rukamori.archivetune.constants.InnerTubeCookieKey
+import moe.rukamori.archivetune.constants.KeepScreenOnInPlayerKey
 import moe.rukamori.archivetune.constants.PlayerBackgroundStyle
 import moe.rukamori.archivetune.constants.PlayerBackgroundStyleKey
 import moe.rukamori.archivetune.constants.PlayerButtonsStyle
@@ -985,6 +986,14 @@ fun BottomSheetPlayer(
     }
 
     val focusRequester = remember { FocusRequester() }
+
+    val keepScreenOnEnabled by rememberPreference(KeepScreenOnInPlayerKey, defaultValue = false)
+    val playerView = LocalView.current
+    val keepScreenOn = keepScreenOnEnabled && state.isExpanded && isPlaying
+    DisposableEffect(playerView, keepScreenOn) {
+        playerView.keepScreenOn = keepScreenOn
+        onDispose { playerView.keepScreenOn = false }
+    }
 
     LaunchedEffect(state.isExpanded) {
         if (state.isExpanded) {

@@ -1156,4 +1156,12 @@
     <string name="player_state_playing">Esitamisel</string>
     <string name="player_state_paused">Peatatud</string>
     <string name="player_sleep_timer_remaining">Unetaimer, jäänud %1$s</string>
+    <string name="avoid_autoplay_repeats">Ära korda automaatesituse lugusid</string>
+    <string name="avoid_autoplay_repeats_desc">Automaatesitus ja raadio jätavad hiljuti kuulatud lood vahele</string>
+    <string name="keep_screen_on_in_player">Hoia ekraan pleieris sees</string>
+    <string name="keep_screen_on_in_player_desc">Ekraan püsib sees, kuni täisekraanil pleier on avatud ja muusika mängib</string>
+    <string name="sync_downloaded_playlists">Hoia allalaaditud esitusloendid sünkroonis</string>
+    <string name="sync_downloaded_playlists_desc">Allalaaditud esitusloenditesse lisatud uued lood laaditakse alla Wi-Fi kaudu. Midagi ei kustutata</string>
+    <string name="skip_to_best_part">Liigu parima kohani</string>
+    <string name="best_part_not_found">Selle loo parimat kohta ei leitud</string>
 </resources>

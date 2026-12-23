@@ -1142,4 +1142,12 @@
     <string name="player_state_playing">Sedang dimainkan</string>
     <string name="player_state_paused">Dijeda</string>
     <string name="player_sleep_timer_remaining">Pemasa tidur, tinggal %1$s</string>
+    <string name="avoid_autoplay_repeats">Jangan ulang lagu main automatik</string>
+    <string name="avoid_autoplay_repeats_desc">Main automatik dan radio melangkau lagu yang baru anda mainkan</string>
+    <string name="keep_screen_on_in_player">Kekalkan skrin hidup dalam pemain</string>
+    <string name="keep_screen_on_in_player_desc">Skrin kekal hidup semasa pemain skrin penuh dibuka dan muzik dimainkan</string>
+    <string name="sync_downloaded_playlists">Kekalkan senarai main yang dimuat turun sentiasa segerak</string>
+    <string name="sync_downloaded_playlists_desc">Lagu baharu dalam senarai main yang anda muat turun akan dimuat turun melalui Wi-Fi. Tiada apa-apa dipadamkan</string>
+    <string name="skip_to_best_part">Langkau ke bahagian terbaik</string>
+    <string name="best_part_not_found">Bahagian terbaik lagu ini tidak ditemui</string>
 </resources>

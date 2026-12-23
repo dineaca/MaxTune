@@ -1169,4 +1169,12 @@
     <string name="player_state_playing">Se redă</string>
     <string name="player_state_paused">În pauză</string>
     <string name="player_sleep_timer_remaining">Temporizator de oprire, mai sunt %1$s</string>
+    <string name="avoid_autoplay_repeats">Nu repeta melodiile la redarea automată</string>
+    <string name="avoid_autoplay_repeats_desc">Redarea automată și radioul omit melodiile ascultate recent</string>
+    <string name="keep_screen_on_in_player">Păstrează ecranul aprins în player</string>
+    <string name="keep_screen_on_in_player_desc">Ecranul rămâne aprins cât timp playerul pe tot ecranul este deschis și muzica rulează</string>
+    <string name="sync_downloaded_playlists">Păstrează sincronizate listele de redare descărcate</string>
+    <string name="sync_downloaded_playlists_desc">Melodiile noi din listele de redare descărcate se descarcă prin Wi-Fi. Nu se șterge nimic</string>
+    <string name="skip_to_best_part">Sari la partea cea mai bună</string>
+    <string name="best_part_not_found">Nu s-a găsit partea cea mai bună a acestei melodii</string>
 </resources>

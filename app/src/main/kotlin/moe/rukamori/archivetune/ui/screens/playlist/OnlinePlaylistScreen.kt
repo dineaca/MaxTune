@@ -93,6 +93,7 @@ import moe.rukamori.archivetune.constants.AppBarHeight
 import moe.rukamori.archivetune.constants.HideExplicitKey
 import moe.rukamori.archivetune.db.entities.PlaylistEntity
 import moe.rukamori.archivetune.db.entities.PlaylistSongMap
+import moe.rukamori.archivetune.downloads.DownloadedPlaylists
 import moe.rukamori.archivetune.extensions.metadata
 import moe.rukamori.archivetune.extensions.toMediaItem
 import moe.rukamori.archivetune.extensions.togglePlayPause
@@ -563,6 +564,7 @@ fun OnlinePlaylistScreen(
                                             onClick = {
                                                 when (downloadState) {
                                                     HeaderDownloadState.Completed -> {
+                                                        DownloadedPlaylists.untrack(context, playlist.id, null)
                                                         sendRemoveDownloads(
                                                             context = context,
                                                             songIds = songs.map { it.id },
@@ -570,6 +572,7 @@ fun OnlinePlaylistScreen(
                                                     }
 
                                                     is HeaderDownloadState.Partial -> {
+                                                        DownloadedPlaylists.untrack(context, playlist.id, null)
                                                         sendRemoveDownloads(
                                                             context = context,
                                                             songIds = songs.map { it.id },
@@ -578,6 +581,12 @@ fun OnlinePlaylistScreen(
                                                     }
 
                                                     HeaderDownloadState.None -> {
+                                                        DownloadedPlaylists.track(
+                                                            context = context,
+                                                            browseId = playlist.id,
+                                                            playlistId = dbPlaylist?.id,
+                                                            songIds = songs.map { it.id },
+                                                        )
                                                         sendAddMissingDownloads(
                                                             context = context,
                                                             songs =

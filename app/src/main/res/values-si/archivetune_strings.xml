@@ -1155,4 +1155,12 @@
     <string name="player_state_playing">ප්ලේ වෙමින්</string>
     <string name="player_state_paused">විරාම කර ඇත</string>
     <string name="player_sleep_timer_remaining">නින්ද ටයිමරය, %1$s ඉතිරියි</string>
+    <string name="avoid_autoplay_repeats">ඉබේ ප්ලේ වෙන සින්දු ආයෙත් දාන්න එපා</string>
+    <string name="avoid_autoplay_repeats_desc">ඔයා මෑතකදී ඇහුව සින්දු ඉබේ ප්ලේ වීමේදී සහ රේඩියෝ එකේදී මඟහරිනවා</string>
+    <string name="keep_screen_on_in_player">ප්ලේයර් එකේදී තිරය දිගටම දල්වා තියන්න</string>
+    <string name="keep_screen_on_in_player_desc">සම්පූර්ණ තිර ප්ලේයර් එක විවෘතව සංගීතය ප්ලේ වෙනකන් තිරය නිවෙන්නේ නැහැ</string>
+    <string name="sync_downloaded_playlists">ඩවුන්ලෝඩ් කළ ප්ලේ ලිස්ට් සින්ක් කරලා තියන්න</string>
+    <string name="sync_downloaded_playlists_desc">ඔයා ඩවුන්ලෝඩ් කළ ප්ලේ ලිස්ට්වල අලුත් සින්දු Wi-Fi හරහා ඩවුන්ලෝඩ් වෙනවා. කිසිවක් මැකෙන්නේ නැහැ</string>
+    <string name="skip_to_best_part">හොඳම කොටසට යන්න</string>
+    <string name="best_part_not_found">මේ සින්දුවේ හොඳම කොටස හොයාගන්න බැරි වුණා</string>
 </resources>

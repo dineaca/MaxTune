@@ -372,7 +372,7 @@ private fun Context.classifyFailure(error: Throwable): PlaybackRegistration =
  * A worker can start the process on its own, before App has copied the stored login into
  * [YouTube.authState]; without it the requests would go out signed out.
  */
-private suspend fun Context.ensureYouTubeAuthStateLoaded() {
+internal suspend fun Context.ensureYouTubeAuthStateLoaded() {
     if (!YouTube.currentPlaybackAuthState().cookie.isNullOrBlank()) return
     val stored = dataStore.data.first().toPlaybackAuthState()
     if (!stored.cookie.isNullOrBlank()) {

@@ -1155,4 +1155,12 @@
     <string name="player_state_playing">പ്ലേ ചെയ്യുന്നു</string>
     <string name="player_state_paused">താൽക്കാലികമായി നിർത്തി</string>
     <string name="player_sleep_timer_remaining">സ്ലീപ്പ് ടൈമർ, %1$s ശേഷിക്കുന്നു</string>
+    <string name="avoid_autoplay_repeats">ഓട്ടോപ്ലേ ഗാനങ്ങൾ ആവർത്തിക്കരുത്</string>
+    <string name="avoid_autoplay_repeats_desc">നിങ്ങൾ അടുത്തിടെ പ്ലേ ചെയ്ത ഗാനങ്ങൾ ഓട്ടോപ്ലേയും റേഡിയോയും ഒഴിവാക്കും</string>
+    <string name="keep_screen_on_in_player">പ്ലെയറിൽ സ്ക്രീൻ ഓണാക്കി വയ്ക്കുക</string>
+    <string name="keep_screen_on_in_player_desc">ഫുൾ സ്ക്രീൻ പ്ലെയർ തുറന്നിരിക്കുകയും സംഗീതം പ്ലേ ചെയ്യുകയും ചെയ്യുമ്പോൾ സ്ക്രീൻ ഓണായിരിക്കും</string>
+    <string name="sync_downloaded_playlists">ഡൗൺലോഡ് ചെയ്ത പ്ലേലിസ്റ്റുകൾ സിങ്കിൽ നിലനിർത്തുക</string>
+    <string name="sync_downloaded_playlists_desc">നിങ്ങൾ ഡൗൺലോഡ് ചെയ്ത പ്ലേലിസ്റ്റുകളിലെ പുതിയ ഗാനങ്ങൾ Wi-Fi വഴി ഡൗൺലോഡ് ചെയ്യും. ഒന്നും ഇല്ലാതാക്കില്ല</string>
+    <string name="skip_to_best_part">മികച്ച ഭാഗത്തേക്ക് പോകുക</string>
+    <string name="best_part_not_found">ഈ ഗാനത്തിന്റെ മികച്ച ഭാഗം കണ്ടെത്തിയില്ല</string>
 </resources>

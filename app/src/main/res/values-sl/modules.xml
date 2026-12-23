@@ -170,6 +170,6 @@
     <string name="modules_kind_http_addon">Dodatek HTTP</string>
     <string name="modules_addon_playback_only">Samo predvajanje</string>
     <string name="modules_addon_lossless_output">Samo žični ali USB-izhod</string>
-    <string name="modules_bitchord_compatibility">Podprti so tudi moduli in dodatki HTTP, narejeni za BitChord. Za dodajanje modula ali dodatka uporabite »Dodaj URL modula«, za dodajanje seznama modulov BitChord pa »Dodaj URL kataloga«.</string>
+    <string name="modules_bitchord_compatibility">Za dodajanje posameznega modula ali dodatka HTTP uporabite »Dodaj URL modula«, za dodajanje seznama modulov pa »Dodaj URL kataloga«. Oboje deluje tudi z moduli, dodatki in seznami modulov, narejenimi za BitChord.</string>
     <string name="modules_default_catalog">Privzeti katalog</string>
 </resources>

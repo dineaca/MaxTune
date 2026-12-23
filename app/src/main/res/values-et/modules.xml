@@ -170,6 +170,6 @@
     <string name="modules_kind_http_addon">HTTP-lisandmoodul</string>
     <string name="modules_addon_playback_only">Ainult esitus</string>
     <string name="modules_addon_lossless_output">Ainult juhtmega või USB-väljund</string>
-    <string name="modules_bitchord_compatibility">Toetatud on ka BitChordi jaoks loodud moodulid ja HTTP-lisandmoodulid. Mooduli või lisandmooduli lisamiseks kasuta valikut „Lisa mooduli URL“, BitChordi moodulite loendi lisamiseks valikut „Lisa kataloogi URL“.</string>
+    <string name="modules_bitchord_compatibility">Ühe mooduli või HTTP-lisandmooduli lisamiseks kasuta valikut „Lisa mooduli URL“, moodulite loendi lisamiseks valikut „Lisa kataloogi URL“. Mõlemad töötavad ka BitChordi jaoks loodud moodulite, lisandmoodulite ja moodulite loenditega.</string>
     <string name="modules_default_catalog">Vaikekataloog</string>
 </resources>

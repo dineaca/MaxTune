@@ -1183,4 +1183,12 @@
     <string name="player_state_playing">Відтворюється</string>
     <string name="player_state_paused">Призупинено</string>
     <string name="player_sleep_timer_remaining">Таймер вимкнення, залишилося %1$s</string>
+    <string name="avoid_autoplay_repeats">Не повторювати пісні під час автовідтворення</string>
+    <string name="avoid_autoplay_repeats_desc">Автовідтворення та радіо пропускають нещодавно прослухані пісні</string>
+    <string name="keep_screen_on_in_player">Не вимикати екран у програвачі</string>
+    <string name="keep_screen_on_in_player_desc">Екран не гасне, поки відкрито повноекранний програвач і грає музика</string>
+    <string name="sync_downloaded_playlists">Синхронізувати завантажені плейлісти</string>
+    <string name="sync_downloaded_playlists_desc">Нові пісні із завантажених плейлістів завантажуються через Wi-Fi. Нічого не видаляється</string>
+    <string name="skip_to_best_part">Перейти до найкращого моменту</string>
+    <string name="best_part_not_found">Найкращий момент цієї пісні не знайдено</string>
 </resources>

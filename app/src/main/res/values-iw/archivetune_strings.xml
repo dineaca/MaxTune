@@ -1168,4 +1168,12 @@
     <string name="player_state_playing">מתנגן</string>
     <string name="player_state_paused">מושהה</string>
     <string name="player_sleep_timer_remaining">טיימר שינה, נותרו %1$s</string>
+    <string name="avoid_autoplay_repeats">לא לחזור על שירים בהפעלה אוטומטית</string>
+    <string name="avoid_autoplay_repeats_desc">ההפעלה האוטומטית והרדיו מדלגים על שירים שהושמעו לאחרונה</string>
+    <string name="keep_screen_on_in_player">השארת המסך דולק בנגן</string>
+    <string name="keep_screen_on_in_player_desc">המסך נשאר דולק כל עוד הנגן פתוח במסך מלא והמוזיקה מתנגנת</string>
+    <string name="sync_downloaded_playlists">שמירה על סנכרון של פלייליסטים שהורדו</string>
+    <string name="sync_downloaded_playlists_desc">שירים חדשים בפלייליסטים שהורדת יורדים דרך Wi-Fi. שום דבר לא נמחק</string>
+    <string name="skip_to_best_part">מעבר לקטע הכי טוב</string>
+    <string name="best_part_not_found">לא נמצא הקטע הכי טוב בשיר הזה</string>
 </resources>

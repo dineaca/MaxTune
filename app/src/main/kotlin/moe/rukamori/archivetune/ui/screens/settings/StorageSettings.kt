@@ -98,6 +98,7 @@ import moe.rukamori.archivetune.constants.MAX_SONG_CACHE_SIZE_DEFAULT
 import moe.rukamori.archivetune.constants.MaxImageCacheSizeKey
 import moe.rukamori.archivetune.constants.MaxSongCacheSizeKey
 import moe.rukamori.archivetune.constants.SmartTrimmerKey
+import moe.rukamori.archivetune.constants.SyncDownloadedPlaylistsKey
 import moe.rukamori.archivetune.extensions.directorySizeBytes
 import moe.rukamori.archivetune.extensions.tryOrNull
 import moe.rukamori.archivetune.storage.StorageFolderKind
@@ -214,6 +215,11 @@ fun StorageSettings(
         rememberPreference(
             AutoDownloadOnRepeatPlayCountKey,
             defaultValue = AUTO_DOWNLOAD_ON_REPEAT_PLAY_COUNT_DEFAULT,
+        )
+    val (syncDownloadedPlaylists, onSyncDownloadedPlaylistsChange) =
+        rememberPreference(
+            SyncDownloadedPlaylistsKey,
+            defaultValue = false,
         )
     val (externalDownloaderEnabled, onExternalDownloaderEnabledChange) =
         rememberPreference(
@@ -490,6 +496,15 @@ fun StorageSettings(
                             },
                         icon = { Icon(painterResource(R.drawable.download), null) },
                         onClick = { showAutoDownloadOnRepeatDialog = true },
+                    )
+                }
+                item {
+                    SwitchPreference(
+                        title = { Text(stringResource(R.string.sync_downloaded_playlists)) },
+                        description = stringResource(R.string.sync_downloaded_playlists_desc),
+                        icon = { Icon(painterResource(R.drawable.sync), null) },
+                        checked = syncDownloadedPlaylists,
+                        onCheckedChange = onSyncDownloadedPlaylistsChange,
                     )
                 }
                 item {

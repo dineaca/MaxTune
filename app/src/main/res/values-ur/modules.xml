@@ -170,6 +170,6 @@
     <string name="modules_kind_http_addon">HTTP ایڈ آن</string>
     <string name="modules_addon_playback_only">صرف پلے بیک</string>
     <string name="modules_addon_lossless_output">صرف وائرڈ یا USB آؤٹ پٹ</string>
-    <string name="modules_bitchord_compatibility">BitChord کے لیے بنائے گئے ماڈیولز اور HTTP ایڈ آنز بھی معاون ہیں۔ ماڈیول یا ایڈ آن شامل کرنے کے لیے \"ماڈیول URL شامل کریں\" استعمال کریں۔ BitChord ماڈیول فہرست شامل کرنے کے لیے \"کیٹلاگ URL شامل کریں\" استعمال کریں۔</string>
+    <string name="modules_bitchord_compatibility">ایک ماڈیول یا HTTP ایڈ آن شامل کرنے کے لیے \"ماڈیول URL شامل کریں\" اور ماڈیولز کی فہرست شامل کرنے کے لیے \"کیٹلاگ URL شامل کریں\" استعمال کریں۔ دونوں BitChord کے لیے بنائے گئے ماڈیولز، ایڈ آنز اور ماڈیول فہرستوں کے ساتھ بھی کام کرتے ہیں۔</string>
     <string name="modules_default_catalog">ڈیفالٹ کیٹلاگ</string>
 </resources>

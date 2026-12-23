@@ -170,6 +170,6 @@
     <string name="modules_kind_http_addon">HTTP-Add-on</string>
     <string name="modules_addon_playback_only">Nur Wiedergabe</string>
     <string name="modules_addon_lossless_output">Nur kabelgebunden oder USB</string>
-    <string name="modules_bitchord_compatibility">Für BitChord entwickelte Module und HTTP-Add-ons werden ebenfalls unterstützt. Verwende „Modul-URL hinzufügen“ für ein Modul oder Add-on und „Katalog-URL hinzufügen“ für eine BitChord-Modulliste.</string>
+    <string name="modules_bitchord_compatibility">Verwende „Modul-URL hinzufügen“ für ein einzelnes Modul oder HTTP-Add-on und „Katalog-URL hinzufügen“ für eine Modulliste. Beides funktioniert auch mit Modulen, Add-ons und Modullisten, die für BitChord entwickelt wurden.</string>
     <string name="modules_default_catalog">Standardkatalog</string>
 </resources>

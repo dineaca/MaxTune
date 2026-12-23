@@ -1155,4 +1155,12 @@
     <string name="player_state_playing">Lejátszás</string>
     <string name="player_state_paused">Szüneteltetve</string>
     <string name="player_sleep_timer_remaining">Alvásidőzítő, még %1$s</string>
+    <string name="avoid_autoplay_repeats">Ne ismétlődjenek az automatikusan lejátszott dalok</string>
+    <string name="avoid_autoplay_repeats_desc">Az automatikus lejátszás és a rádió kihagyja a nemrég hallgatott dalokat</string>
+    <string name="keep_screen_on_in_player">Képernyő bekapcsolva tartása a lejátszóban</string>
+    <string name="keep_screen_on_in_player_desc">A képernyő bekapcsolva marad, amíg a teljes képernyős lejátszó nyitva van és szól a zene</string>
+    <string name="sync_downloaded_playlists">Letöltött lejátszási listák szinkronban tartása</string>
+    <string name="sync_downloaded_playlists_desc">A letöltött lejátszási listák új dalai Wi-Fi-n töltődnek le. Semmi sem törlődik</string>
+    <string name="skip_to_best_part">Ugrás a legjobb részhez</string>
+    <string name="best_part_not_found">Ennél a dalnál nem található legjobb rész</string>
 </resources>

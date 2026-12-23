@@ -333,6 +333,10 @@ class PlayerConnection(
         player.playWhenReady = true
     }
 
+    fun skipToBestPart() {
+        service.skipToBestPart()
+    }
+
     fun seekToPrevious() {
         val state = service.togetherSessionState.value as? moe.rukamori.archivetune.together.TogetherSessionState.Joined
         if (state?.role is moe.rukamori.archivetune.together.TogetherRole.Guest) {

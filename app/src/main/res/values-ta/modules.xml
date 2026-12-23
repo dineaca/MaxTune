@@ -170,6 +170,6 @@
     <string name="modules_kind_http_addon">HTTP துணைநிரல்</string>
     <string name="modules_addon_playback_only">பிளேபேக் மட்டும்</string>
     <string name="modules_addon_lossless_output">வயர்டு அல்லது USB வெளியீடு மட்டும்</string>
-    <string name="modules_bitchord_compatibility">BitChord-க்காக உருவாக்கப்பட்ட தொகுதிகளும் HTTP துணைநிரல்களும் ஆதரிக்கப்படுகின்றன. தொகுதி அல்லது துணைநிரலைச் சேர்க்க \"தொகுதி URL-ஐச் சேர்\" என்பதைப் பயன்படுத்தவும். BitChord தொகுதிப் பட்டியலைச் சேர்க்க \"அட்டவணை URL-ஐச் சேர்\" என்பதைப் பயன்படுத்தவும்.</string>
+    <string name="modules_bitchord_compatibility">ஒரு தொகுதி அல்லது HTTP துணைநிரலைச் சேர்க்க \"தொகுதி URL-ஐச் சேர்\" என்பதையும், தொகுதிகளின் பட்டியலைச் சேர்க்க \"அட்டவணை URL-ஐச் சேர்\" என்பதையும் பயன்படுத்தவும். இரண்டும் BitChord-க்காக உருவாக்கப்பட்ட தொகுதிகள், துணைநிரல்கள் மற்றும் தொகுதிப் பட்டியல்களுடனும் செயல்படும்.</string>
     <string name="modules_default_catalog">இயல்புநிலை அட்டவணை</string>
 </resources>

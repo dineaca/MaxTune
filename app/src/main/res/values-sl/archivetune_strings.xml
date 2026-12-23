@@ -1183,4 +1183,12 @@
     <string name="player_state_playing">Predvaja se</string>
     <string name="player_state_paused">Zaustavljeno</string>
     <string name="player_sleep_timer_remaining">Časovnik za spanje, še %1$s</string>
+    <string name="avoid_autoplay_repeats">Ne ponavljaj skladb pri samodejnem predvajanju</string>
+    <string name="avoid_autoplay_repeats_desc">Samodejno predvajanje in radio preskočita nedavno poslušane skladbe</string>
+    <string name="keep_screen_on_in_player">Zaslon naj ostane prižgan v predvajalniku</string>
+    <string name="keep_screen_on_in_player_desc">Zaslon ostane prižgan, dokler je odprt celozaslonski predvajalnik in se predvaja glasba</string>
+    <string name="sync_downloaded_playlists">Ohranjaj prenesene sezname predvajanja sinhronizirane</string>
+    <string name="sync_downloaded_playlists_desc">Nove skladbe na prenesenih seznamih predvajanja se prenesejo prek omrežja Wi-Fi. Nič se ne izbriše</string>
+    <string name="skip_to_best_part">Skoči na najboljši del</string>
+    <string name="best_part_not_found">Najboljšega dela te skladbe ni bilo mogoče najti</string>
 </resources>

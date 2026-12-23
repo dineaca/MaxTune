@@ -81,6 +81,7 @@ import moe.rukamori.archivetune.constants.PlayerBackgroundStyleKey
 import moe.rukamori.archivetune.constants.PlayerButtonsStyle
 import moe.rukamori.archivetune.constants.PlayerButtonsStyleKey
 import moe.rukamori.archivetune.constants.PlayerDesignStyle
+import moe.rukamori.archivetune.constants.KeepScreenOnInPlayerKey
 import moe.rukamori.archivetune.constants.PlayerDesignStyleKey
 import moe.rukamori.archivetune.constants.PreviousRestartThresholdPercentKey
 import moe.rukamori.archivetune.constants.SeekExtraSeconds
@@ -172,6 +173,11 @@ fun PlayerScreenSettings(navController: NavController) {
         rememberPreference(
             SwipeSensitivityKey,
             defaultValue = 0.73f,
+        )
+    val (keepScreenOn, onKeepScreenOnChange) =
+        rememberPreference(
+            KeepScreenOnInPlayerKey,
+            defaultValue = false,
         )
     val (seekExtraSeconds, onSeekExtraSeconds) =
         rememberPreference(
@@ -416,6 +422,16 @@ fun PlayerScreenSettings(navController: NavController) {
                         checked = showPlayerVolumeBar,
                         onCheckedChange = onShowPlayerVolumeBarChange,
                         isEnabled = isVolumeBarSupported,
+                    )
+                }
+
+                item {
+                    SwitchPreference(
+                        title = { Text(stringResource(R.string.keep_screen_on_in_player)) },
+                        description = stringResource(R.string.keep_screen_on_in_player_desc),
+                        icon = { Icon(painterResource(R.drawable.bolt), null) },
+                        checked = keepScreenOn,
+                        onCheckedChange = onKeepScreenOnChange,
                     )
                 }
             }

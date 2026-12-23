@@ -1155,4 +1155,12 @@
     <string name="player_state_playing">In riprodutzione</string>
     <string name="player_state_paused">In pàusa</string>
     <string name="player_sleep_timer_remaining">Temporizadore de sonnu, mancant %1$s</string>
+    <string name="avoid_autoplay_repeats">Non torres a riprodùere sas cantzones in automàticu</string>
+    <string name="avoid_autoplay_repeats_desc">Sa riprodutzione automàtica e sa ràdio brincant sas cantzones chi as ascurtadu dae pagu</string>
+    <string name="keep_screen_on_in_player">Mantene s\'ischermu allutu in su riproduidore</string>
+    <string name="keep_screen_on_in_player_desc">S\'ischermu abarrat allutu cando su riproduidore a ischermu intreu est abertu e sa mùsica est sonende</string>
+    <string name="sync_downloaded_playlists">Mantene sincronizadas sas listas iscarrigadas</string>
+    <string name="sync_downloaded_playlists_desc">Sas cantzones noas de sas listas chi as iscarrigadu si nd\'iscàrrigant cun su Wi-Fi. No si cantzellat nudda</string>
+    <string name="skip_to_best_part">Bae a sa parte mègius</string>
+    <string name="best_part_not_found">Peruna parte mègius agatada pro custa cantzone</string>
 </resources>

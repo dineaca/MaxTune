@@ -170,6 +170,6 @@
     <string name="modules_kind_http_addon">HTTP addon</string>
     <string name="modules_addon_playback_only">Pag-playback lang</string>
     <string name="modules_addon_lossless_output">Wired o USB output lang</string>
-    <string name="modules_bitchord_compatibility">Sinusuportahan din ang mga module at HTTP addon na ginawa para sa BitChord. Para magdagdag ng module o addon, gamitin ang \"Magdagdag ng URL ng module\". Para magdagdag ng listahan ng module ng BitChord, gamitin ang \"Magdagdag ng URL ng catalog\".</string>
+    <string name="modules_bitchord_compatibility">Gamitin ang \"Magdagdag ng URL ng module\" para magdagdag ng isang module o HTTP addon, at ang \"Magdagdag ng URL ng catalog\" para magdagdag ng listahan ng mga module. Gumagana rin ang dalawa sa mga module, addon, at listahan ng module na ginawa para sa BitChord.</string>
     <string name="modules_default_catalog">Default na catalog</string>
 </resources>

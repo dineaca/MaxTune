@@ -170,6 +170,6 @@
     <string name="modules_kind_http_addon">HTTP 插件</string>
     <string name="modules_addon_playback_only">仅播放</string>
     <string name="modules_addon_lossless_output">仅限有线或 USB 输出</string>
-    <string name="modules_bitchord_compatibility">同时支持为 BitChord 制作的模块和 HTTP 插件。要添加模块或插件，请使用“添加模块 URL”；要添加 BitChord 模块列表，请使用“添加目录 URL”。</string>
+    <string name="modules_bitchord_compatibility">使用“添加模块 URL”可添加单个模块或 HTTP 插件，使用“添加目录 URL”可添加模块列表。两者也支持为 BitChord 制作的模块、插件和模块列表。</string>
     <string name="modules_default_catalog">默认目录</string>
 </resources>

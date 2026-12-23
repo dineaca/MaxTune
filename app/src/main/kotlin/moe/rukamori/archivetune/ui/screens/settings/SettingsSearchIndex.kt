@@ -53,6 +53,13 @@ val settingsSearchIndex: List<SettingsSearchEntry> =
             route = "settings/player_screen",
         ),
         SettingsSearchEntry(
+            key = "settings/player_screen/keep_screen_on_in_player",
+            titleRes = R.string.keep_screen_on_in_player,
+            summaryRes = R.string.keep_screen_on_in_player_desc,
+            screenTitleRes = R.string.settings_player_screen_title,
+            route = "settings/player_screen",
+        ),
+        SettingsSearchEntry(
             key = "settings/player_screen/liked_more_songs",
             titleRes = R.string.liked_more_songs,
             summaryRes = R.string.liked_more_songs_desc,
@@ -1010,6 +1017,13 @@ val settingsSearchIndex: List<SettingsSearchEntry> =
             route = "settings/player",
         ),
         SettingsSearchEntry(
+            key = "settings/player/avoid_autoplay_repeats",
+            titleRes = R.string.avoid_autoplay_repeats,
+            summaryRes = R.string.avoid_autoplay_repeats_desc,
+            screenTitleRes = R.string.settings_playback_audio_title,
+            route = "settings/player",
+        ),
+        SettingsSearchEntry(
             key = "settings/player/auto_download_on_like",
             titleRes = R.string.auto_download_on_like,
             summaryRes = R.string.auto_download_on_like_desc,
@@ -1137,6 +1151,13 @@ val settingsSearchIndex: List<SettingsSearchEntry> =
             route = "settings/android_auto",
         ),
         // StorageSettings.kt
+        SettingsSearchEntry(
+            key = "settings/storage/sync_downloaded_playlists",
+            titleRes = R.string.sync_downloaded_playlists,
+            summaryRes = R.string.sync_downloaded_playlists_desc,
+            screenTitleRes = R.string.settings_storage_downloads_title,
+            route = "settings/storage",
+        ),
         SettingsSearchEntry(
             key = "settings/storage/clear_all_downloads",
             titleRes = R.string.clear_all_downloads,

@@ -1183,4 +1183,12 @@
     <string name="player_state_playing">Воспроизводится</string>
     <string name="player_state_paused">На паузе</string>
     <string name="player_sleep_timer_remaining">Таймер сна, осталось %1$s</string>
+    <string name="avoid_autoplay_repeats">Не повторять треки при автовоспроизведении</string>
+    <string name="avoid_autoplay_repeats_desc">Автовоспроизведение и радио пропускают недавно прослушанные треки</string>
+    <string name="keep_screen_on_in_player">Не выключать экран в плеере</string>
+    <string name="keep_screen_on_in_player_desc">Экран не гаснет, пока открыт полноэкранный плеер и играет музыка</string>
+    <string name="sync_downloaded_playlists">Синхронизировать загруженные плейлисты</string>
+    <string name="sync_downloaded_playlists_desc">Новые треки из загруженных плейлистов загружаются по Wi-Fi. Ничего не удаляется</string>
+    <string name="skip_to_best_part">Перейти к лучшему моменту</string>
+    <string name="best_part_not_found">Лучший момент этого трека не найден</string>
 </resources>

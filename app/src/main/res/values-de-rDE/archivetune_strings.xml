@@ -1155,4 +1155,12 @@
     <string name="player_state_playing">Wird abgespielt</string>
     <string name="player_state_paused">Pausiert</string>
     <string name="player_sleep_timer_remaining">Sleep-Timer, noch %1$s</string>
+    <string name="avoid_autoplay_repeats">Songs bei Autoplay nicht wiederholen</string>
+    <string name="avoid_autoplay_repeats_desc">Autoplay und Radio überspringen Songs, die du vor Kurzem gehört hast</string>
+    <string name="keep_screen_on_in_player">Bildschirm im Player eingeschaltet lassen</string>
+    <string name="keep_screen_on_in_player_desc">Der Bildschirm bleibt an, solange der Vollbild-Player geöffnet ist und Musik läuft</string>
+    <string name="sync_downloaded_playlists">Heruntergeladene Playlists synchron halten</string>
+    <string name="sync_downloaded_playlists_desc">Neue Songs in heruntergeladenen Playlists werden über WLAN heruntergeladen. Es wird nichts gelöscht</string>
+    <string name="skip_to_best_part">Zur besten Stelle springen</string>
+    <string name="best_part_not_found">Für diesen Song wurde keine beste Stelle gefunden</string>
 </resources>

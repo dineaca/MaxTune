@@ -170,6 +170,6 @@
     <string name="modules_kind_http_addon">HTTP 애드온</string>
     <string name="modules_addon_playback_only">재생 전용</string>
     <string name="modules_addon_lossless_output">유선 또는 USB 출력 전용</string>
-    <string name="modules_bitchord_compatibility">BitChord용으로 만든 모듈과 HTTP 애드온도 지원합니다. 모듈이나 애드온은 \'모듈 URL 추가\', BitChord 모듈 목록은 \'카탈로그 URL 추가\'를 사용해 추가하세요.</string>
+    <string name="modules_bitchord_compatibility">모듈이나 HTTP 애드온을 하나씩 추가하려면 \'모듈 URL 추가\', 모듈 목록을 추가하려면 \'카탈로그 URL 추가\'를 사용하세요. 둘 다 BitChord용으로 만든 모듈, 애드온, 모듈 목록도 지원합니다.</string>
     <string name="modules_default_catalog">기본 카탈로그</string>
 </resources>

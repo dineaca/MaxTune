@@ -170,6 +170,6 @@
     <string name="modules_kind_http_addon">Extension HTTP</string>
     <string name="modules_addon_playback_only">Lecture uniquement</string>
     <string name="modules_addon_lossless_output">Sortie filaire ou USB uniquement</string>
-    <string name="modules_bitchord_compatibility">Les modules et extensions HTTP conçus pour BitChord sont également pris en charge. Pour ajouter un module ou une extension, utilisez « Ajouter l\'URL d\'un module ». Pour ajouter une liste de modules BitChord, utilisez « Ajouter l\'URL d\'un catalogue ».</string>
+    <string name="modules_bitchord_compatibility">Utilisez « Ajouter l\'URL d\'un module » pour ajouter un seul module ou une seule extension HTTP, et « Ajouter l\'URL d\'un catalogue » pour ajouter une liste de modules. Les deux fonctionnent aussi avec les modules, extensions et listes de modules conçus pour BitChord.</string>
     <string name="modules_default_catalog">Catalogue par défaut</string>
 </resources>
