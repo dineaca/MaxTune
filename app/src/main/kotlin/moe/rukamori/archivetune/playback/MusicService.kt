@@ -490,6 +490,7 @@ class MusicService :
     private var telephonyManager: TelephonyManager? = null
     private var telephonyCallback: TelephonyCallback? = null
     private var phoneStateListener: PhoneStateListener? = null
+    private var audioModeListener: AudioManager.OnModeChangedListener? = null
     private var pauseOnDeviceMuteEnabled = false
     private var deviceMutePlaybackRecoveryVolumePercent = 0
     private var wasAutoPausedByDeviceMute = false
@@ -1668,6 +1669,7 @@ class MusicService :
         setupAudioFocusRequest()
         telephonyManager = getSystemService(TelephonyManager::class.java)
         registerTelephonyListener()
+        registerAudioModeListener()
         audioManager.registerAudioDeviceCallback(audioDeviceCallback, android.os.Handler(mainLooper))
         audioDeviceCallbackRegistered = true
         lastAudioOutputDeviceSignature = currentAudioOutputDeviceSignature()
@@ -4232,7 +4234,7 @@ class MusicService :
     }
 
     private fun pauseForPhoneCall() {
-        resumeAfterPhoneCall = resumeAfterCallEnabled && player.playWhenReady
+        resumeAfterPhoneCall = resumeAfterCallEnabled && (player.playWhenReady || resumeAfterPhoneCall)
         pauseForAudioFocusLoss(resumeWhenFocusReturns = false)
         if (!resumeAfterPhoneCall || callResumeJob?.isActive == true) return
         callResumeJob = scope.launch {
@@ -4246,6 +4248,17 @@ class MusicService :
                 }
             }
         }
+    }
+
+    /**
+     * Pauses playback that is still running once a call is known. The focus loss can arrive before the
+     * call state does, in which case Level 1 takes it for another app's and keeps playing.
+     */
+    private fun pauseIfPlayingDuringCall() {
+        if (!::player.isInitialized || !player.playWhenReady) return
+        if (audioFocusLevel < AudioFocusBehavior.LEVEL_1.ordinal || !isInPhoneCall()) return
+        keepingPlaybackWithoutAudioFocus = false
+        pauseForPhoneCall()
     }
 
     private fun refreshAudioFocusForActivePlayback() {
@@ -4558,6 +4571,7 @@ class MusicService :
                 val callback = object : TelephonyCallback(), TelephonyCallback.CallStateListener {
                     override fun onCallStateChanged(state: Int) {
                         phoneCallActive = state != TelephonyManager.CALL_STATE_IDLE
+                        pauseIfPlayingDuringCall()
                         updateNotification()
                     }
                 }
@@ -4569,6 +4583,7 @@ class MusicService :
                     @Deprecated("Deprecated in Java")
                     override fun onCallStateChanged(state: Int, phoneNumber: String?) {
                         phoneCallActive = state != TelephonyManager.CALL_STATE_IDLE
+                        pauseIfPlayingDuringCall()
                         updateNotification()
                     }
                 }
@@ -4578,6 +4593,22 @@ class MusicService :
             }
             telephonyListenerRegistered = true
         }
+    }
+
+    /** Reports calls without READ_PHONE_STATE too, which the telephony listener needs. */
+    private fun registerAudioModeListener() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || audioModeListener != null) return
+        val listener = AudioManager.OnModeChangedListener { pauseIfPlayingDuringCall() }
+        runCatching {
+            audioManager.addOnModeChangedListener(mainExecutor, listener)
+            audioModeListener = listener
+        }
+    }
+
+    private fun unregisterAudioModeListener() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
+        audioModeListener?.let { listener -> runCatching { audioManager.removeOnModeChangedListener(listener) } }
+        audioModeListener = null
     }
 
     private fun unregisterTelephonyListener() {
@@ -11190,6 +11221,7 @@ class MusicService :
         }
         unregisterBluetoothReceiver()
         unregisterTelephonyListener()
+        unregisterAudioModeListener()
         callResumeJob?.cancel()
         callResumeJob = null
         cancelPendingPlaybackResumes()

@@ -38,7 +38,7 @@ The same standard applies to every pull request, however it was written:
 | Tool | Version | Where it is defined |
 | --- | --- | --- |
 | Android Studio | **Rabbit 1 (2026.2.1)** or newer | — |
-| JDK | **21** (CI uses Eclipse Temurin 21) | `kotlin { jvmToolchain(21) }` in `app/build.gradle.kts` |
+| JDK | **25** (CI uses Eclipse Temurin 25) | `kotlin { jvmToolchain(25) }` in `app/build.gradle.kts` |
 | Gradle | **9.8.2**, through the wrapper | `gradle/wrapper/gradle-wrapper.properties` |
 | Android Gradle Plugin | **9.4.0** | `gradle/libs.versions.toml` |
 | Kotlin / KSP | **2.4.21** / **2.3.12** | `gradle/libs.versions.toml` |
